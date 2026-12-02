@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Front-end loader lift</title>
+<style>
+  @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; src: url("../../vendor/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; src: url("../../vendor/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Bitter"; font-weight: 700; src: url("../../vendor/fonts/bitter-latin-700-normal.woff2") format("woff2"); }
+</style>
+<style>
+  :root { --ink:#24292f; --mut:#57606a; --line:#d0d7de; --acc:#1f4e79; --ok:#1a7f37; --bad:#b42318; --bg:#ffffff; --card:#f6f8fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; font: 17px/1.5 "Atkinson Hyperlegible", Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  h1 { font-family: "Bitter", Georgia, serif; font-size: 20px; font-weight: 700; color: #1f4e79; margin: 0 0 4px; }
+  p { margin: 0 0 10px; }
+  .muted { color: var(--mut); font-size: 15px; }
+  .grid { display: grid; grid-template-columns: minmax(230px, 320px) 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  .drawing { margin-bottom: 14px; }
+  fieldset { border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; margin: 0 0 12px; }
+  legend { font-weight: 700; padding: 0 4px; }
+  .ctl { margin-bottom: 10px; }
+  .ctl label { display: block; font-weight: 700; font-size: 15px; }
+  .ctl .row { display: flex; gap: 8px; align-items: center; }
+  .ctl input[type=range] { flex: 1; accent-color: var(--acc); }
+  .ctl input[type=number] { width: 90px; font: inherit; padding: 2px 4px; }
+  .unit { color: var(--mut); font-size: 15px; min-width: 30px; }
+  .radios label { font-weight: 400; display: inline-block; margin-right: 14px; }
+  button { font: inherit; font-weight: 700; padding: 6px 14px; border: 1px solid var(--acc); background: #fff; color: var(--acc); border-radius: 4px; cursor: pointer; }
+  button.primary { background: var(--acc); color: #fff; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+  .predict { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; margin-bottom: 14px; }
+  .feedback { margin-top: 8px; font-size: 16px; }
+  svg { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+  table { border-collapse: collapse; width: 100%; margin-top: 10px; font-size: 16px; }
+  caption { text-align: left; font-weight: 700; padding-bottom: 4px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; }
+  td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .status { margin-top: 10px; padding: 8px 10px; border-left: 5px solid var(--ok); background: #eef7f0; }
+  .status.stall { border-left-color: var(--bad); background: #fdf0ef; }
+  .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .note { font-size: 15px; color: var(--mut); margin-top: 12px; }
+</style>
+<style>
+  .lever { display: flex; gap: 8px; flex-wrap: wrap; }
+  .units { display: inline-block; padding: 4px 10px 8px; }
+  .units button { padding: 3px 12px; }
+  h2.vh { font-family: "Bitter", Georgia, serif; font-size: 18px; color: #1f4e79; margin: 6px 0 2px; }
+  .lever button[aria-pressed=true] { background: var(--acc); color: #fff; }
+</style>
+</head>
+<body>
+<h1>Front-end loader: raising the bucket</h1>
+<p class="muted">Simplified model of a tractor loader with two lift cylinders. Move the lever, change the engine speed and the load, and watch the cylinders.</p>
+<fieldset class="units"><legend>Units</legend>
+  <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+</fieldset>
+<div class="predict" role="group" aria-labelledby="pq">
+  <p id="pq"><strong>Predict first.</strong> The operator raises the engine speed. What changes when the loader lifts the same load?</p>
+  <div class="radios">
+    <label><input type="radio" name="pred" value="fast"> It lifts faster</label>
+    <label><input type="radio" name="pred" value="heavy"> It can lift a heavier load</label>
+    <label><input type="radio" name="pred" value="both"> Both</label>
+  </div>
+  <div class="buttons"><button type="button" id="checkPred">Check my prediction</button></div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</div>
+<div class="drawing">
+<svg id="pic" viewBox="0 0 820 340" role="img" aria-label="Side view of a tractor with a front-end loader. A lift cylinder between the tractor frame and the loader arm raises the arm and the bucket. The table under the controls gives the same information as text.">
+  <defs>
+    <linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f99a3"/><stop offset="0.3" stop-color="#f6f8fa"/><stop offset="0.65" stop-color="#c2cad2"/><stop offset="1" stop-color="#7b8792"/></linearGradient>
+  </defs>
+  <g id="sys"></g>
+</svg>
+</div>
+<div class="grid">
+  <form onsubmit="return false">
+    <fieldset>
+      <legend>Loader lever</legend>
+      <div class="lever">
+        <button type="button" data-lever="raise" aria-pressed="false">Raise</button>
+        <button type="button" data-lever="hold" aria-pressed="true">Hold</button>
+        <button type="button" data-lever="lower" aria-pressed="false">Lower</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Engine and load</legend>
+      <div class="ctl"><label for="Nn">Engine speed</label>
+        <div class="row"><input type="range" id="Nr" min="900" max="2400" step="100" aria-label="Engine speed slider"><input type="number" id="Nn" min="900" max="2400" step="100"><span class="unit">rpm</span></div></div>
+      <div class="ctl"><label for="Fn">Load in the bucket</label>
+        <div class="row"><input type="range" id="Fr" aria-label="Load slider"><input type="number" id="Fn"><span class="unit" id="Fu">lb</span></div></div>
+    </fieldset>
+    <div class="buttons"><button type="button" id="reset">Reset</button></div>
+  </form>
+  <div>
+    <table>
+      <caption>What is happening</caption>
+      <tbody id="out"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <p class="note"><strong>Assumptions:</strong> <span id="sysTxt"></span>. The pump flow is in proportion to the engine speed. The weight of the loader arms and bucket, friction, leakage and line losses are ignored. The two cylinders share the load and the flow equally. The relief valve opens fully at its setting. This is a teaching model, not a specific loader.</p>
+  </div>
+</div>
+<script>
+(function () {
+  "use strict";
+  // Geometry in drawing units (y down). A: arm pivot. B: cylinder base. C: cylinder pin on the arm. E: bucket pin.
+  var A = { x: 330, y: 150 }, B = { x: 325, y: 270 }, cArm = 110, R = 230, TH0 = -32 * Math.PI / 180, TH1 = 42 * Math.PI / 180;
+  function ptC(th) { return { x: A.x + cArm * Math.cos(th), y: A.y - cArm * Math.sin(th) }; }
+  function cylLen(th) { var c = ptC(th); return Math.hypot(c.x - B.x, c.y - B.y); }
+  var L0 = cylLen(TH0), L1 = cylLen(TH1), dAB = Math.hypot(B.x - A.x, B.y - A.y), beta = Math.atan2(-(B.y - A.y), B.x - A.x);
+  function theta(ext) { var Lc = L0 + ext * (L1 - L0); return beta + Math.acos((dAB * dAB + cArm * cArm - Lc * Lc) / (2 * dAB * cArm)); }
+  // Cylinder force (both cylinders together) divided by the load, at arm angle th.
+  function ratio(th) {
+    var c = ptC(th), ux = (c.x - B.x) / cylLen(th), uy = (c.y - B.y) / cylLen(th);
+    var ax = Math.cos(th), ay = -Math.sin(th);
+    return R * Math.cos(th) / (cArm * Math.abs(ax * uy - ay * ux));
+  }
+  var SYS = {
+    us: { D: 2.5, d: 1.5, scale: 0.3, qRated: 16 * 231 / 60, P: 2500, F: [0, 8000, 250, 2500, "lb"], fK: 1, hi: 100,
+          txt: "two lift cylinders with a 2.5 in bore, a pump that gives 16 gpm at 2,400 rpm, and a relief valve set at 2,500 psi",
+          fq: function (q) { return (q * 60 / 231).toFixed(1) + " gpm"; }, fp: function (x) { return fmt(x) + " psi"; }, fv: function (v) { return v.toFixed(1) + " in/s"; }, ff: function (f) { return fmt(f) + " lb"; } },
+    si: { D: 63, d: 36, scale: 7.5, qRated: 60 * 1e6 / 60, P: 17.5, F: [0, 36, 1, 11, "kN"], fK: 1000, hi: 0.7,
+          txt: "two lift cylinders with a 63 mm bore, a pump that gives 60 L/min at 2,400 rpm, and a relief valve set at 17.5 MPa",
+          fq: function (q) { return (q * 60 / 1e6).toFixed(1) + " L/min"; }, fp: function (x) { return x.toFixed(1) + " MPa (" + fmt(x * 10) + " bar)"; }, fv: function (v) { return fmt(v) + " mm/s"; }, ff: function (f) { return (f / 1000).toFixed(1) + " kN"; } }
+  };
+  var unitKey = "us", U = SYS.us, Acap, Aring, stroke;
+  var st = { lever: "hold", N: 1500, F: 2500 }, ext = 0, last = null, lastKey = "";
+  function $(id) { return document.getElementById(id); }
+  function fmt(x) { return Math.round(x).toLocaleString("en-US"); }
+
+  function state() {
+    var th = theta(ext), q = U.qRated * st.N / 2400, Fc = st.F * U.fK * ratio(th), pLoad = Fc / (2 * Acap);
+    var s = { th: th, q: q, Fc: Fc, pLoad: pLoad, relief: false, moving: 0, pPump: 0, vUp: q / (2 * Acap), vDown: q / (2 * Aring) };
+    if (st.lever === "hold") s.mode = "hold";
+    else if (st.lever === "raise") {
+      if (pLoad > U.P) { s.mode = "stall"; s.relief = true; s.pPump = U.P; }
+      else if (ext >= 1) { s.mode = "top"; s.relief = true; s.pPump = U.P; }
+      else { s.mode = "up"; s.moving = 1; s.pPump = pLoad; }
+    } else {
+      if (ext <= 0) { s.mode = "bottom"; s.relief = true; s.pPump = U.P; }
+      else { s.mode = "down"; s.moving = -1; }
+    }
+    return s;
+  }
+
+  var S = ' stroke="#24292f" stroke-width="1.5"';
+  function T(x, y, t, a, extra) { return '<text x="' + x + '" y="' + y + '" font-size="13" text-anchor="' + (a || "start") + '"' + (extra || "") + '>' + t + '</text>'; }
+  function draw(s) {
+    var th = s.th, C = ptC(th), E = { x: A.x + R * Math.cos(th), y: A.y - R * Math.sin(th) }, g = "";
+    var HI = "#e06c66", LO = "#7fb0e0", TR = "#e3b341";
+    var oil = s.mode === "hold" ? (st.F > 0 ? TR : LO) : (st.lever === "raise" ? (s.pPump > U.hi ? HI : LO) : LO);
+    // ground
+    g += '<line x1="20" y1="302" x2="800" y2="302" stroke="#8c959f" stroke-width="3"/>';
+    // tractor body, cab, wheels
+    g += '<rect x="120" y="70" width="100" height="100" rx="8" fill="#d8dee4"' + S + '/><rect x="134" y="82" width="72" height="50" fill="#ffffff"' + S + '/>';
+    g += '<rect x="200" y="150" width="175" height="70" rx="6" fill="#3d6b35"' + S + '/><rect x="150" y="165" width="80" height="60" fill="#3d6b35"' + S + '/>';
+    g += '<rect x="352" y="118" width="7" height="34" fill="#57606a"/>';
+    g += '<rect x="315" y="140" width="30" height="140" fill="#57606a"' + S + '/>';
+    g += '<circle cx="160" cy="232" r="70" fill="#24292f"/><circle cx="160" cy="232" r="34" fill="#c9d1d9"' + S + '/>';
+    g += '<circle cx="372" cy="262" r="40" fill="#24292f"/><circle cx="372" cy="262" r="18" fill="#c9d1d9"' + S + '/>';
+    // lift cylinder: barrel from B toward C, rod to C
+    var ang = Math.atan2(C.y - B.y, C.x - B.x) * 180 / Math.PI, Lc = Math.hypot(C.x - B.x, C.y - B.y), bl = L0 - 14;
+    g += '<g transform="translate(' + B.x + ',' + B.y + ') rotate(' + ang.toFixed(2) + ')">';
+    g += '<rect x="' + bl + '" y="-4" width="' + (Lc - bl).toFixed(1) + '" height="8" fill="url(#rg)"' + S + '/>';
+    g += '<rect x="0" y="-9" width="' + bl + '" height="18" rx="2" fill="#8c959f"' + S + '/>';
+    g += '<rect x="3" y="-6" width="' + Math.max(0, Lc - L0 + 6).toFixed(1) + '" height="12" fill="' + oil + '"/>';
+    g += '</g>';
+    g += '<circle cx="' + B.x + '" cy="' + B.y + '" r="5" fill="#ffffff"' + S + '/>';
+    // loader arm, bucket and load
+    g += '<line x1="' + A.x + '" y1="' + A.y + '" x2="' + E.x.toFixed(1) + '" y2="' + E.y.toFixed(1) + '" stroke="#f2b705" stroke-width="16" stroke-linecap="round"/>';
+    g += '<line x1="' + A.x + '" y1="' + A.y + '" x2="' + E.x.toFixed(1) + '" y2="' + E.y.toFixed(1) + '" stroke="#24292f" stroke-width="1" />';
+    g += '<circle cx="' + A.x + '" cy="' + A.y + '" r="6" fill="#ffffff"' + S + '/><circle cx="' + C.x.toFixed(1) + '" cy="' + C.y.toFixed(1) + '" r="5" fill="#ffffff"' + S + '/>';
+    var bx = E.x, by = E.y;
+    g += '<path d="M' + (bx - 6).toFixed(1) + ',' + (by - 26).toFixed(1) + ' l0,44 l78,0 l14,-10 l-70,0 l0,-34 z" fill="#57606a"' + S + '/>';
+    if (st.F > 0) {
+      g += '<circle cx="' + (bx + 44).toFixed(1) + '" cy="' + (by - 16).toFixed(1) + '" r="30" fill="#e8d8b0" stroke="#7a5c12" stroke-width="1.5"/>';
+      g += T((bx + 44).toFixed(1), (by - 20).toFixed(1), "Load", "middle") + T((bx + 44).toFixed(1), (by - 4).toFixed(1), fmt(st.F) + " " + U.F[4], "middle", ' font-size="12"');
+    }
+    // labels
+    var mx = B.x + (C.x - B.x) * 0.45 + 8, my = B.y + (C.y - B.y) * 0.45 + 4;
+    g += '<line x1="' + mx.toFixed(1) + '" y1="' + my.toFixed(1) + '" x2="452" y2="236" stroke="#24292f"/>' + T(456, 240, "Lift cylinder (one of two)");
+    g += T(560, 28, "Cylinder pressure: " + U.fp(s.mode === "hold" || s.mode === "down" ? s.pLoad : s.pPump).replace(/ \(.*/, ""), "start", ' font-weight="700"');
+    g += T(560, 48, s.relief ? "Relief valve: OPEN" : "Relief valve: closed", "start", s.relief ? ' font-weight="700" fill="#b42318"' : "");
+    g += T(560, 68, "Rod out: " + Math.round(ext * 100) + "% of the stroke");
+    g += T(20, 330, "Red = high-pressure oil. Blue = low-pressure oil. Gold = trapped oil. Simplified drawing, not to scale.", "start", ' fill="#57606a" font-size="12"');
+    $("sys").innerHTML = g;
+  }
+
+  function describe(s) {
+    var msg, bad = false, cyl;
+    if (s.mode === "hold") { cyl = "Held by trapped oil at " + U.fp(s.pLoad); msg = "Hold. The valve traps the oil in the cylinders, and the trapped oil holds the load."; }
+    else if (s.mode === "up") { cyl = "Rods extend at " + U.fv(s.vUp); msg = "Raise. Oil pushes on the cap end of each cylinder. The pressure follows the load: it changes as the arm rises, because the arm changes the force the cylinders need."; }
+    else if (s.mode === "stall") { cyl = "Do not move"; bad = true; msg = "Too heavy at this arm position. The cylinders need " + U.fp(s.pLoad) + ", but the relief valve opens at " + U.fp(U.P) + ". Engine speed does not help. Release the lever: the oil is heating."; }
+    else if (s.mode === "top" || s.mode === "bottom") { cyl = "At the end of the stroke"; bad = true; msg = "The cylinders are at the end of their stroke. The relief valve is open. Return the lever to Hold."; }
+    else { cyl = "Rods retract at " + U.fv(s.vDown); msg = "Lower. Oil enters the rod end, where the area is smaller, so the rods move faster than in Raise. The load also pushes down. Real loaders use a valve to control this lowering speed."; }
+    var rows = [["Pump flow at " + fmt(st.N) + " rpm", U.fq(s.q)], ["Cylinders", cyl],
+      ["Time for a full lift at this engine speed", (stroke / s.vUp).toFixed(1) + " s"],
+      ["Force from the two cylinders", s.mode === "down" ? "The load drives the motion" : U.ff(s.Fc)],
+      ["Relief valve", s.relief ? "OPEN" : "Closed (set at " + U.fp(U.P) + ")"]];
+    $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+    var el = $("status"); el.className = "status" + (bad ? " stall" : ""); el.textContent = msg;
+  }
+
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.1, (ts - last) / 1000); last = ts;
+    var s = state();
+    if (s.moving) { ext += s.moving * dt * (s.moving > 0 ? s.vUp : s.vDown) / stroke; ext = Math.max(0, Math.min(1, ext)); s = state(); }
+    draw(s);
+    var key = s.mode + "|" + st.F + "|" + st.N + "|" + unitKey + "|" + (s.mode === "hold" ? "" : Math.round(s.pLoad / U.P * 40));
+    if (key !== lastKey) { lastKey = key; describe(s); report(); }
+    requestAnimationFrame(tick);
+  }
+
+  function setLever(v) { st.lever = v; document.querySelectorAll("[data-lever]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lever") === v)); }); }
+  document.querySelectorAll("[data-lever]").forEach(function (b) { b.addEventListener("click", function () { setLever(b.getAttribute("data-lever")); }); });
+  function bind(k) {
+    function set(x) { var n = $(k + "n"); x = Math.min(+n.max, Math.max(+n.min, isNaN(x) ? st[k] : x)); st[k] = x; $(k + "r").value = x; n.value = x; }
+    $(k + "r").addEventListener("input", function () { set(parseFloat(this.value)); });
+    $(k + "n").addEventListener("change", function () { set(parseFloat(this.value)); });
+    return set;
+  }
+  var setF = bind("F"), setN = bind("N");
+  function setUnits(k, keep) {
+    unitKey = SYS[k] ? k : "us"; U = SYS[unitKey];
+    Acap = Math.PI * U.D * U.D / 4; Aring = Acap - Math.PI * U.d * U.d / 4; stroke = (L1 - L0) * U.scale;
+    ["r", "n"].forEach(function (e) { var el = $("F" + e); el.min = U.F[0]; el.max = U.F[1]; el.step = U.F[2]; });
+    $("Fu").textContent = U.F[4]; $("sysTxt").textContent = "T" + U.txt.slice(1);
+    document.querySelectorAll("[data-units]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-units") === unitKey)); });
+    if (!keep) { try { localStorage.setItem("hpam-units", unitKey); } catch (e) {} }
+  }
+  function reset() { setF(U.F[3]); setN(1500); setLever("hold"); ext = 0; document.querySelectorAll("input[name=pred]").forEach(function (r) { r.checked = false; }); $("predFb").textContent = ""; }
+  function switchUnits(k, keep) { setUnits(k, keep); reset(); }
+  document.querySelectorAll("[data-units]").forEach(function (b) { b.addEventListener("click", function () { switchUnits(b.getAttribute("data-units")); }); });
+  window.addEventListener("storage", function (e) { if (e.key === "hpam-units" && e.newValue && e.newValue !== unitKey) switchUnits(e.newValue, true); });
+  $("reset").addEventListener("click", reset);
+  $("checkPred").addEventListener("click", function () {
+    var sel = document.querySelector("input[name=pred]:checked"), fb = $("predFb");
+    if (!sel) { fb.textContent = "Choose one answer first."; return; }
+    var base = " More engine speed gives more pump flow, and speed is flow divided by area. The largest force is the relief setting times the area, and the engine speed does not change either of them. Try it: time a lift at 1,000 rpm and at 2,400 rpm. Then try a load that stalls at both speeds.";
+    fb.textContent = (sel.value === "fast" ? "Correct." : "Not quite. The loader lifts faster, but it cannot lift a heavier load.") + base;
+  });
+  var lastH = 0;
+  function report() { var h = Math.ceil(document.body.getBoundingClientRect().height); if (window.parent !== window && Math.abs(h - lastH) > 2) { lastH = h; window.parent.postMessage({ type: "explorer-height", h: h }, "*"); } }
+  window.addEventListener("load", report); window.addEventListener("resize", report);
+  document.addEventListener("click", function () { setTimeout(report, 50); });
+  window.__loader = { set: function (v) { if (v.F !== undefined) setF(v.F); if (v.N !== undefined) setN(v.N); if (v.lever) setLever(v.lever); if (v.ext !== undefined) ext = v.ext; }, get: function () { var s = state(); s.ext = ext; s.stroke = stroke; s.ratio = ratio(s.th); return s; }, units: switchUnits };
+  var saved = null; try { saved = localStorage.getItem("hpam-units"); } catch (e) {}
+  setUnits(saved || "us", true); reset();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

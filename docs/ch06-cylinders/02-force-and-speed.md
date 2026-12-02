@@ -338,13 +338,27 @@ These are example values for teaching. They are not from a specific machine.
 
 ## On the farm
 
-A front-end loader uses these ideas every time the operator moves the lever.
+A front-end loader uses these ideas every time the operator moves the lever. Use the loader below to see each point in this section.
+
+<iframe class="interactive" src="interactive/loader.html" title="Front-end loader: a lever with Raise, Hold and Lower, sliders for engine speed and bucket load, a side view of the tractor and loader with its lift cylinder, and a table that states the pump flow, cylinder speed, lift time, cylinder force and the state of the relief valve"></iframe>
+
+[Open the loader in a new tab](interactive/loader.html){target="_blank" rel="noopener"}
+
+**Try this:**
+
+1. Answer the prediction question.
+2. Select **Raise** and time the lift. Watch the cylinder pressure change as the arm rises.
+3. Lower the bucket. Set the engine speed to 2,400 rpm and raise it again. Compare the lift time and the pressure.
+4. Lower the bucket. Increase the load until the loader stalls part of the way up. Then change the engine speed. Does it help?
+
+What to notice:
 
 - **Raising the bucket** extends the lift cylinders on most loaders. The oil pushes on the cap-end area, which gives the most force.
 - **Lowering the bucket** retracts the cylinders. The smaller ring area makes the rod move faster at the same flow. The weight of the loader also pushes the rod in, so the valve must control the lowering speed. Chapter 10 covers this kind of load, called an overrunning load.
 - **Engine speed:** on tractors with a fixed-displacement pump, pump flow goes up with engine speed. More flow gives a faster lift. The force limit does not change, because the relief setting does not change.
 - **Too heavy a load:** the bucket does not rise, and you may hear the relief valve. Do not hold the lever there. The oil heats quickly.
-- **Two cylinders:** most loaders use two lift cylinders that share the flow. How the flow divides depends on the machine and its circuit. This lesson uses one cylinder.
+- **Two cylinders:** most loaders use two lift cylinders that share the flow and the load. The loader above assumes they share equally. How the flow divides on a real machine depends on its circuit.
+- **The arm changes the force.** The pressure changes during the lift, even with the same load. The arm and the cylinder change their angles, so the cylinders need a different force at each position. A load that rises from the ground can still stall higher up. Chapter 14 shows how to calculate this.
 
 A loader that slowly drifts down with the lever in neutral can have leakage at a piston seal or in the valve. Chapters 8 and 10 cover how valves hold a load.
 

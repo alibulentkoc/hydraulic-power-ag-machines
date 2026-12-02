@@ -39,3 +39,14 @@ File: `docs/ch01-introduction-and-safety/interactive/basic-system.html`. Built a
 - Lesson 1.3 gives "often between about 2,000 and 3,000 psi" as a typical range for working pressure. Confirm that this range suits the machines the students see.
 - Lesson 1.2 uses p = F / A before Lesson 2.1 explains pressure in full. It is introduced there in one sentence.
 - **ISO symbols.** Lesson 1.2 now has a symbol chart (Figure 1.2-1) and an animated circuit diagram beside the pictorial drawing. The symbols were drawn from the common ISO 1219-1 conventions. They were not checked line by line against the current edition of the standard. Do that standards review before the book is released.
+
+## Interaction: front-end loader (Lesson 6.2, On the farm)
+
+File: `docs/ch06-cylinders/interactive/loader.html`. Built and tested in a headless browser (Raise, Hold, Lower, end of stroke, stall part of the way up, both unit systems).
+
+1. **Learning purpose:** engine speed changes pump flow and lift speed, not the force limit; the relief valve sets the force limit; the arm position changes the force the cylinders need.
+2. **What appears:** side view of a tractor and loader, one of the two lift cylinders with its oil colored by state, the load, and readouts of cylinder pressure, relief valve state and rod position. A table states the same results as text.
+3. **Student controls:** lever (Raise, Hold, Lower), engine speed 900 to 2,400 rpm, bucket load (0 to 8,000 lb or 0 to 36 kN), Units, Reset, and a predict-first question.
+4. **Expected behavior:** higher engine speed gives a shorter lift time (7.4 s at 1,500 rpm, 4.6 s at 2,400 rpm) and the same pressure. Pressure rises during the lift. A 7,000 lb load lifts from the ground and stalls at about 85% of the stroke.
+5. **Explanation:** moment balance about the arm pivot gives the cylinder force; p = F / (2 x A_cap); v = Q / (2 x A_cap).
+6. **Assumptions:** pump flow in proportion to engine speed; arm and bucket weight, friction and losses ignored; equal sharing between the two cylinders; relief valve opens fully at its setting. The geometry is a teaching model, not a specific loader. Confirm that the numbers look reasonable for the loaders your students know.
