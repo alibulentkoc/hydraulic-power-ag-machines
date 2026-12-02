@@ -72,7 +72,11 @@ nav:
       - ch04-conductors-and-connectors/index.md
       - "4.1 Hoses, Tubes, Pipes and Fittings": ch04-conductors-and-connectors/01-hoses-tubes-and-fittings.md
       - "4.2 Sizing a Line: Velocity and Pressure Rating": ch04-conductors-and-connectors/02-sizing-a-line.md
-  - "5. Pumps": ch05-pumps/index.md
+  - "5. Pumps":
+      - ch05-pumps/index.md
+      - "5.1 How a Pump Makes Flow": ch05-pumps/01-how-a-pump-makes-flow.md
+      - "5.2 Gear, Vane and Piston Pumps": ch05-pumps/02-gear-vane-and-piston-pumps.md
+      - "5.3 Pump Flow, Power and Efficiency": ch05-pumps/03-pump-flow-power-and-efficiency.md
   - "6. Cylinders":
       - ch06-cylinders/index.md
       - "6.1 Cylinder Types and Parts": ch06-cylinders/01-cylinder-types.md

@@ -1,53 +1,9 @@
-    # Chapter 5. Pumps
+# Chapter 5. Pumps
 
-    <!-- Sources to draw from (not shown on the site):
-     - Module 05 lesson 2
-     - Bottle jack (pump stroke)
-     - Dynamometer simulator
-     Gap: No pump simulation site
--->
-    <!-- Assumed from earlier chapters: list the terms, symbols and equations this chapter uses without defining them. -->
+The pump changes the turning power of the engine into a flow of oil. This chapter shows how a pump moves oil, how gear, vane and piston pumps differ, and how to calculate the flow, the torque, the power and the efficiency of a pump.
 
-    !!! note "Draft"
-        This chapter is a placeholder. Content comes next.
+This chapter has 3 lessons:
 
-    **A practical question.** One machine operation that this chapter explains.
-
-    ## What you will be able to do
-
-    - Objective 1
-    - Objective 2
-
-    ## How it works
-
-    One concept at a time, from familiar ideas to new ones. For each component: what it does, where it is on the machine, what it connects to, and what the operator sees when it works or fails. Safety where the hazard arises.
-
-    ## See it work
-
-    The diagram, animation or simulation, when it helps. Simplified drawings are labeled as simplified.
-
-    ## Worked example
-
-    Each variable and its units before the equation. Every step and unit conversion. What the answer means for the machine. Assumptions stated; theoretical vs actual values kept apart.
-
-    ??? info "Deeper look (optional)"
-        More engineering detail for students who want it.
-
-    ## Check your understanding
-
-    ??? question "Question"
-        Answer and the reasoning. Why the likely wrong answer is wrong.
-
-    ## On the farm
-
-    The idea applied to one agricultural machine.
-
-    ## Key points
-
-    - Point 1
-    - Point 2
-
-    ## Practice questions
-
-    ??? question "Practice 1"
-        Answer and the reasoning.
+1. [5.1 How a Pump Makes Flow](01-how-a-pump-makes-flow.md)
+2. [5.2 Gear, Vane and Piston Pumps](02-gear-vane-and-piston-pumps.md)
+3. [5.3 Pump Flow, Power and Efficiency](03-pump-flow-power-and-efficiency.md)

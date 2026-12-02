@@ -32,7 +32,18 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | \( d = \sqrt{4A / \pi} \) | Diameter from an area | 4.2 |
 | dash size / 16 = diameter in inches | Inside diameter of a hose, or outside diameter of a tube | 4.1 |
 
-<p class="table-caption">Table A-4. Unit facts for the equations.</p>
+<p class="table-caption">Table A-4. Equations from Chapter 5.</p>
+
+| Equation | Meaning | Lesson |
+| --- | --- | --- |
+| \( Q = V_d \times N \) | Theoretical flow of a pump from its displacement and its shaft speed | 5.1 |
+| \( \eta_v = Q_\text{actual} / Q_\text{theoretical} \) | Volumetric efficiency | 5.3 |
+| \( T = p \times V_d / (2\pi) \) | Theoretical torque to turn a pump | 5.3 |
+| \( \eta_m = T_\text{theoretical} / T_\text{actual} \) | Mechanical efficiency | 5.3 |
+| \( P = T \times \omega \), with \( \omega = N \times 2\pi / 60 \) | Shaft power from torque and speed in rpm | 5.3 |
+| \( \eta_o = \eta_v \times \eta_m \) | Overall efficiency: hydraulic power out divided by shaft power in | 5.3 |
+
+<p class="table-caption">Table A-5. Unit facts for the equations.</p>
 
 | US customary | SI (metric) |
 | --- | --- |
@@ -42,5 +53,7 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | 1 MPa is about 145 psi | 1 bar is about 14.5 psi |
 | 1 inHg = 0.491 psi | 1 bar = 100 kPa |
 | Air pressure at sea level: 14.7 psi | Air pressure at sea level: 101 kPa |
+| 1 lb-ft = 12 in-lb | 1 L = 1,000 cm³; 1 cm³ = 0.000001 m³ |
+| 1 turn = 2π radians | 1 turn = 2π radians |
 
 Equations from later chapters are added as the chapters are written.

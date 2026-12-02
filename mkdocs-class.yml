@@ -30,7 +30,10 @@ nav:
       - "4.2 Sizing a Line: Velocity and Pressure Rating": ch04-conductors-and-connectors/02-sizing-a-line.md
       - In the lab: ch04-conductors-and-connectors/lab.md
   - "5. Pumps":
-      - Chapter: ch05-pumps/index.md
+      - ch05-pumps/index.md
+      - "5.1 How a Pump Makes Flow": ch05-pumps/01-how-a-pump-makes-flow.md
+      - "5.2 Gear, Vane and Piston Pumps": ch05-pumps/02-gear-vane-and-piston-pumps.md
+      - "5.3 Pump Flow, Power and Efficiency": ch05-pumps/03-pump-flow-power-and-efficiency.md
       - In the lab: ch05-pumps/lab.md
   - "6. Cylinders":
       - ch06-cylinders/index.md

@@ -197,3 +197,47 @@ File: `docs/ch04-conductors-and-connectors/interactive/line-sizing.html`.
 - **Hose layers (Lesson 4.1).** The lesson and Figure 4.1-1 now show a two-wire hose with five layers, and Table 4.1-2 lists common constructions up to six wire spirals. The total layer counts (3, 5, 9, 13) count the inner tube, each reinforcement layer, the rubber layers between them and the cover. Confirm the counts and the typical uses against a hose catalog.
 - **Layline and twist (Lesson 4.1).** A new section explains the straight layline as a twist indicator and why a twist shortens hose life. The text says "a twist of only a few degrees can shorten the life of a high-pressure hose very much" and gives no number. Hose makers often quote about 7 degrees and up to 90% loss of life. Add the number if you have a source that you want to cite.
 - **Dash sizes (Lesson 4.1).** New section and Table 4.1-4 (-4 to -32) with the calculation, the reasons for the system and two cautions (tube uses outside diameter; some hose types use the tube dash size).
+
+## Interaction: a one-piston pump (Lesson 5.1)
+
+File: `docs/ch05-pumps/interactive/pump-basics.html`.
+
+1. **Learning objective.** Explain how a positive displacement pump moves oil, and calculate flow from displacement and speed.
+2. **What the student changes.** Shaft speed (500 to 2,500 rpm), piston diameter (0.5 to 1.5 in; 10 to 40 mm), stroke (0.5 to 2 in; 10 to 50 mm).
+3. **What the student sees.** A crank moves a piston. The inlet check valve opens while the chamber grows and the outlet check valve opens while it shrinks. A chart shows the outlet flow as pulses with its average.
+4. **Prediction.** The piston diameter doubles: what happens to the flow? (Four times larger.)
+5. **Feedback.** The table gives the piston area, the displacement and the flow. Defaults: 1 in by 1 in at 1,500 rpm gives 0.785 in3/rev and 5.1 gpm; 25 mm by 25 mm gives 12.3 cm3/rev and 18.4 L/min.
+6. **Text alternative.** The results table and the aria-label of the drawing.
+
+## Interaction: gear, vane and piston pumps (Lesson 5.2)
+
+File: `docs/ch05-pumps/interactive/pump-types.html`.
+
+1. **Learning objective.** Describe how each pump type makes its chambers, and explain how a variable pump changes its flow.
+2. **What the student changes.** Pump type, shaft speed (600 to 2,600 rpm), displacement setting (0 to 100%; locked for the gear pump).
+3. **What the student sees.** A moving cross section: gears that carry oil around the outside, a rotor with sliding vanes in a ring, or pistons on a swashplate (0 to 18 degrees).
+4. **Prediction.** Swashplate at zero angle with the shaft turning: what is the flow? (None.)
+5. **Feedback.** The table gives the type, the setting, the displacement and the flow. All three pumps have a full displacement of 1.5 in3/rev (25 cm3/rev): 13.0 gpm (50 L/min) at 2,000 rpm.
+6. **Text alternative.** The results table, the status text and the caption for each type.
+
+## Interaction: pump flow, power and efficiency (Lesson 5.3)
+
+File: `docs/ch05-pumps/interactive/pump-performance.html`.
+
+1. **Learning objective.** Relate internal leakage to pressure, wear and oil temperature, and read the efficiencies of a pump.
+2. **What the student changes.** Shaft speed, outlet pressure (0 to 3,000 psi; 0 to 21 MPa), pump condition (new, worn, badly worn), hot oil.
+3. **What the student sees.** A flow against pressure chart with the theoretical and actual lines and the present point, and four power bars.
+4. **Prediction.** A worn pump at constant speed: what happens to the flow when the pressure rises? (It falls.)
+5. **Feedback.** The table gives theoretical and actual flow, volumetric efficiency, torque, shaft power, hydraulic power and overall efficiency. Default: 13.0 gpm theoretical, 12.1 gpm actual, 93.3%, 54.1 lb-ft, 20.6 hp in, 17.7 hp out, 85.8%.
+6. **Text alternative.** The results table and the aria-label of the drawing.
+
+## Open issues for the reviewers (Chapter 5)
+
+- **Symbol for displacement.** The book uses V_d. Change it if your lectures use another symbol.
+- **Teaching model in the Lesson 5.3 animation.** Leakage is proportional to pressure: 0.35, 1.0 and 2.2 gpm per 1,000 psi (0.2, 0.55 and 1.2 L/min per MPa) for new, worn and badly worn. Hot oil multiplies it by 1.8. Mechanical efficiency is a constant 92%. These values were chosen to show the trends. They are not pump data.
+- **Table 5.2-1.** The pressure ranges and efficiencies for gear, vane and piston pumps are typical textbook values. Confirm them against the textbook that you use.
+- **"About 90% or more".** Lesson 5.3 states this as the volumetric efficiency of a new pump at working pressure.
+- **Piston pump drawing.** The side view shows the inlet and outlet lines above and below the shaft. The real ports are in front of and behind the shaft in this view. The caption says so.
+- **Vane pump.** The animation shows a variable (unbalanced) vane pump. Balanced vane pumps with an oval ring are not covered.
+- **Not covered.** Bent-axis and radial piston pumps get one sentence each. Pump cavitation is in Lesson 3.3. Load sensing is deferred to Chapter 12.
+- **Dynamometer simulator.** The chapter placeholder listed it as a source. It is not used yet. The class-edition lab page for Chapter 5 is still a placeholder.
