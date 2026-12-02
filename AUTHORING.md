@@ -231,6 +231,7 @@ Before developing the full e-book, create **one sample lesson** using these inst
 - Write the tractor valve as "tractor DCV (SCV)".
 - Design problems start from the load and work backward (design from the end).
 - Notation matches the digital twin: 2D, y up, triangle ratios (dx/L, dy/L) for cylinder forces.
+- Fonts (changes the brief's Source Sans 3, approved by the instructor): Atkinson Hyperlegible for body text, Bitter for headings, both bundled in docs/vendor/fonts. Headings in the dark blue accent.
 - Table captions above tables. Figure captions below figures.
 - Simulations stay in their own repositories. Chapters link to them and describe only what they actually do.
 - Chapters contain one or more lessons (for example Lesson 6.2). Each lesson has its own page. Lesson structure in the template: practical question, What you will be able to do, How it works, See it work, Worked example (with an optional Deeper look), Check your understanding, On the farm, Key points, Practice questions. Answers sit in collapsible boxes.

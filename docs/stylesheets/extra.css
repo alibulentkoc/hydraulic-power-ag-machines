@@ -1,6 +1,15 @@
-/* Book design: Source Sans 3, about 18 px body, 1.55 line height,
+/* Book design: Atkinson Hyperlegible body, Bitter headings, about 18 px body, 1.55 line height,
    about 75 characters per line, charcoal text, restrained dark blue accent. */
+/* Bundled fonts (SIL Open Font License; see vendor/fonts). No Google Fonts request. */
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-style: normal; font-display: swap; src: url("../vendor/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-style: italic; font-display: swap; src: url("../vendor/fonts/atkinson-hyperlegible-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-style: normal; font-display: swap; src: url("../vendor/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-style: italic; font-display: swap; src: url("../vendor/fonts/atkinson-hyperlegible-latin-700-italic.woff2") format("woff2"); }
+@font-face { font-family: "Bitter"; font-weight: 600; font-style: normal; font-display: swap; src: url("../vendor/fonts/bitter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bitter"; font-weight: 700; font-style: normal; font-display: swap; src: url("../vendor/fonts/bitter-latin-700-normal.woff2") format("woff2"); }
+
 :root {
+  --md-text-font: "Atkinson Hyperlegible";
   --md-primary-fg-color: #1f4e79;
   --md-primary-fg-color--light: #2f6aa0;
   --md-primary-fg-color--dark: #163a5a;
@@ -29,11 +38,16 @@
   max-width: 75ch;
 }
 
-.md-typeset h1, .md-typeset h2, .md-typeset h3 {
-  font-weight: 600;
-  color: #24292f;
+body, input, .md-typeset {
+  font-family: "Atkinson Hyperlegible", Arial, sans-serif;
+}
+.md-typeset h1, .md-typeset h2, .md-typeset h3, .md-header__title {
+  font-family: "Bitter", Georgia, serif;
+  font-weight: 700;
   letter-spacing: 0;
 }
+.md-typeset h1, .md-typeset h2 { color: #1f4e79; }
+.md-typeset h3 { color: #24292f; font-weight: 600; }
 .md-typeset h1 { margin: 0 0 0.5em; }
 .md-typeset h2 { margin: 1.4em 0 0.5em; }
 .md-typeset h3 { margin: 1.2em 0 0.4em; }
