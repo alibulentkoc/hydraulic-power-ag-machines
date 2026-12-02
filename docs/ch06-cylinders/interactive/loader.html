@@ -55,71 +55,123 @@
   .lever button[aria-pressed=true] { background: var(--acc); color: #fff; }
 </style>
 <style>
-  h2.vh { font-family: "Bitter", Georgia, serif; font-size: 18px; color: #1f4e79; margin: 6px 0 2px; }
+  h2.vh { font-family: "Bitter", Georgia, serif; font-size: 18px; color: #1f4e79; margin: 0 0 4px; }
+</style>
+<style>
+  /* Layout that adapts to the screen. Narrow: everything in one column. Wide: loader, circuit and results side by side. */
+  body { max-width: 1700px; }
+  .top { display: flex; gap: 12px 24px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; }
+  .top .units { margin: 0; }
+  details.predict > summary { cursor: pointer; }
+  details.predict .radios { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+  details.predict .radios label { margin-right: 0; }
+  details.predict button { padding: 3px 12px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: stretch; margin-bottom: 12px; }
+  .bar fieldset { margin: 0; padding: 4px 10px 8px; }
+  .bar .grow { flex: 1 1 240px; }
+  .bar .row { display: flex; gap: 8px; align-items: center; }
+  .bar input[type=range] { flex: 1; accent-color: var(--acc); min-width: 80px; }
+  .bar input[type=number] { width: 84px; font: inherit; padding: 2px 4px; }
+  .bar > button { align-self: center; }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .stage section { min-width: 0; }
+  .stage .drawing { margin-bottom: 4px; }
+  .stage .drawing svg { max-width: none; }
+  .cap { font-size: 14px; color: var(--mut); margin: 0; }
+  .panel table { margin-top: 0; }
+  details.note > summary { cursor: pointer; }
+  @media (min-width: 701px) {
+    .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+    .stage .drawing svg { min-width: 0; }
+    .panel { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1180px) {
+    .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 290px; }
+    .panel { grid-column: auto; }
+    .standalone .stage .drawing svg { max-height: calc(100vh - 345px); min-height: 200px; }
+    .panel caption { font-size: 15px; }
+    .panel th, .panel td { display: block; border: 0; padding: 0 2px; }
+    .panel th { font-size: 13px; color: var(--mut); font-weight: 400; }
+    .panel td { font-size: 15px; font-weight: 700; padding-bottom: 3px; border-bottom: 1px solid var(--line); }
+    .panel .status { font-size: 14px; line-height: 1.35; padding: 6px 10px; margin-top: 8px; }
+    .panel details.note { font-size: 14px; margin-top: 6px; }
+  }
 </style>
 </head>
 <body>
-<h1>Front-end loader: raising the bucket</h1>
-<p class="muted">Simplified model of a tractor loader with two lift cylinders, one on each side of the tractor. Move the lever, change the engine speed and the load, and watch the cylinders.</p>
-<fieldset class="units"><legend>Units</legend>
-  <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
-</fieldset>
-<div class="predict" role="group" aria-labelledby="pq">
-  <p id="pq"><strong>Predict first.</strong> The operator raises the engine speed. What changes when the loader lifts the same load?</p>
-  <div class="radios">
+<div class="top">
+  <div>
+    <h1>Front-end loader: raising the bucket</h1>
+    <p class="muted">Simplified model of a tractor loader with two lift cylinders, one on each side of the tractor.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The operator raises the engine speed. What changes when the loader lifts the same load?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
     <label><input type="radio" name="pred" value="fast"> It lifts faster</label>
     <label><input type="radio" name="pred" value="heavy"> It can lift a heavier load</label>
     <label><input type="radio" name="pred" value="both"> Both</label>
+    <button type="button" id="checkPred">Check my prediction</button>
   </div>
-  <div class="buttons"><button type="button" id="checkPred">Check my prediction</button></div>
   <div class="feedback" id="predFb" aria-live="polite"></div>
-</div>
-<h2 class="vh">The loader (simplified drawing)</h2>
-<div class="drawing">
-<svg id="pic" viewBox="0 -70 820 426" role="img" aria-label="Side view of a tractor with a front-end loader. A lift cylinder between the tractor frame and the loader arm raises the arm and the bucket. The table under the controls gives the same information as text.">
-  <defs>
-    <linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f99a3"/><stop offset="0.3" stop-color="#f6f8fa"/><stop offset="0.65" stop-color="#c2cad2"/><stop offset="1" stop-color="#7b8792"/></linearGradient>
-  </defs>
-  <g id="sys"></g>
-</svg>
-</div>
-<h2 class="vh">The loader's lift circuit (ISO 1219 symbols)</h2>
-<p class="muted">The same system as a circuit diagram. The two lift cylinders, one on each side of the loader, are connected in parallel, so they share the oil. The valve boxes move when you move the lever.</p>
-<div class="drawing">
-<svg id="iso" viewBox="100 60 690 450" role="img" aria-label="Circuit diagram of the loader lift circuit with ISO 1219 symbols: reservoir, engine, pump, pressure gauge, relief valve, directional control valve, filter and two lift cylinders in parallel. The table under the controls gives the same information as text.">
-  <defs>
-    <marker id="ia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#24292f"/></marker>
-  </defs>
-  <g id="isog"></g>
-</svg>
-</div>
-<div class="grid">
-  <form onsubmit="return false">
-    <fieldset>
-      <legend>Loader lever</legend>
-      <div class="lever">
-        <button type="button" data-lever="raise" aria-pressed="false">Raise</button>
-        <button type="button" data-lever="hold" aria-pressed="true">Hold</button>
-        <button type="button" data-lever="lower" aria-pressed="false">Lower</button>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>Engine and load</legend>
-      <div class="ctl"><label for="Nn">Engine speed</label>
-        <div class="row"><input type="range" id="Nr" min="900" max="2400" step="100" aria-label="Engine speed slider"><input type="number" id="Nn" min="900" max="2400" step="100"><span class="unit">rpm</span></div></div>
-      <div class="ctl"><label for="Fn">Load in the bucket</label>
-        <div class="row"><input type="range" id="Fr" aria-label="Load slider"><input type="number" id="Fn"><span class="unit" id="Fu">lb</span></div></div>
-    </fieldset>
-    <div class="buttons"><button type="button" id="reset">Reset</button></div>
-  </form>
-  <div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Loader lever</legend>
+    <div class="lever">
+      <button type="button" data-lever="raise" aria-pressed="false">Raise</button>
+      <button type="button" data-lever="hold" aria-pressed="true">Hold</button>
+      <button type="button" data-lever="lower" aria-pressed="false">Lower</button>
+    </div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Engine speed</legend>
+    <div class="row"><input type="range" id="Nr" min="900" max="2400" step="100" aria-label="Engine speed slider"><input type="number" id="Nn" min="900" max="2400" step="100" aria-label="Engine speed"><span class="unit">rpm</span></div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Load in the bucket</legend>
+    <div class="row"><input type="range" id="Fr" aria-label="Load slider"><input type="number" id="Fn" aria-label="Load in the bucket"><span class="unit" id="Fu">lb</span></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The loader (simplified drawing)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="70 -70 640 396" role="img" aria-label="Side view of a tractor with a front-end loader. A lift cylinder between the tractor frame and the loader arm raises the arm and the bucket. The results table gives the same information as text.">
+      <defs>
+        <linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f99a3"/><stop offset="0.3" stop-color="#f6f8fa"/><stop offset="0.65" stop-color="#c2cad2"/><stop offset="1" stop-color="#7b8792"/></linearGradient>
+      </defs>
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Red = high-pressure oil. Blue = low-pressure oil. Gold = trapped oil. The faded arm and cylinder are on the far side of the tractor. Not to scale.</p>
+  </section>
+  <section>
+    <h2 class="vh">The lift circuit (ISO 1219 symbols)</h2>
+    <div class="drawing">
+    <svg id="iso" viewBox="84 60 706 430" role="img" aria-label="Circuit diagram of the loader lift circuit with ISO 1219 symbols: reservoir, engine, pump, pressure gauge, relief valve, directional control valve, filter and two lift cylinders in parallel. The results table gives the same information as text.">
+      <defs>
+        <marker id="ia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#24292f"/></marker>
+      </defs>
+      <g id="isog"></g>
+    </svg>
+    </div>
+    <p class="cap">The two lift cylinders are connected in parallel, so they share the oil. The valve boxes move with the lever. DCV = directional control valve. The three reservoir symbols are the same reservoir.</p>
+  </section>
+  <section class="panel">
     <table>
       <caption>What is happening</caption>
       <tbody id="out"></tbody>
     </table>
     <div class="status" id="status" aria-live="polite"></div>
-    <p class="note"><strong>Assumptions:</strong> <span id="sysTxt"></span>. The pump flow is in proportion to the engine speed. The weight of the loader arms and bucket, friction, leakage and line losses are ignored. The two cylinders share the load and the flow equally. The relief valve opens fully at its setting. This is a teaching model, not a specific loader.</p>
-  </div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span>. The pump flow is in proportion to the engine speed. The weight of the loader arms and bucket, friction, leakage and line losses are ignored. The two cylinders share the load and the flow equally. The relief valve opens fully at its setting. This is a teaching model, not a specific loader.</p>
+    </details>
+  </section>
 </div>
 <script src="../../javascripts/iso-symbols.js"></script>
 <script>
@@ -170,8 +222,9 @@
   var S = ' stroke="#24292f" stroke-width="1.5"';
   var FS = 15;
   function T(x, y, t, a, extra) { return '<text x="' + x + '" y="' + y + '" font-size="' + FS + '" text-anchor="' + (a || "start") + '"' + (extra || "") + '>' + t + '</text>'; }
+  function fit(id, vbW, vbH, base) { var e = $(id), k = Math.min((e.clientWidth || vbW) / vbW, (e.clientHeight || vbH) / vbH); return Math.round(Math.max(base, Math.min(24, 12.5 / k))); }
   function draw(s) {
-    FS = 15;
+    FS = fit("pic", 640, 396, 15);
     var th = s.th, C = ptC(th), E = { x: A.x + R * Math.cos(th), y: A.y - R * Math.sin(th) }, g = "";
     var HI = "#e06c66", LO = "#7fb0e0", TR = "#e3b341";
     var oil = s.mode === "hold" ? (st.F > 0 ? TR : LO) : (st.lever === "raise" ? (s.pPump > U.hi ? HI : LO) : LO);
@@ -206,18 +259,16 @@
     g += '<path d="M' + (bx - 6).toFixed(1) + ',' + (by - 26).toFixed(1) + ' l0,44 l78,0 l14,-10 l-70,0 l0,-34 z" fill="#57606a"' + S + '/>';
     if (st.F > 0) {
       g += '<circle cx="' + (bx + 44).toFixed(1) + '" cy="' + (by - 16).toFixed(1) + '" r="30" fill="#e8d8b0" stroke="#7a5c12" stroke-width="1.5"/>';
-      g += T((bx + 44).toFixed(1), (by - 20).toFixed(1), "Load", "middle", ' style="font-size:13px"') + T((bx + 44).toFixed(1), (by - 4).toFixed(1), fmt(st.F) + " " + U.F[4], "middle", ' style="font-size:13px"');
+      g += T((bx + 44).toFixed(1), (by - 20).toFixed(1), "Load", "middle", ' style="font-size:' + Math.min(FS, 15) + 'px"') + T((bx + 44).toFixed(1), (by - 3).toFixed(1), fmt(st.F) + " " + U.F[4], "middle", ' style="font-size:' + Math.min(FS, 14) + 'px"');
     }
     // labels
     // Labels sit where no moving part passes: readouts at the top left, the cylinder label beside the front wheel.
     var mx = B.x + (C.x - B.x) * 0.5 + 7, my = B.y + (C.y - B.y) * 0.5 + 6;
-    g += '<line x1="' + mx.toFixed(1) + '" y1="' + my.toFixed(1) + '" x2="418" y2="268" stroke="#ffffff" stroke-width="4"/><line x1="' + mx.toFixed(1) + '" y1="' + my.toFixed(1) + '" x2="418" y2="268" stroke="#24292f"/>';
-    g += T(420, 290, "Lift cylinders (2)");
-    g += T(20, -44, "Cylinder pressure: " + U.fp(s.mode === "hold" || s.mode === "down" ? s.pLoad : s.pPump).replace(/ \(.*/, ""), "start", ' font-weight="700" style="font-size:17px"');
-    g += T(20, -21, s.relief ? "Relief valve: OPEN" : "Relief valve: closed", "start", s.relief ? ' font-weight="700" fill="#b42318"' : "");
-    g += T(20, 2, "Rod out: " + Math.round(ext * 100) + "% of the stroke");
-    g += T(20, 328, "Red = high-pressure oil. Blue = low-pressure oil. Gold = trapped oil.", "start", ' fill="#57606a" style="font-size:14px"');
-    g += T(20, 347, "The faded arm and cylinder are on the far side of the tractor. Simplified drawing, not to scale.", "start", ' fill="#57606a" style="font-size:14px"');
+    g += '<line x1="' + mx.toFixed(1) + '" y1="' + my.toFixed(1) + '" x2="418" y2="303" stroke="#ffffff" stroke-width="4"/><line x1="' + mx.toFixed(1) + '" y1="' + my.toFixed(1) + '" x2="418" y2="303" stroke="#24292f"/>';
+    g += T(420, 318, "Lift cylinders (2)");
+    g += T(84, -46, "Cylinder pressure: " + U.fp(s.mode === "hold" || s.mode === "down" ? s.pLoad : s.pPump).replace(/ \(.*/, ""), "start", ' font-weight="700"');
+    g += T(84, -46 + 1.4 * FS, s.relief ? "Relief valve: OPEN" : "Relief valve: closed", "start", s.relief ? ' font-weight="700" fill="#b42318"' : "");
+    g += T(84, -46 + 2.8 * FS, "Rod out: " + Math.round(ext * 100) + "% of the stroke");
     $("sys").innerHTML = g;
   }
 
@@ -228,7 +279,7 @@
     return o;
   }
   function drawIso(s) {
-    FS = 13;
+    FS = fit("iso", 706, 430, 13);
     var HI = "#e06c66", LO = "#7fb0e0", TR = "#e3b341";
     var col = s.pPump > U.hi ? HI : LO, g = "", aCol, bCol, aFlow = 0, bFlow = 0;
     if (s.mode === "hold") { aCol = st.F > 0 ? TR : LO; bCol = LO; }
@@ -254,8 +305,7 @@
     var gp = s.mode === "hold" || s.mode === "down" ? 0 : s.pPump;
     g += T(282, 336, "Gauge: " + U.fp(gp).replace(/ \(.*/, ""), "start", ' font-weight="700"');
     g += T(420, 428, "Relief valve:") + T(420, 445, s.relief ? "OPEN" : "closed", "start", s.relief ? ' font-weight="700" fill="#b42318"' : "");
-    g += T(568, 430, "Filter") + T(600, 374, "Directional control valve (DCV)") + T(410, 80, "Lift cylinders (two, in parallel)", "middle");
-    g += T(280, 498, "The three reservoir symbols are the same reservoir.", "start", ' fill="#57606a"');
+    g += T(568, 430, "Filter") + T(600, 374, "DCV") + T(410, 80, "Lift cylinders (2, in parallel)", "middle");
     $("isog").innerHTML = g;
   }
 
@@ -320,6 +370,10 @@
   window.addEventListener("load", report); window.addEventListener("resize", report);
   document.addEventListener("click", function () { setTimeout(report, 50); });
   window.__loader = { set: function (v) { if (v.F !== undefined) setF(v.F); if (v.N !== undefined) setN(v.N); if (v.lever) setLever(v.lever); if (v.ext !== undefined) ext = v.ext; }, get: function () { var s = state(); s.ext = ext; s.stroke = stroke; s.ratio = ratio(s.th); return s; }, units: switchUnits };
+  if (window.parent === window) document.documentElement.classList.add("standalone");
+  if (window.parent === window && window.innerHeight < 860) $("predBox").removeAttribute("open");
+  window.addEventListener("resize", function () { lastKey = ""; });
+  $("predBox").addEventListener("toggle", function () { setTimeout(report, 50); });
   var saved = null; try { saved = localStorage.getItem("hpam-units"); } catch (e) {}
   setUnits(saved || "us", true); reset();
   requestAnimationFrame(tick);
