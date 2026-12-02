@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cylinder force and speed explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#24292f; --mut:#57606a; --line:#d0d7de; --acc:#1f4e79; --ok:#1a7f37; --bad:#b42318; --bg:#ffffff; --card:#f6f8fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; font: 17px/1.5 "Source Sans 3", Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  h1 { font-size: 20px; font-weight: 600; margin: 0 0 4px; }
+  p { margin: 0 0 10px; }
+  .muted { color: var(--mut); font-size: 15px; }
+  .grid { display: grid; grid-template-columns: minmax(230px, 320px) 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  .drawing { margin-bottom: 14px; }
+  fieldset { border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; margin: 0 0 12px; }
+  legend { font-weight: 600; padding: 0 4px; }
+  .ctl { margin-bottom: 10px; }
+  .ctl label { display: block; font-weight: 600; font-size: 15px; }
+  .ctl .row { display: flex; gap: 8px; align-items: center; }
+  .ctl input[type=range] { flex: 1; accent-color: var(--acc); }
+  .ctl input[type=number] { width: 90px; font: inherit; padding: 2px 4px; }
+  .unit { color: var(--mut); font-size: 15px; min-width: 30px; }
+  .radios label { font-weight: 400; display: inline-block; margin-right: 14px; }
+  button { font: inherit; font-weight: 600; padding: 6px 14px; border: 1px solid var(--acc); background: #fff; color: var(--acc); border-radius: 4px; cursor: pointer; }
+  button.primary { background: var(--acc); color: #fff; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+  .predict { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; margin-bottom: 14px; }
+  .feedback { margin-top: 8px; font-size: 16px; }
+  svg { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+  table { border-collapse: collapse; width: 100%; margin-top: 10px; font-size: 16px; }
+  caption { text-align: left; font-weight: 600; padding-bottom: 4px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; }
+  td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .status { margin-top: 10px; padding: 8px 10px; border-left: 5px solid var(--ok); background: #eef7f0; }
+  .status.stall { border-left-color: var(--bad); background: #fdf0ef; }
+  .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .note { font-size: 15px; color: var(--mut); margin-top: 12px; }
+</style>
+</head>
+<body>
+<h1>Cylinder force and speed explorer</h1>
+<p class="muted">Simplified model of one double-acting cylinder. Change one control at a time and watch the results.</p>
+
+<div class="predict" role="group" aria-labelledby="pq">
+  <p id="pq"><strong>Predict first.</strong> The pump flow stays the same. Does the cylinder move faster when it extends or when it retracts?</p>
+  <div class="radios">
+    <label><input type="radio" name="pred" value="ext"> Faster when it extends</label>
+    <label><input type="radio" name="pred" value="ret"> Faster when it retracts</label>
+    <label><input type="radio" name="pred" value="same"> Same speed</label>
+  </div>
+  <div class="buttons"><button type="button" id="checkPred">Check my prediction</button></div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</div>
+
+<div class="drawing">
+<svg id="pic" viewBox="0 0 640 220" role="img" aria-label="Cylinder drawing. The text table under the drawing gives the same information.">
+      <defs>
+        <pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#dbe7f3"/><line x1="0" y1="0" x2="0" y2="8" stroke="#1f4e79" stroke-width="2"/></pattern>
+        <pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#e6efe4"/><circle cx="4" cy="4" r="1.6" fill="#3d6b35"/></pattern>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#24292f"/></marker>
+      </defs>
+      <g id="cyl"></g>
+    </svg>
+</div>
+
+<div class="grid">
+  <form id="ctlForm" onsubmit="return false">
+    <fieldset>
+      <legend>Cylinder</legend>
+      <div class="ctl"><label for="Dn">Bore diameter, D</label>
+        <div class="row"><input type="range" id="Dr" min="1.5" max="5" step="0.25" aria-label="Bore diameter slider"><input type="number" id="Dn" min="1.5" max="5" step="0.25"><span class="unit">in</span></div></div>
+      <div class="ctl"><label for="dn">Rod diameter, d</label>
+        <div class="row"><input type="range" id="dr" min="0.75" max="3" step="0.25" aria-label="Rod diameter slider"><input type="number" id="dn" min="0.75" max="3" step="0.25"><span class="unit">in</span></div></div>
+      <div class="ctl"><label for="Ln">Stroke</label>
+        <div class="row"><input type="range" id="Lr" min="4" max="36" step="1" aria-label="Stroke slider"><input type="number" id="Ln" min="4" max="36" step="1"><span class="unit">in</span></div></div>
+    </fieldset>
+    <fieldset>
+      <legend>Oil supply and load</legend>
+      <div class="ctl"><label for="Qn">Pump flow, Q</label>
+        <div class="row"><input type="range" id="Qr" min="2" max="30" step="0.5" aria-label="Pump flow slider"><input type="number" id="Qn" min="2" max="30" step="0.5"><span class="unit">gpm</span></div></div>
+      <div class="ctl"><label for="Fn">Load, F (opposes the motion)</label>
+        <div class="row"><input type="range" id="Fr" min="0" max="20000" step="100" aria-label="Load slider"><input type="number" id="Fn" min="0" max="20000" step="100"><span class="unit">lb</span></div></div>
+      <div class="ctl"><label for="Pn">Relief valve setting</label>
+        <div class="row"><input type="range" id="Pr" min="500" max="3000" step="50" aria-label="Relief setting slider"><input type="number" id="Pn" min="500" max="3000" step="50"><span class="unit">psi</span></div></div>
+      <div class="ctl radios" role="radiogroup" aria-label="Direction">
+        <span style="font-weight:600;font-size:15px;display:block">Direction</span>
+        <label><input type="radio" name="dir" value="ext" checked> Extend</label>
+        <label><input type="radio" name="dir" value="ret"> Retract</label>
+      </div>
+    </fieldset>
+    <div class="buttons">
+      <button type="button" class="primary" id="play" aria-pressed="false">Play</button>
+      <button type="button" id="reset">Reset</button>
+    </div>
+    <p class="muted" id="clampMsg" aria-live="polite"></p>
+  </form>
+
+  <div class="pic">
+
+
+    <table>
+      <caption>Results</caption>
+      <tbody id="out"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <p class="note"><strong>Assumptions:</strong> no friction, no leakage, no pressure loss in hoses or valves, and no back pressure on the outlet side. The load opposes the motion in both directions and stays the same over the stroke. All pump flow goes to the cylinder unless the relief valve opens. Real cylinders are slower and give less force than these theoretical values.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var DEF = { D: 2.5, d: 1.5, L: 20, Q: 10, F: 6000, P: 2500, dir: "ext" };
+  var IN3_PER_GAL = 231;
+  var keys = ["D", "d", "L", "Q", "F", "P"];
+  var st = {};
+  var playing = false, pos = 0, last = null, hold = 0;
+
+  function $(id) { return document.getElementById(id); }
+  function fmt(x, n) { return x.toLocaleString("en-US", { minimumFractionDigits: n, maximumFractionDigits: n }); }
+
+  function setAll(v) {
+    keys.forEach(function (k) { st[k] = v[k]; $(k + "r").value = v[k]; $(k + "n").value = v[k]; });
+    st.dir = v.dir;
+    document.querySelectorAll("input[name=dir]").forEach(function (r) { r.checked = (r.value === v.dir); });
+  }
+
+  function clamp(k, x) {
+    var el = $(k + "n"), lo = +el.min, hi = +el.max;
+    if (isNaN(x)) x = st[k];
+    return Math.min(hi, Math.max(lo, x));
+  }
+
+  function calc() {
+    var Acap = Math.PI * st.D * st.D / 4;
+    var Arod = Math.PI * st.d * st.d / 4;
+    var Aring = Acap - Arod;
+    var A = st.dir === "ext" ? Acap : Aring;
+    var p = st.F / A;
+    var Fmax = st.P * A;
+    var q = st.Q * IN3_PER_GAL / 60;     // in^3/s
+    var v = q / A;                        // in/s
+    var t = st.L / v;                     // s
+    var stall = p > st.P;
+    return { Acap: Acap, Aring: Aring, A: A, p: p, Fmax: Fmax, q: q, v: v, t: t, stall: stall };
+  }
+
+  function draw(r) {
+    var x0 = 60, len = 380, y0 = 50, h = 110;
+    var dpx = Math.max(10, Math.min(h - 20, h * st.d / st.D));
+    var travel = len - 40;
+    var sp = st.dir === "ext" ? pos : 1 - pos;  // shown position: 0 = rod in, 1 = rod out
+    var px = x0 + 10 + sp * travel;           // piston left edge
+    var g = "";
+    g += '<rect x="' + (x0 - 16) + '" y="' + (y0 - 10) + '" width="16" height="' + (h + 20) + '" fill="#57606a"/>';
+    g += '<rect x="' + x0 + '" y="' + (y0 - 10) + '" width="' + len + '" height="10" fill="#8c959f"/>';
+    g += '<rect x="' + x0 + '" y="' + (y0 + h) + '" width="' + len + '" height="10" fill="#8c959f"/>';
+    g += '<rect x="' + (x0 + len) + '" y="' + (y0 - 10) + '" width="16" height="' + ((h - dpx) / 2 + 10) + '" fill="#57606a"/>';
+    g += '<rect x="' + (x0 + len) + '" y="' + (y0 + (h + dpx) / 2) + '" width="16" height="' + ((h - dpx) / 2 + 10) + '" fill="#57606a"/>';
+    // oil chambers
+    g += '<rect x="' + x0 + '" y="' + y0 + '" width="' + (px - x0) + '" height="' + h + '" fill="url(#hA)"/>';
+    var ry = y0 + (h - dpx) / 2;
+    g += '<rect x="' + (px + 12) + '" y="' + y0 + '" width="' + (x0 + len - px - 12) + '" height="' + (ry - y0) + '" fill="url(#hB)"/>';
+    g += '<rect x="' + (px + 12) + '" y="' + (ry + dpx) + '" width="' + (x0 + len - px - 12) + '" height="' + (ry - y0) + '" fill="url(#hB)"/>';
+    // piston and rod
+    g += '<rect x="' + px + '" y="' + y0 + '" width="12" height="' + h + '" fill="#24292f"/>';
+    g += '<rect x="' + (px + 12) + '" y="' + ry + '" width="' + (x0 + len + 120 - px) + '" height="' + dpx + '" fill="#c9d1d9" stroke="#57606a"/>';
+    // ports and flow labels
+    var inCap = st.dir === "ext";
+    g += '<rect x="' + (x0 + 14) + '" y="' + (y0 - 34) + '" width="14" height="24" fill="#57606a"/>';
+    g += '<rect x="' + (x0 + len - 30) + '" y="' + (y0 - 34) + '" width="14" height="24" fill="#57606a"/>';
+    g += '<text x="' + (x0 + 34) + '" y="' + (y0 - 18) + '" font-size="14">Cap end: ' + (inCap ? "oil IN" : "oil OUT") + '</text>';
+    g += '<text x="' + (x0 + len - 36) + '" y="' + (y0 - 18) + '" font-size="14" text-anchor="end">Rod end: ' + (inCap ? "oil OUT" : "oil IN") + '</text>';
+    // motion arrow
+    var ay = y0 + h + 34;
+    if (!r.stall) {
+      if (st.dir === "ext") g += '<line x1="250" y1="' + ay + '" x2="370" y2="' + ay + '" stroke="#24292f" stroke-width="2" marker-end="url(#ar)"/><text x="380" y="' + (ay + 5) + '" font-size="14">Rod extends</text>';
+      else g += '<line x1="370" y1="' + ay + '" x2="250" y2="' + ay + '" stroke="#24292f" stroke-width="2" marker-end="url(#ar)"/><text x="380" y="' + (ay + 5) + '" font-size="14">Rod retracts</text>';
+    } else {
+      g += '<text x="250" y="' + (ay + 5) + '" font-size="14" fill="#b42318" font-weight="600">STALLED: no motion</text>';
+    }
+    g += '<text x="' + (x0 + len + 30) + '" y="' + (y0 + h / 2 - dpx / 2 - 10) + '" font-size="14">Load ' + fmt(st.F, 0) + ' lb</text>';
+    g += '<text x="10" y="212" font-size="12" fill="#57606a">Simplified drawing, not to scale. Hatched = cap-end oil. Dotted = rod-end oil.</text>';
+    $("cyl").innerHTML = g;
+  }
+
+  function render() {
+    var r = calc();
+    var rows = [
+      ["Area the oil pushes on, A (" + (st.dir === "ext" ? "cap-end area" : "rod-end ring area") + ")", fmt(r.A, 3) + " in&sup2;"],
+      ["Pressure needed to move the load, p = F / A", fmt(r.p, 0) + " psi"],
+      ["Largest force at the relief setting, F = p x A", fmt(r.Fmax, 0) + " lb"],
+      ["Pump flow in in&sup3;/s, Q x 231 / 60", fmt(r.q, 2) + " in&sup3;/s"],
+      ["Rod speed, v = Q / A", r.stall ? "0 (stalled)" : fmt(r.v, 2) + " in/s"],
+      ["Time for the full stroke, t = stroke / v", r.stall ? "does not finish" : fmt(r.t, 2) + " s"]
+    ];
+    $("out").innerHTML = rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "</th><td class='num'>" + x[1] + "</td></tr>"; }).join("");
+    var s = $("status");
+    if (r.stall) {
+      s.className = "status stall";
+      s.textContent = "Stalls. The load needs " + fmt(r.p, 0) + " psi, but the relief valve opens at " + fmt(st.P, 0) + " psi. The pump flow goes back to tank through the relief valve, and the cylinder does not move.";
+    } else {
+      s.className = "status";
+      s.textContent = "Moves. Pressure rises to about " + fmt(r.p, 0) + " psi, which is below the relief setting of " + fmt(st.P, 0) + " psi. The rod " + (st.dir === "ext" ? "extends" : "retracts") + " at " + fmt(r.v, 2) + " in/s.";
+    }
+    draw(r);
+    return r;
+  }
+
+  function onInput(k, from) {
+    var x = clamp(k, parseFloat($(k + from).value));
+    st[k] = x;
+    $(k + "r").value = x;
+    $(k + "n").value = x;
+    // rod must be smaller than the bore
+    var msg = "";
+    if (st.d > st.D - 0.5) {
+      st.d = Math.max(0.75, st.D - 0.5);
+      $("dr").value = st.d; $("dn").value = st.d;
+      msg = "The rod must be at least 0.5 in smaller than the bore. Rod set to " + st.d + " in.";
+    }
+    $("clampMsg").textContent = msg;
+    pos = 0; hold = 0;
+    render();
+  }
+
+  keys.forEach(function (k) {
+    $(k + "r").addEventListener("input", function () { onInput(k, "r"); });
+    $(k + "n").addEventListener("change", function () { onInput(k, "n"); });
+  });
+  document.querySelectorAll("input[name=dir]").forEach(function (rb) {
+    rb.addEventListener("change", function () { st.dir = rb.value; pos = 0; hold = 0; render(); });
+  });
+
+  $("play").addEventListener("click", function () {
+    playing = !playing;
+    this.textContent = playing ? "Pause" : "Play";
+    this.setAttribute("aria-pressed", String(playing));
+    last = null;
+    if (playing) requestAnimationFrame(tick);
+  });
+  $("reset").addEventListener("click", function () {
+    setAll(DEF); pos = 0; hold = 0; $("clampMsg").textContent = "";
+    document.querySelectorAll("input[name=pred]").forEach(function (r) { r.checked = false; });
+    $("predFb").textContent = "";
+    render();
+  });
+
+  $("checkPred").addEventListener("click", function () {
+    var sel = document.querySelector("input[name=pred]:checked");
+    var fb = $("predFb");
+    if (!sel) { fb.textContent = "Choose one answer first."; return; }
+    var base = " Speed is v = Q / A. The flow Q is the same in both directions. On the rod side the rod takes up part of the piston face, so the area A is smaller. A smaller area needs less oil for each inch of travel, so the rod moves faster. Now try it: note the stroke time for Extend, then select Retract and compare.";
+    if (sel.value === "ret") fb.textContent = "Correct." + base;
+    else if (sel.value === "ext") fb.textContent = "Not quite. Extending uses the full piston area, which is the larger area." + base;
+    else fb.textContent = "Not quite. The flow is the same, but the area is not." + base;
+  });
+
+  function tick(ts) {
+    if (!playing) return;
+    if (last === null) last = ts;
+    var dt = (ts - last) / 1000; last = ts;
+    var r = calc();
+    if (!r.stall) {
+      if (hold > 0) { hold -= dt; if (hold <= 0) pos = 0; }
+      else {
+        pos += dt / r.t;
+        if (pos >= 1) { pos = 1; hold = 0.8; }
+      }
+    }
+    draw(r);
+    requestAnimationFrame(tick);
+  }
+
+  setAll(DEF);
+  render();
+  var lastH = 0;
+  function reportHeight() {
+    // Height of the content itself (not the frame), so the frame and content do not grow each other.
+    var h = Math.ceil(document.body.getBoundingClientRect().height);
+    if (window.parent !== window && Math.abs(h - lastH) > 2) {
+      lastH = h;
+      window.parent.postMessage({ type: "explorer-height", h: h }, "*");
+    }
+  }
+  window.addEventListener("load", reportHeight);
+  window.addEventListener("resize", reportHeight);
+  document.addEventListener("click", function () { setTimeout(reportHeight, 50); });
+  window.__explorer = { set: function (v) { setAll(Object.assign({}, DEF, v)); return render(); } };
+})();
+</script>
+</body>
+</html>
