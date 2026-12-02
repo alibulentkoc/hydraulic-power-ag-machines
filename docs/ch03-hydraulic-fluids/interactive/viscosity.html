@@ -119,9 +119,9 @@
     $("sys").innerHTML = g;
 
     var names = ["Too thin", "In the running range", "Thick: warm up at low load", "Too thick to load the pump"];
-    var msg = ["The oil is too thin. It leaks past the small clearances inside the pump, the valves and the cylinders, so functions get slow and weak under load. The oil film between moving parts is thin, so parts wear faster. Find why the oil is so hot, or use the grade in the manual.",
+    var msg = ["The oil is too thin. It leaks past the small clearances inside the pump, the valves and the cylinders, so the actuators get slow and weak under load. The oil film between moving parts is thin, so parts wear faster. Find why the oil is so hot, or use the grade in the manual.",
       "The oil is in the running range. It is thin enough to flow to the pump and through the lines, and thick enough to seal and lubricate.",
-      "The oil is thicker than the running range. The machine can start, but functions are slow and pressure losses are high. Warm up at low engine speed and low load until the oil is in the running range.",
+      "The oil is thicker than the running range. The machine can start, but the actuators are slow and pressure losses are high. Warm up at low engine speed and low load until the oil is in the running range.",
       "The oil is too thick to flow into the pump fast enough. The pump can be damaged by cavitation (Lesson 3.3). Do not load the hydraulics. Use the cold-weather oil or the warm-up procedure in the operator's manual."][z];
     var rows = [["Oil grade", "ISO VG " + st.vg + " (" + st.vg + " cSt at " + ft(40) + ")"], ["Oil temperature", ft(tc)], ["Viscosity", (n > NMAX ? "more than " + fmt(NMAX) : fnu(n)) + " cSt"], ["Condition", names[z]],
       ["Running range of this grade", ft(tempFor(st.vg, HI_RUN)) + " to " + ft(tempFor(st.vg, LO_RUN))], ["Too thick to load below", ft(tempFor(st.vg, HI_START))]];

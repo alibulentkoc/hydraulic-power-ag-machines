@@ -1,0 +1,246 @@
+# Lesson 4.1 Hoses, Tubes and Fittings
+
+<p class="lesson-path">Chapter 4. Conductors and Connectors | Lesson 4.1 of 2</p>
+
+**A practical question.** A hose on a loader bursts next to its fitting. The parts store has a hose of the same length with ends that screw on. Is that enough? What must match before the new hose is safe to use?
+
+## What you will be able to do
+
+After this lesson, you will be able to:
+
+- Explain where a machine uses tubes and where it uses hoses.
+- Name the three layers of a hose and read the data printed on it.
+- Describe the three ways that fittings seal.
+- Recognize the common faults in hose routing and the signs that a hose must be replaced.
+
+## Before you start
+
+This lesson uses these ideas:
+
+- The oil pushes on the wall of a hose with the full system pressure (Lesson 2.1).
+- A leak of oil under pressure can inject oil through the skin (Lesson 1.3).
+
+Two terms are needed. A **conductor** is a part that carries the oil: a tube, a hose or a pipe. A **connector** joins conductors to each other or to a component: a fitting or a quick coupler.
+
+## Tubes and hoses
+
+**Steel tubes** are rigid. A machine uses them for fixed runs, for example along a loader arm or a frame. A tube is strong, lasts for many years, loses little pressure and takes little space. It cannot follow a part that moves.
+
+**Hoses** are flexible. A machine uses them between parts that move against each other: from the frame to a cylinder that swings, across a hinge, or from a tractor to an implement. A hose also absorbs vibration. A hose wears out: it has a limited life.
+
+Many lines use both. A tube carries the oil along the arm, and a short hose makes the last connection to the cylinder.
+
+### How a hose is built
+
+<figure markdown>
+![A hose with its layers cut back in steps: an inner tube that holds the oil, wire reinforcement that carries the pressure, and a cover that protects the wire. A printed line on the cover gives the hose data.](assets/hose-layers.svg)
+<figcaption>Figure 4.1-1. The three layers of a hydraulic hose. Simplified drawing.</figcaption>
+</figure>
+
+- The **inner tube** is a rubber or plastic layer that holds the oil. It must suit the type of oil.
+- The **reinforcement** is one or more layers of steel wire, braided or wound in a spiral. It carries the pressure. More layers give a higher pressure rating and a stiffer hose.
+- The **cover** protects the wire from wear, weather and chemicals. When the cover is worn through, the wire rusts and the hose fails.
+
+### Reading a hose
+
+Every hose has a line of print along its length, called the **layline**. It gives the data that a replacement must match:
+
+- **Size.** The inside diameter of the hose.
+- **Working pressure.** The highest pressure for continuous use.
+- **Standard.** The specification that the hose is built to, which fixes its construction and performance.
+- **Date of manufacture.** Rubber ages, even on a shelf.
+
+=== "US customary"
+
+    Hose sizes are often given as a **dash size**: the inside diameter in sixteenths of an inch. A -8 hose ("dash 8") has an inside diameter of 8/16 in, which is 1/2 in. A -12 hose is 12/16 in, which is 3/4 in.
+
+    Dash sizes for steel tube use the same numbers but give the **outside** diameter. A -8 tube has an outside diameter of 1/2 in.
+
+=== "SI (metric)"
+
+    Hose sizes are given as a nominal inside diameter in millimeters, often written DN. Common sizes are DN 6, 10, 12, 16, 19 and 25. A DN 12 hose has an inside diameter of about 12.5 mm.
+
+    The same hose usually also carries a dash size: the inside diameter in sixteenths of an inch. DN 12 is -8, because 8/16 in is 12.7 mm. Steel tube is sized by its **outside** diameter in millimeters, for example 12 mm or 15 mm.
+
+This answers the practical question. Length and thread are not enough. The new hose must match the size, the working pressure, the fitting type and the oil. Lesson 4.2 shows how the size and the pressure rating are chosen.
+
+## How fittings seal
+
+A fitting must hold the hose or tube and seal against the full pressure. Three sealing methods are common. They look alike, and parts of different types can start to thread together, so identify the type before you order or tighten a fitting.
+
+<p class="table-caption">Table 4.1-1. Three ways that fittings seal.</p>
+
+| Sealing method | How it seals | What to know |
+| --- | --- | --- |
+| Tapered thread | The threads get tighter as they screw in and seal on each other | Needs thread sealant. Can leak after it is disturbed, and can crack a port if it is tightened too far. Common on older machines |
+| Metal seat | A cone on one part presses on a matching flare or seat on the other | Needs no sealant. A scratch on the seat causes a leak. More torque does not cure a damaged seat |
+| Soft seal (O-ring) | A rubber O-ring is pressed between two flat or shaped surfaces | The most leak-free method. The O-ring must be present, undamaged and of the correct material |
+
+The names and the thread forms of these fittings differ between regions and manufacturers. A machine can have several types. Use the parts book of the machine, a thread gauge or the help of a hose shop to identify a fitting.
+
+### Quick couplers
+
+A **quick coupler** joins and separates a line by hand, without tools. Each half has a valve that closes when the halves are apart, so little oil is lost. Tractors use quick couplers at the rear for implement hoses. Skid steer loaders use them for attachments, often of a flat-faced type that is easy to wipe clean.
+
+Three things go wrong with couplers:
+
+- **Dirt.** A coupler half that hangs in the dust carries dirt into the oil. Wipe both halves and use the dust caps.
+- **Trapped pressure.** If oil is trapped under pressure in the hose, the coupler does not go together. Release the pressure as the manual describes (Lesson 1.3).
+- **Restriction.** A coupler is a narrow place in the line. A coupler that is too small for the flow causes a large pressure loss and heat.
+
+## Routing a hose
+
+Most hoses fail early because of the way they are fitted, not because of the pressure.
+
+<p class="table-caption">Table 4.1-2. Rules for hose routing.</p>
+
+| Rule | Reason |
+| --- | --- |
+| Leave some slack | A hose can get up to about 4% shorter under pressure. A tight hose pulls on its fittings |
+| Do not twist | A twisted hose tries to untwist under pressure. This loosens fittings and breaks the wire |
+| Keep bends wide | Every hose has a smallest bend radius. A tighter bend overloads the wire and can kink the hose |
+| Start bends away from the fitting | The hose must leave the fitting straight for a short distance |
+| Do not let it rub | Rubbing wears the cover and opens the wire to rust |
+| Keep it away from heat | Heat from the exhaust hardens and cracks the rubber |
+| Check every position | Move the machine part through its full travel and look at the hose at each end |
+
+## See it work
+
+Five hoses run between a fixed fitting and a fitting on a part that moves. One is routed correctly.
+
+<iframe class="interactive" src="interactive/hose-routing.html" title="Hose routing: five hose installations. One is too short, one is correct, one is twisted, one bends too tightly at the fitting and one rubs on a metal edge. Select a hose to read what you see, why it matters and what to do"></iframe>
+
+[Open the animation in a new tab](interactive/hose-routing.html){target="_blank" rel="noopener"}
+
+**Try this:**
+
+1. Before you select a hose, look at all five. Decide which one is correct.
+2. For each of the other four, name the fault before you read the panel.
+3. Find the hose whose fault you can see only from the printed line.
+4. Find the fault that is the most common cause of hose failure.
+
+## Worked example: read a hose and allow for slack
+
+=== "US customary"
+
+    **Given:** the layline of a hose reads -10 and 3,000 psi. The distance between the two fittings, with the cylinder at its farthest position, is 30 in.
+
+    **Find:** (a) the inside diameter. (b) The slack to allow for the hose getting shorter under pressure.
+
+    **Step 1. Inside diameter.** The dash size is in sixteenths of an inch.
+
+    \[
+    \frac{10}{16}\ \text{in} = 0.625\ \text{in} = \frac{5}{8}\ \text{in}
+    \]
+
+    **Step 2. Slack.** Allow for 4% of the length.
+
+    \[
+    0.04 \times 30\ \text{in} = 1.2\ \text{in}
+    \]
+
+    **What the answer means:** the hose has a 5/8 in inside diameter and is rated for 3,000 psi in continuous use. It must be at least 1.2 in longer than the straight distance, and longer again for its bends and for the length of the fittings.
+
+=== "SI (metric)"
+
+    **Given:** the layline of a hose reads DN 16, -10 and 21 MPa (210 bar). The distance between the two fittings, with the cylinder at its farthest position, is 800 mm.
+
+    **Find:** (a) the inside diameter. (b) The slack to allow for the hose getting shorter under pressure.
+
+    **Step 1. Inside diameter.** DN 16 is a nominal 16 mm. The dash size confirms it:
+
+    \[
+    \frac{10}{16}\ \text{in} = 0.625\ \text{in} \times 25.4\ \frac{\text{mm}}{\text{in}} = 15.9\ \text{mm}
+    \]
+
+    **Step 2. Slack.** Allow for 4% of the length.
+
+    \[
+    0.04 \times 800\ \text{mm} = 32\ \text{mm}
+    \]
+
+    **What the answer means:** the hose has an inside diameter of about 16 mm and is rated for 21 MPa in continuous use. It must be at least 32 mm longer than the straight distance, and longer again for its bends and for the length of the fittings.
+
+**Assumptions:** the 4% is a common allowance. The hose manufacturer gives the value for each hose.
+
+## Check your understanding
+
+??? question "Check your understanding 1: Tube or hose?"
+    A line runs 6 ft (2 m) along a rigid loader arm and then joins a cylinder that swings as the arm moves. Where would you use a tube and where a hose?
+
+    **Answer:** a steel tube along the arm, and a hose for the last part to the cylinder. The tube is strong and long-lasting where nothing moves. The hose allows the cylinder to swing.
+
+??? question "Check your understanding 2: A leak at a metal-seat fitting"
+    A fitting with a metal seat leaks a little. A helper wants to tighten it as hard as possible. Why is this a poor idea?
+
+    **Answer:** a metal seat seals when two smooth surfaces meet. If it leaks at the correct torque, the seat is probably scratched, dirty or cracked. More torque can crack the flare or strip the thread and does not repair the seat. Release the pressure, take the fitting apart and inspect the seat.
+
+??? question "Check your understanding 3: The printed line"
+    The printed line on a fitted hose runs around the hose like the stripe on a barber's pole. What does this show?
+
+    **Answer:** the hose is twisted. Loosen one fitting, let the hose turn straight and tighten it again while you hold the hose.
+
+## On the farm
+
+**Inspect hoses before each season.** Look for a cracked or worn cover, wire that shows, blisters, kinks, a hose that has gone hard, oil at a fitting and a fitting that has moved on the hose. Replace a hose with any of these signs. A hose is not repaired.
+
+**Find leaks safely.** Do not run a hand along a hose to find a leak. A stream too thin to see can inject oil through the skin. Use a piece of cardboard, and wear eye protection (Lesson 1.3).
+
+**Implement hoses.** Hoses on implements are stored outdoors, dragged on the ground and bent over the drawbar. Hang the coupler ends in their holders with the dust caps on. Mark hose pairs with colored bands, so that each hose goes back to the correct coupler.
+
+**Buy the complete hose.** A hose shop cuts the hose and presses the fittings on with a machine that is set for that hose and fitting. Give the shop the old hose or its data: size, pressure, length, fitting types and the angle between the two ends.
+
+!!! warning "Safety: release the pressure first"
+    Before you loosen any fitting, lower all loads, stop the engine and release the pressure as the manual describes. A fitting that is loosened under pressure can spray oil or let a load fall.
+
+## Key points
+
+- Tubes are for fixed runs. Hoses are for connections that move.
+- A hose has an inner tube, wire reinforcement and a cover. Its printed line gives the size, the working pressure, the standard and the date.
+- A dash size is the diameter in sixteenths of an inch: the inside diameter for hose, the outside diameter for tube.
+- Fittings seal with tapered threads, a metal seat or an O-ring. Identify the type before you replace or tighten one.
+- Route hoses with slack, without twist, with wide bends and away from edges and heat.
+- Replace a damaged hose. Release the pressure before you loosen a fitting.
+
+## Practice questions
+
+??? question "Practice 1: Dash sizes"
+    What is the inside diameter of a -6 hose and of a -16 hose, in inches and in millimeters?
+
+    **Answer:** -6 is 6/16 in = 3/8 in = 9.5 mm. -16 is 16/16 in = 1 in = 25.4 mm.
+
+??? question "Practice 2: Match the replacement"
+    List four things that a replacement hose must match.
+
+    **Answer:** the inside diameter, the working pressure, the type of fittings and the length. It must also suit the type of oil and the temperature.
+
+??? question "Practice 3: Name the fault"
+    Name the routing fault in each case: (a) a hose is straight and tight when the cylinder is fully extended, (b) a hose makes a sharp bend right at the fitting, (c) the cover of a hose is worn through where it crosses a bracket.
+
+    **Answer:** (a) too short: no slack. (b) the bend is too tight and starts at the fitting. (c) rubbing.
+
+??? question "Practice 4: Slack"
+    === "US customary"
+
+        The straight distance between two fittings is 45 in. How much slack does a 4% allowance give?
+
+        **Answer:** \( 0.04 \times 45 = 1.8 \) in.
+
+    === "SI (metric)"
+
+        The straight distance between two fittings is 1,200 mm. How much slack does a 4% allowance give?
+
+        **Answer:** \( 0.04 \times 1{,}200 = 48 \) mm.
+
+??? question "Practice 5: The coupler does not connect"
+    An implement hose does not go into the tractor coupler, although it did last week. The implement has stood in the sun. What is the likely cause, and what do you do?
+
+    **Answer:** oil is trapped in the hose, and the heat has raised its pressure. Release the pressure with the procedure in the manual. Do not hit the coupler or loosen a fitting under pressure.
+
+??? question "Practice 6: Explain"
+    Explain why most hoses fail because of routing and not because of pressure.
+
+    **Answer:** a hose of the correct rating has a large margin above the system pressure. A twist, a tight bend, a pull on the fittings or rubbing damages the wire or the cover a little with each movement of the machine, until the weakened hose bursts at normal pressure.
+
+*[psi]: pounds per square inch
+*[MPa]: megapascals

@@ -1,51 +1,8 @@
-    # Chapter 4. Conductors and Connectors
+# Chapter 4. Conductors and Connectors
 
-    <!-- Sources to draw from (not shown on the site):
-     - Module 02 lesson 3
-     - Design Challenge Block 4 (hose check)
--->
-    <!-- Assumed from earlier chapters: list the terms, symbols and equations this chapter uses without defining them. -->
+Tubes, hoses and fittings carry the oil between the parts of a system. This chapter shows how they are built, how they seal, how to route a hose, and how to choose the size and the pressure rating of a line.
 
-    !!! note "Draft"
-        This chapter is a placeholder. Content comes next.
+This chapter has 2 lessons:
 
-    **A practical question.** One machine operation that this chapter explains.
-
-    ## What you will be able to do
-
-    - Objective 1
-    - Objective 2
-
-    ## How it works
-
-    One concept at a time, from familiar ideas to new ones. For each component: what it does, where it is on the machine, what it connects to, and what the operator sees when it works or fails. Safety where the hazard arises.
-
-    ## See it work
-
-    The diagram, animation or simulation, when it helps. Simplified drawings are labeled as simplified.
-
-    ## Worked example
-
-    Each variable and its units before the equation. Every step and unit conversion. What the answer means for the machine. Assumptions stated; theoretical vs actual values kept apart.
-
-    ??? info "Deeper look (optional)"
-        More engineering detail for students who want it.
-
-    ## Check your understanding
-
-    ??? question "Question"
-        Answer and the reasoning. Why the likely wrong answer is wrong.
-
-    ## On the farm
-
-    The idea applied to one agricultural machine.
-
-    ## Key points
-
-    - Point 1
-    - Point 2
-
-    ## Practice questions
-
-    ??? question "Practice 1"
-        Answer and the reasoning.
+1. [4.1 Hoses, Tubes and Fittings](01-hoses-tubes-and-fittings.md)
+2. [4.2 Sizing a Line: Velocity and Pressure Rating](02-sizing-a-line.md)

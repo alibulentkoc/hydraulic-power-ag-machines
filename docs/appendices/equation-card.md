@@ -20,9 +20,19 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | Equation | Meaning | Lesson |
 | --- | --- | --- |
 | \( \Delta V / V = \Delta p / \beta \) | Fraction by which oil compresses; \( \beta \) is the bulk modulus | 3.1 |
+| dynamic viscosity (cP) = kinematic viscosity (cSt) \( \times \) density (g/mL) | Change between the two kinds of viscosity | 3.2 |
+| \( \nu = 0.220\,t - 135 / t \) | Centistokes from Saybolt seconds \( t \), for \( t \) above 100 s | 3.2 |
 | absolute pressure = air pressure - vacuum | Pressure at a pump inlet from a vacuum gauge reading | 3.3 |
 
-<p class="table-caption">Table A-3. Unit facts for the equations.</p>
+<p class="table-caption">Table A-3. Equations from Chapter 4.</p>
+
+| Equation | Meaning | Lesson |
+| --- | --- | --- |
+| \( A = Q / v \) | Smallest inside area of a line for a flow and a largest oil speed | 4.2 |
+| \( d = \sqrt{4A / \pi} \) | Diameter from an area | 4.2 |
+| dash size / 16 = diameter in inches | Inside diameter of a hose, or outside diameter of a tube | 4.1 |
+
+<p class="table-caption">Table A-4. Unit facts for the equations.</p>
 
 | US customary | SI (metric) |
 | --- | --- |

@@ -145,3 +145,45 @@ File: `docs/ch03-hydraulic-fluids/interactive/pump-inlet.html`.
 - **Pump sounds.** The descriptions (steady whine for cavitation, uneven rattle for aeration) are common shop guidance. The lesson states that they are a guide, not a rule.
 - **Lesson 3.3 has no static figure.** The animation and Table 3.3-1 carry the comparison.
 - The Chapter 3 class-edition lab page is still a placeholder.
+
+## Viscosity Measurement Laboratory in Chapter 3
+
+- Lesson 3.2 now uses material from the Viscosity Measurement Laboratory site: the two kinds of viscosity (dynamic and kinematic, joined by density), the three instruments (falling ball, Saybolt, rotary), Saybolt Universal Seconds with the conversion to centistokes, and the rules that every value needs a temperature and that only values of the same kind can be compared.
+- The lesson links to the live simulator and gives five suggested steps for a reader with no equipment. The simulator is not copied into the book, so there is one source to maintain. A copy can be bundled for offline use if you want it.
+- The Chapter 3 class-edition lab page now points to the simulator, the student handout, the plain-language guide and the engineering reference.
+- The simulator and the handouts name Clemson University and the program. They do not name the course.
+- **Vocabulary.** Chapter 3 now says "functions of the oil", not "jobs". Machine motions in that chapter are called actuators or cylinders. The rule is in AUTHORING.md.
+
+# Review notes: Chapter 4 (Lessons 4.1 and 4.2)
+
+## Interaction: hose routing (Lesson 4.1)
+
+File: `docs/ch04-conductors-and-connectors/interactive/hose-routing.html`.
+
+1. **Learning purpose:** recognize a hose that is too short, twisted, bent too tightly or rubbing, and know the correction.
+2. **What appears:** five hoses between a fixed fitting and a moving fitting, each with its printed line, and a text panel with what you see, why it matters and what to do.
+3. **Student controls:** five hose buttons. The hoses can also be selected in the drawing.
+4. **Expected behavior:** the selected hose is highlighted and the panel changes. Hose B is the correct one.
+5. **Explanation:** text only.
+6. **Assumptions:** simplified drawings.
+
+## Interaction: size a hydraulic line (Lesson 4.2)
+
+File: `docs/ch04-conductors-and-connectors/interactive/line-sizing.html`.
+
+1. **Learning purpose:** the line size sets the oil speed; a smaller line loses much more pressure; pressure, return and inlet lines need different sizes for the same flow.
+2. **What appears:** a line with moving oil between two blocks, a circle for the inside diameter, a bar for the oil speed with the guideline, a bar for the pressure loss, a results table and a status line.
+3. **Student controls:** type of line, flow (2 to 30 gpm or 10 to 120 L/min), inside diameter (eight sizes), length (2 to 50 ft or 1 to 15 m), Units, Reset, a predict-first question.
+4. **Expected behavior:** 10 gpm in a 1/2 in hose 10 ft long gives 16.3 ft/s and about 12 psi; the 3/8 in hose gives 29 ft/s and about 70 psi (SI: 40 L/min in 12.5 mm over 3 m gives 5.43 m/s and 0.93 bar; 10 mm gives 8.5 m/s and 4.1 bar).
+5. **Explanation:** v = Q / A; pressure loss from the Darcy-Weisbach equation, with friction factor 64 / Re below Re 2,300 and the Blasius relation above it.
+6. **Assumptions:** straight smooth line, no fittings, oil at 32 cSt and 870 kg/m^3.
+
+## Open issues for the reviewers
+
+- **Speed guidelines.** 20 ft/s (6 m/s) pressure, 10 ft/s (3 m/s) return, 4 ft/s (1.2 m/s) inlet. These are commonly quoted limits. Confirm them against the hose supplier data that you use in class.
+- **Hose length change.** Lesson 4.1 uses "up to about 4% shorter under pressure" as a common allowance.
+- **Burst pressure.** Lesson 4.2 states that the burst pressure of most hydraulic hose is four times the working pressure.
+- **Fitting types.** Lesson 4.1 describes three sealing methods (tapered thread, metal seat, O-ring) and does not name thread standards. Add a table of the fitting types on your machines if you want one.
+- **Quick couplers.** Lesson 4.1 describes couplers in general and names no coupler standard.
+- **Standard sizes.** The SI size list (6.3, 10, 12.5, 16, 19, 25, 31.5, 38 mm) and the DN names are common values. Confirm them.
+- The Chapter 4 class-edition lab page is still a placeholder.

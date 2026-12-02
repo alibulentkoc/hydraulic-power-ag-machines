@@ -236,3 +236,5 @@ Before developing the full e-book, create **one sample lesson** using these inst
 - Table captions above tables. Figure captions below figures.
 - Simulations stay in their own repositories. Chapters link to them and describe only what they actually do.
 - Chapters contain one or more lessons (for example Lesson 6.2). Each lesson has its own page. Lesson structure in the template: practical question, What you will be able to do, How it works, See it work, Worked example (with an optional Deeper look), Check your understanding, On the farm, Key points, Practice questions. Answers sit in collapsible boxes.
+
+- **Vocabulary: the oil has functions.** Write "the functions of the oil", not "the jobs of the oil". In the same chapter, do not use "functions" for machine motions; write "actuators", "cylinders" or the name of the machine part.

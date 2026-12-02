@@ -68,7 +68,10 @@ nav:
       - "3.1 What the Oil Does": ch03-hydraulic-fluids/01-what-the-oil-does.md
       - "3.2 Viscosity and Temperature": ch03-hydraulic-fluids/02-viscosity-and-temperature.md
       - "3.3 Air in the Oil: Aeration and Cavitation": ch03-hydraulic-fluids/03-air-in-the-oil.md
-  - "4. Conductors and Connectors": ch04-conductors-and-connectors/index.md
+  - "4. Conductors and Connectors":
+      - ch04-conductors-and-connectors/index.md
+      - "4.1 Hoses, Tubes and Fittings": ch04-conductors-and-connectors/01-hoses-tubes-and-fittings.md
+      - "4.2 Sizing a Line: Velocity and Pressure Rating": ch04-conductors-and-connectors/02-sizing-a-line.md
   - "5. Pumps": ch05-pumps/index.md
   - "6. Cylinders":
       - ch06-cylinders/index.md

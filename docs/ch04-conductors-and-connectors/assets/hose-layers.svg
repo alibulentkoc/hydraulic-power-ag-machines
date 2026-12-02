@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 250" width="820" height="250" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#24292f">
+<title id="t">The three layers of a hydraulic hose</title>
+<desc id="d">A hose drawn with its layers cut back in steps. The inner tube is at the center. A wire reinforcement layer surrounds it. The cover is on the outside and carries a printed line with the hose data.</desc>
+<defs><pattern id="br" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#aeb6be"/><path d="M0,0 L10,10 M10,0 L0,10" stroke="#57606a" stroke-width="1.5"/></pattern></defs>
+<rect x="60" y="92" width="170" height="46" fill="#3a3f45" stroke="#24292f"/><ellipse cx="60" cy="115" rx="9" ry="23" fill="#7fb0e0" stroke="#24292f"/>
+<rect x="230" y="80" width="200" height="70" fill="url(#br)" stroke="#24292f"/>
+<rect x="430" y="68" width="340" height="94" rx="4" fill="#24292f"/>
+<text x="600" y="121" text-anchor="middle" fill="#f2c230" font-size="14" font-family="Arial, Helvetica, sans-serif">SIZE  -  WORKING PRESSURE  -  STANDARD  -  DATE</text>
+<line x1="145" y1="92" x2="145" y2="50" stroke="#57606a"/><text x="145" y="42" text-anchor="middle" font-weight="bold">Inner tube</text><text x="145" y="24" text-anchor="middle" font-size="13">holds the oil</text>
+<line x1="330" y1="80" x2="330" y2="50" stroke="#57606a"/><text x="330" y="42" text-anchor="middle" font-weight="bold">Reinforcement</text><text x="330" y="24" text-anchor="middle" font-size="13">wire layers carry the pressure</text>
+<line x1="600" y1="68" x2="600" y2="50" stroke="#57606a"/><text x="600" y="42" text-anchor="middle" font-weight="bold">Cover</text><text x="600" y="24" text-anchor="middle" font-size="13">protects the wire from wear and weather</text>
+<line x1="600" y1="162" x2="600" y2="188" stroke="#57606a"/><text x="600" y="204" text-anchor="middle">Printed line (layline) with the hose data</text>
+<line x1="60" y1="150" x2="60" y2="188" stroke="#57606a"/><text x="52" y="204">Oil passage: its diameter is the hose size</text>
+<text x="410" y="238" text-anchor="middle" font-size="13" fill="#57606a">Simplified drawing. The layers are cut back in steps to show them.</text>
+</svg>

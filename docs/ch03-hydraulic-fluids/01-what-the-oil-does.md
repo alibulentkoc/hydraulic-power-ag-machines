@@ -8,7 +8,7 @@
 
 After this lesson, you will be able to:
 
-- List the six jobs of hydraulic oil and explain why each one matters.
+- List the six functions of hydraulic oil and explain why each one matters.
 - Name the common types of hydraulic fluid on agricultural machines.
 - Explain why the oil named in the operator's manual must be used.
 - Recognize four oil problems from the appearance of a sample.
@@ -21,22 +21,22 @@ This lesson uses these ideas:
 - Power that does not reach the load becomes heat in the oil (Lesson 2.3).
 - Oil under pressure and hot oil are dangerous (Lesson 1.3).
 
-## Six jobs of the oil
+## Six functions of the oil
 
-The oil is a working part of the system, like the pump or a valve. It has six jobs at the same time.
+The oil is a working part of the system, like the pump or a valve. It has six functions at the same time.
 
 <figure markdown>
-![A center box named hydraulic oil joined to six boxes: carry power, lubricate, seal, carry heat away, carry dirt to the filter, protect from rust.](assets/jobs-of-the-oil.svg)
-<figcaption>Figure 3.1-1. The six jobs of hydraulic oil.</figcaption>
+![A center box named hydraulic oil joined to six boxes: carry power, lubricate, seal, carry heat away, carry dirt to the filter, protect from rust.](assets/functions-of-the-oil.svg)
+<figcaption>Figure 3.1-1. The six functions of hydraulic oil.</figcaption>
 </figure>
 
-<p class="table-caption">Table 3.1-1. The jobs of the oil and what happens when the oil cannot do them.</p>
+<p class="table-caption">Table 3.1-1. The functions of the oil and what happens when the oil cannot do them.</p>
 
-| Job | How the oil does it | What you may notice when it fails |
+| Function | How the oil does it | What you may notice when it fails |
 | --- | --- | --- |
 | Carry power | Oil compresses very little, so it passes pressure from the pump to the actuator at once | Spongy, slow or jerky motion when the oil contains air |
 | Lubricate | A thin film of oil keeps moving metal surfaces apart | Fast wear of the pump; metal specks in the oil |
-| Seal | Oil fills the very small gaps between a spool and its bore, or between pump parts | Functions get slow and weak when the oil is too thin; loads sink |
+| Seal | Oil fills the very small gaps between a spool and its bore, or between pump parts | The machine gets slow and weak when the oil is too thin; loads sink |
 | Carry heat away | Oil takes heat from the pump and the valves to the reservoir and the cooler | Oil that is too hot to touch; a burnt smell |
 | Carry dirt | The moving oil takes particles to the filter | A blocked filter; scratched parts |
 | Protect from rust | Chemicals in the oil coat the metal and keep water from it | Rust inside the reservoir; sticking valves |
@@ -45,7 +45,7 @@ Pumps, valves and motors have no separate lubrication system. The hydraulic oil 
 
 ### Additives
 
-A hydraulic oil is a base oil with chemicals mixed in. These chemicals are called **additives**. Each one helps with a job:
+A hydraulic oil is a base oil with chemicals mixed in. These chemicals are called **additives**. Each one helps with a function:
 
 - **Anti-wear additives** protect the pump when the oil film gets thin.
 - **Rust and oxidation inhibitors** protect the metal and slow the aging of the oil.
@@ -71,7 +71,7 @@ Some machines use engine oil or automatic transmission fluid in the hydraulic sy
 !!! warning "Use the fluid that the manual names"
     The manufacturer chooses the fluid for the pump, the seals, the brakes and the temperatures of that machine. A wrong fluid can make wet brakes chatter or slip, damage seals, or wear the pump. Do not mix fluid types. Fluids that are safe alone can form sludge or foam when they are mixed.
 
-This answers the practical question. The manual is right. "Oil is oil" ignores five of the six jobs.
+This answers the practical question. The manual is right. "Oil is oil" ignores five of the six functions.
 
 ## How much does oil compress?
 
@@ -163,7 +163,7 @@ A large bulk modulus means a stiff fluid. For hydraulic oil, \( \beta \) is abou
 ??? question "Check your understanding 2: Universal tractor fluid"
     Why can a plain anti-wear hydraulic oil be a poor choice for a tractor that has one oil supply for the transmission, the brakes and the hydraulics?
 
-    **Answer:** on that tractor the oil must also lubricate the gears and give the wet brakes and clutches the correct friction. A plain hydraulic oil is not made for those jobs. The brakes can chatter or slip, and the gears can wear.
+    **Answer:** on that tractor the oil must also lubricate the gears and give the wet brakes and clutches the correct friction. A plain hydraulic oil is not made for those functions. The brakes can chatter or slip, and the gears can wear.
 
 ??? question "Check your understanding 3: Milky oil"
     The oil in the sight glass looks milky. What does this show, and what are two possible sources?
@@ -172,7 +172,7 @@ A large bulk modulus means a stiff fluid. For hydraulic oil, \( \beta \) is abou
 
 ## On the farm
 
-**One oil, many jobs.** On many tractors the transmission housing is the hydraulic reservoir. The same oil goes through the gears, the wet brakes, the steering and the remote valves. Oil from the tractor also fills the cylinders and hoses of every implement that is connected to it. An implement that was last used on a tractor with a different or dirty fluid brings that fluid with it. Keep couplers clean and capped.
+**One oil, many functions.** On many tractors the transmission housing is the hydraulic reservoir. The same oil goes through the gears, the wet brakes, the steering and the remote valves. Oil from the tractor also fills the cylinders and hoses of every implement that is connected to it. An implement that was last used on a tractor with a different or dirty fluid brings that fluid with it. Keep couplers clean and capped.
 
 **Check the level the way the manual states.** The manual gives the position of the cylinders and the engine state for the level check, for example "all cylinders retracted, engine off." Extended cylinders hold oil that is missing from the reservoir, so the level reads low.
 
@@ -190,8 +190,8 @@ A large bulk modulus means a stiff fluid. For hydraulic oil, \( \beta \) is abou
 
 ## Practice questions
 
-??? question "Practice 1: Match the job"
-    Which job of the oil fails first in each case? (a) The oil is so hot and thin that the loader sinks. (b) The filter was removed and not replaced. (c) Water stands in the reservoir all winter.
+??? question "Practice 1: Match the function"
+    Which function of the oil fails first in each case? (a) The oil is so hot and thin that the loader sinks. (b) The filter was removed and not replaced. (c) Water stands in the reservoir all winter.
 
     **Answer:** (a) seal. (b) carry dirt: the particles stay in the oil. (c) protect from rust.
 
@@ -224,9 +224,9 @@ A large bulk modulus means a stiff fluid. For hydraulic oil, \( \beta \) is abou
     **Answer:** no. Lower the loader and put the machine in the state that the manual gives for the level check. The raised cylinders hold oil. If you fill to the mark with the loader raised, the reservoir can overflow when the loader comes down.
 
 ??? question "Practice 6: Explain"
-    Explain to the neighbor in the practical question why "oil is oil" is wrong. Use two jobs of the oil in your answer.
+    Explain to the neighbor in the practical question why "oil is oil" is wrong. Use two functions of the oil in your answer.
 
-    **Answer (example):** the oil is the only lubricant of the pump, so it needs the correct anti-wear additives and thickness. On a tractor the same oil runs the wet brakes, so it must give the correct friction. An oil that is good at one job can be poor at another.
+    **Answer (example):** the oil is the only lubricant of the pump, so it needs the correct anti-wear additives and thickness. On a tractor the same oil runs the wet brakes, so it must give the correct friction. An oil that is good at one function can be poor at another.
 
 *[psi]: pounds per square inch
 *[MPa]: megapascals

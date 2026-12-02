@@ -159,7 +159,7 @@ A vacuum gauge is fitted at the pump inlet. Vacuum gauges often read in inches o
 
 **Old inlet hoses.** An inlet hose can look good outside and be soft or loose inside. With the pump running, the inner layer can fold in and block the flow. The symptom is cavitation that comes and goes.
 
-**Bleed air after a repair.** After a hose or a cylinder has been replaced, the new part is full of air. Move the function slowly through its full stroke several times at low engine speed, then check the oil level again. Follow the manual: some systems have a bleeding procedure.
+**Bleed air after a repair.** After a hose or a cylinder has been replaced, the new part is full of air. Move the cylinder slowly through its full stroke several times at low engine speed, then check the oil level again. Follow the manual: some systems have a bleeding procedure.
 
 **After a pump failure.** A pump that has run with aeration or cavitation puts metal particles into the oil. Replacing the pump without finding the cause, cleaning the reservoir and changing the filters often destroys the new pump too.
 
@@ -196,7 +196,7 @@ A vacuum gauge is fitted at the pump inlet. Vacuum gauges often read in inches o
         **Answer:** (a) \( 101 - 27 = 74 \) kPa absolute. (b) No. The vacuum is higher than the pump allows, so the pump can cavitate.
 
 ??? question "Practice 3: Diagnose"
-    A sprayer pump for the hydraulic boom functions is noisy. The oil in the reservoir is foamy, and the boom cylinders move in jerks. Which problem is more likely, and what do you check first?
+    The hydraulic pump of a sprayer is noisy. The oil in the reservoir is foamy, and the boom cylinders move in jerks. Which problem is more likely, and what do you check first?
 
     **Answer:** aeration. Check the oil level first, then the inlet hose, its clamps and its fittings.
 

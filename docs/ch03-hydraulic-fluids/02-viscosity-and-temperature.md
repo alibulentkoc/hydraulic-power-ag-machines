@@ -8,7 +8,8 @@
 
 After this lesson, you will be able to:
 
-- Explain viscosity in plain words and give its unit.
+- Explain viscosity in plain words, and tell dynamic viscosity from kinematic viscosity.
+- Describe three ways to measure viscosity.
 - Describe what happens when the oil is too thick and when it is too thin.
 - Explain what an ISO viscosity grade means.
 - Read a chart of viscosity against temperature to judge if an oil suits a temperature range.
@@ -32,7 +33,22 @@ This lesson uses these ideas:
 
 **Viscosity** is the resistance of a fluid to flow. Honey has a high viscosity: it pours slowly. Water has a low viscosity: it pours fast. In everyday words, a high-viscosity oil is "thick" and a low-viscosity oil is "thin."
 
-The unit for oil viscosity is the centistoke (cSt). One centistoke is one square millimeter per second (mm²/s). Water at room temperature is about 1 cSt. Hydraulic oil at its working temperature is usually between about 15 and 50 cSt. The same unit is used in the US and in SI countries.
+### Two kinds of viscosity
+
+There are two viscosity numbers. They are not the same, and they have different units.
+
+- **Dynamic viscosity** tells how hard the liquid is to stir or to shear. Its common unit is the centipoise (cP). One centipoise is one millipascal-second (\( \text{mPa} \cdot \text{s} \)). Water at room temperature is about 1 cP.
+- **Kinematic viscosity** tells how fast the liquid flows under its own weight. Its unit is the centistoke (cSt). One centistoke is one square millimeter per second (mm²/s). Water at room temperature is about 1 cSt.
+
+Density connects the two:
+
+\[
+\text{dynamic viscosity (cP)} = \text{kinematic viscosity (cSt)} \times \text{density (g/mL)}
+\]
+
+Hydraulic oil has a density of about 0.87 g/mL, so for oil the number in cP is about 13% smaller than the number in cSt. For water, with a density of 1.00 g/mL, the two numbers are the same.
+
+Oil grades and pump data use **kinematic** viscosity in centistokes. This lesson uses centistokes from here on. Hydraulic oil at its working temperature is usually between about 15 and 50 cSt. The same units are used in the US and in SI countries. Check the unit each time you read a viscosity value: a value in cP and a value in cSt cannot be compared directly.
 
 ## Too thick and too thin
 
@@ -43,8 +59,8 @@ The oil must be thin enough to flow and thick enough to seal and lubricate. Both
 | Oil too thick (too cold, or the wrong grade) | Oil too thin (too hot, or the wrong grade) |
 | --- | --- |
 | The oil cannot fill the pump fast enough. The pump is noisy and can be damaged | The oil film between moving parts is too thin. Parts wear faster |
-| Functions are slow, because the oil loses much pressure in the lines and valves | Oil leaks through the small gaps inside the pump, the valves and the cylinders |
-| The engine uses more power to move the oil | Functions get slow and weak under load, and a held load sinks faster |
+| The actuators are slow, because the oil loses much pressure in the lines and valves | Oil leaks through the small gaps inside the pump, the valves and the cylinders |
+| The engine uses more power to move the oil | The actuators get slow and weak under load, and a held load sinks faster |
 | Filters can go into bypass, so the oil is not filtered | The leakage makes more heat, so the oil gets even thinner |
 
 <figure markdown>
@@ -56,7 +72,7 @@ The oil must be thin enough to flow and thick enough to seal and lubricate. Both
 
 The viscosity of oil is not one number. It falls quickly as the oil warms. An oil can be 20 or more times thicker at a cold start than at its working temperature.
 
-This answers the practical question. On the cold morning the oil is thick: the pump cannot fill easily, so it whines, and the functions are slow. On the hot afternoon the oil is thin: it leaks inside the pump and the valves, so the loader is weak and the load sinks.
+This answers the practical question. On the cold morning the oil is thick: the pump cannot fill easily, so it whines, and the loader is slow. On the hot afternoon the oil is thin: it leaks inside the pump and the valves, so the loader is weak and the load sinks.
 
 The **viscosity index** (VI) tells how much an oil changes with temperature. An oil with a higher viscosity index changes less. Oils for machines that work outdoors in all seasons usually have a high viscosity index.
 
@@ -65,6 +81,66 @@ The **viscosity index** (VI) tells how much an oil changes with temperature. An 
 Industrial hydraulic oils are sold by **ISO viscosity grade** (ISO VG). The grade number is the viscosity in centistokes at 40 °C (104 °F). ISO VG 46 oil is about 46 cSt at 40 °C. Common grades are ISO VG 32, 46 and 68. A higher number is a thicker oil at every temperature.
 
 Engine oils and many tractor fluids use SAE grades, such as SAE 10W-30. The two numbers describe the oil when cold and when hot. SAE numbers and ISO VG numbers are on different scales, so do not compare them directly. Use the grade that the operator's manual names for the temperatures where you work. Many manuals give a chart of grades against outdoor temperature.
+
+## How viscosity is measured
+
+No instrument reads viscosity directly. Each one measures a time or a force, and a formula changes that reading into a viscosity. Three instruments are common.
+
+<p class="table-caption">Table 3.2-2. Three ways to measure viscosity.</p>
+
+| Instrument | What you do | What it gives first |
+| --- | --- | --- |
+| Falling ball viscometer | Drop a steel ball through the liquid and time its fall between two marks. A slow fall means a thick liquid | Dynamic viscosity |
+| Saybolt viscometer | Let a fixed volume of liquid drain from a cup through a small hole and time it. A slow drain means a thick liquid | Kinematic viscosity |
+| Rotary viscometer | A motor turns a rotor in the liquid, and the instrument measures how hard it must push | Dynamic viscosity |
+
+The drain time of the Saybolt cup, in seconds, is itself used as a viscosity unit: **Saybolt Universal Seconds** (SUS, also written SSU). Older oil data and many US data sheets give viscosity in SUS. A higher number of seconds is a thicker oil.
+
+Each formula has conditions. Outside them, the instrument still gives a number, but the number is wrong. A falling ball that drops too fast, for example, gives a viscosity that is much too high. Two rules always apply:
+
+- **A viscosity value needs a temperature.** A value without one cannot be used.
+- **Compare values of the same kind.** Change both to kinematic or both to dynamic first, and make sure that they are for the same temperature.
+
+??? info "Deeper look (optional): from Saybolt seconds to centistokes"
+    For a drain time \( t \) in seconds, the kinematic viscosity \( \nu \) in centistokes is:
+
+    \[
+    \nu = 0.220\,t - \frac{135}{t} \quad \text{for } t \text{ above 100 s}
+    \]
+
+    \[
+    \nu = 0.226\,t - \frac{195}{t} \quad \text{for } t \text{ from 32 s to 100 s}
+    \]
+
+    Below 32 s the liquid is too thin for the method, and no formula applies.
+
+    **Example.** A warm engine oil drains in 275 s. Its density is 0.868 g/mL.
+
+    \[
+    \nu = 0.220 \times 275 - \frac{135}{275} = 60.5 - 0.5 = 60\ \text{cSt}
+    \]
+
+    \[
+    \text{dynamic viscosity} = 60\ \text{cSt} \times 0.868\ \frac{\text{g}}{\text{mL}} = 52\ \text{cP}
+    \]
+
+    For oils, a quick estimate is "a little less than 0.22 times the seconds."
+
+### Try the instruments
+
+The **Viscosity Measurement Laboratory** is a separate browser simulation of the three instruments. It needs no equipment.
+
+[Open the Viscosity Measurement Laboratory in a new tab](https://alibulentkoc.github.io/viscosity-measurement-lab/lab/viscosity-lab.html){target="_blank" rel="noopener"}
+
+Suggested steps:
+
+1. Open **Fluid Library**. Compare water, a hydraulic oil of ISO VG 46 and honey.
+2. Open **Unit Conversion**. Change 46 cSt to centipoise for an oil with a density of 0.875 g/mL. Check the result with the equation above.
+3. Open **Saybolt**. Select a hydraulic oil and watch the cup drain. Change the temperature and compare the drain times.
+4. Open **Falling Ball**. Change the size of the sphere and read the message about the validity of the result.
+5. Open **Temperature Effect** and compare its curve with the chart below.
+
+The laboratory was written for a bench exercise, so some of its pages ask for measured values. You can use the values that it suggests.
 
 ## See it work
 
@@ -140,7 +216,7 @@ A machine uses ISO VG 46 oil. The pump manufacturer gives these limits: 13 to 80
 
 ## On the farm
 
-**Warm up in cold weather.** Run the engine at low speed with no hydraulic load for some minutes. Then move the functions slowly through part of their stroke. The oil warms as it moves through the pump and the valves. Follow the warm-up procedure in the operator's manual.
+**Warm up in cold weather.** Run the engine at low speed with no hydraulic load for some minutes. Then move each cylinder slowly through part of its stroke. The oil warms as it moves through the pump and the valves. Follow the warm-up procedure in the operator's manual.
 
 **Watch the oil temperature in hot work.** Keep the oil cooler and the radiator screens clean. Chaff and dust on the cooler are a common cause of hot oil at harvest. An oil temperature warning means the oil is too thin to protect the pump: stop and find the cause.
 
@@ -148,8 +224,10 @@ A machine uses ISO VG 46 oil. The pump manufacturer gives these limits: 13 to 80
 
 ## Key points
 
-- Viscosity is the resistance of a fluid to flow. Its unit is the centistoke (cSt).
-- Oil that is too thick does not fill the pump and makes the functions slow.
+- Viscosity is the resistance of a fluid to flow. Oil grades use kinematic viscosity in centistokes (cSt).
+- Dynamic viscosity in cP is kinematic viscosity in cSt multiplied by the density in g/mL.
+- Viscosity is measured with a falling ball, a Saybolt cup or a rotary viscometer. Every value needs a temperature.
+- Oil that is too thick does not fill the pump and makes the actuators slow.
 - Oil that is too thin leaks inside the components and lubricates poorly.
 - Viscosity falls quickly as the oil warms. One oil can be thick in the morning and thin in the afternoon.
 - The ISO VG number is the viscosity in cSt at 40 °C (104 °F). A higher number is a thicker oil.
@@ -159,7 +237,7 @@ A machine uses ISO VG 46 oil. The pump manufacturer gives these limits: 13 to 80
 ## Practice questions
 
 ??? question "Practice 1: Thick or thin?"
-    State if each symptom points to oil that is too thick or too thin: (a) the pump whines at a cold start, (b) a raised load sinks faster when the oil is hot, (c) functions are slow for the first minutes of the day, (d) the pump wears out early on a machine that always runs hot.
+    State if each symptom points to oil that is too thick or too thin: (a) the pump whines at a cold start, (b) a raised load sinks faster when the oil is hot, (c) the cylinders are slow for the first minutes of the day, (d) the pump wears out early on a machine that always runs hot.
 
     **Answer:** (a) too thick, (b) too thin, (c) too thick, (d) too thin.
 
@@ -199,12 +277,24 @@ A machine uses ISO VG 46 oil. The pump manufacturer gives these limits: 13 to 80
 ??? question "Practice 5: The blocked cooler"
     At harvest, the hydraulic oil temperature warning of a combine comes on every afternoon. The oil level is correct. Name the first thing to check and explain why hot oil is a problem.
 
-    **Answer:** check that the oil cooler and its screens are clean. Hot oil is thin. It leaks inside the pump and the motors and gives a thin oil film, so parts wear faster and functions lose speed.
+    **Answer:** check that the oil cooler and its screens are clean. Hot oil is thin. It leaks inside the pump and the motors and gives a thin oil film, so parts wear faster and the actuators lose speed.
 
-??? question "Practice 6: Explain"
+??? question "Practice 6: Two kinds of viscosity"
+    A hydraulic oil is 46 cSt at 40 °C (104 °F). Its density is 0.875 g/mL. (a) What is its dynamic viscosity in cP? (b) A rotary viscometer reads 40 \( \text{mPa} \cdot \text{s} \) for the same oil at the same temperature. Does this agree?
+
+    **Answer:** (a) \( 46 \times 0.875 = 40.3 \) cP. (b) Yes. One \( \text{mPa} \cdot \text{s} \) is one cP, so the instrument reads 40 cP, which is the same within the precision of the reading.
+
+??? question "Practice 7: A value in Saybolt seconds"
+    An old data sheet gives the viscosity of an oil as 215 SUS at 100 °F. Is this oil closer to ISO VG 32, 46 or 68? Use the equation in the Deeper look, and note that 100 °F is close to 40 °C.
+
+    **Answer:** \( 0.220 \times 215 - 135 / 215 = 47.3 - 0.6 = 46.7 \) cSt. The oil is close to ISO VG 46.
+
+??? question "Practice 8: Explain"
     Explain why the answer "use a thinner oil" does not solve the cold-start problem of a machine that also does hard work in summer.
 
     **Answer:** a thinner oil is easier to pump when cold, but it is also thinner when hot. In hard summer work it can fall below the lowest viscosity that the pump needs. The correct answer is the grade in the manual for the season, a high viscosity index oil, or a warm-up procedure.
 
 *[cSt]: centistokes
+*[cP]: centipoise
+*[SUS]: Saybolt Universal Seconds
 *[VI]: viscosity index

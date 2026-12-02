@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Size a hydraulic line</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>
+  .bar .grow { flex: 1 1 170px; }
+  .bar input[type=range] { min-width: 50px; width: 50px; }
+  .bar input[type=number] { width: 70px; }
+  .bar .lever button { padding: 6px 10px; }
+  @media (min-width: 1000px) { .standalone .drawing svg { max-height: calc(100vh - 345px); } }
+</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>Size a hydraulic line</h1>
+    <p class="muted">Choose the type of line, the flow, the inside diameter and the length. Read the oil speed and the pressure loss.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> A pressure hose is replaced by the next smaller size. The flow is the same. What happens to the pressure loss in the hose?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="same"> It stays about the same</label>
+    <label><input type="radio" name="pred" value="little"> It rises a little</label>
+    <label><input type="radio" name="pred" value="lot"> It more than doubles</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Type of line</legend>
+    <div class="lever">
+      <button type="button" data-line="p" aria-pressed="true">Pressure</button>
+      <button type="button" data-line="r" aria-pressed="false">Return</button>
+      <button type="button" data-line="i" aria-pressed="false">Pump inlet</button>
+    </div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Flow</legend>
+    <div class="row"><input type="range" id="Qr" aria-label="Flow slider"><input type="number" id="Qn" aria-label="Flow"><span class="unit" id="Qu">gpm</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Inside diameter</legend>
+    <select id="size" aria-label="Inside diameter"></select>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Length</legend>
+    <div class="row"><input type="range" id="Lr" aria-label="Length slider"><input type="number" id="Ln" aria-label="Length"><span class="unit" id="Lu">ft</span></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The line (simplified drawing)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 820 330" role="img" aria-label="A hose between two blocks with moving oil, a circle that shows the inside diameter, a bar for the oil speed with a green recommended zone, and a bar for the pressure loss. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">The dashes move faster when the oil moves faster. The circle shows the inside diameter in proportion. A white arrow at the end of a bar means that the value is off the scale. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>What is happening</caption>
+      <tbody id="out"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p>A straight, smooth line with no fittings, bends or couplers. Oil at working temperature with a viscosity of 32 cSt and a density of 870 kg/m&#179; (54 lb/ft&#179;). Fittings, bends, quick couplers and cold oil add much more loss. The speed limits are common guidelines: follow the hose and machine manufacturer for a real machine.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var NU = 32e-6, RHO = 870;
+  var NAMES = { p: "pressure line", r: "return line", i: "pump inlet line" };
+  // US: gpm, in, ft, ft/s, psi, hp. SI: L/min, mm, m, m/s, bar, kW. Each system has its own round numbers.
+  var SYS = {
+    us: { Q: [2, 30, 1, 10, "gpm"], L: [2, 50, 1, 10, "ft"], sizes: [[0.25, "1/4 in (-4)"], [0.375, "3/8 in (-6)"], [0.5, "1/2 in (-8)"], [0.625, "5/8 in (-10)"], [0.75, "3/4 in (-12)"], [1, "1 in (-16)"], [1.25, "1-1/4 in (-20)"], [1.5, "1-1/2 in (-24)"]], size0: 2,
+          lim: { p: 20, r: 10, i: 4 }, pMax: 300,
+          q: function (x) { return x * 3.785e-3 / 60; }, d: function (x) { return x * 0.0254; }, len: function (x) { return x * 0.3048; }, px: function (d) { return d * 52; },
+          fv: function (v) { return (v / 0.3048).toFixed(1) + " ft/s"; }, vU: function (v) { return v / 0.3048; }, fp: function (p) { var x = p / 6895; return (x < 10 ? x.toFixed(1) : fmt(x)) + " psi"; }, pU: function (p) { return p / 6895; },
+          fw: function (w) { return (w / 745.7).toFixed(2) + " hp"; }, fq: function (x) { return x + " gpm"; }, fl: function (x) { return x + " ft"; }, flim: function (x) { return x + " ft/s"; },
+          fd: function (m) { return (m / 0.0254).toFixed(2) + " in"; } },
+    si: { Q: [10, 120, 5, 40, "L/min"], L: [1, 15, 0.5, 3, "m"], sizes: [[6.3, "6.3 mm"], [10, "10 mm"], [12.5, "12.5 mm"], [16, "16 mm"], [19, "19 mm"], [25, "25 mm"], [31.5, "31.5 mm"], [38, "38 mm"]], size0: 2,
+          lim: { p: 6, r: 3, i: 1.2 }, pMax: 20,
+          q: function (x) { return x / 60000; }, d: function (x) { return x / 1000; }, len: function (x) { return x; }, px: function (d) { return d * 2.05; },
+          fv: function (v) { return v.toFixed(2) + " m/s"; }, vU: function (v) { return v; }, fp: function (p) { var x = p / 1e5; return (x < 100 ? x.toFixed(2) : fmt(x)) + " bar"; }, pU: function (p) { return p / 1e5; },
+          fw: function (w) { return (w / 1000).toFixed(2) + " kW"; }, fq: function (x) { return x + " L/min"; }, fl: function (x) { return x + " m"; }, flim: function (x) { return x + " m/s"; },
+          fd: function (m) { return (m * 1000).toFixed(1) + " mm"; } }
+  };
+  var U = SYS.us, st = { Q: 0, L: 0, size: 2, line: "p" }, phase = 0, last = null, lastKey = "";
+  var S = ' stroke="#24292f" stroke-width="1.5"';
+  function calc() {
+    var Q = U.q(st.Q), d = U.d(U.sizes[st.size][0]), L = U.len(st.L), A = Math.PI * d * d / 4, v = Q / A, Re = v * d / NU;
+    var f = Re < 2300 ? 64 / Re : 0.316 / Math.pow(Re, 0.25), dp = f * (L / d) * RHO * v * v / 2, lim = U.lim[st.line];
+    var dNeed = Math.sqrt(4 * (Q / (lim * (U === SYS.us ? 0.3048 : 1))) / Math.PI), best = -1;
+    U.sizes.forEach(function (s, i) { if (best < 0 && U.d(s[0]) >= dNeed - 1e-9) best = i; });
+    return { v: v, vU: U.vU(v), lim: lim, over: U.vU(v) > lim + 1e-9, dp: dp, heat: dp * Q, Re: Re, dNeed: dNeed, best: best };
+  }
+  function bar(y, label, frac, limFrac, value, bad, limTxt) {
+    var x0 = 250, w = 440, g = T(x0 - 10, y + 16, label, "end");
+    g += '<rect x="' + x0 + '" y="' + y + '" width="' + w + '" height="22" fill="#f6f8fa" stroke="#d0d7de"/>';
+    if (limFrac) g += '<rect x="' + x0 + '" y="' + y + '" width="' + (w * limFrac).toFixed(1) + '" height="22" fill="#d5edd9"/><line x1="' + (x0 + w * limFrac).toFixed(1) + '" y1="' + (y - 5) + '" x2="' + (x0 + w * limFrac).toFixed(1) + '" y2="' + (y + 27) + '" stroke="#1a7f37" stroke-width="2.5"/>';
+    g += '<rect x="' + x0 + '" y="' + (y + 6) + '" width="' + (w * Math.min(1, frac)).toFixed(1) + '" height="10" fill="' + (bad ? "#b42318" : "#1f4e79") + '"/>';
+    if (frac > 1) g += '<path d="M' + (x0 + w - 12) + ',' + (y + 3) + ' l10,8 l-10,8 z" fill="#ffffff"/>';
+    g += T(x0 + w + 10, y + 16, value, "start", ' font-weight="700"' + (bad ? ' fill="#b42318"' : ""));
+    if (limTxt) g += T((x0 + w * limFrac).toFixed(1), y + 27 + H.FS, limTxt, "middle", ' fill="#14602b"');
+    return g;
+  }
+  function draw(c) {
+    var FS = H.fit("pic", 820, 330, 15, 17), g = "", dpx = Math.max(6, U.px(U.sizes[st.size][0])), w = Math.max(5, Math.min(26, dpx * 0.42));
+    var col = st.line === "p" ? "#e06c66" : "#7fb0e0";
+    var ends = st.line === "p" ? ["Pump", "Valve"] : st.line === "r" ? ["Valve", "Reservoir"] : ["Reservoir", "Pump"];
+    g += H.pipe([[168, 90], [640, 90]], col, 1, phase, w);
+    g += '<rect x="80" y="62" width="90" height="56" rx="5" fill="#eef1f4"' + S + '/>' + T(125, 96, ends[0], "middle", ' font-weight="700"');
+    g += '<rect x="638" y="62" width="110" height="56" rx="5" fill="#eef1f4"' + S + '/>' + T(693, 96, ends[1], "middle", ' font-weight="700"');
+    g += T(404, 60 - Math.max(0, w / 2 - 8), "A " + NAMES[st.line] + ", " + U.fl(st.L) + " long. Flow " + U.fq(st.Q) + ".", "middle");
+    // cross-section, drawn to scale
+    g += '<circle cx="404" cy="' + (126 + dpx / 2) + '" r="' + (dpx / 2 + 5).toFixed(1) + '" fill="#24292f"/><circle cx="404" cy="' + (126 + dpx / 2) + '" r="' + (dpx / 2).toFixed(1) + '" fill="' + col + '"/>';
+    g += T(404 + dpx / 2 + 16, 126 + dpx / 2 + 5, "Inside diameter " + U.sizes[st.size][1]);
+    g += bar(238, "Oil speed", c.vU / (2.5 * c.lim), 0.4, U.fv(c.v), c.over, "Limit " + U.flim(c.lim));
+    g += bar(292 + 0 * FS, "Pressure loss", U.pU(c.dp) / U.pMax, 0, U.fp(c.dp), false, "");
+    $("sys").innerHTML = g;
+  }
+  function describe(c) {
+    var msg, bad = c.over, bestTxt = c.best < 0 ? "larger than the sizes in this list" : U.sizes[c.best][1];
+    if (c.over) msg = "The oil is too fast for a " + NAMES[st.line] + ". " + (st.line === "i" ? "The loss in an inlet line comes out of the small pressure that fills the pump, so the pump can cavitate (Lesson 3.3). " : "Fast oil loses pressure and makes heat. ") + "Choose a larger inside diameter. The smallest suitable size in the list is " + bestTxt + ".";
+    else if (c.best >= 0 && st.size > c.best + 1) msg = "The oil speed is well below the limit. The line works, but it is larger, heavier and more expensive than it needs to be. The smallest suitable size in the list is " + bestTxt + ".";
+    else msg = "The oil speed is within the guideline for a " + NAMES[st.line] + ". " + (st.line === "i" ? "Inlet lines are large and short, because only air pressure pushes the oil to the pump." : st.line === "r" ? "Return lines are larger than pressure lines for the same flow, to keep the back pressure low." : "Pressure lines can be the smallest of the three, because a small loss matters least where the pressure is high.");
+    var rows = [["Oil speed", U.fv(c.v)], ["Guideline for a " + NAMES[st.line], "At most " + U.flim(c.lim)], ["Smallest diameter for this flow", U.fd(c.dNeed)],
+      ["Pressure loss in the line", U.fp(c.dp)], ["Power lost as heat", U.fw(c.heat)]];
+    $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+    var el = $("status"); el.className = "status" + (bad ? " stall" : ""); el.textContent = msg;
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.1, (ts - last) / 1000); last = ts;
+    var c = calc();
+    if (!H.still) phase += dt * Math.min(110, 10 + 12 * c.v);
+    draw(c);
+    var key = [st.Q, st.L, st.size, st.line, U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; describe(c); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  var setQ = H.slider("Q", function (x) { st.Q = x; }), setL = H.slider("L", function (x) { st.L = x; });
+  function setSize(i) { st.size = i; $("size").value = String(i); }
+  function setLine(v) { st.line = v; document.querySelectorAll("[data-line]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-line") === v)); }); }
+  document.querySelectorAll("[data-line]").forEach(function (b) { b.addEventListener("click", function () { setLine(b.getAttribute("data-line")); }); });
+  $("size").addEventListener("change", function () { st.size = +this.value; });
+  function reset() { setQ(U.Q[3]); setL(U.L[3]); setSize(U.size0); setLine("p"); H.clearPredict(); }
+  H.units(function (k) {
+    U = SYS[k]; setQ.range(U.Q); setL.range(U.L);
+    $("size").innerHTML = U.sizes.map(function (s, i) { return '<option value="' + i + '">' + s[1] + '</option>'; }).join("");
+    reset();
+  });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("lot", "Correct.", "Not quite. It more than doubles.",
+    "The same flow must pass through a smaller area, so the oil moves faster, and fast oil in a narrow hose rubs much harder on the wall. One size smaller often gives three to six times the loss. Try it: read the pressure loss, choose the next smaller size and read it again.");
+  window.__line = { get: calc, set: function (v) { if (v.Q !== undefined) setQ(v.Q); if (v.L !== undefined) setL(v.L); if (v.size !== undefined) setSize(v.size); if (v.line) setLine(v.line); } };
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
