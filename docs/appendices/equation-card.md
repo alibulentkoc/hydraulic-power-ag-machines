@@ -43,7 +43,20 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | \( P = T \times \omega \), with \( \omega = N \times 2\pi / 60 \) | Shaft power from torque and speed in rpm | 5.3 |
 | \( \eta_o = \eta_v \times \eta_m \) | Overall efficiency: hydraulic power out divided by shaft power in | 5.3 |
 
-<p class="table-caption">Table A-5. Unit facts for the equations.</p>
+<p class="table-caption">Table A-5. Equations from Chapter 6.</p>
+
+| Equation | Meaning | Lesson |
+| --- | --- | --- |
+| \( A_{cap} = \pi D^2 / 4 \) | Cap-end area of a cylinder with bore \( D \) | 6.2 |
+| \( A_{ring} = \pi D^2 / 4 - \pi d^2 / 4 \) | Rod-end area of a cylinder with rod diameter \( d \) | 6.2 |
+| \( F = p \times A \) | Force of a cylinder | 6.2 |
+| \( v = Q / A \) | Speed of a cylinder rod | 6.2 |
+| \( V = A \times \text{stroke} \) | Volume of oil that moves a cylinder through its stroke | 6.1 |
+| \( I = \pi d^4 / 64 \) | Area moment of inertia of a solid round rod | 6.3 |
+| \( F_\text{buckle} = \pi^2 \times E \times I / (K \times L)^2 \) | Buckling load of a rod; \( K \) is the mounting factor | 6.3 |
+| \( F_\text{allowable} = F_\text{buckle} / \text{safety factor} \) | Allowable push load on a rod | 6.3 |
+
+<p class="table-caption">Table A-6. Unit facts for the equations.</p>
 
 | US customary | SI (metric) |
 | --- | --- |

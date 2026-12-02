@@ -241,3 +241,35 @@ File: `docs/ch05-pumps/interactive/pump-performance.html`.
 - **Vane pump.** The animation shows a variable (unbalanced) vane pump. Balanced vane pumps with an oval ring are not covered.
 - **Not covered.** Bent-axis and radial piston pumps get one sentence each. Pump cavitation is in Lesson 3.3. Load sensing is deferred to Chapter 12.
 - **Dynamometer simulator.** The chapter placeholder listed it as a source. It is not used yet. The class-edition lab page for Chapter 5 is still a placeholder.
+
+## Interaction: cylinder types (Lesson 6.1)
+
+File: `docs/ch06-cylinders/interactive/cylinder-types.html`.
+
+1. **Learning objective.** Explain how single-acting, double-acting, telescopic and double-rod cylinders extend and retract.
+2. **What the student changes.** Cylinder type and the valve lever (Extend, Hold, Retract).
+3. **What the student sees.** A moving section view. Oil is red at high pressure, blue at low pressure and gold when trapped. Ports show the direction of flow.
+4. **Prediction.** What pushes the rod of a single-acting cylinder back in? (The weight of the load.)
+5. **Feedback.** A table states the ports and what extends and retracts each type. The status text explains the present lever position.
+6. **Text alternative.** The table, the status text and the aria-label of the drawing.
+
+## Interaction: will the rod buckle? (Lesson 6.3)
+
+File: `docs/ch06-cylinders/interactive/buckling.html`.
+
+1. **Learning objective.** Relate the buckling load to rod diameter, length and mounting, and compare a load with the allowable load.
+2. **What the student changes.** Rod diameter (1 to 3 in; 25 to 75 mm), extended length (20 to 120 in; 500 to 3,000 mm), push load, mounting (K = 1.0, 2.0, 0.7, 0.5).
+3. **What the student sees.** The cylinder between its mounts, bent when the load is above the buckling load, and three bars: buckling load, allowable load, load on the rod.
+4. **Prediction.** The length doubles: what happens to the buckling load? (One quarter.)
+5. **Feedback.** Table of K, effective length, buckling load, allowable load and the share used. Default: 1.5 in rod, 60 in, pinned: 20,440 lb and 6,810 lb. SI: 40 mm, 1,500 mm: 110.2 kN and 36.7 kN.
+6. **Text alternative.** The table, the status text and the aria-label of the drawing.
+
+## Open issues for the reviewers (Lessons 6.1 and 6.3)
+
+- **Safety factor 3.** Lesson 6.3 and the animation use a safety factor of 3 and state that manufacturers use about 2.5 to 4. Confirm the value that you use in class.
+- **Column length.** The lesson uses the pin-to-pin distance at full extension and treats the whole length as a solid rod. This is the simple, safe-side method. Your Cylinder Buckling Calculator may use another method. Its content was not available, so the lesson was not matched to it.
+- **Johnson equation.** The animation changes to the Johnson equation when the Euler stress is above half the yield strength, with a yield strength of 60,000 psi (400 MPa). The lesson mentions this only in the optional Deeper look.
+- **Cylinder naming.** Lesson 6.1 says farm cylinders are named by bore and stroke ("3 x 8"), and gives 80/40 x 200 as the SI form.
+- **Not covered in 6.1.** Cushions, rephasing cylinders (one sentence only) and the test that separates a piston seal leak from a valve leak.
+- **ISO symbols.** Figure 6.1-2 is simplified. Check the telescopic symbol against the standard that you teach.
+- The Chapter 6 class-edition lab page is still a placeholder.
