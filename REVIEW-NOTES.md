@@ -51,3 +51,49 @@ File: `docs/ch06-cylinders/interactive/loader.html`. Built and tested in a headl
 5. **Explanation:** moment balance about the arm pivot gives the cylinder force; p = F / (2 x A_cap); v = Q / (2 x A_cap).
 6. **Assumptions:** pump flow in proportion to engine speed; arm and bucket weight, friction and losses ignored; equal sharing between the two cylinders; relief valve opens fully at its setting. The geometry is a teaching model, not a specific loader. Confirm that the numbers look reasonable for the loaders your students know.
 - **Loader circuit diagram.** The loader animation now includes an animated circuit diagram with ISO symbols: two lift cylinders in parallel, DCV, relief valve, pump, engine, gauge and filter. It uses the same symbol file as Lesson 1.2 (`docs/javascripts/iso-symbols.js`), so a symbol correction applies to both. The real loader valve on a tractor has more sections and functions (tilt, float); this diagram shows the lift function only.
+
+# Review notes: Chapter 2 (Lessons 2.1 to 2.3)
+
+The three animations share one stylesheet and one script (`docs/stylesheets/interactive.css`, `docs/javascripts/interactive.js`). The layout adapts to the screen: drawing and results side by side on a laptop, one column on a narrow screen. Each was tested in a headless browser in both unit systems at four widths, and an automatic check found no label on top of a line, a symbol or another label.
+
+## Interaction: pressure in a closed container (Lesson 2.1)
+
+File: `docs/ch02-fluid-power-principles/interactive/pascal.html`.
+
+1. **Learning purpose:** pressure is force divided by area; pressure in confined oil at rest is the same everywhere and acts on every surface.
+2. **What appears:** a closed container of irregular shape, a piston with a force arrow, three gauges at different places, arrows on every wall, oil color from blue to red with pressure, a results table and a status line.
+3. **Student controls:** force (0 to 3,000 lb or 0 to 13 kN), piston diameter (1 to 4 in or 25 to 100 mm), Units, Reset, a predict-first question.
+4. **Expected behavior:** all three gauges show the same value. 1,000 lb on a 2 in piston gives 318 psi. A smaller piston gives a higher pressure.
+5. **Explanation:** A = pi d^2 / 4; p = F / A.
+6. **Assumptions:** oil at rest; weight of the oil and piston friction ignored; gauge pressure.
+
+## Interaction: bottle jack (Lesson 2.2)
+
+File: `docs/ch02-fluid-power-principles/interactive/bottle-jack.html`.
+
+1. **Learning purpose:** two pistons multiply force and divide distance; check valves let a pump refill and hold the load; trapped oil holds the load; the release valve lowers it.
+2. **What appears:** a section view with handle, pump plunger, suction and delivery check valves (green when open), ram, reservoir, release valve, oil colored by state, hand force and pressure readouts, a results table and a status line.
+3. **Student controls:** Pump once, Auto pump, release valve, load (0 to 8,000 lb or 0 to 40 kN), ram diameter (1 to 2.5 in or 25 to 65 mm), Units, Reset, a predict-first question.
+4. **Expected behavior:** defaults match the worked example: 2,264 psi, 44.4 lb hand force, 0.111 in for each stroke, 36 strokes (SI: 15.9 MPa, 180 N, 2.25 mm, 45 strokes). A load that needs more than the overload setting does not rise.
+5. **Explanation:** p = F / A_ram; F_plunger = p x A_plunger; F_hand = F_plunger / 10; rise = stroke x A_plunger / A_ram.
+6. **Assumptions:** no friction or leakage; ram weight ignored; fixed pivot for the handle; the overload valve is not drawn. Dimensions are teaching values, not a specific jack.
+
+## Interaction: flow, pressure and power (Lesson 2.3)
+
+File: `docs/ch02-fluid-power-principles/interactive/power.html`.
+
+1. **Learning purpose:** hydraulic power is pressure multiplied by flow; the engine supplies more than that; lost power becomes heat; the same flow is faster in a smaller hose; an open relief valve wastes all the power.
+2. **What appears:** engine, pump, gauge, hose with moving oil, relief valve, a box for the valve and actuator, four power bars, a results table and a status line.
+3. **Student controls:** flow (2 to 30 gpm or 10 to 120 L/min), pressure (0 to 3,000 psi or 0 to 21 MPa), hose inside diameter (five sizes), a checkbox for an actuator that has stopped, Units, Reset, a predict-first question.
+4. **Expected behavior:** defaults match the worked example: 14.6 hp hydraulic, 17.2 hp engine, 16.3 ft/s (SI: 11.7 kW, 13.7 kW, 5.4 m/s).
+5. **Explanation:** P = p x Q; P_engine = P / 0.85; v = Q / A.
+6. **Assumptions:** pump efficiency fixed at 85%; no line losses; average oil speed.
+
+## Open issues for the reviewers
+
+- **Oil speed guideline.** The power animation warns above 20 ft/s (6 m/s) in a pressure hose. This is a commonly quoted guideline. Confirm the value against the hose supplier data that Chapter 4 will use.
+- **Pump efficiency of 85%** is an example value.
+- **Bottle jack dimensions and the 10 to 1 handle** are teaching values. The existing bottle jack simulator and lab handout use other dimensions (40 mm ram, 350 mm handle). Decide if the class edition lab should use the same numbers as this lesson.
+- **Table 2.1-1** repeats the working pressure range from Lesson 1.3 (2,000 to 3,000 psi).
+- **Hydraulic brakes** are named in Lesson 2.2 as a second example of two pistons. No detail is given.
+- The Chapter 2 class-edition lab page (`lab.md`) is still a placeholder.

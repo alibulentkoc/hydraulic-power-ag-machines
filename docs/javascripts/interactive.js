@@ -1,0 +1,79 @@
+// Shared helpers for the stand-alone animation pages (Chapter 2 onward).
+// Units choice, sliders, the prediction box, drawing text size and the frame height report.
+window.HPAM = (function () {
+  "use strict";
+  var KEY = "hpam-units";
+  function $(id) { return document.getElementById(id); }
+  function fmt(x, d) { return (+x).toLocaleString("en-US", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  var still = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var api = { $: $, fmt: fmt, still: still, FS: 15 };
+
+  // Text in a drawing. The size follows api.FS, which fit() sets for the current drawing width.
+  api.T = function (x, y, t, anchor, extra) {
+    return '<text x="' + x + '" y="' + y + '" font-size="' + api.FS + '" text-anchor="' + (anchor || "start") + '"' + (extra || "") + '>' + t + '</text>';
+  };
+  // Keep drawing text near 12.5 px on the screen, between base and cap (in drawing units).
+  api.fit = function (id, vbW, vbH, base, cap) {
+    var e = $(id), k = Math.min((e.clientWidth || vbW) / vbW, (e.clientHeight || vbH) / vbH);
+    api.FS = Math.round(Math.max(base, Math.min(cap, 12.5 / k)));
+    return api.FS;
+  };
+  // A pipe with an outline, an oil color and moving dashes when flow is not zero.
+  api.pipe = function (pts, color, flow, phase, w) {
+    w = w || 8;
+    var d = "M" + pts.map(function (p) { return p[0] + "," + p[1]; }).join(" L");
+    var o = '<path d="' + d + '" stroke="#24292f" stroke-width="' + (w + 5) + '" fill="none" stroke-linejoin="round"/>';
+    o += '<path d="' + d + '" stroke="' + color + '" stroke-width="' + w + '" fill="none" stroke-linejoin="round"/>';
+    if (flow) o += '<path d="' + d + '" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-dasharray="7 7" stroke-dashoffset="' + (-flow * phase).toFixed(1) + '"/>';
+    return o;
+  };
+  // Slider with a number box: ids key+"r" and key+"n". Returns a setter. cb(value) runs after each change.
+  api.slider = function (key, cb) {
+    var r = $(key + "r"), n = $(key + "n"), cur = 0;
+    function set(x) { x = Math.min(+n.max, Math.max(+n.min, isNaN(x) ? cur : x)); cur = x; r.value = x; n.value = x; if (cb) cb(x); }
+    r.addEventListener("input", function () { set(parseFloat(r.value)); });
+    n.addEventListener("change", function () { set(parseFloat(n.value)); });
+    set.range = function (a) { [r, n].forEach(function (el) { el.min = a[0]; el.max = a[1]; el.step = a[2]; }); var u = $(key + "u"); if (u && a[4]) u.textContent = a[4]; };
+    return set;
+  };
+  // Units: buttons with data-units="us" or "si". apply(key) must load that unit system and reset the page.
+  api.units = function (apply) {
+    var cur = "us";
+    function use(k, keep) {
+      cur = k === "si" ? "si" : "us";
+      document.querySelectorAll("[data-units]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-units") === cur)); });
+      if (!keep) { try { localStorage.setItem(KEY, cur); } catch (e) {} }
+      apply(cur);
+    }
+    document.querySelectorAll("[data-units]").forEach(function (b) { b.addEventListener("click", function () { use(b.getAttribute("data-units")); }); });
+    window.addEventListener("storage", function (e) { if (e.key === KEY && e.newValue && e.newValue !== cur) use(e.newValue, true); });
+    var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+    use(saved || "us", true);
+    return use;
+  };
+  // Prediction box: radios named "pred", button #checkPred, feedback #predFb.
+  api.predict = function (correct, right, wrong, why) {
+    $("checkPred").addEventListener("click", function () {
+      var sel = document.querySelector("input[name=pred]:checked"), fb = $("predFb");
+      if (!sel) { fb.textContent = "Choose one answer first."; return; }
+      fb.textContent = (sel.value === correct ? right : wrong) + " " + why;
+    });
+  };
+  api.clearPredict = function () { document.querySelectorAll("input[name=pred]").forEach(function (r) { r.checked = false; }); $("predFb").textContent = ""; };
+  // Tell the lesson page how tall this frame is.
+  var lastH = 0;
+  api.report = function () {
+    var h = Math.ceil(document.body.getBoundingClientRect().height);
+    if (window.parent !== window && Math.abs(h - lastH) > 2) { lastH = h; window.parent.postMessage({ type: "explorer-height", h: h }, "*"); }
+  };
+  api.onResize = function () {};
+  window.addEventListener("load", api.report);
+  window.addEventListener("resize", function () { api.onResize(); api.report(); });
+  document.addEventListener("click", function () { setTimeout(api.report, 50); });
+  document.addEventListener("DOMContentLoaded", function () {
+    var alone = window.parent === window, box = $("predBox");
+    if (alone) document.documentElement.classList.add("standalone");
+    if (box) { if (alone && window.innerHeight < 860) box.removeAttribute("open"); box.addEventListener("toggle", function () { setTimeout(api.report, 50); }); }
+  });
+  return api;
+})();

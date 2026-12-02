@@ -13,7 +13,10 @@ nav:
       - "1.3 Working Safely Around Hydraulics": ch01-introduction-and-safety/03-working-safely.md
       - In the lab: ch01-introduction-and-safety/lab.md
   - "2. Fluid Power Principles and Pascal's Law":
-      - Chapter: ch02-fluid-power-principles/index.md
+      - ch02-fluid-power-principles/index.md
+      - "2.1 Pressure and Pascal's Law": ch02-fluid-power-principles/01-pressure-and-pascals-law.md
+      - "2.2 Force Multiplication: The Bottle Jack": ch02-fluid-power-principles/02-force-multiplication-bottle-jack.md
+      - "2.3 Flow, Pressure and Power": ch02-fluid-power-principles/03-flow-pressure-and-power.md
       - In the lab: ch02-fluid-power-principles/lab.md
   - "3. Hydraulic Fluids":
       - Chapter: ch03-hydraulic-fluids/index.md

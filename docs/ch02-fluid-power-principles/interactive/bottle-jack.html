@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bottle jack</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>A bottle jack: a small force lifts a large load</h1>
+    <p class="muted">Section view of a hand-operated jack. Pump the handle and follow the oil.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> You change to a ram with twice the diameter and lift the same load. What happens to the hand force?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="half"> It falls to one half</label>
+    <label><input type="radio" name="pred" value="quarter"> It falls to one quarter</label>
+    <label><input type="radio" name="pred" value="same"> It stays the same</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Handle and release valve</legend>
+    <div class="lever">
+      <button type="button" id="pump1">Pump once</button>
+      <button type="button" id="auto" aria-pressed="false">Auto pump</button>
+      <button type="button" id="rel" aria-pressed="false">Open release valve</button>
+    </div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Load on the ram</legend>
+    <div class="row"><input type="range" id="Fr" aria-label="Load slider"><input type="number" id="Fn" aria-label="Load on the ram"><span class="unit" id="Fu">lb</span></div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Ram diameter</legend>
+    <div class="row"><input type="range" id="Dr" aria-label="Ram diameter slider"><input type="number" id="Dn" aria-label="Ram diameter"><span class="unit" id="Du">in</span></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The jack (simplified section view)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 -34 840 506" role="img" aria-label="Section view of a bottle jack. A handle moves a small pump plunger. Two check valves let oil move from the reservoir to the pump chamber and then under the large ram, which lifts the load. A release valve lets the oil return to the reservoir. The results table gives the same information as text.">
+      <defs>
+        <pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#c9d1d9"/><line x1="0" y1="0" x2="0" y2="7" stroke="#8b949e" stroke-width="1.5"/></pattern>
+        <linearGradient id="rg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f99a3"/><stop offset="0.3" stop-color="#f6f8fa"/><stop offset="0.65" stop-color="#c2cad2"/><stop offset="1" stop-color="#7b8792"/></linearGradient>
+        <marker id="af" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b42318"/></marker>
+      </defs>
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Red = high pressure. Blue = low pressure. Gold = trapped oil that holds the load. Moving dashes = flow. Hatching = cut metal. Overload valve not drawn. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>What is happening</caption>
+      <tbody id="out"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> No friction and no leakage. The weight of the ram is ignored. A real jack needs a little more hand force and a few more strokes. This is a teaching model, not a specific jack.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var HI = "#e06c66", LO = "#7fb0e0", TR = "#e3b341", LEVER = 10;
+  // US: lb, in, psi. SI: N (load entered in kN), mm, MPa (= N/mm^2).
+  var SYS = {
+    us: { F: [0, 8000, 250, 4000, "lb"], D: [1, 2.5, 0.25, 1.5, "in"], fK: 1, dP: 0.5, sP: 1, lift: 4, liftTxt: "4 in", pOver: 6000,
+          txt: "The pump plunger has a 0.5 in diameter and a 1 in stroke. The handle is a 10 to 1 lever. The ram can rise 4 in. The overload valve opens at 6,000 psi.",
+          ff: function (f) { return f < 100 ? f.toFixed(1) + " lb" : fmt(f) + " lb"; }, fp: function (p) { return fmt(p) + " psi"; },
+          fl: function (x) { return x.toFixed(2) + " in"; }, fl3: function (x) { return x.toFixed(3) + " in"; } },
+    si: { F: [0, 40, 1, 20, "kN"], D: [25, 65, 5, 40, "mm"], fK: 1000, dP: 12, sP: 25, lift: 100, liftTxt: "100 mm", pOver: 40,
+          txt: "The pump plunger has a 12 mm diameter and a 25 mm stroke. The handle is a 10 to 1 lever. The ram can rise 100 mm. The overload valve opens at 40 MPa.",
+          ff: function (f) { return f < 1000 ? fmt(f) + " N" : (f / 1000).toFixed(2) + " kN"; }, fp: function (p) { return p.toFixed(1) + " MPa"; },
+          fl: function (x) { return x.toFixed(1) + " mm"; }, fl3: function (x) { return x.toFixed(2) + " mm"; } }
+  };
+  var U = SYS.us, st = { F: 0, D: 0 };
+  var u = 0, h = 0, dir = 0, auto = false, relOpen = false, strokes = 0, phase = 0, last = null, lastKey = "", lifted = false;
+  var S = ' stroke="#24292f" stroke-width="1"';
+  var XR = 230, XP = 520;
+
+  function calc() {
+    var Ar = Math.PI * st.D * st.D / 4, Ap = Math.PI * U.dP * U.dP / 4, F = st.F * U.fK, p = F / Ar;
+    var c = { Ar: Ar, Ap: Ap, F: F, p: p, over: p > U.pOver, rise: U.sP * Ap / Ar };
+    c.pWork = c.over ? U.pOver : p; c.Fpl = c.pWork * Ap; c.hand = c.Fpl / LEVER; c.n = U.lift / c.rise;
+    return c;
+  }
+  function mode(c) {
+    if (dir > 0) return "suction";
+    if (dir < 0) return relOpen ? "round" : c.over ? "over" : h >= 1 ? "top" : "deliver";
+    if (relOpen) return h > 0 && c.F > 0 ? "lowering" : "open";
+    return "hold";
+  }
+  function ball(x, y, open, seatLeft) {
+    var bx = seatLeft ? (open ? x + 5 : x - 5) : (open ? x - 5 : x + 5), sx = seatLeft ? x - 13 : x + 13, k = seatLeft ? 1 : -1;
+    return '<rect x="' + (x - 14) + '" y="' + (y - 9) + '" width="28" height="18" fill="#ffffff"' + S + '/>' +
+      '<path d="M' + sx + ',' + (y - 9) + ' l' + (6 * k) + ',5 M' + sx + ',' + (y + 9) + ' l' + (6 * k) + ',-5" stroke="#24292f" stroke-width="2.5"/>' +
+      '<circle cx="' + bx + '" cy="' + y + '" r="6" fill="' + (open ? "#1a7f37" : "#57606a") + '"' + S + '/>';
+  }
+
+  function draw(c, m) {
+    var FS = H.fit("pic", 840, 506, 15, 19), g = "";
+    var hr = (50 + 60 * (st.D - U.D[0]) / (U.D[1] - U.D[0])) / 2;
+    var yB = 334 - 110 * h, yT = yB - 180, yPb = 334 - 20 * u, yPt = yPb - 110;
+    var loaded = c.F > 0 && (h > 0 || m === "deliver" || m === "over");
+    var ramCol = m === "deliver" || m === "over" || m === "top" || m === "lowering" || (m === "round" && h > 0) ? (c.F > 0 ? HI : LO) : loaded ? TR : LO;
+    var pumpCol = dir < 0 && m !== "round" && c.F > 0 ? HI : LO;
+    var fS = m === "suction" ? 1 : 0, fD = m === "deliver" || m === "round" ? 1 : 0, fR = m === "lowering" || m === "round" ? 1 : 0;
+    // base block and passages
+    g += '<rect x="100" y="340" width="480" height="70" fill="url(#hx)"' + S + '/>';
+    g += H.pipe([[316, 336], [316, 358], [410, 358]], LO, fS, phase);                       // reservoir to suction check
+    g += H.pipe([[410, 358], [520, 358]], pumpCol, fS, phase);                             // suction check to pump port
+    g += H.pipe([[520, 336], [520, 382], [360, 382]], pumpCol, fD, phase);      // pump port to delivery check
+    g += H.pipe([[360, 382], [230, 382], [230, 336]], ramCol, fD && !relOpen ? 1 : 0, phase); // delivery check to ram chamber
+    g += H.pipe([[230, 382], [190, 382]], ramCol, fR, phase);                              // ram chamber to release valve
+    g += H.pipe([[190, 382], [150, 382], [150, 336]], LO, fR, phase);                      // release valve to reservoir
+    g += ball(410, 358, m === "suction", true) + ball(360, 382, m === "deliver" || m === "round", false);
+    // release valve: a screw that blocks the passage when closed
+    var ry = relOpen ? 14 : 0;
+    g += '<rect x="183" y="' + (373 + ry) + '" width="14" height="' + (52 - ry) + '" fill="#57606a"' + S + '/><rect x="176" y="425" width="28" height="10" rx="2" fill="#24292f"/>';
+    // reservoir shell and oil
+    var xl = XR - hr, xr = XR + hr, lvl = 228 + 80 * h;
+    g += '<rect x="138" y="213" width="' + (xl - 8 - 138) + '" height="127" fill="#ffffff"/><rect x="' + (xr + 8) + '" y="213" width="' + (322 - xr - 8) + '" height="127" fill="#ffffff"/>';
+    g += '<rect x="138" y="' + lvl.toFixed(1) + '" width="' + (xl - 8 - 138) + '" height="' + (340 - lvl).toFixed(1) + '" fill="' + LO + '"/><rect x="' + (xr + 8) + '" y="' + lvl.toFixed(1) + '" width="' + (322 - xr - 8) + '" height="' + (340 - lvl).toFixed(1) + '" fill="' + LO + '"/>';
+    g += '<rect x="130" y="205" width="8" height="135" fill="url(#hx)"' + S + '/><rect x="322" y="205" width="8" height="135" fill="url(#hx)"' + S + '/>';
+    g += '<rect x="130" y="205" width="' + (xl - 130) + '" height="8" fill="url(#hx)"' + S + '/><rect x="' + xr + '" y="205" width="' + (330 - xr) + '" height="8" fill="url(#hx)"' + S + '/>';
+    // ram cylinder, oil under the ram, ram and load
+    g += '<rect x="' + xl + '" y="' + yB.toFixed(1) + '" width="' + (2 * hr) + '" height="' + (340 - yB).toFixed(1) + '" fill="' + ramCol + '"/>';
+    g += '<rect x="' + (xl - 8) + '" y="186" width="8" height="154" fill="url(#hx)"' + S + '/><rect x="' + xr + '" y="186" width="8" height="154" fill="url(#hx)"' + S + '/>';
+    g += '<rect x="' + (xl + 1) + '" y="' + yT.toFixed(1) + '" width="' + (2 * hr - 2) + '" height="180" fill="url(#rg)"' + S + '/>';
+    g += '<rect x="' + (xl + 1) + '" y="' + (yB - 12).toFixed(1) + '" width="' + (2 * hr - 2) + '" height="5" fill="#24292f"/>';
+    g += '<rect x="' + (XR - 70) + '" y="' + (yT - 40).toFixed(1) + '" width="140" height="40" fill="#e8d9a8" stroke="#7a5c00" stroke-width="1.5"/>';
+    g += T(XR, (yT - 15).toFixed(1), "Load " + (U === SYS.us ? fmt(st.F) + " lb" : st.F + " kN"), "middle", ' style="font-size:' + Math.min(FS, 16) + 'px"');
+    // pump: barrel, oil, plunger
+    g += '<rect x="511" y="' + yPb.toFixed(1) + '" width="18" height="' + (340 - yPb).toFixed(1) + '" fill="' + pumpCol + '"/>';
+    g += '<rect x="503" y="230" width="8" height="110" fill="url(#hx)"' + S + '/><rect x="529" y="230" width="8" height="110" fill="url(#hx)"' + S + '/>';
+    g += '<rect x="512" y="' + yPt.toFixed(1) + '" width="16" height="110" fill="url(#rg)"' + S + '/>';
+    // handle: pivot post, lever through the plunger pin, grip
+    var y0 = 214, slope = (yPt - y0) / 30, yH = y0 + slope * 300;
+    g += '<rect x="486" y="' + y0 + '" width="8" height="126" fill="#8b949e"' + S + '/>';
+    g += '<line x1="490" y1="' + y0 + '" x2="790" y2="' + yH.toFixed(1) + '" stroke="#24292f" stroke-width="10" stroke-linecap="round"/><line x1="490" y1="' + y0 + '" x2="790" y2="' + yH.toFixed(1) + '" stroke="#aeb6be" stroke-width="7" stroke-linecap="round"/>';
+    g += '<line x1="724" y1="' + (y0 + slope * 234).toFixed(1) + '" x2="790" y2="' + yH.toFixed(1) + '" stroke="#24292f" stroke-width="12" stroke-linecap="round"/>';
+    g += '<circle cx="490" cy="' + y0 + '" r="5" fill="#ffffff"' + S + '/><circle cx="520" cy="' + yPt.toFixed(1) + '" r="4" fill="#ffffff"' + S + '/>';
+    var hand = dir < 0 ? (m === "round" ? 0 : c.hand) : 0;
+    if (dir < 0 && hand > 0) g += '<line x1="772" y1="' + (yH - 54).toFixed(1) + '" x2="772" y2="' + (yH - 12).toFixed(1) + '" stroke="#b42318" stroke-width="5" marker-end="url(#af)"/>';
+    // labels
+    g += T(832, -12, "Hand force on this stroke", "end") + T(832, -12 + 1.25 * FS, dir < 0 ? U.ff(hand) : dir > 0 ? "Almost none (upstroke)" : "Handle at rest", "end", ' font-weight="700"');
+    g += T(8, -12, "Pressure under the ram: " + U.fp(loaded ? (m === "over" ? U.pOver : c.p) : 0), "start", ' font-weight="700"');
+    g += '<line x1="124" y1="168" x2="' + (xl + 2) + '" y2="174" stroke="#57606a"/>' + T(120, 172, "Ram", "end");
+    g += '<line x1="124" y1="282" x2="140" y2="282" stroke="#57606a"/>' + T(120, 286, "Reservoir", "end");
+    g += T(546, 302, "Pump plunger") + T(832, 356, "Handle: 10 to 1 lever", "end");
+    g += '<line x1="410" y1="326" x2="410" y2="348" stroke="#57606a"/>' + T(410, 322 - 1.15 * FS, "Suction", "middle") + T(410, 322, "check valve", "middle");
+    g += '<line x1="360" y1="392" x2="360" y2="420" stroke="#57606a"/>' + T(360, 422 + FS, "Delivery check valve", "middle");
+    g += T(170, 422 + FS, "Release valve", "end") + T(170, 422 + 2.2 * FS, relOpen ? "OPEN" : "closed", "end", relOpen ? ' font-weight="700" fill="#b42318"' : "");
+    $("sys").innerHTML = g;
+  }
+
+  function describe(c, m) {
+    var msg, bad = false;
+    if (m === "suction") msg = "Upstroke. The plunger rises and makes room in the pump chamber. Oil from the reservoir pushes the suction check valve open and fills the chamber. The delivery check valve stays closed, so the load does not sink.";
+    else if (m === "deliver") msg = "Downstroke. The plunger pushes the oil. The suction check valve closes, the delivery check valve opens, and the oil goes under the ram. The ram rises by a small distance.";
+    else if (m === "over") { bad = true; msg = "Too heavy for this ram. The load needs " + U.fp(c.p) + ", but the overload valve opens at " + U.fp(U.pOver) + " and sends the oil back to the reservoir. The ram does not rise. Use a larger ram diameter or a smaller load."; }
+    else if (m === "top") { bad = true; msg = "The ram is at the end of its travel. More pumping does not lift the load higher. The oil returns to the reservoir."; }
+    else if (m === "round") msg = "The release valve is open, so the oil from the pump returns to the reservoir. The ram does not rise. Close the release valve to lift.";
+    else if (m === "lowering") msg = "Release valve open. The load pushes the oil from under the ram back to the reservoir, and the ram comes down. On a real jack, open this valve slowly.";
+    else if (m === "open") msg = c.F > 0 ? "Release valve open and the ram is fully down." : "Release valve open. With no load, nothing pushes the ram down. A real ram must be pushed down by hand.";
+    else msg = h > 0 && c.F > 0 ? "Hold. Both paths out of the lifting chamber are closed: the delivery check valve and the release valve. The trapped oil holds the load. No hand force is needed." : "Ready. Select Pump once or Auto pump.";
+    var rows = [["Pressure the load needs under the ram", U.fp(c.p)], ["Force on the pump plunger", U.ff(c.Fpl)],
+      ["Hand force on the handle (10 to 1 lever)", U.ff(c.hand)], ["Ram rise for each stroke", U.fl3(c.rise)],
+      ["Strokes for a full lift of " + U.liftTxt, String(Math.ceil(c.n - 1e-9))],
+      ["Strokes made and ram height", strokes + (strokes === 1 ? " stroke, " : " strokes, ") + U.fl(h * U.lift)]];
+    $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+    var el = $("status"); el.className = "status" + (bad ? " stall" : ""); el.textContent = msg;
+  }
+
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.1, (ts - last) / 1000); last = ts;
+    var c = calc(), sp = 1 / 0.45;
+    if (dir === 0 && auto) { dir = 1; }
+    if (dir > 0) { u += dt * sp; if (u >= 1) { u = 1; dir = -1; lifted = false; } }
+    else if (dir < 0) {
+      var du = Math.min(u, dt * sp); u -= du;
+      if (!relOpen && !c.over && h < 1) { h = Math.min(1, h + du * c.rise / U.lift); lifted = true; }
+      if (u <= 0) { u = 0; dir = 0; if (lifted) strokes += 1; if (auto && (h >= 1 || c.over) && !relOpen) setAuto(false); }
+    }
+    if (relOpen && h > 0 && c.F > 0) h = Math.max(0, h - dt * 0.45);
+    if (!H.still) phase += dt * 30;
+    var m = mode(c);
+    draw(c, m);
+    var key = m + "|" + st.F + "|" + st.D + "|" + strokes + "|" + Math.round(h * 200) + "|" + (U === SYS.us);
+    if (key !== lastKey) { lastKey = key; describe(c, m); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  function setAuto(v) { auto = v; $("auto").setAttribute("aria-pressed", String(v)); $("auto").textContent = v ? "Stop auto pump" : "Auto pump"; }
+  function setRel(v) { relOpen = v; $("rel").setAttribute("aria-pressed", String(v)); $("rel").textContent = v ? "Close release valve" : "Open release valve"; }
+  $("pump1").addEventListener("click", function () { if (dir === 0) dir = 1; });
+  $("auto").addEventListener("click", function () { setAuto(!auto); });
+  $("rel").addEventListener("click", function () { setRel(!relOpen); });
+  var setF = H.slider("F", function (x) { st.F = x; }), setD = H.slider("D", function (x) { st.D = x; });
+  function reset() { setF(U.F[3]); setD(U.D[3]); u = 0; h = 0; dir = 0; strokes = 0; setAuto(false); setRel(false); H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; setF.range(U.F); setD.range(U.D); $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("quarter", "Correct.", "Not quite. The hand force falls to one quarter.",
+    "Twice the diameter gives four times the area. The same load then needs one quarter of the pressure, so the plunger and the hand push with one quarter of the force. The cost: each stroke lifts the ram one quarter as far, so you need four times as many strokes. Try it with two ram diameters.");
+  window.__jack = { get: function () { var c = calc(); c.h = h; c.u = u; c.strokes = strokes; c.mode = mode(c); return c; }, set: function (v) { if (v.F !== undefined) setF(v.F); if (v.D !== undefined) setD(v.D); if (v.h !== undefined) h = v.h; if (v.rel !== undefined) setRel(v.rel); if (v.auto !== undefined) setAuto(v.auto); } };
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
