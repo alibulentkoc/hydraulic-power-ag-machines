@@ -12,6 +12,8 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | \( F_2 = F_1 \times A_2 / A_1 \) | Force of the large piston when two pistons are joined by oil | 2.2 |
 | \( s_2 = s_1 \times A_1 / A_2 \) | Travel of the large piston | 2.2 |
 | \( v = Q / A \) | Speed of a piston, or of the oil in a hose, from the flow | 2.3 |
+| \( A_1 \times v_1 = A_2 \times v_2 \) | Continuity: the flow is the same in every section of a line | 2.3 |
+| \( v_2 = v_1 \times (d_1 / d_2)^2 \) | Oil speed after a change of inside diameter | 2.3 |
 | \( P = p \times Q \) | Hydraulic power from pressure and flow | 2.3 |
 | \( P_\text{engine} = P_\text{hydraulic} / \text{efficiency} \) | Power that the pump needs from the engine | 2.3 |
 

@@ -10,6 +10,7 @@ After this lesson, you will be able to:
 
 - Explain flow as the volume of oil that passes in each unit of time, and use its common units.
 - Explain why flow sets speed and pressure sets force.
+- Use the continuity equation to compare the oil speed in two sections of a line.
 - Calculate the speed of the oil in a hose from the flow and the hose size.
 - Calculate hydraulic power from pressure and flow, and the engine power that the pump needs.
 - Explain where the power goes when a relief valve is open.
@@ -66,6 +67,73 @@ The same equation gives the speed of the oil inside a hose. Here \( A \) is the 
 </figure>
 
 Oil speed matters. Fast oil rubs harder on the hose wall. It loses more pressure and makes more heat. Chapter 4 shows how to choose a hose size.
+
+### The continuity equation
+
+Follow the oil through a line that changes size. Oil compresses very little, and none of it leaves the line. So the volume that passes one point in each second must also pass every other point in that second. The flow is the same in every section of the line:
+
+\[
+Q = A_1 \times v_1 = A_2 \times v_2
+\]
+
+Here \( A_1 \) and \( v_1 \) are the area and the speed in the first section, and \( A_2 \) and \( v_2 \) are the area and the speed in the second section. This is the **continuity equation**.
+
+**Why the oil speeds up.** Think of the oil that passes a point in one second as a block. Its volume is the same in both sections. The volume of a block is its area multiplied by its length. In the narrow section the area is smaller, so the block must be longer. A longer block that passes in the same second moves faster.
+
+**The area depends on the diameter squared.** The inside of a hose is a circle:
+
+\[
+A = \frac{\pi \times d^2}{4}
+\]
+
+Solve the continuity equation for the second speed and put in the two areas:
+
+\[
+v_2 = v_1 \times \frac{A_1}{A_2} = v_1 \times \left( \frac{d_1}{d_2} \right)^2
+\]
+
+Half the diameter gives one quarter of the area and four times the speed. One third of the diameter gives nine times the speed.
+
+=== "US customary"
+
+    A flow of 10 gpm (38.5 in³/s) passes from a hose of 1 in into a hose of 1/2 in.
+
+    \[
+    A_1 = \frac{\pi \times (1\ \text{in})^2}{4} = 0.785\ \text{in}^2 \qquad v_1 = \frac{38.5\ \text{in}^3/\text{s}}{0.785\ \text{in}^2} = 49\ \frac{\text{in}}{\text{s}} = 4.1\ \frac{\text{ft}}{\text{s}}
+    \]
+
+    \[
+    A_2 = \frac{\pi \times (0.5\ \text{in})^2}{4} = 0.196\ \text{in}^2 \qquad v_2 = \frac{38.5\ \text{in}^3/\text{s}}{0.196\ \text{in}^2} = 196\ \frac{\text{in}}{\text{s}} = 16.3\ \frac{\text{ft}}{\text{s}}
+    \]
+
+    The second hose has one quarter of the area, and the oil moves four times as fast. Check: \( 0.785 \times 49 = 38.5 \) in³/s and \( 0.196 \times 196 = 38.5 \) in³/s. The flow is the same.
+
+=== "SI (metric)"
+
+    A flow of 40 L/min (666,667 mm³/s) passes from a hose of 25 mm into a hose of 12.5 mm.
+
+    \[
+    A_1 = \frac{\pi \times (25\ \text{mm})^2}{4} = 490.9\ \text{mm}^2 \qquad v_1 = \frac{666{,}667\ \text{mm}^3/\text{s}}{490.9\ \text{mm}^2} = 1{,}358\ \frac{\text{mm}}{\text{s}} = 1.36\ \frac{\text{m}}{\text{s}}
+    \]
+
+    \[
+    A_2 = \frac{\pi \times (12.5\ \text{mm})^2}{4} = 122.7\ \text{mm}^2 \qquad v_2 = \frac{666{,}667\ \text{mm}^3/\text{s}}{122.7\ \text{mm}^2} = 5{,}433\ \frac{\text{mm}}{\text{s}} = 5.43\ \frac{\text{m}}{\text{s}}
+    \]
+
+    The second hose has one quarter of the area, and the oil moves four times as fast. Check: \( 490.9 \times 1{,}358 \) and \( 122.7 \times 5{,}433 \) both give about 666,700 mm³/s. The flow is the same.
+
+**Try it.** Change the diameter of each section and the flow. The striped blocks hold equal volumes of oil. The area and the speed of each section are calculated under the drawing.
+
+<iframe class="interactive" src="interactive/continuity.html" title="The same flow in two pipe sizes: sliders for the left diameter, the right diameter and the flow, a drawing of a line with two sections and moving blocks of oil, the area and speed calculation for each section, and tiles that state the two areas and the two speeds"></iframe>
+
+[Open the animation in a new tab](interactive/continuity.html){target="_blank" rel="noopener"}
+
+1. Answer the prediction question at the top.
+2. Read the two areas and the two speeds. Multiply each area by its speed.
+3. Make the right diameter equal to the left diameter. Compare the speeds.
+4. Make the right diameter half of the left diameter, then one third.
+5. Double the flow. Find what happens to both speeds.
+6. Make the right section larger than the left section. Read what happens to the oil.
 
 <p class="table-caption">Table 2.3-1. What flow and pressure do.</p>
 
@@ -270,7 +338,8 @@ A pump supplies an implement through a hose.
 
 - Flow is the volume of oil in each unit of time. It comes from the pump.
 - Flow sets speed: \( v = Q / A \). Pressure sets force: \( F = p \times A \).
-- The same flow moves faster in a smaller hose.
+- Continuity: the flow is the same in every section of a line, \( A_1 \times v_1 = A_2 \times v_2 \). The same flow moves faster in a smaller hose.
+- The area depends on the diameter squared. Half the diameter gives four times the speed.
 - Hydraulic power is pressure multiplied by flow: \( P = p \times Q \). Use consistent units, then change to hp or kW.
 - The engine must supply the hydraulic power divided by the pump efficiency.
 - Power that does not reach the load becomes heat. An open relief valve changes all of its power into heat.
@@ -389,6 +458,19 @@ The oil falls from high pressure to low pressure and does no work.
     Explain the answer to the practical question at the start of this lesson in two or three sentences.
 
     **Answer:** both tractors have the same relief setting, so their cylinders give the same largest force. The faster tractor has more pump flow, and speed is flow divided by area. It also uses more engine power during the lift, because power is pressure multiplied by flow.
+
+??? question "Practice 7: Continuity"
+    === "US customary"
+
+        Oil moves at 5 ft/s in a hose with an inside diameter of 3/4 in. The hose is joined to a fitting with an inside diameter of 3/8 in. (a) How fast is the oil in the fitting? (b) What is the flow in gpm?
+
+        **Answer:** (a) the diameter ratio is 2, so the speed is \( 5 \times 2^2 = 20 \) ft/s. (b) \( A_1 = \pi \times 0.75^2 / 4 = 0.442 \) in². \( Q = 0.442 \times 60 = 26.5 \) in³/s, with 5 ft/s = 60 in/s. \( 26.5 \times 60 / 231 = 6.9 \) gpm.
+
+    === "SI (metric)"
+
+        Oil moves at 1.5 m/s in a hose with an inside diameter of 20 mm. The hose is joined to a fitting with an inside diameter of 10 mm. (a) How fast is the oil in the fitting? (b) What is the flow in L/min?
+
+        **Answer:** (a) the diameter ratio is 2, so the speed is \( 1.5 \times 2^2 = 6 \) m/s. (b) \( A_1 = \pi \times 20^2 / 4 = 314.2 \) mm². \( Q = 314.2 \times 1{,}500 = 471{,}200 \) mm³/s. \( 471{,}200 \times 60 / 1{,}000{,}000 = 28.3 \) L/min.
 
 ## Challenge problem
 
