@@ -113,9 +113,10 @@
     g += '<rect x="150" y="170" width="410" height="210" rx="6" fill="#A5AEB7"' + E + '/><rect x="157" y="177" width="396" height="196" fill="#ffffff"/><rect x="157" y="216" width="396" height="157" fill="' + oc + '"/>';
     g += '<rect x="224" y="176" width="12" height="150" fill="' + cooled + '" stroke="#24292f" stroke-width="1.5"/><rect x="494" y="176" width="12" height="130" fill="' + oc + '" stroke="#24292f" stroke-width="1.5"/>';
     g += '<rect x="352" y="250" width="6" height="123" fill="#66717C"/>';
-    // drain line: ends in the air space, above the oil level
-    g += '<rect x="526" y="120" width="8" height="80" fill="#f6e3a1" stroke="#24292f" stroke-width="1.5"/>';
-    for (i = 0; i < 2; i++) { y = 202 + ((phase * 0.4 + i * 8) % 14); g += '<circle cx="530" cy="' + y.toFixed(1) + '" r="2" fill="' + oc + '"/>'; }
+    // drain line: a small pipe through the top plate, with a fitting. It ends in the air space, above the oil level.
+    g += '<path d="M600,112 H530 V198" stroke="#24292f" stroke-width="9" fill="none" stroke-linejoin="round"/><path d="M600,112 H530 V197" stroke="' + oc + '" stroke-width="6" fill="none" stroke-linejoin="round"/>';
+    g += '<rect x="520" y="162" width="20" height="9" fill="#C9D0D6" stroke="#66717C"/><rect x="523" y="155" width="14" height="7" fill="#A5AEB7" stroke="#66717C"/>';
+    y = 200 + ((phase * 0.35) % 14); g += '<path d="M530,' + y.toFixed(1) + ' q-3,5 0,8 q3,-3 0,-8 z" fill="' + oc + '"/>';
     // strainer
     g += '<rect x="482" y="306" width="36" height="40" fill="#ffffff" stroke="#24292f" stroke-width="1.5"/>';
     for (i = 488; i < 518; i += 6) g += '<line x1="' + i + '" y1="306" x2="' + i + '" y2="346" stroke="#8c959f"/>';
@@ -151,7 +152,7 @@
     g += T(610, 56 + 0.35 * FS, "To the pump");
     g += lead(330, 128, 318, 152, "Breather with filter") + lead(110, 236, 136, 236, "Sight gauge", "end") + T(106, 241 + 1.15 * FS, "with thermometer", "end") + lead(110, 330, 224, 310, "Return line", "end");
     g += lead(300, 404, 355, 372, "Baffle", "end") + lead(420, 404, 498, 348, "Suction strainer") + lead(200, 404, 268, 390, "Drain plug", "end");
-    g += T(396, 204, "Air space", "middle") + lead(590, 130, 535, 140, "Drain line") + T(594, 135 + 1.15 * FS, "above the oil");
+    g += T(396, 204, "Air space", "middle") + T(542, 136, "Drain line", "start", ' font-weight="700"') + T(542, 136 + 1.15 * FS, "ends above the oil");
     g += T(300, 30, "Heat made by the system: " + c.heat.toFixed(1) + U.pu, "start", ' font-weight="700"');
     $("sys").innerHTML = g;
   }

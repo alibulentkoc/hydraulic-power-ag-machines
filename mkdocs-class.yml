@@ -68,7 +68,9 @@ nav:
       - "11.2 Heat, the Reservoir and Coolers": ch11-contamination-and-temperature/02-heat-reservoir-and-coolers.md
       - In the lab: ch11-contamination-and-temperature/lab.md
   - "12. Circuits and System Design":
-      - Chapter: ch12-circuits-and-system-design/index.md
+      - ch12-circuits-and-system-design/index.md
+      - "12.1 Reading a Circuit: States and Paths": ch12-circuits-and-system-design/01-reading-a-circuit.md
+      - "12.2 Sizing a System from the Load": ch12-circuits-and-system-design/02-sizing-a-system.md
       - In the lab: ch12-circuits-and-system-design/lab.md
   - "13. Electrohydraulic Control (optional)":
       - Chapter: ch13-electrohydraulic-control/index.md

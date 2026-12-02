@@ -371,3 +371,12 @@ Two lessons: 9.1 How a Flow Control Valve Sets the Speed, 9.2 Meter-In, Meter-Ou
 - Animations: filter.html (cross section of a return filter with bypass valve and clogging indicator), heat-balance.html (reservoir cross section, cooler, thermometer).
 
 - Lesson 11.2: the drain line ends above the oil level (no back pressure). I added a note that some pump manufacturers ask for a case drain below the oil level. Please confirm the wording.
+
+## Chapter 12: Circuits and System Design
+
+- Lessons chosen by me: 12.1 Reading a Circuit: States and Paths; 12.2 Sizing a System from the Load. Source: Module 07 of the earlier e-book (reading a circuit, operating states, pressure and flow budget), rewritten with both unit systems.
+- Machine example like the loader: the log splitter with a two-stage pump and an unloading valve (Lesson 12.2). The unloading valve applications of the pressure valves site are in Table 12.2-3.
+- Linked: hydraulic-circuit-designer (both lessons), hydraulic-pressure-valves (unloading valve).
+- Not used yet: the fail-safe circuit of Module 07 Lesson 5, and the hydraulic-trainer-platform sizing tool (class edition).
+- Example values to confirm: losses 90 psi (0.6 MPa); counterbalance 2,100 psi (15 MPa) with pilot ratio 3:1; two-stage pump 13 + 3 gpm (50 + 10 L/min), unloading at 650 psi (4.5 MPa), engine 6.5 hp (5 kW); margin 10 to 20%.
+- Simplification to confirm: in Lower, the pressure of the pump on the rod end is not added to the load pressure at the counterbalance valve.

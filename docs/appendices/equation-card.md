@@ -107,7 +107,18 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | Steady temperature rise | \( T_\text{oil} - T_\text{air} = P_\text{heat} / (k \times A) \) | 11.2 |
 | Reservoir volume, stationary | About 3 × the pump flow in one minute | 11.2 |
 
-<p class="table-caption">Table A-11. Unit facts for the equations.</p>
+<p class="table-caption">Table A-11. Equations and rules from Chapter 12.</p>
+
+| Quantity | Equation or rule | Lesson |
+|---|---|---|
+| Flow that leaves a cylinder | \( Q_\text{out} = Q_\text{in} \times A_\text{out} / A_\text{in} \) | 12.1 |
+| Pilot pressure to open a counterbalance valve | (setting - load pressure) / pilot ratio | 12.1 |
+| Design order | Load, pressure, cylinder, flow, power, lines, relief valve, heat | 12.2 |
+| Pump pressure | \( p_\text{pump} = p_\text{load} + \) losses | 12.2 |
+| Margin below the relief setting | 10 to 20% | 12.2 |
+| Line diameter from its area | \( d = \sqrt{4A/\pi} \) | 12.2 |
+
+<p class="table-caption">Table A-12. Unit facts for the equations.</p>
 
 | US customary | SI (metric) |
 | --- | --- |

@@ -104,7 +104,10 @@ nav:
       - ch11-contamination-and-temperature/index.md
       - "11.1 Contamination and Filters": ch11-contamination-and-temperature/01-contamination-and-filters.md
       - "11.2 Heat, the Reservoir and Coolers": ch11-contamination-and-temperature/02-heat-reservoir-and-coolers.md
-  - "12. Circuits and System Design": ch12-circuits-and-system-design/index.md
+  - "12. Circuits and System Design":
+      - ch12-circuits-and-system-design/index.md
+      - "12.1 Reading a Circuit: States and Paths": ch12-circuits-and-system-design/01-reading-a-circuit.md
+      - "12.2 Sizing a System from the Load": ch12-circuits-and-system-design/02-sizing-a-system.md
   - "13. Electrohydraulic Control (optional)": ch13-electrohydraulic-control/index.md
   - "14. Capstone: A Two-Cylinder Pick-and-Place Arm": ch14-capstone-pick-and-place/index.md
   - Appendices:

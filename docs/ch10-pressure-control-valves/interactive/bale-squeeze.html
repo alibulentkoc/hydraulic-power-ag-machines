@@ -137,7 +137,7 @@
     }
     g += T(20, 24, "Bale squeeze, front view", "start", ' font-weight="700"') + T(20, 24 + 1.25 * FS, "Clamp force: " + (c >= 1 && !b ? U.ff(U.force(hold && l === 0 && !tried ? U.pA : Math.max(pNow, 0), U.Ac)) : "0"));
     g += T(200, by + 5, "Bale", "middle", ' font-weight="700"') + T(200, 400, "Bale: " + U.fw(st.W), "middle");
-    g += T(350, beam - 8, "Carriage", "start") + T(98, beam - 26, "Clamp cylinder", "start");
+    g += T(350, beam - 8, "Carriage", "start") + T(98, beam - 32, "Clamp cylinder", "start");
     if (slipped) g += T(200, 60, "The bale slips out", "middle", ' font-weight="700" fill="#b42318"');
     // ---------- circuit ----------
     var pos = a ? 1 : b ? -1 : 0, pA = a ? pNow : hold ? null : 0, cA = hold ? GOLD : a ? col(pNow) : LO, cB = hold ? GOLD : b ? col(pNow) : LO;
@@ -163,7 +163,7 @@
     g += tank(446, 396) + tank(498, 396) + tank(568, 396);
     g += T(440, 22, "Clamp cylinder") + T(672, 262, "Lift cylinders (2)") + T(738, 144, "Sequence") + T(738, 144 + 1.1 * FS, "valve:") + T(738, 144 + 2.2 * FS, a && r.seqOpen ? "open" : "closed", "start", ' font-weight="700"');
     g += T(620, 184, "Check", "end") + T(620, 184 + 1.1 * FS, "valve", "end");
-    g += T(402, 296, "Pump: " + (hold ? U.fp(U.relief) : U.fp(pNow)), "start", ' font-weight="700"') + T(600, 378, "Relief valve", "start") + T(600, 378 + 1.1 * FS, (a && r.relief) || hold ? "open" : "closed", "start", (a && r.relief) || hold ? ' font-weight="700" fill="#b42318"' : "");
+    g += T(580, 336, "Pump: " + (hold ? U.fp(U.relief) : U.fp(pNow)), "start", ' font-weight="700"') + T(600, 378, "Relief valve", "start") + T(600, 378 + 1.1 * FS, (a && r.relief) || hold ? "open" : "closed", "start", (a && r.relief) || hold ? ' font-weight="700" fill="#b42318"' : "");
     $("sys").innerHTML = g;
   }
   function describe(k, r) {
