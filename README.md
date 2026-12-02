@@ -30,7 +30,7 @@ mkdocs-class.yml            Class edition (inherits mkdocs.yml)
 - Class-only material goes in a `lab.md` file or in `docs/class/`. Nothing else is left out of the self-paced build.
 - The self-paced edition never names the course. `tools/verify.py` fails if "AGM" appears in it.
 - ASCII punctuation only, except inside math. `tools/verify.py` checks this.
-- US customary units. Formulas without unit constants.
+- US customary and SI units, chosen by the reader. Formulas without unit constants.
 - Simulations stay in their own repositories. Chapters link to them.
 
 ## Build

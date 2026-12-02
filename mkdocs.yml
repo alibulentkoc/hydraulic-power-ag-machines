@@ -36,11 +36,14 @@ markdown_extensions:
       generic: true
   - pymdownx.details
   - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
   - abbr
 
 extra_javascript:
   - javascripts/mathjax.js
   - javascripts/iframe-height.js
+  - javascripts/units.js
   - vendor/mathjax/tex-chtml.js   # MathJax 3.2.2, bundled so the book works offline
 
 # Self-paced edition: class-only pages are not built.

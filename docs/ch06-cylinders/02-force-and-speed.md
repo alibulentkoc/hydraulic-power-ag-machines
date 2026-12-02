@@ -21,11 +21,14 @@ After this lesson, you will be able to:
 
 This lesson uses these ideas from earlier lessons:
 
-- **Pressure** is force divided by area, \( p = F / A \), in pounds per square inch (psi). (Lesson 2.1)
-- **Flow rate** is the volume of oil the pump delivers each minute, in gallons per minute (gpm). The pump makes flow. The load sets the pressure. (Lessons 1.2 and 5.1)
+- **Pressure** is force divided by area, \( p = F / A \). Its unit is pounds per square inch (psi) in US customary units and megapascals (MPa) in SI units. (Lesson 2.1)
+- **Flow rate** is the volume of oil the pump delivers each minute, in gallons per minute (gpm) or liters per minute (L/min). The pump makes flow. The load sets the pressure. (Lessons 1.2 and 5.1)
 - **The relief valve** limits the pressure and protects the system. (Lesson 1.2)
 - **Cylinder parts:** barrel, piston, rod, cap end, rod end and stroke. (Lesson 6.1)
 - **Area of a circle:** \( A = \pi D^2 / 4 \), where \( D \) is the diameter.
+
+!!! note "Units"
+    This lesson gives every example in US customary units and in SI units. Select a tab to choose. The animation follows your choice. The two versions use different round numbers; one is not a conversion of the other.
 
 ## Two areas in one cylinder
 
@@ -47,7 +50,7 @@ So the same cylinder has two different areas:
 A_{cap} = \frac{\pi D^2}{4} \qquad A_{ring} = \frac{\pi D^2}{4} - \frac{\pi d^2}{4}
 \]
 
-where \( D \) is the bore diameter (in) and \( d \) is the rod diameter (in). Both areas are in square inches (in²).
+where \( D \) is the bore diameter and \( d \) is the rod diameter. With diameters in inches, the areas are in square inches (in²). With diameters in millimeters, they are in square millimeters (mm²).
 
 ## Force: pressure times area
 
@@ -57,9 +60,19 @@ Oil pressure pushes equally on every square inch of the piston. The force on the
 F = p \times A
 \]
 
-- \( F \) is the force on the rod (lb).
-- \( p \) is the oil pressure in the cylinder (psi, which is lb/in²).
-- \( A \) is the area the oil pushes on (in²): \( A_{cap} \) to extend, \( A_{ring} \) to retract.
+- \( F \) is the force on the rod.
+- \( p \) is the oil pressure in the cylinder.
+- \( A \) is the area the oil pushes on: \( A_{cap} \) to extend, \( A_{ring} \) to retract.
+
+<p class="table-caption">Table 6.2-1. Consistent units for force, pressure and area.</p>
+
+| Quantity | US customary | SI |
+| --- | --- | --- |
+| Force \( F \) | lb | N (1 kN = 1,000 N) |
+| Pressure \( p \) | psi, which is lb/in² | MPa, which is N/mm² (1 MPa = 10 bar) |
+| Area \( A \) | in² | mm² |
+
+Use one column only. Then the equation needs no conversion factor.
 
 The same equation works the other way. A load needs a pressure to move it:
 
@@ -74,11 +87,21 @@ The **relief valve** limits the pressure. It opens at its setting and sends the 
 So the largest force a cylinder can give is the relief setting times the area.
 
 ??? question "Check your understanding 1: The load doubles"
-    A cylinder lifts a load at 1,000 psi. The load doubles. The pump flow does not change, and the relief valve is set at 2,500 psi. What happens to the pressure and to the rod speed?
+    === "US customary"
 
-    **Answer:** the pressure doubles to about 2,000 psi. The rod speed stays the same (in this simple model).
+        A cylinder lifts a load at 1,000 psi. The load doubles. The pump flow does not change, and the relief valve is set at 2,500 psi. What happens to the pressure and to the rod speed?
 
-    **Why:** \( p = F / A \). The area does not change, so twice the force needs twice the pressure. 2,000 psi is below the 2,500 psi relief setting, so the cylinder still moves. Speed depends on flow and area, not on the load.
+        **Answer:** the pressure doubles to about 2,000 psi. The rod speed stays the same (in this simple model).
+
+        **Why:** \( p = F / A \). The area does not change, so twice the force needs twice the pressure. 2,000 psi is below the 2,500 psi relief setting, so the cylinder still moves. Speed depends on flow and area, not on the load.
+
+    === "SI (metric)"
+
+        A cylinder lifts a load at 7 MPa. The load doubles. The pump flow does not change, and the relief valve is set at 17.5 MPa. What happens to the pressure and to the rod speed?
+
+        **Answer:** the pressure doubles to about 14 MPa. The rod speed stays the same (in this simple model).
+
+        **Why:** \( p = F / A \). The area does not change, so twice the force needs twice the pressure. 14 MPa is below the 17.5 MPa relief setting, so the cylinder still moves. Speed depends on flow and area, not on the load.
 
     **A common wrong answer** is "the rod moves at half speed." With a fixed-displacement pump, the flow stays nearly the same as the load increases. On a real machine, the speed can drop a little because leakage increases at higher pressure.
 
@@ -90,15 +113,27 @@ The pump sends a volume of oil into the cylinder each second. The piston must mo
 v = \frac{Q}{A}
 \]
 
-- \( v \) is the rod speed (in/s).
-- \( Q \) is the flow into the cylinder (in³/s).
-- \( A \) is the area the oil fills (in²).
+- \( v \) is the rod speed (in/s or mm/s).
+- \( Q \) is the flow into the cylinder (in³/s or mm³/s).
+- \( A \) is the area the oil fills (in² or mm²).
 
-Pump flow is usually given in gallons per minute. Convert it before you use the equation. One US gallon is 231 in³, and one minute is 60 s:
+Pump flow is usually given as a volume per minute. Convert it to a volume per second before you use the equation.
 
-\[
-Q_{\,in^3/s} = Q_{\,gpm} \times \frac{231}{60}
-\]
+=== "US customary"
+
+    One US gallon is 231 in³, and one minute is 60 s:
+
+    \[
+    Q_{\,in^3/s} = Q_{\,gpm} \times \frac{231}{60}
+    \]
+
+=== "SI (metric)"
+
+    One liter is 1,000,000 mm³, and one minute is 60 s:
+
+    \[
+    Q_{\,mm^3/s} = Q_{\,L/min} \times \frac{1{,}000{,}000}{60}
+    \]
 
 The time for a full stroke is the stroke length divided by the speed:
 
@@ -106,12 +141,12 @@ The time for a full stroke is the stroke length divided by the speed:
 t = \frac{L}{v}
 \]
 
-where \( L \) is the stroke (in) and \( t \) is the time (s).
+where \( L \) is the stroke (in or mm) and \( t \) is the time (s).
 
 The same flow fills the smaller rod-end area faster. So **a double-acting cylinder retracts faster than it extends**, but it gives less force when it retracts.
 
 ??? question "Check your understanding 2: A bigger bore"
-    Cylinder A has a 2 in bore. Cylinder B has a 4 in bore. Both get the same flow and both extend. Which one is faster, and by how much?
+    Cylinder A has a 2 in bore (or 50 mm). Cylinder B has a 4 in bore (or 100 mm). Both get the same flow and both extend. Which one is faster, and by how much?
 
     **Answer:** cylinder A is 4 times faster.
 
@@ -141,78 +176,163 @@ The results table gives every value as text, so you do not need the animation to
 
 These are example values for teaching. They are not from a specific machine.
 
-**Given:**
+=== "US customary"
 
-- Bore \( D \) = 2.5 in, rod \( d \) = 1.5 in, stroke \( L \) = 20 in.
-- The tractor DCV (SCV) sends \( Q \) = 10 gpm to the cylinder.
-- The relief valve is set at 2,500 psi.
-- The cylinder must push with \( F \) = 6,000 lb to raise the load.
+    **Given:**
 
-**Find:** (a) the pressure needed and whether the cylinder moves, (b) the largest force, (c) the extend speed and time, (d) the retract speed and time.
+    - Bore \( D \) = 2.5 in, rod \( d \) = 1.5 in, stroke \( L \) = 20 in.
+    - The tractor DCV (SCV) sends \( Q \) = 10 gpm to the cylinder.
+    - The relief valve is set at 2,500 psi.
+    - The cylinder must push with \( F \) = 6,000 lb to raise the load.
 
-<span class="step-label">Step 1. Areas.</span>
+    **Find:** (a) the pressure needed and whether the cylinder moves, (b) the largest force, (c) the extend speed and time, (d) the retract speed and time.
 
-\[
-A_{cap} = \frac{\pi (2.5\ \text{in})^2}{4} = 4.909\ \text{in}^2
-\]
-
-\[
-A_{rod} = \frac{\pi (1.5\ \text{in})^2}{4} = 1.767\ \text{in}^2 \qquad A_{ring} = 4.909 - 1.767 = 3.142\ \text{in}^2
-\]
-
-<span class="step-label">Step 2. Pressure needed to raise the load (extend).</span>
-
-\[
-p = \frac{F}{A_{cap}} = \frac{6{,}000\ \text{lb}}{4.909\ \text{in}^2} = 1{,}222\ \text{psi}
-\]
-
-1,222 psi is below the 2,500 psi relief setting. The cylinder moves.
-
-<span class="step-label">Step 3. Largest force (extend).</span>
-
-\[
-F_{max} = 2{,}500\ \frac{\text{lb}}{\text{in}^2} \times 4.909\ \text{in}^2 = 12{,}272\ \text{lb}
-\]
-
-This is the theoretical force at the relief setting. The real force is less, because of seal friction and pressure losses.
-
-<span class="step-label">Step 4. Convert the flow.</span>
-
-\[
-Q = 10\ \frac{\text{gal}}{\text{min}} \times 231\ \frac{\text{in}^3}{\text{gal}} \times \frac{1\ \text{min}}{60\ \text{s}} = 38.5\ \frac{\text{in}^3}{\text{s}}
-\]
-
-<span class="step-label">Step 5. Extend speed and time.</span>
-
-\[
-v_{ext} = \frac{38.5\ \text{in}^3/\text{s}}{4.909\ \text{in}^2} = 7.84\ \text{in/s} \qquad t_{ext} = \frac{20\ \text{in}}{7.84\ \text{in/s}} = 2.55\ \text{s}
-\]
-
-<span class="step-label">Step 6. Retract speed and time.</span>
-
-\[
-v_{ret} = \frac{38.5\ \text{in}^3/\text{s}}{3.142\ \text{in}^2} = 12.25\ \text{in/s} \qquad t_{ret} = \frac{20\ \text{in}}{12.25\ \text{in/s}} = 1.63\ \text{s}
-\]
-
-**What the answers mean:** the cylinder raises the 6,000 lb load in about 2.6 s, using about half of the available pressure. It could raise up to about 12,000 lb before the relief valve opens. It retracts about 1.56 times faster than it extends, which is the ratio of the two areas (4.909 / 3.142).
-
-**Assumptions:** no friction, no leakage, no pressure loss in the hoses and valve, and a load that stays the same over the stroke. On a real loader the linkage changes the force the cylinder needs as the bucket rises. Chapter 14 covers linkage geometry.
-
-??? info "Deeper look (optional): more oil comes out than goes in"
-    When the cylinder retracts, 10 gpm enters the rod end. The cap end is larger, so more oil leaves it:
+    <span class="step-label">Step 1. Areas.</span>
 
     \[
-    Q_{out} = Q_{in} \times \frac{A_{cap}}{A_{ring}} = 10\ \text{gpm} \times \frac{4.909}{3.142} = 15.6\ \text{gpm}
+    A_{cap} = \frac{\pi (2.5\ \text{in})^2}{4} = 4.909\ \text{in}^2
     \]
 
-    The return hose and the valve must pass 15.6 gpm, not 10 gpm. Use this larger flow when you check the size of the return line with the method from Lesson 4.2. The opposite happens when the cylinder extends: 10 gpm enters the cap end and only 6.4 gpm leaves the rod end.
+    \[
+    A_{rod} = \frac{\pi (1.5\ \text{in})^2}{4} = 1.767\ \text{in}^2 \qquad A_{ring} = 4.909 - 1.767 = 3.142\ \text{in}^2
+    \]
+
+    <span class="step-label">Step 2. Pressure needed to raise the load (extend).</span>
+
+    \[
+    p = \frac{F}{A_{cap}} = \frac{6{,}000\ \text{lb}}{4.909\ \text{in}^2} = 1{,}222\ \text{psi}
+    \]
+
+    1,222 psi is below the 2,500 psi relief setting. The cylinder moves.
+
+    <span class="step-label">Step 3. Largest force (extend).</span>
+
+    \[
+    F_{max} = 2{,}500\ \frac{\text{lb}}{\text{in}^2} \times 4.909\ \text{in}^2 = 12{,}272\ \text{lb}
+    \]
+
+    This is the theoretical force at the relief setting. The real force is less, because of seal friction and pressure losses.
+
+    <span class="step-label">Step 4. Convert the flow.</span>
+
+    \[
+    Q = 10\ \frac{\text{gal}}{\text{min}} \times 231\ \frac{\text{in}^3}{\text{gal}} \times \frac{1\ \text{min}}{60\ \text{s}} = 38.5\ \frac{\text{in}^3}{\text{s}}
+    \]
+
+    <span class="step-label">Step 5. Extend speed and time.</span>
+
+    \[
+    v_{ext} = \frac{38.5\ \text{in}^3/\text{s}}{4.909\ \text{in}^2} = 7.84\ \text{in/s} \qquad t_{ext} = \frac{20\ \text{in}}{7.84\ \text{in/s}} = 2.55\ \text{s}
+    \]
+
+    <span class="step-label">Step 6. Retract speed and time.</span>
+
+    \[
+    v_{ret} = \frac{38.5\ \text{in}^3/\text{s}}{3.142\ \text{in}^2} = 12.25\ \text{in/s} \qquad t_{ret} = \frac{20\ \text{in}}{12.25\ \text{in/s}} = 1.63\ \text{s}
+    \]
+
+    **What the answers mean:** the cylinder raises the 6,000 lb load in about 2.6 s, using about half of the available pressure. It could raise up to about 12,000 lb before the relief valve opens. It retracts about 1.56 times faster than it extends, which is the ratio of the two areas (4.909 / 3.142).
+
+    **Assumptions:** no friction, no leakage, no pressure loss in the hoses and valve, and a load that stays the same over the stroke. On a real loader the linkage changes the force the cylinder needs as the bucket rises. Chapter 14 covers linkage geometry.
+
+=== "SI (metric)"
+
+    **Given:**
+
+    - Bore \( D \) = 63 mm, rod \( d \) = 36 mm, stroke \( L \) = 500 mm.
+    - The tractor DCV (SCV) sends \( Q \) = 40 L/min to the cylinder.
+    - The relief valve is set at 17.5 MPa (175 bar).
+    - The cylinder must push with \( F \) = 27 kN = 27,000 N to raise the load.
+
+    **Find:** (a) the pressure needed and whether the cylinder moves, (b) the largest force, (c) the extend speed and time, (d) the retract speed and time.
+
+    <span class="step-label">Step 1. Areas.</span>
+
+    \[
+    A_{cap} = \frac{\pi (63\ \text{mm})^2}{4} = 3{,}117\ \text{mm}^2
+    \]
+
+    \[
+    A_{rod} = \frac{\pi (36\ \text{mm})^2}{4} = 1{,}018\ \text{mm}^2 \qquad A_{ring} = 3{,}117 - 1{,}018 = 2{,}099\ \text{mm}^2
+    \]
+
+    <span class="step-label">Step 2. Pressure needed to raise the load (extend).</span>
+
+    \[
+    p = \frac{F}{A_{cap}} = \frac{27{,}000\ \text{N}}{3{,}117\ \text{mm}^2} = 8.66\ \frac{\text{N}}{\text{mm}^2} = 8.66\ \text{MPa}
+    \]
+
+    8.66 MPa (about 87 bar) is below the 17.5 MPa relief setting. The cylinder moves.
+
+    <span class="step-label">Step 3. Largest force (extend).</span>
+
+    \[
+    F_{max} = 17.5\ \frac{\text{N}}{\text{mm}^2} \times 3{,}117\ \text{mm}^2 = 54{,}550\ \text{N} = 54.6\ \text{kN}
+    \]
+
+    This is the theoretical force at the relief setting. The real force is less, because of seal friction and pressure losses.
+
+    <span class="step-label">Step 4. Convert the flow.</span>
+
+    \[
+    Q = 40\ \frac{\text{L}}{\text{min}} \times 1{,}000{,}000\ \frac{\text{mm}^3}{\text{L}} \times \frac{1\ \text{min}}{60\ \text{s}} = 666{,}667\ \frac{\text{mm}^3}{\text{s}}
+    \]
+
+    <span class="step-label">Step 5. Extend speed and time.</span>
+
+    \[
+    v_{ext} = \frac{666{,}667\ \text{mm}^3/\text{s}}{3{,}117\ \text{mm}^2} = 213.9\ \text{mm/s} \qquad t_{ext} = \frac{500\ \text{mm}}{213.9\ \text{mm/s}} = 2.34\ \text{s}
+    \]
+
+    <span class="step-label">Step 6. Retract speed and time.</span>
+
+    \[
+    v_{ret} = \frac{666{,}667\ \text{mm}^3/\text{s}}{2{,}099\ \text{mm}^2} = 317.6\ \text{mm/s} \qquad t_{ret} = \frac{500\ \text{mm}}{317.6\ \text{mm/s}} = 1.57\ \text{s}
+    \]
+
+    **What the answers mean:** the cylinder raises the 27 kN load in about 2.3 s, using about half of the available pressure. It could raise up to about 54 kN before the relief valve opens. It retracts about 1.49 times faster than it extends, which is the ratio of the two areas (3,117 / 2,099).
+
+    **Assumptions:** no friction, no leakage, no pressure loss in the hoses and valve, and a load that stays the same over the stroke. On a real loader the linkage changes the force the cylinder needs as the bucket rises. Chapter 14 covers linkage geometry.
+
+??? info "Deeper look (optional): more oil comes out than goes in"
+    === "US customary"
+
+        When the cylinder retracts, 10 gpm enters the rod end. The cap end is larger, so more oil leaves it:
+
+        \[
+        Q_{out} = Q_{in} \times \frac{A_{cap}}{A_{ring}} = 10\ \text{gpm} \times \frac{4.909}{3.142} = 15.6\ \text{gpm}
+        \]
+
+        The return hose and the valve must pass 15.6 gpm, not 10 gpm. The opposite happens when the cylinder extends: 10 gpm enters the cap end and only 6.4 gpm leaves the rod end.
+
+    === "SI (metric)"
+
+        When the cylinder retracts, 40 L/min enters the rod end. The cap end is larger, so more oil leaves it:
+
+        \[
+        Q_{out} = Q_{in} \times \frac{A_{cap}}{A_{ring}} = 40\ \text{L/min} \times \frac{3{,}117}{2{,}099} = 59.4\ \text{L/min}
+        \]
+
+        The return hose and the valve must pass 59.4 L/min, not 40 L/min. The opposite happens when the cylinder extends: 40 L/min enters the cap end and only 26.9 L/min leaves the rod end.
+
+    Use the larger flow when you check the size of the return line with the method from Lesson 4.2.
 
 ??? question "Check your understanding 3: Will it lift?"
-    Use the worked example cylinder. A heavier load needs 13,000 lb of cylinder force. What happens when the operator moves the lever to raise it?
+    === "US customary"
 
-    **Answer:** the cylinder stalls.
+        Use the worked example cylinder. A heavier load needs 13,000 lb of cylinder force. What happens when the operator moves the lever to raise it?
 
-    **Why:** \( p = 13{,}000 / 4.909 = 2{,}648 \) psi. This is above the 2,500 psi relief setting. The relief valve opens, the pump flow goes back to the tank, and the oil heats up.
+        **Answer:** the cylinder stalls.
+
+        **Why:** \( p = 13{,}000 / 4.909 = 2{,}648 \) psi. This is above the 2,500 psi relief setting. The relief valve opens, the pump flow goes back to the tank, and the oil heats up.
+
+    === "SI (metric)"
+
+        Use the worked example cylinder. A heavier load needs 58 kN of cylinder force. What happens when the operator moves the lever to raise it?
+
+        **Answer:** the cylinder stalls.
+
+        **Why:** \( p = 58{,}000 / 3{,}117 = 18.6 \) MPa. This is above the 17.5 MPa relief setting. The relief valve opens, the pump flow goes back to the tank, and the oil heats up.
 
     **A common wrong answer** is "it lifts, but slowly." In this simple model the cylinder gets all the flow below the relief setting and none above it. A real relief valve starts to open a little below its full setting, so a load close to the setting can move slowly while some oil goes over the relief valve. Chapter 10 explains this.
 
@@ -241,7 +361,8 @@ A loader that slowly drifts down with the lever in neutral can have leakage at a
 
 - Force is pressure times area: \( F = p A \). The load sets the pressure; the relief valve limits it.
 - If the load needs more pressure than the relief setting, the cylinder stalls and the oil heats.
-- Speed is flow divided by area: \( v = Q / A \). Convert gpm to in³/s with 231 / 60.
+- Speed is flow divided by area: \( v = Q / A \). Convert the pump flow to volume per second first: gpm to in³/s with 231 / 60, or L/min to mm³/s with 1,000,000 / 60.
+- Use consistent units: lb, in² and psi, or N, mm² and MPa.
 - A double-acting cylinder has two areas. It extends with more force and retracts with more speed.
 - Area grows with the square of the diameter. Doubling the bore gives 4 times the force and one quarter of the speed.
 - These are theoretical values. Friction, leakage and pressure losses make a real cylinder slower and weaker.
@@ -254,25 +375,53 @@ A loader that slowly drifts down with the lever in neutral can have leakage at a
     **Answer:** the cap-end area. When the rod extends, oil enters the cap end and pushes on the full piston face.
 
 ??? question "Practice 2: Log splitter force"
-    A log splitter cylinder has a 4 in bore. The relief valve is set at 2,500 psi. What is the largest splitting force?
+    === "US customary"
 
-    **Answer:** about 31,400 lb.
+        A log splitter cylinder has a 4 in bore. The relief valve is set at 2,500 psi. What is the largest splitting force?
 
-    \( A = \pi (4)^2 / 4 = 12.57 \) in². \( F = 2{,}500 \times 12.57 = 31{,}416 \) lb.
+        **Answer:** about 31,400 lb.
+
+        \( A = \pi (4)^2 / 4 = 12.57 \) in². \( F = 2{,}500 \times 12.57 = 31{,}416 \) lb.
+
+    === "SI (metric)"
+
+        A log splitter cylinder has a 100 mm bore. The relief valve is set at 17.5 MPa. What is the largest splitting force?
+
+        **Answer:** about 137 kN.
+
+        \( A = \pi (100)^2 / 4 = 7{,}854 \) mm². \( F = 17.5 \times 7{,}854 = 137{,}445 \) N.
 
     This is theoretical. Friction makes the real force a little lower.
 
 ??? question "Practice 3: Log splitter speed"
-    The same cylinder gets 11 gpm and has a 24 in stroke. How long does a full extend stroke take?
+    === "US customary"
 
-    **Answer:** about 7.1 s.
+        The same cylinder gets 11 gpm and has a 24 in stroke. How long does a full extend stroke take?
 
-    \( Q = 11 \times 231 / 60 = 42.35 \) in³/s. \( v = 42.35 / 12.57 = 3.37 \) in/s. \( t = 24 / 3.37 = 7.1 \) s.
+        **Answer:** about 7.1 s.
+
+        \( Q = 11 \times 231 / 60 = 42.35 \) in³/s. \( v = 42.35 / 12.57 = 3.37 \) in/s. \( t = 24 / 3.37 = 7.1 \) s.
+
+    === "SI (metric)"
+
+        The same cylinder gets 40 L/min and has a 600 mm stroke. How long does a full extend stroke take?
+
+        **Answer:** about 7.1 s.
+
+        \( Q = 40 \times 1{,}000{,}000 / 60 = 666{,}667 \) mm³/s. \( v = 666{,}667 / 7{,}854 = 84.9 \) mm/s. \( t = 600 / 84.9 = 7.1 \) s.
 
 ??? question "Practice 4: Predict"
-    The operator doubles the pump flow to the worked example cylinder. The load stays at 6,000 lb. Predict the new extend speed, the pressure, and the largest force.
+    === "US customary"
 
-    **Answer:** the speed doubles to about 15.7 in/s (stroke time about 1.3 s). The pressure stays at about 1,222 psi. The largest force stays at about 12,270 lb.
+        The operator doubles the pump flow to the worked example cylinder. The load stays at 6,000 lb. Predict the new extend speed, the pressure, and the largest force.
+
+        **Answer:** the speed doubles to about 15.7 in/s (stroke time about 1.3 s). The pressure stays at about 1,222 psi. The largest force stays at about 12,270 lb.
+
+    === "SI (metric)"
+
+        The operator doubles the pump flow to the worked example cylinder. The load stays at 27 kN. Predict the new extend speed, the pressure, and the largest force.
+
+        **Answer:** the speed doubles to about 428 mm/s (stroke time about 1.2 s). The pressure stays at about 8.66 MPa. The largest force stays at about 54.6 kN.
 
     **Why:** speed depends on flow. Pressure depends on load and area. The largest force depends on the relief setting and area. Only the flow changed.
 
@@ -285,5 +434,6 @@ A loader that slowly drifts down with the lever in neutral can have leakage at a
 
 *[psi]: pounds per square inch
 *[gpm]: gallons per minute
+*[MPa]: megapascals
 *[DCV]: directional control valve
 *[SCV]: selective control valve

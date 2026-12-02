@@ -45,6 +45,9 @@
 </style>
 <style>
   .lever { display: flex; gap: 8px; flex-wrap: wrap; }
+  .units { display: inline-block; padding: 4px 10px 8px; }
+  .units button { padding: 3px 12px; }
+  h2.vh { font-family: "Bitter", Georgia, serif; font-size: 18px; color: #1f4e79; margin: 6px 0 2px; }
   .lever button[aria-pressed=true] { background: var(--acc); color: #fff; }
 </style>
 </head>
@@ -52,6 +55,9 @@
 <h1>A basic hydraulic system</h1>
 <p class="muted">Simplified model of one cylinder that lifts a load. The pump runs all the time. Move the lever and watch where the oil goes.</p>
 
+<fieldset class="units"><legend>Units</legend>
+  <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+</fieldset>
 <div class="predict" role="group" aria-labelledby="pq">
   <p id="pq"><strong>Predict first.</strong> The lever is in Hold and the pump is running. What does the pressure gauge at the pump show?</p>
   <div class="radios">
@@ -63,6 +69,7 @@
   <div class="feedback" id="predFb" aria-live="polite"></div>
 </div>
 
+<h2 class="vh">What the parts look like (simplified drawing)</h2>
 <div class="drawing">
 <svg id="pic" viewBox="0 0 820 510" role="img" aria-label="Drawing of the system: reservoir, pump, relief valve, pressure gauge, directional control valve, filter, and a cylinder with a load. The table under the controls gives the same information as text.">
   <defs>
@@ -70,6 +77,16 @@
     <linearGradient id="rg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f99a3"/><stop offset="0.3" stop-color="#f6f8fa"/><stop offset="0.65" stop-color="#c2cad2"/><stop offset="1" stop-color="#7b8792"/></linearGradient>
   </defs>
   <g id="sys"></g>
+</svg>
+</div>
+<h2 class="vh">The same system as a circuit diagram (ISO 1219 symbols)</h2>
+<p class="muted">A circuit diagram shows what each part does and how the parts connect. It does not show their shape or where they are on the machine. The valve boxes move when you move the lever.</p>
+<div class="drawing">
+<svg id="iso" viewBox="100 60 690 450" role="img" aria-label="Circuit diagram of the same system with ISO 1219 symbols: reservoir, engine, pump, pressure gauge, relief valve, directional control valve, filter and cylinder. The table under the controls gives the same information as text.">
+  <defs>
+    <marker id="ia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#24292f"/></marker>
+  </defs>
+  <g id="isog"></g>
 </svg>
 </div>
 
@@ -86,9 +103,9 @@
     <fieldset>
       <legend>Load and relief valve</legend>
       <div class="ctl"><label for="Fn">Load on the cylinder</label>
-        <div class="row"><input type="range" id="Fr" min="0" max="15000" step="500" aria-label="Load slider"><input type="number" id="Fn" min="0" max="15000" step="500"><span class="unit">lb</span></div></div>
+        <div class="row"><input type="range" id="Fr" min="0" max="15000" step="500" aria-label="Load slider"><input type="number" id="Fn" min="0" max="15000" step="500"><span class="unit" id="Fu">lb</span></div></div>
       <div class="ctl"><label for="Pn">Relief valve setting</label>
-        <div class="row"><input type="range" id="Pr" min="1000" max="3000" step="100" aria-label="Relief setting slider"><input type="number" id="Pn" min="1000" max="3000" step="100"><span class="unit">psi</span></div></div>
+        <div class="row"><input type="range" id="Pr" min="1000" max="3000" step="100" aria-label="Relief setting slider"><input type="number" id="Pn" min="1000" max="3000" step="100"><span class="unit" id="Pu">psi</span></div></div>
     </fieldset>
     <div class="buttons"><button type="button" id="reset">Reset</button></div>
   </form>
@@ -98,16 +115,25 @@
       <tbody id="out"></tbody>
     </table>
     <div class="status" id="status" aria-live="polite"></div>
-    <p class="note"><strong>Assumptions:</strong> fixed pump flow of 5 gpm, a cylinder with a 2.5 in bore and a 12 in stroke, no friction, no leakage and no pressure loss in the lines or the valve. The valve sends the pump flow back to the reservoir in Hold (an open-center valve). Other machines use other valve and pump types. The relief valve opens fully at its setting. Real pressures and speeds differ from these theoretical values.</p>
+    <p class="note"><strong>Assumptions:</strong> <span id="sysTxt">fixed pump flow of 5 gpm, a cylinder with a 2.5 in bore and a 12 in stroke</span>, no friction, no leakage and no pressure loss in the lines or the valve. The valve sends the pump flow back to the reservoir in Hold (an open-center valve). Other machines use other valve and pump types. The relief valve opens fully at its setting. Real pressures and speeds differ from these theoretical values.</p>
   </div>
 </div>
 
 <script>
 (function () {
   "use strict";
-  var D = 2.5, d = 1.5, L = 12, Q = 5;
-  var Acap = Math.PI * D * D / 4, Aring = Acap - Math.PI * d * d / 4, q = Q * 231 / 60;
-  var DEF = { F: 6000, P: 2500, lever: "hold" };
+  // Two unit systems, each with its own round numbers (values are not converted between them).
+  // US: in, lb, psi, gpm. SI: mm, N (entered in kN), MPa (= N/mm^2), L/min.
+  var SYS = {
+    us: { D: 2.5, d: 1.5, L: 12, qv: 5 * 231 / 60, F: [0, 15000, 500, 6000, "lb"], P: [1000, 3000, 100, 2500, "psi"], fK: 1, hi: 100, pMax: 3000,
+          txt: "fixed pump flow of 5 gpm, a cylinder with a 2.5 in bore and a 12 in stroke",
+          fp: function (x) { return fmt(x) + " psi"; }, fpl: function (x) { return fmt(x) + " psi"; }, fv: function (v) { return v.toFixed(1) + " in/s"; } },
+    si: { D: 63, d: 36, L: 300, qv: 20 * 1e6 / 60, F: [0, 70, 1, 27, "kN"], P: [7, 21, 0.5, 17.5, "MPa"], fK: 1000, hi: 0.7, pMax: 21,
+          txt: "fixed pump flow of 20 L/min, a cylinder with a 63 mm bore and a 300 mm stroke",
+          fp: function (x) { return x.toFixed(1) + " MPa"; }, fpl: function (x) { return x.toFixed(1) + " MPa (" + fmt(x * 10) + " bar)"; }, fv: function (v) { return fmt(v) + " mm/s"; } }
+  };
+  var unitKey = "us", U = SYS.us, L, Acap, Aring, q;
+  var DEF = { lever: "hold" };
   var st = {}, pos = 0.25, phase = 0, last = null, lastKey = "";
   var HI = "#e06c66", LO = "#7fb0e0", TR = "#e3b341";
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -115,7 +141,7 @@
   function fmt(x) { return Math.round(x).toLocaleString("en-US"); }
 
   function state() {
-    var pLoad = st.F / Acap, s = { pLoad: pLoad, relief: false, moving: 0, pPump: 0 };
+    var pLoad = st.F * U.fK / Acap, s = { pLoad: pLoad, relief: false, moving: 0, pPump: 0 };
     if (st.lever === "hold") { s.mode = "hold"; }
     else if (st.lever === "raise") {
       if (pLoad > st.P) { s.mode = "stall"; s.relief = true; s.pPump = st.P; }
@@ -139,7 +165,7 @@
   var S = ' stroke="#24292f" stroke-width="1"';
 
   function draw(s) {
-    var col = s.pPump > 100 ? HI : LO, g = "";
+    var col = s.pPump > U.hi ? HI : LO, g = "";
     var aCol, bCol, aFlow = 0, bFlow = 0;
     if (s.mode === "hold") { aCol = st.F > 0 ? TR : LO; bCol = LO; }
     else if (st.lever === "raise") { aCol = col; bCol = LO; aFlow = s.moving ? 1 : 0; bFlow = s.moving ? -1 : 0; }
@@ -163,9 +189,9 @@
     g += T(104, 322, "Pump,", "end") + T(104, 338, "driven by", "end") + T(104, 354, "the engine", "end");
     // gauge
     g += '<line x1="200" y1="280" x2="200" y2="256" stroke="#24292f" stroke-width="5"/><circle cx="200" cy="236" r="20" fill="#ffffff"' + S + '/>';
-    var ang = Math.PI * (1.25 - 1.5 * Math.min(1, s.pPump / 3000));
+    var ang = Math.PI * (1.25 - 1.5 * Math.min(1, s.pPump / U.pMax));
     g += '<line x1="200" y1="236" x2="' + (200 + 15 * Math.cos(ang)).toFixed(1) + '" y2="' + (236 - 15 * Math.sin(ang)).toFixed(1) + '" stroke="#b42318" stroke-width="2.5"/>';
-    g += T(200, 206, "Gauge: " + fmt(s.pPump) + " psi", "middle", ' font-weight="700"');
+    g += T(200, 206, "Gauge: " + U.fp(s.pPump), "middle", ' font-weight="700"');
     // relief valve: ball held on its seat by a spring
     var by = s.relief ? 330 : 322;
     g += '<rect x="228" y="310" width="44" height="50" fill="#d8dee4"' + S + '/>';
@@ -195,21 +221,116 @@
     g += '<rect x="652" y="' + pY.toFixed(1) + '" width="56" height="14" fill="#57606a"' + S + '/>';
     var ly = pY - 150 - 46;
     g += '<rect x="640" y="' + ly.toFixed(1) + '" width="80" height="46" fill="#e8d8b0" stroke="#7a5c12"/>';
-    g += T(680, ly + 20, "Load", "middle") + T(680, ly + 37, fmt(st.F) + " lb", "middle");
+    g += T(680, ly + 20, "Load", "middle") + T(680, ly + 37, fmt(st.F) + " " + U.F[4], "middle");
     g += T(732, 290, "Cylinder");
-    if (s.mode === "hold" && st.F > 0) g += T(732, 330, "Trapped oil:") + T(732, 346, fmt(s.pLoad) + " psi");
+    if (s.mode === "hold" && st.F > 0) g += T(732, 330, "Trapped oil:") + T(732, 346, U.fp(s.pLoad));
     g += T(10, 20, "Red = high-pressure oil. Blue = low-pressure oil. Gold = trapped oil. Moving dashes = flow.", "start", ' fill="#57606a" font-size="12"');
     $("sys").innerHTML = g;
   }
 
+
+  // ---------- circuit diagram with ISO 1219-1 style symbols ----------
+  var K = ' stroke="#24292f" stroke-width="2" fill="none"';
+  var SYM = {
+    tank: function (x) { return '<path d="M' + (x - 16) + ',468 v12 h32 v-12"' + K + '/>'; },
+    pump: function () { return '<circle cx="200" cy="420" r="22" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M200,398 l-8,13 h16 z" fill="#24292f"/>'; },
+    engine: function () { return '<rect x="118" y="404" width="32" height="32" fill="#ffffff" stroke="#24292f" stroke-width="2"/><text x="134" y="425" font-size="15" text-anchor="middle" font-weight="700">M</text><path d="M150,417 H178 M150,423 H178"' + K + '/>'; },
+    gauge: function () { return '<circle cx="260" cy="340" r="14" fill="#ffffff" stroke="#24292f" stroke-width="2"/><line x1="252" y1="348" x2="268" y2="332" stroke="#24292f" stroke-width="2" marker-end="url(#ia)"/>'; },
+    relief: function (open) {
+      var x = open ? 360 : 372;
+      return '<rect x="340" y="410" width="40" height="40" fill="#ffffff" stroke="#24292f" stroke-width="2"/>' +
+        '<line x1="' + x + '" y1="414" x2="' + x + '" y2="446" stroke="#24292f" stroke-width="2" marker-end="url(#ia)"/>' +
+        '<path d="M380,430 l4,-6 l5,12 l5,-12 l5,12 l3,-6"' + K + '/>' +
+        '<line x1="384" y1="444" x2="401" y2="416" stroke="#24292f" stroke-width="1.5" marker-end="url(#ia)"/>' +
+        '<path d="M360,396 H322 V430 H340" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>';
+    },
+    filter: function () { return '<path d="M545,410 l15,15 l-15,15 l-15,-15 z" fill="#ffffff" stroke="#24292f" stroke-width="2"/><line x1="530" y1="425" x2="560" y2="425" stroke="#24292f" stroke-width="1.5" stroke-dasharray="4 3"/>'; },
+    dcv: function (shift) {
+      var b = 440 + shift, y = 280, o = "";
+      for (var i = 0; i < 3; i++) o += '<rect x="' + (b + i * 60) + '" y="' + y + '" width="60" height="60" fill="#ffffff" stroke="#24292f" stroke-width="2"/>';
+      // left box: P to A, B to T
+      o += '<line x1="' + (b + 15) + '" y1="338" x2="' + (b + 15) + '" y2="284" stroke="#24292f" stroke-width="2" marker-end="url(#ia)"/>';
+      o += '<line x1="' + (b + 45) + '" y1="282" x2="' + (b + 45) + '" y2="336" stroke="#24292f" stroke-width="2" marker-end="url(#ia)"/>';
+      // center box: P to T joined, A and B blocked (tandem center)
+      var c = b + 60;
+      o += '<path d="M' + (c + 15) + ',340 V318 H' + (c + 45) + ' V340 M' + (c + 15) + ',280 V292 M' + (c + 8) + ',292 H' + (c + 22) + ' M' + (c + 45) + ',280 V292 M' + (c + 38) + ',292 H' + (c + 52) + '"' + K + '/>';
+      // right box: P to B, A to T (crossed)
+      var r = b + 120;
+      o += '<line x1="' + (r + 15) + '" y1="338" x2="' + (r + 44) + '" y2="284" stroke="#24292f" stroke-width="2" marker-end="url(#ia)"/>';
+      o += '<line x1="' + (r + 15) + '" y1="282" x2="' + (r + 44) + '" y2="336" stroke="#24292f" stroke-width="2" marker-end="url(#ia)"/>';
+      // centering springs and hand lever
+      o += '<path d="M' + b + ',296 l-4,-6 l-5,12 l-5,-12 l-5,12 l-3,-6 M' + (b + 180) + ',310 l4,-6 l5,12 l5,-12 l5,12 l3,-6"' + K + '/>';
+      o += '<path d="M' + b + ',326 h-20 M' + (b - 20) + ',326 l-10,-18"' + K + '/><circle cx="' + (b - 31) + '" cy="306" r="3.5" fill="#24292f"/>';
+      return o;
+    },
+    cyl: function (pos, aCol, bCol, loadTxt) {
+      var px = 490 + 80 * pos, o = "";
+      if (aCol) o += '<rect x="471" y="91" width="' + (px - 471).toFixed(1) + '" height="48" fill="' + aCol + '" opacity="0.75"/><rect x="' + px.toFixed(1) + '" y="91" width="' + (609 - px).toFixed(1) + '" height="48" fill="' + bCol + '" opacity="0.75"/>';
+      o += '<rect x="470" y="90" width="140" height="50"' + K + '/>';
+      o += '<rect x="' + px.toFixed(1) + '" y="110" width="150" height="10" fill="#ffffff" stroke="#24292f" stroke-width="2"/>';
+      o += '<line x1="' + px.toFixed(1) + '" y1="90" x2="' + px.toFixed(1) + '" y2="140" stroke="#24292f" stroke-width="6"/>';
+      if (loadTxt) o += '<rect x="' + (px + 150).toFixed(1) + '" y="95" width="46" height="40" fill="#e8d8b0" stroke="#7a5c12"/>' + T((px + 173).toFixed(1), 120, "Load", "middle");
+      return o;
+    }
+  };
+  function wire(pts, color, flow) {
+    var dd = "M" + pts.map(function (p) { return p[0] + "," + p[1]; }).join(" L");
+    var o = '<path d="' + dd + '" stroke="' + color + '" stroke-width="5" fill="none" stroke-linejoin="round"/>';
+    if (flow) o += '<path d="' + dd + '" stroke="#ffffff" stroke-width="1.8" fill="none" stroke-dasharray="7 7" stroke-dashoffset="' + (-flow * phase).toFixed(1) + '"/>';
+    return o;
+  }
+  function drawIso(s) {
+    var col = s.pPump > U.hi ? HI : LO, g = "", aCol, bCol, aFlow = 0, bFlow = 0;
+    if (s.mode === "hold") { aCol = st.F > 0 ? TR : LO; bCol = LO; }
+    else if (st.lever === "raise") { aCol = col; bCol = LO; aFlow = s.moving ? 1 : 0; bFlow = s.moving ? -1 : 0; }
+    else { aCol = LO; bCol = col; aFlow = s.moving ? -1 : 0; bFlow = s.moving ? 1 : 0; }
+    g += wire([[200, 480], [200, 442]], LO, 1);
+    g += wire([[200, 398], [200, 380], [360, 380]], col, 1);
+    g += wire([[360, 380], [515, 380], [515, 340]], col, s.relief ? 0 : 1);
+    g += wire([[360, 380], [360, 410]], col, s.relief ? 1 : 0);
+    g += wire([[360, 450], [360, 480]], LO, s.relief ? 1 : 0);
+    var rf = (s.mode === "hold" || s.moving) ? 1 : 0;
+    g += wire([[545, 340], [545, 410]], LO, rf) + wire([[545, 440], [545, 480]], LO, rf);
+    g += wire([[515, 280], [515, 200], [485, 200], [485, 140]], aCol, aFlow);
+    g += wire([[545, 280], [545, 200], [595, 200], [595, 140]], bCol, bFlow);
+    g += '<line x1="260" y1="380" x2="260" y2="354" stroke="#24292f" stroke-width="2"/><circle cx="260" cy="380" r="4" fill="#24292f"/><circle cx="360" cy="380" r="4" fill="#24292f"/>';
+    g += SYM.tank(200) + SYM.tank(360) + SYM.tank(545) + SYM.engine() + SYM.pump() + SYM.gauge() + SYM.relief(s.relief) + SYM.filter();
+    g += SYM.dcv(st.lever === "raise" ? 60 : st.lever === "lower" ? -60 : 0);
+    g += SYM.cyl(pos, aCol, bCol, true);
+    g += T(505, 272, "A", "end") + T(556, 272, "B") + T(505, 358, "P", "end") + T(556, 358, "T");
+    g += T(134, 454, "Engine", "middle") + T(232, 438, "Pump") + T(282, 336, "Gauge: " + U.fp(s.pPump), "start", ' font-weight="700"');
+    g += T(410, 424, "Relief valve:") + T(410, 441, s.relief ? "OPEN" : "closed", "start", s.relief ? ' font-weight="700" fill="#b42318"' : "");
+    g += T(568, 430, "Filter") + T(600, 374, "Directional control valve (DCV)") + T(540, 80, "Cylinder", "middle");
+    g += T(280, 498, "The three reservoir symbols are the same reservoir.", "start", ' fill="#57606a" font-size="12"');
+    $("isog").innerHTML = g;
+  }
+  window.__legend = function () {
+    function cell(i, name, body, dx, dy, k) {
+      var cx = 20 + (i % 4) * 215, cy = 20 + Math.floor(i / 4) * 150;
+      return '<rect x="' + cx + '" y="' + cy + '" width="205" height="140" fill="#ffffff" stroke="#d0d7de"/>' +
+        '<g transform="translate(' + (cx + dx) + ',' + (cy + dy) + ') scale(' + (k || 1) + ')">' + body + '</g>' +
+        '<text x="' + (cx + 102) + '" y="' + (cy + 128) + '" text-anchor="middle" font-size="13">' + name + '</text>';
+    }
+    var o = "";
+    o += cell(0, "Reservoir (tank)", '<line x1="200" y1="440" x2="200" y2="480" stroke="#24292f" stroke-width="2"/>' + SYM.tank(200), -98, -400);
+    o += cell(1, "Pump (fixed flow), with engine", SYM.engine() + SYM.pump() + '<path d="M200,398 V385 M200,442 V455"' + K + '/>', -62, -360);
+    o += cell(2, "Relief valve (adjustable)", '<path d="M360,396 V410 M360,450 V462"' + K + '/>' + SYM.relief(false), -262, -372);
+    o += cell(3, "Pressure gauge", '<line x1="260" y1="354" x2="260" y2="372" stroke="#24292f" stroke-width="2"/>' + SYM.gauge(), -158, -296);
+    o += cell(4, "DCV: 4 ports, 3 positions, lever", SYM.dcv(0) + '<path d="M515,280 V268 M545,280 V268 M515,340 V352 M545,340 V352"' + K + '/>', -276, -163, 0.72);
+    o += cell(5, "Cylinder (double-acting)", SYM.cyl(0.3, null, null, false) + '<path d="M485,140 V152 M595,140 V152"' + K + '/>', -352, -34, 0.8);
+    o += cell(6, "Filter", '<path d="M545,395 V410 M545,440 V455"' + K + '/>' + SYM.filter(), -443, -372);
+    o += cell(7, "Lines and joints", '<path d="M0,0 H100"' + K + '/><text x="110" y="4" font-size="12">working line</text><path d="M0,22 H100" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/><text x="110" y="26" font-size="12">pilot line</text><path d="M10,56 H70 M40,42 V70"' + K + '/><circle cx="40" cy="56" r="4" fill="#24292f"/><text x="40" y="86" font-size="12" text-anchor="middle">joined</text><path d="M110,56 H170 M140,42 V70"' + K + '/><text x="140" y="86" font-size="12" text-anchor="middle">not joined</text>', 12, 16);
+    return o;
+  };
+
   function describe(s) {
     var where, cyl, msg, bad = false;
     if (s.mode === "hold") { where = "Through the control valve and back to the reservoir, at low pressure"; cyl = "Held. Both cylinder ports are blocked, so the oil under the piston is trapped"; msg = "Hold. The pump still makes flow, but nothing resists it, so the gauge is close to zero. The trapped oil holds the load."; }
-    else if (s.mode === "up") { where = "To the cylinder"; cyl = "Rises at " + s.v.toFixed(1) + " in/s"; msg = "Raise. The pressure rises only until it is high enough to lift the load: " + fmt(s.pPump) + " psi. This is below the relief setting, so the relief valve stays closed."; }
-    else if (s.mode === "stall") { where = "Over the relief valve, back to the reservoir"; cyl = "Does not move. The load is too heavy"; bad = true; msg = "The load needs " + fmt(s.pLoad) + " psi, but the relief valve opens at " + fmt(st.P) + " psi. The relief valve protects the pump, hoses and cylinder. All the pump power turns to heat in the oil."; }
+    else if (s.mode === "up") { where = "To the cylinder"; cyl = "Rises at " + U.fv(s.v); msg = "Raise. The pressure rises only until it is high enough to lift the load: " + U.fpl(s.pPump) + ". This is below the relief setting, so the relief valve stays closed."; }
+    else if (s.mode === "stall") { where = "Over the relief valve, back to the reservoir"; cyl = "Does not move. The load is too heavy"; bad = true; msg = "The load needs " + U.fpl(s.pLoad) + ", but the relief valve opens at " + U.fpl(st.P) + ". The relief valve protects the pump, hoses and cylinder. All the pump power turns to heat in the oil."; }
     else if (s.mode === "top" || s.mode === "bottom") { where = "Over the relief valve, back to the reservoir"; cyl = "At the end of its stroke"; bad = true; msg = "The piston is at the end of its stroke, so the oil has nowhere to go. The pressure rises to the relief setting and the relief valve opens. Move the lever to Hold."; }
-    else { where = "To the rod end of the cylinder"; cyl = "Lowers at " + s.v.toFixed(1) + " in/s"; msg = "Lower. The load pushes the piston down, so the pump needs almost no pressure. Real machines add a valve to control the lowering speed."; }
-    var rows = [["Pressure at the pump", fmt(s.pPump) + " psi"], ["Where the pump flow goes", where], ["Cylinder", cyl], ["Relief valve", s.relief ? "OPEN" : "Closed (set at " + fmt(st.P) + " psi)"]];
+    else { where = "To the rod end of the cylinder"; cyl = "Lowers at " + U.fv(s.v); msg = "Lower. The load pushes the piston down, so the pump needs almost no pressure. Real machines add a valve to control the lowering speed."; }
+    var rows = [["Pressure at the pump", U.fpl(s.pPump)], ["Where the pump flow goes", where], ["Cylinder", cyl], ["Relief valve", s.relief ? "OPEN" : "Closed (set at " + U.fpl(st.P) + ")"]];
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
     var el = $("status"); el.className = "status" + (bad ? " stall" : ""); el.textContent = msg;
   }
@@ -221,7 +342,8 @@
     if (s.moving) { pos += s.moving * dt * s.v / L; pos = Math.max(0, Math.min(1, pos)); s = state(); }
     if (!still) phase += dt * 28;
     draw(s);
-    var key = s.mode + "|" + st.F + "|" + st.P;
+    drawIso(s);
+    var key = s.mode + "|" + st.F + "|" + st.P + "|" + unitKey;
     if (key !== lastKey) { lastKey = key; describe(s); report(); }
     requestAnimationFrame(tick);
   }
@@ -238,6 +360,21 @@
     return set;
   }
   var setF = bind("F"), setP = bind("P");
+  function setUnits(k, keep) {
+    unitKey = SYS[k] ? k : "us"; U = SYS[unitKey];
+    L = U.L; Acap = Math.PI * U.D * U.D / 4; Aring = Acap - Math.PI * U.d * U.d / 4; q = U.qv;
+    ["F", "P"].forEach(function (n) {
+      var c = U[n]; DEF[n] = c[3]; st[n] = c[3];
+      ["r", "n"].forEach(function (e) { var el = $(n + e); el.min = c[0]; el.max = c[1]; el.step = c[2]; });
+      $(n + "u").textContent = c[4];
+    });
+    $("sysTxt").textContent = U.txt;
+    document.querySelectorAll("[data-units]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-units") === unitKey)); });
+    if (!keep) { try { localStorage.setItem("hpam-units", unitKey); } catch (e) {} }
+  }
+  function switchUnits(k, keep) { setUnits(k, keep); reset(); }
+  document.querySelectorAll("[data-units]").forEach(function (b) { b.addEventListener("click", function () { switchUnits(b.getAttribute("data-units")); }); });
+  window.addEventListener("storage", function (e) { if (e.key === "hpam-units" && e.newValue && e.newValue !== unitKey) switchUnits(e.newValue, true); });
   function reset() { setF(DEF.F); setP(DEF.P); setLever(DEF.lever); pos = 0.25; document.querySelectorAll("input[name=pred]").forEach(function (r) { r.checked = false; }); $("predFb").textContent = ""; }
   $("reset").addEventListener("click", reset);
   $("checkPred").addEventListener("click", function () {
@@ -253,7 +390,9 @@
   }
   window.addEventListener("load", report); window.addEventListener("resize", report);
   document.addEventListener("click", function () { setTimeout(report, 50); });
-  window.__sys = { set: function (v) { if (v.F !== undefined) setF(v.F); if (v.P !== undefined) setP(v.P); if (v.lever) setLever(v.lever); if (v.pos !== undefined) pos = v.pos; }, get: function () { var s = state(); s.pos = pos; return s; } };
+  window.__sys = { set: function (v) { if (v.F !== undefined) setF(v.F); if (v.P !== undefined) setP(v.P); if (v.lever) setLever(v.lever); if (v.pos !== undefined) pos = v.pos; }, get: function () { var s = state(); s.pos = pos; return s; }, units: function (k) { switchUnits(k); } };
+  var saved = null; try { saved = localStorage.getItem("hpam-units"); } catch (e) {}
+  setUnits(saved || "us", true);
   reset();
   requestAnimationFrame(tick);
 })();

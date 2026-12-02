@@ -24,7 +24,7 @@ This lesson uses these ideas from Lessons 1.1 and 1.2:
 
 ## Why hydraulic systems need respect
 
-Working pressures on agricultural machines are often between about 2,000 and 3,000 psi. The exact value depends on the machine, so check the operator's manual. A car tire holds about 35 psi. The oil in a loader hose can be at 70 times that pressure or more.
+Working pressures on agricultural machines are often between about 2,000 and 3,000 psi (about 14 to 21 MPa, or 140 to 210 bar). The exact value depends on the machine, so check the operator's manual. A car tire holds about 35 psi (about 0.24 MPa). The oil in a loader hose can be at 70 times that pressure or more.
 
 Three facts cause most injuries:
 

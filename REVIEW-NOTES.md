@@ -38,3 +38,4 @@ File: `docs/ch01-introduction-and-safety/interactive/basic-system.html`. Built a
 - Lesson 1.3 has no figure. A drawing of the cardboard leak check is possible.
 - Lesson 1.3 gives "often between about 2,000 and 3,000 psi" as a typical range for working pressure. Confirm that this range suits the machines the students see.
 - Lesson 1.2 uses p = F / A before Lesson 2.1 explains pressure in full. It is introduced there in one sentence.
+- **ISO symbols.** Lesson 1.2 now has a symbol chart (Figure 1.2-1) and an animated circuit diagram beside the pictorial drawing. The symbols were drawn from the common ISO 1219-1 conventions. They were not checked line by line against the current edition of the standard. Do that standards review before the book is released.

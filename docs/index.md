@@ -14,7 +14,9 @@ This book teaches hydraulic power through the machines that use it on the farm. 
 
 ## Units
 
-The book uses US customary units (psi, gpm, in, lb). Formulas are written without unit constants. Convert to consistent units first, then substitute.
+The book gives examples in US customary units (psi, gpm, in, lb) and in SI units (MPa, L/min, mm, N). Choose your units with the tabs in a lesson or the Units buttons in an animation. The book remembers your choice.
+
+Formulas are written without unit constants. Convert to consistent units first, then substitute.
 
 ## Start here
 

@@ -11,6 +11,7 @@ After this lesson, you will be able to:
 - Name the seven basic parts of a hydraulic system and state what each one does.
 - Trace the path of the oil when a cylinder raises a load, holds it and lowers it.
 - Explain what the relief valve does and name two conditions that make it open.
+- Recognize the standard symbol for each basic part in a circuit diagram.
 
 ## Before you start
 
@@ -19,7 +20,10 @@ This lesson uses these ideas from Lesson 1.1:
 - The path of power: engine, pump, lines, control valve, actuator, load.
 - An **actuator** is a cylinder or a hydraulic motor.
 
-One new term is needed. **Pressure** is how hard the oil pushes on each square inch of a surface. Its unit here is pounds per square inch (psi). Lesson 2.1 explains pressure in detail.
+One new term is needed. **Pressure** is how hard the oil pushes on each square inch of a surface. Its unit is pounds per square inch (psi) in US customary units and megapascals (MPa) in SI units. One megapascal is 10 bar. Lesson 2.1 explains pressure in detail.
+
+!!! note "Units"
+    This book gives examples in US customary units and in SI units. Select a tab to choose. The animations follow your choice. The two versions use different round numbers; one is not a conversion of the other.
 
 ## Seven basic parts
 
@@ -56,11 +60,29 @@ The relief valve is a safety part, not a working part. When it is open, all the 
 !!! warning "Safety: do not change a relief valve setting"
     The manufacturer chooses the relief setting to protect the hoses, the pump and the structure of the machine. Turning it up to get more force can burst a hose or break a part. Only trained people adjust relief valves, with a pressure gauge and the manufacturer's procedure.
 
+## Symbols for the parts
+
+Hydraulic circuits are drawn with standard symbols, so that a technician anywhere can read them. The international standard is ISO 1219-1. This book uses its symbols in all circuit diagrams.
+
+<figure markdown>
+![Chart of eight symbols: reservoir, pump with engine, relief valve, pressure gauge, directional control valve, cylinder, filter and line types.](assets/basic-symbols.svg)
+<figcaption>Figure 1.2-1. Symbols for the basic parts, in the style of ISO 1219-1. <a href="assets/basic-symbols.svg" target="_blank" rel="noopener">Open the chart larger</a>.</figcaption>
+</figure>
+
+Four rules help you read any symbol:
+
+- **A symbol shows what a part does, not what it looks like.** It also does not show the size of the part or where it is on the machine.
+- **A valve is drawn with one box for each position.** The directional control valve here has three positions, so it has three boxes. The lines of the circuit connect to the box for the position the valve is in when nobody touches it. To read another position, imagine that the boxes slide until that box is at the lines.
+- **Arrows inside a box show the flow paths. A short T shows a blocked port.**
+- **Solid lines carry the working flow. Dashed lines are pilot lines:** they carry only a pressure signal. A dot shows that two lines are joined.
+
+Look at the relief valve symbol. The arrow is set to one side of the flow line, which means the valve is normally closed. The dashed pilot line brings the inlet pressure to one side of the valve. The spring pushes on the other side. When the pressure overcomes the spring, the arrow lines up with the flow line and oil passes. The slanted arrow through the spring means the setting is adjustable.
+
 ## See it work
 
-The drawing shows the seven parts connected as a working system. The pump runs all the time, as it does on a machine with a simple gear pump. Predict first, then try each step.
+The first drawing shows the seven parts connected as a working system. The second drawing shows the same system as a circuit diagram with ISO symbols. Both move together. The pump runs all the time, as it does on a machine with a simple gear pump. Predict first, then try each step.
 
-<iframe class="interactive" src="interactive/basic-system.html" title="Basic hydraulic system: a lever with Raise, Hold and Lower, sliders for the load and the relief valve setting, and a table that states the pressure, the oil path, and the state of the cylinder and the relief valve"></iframe>
+<iframe class="interactive" src="interactive/basic-system.html" title="Basic hydraulic system, as a simplified drawing and as an ISO circuit diagram: a lever with Raise, Hold and Lower, sliders for the load and the relief valve setting, and a table that states the pressure, the oil path, and the state of the cylinder and the relief valve"></iframe>
 
 [Open the system in a new tab](interactive/basic-system.html){target="_blank" rel="noopener"}
 
@@ -68,12 +90,14 @@ The drawing shows the seven parts connected as a working system. The pump runs a
 
 1. Answer the prediction question at the top.
 2. With the lever in **Hold**, find where the pump flow goes. Read the gauge.
-3. Select **Raise**. Follow the red line. Read the gauge while the load rises.
-4. Keep **Raise** selected until the piston reaches the top. Watch the gauge and the relief valve.
+3. Select **Raise**. Follow the red line in both drawings. In the circuit diagram, see which box of the DCV is now at the lines. Read the gauge while the load rises.
+4. Keep **Raise** selected until the piston reaches the top. Watch the gauge and the relief valve. In the circuit diagram, the arrow in the relief valve symbol moves onto the flow line.
 5. Select **Lower**, then **Hold**.
 6. Increase the load in steps and select **Raise** each time. Find the load at which the cylinder no longer moves.
 
-The table under the drawing states the same results as text.
+The table under the drawings states the same results as text.
+
+In the circuit diagram the cylinder lies on its side, and the reservoir appears three times. This is normal. A circuit diagram shows connections, not positions, and each line that returns to the reservoir gets its own reservoir symbol.
 
 ### What the three lever positions do
 
@@ -87,33 +111,57 @@ The valve in this drawing is one common type. Other valve and pump types behave 
 
 You do not need a calculation to use this system, but one simple comparison explains the result of step 6.
 
-**Given:** the oil pushes on a piston with an area of 4.91 in². The load is 6,000 lb. The relief valve is set at 2,500 psi.
-
-**Find:** the pressure needed to raise the load, and whether the relief valve opens.
-
 **Equation:** pressure is force divided by area.
 
 \[
 p = \frac{F}{A}
 \]
 
-where \( p \) is the pressure (psi), \( F \) is the force (lb) and \( A \) is the area the oil pushes on (in²).
+where \( p \) is the pressure, \( F \) is the force and \( A \) is the area the oil pushes on. Use lb, in² and psi together, or N, mm² and MPa together.
 
-**Calculation:**
+=== "US customary"
 
-\[
-p = \frac{6{,}000\ \text{lb}}{4.91\ \text{in}^2} = 1{,}222\ \text{psi}
-\]
+    **Given:** the oil pushes on a piston with an area of 4.91 in². The load is 6,000 lb. The relief valve is set at 2,500 psi.
 
-**What the answer means:** the load needs about 1,220 psi. This is below the 2,500 psi setting, so the relief valve stays closed and the load rises. The gauge in the drawing shows the same value.
+    **Find:** the pressure needed to raise the load, and whether the relief valve opens.
 
-The largest load this cylinder can raise is the one that needs 2,500 psi:
+    **Calculation:**
 
-\[
-F = p \times A = 2{,}500\ \frac{\text{lb}}{\text{in}^2} \times 4.91\ \text{in}^2 = 12{,}275\ \text{lb}
-\]
+    \[
+    p = \frac{6{,}000\ \text{lb}}{4.91\ \text{in}^2} = 1{,}222\ \text{psi}
+    \]
 
-A heavier load does not move. The relief valve opens instead.
+    **What the answer means:** the load needs about 1,220 psi. This is below the 2,500 psi setting, so the relief valve stays closed and the load rises. The gauge in the drawing shows the same value.
+
+    The largest load this cylinder can raise is the one that needs 2,500 psi:
+
+    \[
+    F = p \times A = 2{,}500\ \frac{\text{lb}}{\text{in}^2} \times 4.91\ \text{in}^2 = 12{,}275\ \text{lb}
+    \]
+
+    A heavier load does not move. The relief valve opens instead.
+
+=== "SI (metric)"
+
+    **Given:** the oil pushes on a piston with an area of 3,117 mm². The load is 27 kN, which is 27,000 N. The relief valve is set at 17.5 MPa (175 bar).
+
+    **Find:** the pressure needed to raise the load, and whether the relief valve opens.
+
+    **Calculation:**
+
+    \[
+    p = \frac{27{,}000\ \text{N}}{3{,}117\ \text{mm}^2} = 8.66\ \frac{\text{N}}{\text{mm}^2} = 8.66\ \text{MPa}
+    \]
+
+    **What the answer means:** the load needs about 8.7 MPa (87 bar). This is below the 17.5 MPa setting, so the relief valve stays closed and the load rises. The gauge in the drawing shows the same value.
+
+    The largest load this cylinder can raise is the one that needs 17.5 MPa:
+
+    \[
+    F = p \times A = 17.5\ \frac{\text{N}}{\text{mm}^2} \times 3{,}117\ \text{mm}^2 = 54{,}550\ \text{N} = 54.6\ \text{kN}
+    \]
+
+    A heavier load does not move. The relief valve opens instead.
 
 **Assumptions:** no friction and no pressure loss in the lines. A real system lifts a little less. Lesson 6.2 covers cylinder force and speed in full.
 
@@ -148,6 +196,7 @@ A cylinder that slowly sinks in Hold points to oil that is leaking past a seal i
 - The DCV sends oil to raise, hold or lower the load.
 - The relief valve limits the pressure. It opens when the load is too heavy or when the actuator reaches the end of its stroke.
 - When the relief valve is open, the pump's power turns into heat.
+- Circuit diagrams use ISO 1219-1 symbols. A symbol shows what a part does. A valve has one box for each position.
 - Do not change a relief valve setting to get more force.
 
 ## Practice questions
@@ -163,24 +212,48 @@ A cylinder that slowly sinks in Hold points to oil that is leaking past a seal i
     **Answer:** reservoir, pump, pressure line, DCV (P to A), bottom of the cylinder. At the same time, the oil above the piston leaves through port B, passes through the DCV (B to T), the return line and the filter, and returns to the reservoir.
 
 ??? question "Practice 3: Predict"
-    The relief valve is set at 2,500 psi. A load needs 1,800 psi to rise. The operator selects Raise. (a) What does the gauge show while the load rises? (b) What does it show after the piston reaches the top, if the lever stays in Raise?
+    === "US customary"
 
-    **Answer:** (a) about 1,800 psi. (b) 2,500 psi.
+        The relief valve is set at 2,500 psi. A load needs 1,800 psi to rise. The operator selects Raise. (a) What does the gauge show while the load rises? (b) What does it show after the piston reaches the top, if the lever stays in Raise?
+
+        **Answer:** (a) about 1,800 psi. (b) 2,500 psi.
+
+    === "SI (metric)"
+
+        The relief valve is set at 17.5 MPa. A load needs 12 MPa to rise. The operator selects Raise. (a) What does the gauge show while the load rises? (b) What does it show after the piston reaches the top, if the lever stays in Raise?
+
+        **Answer:** (a) about 12 MPa. (b) 17.5 MPa.
 
     **Why:** while the load moves, the pressure is only what the load needs. At the end of the stroke the oil has nowhere to go, so the pressure rises to the relief setting.
 
 ??? question "Practice 4: Calculate"
-    A cylinder has a piston area of 7 in². The relief valve is set at 2,000 psi. Can the cylinder raise a load of 16,000 lb?
+    === "US customary"
 
-    **Answer:** no.
+        A cylinder has a piston area of 7 in². The relief valve is set at 2,000 psi. Can the cylinder raise a load of 16,000 lb?
 
-    \( p = 16{,}000 / 7 = 2{,}286 \) psi. This is above 2,000 psi, so the relief valve opens and the load does not move. The largest load is \( 2{,}000 \times 7 = 14{,}000 \) lb, without friction.
+        **Answer:** no.
 
-??? question "Practice 5: Explain"
+        \( p = 16{,}000 / 7 = 2{,}286 \) psi. This is above 2,000 psi, so the relief valve opens and the load does not move. The largest load is \( 2{,}000 \times 7 = 14{,}000 \) lb, without friction.
+
+    === "SI (metric)"
+
+        A cylinder has a piston area of 4,500 mm². The relief valve is set at 14 MPa. Can the cylinder raise a load of 70 kN?
+
+        **Answer:** no.
+
+        \( p = 70{,}000 / 4{,}500 = 15.6 \) MPa. This is above 14 MPa, so the relief valve opens and the load does not move. The largest load is \( 14 \times 4{,}500 = 63{,}000 \) N = 63 kN, without friction.
+
+??? question "Practice 5: Read the symbol"
+    In the circuit diagram, the center box of the DCV shows a line that joins P and T, and a short T at A and at B. What does this box tell you?
+
+    **Answer:** with the valve in its center position (Hold), the pump flow at P passes to the reservoir at T. Ports A and B are blocked, so the oil in the cylinder is trapped and the load is held.
+
+??? question "Practice 6: Explain"
     A neighbor wants more lifting force from an old loader and plans to tighten the relief valve adjusting screw. Give two reasons not to do this.
 
     **Answer:** (1) the hoses, pump and cylinders are rated for the original pressure, and a higher pressure can burst a hose or break a part. (2) The loader frame and the tractor's front axle are designed for the original force. Without a pressure gauge, nobody knows what pressure the new setting gives.
 
 *[psi]: pounds per square inch
+*[MPa]: megapascals
 *[DCV]: directional control valve
 *[SCV]: selective control valve

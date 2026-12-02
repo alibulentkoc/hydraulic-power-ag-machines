@@ -226,12 +226,13 @@ Before developing the full e-book, create **one sample lesson** using these inst
 - Two editions from one source. Class-only material (HTS-2, FluidSIM, course pages) goes in `lab.md` or `docs/class/` only.
 - The self-paced edition never names the course. `tools/verify.py` fails if "AGM" appears in it.
 - Chapter order follows the course lecture order. The two-cylinder pick-and-place arm is the running example.
-- US customary units. Formulas are written without unit constants: convert to consistent units first, then substitute.
+- Two unit systems: US customary (in, lb, psi, gpm) and SI (mm, N or kN, MPa with bar noted, L/min). Worked examples and number questions give both in tabs labeled "US customary" and "SI (metric)". The SI version uses its own round numbers and is not a conversion. Animations have a Units switch and follow the same choice. Formulas are written without unit constants: convert to consistent units first, then substitute.
 - ASD-STE100 Simplified Technical English. Short sentences. ASCII punctuation only, except inside math.
 - Write the tractor valve as "tractor DCV (SCV)".
 - Design problems start from the load and work backward (design from the end).
 - Notation matches the digital twin: 2D, y up, triangle ratios (dx/L, dy/L) for cylinder forces.
 - Fonts (changes the brief's Source Sans 3, approved by the instructor): Atkinson Hyperlegible for body text, Bitter for headings, both bundled in docs/vendor/fonts. Headings in the dark blue accent.
+- Circuit diagrams use ISO 1219-1 symbols for all components. Pictorial and section drawings are used only to show what a part looks like or what happens inside it, and each one is paired with or followed by the symbol. New symbols are added to Appendix B.
 - Table captions above tables. Figure captions below figures.
 - Simulations stay in their own repositories. Chapters link to them and describe only what they actually do.
 - Chapters contain one or more lessons (for example Lesson 6.2). Each lesson has its own page. Lesson structure in the template: practical question, What you will be able to do, How it works, See it work, Worked example (with an optional Deeper look), Check your understanding, On the farm, Key points, Practice questions. Answers sit in collapsible boxes.
