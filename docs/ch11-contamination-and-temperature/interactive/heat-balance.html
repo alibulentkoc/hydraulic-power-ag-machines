@@ -44,7 +44,7 @@
     <legend>Oil cooler</legend>
     <div class="lever">
       <button type="button" data-cool="on" aria-pressed="true">Clean</button>
-      <button type="button" data-cool="half" aria-pressed="false">Blocked fins</button>
+      <button type="button" data-cool="half" aria-pressed="false">Dusty air fins</button>
       <button type="button" data-cool="off" aria-pressed="false">None</button>
     </div>
   </fieldset>
@@ -54,7 +54,7 @@
   <section>
     <h2 class="vh">Cross section of the reservoir, with the cooler and a thermometer (simplified)</h2>
     <div class="drawing">
-    <svg id="pic" viewBox="0 0 840 420" role="img" aria-label="A cross section of a reservoir. Return oil comes through an oil cooler and enters below the oil level at the left. A baffle in the middle makes the oil take a long path to the suction strainer at the right. Air bubbles rise, and dirt settles on the bottom. Arrows show heat that leaves the walls. A thermometer at the right shows the oil temperature with green, yellow and red zones. The results table gives the same information as text.">
+    <svg id="pic" viewBox="0 0 840 420" role="img" aria-label="A cross section of a reservoir. Return oil comes through an oil cooler and enters below the oil level at the left. A baffle in the middle makes the oil take a long path to the suction strainer at the right. A thin drain line ends above the oil level. Air bubbles rise, and dirt settles on the bottom. Arrows show heat that leaves the walls. A thermometer at the right shows the oil temperature with green, yellow and red zones. The results table gives the same information as text.">
       <defs>
         <linearGradient id="steelH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#66717C"/><stop offset=".3" stop-color="#C9D0D6"/><stop offset=".5" stop-color="#F1F4F6"/><stop offset=".75" stop-color="#A5AEB7"/><stop offset="1" stop-color="#66717C"/></linearGradient>
       </defs>
@@ -82,9 +82,9 @@
   var E = ' stroke="#66717C" stroke-width="1.5"';
   var SYS = {
     us: { P: [5, 60, 1, 20, "hp"], N: [50, 95, 5, 75, "%"], A: [30, 110, 5, 80, "°F"], kA: 0.03, C: 0.08, ok: 140, hot: 180, lo: 40, hi: 260, step: 40, tu: " °F", pu: " hp",
-          txt: "The reservoir has a surface of 30 ft² and gives 0.001 hp to the air for each ft² and each °F of temperature difference. The clean cooler removes 0.08 hp for each °F. With blocked fins it removes a quarter of that." },
+          txt: "The reservoir has a surface of 30 ft² and gives 0.001 hp to the air for each ft² and each °F of temperature difference. The clean cooler removes 0.08 hp for each °F. With dust and chaff on its air fins it removes a quarter of that." },
     si: { P: [4, 45, 1, 15, "kW"], N: [50, 95, 5, 75, "%"], A: [0, 45, 5, 25, "°C"], kA: 0.042, C: 0.11, ok: 60, hot: 82, lo: 0, hi: 130, step: 20, tu: " °C", pu: " kW",
-          txt: "The reservoir has a surface of 2.8 m² and gives 15 W to the air for each m² and each °C of temperature difference. The clean cooler removes 0.11 kW for each °C. With blocked fins it removes a quarter of that." }
+          txt: "The reservoir has a surface of 2.8 m² and gives 15 W to the air for each m² and each °C of temperature difference. The clean cooler removes 0.11 kW for each °C. With dust and chaff on its air fins it removes a quarter of that." }
   };
   var U = SYS.us, st = { P: 0, N: 0, A: 0, cool: "on" }, phase = 0, last = null, lastKey = "", Tn = null;
   function calc() {
@@ -108,11 +108,14 @@
     var oc = oilCol(Tn), cooled = st.cool !== "none" && c.c > 0 ? oilCol(Tn - (Tn - st.A) * (st.cool === "on" ? 0.35 : 0.1)) : oc;
     // return line with the cooler, suction line
     g += H.pipe([[30, 100], [100, 100]], oc, 1, phase, 10) + H.pipe([[100, 100], [230, 100], [230, 176]], cooled, 1, phase, 10);
-    g += H.pipe([[500, 176], [500, 60], [600, 60]], oc, 1, -phase, 10);
+    g += H.pipe([[500, 176], [500, 60], [600, 60]], oc, 1, phase, 10);
     // reservoir: walls, air space, oil
     g += '<rect x="150" y="170" width="410" height="210" rx="6" fill="#A5AEB7"' + E + '/><rect x="157" y="177" width="396" height="196" fill="#ffffff"/><rect x="157" y="216" width="396" height="157" fill="' + oc + '"/>';
     g += '<rect x="224" y="176" width="12" height="150" fill="' + cooled + '" stroke="#24292f" stroke-width="1.5"/><rect x="494" y="176" width="12" height="130" fill="' + oc + '" stroke="#24292f" stroke-width="1.5"/>';
     g += '<rect x="352" y="250" width="6" height="123" fill="#66717C"/>';
+    // drain line: ends in the air space, above the oil level
+    g += '<rect x="526" y="120" width="8" height="80" fill="#f6e3a1" stroke="#24292f" stroke-width="1.5"/>';
+    for (i = 0; i < 2; i++) { y = 202 + ((phase * 0.4 + i * 8) % 14); g += '<circle cx="530" cy="' + y.toFixed(1) + '" r="2" fill="' + oc + '"/>'; }
     // strainer
     g += '<rect x="482" y="306" width="36" height="40" fill="#ffffff" stroke="#24292f" stroke-width="1.5"/>';
     for (i = 488; i < 518; i += 6) g += '<line x1="' + i + '" y1="306" x2="' + i + '" y2="346" stroke="#8c959f"/>';
@@ -130,7 +133,7 @@
       g += '<rect x="86" y="62" width="100" height="76" rx="4" fill="#d8dee4"' + E + '/>';
       for (i = 94; i < 182; i += 8) g += '<line x1="' + i + '" y1="66" x2="' + i + '" y2="134" stroke="' + (st.cool === "half" ? "#7a5a2e" : "#57606a") + '" stroke-width="' + (st.cool === "half" ? 5 : 2) + '"/>';
       g += '<rect x="86" y="94" width="100" height="12" fill="' + cooled + '" opacity="0.85"/>';
-      g += T(136, 52, st.cool === "half" ? "Oil cooler: fins blocked" : "Oil cooler", "middle", st.cool === "half" ? ' font-weight="700" fill="#b42318"' : ' font-weight="700"');
+      g += T(136, 52, st.cool === "half" ? "Cooler: dust on the air side" : "Air-cooled oil cooler", "middle", st.cool === "half" ? ' font-weight="700" fill="#b42318"' : ' font-weight="700"');
       if (c.qc > 0.05) { g += '<g transform="rotate(-90 136 40)">' + wavy(140, 40, 12, 1.5 + 3 * Math.min(1, c.qc / c.heat)) + '</g>'; }
     } else g += T(136, 82, "No cooler", "middle", ' font-weight="700"');
     // heat from the reservoir walls
@@ -148,7 +151,7 @@
     g += T(610, 56 + 0.35 * FS, "To the pump");
     g += lead(330, 128, 318, 152, "Breather with filter") + lead(110, 236, 136, 236, "Sight gauge", "end") + T(106, 241 + 1.15 * FS, "with thermometer", "end") + lead(110, 330, 224, 310, "Return line", "end");
     g += lead(300, 404, 355, 372, "Baffle", "end") + lead(420, 404, 498, 348, "Suction strainer") + lead(200, 404, 268, 390, "Drain plug", "end");
-    g += T(396, 204, "Air space", "middle");
+    g += T(396, 204, "Air space", "middle") + lead(590, 130, 535, 140, "Drain line") + T(594, 135 + 1.15 * FS, "above the oil");
     g += T(300, 30, "Heat made by the system: " + c.heat.toFixed(1) + U.pu, "start", ' font-weight="700"');
     $("sys").innerHTML = g;
   }
@@ -156,8 +159,8 @@
     var rows = [["Heat made by the system", c.heat.toFixed(1) + U.pu], ["Steady oil temperature", fmt(Math.round(c.Ts)) + U.tu], ["Heat that the reservoir removes", c.qr.toFixed(1) + U.pu], ["Heat that the cooler removes", c.qc.toFixed(1) + U.pu], ["Temperature rise above the air", fmt(Math.round(c.dT)) + U.tu]];
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
     var msg = c.level === 0 ? "The oil temperature is in the normal range. The heat that leaves is equal to the heat that the system makes."
-      : c.level === 1 ? "The oil is hot. It is thinner, the leakage is higher, and the oil ages faster. " + (st.cool === "half" ? "Clean the fins of the cooler." : "Lower the heat or add cooling.")
-      : "The oil is too hot. The oil and the seals are damaged at this temperature. Stop the work and find the cause. " + (st.cool === "off" ? "The walls of the reservoir alone cannot remove this heat. The system needs a cooler." : st.cool === "half" ? "Clean the fins of the cooler." : "The system loses too much power as heat.");
+      : c.level === 1 ? "The oil is hot. It is thinner, the leakage is higher, and the oil ages faster. " + (st.cool === "half" ? "Dust and chaff cover the air fins, so less air passes the cooler. Blow the fins clean." : "Lower the heat or add cooling.")
+      : "The oil is too hot. The oil and the seals are damaged at this temperature. Stop the work and find the cause. " + (st.cool === "off" ? "The walls of the reservoir alone cannot remove this heat. The system needs a cooler." : st.cool === "half" ? "Dust and chaff cover the air fins, so less air passes the cooler. Blow the fins clean." : "The system loses too much power as heat.");
     var el = $("status"); el.className = "status" + (c.level === 2 ? " stall" : ""); el.textContent = msg;
   }
   function tick(ts) {

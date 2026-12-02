@@ -74,7 +74,7 @@ The reservoir, or tank, is more than a container. It has five tasks:
 4. **Let dirt and water settle** on the bottom.
 5. **Feed the pump** with a steady supply of oil, free of bubbles.
 
-![A cross section of a reservoir. The return line enters at the left and ends below the oil level. A baffle in the middle separates the return side from the suction side. The suction line with a coarse strainer is at the right. On top are a breather with a filter and a filler cap. A sight gauge with a thermometer is on the side, and a drain plug is at the lowest point. Air bubbles rise on the return side, and dirt settles on the bottom.](assets/reservoir.svg)
+![A cross section of a reservoir. The return line enters at the left and ends below the oil level. A baffle in the middle separates the return side from the suction side. The suction line with a coarse strainer is at the right. A thin drain line ends above the oil level. On top are a breather with a filter and a filler cap. A sight gauge with a thermometer is on the side, and a drain plug is at the lowest point. Air bubbles rise on the return side, and dirt settles on the bottom.](assets/reservoir.svg)
 <figcaption>Figure 11.2-1. The parts of a reservoir. Simplified.</figcaption>
 
 <p class="table-caption">Table 11.2-2. Parts of a reservoir.</p>
@@ -83,10 +83,19 @@ The reservoir, or tank, is more than a container. It has five tasks:
 | --- | --- |
 | Return line | Brings the oil back. It ends below the oil level, so that the oil does not splash and take in air. |
 | Baffle | A plate between the return side and the suction side. The oil must take the long way, so it has time to cool, to lose its air and to drop its dirt. |
+| Drain line | Brings back the small leakage flow from pump and motor cases and from the spring chambers of valves. It ends above the oil level. |
 | Suction line and strainer | Feed the pump. The inlet is below the oil level and above the bottom, away from the air at the top and the dirt at the bottom. |
 | Breather with filter | Lets air in and out when the oil level changes, and keeps dust out. |
 | Sight gauge with thermometer | Shows the oil level and the oil temperature. Read both before work and during work. Some machines have a dipstick and a separate temperature gauge. |
 | Drain plug | At the lowest point, to drain water, sludge and old oil. |
+
+### Why the drain line ends above the oil
+
+A drain line must have no back pressure. It carries the small leakage flow from the case of a pump or a motor, and from the spring chambers of valves (Lesson 10.2). Any pressure in this line pushes on the shaft seal of the pump or the motor, and it adds to the setting of the valve.
+
+The return line carries a large flow that comes in surges, and it ends under the oil. A drain line that is joined to it, or that ends deep in the oil, gets a part of that pressure. So the drain line goes to the reservoir alone and ends in the air space, at the pressure of the air. Its flow is small, so it does not foam the oil.
+
+Some pump manufacturers ask for a case drain that ends below the oil level, so that the case cannot run empty. Follow the installation instructions of the part.
 
 ### How large?
 
@@ -118,7 +127,7 @@ Two things follow. Twice the heat gives twice the temperature rise. And on a hot
 
 When the walls of the reservoir cannot remove the heat, the system needs an **oil cooler**, also called a heat exchanger.
 
-- An **air-cooled** cooler is a radiator with fins and a fan. This is the usual type on mobile machines. Often it is next to the engine radiator.
+- An **air-cooled** cooler is a radiator. The oil flows inside tubes, and a fan blows air between thin fins on the outside of the tubes. This is the usual type on mobile machines. Often it is next to the engine radiator. Dust, chaff and seeds collect on the air side and cover the fins. The oil still flows, but the air cannot pass, so the cooler removes much less heat.
 - A **water-cooled** cooler passes the oil around tubes with cooling water. This type is common in factories.
 
 The cooler is normally in the return line, where the pressure is low. Many coolers have a bypass valve that lets cold, thick oil go around the cooler.
@@ -132,7 +141,7 @@ In cold climates, some machines have a **heater** in the reservoir to warm the o
 
 A system makes heat, and the reservoir and a cooler remove it. Predict first, then try each step.
 
-<iframe class="interactive" src="interactive/heat-balance.html" title="Heat balance of a hydraulic system: sliders for the power into the pump, the efficiency and the air temperature, buttons for a clean cooler, a cooler with blocked fins or no cooler, a cross section of the reservoir with its parts, a thermometer with green, yellow and red zones, and tiles that state the heat and the steady oil temperature"></iframe>
+<iframe class="interactive" src="interactive/heat-balance.html" title="Heat balance of a hydraulic system: sliders for the power into the pump, the efficiency and the air temperature, buttons for a clean cooler, a cooler with dust on its air fins or no cooler, a cross section of the reservoir with its parts, a thermometer with green, yellow and red zones, and tiles that state the heat and the steady oil temperature"></iframe>
 
 [Open the animation in a new tab](interactive/heat-balance.html){target="_blank" rel="noopener"}
 
@@ -141,7 +150,7 @@ A system makes heat, and the reservoir and a cooler remove it. Predict first, th
 1. Answer the prediction question at the top.
 2. Start with the values after **Reset**. Read the heat and the steady oil temperature.
 3. In the drawing, follow the path of the oil from the return line to the suction strainer. Find what the baffle does.
-4. Select **Blocked fins**. Read the new temperature.
+4. Select **Dusty air fins**. Dust and chaff now cover the air side of the cooler. Read the new temperature.
 5. Select **None**. Find how much heat the reservoir alone can remove.
 6. With no cooler, lower the power or raise the efficiency until the oil is in the normal range.
 7. Select **Clean** again. Raise the air temperature and watch the oil temperature.
@@ -245,7 +254,7 @@ The table and the tiles state the same results as text.
 
 ## On the farm
 
-**The answer to the practical question.** The heat that the combine makes is about the same all day. What changed is the heat that leaves. In the afternoon the air is hotter, and chaff and dust have blocked the fins of the oil cooler. The cooler removes less heat, so the oil temperature rises. Clean the cooler and the screens. If the oil is still too hot, look for a new source of heat, such as a relief valve that opens.
+**The answer to the practical question.** The heat that the combine makes is about the same all day. What changed is the heat that leaves. In the afternoon the air is hotter, and chaff and dust cover the air fins of the oil cooler. The cooler removes less heat, so the oil temperature rises. Clean the cooler and the screens. If the oil is still too hot, look for a new source of heat, such as a relief valve that opens.
 
 **Keep the cooler clean.** Blow out the fins of the oil cooler with compressed air, from the clean side to the dirty side, as often as the manual says. In harvest that can be every day.
 
@@ -270,7 +279,7 @@ The table and the tiles state the same results as text.
 - The reservoir stores and cools the oil, lets air out, lets dirt settle and feeds the pump.
 - The baffle makes the oil take a long path from the return line to the suction line.
 - The oil temperature is steady when the heat that leaves is equal to the heat that is made. The temperature rise above the air is in proportion to the heat.
-- Mobile machines have small reservoirs and need a cooler. A blocked cooler is the most common cause of hot oil.
+- Mobile machines have small reservoirs and need a cooler. Dust on the air side of the cooler is the most common cause of hot oil.
 
 ## Quick quiz
 
@@ -379,7 +388,7 @@ A skid steer loader works with a hydraulic hammer for long periods. The operator
 
 ??? question "What a good answer includes"
     - More heat made: a relief valve that opens during the work, a flow that is too high for the attachment, a worn pump or motor with high leakage.
-    - Less heat removed: blocked cooler fins, a fan that does not turn, a low oil level, a high air temperature.
+    - Less heat removed: dust and chaff on the air fins of the cooler, a fan that does not turn, a low oil level, a high air temperature.
     - Checks: clean the cooler, check the fan and the oil level, measure temperatures with an infrared thermometer, compare the flow of the machine with the rating of the hammer.
     - Hot oil is thin. The leakage in the pump, the valves and the motors rises, so less flow reaches the actuators.
     - Safety: let the machine cool before you open any line.

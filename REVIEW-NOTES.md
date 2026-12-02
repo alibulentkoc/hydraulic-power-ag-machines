@@ -369,3 +369,5 @@ Two lessons: 9.1 How a Flow Control Valve Sets the Speed, 9.2 Meter-In, Meter-Ou
 - Lessons chosen by me: 11.1 Contamination and Filters; 11.2 Heat, the Reservoir and Coolers. Please confirm.
 - Example values to confirm: clearances in Table 11.1-1; cleanliness targets in Table 11.1-3 (18/16/13 for piston pumps and proportional valves, from the earlier e-book); bypass setting 25 psi (175 kPa); temperature limits 140 and 180 F (60 and 82 C); oil life halves per 18 F (10 C); k = 0.001 hp/(ft2 F) = 15 W/(m2 C); reservoir rule 3 times the pump flow.
 - Animations: filter.html (cross section of a return filter with bypass valve and clogging indicator), heat-balance.html (reservoir cross section, cooler, thermometer).
+
+- Lesson 11.2: the drain line ends above the oil level (no back pressure). I added a note that some pump manufacturers ask for a case drain below the oil level. Please confirm the wording.
