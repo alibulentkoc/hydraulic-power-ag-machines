@@ -138,6 +138,9 @@ A fixed displacement pump works against a pressure that you set. The chart shows
 
 The table beside the drawing states the same results as text.
 
+!!! example "Full simulation"
+    The [hydraulic dynamometer activity](https://alibulentkoc.github.io/hydraulic-dynamometer/){target="_blank" rel="noopener"} follows the power through a pump, a hose, a hydraulic motor and a brake. The torque of the pump and of the motor are both measured, so you can find the losses of each part at many operating points.
+
 ## Worked example: a pump test
 
 A technician tests the pump of a tractor with a flow tester.

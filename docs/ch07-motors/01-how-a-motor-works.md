@@ -127,6 +127,11 @@ A control valve sends oil to an external gear motor. Predict first, then try eac
 
 The table and the tiles state the same results as text.
 
+!!! example "Full simulation"
+    The [hydraulic motors site](https://alibulentkoc.github.io/hydraulic-motors/){target="_blank" rel="noopener"} shows each motor type in a moving section or 3D view, with its symbol and a calculator: external gear, internal gear, vane, axial piston, bent-axis piston and radial piston.
+    
+    A second page shows [rotary actuators](https://alibulentkoc.github.io/hydraulic-motors/oscillators.html){target="_blank" rel="noopener"}, which turn through part of a revolution: vane, rack-and-pinion and helical types.
+
 ## Worked example: the speed of a motor
 
 Each turn of the shaft takes one displacement of oil. So the theoretical speed is the flow divided by the displacement:

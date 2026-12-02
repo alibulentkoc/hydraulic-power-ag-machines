@@ -151,6 +151,11 @@ Choose a cylinder type and move the valve lever. Find where the oil goes in, whe
 
 The table and the text beside the drawing state the same results.
 
+!!! example "Full simulation"
+    The [hydraulic cylinders site](https://alibulentkoc.github.io/hydraulic-cylinders/){target="_blank" rel="noopener"} shows each cylinder type in a moving cross section or a 3D cutaway that you can turn: double-acting, single-acting with spring return, double-rod, tandem, duplex, telescoping, and with a stop tube. Each type has its symbol and a calculator.
+    
+    Two more pages show [seals](https://alibulentkoc.github.io/hydraulic-cylinders/seals.html){target="_blank" rel="noopener"} and [mounting methods](https://alibulentkoc.github.io/hydraulic-cylinders/mounting.html){target="_blank" rel="noopener"} (lug, flange, side, tie rod, clevis and trunnion).
+
 ## Worked example: how much oil a cylinder takes
 
 A cylinder takes oil from the reservoir when it extends. The volume is the piston area multiplied by the stroke.

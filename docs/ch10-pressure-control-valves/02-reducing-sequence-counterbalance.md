@@ -108,6 +108,9 @@ Choose a valve, change its setting and operate the circuit. Predict first, then 
 
 The table and the tiles state the same results as text.
 
+!!! example "Full simulation"
+    The [pressure control valves site](https://alibulentkoc.github.io/hydraulic-pressure-valves/){target="_blank" rel="noopener"} has moving cross sections of the pressure-reducing, sequence, counterbalance and unloading valves. Each valve has a pressure slider, gauges, a pressure trace, the farm applications of Table 10.2-2, a calculator and a quiz.
+
 ## Worked example: two settings
 
 === "US customary"
@@ -208,6 +211,23 @@ The table and the tiles state the same results as text.
 **Where you find them.** A bale wrapper or a bale grab uses a reducing valve so that the clamp does not crush the bale. Many tractors use reducing valves to supply clutches, brakes and pilot controls from the main pump. A front-end loader with a grapple can use a sequence valve so that the grapple closes before the bucket rolls back. Telehandlers and cranes have counterbalance valves on their boom cylinders.
 
 **Unloading valves.** One more valve of this family is the unloading valve. It senses a pressure somewhere else in the circuit and, when that pressure is reached, sends the full pump flow to the reservoir at low pressure. Systems with an accumulator and two-pump wood splitters use it. Chapter 12 shows such a circuit.
+
+### A complete machine: the bale squeeze
+
+A bale squeeze on a loader grips a round bale between two arms and then lifts it. One lever position does both, in the right order, because a sequence valve is in the line to the lift cylinders. The drawing shows the machine from the front and its circuit with ISO symbols. Both move together.
+
+<iframe class="interactive" src="interactive/bale-squeeze.html" title="Bale squeeze: a lever with Grip and lift, Hold, and Lower and release, sliders for the setting of the sequence valve and the weight of the bale, a front view of the squeeze arms and the bale, the circuit with a pump, relief valve, directional control valve, clamp cylinder, sequence valve with check valve and lift cylinders, and tiles that state the pressure, the clamp force and what happens to the bale"></iframe>
+
+[Open the bale squeeze in a new tab](interactive/bale-squeeze.html){target="_blank" rel="noopener"}
+
+**Try this:**
+
+1. Answer the prediction question.
+2. Select **Grip and lift**. In the circuit, follow the oil to the clamp cylinder first. Find the moment at which the sequence valve opens.
+3. Select **Lower and release**. Find the path of the oil from the lift cylinders around the sequence valve.
+4. Select **Reset**. Lower the setting of the sequence valve until the bale slips. Compare the clamp force with the force that is needed.
+5. Choose a heavier bale. Find the lowest setting that still holds it.
+6. Leave the lever at **Grip and lift** when the carriage is at the top. Read what the relief valve does.
 
 ### Pressure control valves on farm machines
 

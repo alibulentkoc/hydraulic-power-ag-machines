@@ -74,7 +74,7 @@ The reservoir, or tank, is more than a container. It has five tasks:
 4. **Let dirt and water settle** on the bottom.
 5. **Feed the pump** with a steady supply of oil, free of bubbles.
 
-![A cross section of a reservoir. The return line enters at the left and ends below the oil level. A baffle in the middle separates the return side from the suction side. The suction line with a coarse strainer is at the right. On top are a breather with a filter and a filler cap. A sight gauge is on the side, and a drain plug is at the lowest point. Air bubbles rise on the return side, and dirt settles on the bottom.](assets/reservoir.svg)
+![A cross section of a reservoir. The return line enters at the left and ends below the oil level. A baffle in the middle separates the return side from the suction side. The suction line with a coarse strainer is at the right. On top are a breather with a filter and a filler cap. A sight gauge with a thermometer is on the side, and a drain plug is at the lowest point. Air bubbles rise on the return side, and dirt settles on the bottom.](assets/reservoir.svg)
 <figcaption>Figure 11.2-1. The parts of a reservoir. Simplified.</figcaption>
 
 <p class="table-caption">Table 11.2-2. Parts of a reservoir.</p>
@@ -85,7 +85,7 @@ The reservoir, or tank, is more than a container. It has five tasks:
 | Baffle | A plate between the return side and the suction side. The oil must take the long way, so it has time to cool, to lose its air and to drop its dirt. |
 | Suction line and strainer | Feed the pump. The inlet is below the oil level and above the bottom, away from the air at the top and the dirt at the bottom. |
 | Breather with filter | Lets air in and out when the oil level changes, and keeps dust out. |
-| Sight gauge or dipstick | Shows the oil level. Often it has a thermometer. |
+| Sight gauge with thermometer | Shows the oil level and the oil temperature. Read both before work and during work. Some machines have a dipstick and a separate temperature gauge. |
 | Drain plug | At the lowest point, to drain water, sludge and old oil. |
 
 ### How large?

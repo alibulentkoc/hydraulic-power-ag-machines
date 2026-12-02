@@ -118,6 +118,11 @@ A hydraulic motor turns an auger. Predict first, then try each step.
 
 The table and the tiles state the same results as text.
 
+!!! example "Full simulation"
+    The [motor applications page](https://alibulentkoc.github.io/hydraulic-motors/applications.html){target="_blank" rel="noopener"} has worked examples with calculators for the machines in Table 7.2-2: planter vacuum fan, air cart fan, seed auger, grain cart auger, header reel, clean grain elevator and tillage rotor. The [formulas page](https://alibulentkoc.github.io/hydraulic-motors/formulas.html){target="_blank" rel="noopener"} gives the motor equations in SI and US forms.
+    
+    The [hydraulic dynamometer activity](https://alibulentkoc.github.io/hydraulic-dynamometer/){target="_blank" rel="noopener"} measures the torque and the power of a motor on a test rig.
+
 ## Worked example: a motor on an auger
 
 An internal gear motor turns the auger of a grain cart.

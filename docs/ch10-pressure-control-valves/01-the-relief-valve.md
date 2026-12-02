@@ -103,6 +103,9 @@ A fixed pump works against a load. Predict first, then try each step.
 
 The table and the tiles state the same results as text.
 
+!!! example "Full simulation"
+    The [pressure control valves site](https://alibulentkoc.github.io/hydraulic-pressure-valves/){target="_blank" rel="noopener"} has moving cross sections of the direct-acting relief valve and the pilot-operated relief valve, with the pilot stage that this lesson does not draw. Each valve has a pressure slider, gauges, a pressure trace, the farm applications of Table 10.1-2, a calculator and a quiz.
+
 ## Worked example: a relief valve that is partly open
 
 A fixed pump lifts a heavy load.

@@ -126,6 +126,9 @@ The drawing is a section view of a bottle jack. Predict first, then try each ste
 
 The table beside the drawing states the same results as text.
 
+!!! example "Full simulation"
+    The [hydraulic bottle jack simulator](https://alibulentkoc.github.io/hydraulic-bottle-jack/){target="_blank" rel="noopener"} is an interactive cross section of a complete jack. Pump the handle, open the release valve, and follow a full cycle: draw the oil in, pressurize it, lift, hold and return.
+
 ## Worked example: a bottle jack
 
 === "US customary"

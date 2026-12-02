@@ -124,7 +124,7 @@
     // breather, sight gauge, drain plug
     g += '<rect x="304" y="156" width="20" height="16" fill="url(#steelH)"' + E + '/><path d="M298,156 q16,-16 32,0 z" fill="#57606a"/>';
     g += '<rect x="136" y="196" width="10" height="80" fill="#ffffff" stroke="#24292f" stroke-width="1.5"/><rect x="137" y="216" width="8" height="59" fill="' + oc + '"/>';
-    g += '<rect x="262" y="380" width="16" height="9" fill="#57606a"/>';
+    g += '<rect x="262" y="380" width="16" height="9" fill="#57606a"/><line x1="141" y1="202" x2="141" y2="270" stroke="#cf222e" stroke-width="2"/><circle cx="141" cy="270" r="3" fill="#cf222e"/>';
     // cooler
     if (st.cool !== "off") {
       g += '<rect x="86" y="62" width="100" height="76" rx="4" fill="#d8dee4"' + E + '/>';
@@ -146,7 +146,7 @@
     // labels
     g += T(30, 150 + 0.4 * FS, "Return oil, hot");
     g += T(610, 56 + 0.35 * FS, "To the pump");
-    g += lead(330, 128, 318, 152, "Breather with filter") + lead(110, 236, 136, 236, "Sight gauge", "end") + lead(110, 330, 224, 310, "Return line", "end");
+    g += lead(330, 128, 318, 152, "Breather with filter") + lead(110, 236, 136, 236, "Sight gauge", "end") + T(106, 241 + 1.15 * FS, "with thermometer", "end") + lead(110, 330, 224, 310, "Return line", "end");
     g += lead(300, 404, 355, 372, "Baffle", "end") + lead(420, 404, 498, 348, "Suction strainer") + lead(200, 404, 268, 390, "Drain plug", "end");
     g += T(396, 204, "Air space", "middle");
     g += T(300, 30, "Heat made by the system: " + c.heat.toFixed(1) + U.pu, "start", ' font-weight="700"');

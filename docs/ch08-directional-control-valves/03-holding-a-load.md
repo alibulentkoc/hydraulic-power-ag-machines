@@ -98,6 +98,9 @@ A cylinder holds a raised load. In Hold, the clock runs fast: one second on the 
 
 The table and the tiles state the same results as text.
 
+!!! example "Full simulation"
+    The [pressure control valves site](https://alibulentkoc.github.io/hydraulic-pressure-valves/){target="_blank" rel="noopener"} has a moving cross section of a check valve and a pilot-operated check valve, with a pressure slider, gauges, the farm applications of Table 8.3-1, a calculator and a quiz.
+
 ## Worked example: sink speed and pilot pressure
 
 A cylinder holds a load with the lever in the center.

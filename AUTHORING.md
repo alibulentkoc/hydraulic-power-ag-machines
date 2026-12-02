@@ -249,3 +249,9 @@ Before developing the full e-book, create **one sample lesson** using these inst
 - A relief valve in a pictorial drawing is a cone poppet with a spring, never a ball. A ball on a seat is a check valve.
 - A circuit with a fixed pump always shows its relief valve.
 - A valve that is the subject of a lesson is drawn as a cross section (hatched body, steel parts, oil colored by pressure), with its ISO symbol in the lesson figure.
+
+## Use what is already built (December 2026)
+
+- Before a new animation or example is written, check the earlier sites of this project: hydraulic-cylinders, hydraulic-motors, hydraulic-pressure-valves, hydraulic-dynamometer, hydraulic-bottle-jack, hydraulic-circuit-designer, viscosity-measurement-lab, and the earlier e-book fluid-power-hydraulics. Link to them with a "Full simulation" box, and reuse their applications, values and drawing style.
+- Do not link from the self-paced edition to a page that names the course.
+- Each chapter has one complete agricultural machine example built like the front loader of Lesson 6.2: the machine, its circuit with ISO symbols, and controls, moving together. Chapter 10: the bale squeeze.
