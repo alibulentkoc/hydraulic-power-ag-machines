@@ -9,7 +9,9 @@
 After this lesson, you will be able to:
 
 - Explain where a hydraulic system uses hoses, tubes and pipes, and how each one is sized.
-- Name the three layers of a hose and read the data printed on it.
+- Name the layers of a hose and explain why some hoses have more layers than others.
+- Use the straight printed line on a hose to find a twist, and explain why a twist shortens the life of a hose.
+- Read the data printed on a hose, and change between dash sizes and diameters.
 - Describe the three ways that fittings seal.
 - Recognize the common faults in hose routing and the signs that a hose must be replaced.
 
@@ -46,18 +48,45 @@ A pipe size is a name, not a measurement. A "1/2 in" pipe has an outside diamete
 
 ### How a hose is built
 
+A hose is built in layers. Every hose has three kinds of layer, but the number of layers differs. A hose for high pressure can have five layers or more.
+
 <figure markdown>
-![A hose with its layers cut back in steps: an inner tube that holds the oil, wire reinforcement that carries the pressure, and a cover that protects the wire. A printed line on the cover gives the hose data.](assets/hose-layers.svg)
-<figcaption>Figure 4.1-1. The three layers of a hydraulic hose. Simplified drawing.</figcaption>
+![A hose with its layers cut back in steps. From the inside: the inner tube, a first layer of wire braid, a thin rubber layer, a second layer of wire braid and the cover. A straight printed line runs along the cover.](assets/hose-layers.svg)
+<figcaption>Figure 4.1-1. The layers of a hose with two wire braids: five layers in total. Simplified drawing.</figcaption>
 </figure>
 
 - The **inner tube** is a rubber or plastic layer that holds the oil. It must suit the type of oil.
-- The **reinforcement** is one or more layers of steel wire, braided or wound in a spiral. It carries the pressure. More layers give a higher pressure rating and a stiffer hose.
-- The **cover** protects the wire from wear, weather and chemicals. When the cover is worn through, the wire rusts and the hose fails.
+- The **reinforcement** carries the pressure. It is steel wire or textile, braided or wound in a spiral. A hose can have one layer of reinforcement or several. A thin layer of rubber separates each reinforcement layer from the next and bonds them together.
+- The **cover** protects the reinforcement from wear, weather and chemicals. When the cover is worn through, the wire rusts and the hose fails.
+
+More reinforcement layers give a higher pressure rating. They also make the hose stiffer and heavier, and they increase its smallest bend radius.
+
+<p class="table-caption">Table 4.1-2. Common hose constructions. The layer count includes the inner tube, the rubber layers between the reinforcement layers, and the cover.</p>
+
+| Reinforcement | Layers in total | Typical use |
+| --- | --- | --- |
+| One textile braid, often with a wire spiral so that the hose does not collapse | 3 or 4 | Return lines and pump inlet lines at low pressure |
+| One wire braid | 3 | Medium pressure |
+| Two wire braids | 5 | High pressure: the most common hose on agricultural machines |
+| Four wire spirals | 9 | Very high pressure with pressure peaks, for example loaders and hydrostatic drives |
+| Six wire spirals | 13 | The highest pressures, in large sizes |
+
+### The straight line on a hose
+
+Every hose has a line of print along its length, called the **layline**. It is printed straight along the hose when the hose is made. This gives it a second use: it shows if the hose is twisted.
+
+On a hose that is fitted correctly, the layline runs straight from one fitting to the other. If the layline winds around the hose like the stripe on a barber's pole, the hose is twisted.
+
+A twist is serious. The wires of the reinforcement are laid at a fixed angle, and each layer shares the load. A twist tightens the wires that run one way and loosens the wires that run the other way, so the layers no longer share the load. Under pressure the hose also tries to untwist, which works the fittings loose. Hose manufacturers report that a twist of only a few degrees can shorten the life of a high-pressure hose very much.
+
+A hose is usually twisted in one of two ways:
+
+- **At the fitting.** The hose turns with the nut when the last fitting is tightened. Hold the hose end with a second wrench.
+- **By the motion of the machine.** The two ends of the hose move in different planes, so the hose twists each time the machine part moves. Route the hose so that it bends in one plane only, or use a swivel fitting.
 
 ### Reading a hose
 
-Every hose has a line of print along its length, called the **layline**. It gives the data that a replacement must match:
+The layline also gives the data that a replacement hose must match:
 
 - **Size.** The inside diameter of the hose.
 - **Working pressure.** The highest pressure for continuous use.
@@ -70,7 +99,7 @@ An example of a layline:
 MAKER NAME   SAE 100R2AT   -8   1/2 in   DN 12   WP 3,500 PSI (24 MPa)   2Q26
 ```
 
-<p class="table-caption">Table 4.1-2. How to read the example layline. The content and its order differ between manufacturers.</p>
+<p class="table-caption">Table 4.1-3. How to read the example layline. The content and its order differ between manufacturers.</p>
 
 | Printed text | Meaning |
 | --- | --- |
@@ -84,17 +113,43 @@ MAKER NAME   SAE 100R2AT   -8   1/2 in   DN 12   WP 3,500 PSI (24 MPa)   2Q26
 
 If the layline of an old hose is worn away, do not guess. Take the hose to a hose shop, or use the parts book of the machine.
 
-=== "US customary"
+### Dash sizes
 
-    Hose sizes are often given as a **dash size**: the inside diameter in sixteenths of an inch. A -8 hose ("dash 8") has an inside diameter of 8/16 in, which is 1/2 in. A -12 hose is 12/16 in, which is 3/4 in.
+Hose, tube and fitting sizes are given as a **dash size**: a number written after a dash, such as -8, and read as "dash 8".
 
-    Dash sizes for steel tube use the same numbers but give the **outside** diameter. A -8 tube has an outside diameter of 1/2 in.
+**How it is calculated.** The dash size is the diameter in sixteenths of an inch:
 
-=== "SI (metric)"
+\[
+\text{diameter in inches} = \frac{\text{dash size}}{16}
+\]
 
-    Hose sizes are given as a nominal inside diameter in millimeters, often written DN. Common sizes are DN 6, 10, 12, 16, 19 and 25. A DN 12 hose has an inside diameter of about 12.5 mm.
+A -8 hose has an inside diameter of 8/16 in, which is 1/2 in. To go the other way, multiply the diameter in inches by 16: a 3/4 in hose is \( 0.75 \times 16 = 12 \), so it is a -12 hose.
 
-    The same hose usually also carries a dash size: the inside diameter in sixteenths of an inch. DN 12 is -8, because 8/16 in is 12.7 mm. Steel tube is sized by its **outside** diameter in millimeters, for example 12 mm or 15 mm.
+**Why it is needed.**
+
+- It is one short whole number in place of a fraction. It is quick to say, to print on a small fitting and to enter in a parts list, and it is hard to misread.
+- Hoses, tubes, fittings and adapters all use it. A -8 hose takes -8 hose ends, so parts from different catalogs can be matched by one number.
+- It is used worldwide, also where diameters are given in millimeters. Hose in metric markets carries both the dash size and a nominal size in millimeters, written DN.
+
+<p class="table-caption">Table 4.1-4. Dash sizes for hydraulic hose.</p>
+
+| Dash size | Calculation | Inside diameter (in) | Inside diameter (mm) | Nominal size (DN) |
+| --- | --- | --- | --- | --- |
+| -4 | 4/16 | 1/4 | 6.4 | 6 |
+| -5 | 5/16 | 5/16 | 7.9 | 8 |
+| -6 | 6/16 | 3/8 | 9.5 | 10 |
+| -8 | 8/16 | 1/2 | 12.7 | 12 |
+| -10 | 10/16 | 5/8 | 15.9 | 16 |
+| -12 | 12/16 | 3/4 | 19.1 | 19 |
+| -16 | 16/16 | 1 | 25.4 | 25 |
+| -20 | 20/16 | 1-1/4 | 31.8 | 31 |
+| -24 | 24/16 | 1-1/2 | 38.1 | 38 |
+| -32 | 32/16 | 2 | 50.8 | 51 |
+
+Two cautions:
+
+- **For hose, the dash size is the inside diameter. For tube, it is the outside diameter.** A -8 tube has an outside diameter of 1/2 in, and its inside diameter is smaller by twice the wall thickness.
+- **A few hose types are different.** Some hoses that are made to replace tube lines use the tube dash size, so their inside diameter is smaller than the table shows. Read the inside diameter on the layline or in the catalog when the oil speed matters.
 
 This answers the practical question. Length and thread are not enough. The new hose must match the size, the working pressure, the fitting type and the oil. Lesson 4.2 shows how the size and the pressure rating are chosen.
 
@@ -102,7 +157,7 @@ This answers the practical question. Length and thread are not enough. The new h
 
 A fitting must hold the hose or tube and seal against the full pressure. Three sealing methods are common. They look alike, and parts of different types can start to thread together, so identify the type before you order or tighten a fitting.
 
-<p class="table-caption">Table 4.1-3. Three ways that fittings seal.</p>
+<p class="table-caption">Table 4.1-5. Three ways that fittings seal.</p>
 
 | Sealing method | How it seals | What to know |
 | --- | --- | --- |
@@ -126,12 +181,12 @@ Three things go wrong with couplers:
 
 Most hoses fail early because of the way they are fitted, not because of the pressure.
 
-<p class="table-caption">Table 4.1-4. Rules for hose routing.</p>
+<p class="table-caption">Table 4.1-6. Rules for hose routing.</p>
 
 | Rule | Reason |
 | --- | --- |
 | Leave some slack | A hose can get up to about 4% shorter under pressure. A tight hose pulls on its fittings |
-| Do not twist | A twisted hose tries to untwist under pressure. This loosens fittings and breaks the wire |
+| Do not twist: keep the layline straight | A twisted hose tries to untwist under pressure. This loosens fittings and overloads part of the wire |
 | Keep bends wide | Every hose has a smallest bend radius. A tighter bend overloads the wire and can kink the hose |
 | Start bends away from the fitting | The hose must leave the fitting straight for a short distance |
 | Do not let it rub | Rubbing wears the cover and opens the wire to rust |
@@ -161,7 +216,7 @@ Five hoses run between a fixed fitting and a fitting on a part that moves. One i
 
     **Find:** (a) the inside diameter. (b) The slack to allow for the hose getting shorter under pressure.
 
-    **Step 1. Inside diameter.** The dash size is in sixteenths of an inch.
+    **Step 1. Inside diameter.** The dash size is in sixteenths of an inch (Table 4.1-4).
 
     \[
     \frac{10}{16}\ \text{in} = 0.625\ \text{in} = \frac{5}{8}\ \text{in}
@@ -231,8 +286,10 @@ Five hoses run between a fixed fitting and a fitting on a part that moves. One i
 
 - Hoses are for connections that move. Tubes are for fixed runs on a machine. Pipes are for stationary systems and large low-pressure lines.
 - A hose is sized by its inside diameter, a tube by its outside diameter and wall thickness, and a pipe by a nominal size and a schedule.
-- A hose has an inner tube, wire reinforcement and a cover. Its printed line gives the size, the working pressure, the standard and the date.
-- A dash size is the diameter in sixteenths of an inch: the inside diameter for hose, the outside diameter for tube.
+- A hose has an inner tube, one or more layers of reinforcement and a cover. A two-wire hose has five layers, and spiral hoses have more.
+- The layline is printed straight. A layline that winds around the hose shows a twist, and a twist shortens the life of the hose.
+- The layline gives the size, the working pressure, the standard and the date.
+- A dash size is the diameter in sixteenths of an inch: the inside diameter for hose, the outside diameter for tube. Multiply inches by 16 to get the dash size.
 - Fittings seal with tapered threads, a metal seat or an O-ring. Identify the type before you replace or tighten one.
 - Route hoses with slack, without twist, with wide bends and away from edges and heat.
 - Replace a damaged hose. Release the pressure before you loosen a fitting.
@@ -240,9 +297,9 @@ Five hoses run between a fixed fitting and a fitting on a part that moves. One i
 ## Practice questions
 
 ??? question "Practice 1: Dash sizes"
-    What is the inside diameter of a -6 hose and of a -16 hose, in inches and in millimeters?
+    (a) What is the inside diameter of a -6 hose and of a -16 hose, in inches and in millimeters? (b) What is the dash size of a hose with an inside diameter of 5/8 in? (c) A hose is marked DN 19. What is its dash size?
 
-    **Answer:** -6 is 6/16 in = 3/8 in = 9.5 mm. -16 is 16/16 in = 1 in = 25.4 mm.
+    **Answer:** (a) -6 is 6/16 in = 3/8 in = 9.5 mm. -16 is 16/16 in = 1 in = 25.4 mm. (b) \( 0.625 \times 16 = 10 \), so -10. (c) -12, from Table 4.1-4.
 
 ??? question "Practice 2: Read a layline"
     A layline reads: `MAKER NAME  SAE 100R1AT  -6  3/8 in  DN 10  WP 2,600 PSI (18 MPa)  4Q24`. (a) What is the inside diameter? (b) Can this hose be used in a line where the relief valve is set at 3,000 psi (21 MPa)? (c) When was it made?

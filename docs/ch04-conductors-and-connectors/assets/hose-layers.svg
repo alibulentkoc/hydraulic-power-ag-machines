@@ -1,15 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 250" width="820" height="250" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#24292f">
-<title id="t">The three layers of a hydraulic hose</title>
-<desc id="d">A hose drawn with its layers cut back in steps. The inner tube is at the center. A wire reinforcement layer surrounds it. The cover is on the outside and carries a printed line with the hose data.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 270" width="860" height="270" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#24292f">
+<title id="t">The layers of a hydraulic hose with two wire braids</title>
+<desc id="d">A hose drawn with its layers cut back in steps. From the inside: the inner tube, a first wire braid, a thin rubber layer, a second wire braid and the cover. A straight printed line with the hose data runs along the cover.</desc>
 <defs><pattern id="br" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#aeb6be"/><path d="M0,0 L10,10 M10,0 L0,10" stroke="#57606a" stroke-width="1.5"/></pattern></defs>
-<rect x="60" y="92" width="170" height="46" fill="#3a3f45" stroke="#24292f"/><ellipse cx="60" cy="115" rx="9" ry="23" fill="#7fb0e0" stroke="#24292f"/>
-<rect x="230" y="80" width="200" height="70" fill="url(#br)" stroke="#24292f"/>
-<rect x="430" y="68" width="340" height="94" rx="4" fill="#24292f"/>
-<text x="600" y="121" text-anchor="middle" fill="#f2c230" font-size="14" font-family="Arial, Helvetica, sans-serif">SAE 100R2AT   -8   1/2 in   WP 3,500 PSI   2Q26</text>
-<line x1="145" y1="92" x2="145" y2="50" stroke="#57606a"/><text x="145" y="42" text-anchor="middle" font-weight="bold">Inner tube</text><text x="145" y="24" text-anchor="middle" font-size="13">holds the oil</text>
-<line x1="330" y1="80" x2="330" y2="50" stroke="#57606a"/><text x="330" y="42" text-anchor="middle" font-weight="bold">Reinforcement</text><text x="330" y="24" text-anchor="middle" font-size="13">wire layers carry the pressure</text>
-<line x1="600" y1="68" x2="600" y2="50" stroke="#57606a"/><text x="600" y="42" text-anchor="middle" font-weight="bold">Cover</text><text x="600" y="24" text-anchor="middle" font-size="13">protects the wire from wear and weather</text>
-<line x1="600" y1="162" x2="600" y2="188" stroke="#57606a"/><text x="600" y="204" text-anchor="middle">Printed line (layline): type, size, working pressure, date</text>
-<line x1="60" y1="150" x2="60" y2="188" stroke="#57606a"/><text x="52" y="204">Oil passage: its diameter is the hose size</text>
-<text x="410" y="238" text-anchor="middle" font-size="13" fill="#57606a">Simplified drawing. The layers are cut back in steps to show them.</text>
+<rect x="50" y="112" width="120" height="46" fill="#3a3f45" stroke="#24292f"/><ellipse cx="50" cy="135" rx="9" ry="23" fill="#7fb0e0" stroke="#24292f"/>
+<rect x="170" y="104" width="120" height="62" fill="url(#br)" stroke="#24292f"/>
+<rect x="290" y="98" width="100" height="74" fill="#5a4a3a" stroke="#24292f"/>
+<rect x="390" y="92" width="120" height="86" fill="url(#br)" stroke="#24292f"/>
+<rect x="510" y="84" width="320" height="102" rx="4" fill="#24292f"/>
+<line x1="524" y1="148" x2="816" y2="148" stroke="#f2c230" stroke-width="1.5"/>
+<text x="670" y="136" text-anchor="middle" fill="#f2c230" font-size="13">SAE 100R2AT   -8   1/2 in   WP 3,500 PSI   2Q26</text>
+<line x1="110" y1="112" x2="110" y2="58" stroke="#57606a"/><text x="110" y="50" text-anchor="middle" font-weight="bold">1. Inner tube</text><text x="110" y="30" text-anchor="middle" font-size="13">holds the oil</text>
+<line x1="230" y1="104" x2="230" y2="80" stroke="#57606a"/><text x="230" y="72" text-anchor="middle" font-weight="bold">2. Wire braid</text>
+<line x1="340" y1="98" x2="340" y2="58" stroke="#57606a"/><text x="340" y="50" text-anchor="middle" font-weight="bold">3. Rubber layer</text><text x="340" y="30" text-anchor="middle" font-size="13">separates and bonds</text>
+<line x1="450" y1="92" x2="450" y2="80" stroke="#57606a"/><text x="450" y="72" text-anchor="middle" font-weight="bold">4. Wire braid</text>
+<line x1="670" y1="84" x2="670" y2="58" stroke="#57606a"/><text x="670" y="50" text-anchor="middle" font-weight="bold">5. Cover</text><text x="670" y="30" text-anchor="middle" font-size="13">protects the wire from wear and weather</text>
+<line x1="670" y1="186" x2="670" y2="206" stroke="#57606a"/><text x="670" y="222" text-anchor="middle">Layline: printed straight along the hose</text>
+<line x1="50" y1="170" x2="50" y2="206" stroke="#57606a"/><text x="42" y="222">Oil passage: its diameter is the hose size</text>
+<text x="430" y="256" text-anchor="middle" font-size="13" fill="#57606a">Simplified drawing. The layers are cut back in steps to show them. Layers 2 and 4 carry the pressure.</text>
 </svg>
