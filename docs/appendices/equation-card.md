@@ -95,7 +95,19 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | Reducing valve: normally open, senses its outlet. Other pressure valves: normally closed, sense their inlet | 10.2 |
 | Counterbalance valve setting: about 1.3 × the pressure that the load makes | 10.2 |
 
-<p class="table-caption">Table A-10. Unit facts for the equations.</p>
+<p class="table-caption">Table A-10. Equations and rules from Chapter 11.</p>
+
+| Quantity | Equation or rule | Lesson |
+|---|---|---|
+| Beta ratio | \( \beta_x = \) particles of size \( x \) and larger before the filter / after the filter | 11.1 |
+| Filter efficiency | \( (\beta_x - 1) / \beta_x \) | 11.1 |
+| ISO 4406 code | Three numbers for 4, 6 and 14 µm and larger in 1 mL. One step up = about twice the particles | 11.1 |
+| Heat made | \( P_\text{heat} = P_\text{in} \times (1 - \eta) \) | 11.2 |
+| Heat from a surface | \( P = k \times A \times (T_\text{oil} - T_\text{air}) \) | 11.2 |
+| Steady temperature rise | \( T_\text{oil} - T_\text{air} = P_\text{heat} / (k \times A) \) | 11.2 |
+| Reservoir volume, stationary | About 3 × the pump flow in one minute | 11.2 |
+
+<p class="table-caption">Table A-11. Unit facts for the equations.</p>
 
 | US customary | SI (metric) |
 | --- | --- |

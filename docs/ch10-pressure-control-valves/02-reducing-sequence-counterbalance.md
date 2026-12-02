@@ -209,6 +209,24 @@ The table and the tiles state the same results as text.
 
 **Unloading valves.** One more valve of this family is the unloading valve. It senses a pressure somewhere else in the circuit and, when that pressure is reached, sends the full pump flow to the reservoir at low pressure. Systems with an accumulator and two-pump wood splitters use it. Chapter 12 shows such a circuit.
 
+### Pressure control valves on farm machines
+
+These are real uses of the three valves on agricultural and forestry machines.
+
+<p class="table-caption">Table 10.2-2. Pressure control valves on farm machines. Typical values. Use the service manual for a real machine.</p>
+
+| Valve | Machine | What it does | Typical value |
+| --- | --- | --- | --- |
+| Reducing | Tractors: supply of the transmission, the PTO clutch and the brakes | Clutch packs and brake pistons need a moderate, steady pressure. The valve takes oil from the main system and holds it at that level, whatever the implements do. | Often 200 to 300 psi (1.4 to 2 MPa) |
+| Reducing | Planters: hydraulic downforce of the row units | Sets the pressure in the downforce cylinders of every row. The tractor system works at full pressure. | Force on a row = pressure × piston area |
+| Reducing | Loaders and combines: pilot supply for joysticks | Joysticks and pilot-operated valves need a low, clean pilot pressure from the main pump. | About 300 to 500 psi (2 to 3.5 MPa) |
+| Sequence | Folding planters and cultivators: lift, then fold | The lift cylinders move first. When they reach their end, the valve opens to the wing-fold cylinders. The wings do not fold with the openers in the ground. | About 100 to 200 psi (0.7 to 1.4 MPa) above the lift pressure |
+| Sequence | Bale handlers: clamp, then lift | The arms grip the bale first. When the clamp pressure is reached, the lift circuit starts, so the bale is not dropped. | The setting fixes the smallest clamp force |
+| Sequence | Grapple saws: grip the log, then cut | The grapple closes and builds pressure before the saw feeds. The log does not roll during the cut. | Set below the relief valve of the circuit |
+| Counterbalance | Telehandlers: boom lift and telescope | Holds the boom when the joystick is released, and lowers a heavy bale or pallet smoothly. If a hose bursts, the load stays up. | About 1.3 × the highest load pressure |
+| Counterbalance | Timber cranes and loader cranes | Each function lowers a load that pulls along. The valve lets the oil out under control, so the boom cannot run away. | Pilot ratio: commonly 3:1 to 8:1 |
+| Counterbalance | Hydraulic winches and other motor drives | Stops the load from driving the motor faster than the pump supplies oil. | Set above the highest holding pressure |
+
 ## Common mistakes
 
 - **Using a relief valve where a reducing valve is needed.** A relief valve limits the pressure of the whole system. A reducing valve limits the pressure of one branch only.

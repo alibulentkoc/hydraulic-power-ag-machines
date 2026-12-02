@@ -100,7 +100,10 @@ nav:
       - ch10-pressure-control-valves/index.md
       - "10.1 The Relief Valve": ch10-pressure-control-valves/01-the-relief-valve.md
       - "10.2 Reducing, Sequence and Counterbalance Valves": ch10-pressure-control-valves/02-reducing-sequence-counterbalance.md
-  - "11. Contamination and Temperature Control": ch11-contamination-and-temperature/index.md
+  - "11. Contamination and Temperature Control":
+      - ch11-contamination-and-temperature/index.md
+      - "11.1 Contamination and Filters": ch11-contamination-and-temperature/01-contamination-and-filters.md
+      - "11.2 Heat, the Reservoir and Coolers": ch11-contamination-and-temperature/02-heat-reservoir-and-coolers.md
   - "12. Circuits and System Design": ch12-circuits-and-system-design/index.md
   - "13. Electrohydraulic Control (optional)": ch13-electrohydraulic-control/index.md
   - "14. Capstone: A Two-Cylinder Pick-and-Place Arm": ch14-capstone-pick-and-place/index.md

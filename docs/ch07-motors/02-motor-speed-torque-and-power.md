@@ -265,6 +265,22 @@ An internal gear motor turns the auger of a grain cart.
 
 **A hydrostatic drive is a pump and a motor.** In the drive of a combine, a variable pump supplies a motor. The motor speed is the pump flow divided by the motor displacement, so the swashplate of the pump sets the ground speed with no gear change (Lesson 5.2).
 
+### Hydraulic motors on farm machines
+
+These are real motor drives on agricultural machines, with the quantity that decides the choice of the motor.
+
+<p class="table-caption">Table 7.2-2. Hydraulic motors on farm machines. Typical values. Use the service manual for a real machine.</p>
+
+| Machine | What the motor drives | What decides the choice |
+| --- | --- | --- |
+| Planter | Vacuum fan | High speed and low torque. The flow that the fan needs at full speed. |
+| Air cart | Seed and fertilizer fan | High speed for many hours. The hydraulic power that the tractor can supply. |
+| Seed tender or gravity box | Unloading auger | The torque to start a full auger, and the flow for the target speed. |
+| Grain cart | Unloading auger | A large torque. Compare a large motor at low pressure with a small motor at high pressure. |
+| Combine header | Reel | The speed must follow the ground speed. A flow control sets it. |
+| Rotary tiller | Rotor | A high torque with shock loads. Relief valves at the motor ports protect it. |
+| Belt conveyor | Head pulley | A steady torque at low speed. |
+
 ## Common mistakes
 
 - **Expecting a larger motor to turn faster.** A larger displacement gives more torque and less speed.

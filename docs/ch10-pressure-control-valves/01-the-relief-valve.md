@@ -204,6 +204,21 @@ A fixed pump lifts a heavy load.
 
 **How to hear it.** An open relief valve makes a hiss or a squeal, and the engine works harder. When you hear it, the function has reached its limit. Release the lever.
 
+### Relief valves on farm machines
+
+These are real uses of relief valves on agricultural machines.
+
+<p class="table-caption">Table 10.1-2. Relief valves on farm machines. Typical values. Use the service manual for a real machine.</p>
+
+| Machine | Where the valve is | What it does | Typical value |
+| --- | --- | --- | --- |
+| Tractors | Main system relief valve | Protects the pump, the hoses and the cylinders when a cylinder reaches its end or an implement jams. | Open-center tractors: often 2,000 to 2,500 psi (14 to 17.5 MPa) |
+| Sprayers with a PTO-driven pump | Bypass and relief valve of the boom | Roller and piston pumps are positive displacement pumps. When the boom valves close, the valve returns the flow to the tank. | Boom pressure: often 30 to 60 psi (0.2 to 0.4 MPa) |
+| Augers and post-hole diggers | Relief valve across the motor ports | Limits the torque when the auger hits a rock or a root. It protects the motor and the gearbox. | Set below the rated pressure of the motor |
+| High-flow tractors and combines | Pilot-operated main relief valve | Header lift and unloading auger circuits move a large flow. The pilot-operated valve keeps the pressure close to the setting over the whole flow range. | Often 2,500 to 3,000 psi (17.5 to 21 MPa) or more |
+| PTO hydraulic pumps | Pilot-operated relief valve with a vent port | A small solenoid valve connects the vent port to the tank. The relief valve then opens at a low pressure, and the pump works without load while the operator waits. | Vented pressure: about 50 to 150 psi (0.3 to 1 MPa) |
+| Implements with two pressures | Small remote relief valve on the vent line | Gives a second, lower setting, for example a gentle mode for a reel. | Remote setting below the main setting |
+
 ## Common mistakes
 
 - **Thinking that the relief valve is closed until the setting.** It starts to open at the cracking pressure, which is lower. Above that pressure, part of the pump flow already goes to the reservoir.

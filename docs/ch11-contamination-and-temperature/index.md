@@ -1,52 +1,8 @@
-    # Chapter 11. Contamination and Temperature Control
+# Chapter 11. Contamination and Temperature Control
 
-    <!-- Sources to draw from (not shown on the site):
-     - Contamination and cooling page
-     - Module 03 lesson 4
-     Gap: Page not on GitHub yet
--->
-    <!-- Assumed from earlier chapters: list the terms, symbols and equations this chapter uses without defining them. -->
+Most hydraulic failures start with dirty oil or hot oil. This chapter shows what contamination is, how filters remove it, where the heat comes from, and how the reservoir and the cooler keep the oil in its working range.
 
-    !!! note "Draft"
-        This chapter is a placeholder. Content comes next.
+This chapter has 2 lessons:
 
-    **A practical question.** One machine operation that this chapter explains.
-
-    ## What you will be able to do
-
-    - Objective 1
-    - Objective 2
-
-    ## How it works
-
-    One concept at a time, from familiar ideas to new ones. For each component: what it does, where it is on the machine, what it connects to, and what the operator sees when it works or fails. Safety where the hazard arises.
-
-    ## See it work
-
-    The diagram, animation or simulation, when it helps. Simplified drawings are labeled as simplified.
-
-    ## Worked example
-
-    Each variable and its units before the equation. Every step and unit conversion. What the answer means for the machine. Assumptions stated; theoretical vs actual values kept apart.
-
-    ??? info "Deeper look (optional)"
-        More engineering detail for students who want it.
-
-    ## Check your understanding
-
-    ??? question "Question"
-        Answer and the reasoning. Why the likely wrong answer is wrong.
-
-    ## On the farm
-
-    The idea applied to one agricultural machine.
-
-    ## Key points
-
-    - Point 1
-    - Point 2
-
-    ## Practice questions
-
-    ??? question "Practice 1"
-        Answer and the reasoning.
+1. [11.1 Contamination and Filters](01-contamination-and-filters.md)
+2. [11.2 Heat, the Reservoir and Coolers](02-heat-reservoir-and-coolers.md)

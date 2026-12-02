@@ -356,3 +356,16 @@ Two lessons: 9.1 How a Flow Control Valve Sets the Speed, 9.2 Meter-In, Meter-Ou
 - Open: the pilot-operated relief valve has no cross section of its pilot stage (only its pressure curve differs). The earlier hydraulic-pressure-valves site has one; a link or a new drawing can be added.
 - Open: the unloading valve is left for Chapter 12 (circuits).
 - Example values to confirm: direct-acting valve starts to open at 80% of the setting, pilot-operated at 95%; counterbalance setting 1.3 times the load pressure.
+
+## Applications reused from the earlier sites (December 2026)
+
+- Lesson 10.1 Table 10.1-2 and Lesson 10.2 Table 10.2-2: the farm applications of the hydraulic-pressure-valves site (relief, pilot-operated relief, reducing, sequence, counterbalance), with units changed to psi (MPa).
+- Lesson 8.3 Table 8.3-1: the check valve applications of the same site.
+- Lesson 7.2 Table 7.2-2: the motor drives of the hydraulic-motors site (applications page). The third column is my summary; please check.
+- Still to use: the unloading valve applications (log splitter hi-lo pump, accumulator charging, PTO power packs) go in Chapter 12.
+
+## Chapter 11: Contamination and Temperature Control
+
+- Lessons chosen by me: 11.1 Contamination and Filters; 11.2 Heat, the Reservoir and Coolers. Please confirm.
+- Example values to confirm: clearances in Table 11.1-1; cleanliness targets in Table 11.1-3 (18/16/13 for piston pumps and proportional valves, from the earlier e-book); bypass setting 25 psi (175 kPa); temperature limits 140 and 180 F (60 and 82 C); oil life halves per 18 F (10 C); k = 0.001 hp/(ft2 F) = 15 W/(m2 C); reservoir rule 3 times the pump flow.
+- Animations: filter.html (cross section of a return filter with bypass valve and clogging indicator), heat-balance.html (reservoir cross section, cooler, thermometer).

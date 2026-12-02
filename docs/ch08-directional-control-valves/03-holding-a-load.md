@@ -213,6 +213,18 @@ A cylinder holds a load with the lever in the center.
 
 **How much sink is too much?** Service manuals give a test: raise a rated load, stop the engine, and measure the sink in a set time. More than the limit points to a worn valve or worn cylinder seals.
 
+### Check valves on farm machines
+
+These are real uses of check valves on agricultural machines.
+
+<p class="table-caption">Table 8.3-1. Check valves on farm machines. Typical values. Use the service manual for a real machine.</p>
+
+| Machine | Where the valve is | What it does | Typical value |
+| --- | --- | --- | --- |
+| Sprayers and folding tillage tools | Pilot-operated check valves on the wing-fold cylinders | Trap the oil in the cylinders. The folded wings stay in place on the road, also when the tractor valve leaks or a coupler is disconnected. | Opens at about 30 to 50 psi (0.2 to 0.35 MPa). Pilot ratio about 3:1 to 4:1 |
+| Boom sprayers | Diaphragm check valve in each nozzle body | Closes when the boom pressure falls. The nozzles stop dripping at once when a section is shut off. | Opens at about 5 to 10 psi (35 to 70 kPa) |
+| Tractor remote valves and loaders | Load check valve in each valve section | Stops a raised load from dropping for a moment when the lever is first moved, before the pump pressure is above the load pressure. | Opens at a few psi |
+
 ## Common mistakes
 
 - **Expecting a spool valve to hold a load for hours.** It blocks but does not seal. The load sinks slowly.
@@ -360,3 +372,4 @@ A telehandler boom cylinder has a bore of 5 in (125 mm) and holds 20,000 lb (90 
 *[psi]: pounds per square inch
 *[MPa]: megapascals
 *[kN]: kilonewtons
+*[kPa]: kilopascals
