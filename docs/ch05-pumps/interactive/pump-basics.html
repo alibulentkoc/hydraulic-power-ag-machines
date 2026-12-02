@@ -88,8 +88,8 @@
     return { a: U.area(st.d), D: D, q: U.flow(D, st.N), qmax: U.flow(Dmax, U.N[1]) };
   }
   function valve(y, open) {
-    var by = open ? y - 5 : y + 7;
-    return '<rect x="246" y="' + (y - 16) + '" width="32" height="32" fill="#d8dee4"' + S + '/><path d="M254,' + (y + 16) + ' l8,-8 l8,8" fill="none" stroke="#24292f" stroke-width="2"/><circle cx="262" cy="' + by + '" r="6.5" fill="#57606a"' + S + '/>';
+    var by = open ? y - 9 : y - 1;
+    return '<rect x="246" y="' + (y - 16) + '" width="32" height="32" fill="#d8dee4"' + S + '/><path d="M252,' + (y - 2) + ' l10,10 l10,-10" fill="none" stroke="#24292f" stroke-width="2"/><circle cx="262" cy="' + by + '" r="6.5" fill="#57606a"' + S + '/>';
   }
   function draw(c) {
     if (!(st.d > 0 && st.s > 0)) return;

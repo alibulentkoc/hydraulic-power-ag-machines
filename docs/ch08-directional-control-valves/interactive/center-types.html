@@ -92,7 +92,7 @@
     var cP = c.pOpen ? LO : HI, cAB = c.free ? LO : TR;
     // lines: P from the pump, relief branch, T to the reservoir, A and B to the cylinder
     g += H.pipe([[390, 330], [390, 270]], cP, c.pOpen ? 1 : 0, phase, 8) + H.pipe([[390, 398], [390, 370]], LO, c.q > 0.5 * U.Q ? 1 : 0, phase, 8);
-    g += H.pipe([[390, 300], [240, 300]], cP, c.relief ? 1 : 0, phase, 7) + H.pipe([[240, 320], [240, 398]], LO, c.relief ? 1 : 0, phase, 7);
+    g += H.pipe([[390, 282], [240, 282], [240, 300]], cP, c.relief ? 1 : 0, phase, 7) + H.pipe([[240, 338], [240, 398]], LO, c.relief ? 1 : 0, phase, 7);
     g += H.pipe([[450, 270], [450, 296], [720, 296], [720, 398]], LO, c.pOpen || moving ? 1 : 0, phase, 8);
     g += H.pipe(moving ? [[345, 92], [345, 122], [390, 122], [390, 150]] : [[390, 150], [390, 122], [345, 122], [345, 92]], cAB, moving ? 1 : 0, phase, 7);
     g += H.pipe([[450, 150], [450, 122], [545, 122], [545, 92]], cAB, moving ? 1 : 0, phase, 7);
@@ -104,7 +104,7 @@
     var end = px + 208;
     g += '<line x1="' + (end + 80) + '" y1="66" x2="' + (end + 22) + '" y2="66" stroke="#24292f" stroke-width="4"/><path d="M' + (end + 8) + ',66 l16,-9 v18 z" fill="#24292f"/>' + T(end + 46, 50, "Load", "middle");
     // relief valve and pump
-    g += '<rect x="220" y="282" width="40" height="38" fill="#d8dee4"' + S + '/><circle cx="240" cy="' + (c.relief ? 300 : 292) + '" r="6" fill="#57606a"' + S + '/><path d="M240,' + (c.relief ? 306 : 298) + ' l-5,3 l10,4 l-10,4 l5,3" stroke="#24292f" stroke-width="1.5" fill="none"/>';
+    g += H.relief(240, 320, c.relief);
     g += '<circle cx="390" cy="350" r="20" fill="#aeb6be"' + S + '/><path d="M390,330 l-9,14 h18 z" fill="#24292f"/>';
     if (c.pc) g += '<path d="M362,376 L416,326" stroke="#24292f" stroke-width="2"/><path d="M420,322 l-11,3 l7,7 z" fill="#24292f"/>';
     // center box of the valve symbol
@@ -115,10 +115,10 @@
     if (ce === "open") d = "M390,150 V270 M450,150 V270 M390,210 H450";
     if (ce === "float") d = "M390,150 V196 H450 M450,150 V270 " + blk(390, 270, -1);
     g += '<path d="' + d + '"' + K + '/>';
-    g += T(400, 142, "A", "start", ' font-weight="700"') + T(440, 142, "B", "end", ' font-weight="700"') + T(380, 290, "P", "end", ' font-weight="700"') + T(436, 290, "T", "end", ' font-weight="700"');
+    g += T(400, 142, "A", "start", ' font-weight="700"') + T(440, 142, "B", "end", ' font-weight="700"') + T(400, 290, "P", "start", ' font-weight="700"') + T(436, 290, "T", "end", ' font-weight="700"');
     g += T(494, 200, NAME[ce], "start", ' font-weight="700"') + T(494, 200 + 1.25 * FS, "center box of the valve");
     g += T(434, 346, (c.pc ? "Pressure-compensated pump" : "Fixed displacement pump")) + T(434, 346 + 1.25 * FS, "Pressure " + U.fp(c.p), "start", ' font-weight="700"');
-    g += T(206, 296, "Relief valve", "end") + T(206, 296 + 1.25 * FS, c.relief ? "OPEN" : "closed", "end", c.relief ? ' font-weight="700" fill="#b42318"' : "");
+    g += T(196, 318, "Relief valve", "end") + T(196, 318 + 1.25 * FS, c.relief ? "OPEN" : "closed", "end", c.relief ? ' font-weight="700" fill="#b42318"' : "");
     g += T(40, 60, "Cylinder") + T(40, 60 + 1.25 * FS, c.free ? (st.e > 0.02 ? "free: the load moves it" : "pushed fully in") : "held by trapped oil", "start", ' font-weight="700"' + (c.free ? ' fill="#b42318"' : ""));
     $("sys").innerHTML = g;
   }

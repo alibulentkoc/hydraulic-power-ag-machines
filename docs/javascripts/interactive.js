@@ -60,6 +60,17 @@ window.HPAM = (function () {
     });
   };
   api.clearPredict = function () { document.querySelectorAll("input[name=pred]").forEach(function (r) { r.checked = false; }); $("predFb").textContent = ""; };
+  // ISO 1219-1 pressure relief valve on a vertical line: inlet above, outlet below, box 40 by 40 centered at (x, y).
+  // Closed: the arrow sits beside the flow line. Open: the arrow is in line with the ports.
+  // Spring with an adjustment arrow at the right. Dashed pilot line from the inlet to the left side.
+  api.relief = function (x, y, open) {
+    var K = ' stroke="#24292f" stroke-width="2" fill="none"', ax = open ? x : x - 11;
+    return '<rect x="' + (x - 20) + '" y="' + (y - 20) + '" width="40" height="40" fill="#ffffff" stroke="#24292f" stroke-width="2"/>' +
+      '<line x1="' + ax + '" y1="' + (y - 15) + '" x2="' + ax + '" y2="' + (y + 8) + '" stroke="#24292f" stroke-width="2"/><path d="M' + ax + ',' + (y + 16) + ' l-5,-10 h10 z" fill="#24292f"/>' +
+      '<path d="M' + (x + 20) + ',' + y + ' l3,-7 l6,14 l6,-14 l6,14 l6,-14 l3,7"' + K + '/>' +
+      '<line x1="' + (x + 23) + '" y1="' + (y + 17) + '" x2="' + (x + 45) + '" y2="' + (y - 13) + '" stroke="#24292f" stroke-width="1.5"/><path d="M' + (x + 49) + ',' + (y - 18) + ' l-9,3 l6,5 z" fill="#24292f"/>' +
+      '<path d="M' + x + ',' + (y - 30) + ' H' + (x - 32) + ' V' + y + ' H' + (x - 20) + '" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>';
+  };
   // Result tiles: rows of [label, value, class]. Class is "", "ok", "warn" or "bad".
   api.tiles = function (id, rows) {
     document.documentElement.classList.add("has-tiles");

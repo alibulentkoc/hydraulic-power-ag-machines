@@ -105,7 +105,7 @@
     g += H.pipe([[400, 95], [660, 95]], col, flow, phase, w);
     g += H.pipe([[400, 95], [400, 152]], col, st.stall ? 1 : 0, phase, 6) + H.pipe([[400, 186], [400, 206]], LO, st.stall ? 1 : 0, phase, 6);
     g += '<path d="M384,206 v10 h32 v-10" fill="none" stroke="#24292f" stroke-width="2"/>';
-    g += '<rect x="380" y="150" width="40" height="38" fill="#d8dee4"' + S + '/><circle cx="400" cy="' + (st.stall ? 168 : 160) + '" r="6" fill="#57606a"' + S + '/><path d="M400,' + (st.stall ? 174 : 166) + ' l-5,3 l10,4 l-10,4 l5,3" stroke="#24292f" stroke-width="1.5" fill="none"/>';
+    g += H.relief(400, 169, st.stall);
     g += '<circle cx="170" cy="95" r="30" fill="#aeb6be"' + S + '/><path d="M170,72 L186,100 L154,100 z" fill="#24292f" transform="rotate(90 170 95)"/>';
     // gauge
     g += '<line x1="290" y1="' + (95 - w / 2 - 2) + '" x2="290" y2="70" stroke="#24292f" stroke-width="5"/><circle cx="290" cy="46" r="24" fill="#ffffff" stroke="#24292f" stroke-width="2"/>';
@@ -116,8 +116,8 @@
     g += '<rect x="660" y="50" width="170" height="90" rx="5" fill="#eef1f4"' + S + '/>' + T(745, 82, "Control valve", "middle", ' font-weight="700"') + T(745, 82 + 1.2 * FS, "and actuator", "middle", ' font-weight="700"') + (st.stall ? T(745, 82 + 2.4 * FS, "(stopped)", "middle", ' fill="#b42318" font-weight="700"') : "");
     // labels
     g += T(182, 147, "Pump") + T(218, 206, "Reservoir");
-    g += T(372, 166, "Relief valve", "end") + T(372, 166 + 1.2 * FS, st.stall ? "OPEN" : "closed", "end", st.stall ? ' font-weight="700" fill="#b42318"' : "");
-    g += T(432, 164, "Hose: " + U.hoses[st.hose][1] + " inside diameter") + T(432, 164 + 1.2 * FS, "Flow " + U.fq(st.Q) + ". Oil speed " + U.fv(c.v), "start", ' font-weight="700"');
+    g += T(360, 172, "Relief valve", "end") + T(360, 172 + 1.2 * FS, st.stall ? "OPEN" : "closed", "end", st.stall ? ' font-weight="700" fill="#b42318"' : "");
+    g += T(462, 168, "Hose: " + U.hoses[st.hose][1] + " inside diameter") + T(462, 168 + 1.2 * FS, "Flow " + U.fq(st.Q) + ". Oil speed " + U.fv(c.v), "start", ' font-weight="700"');
     // power bars
     g += T(20, 246, "Where the power goes", "start", ' font-weight="700"');
     var bars = [["Engine power into the pump", c.eng, "#57606a"], ["Hydraulic power from the pump", c.hyd, HI], ["Power to the actuator", c.use, "#1a7f37"], ["Power lost as heat", c.heat, "#d97706"]];

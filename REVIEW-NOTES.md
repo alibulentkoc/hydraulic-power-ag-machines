@@ -323,3 +323,10 @@ Three lessons: 8.1 How a Directional Control Valve Works, 8.2 Center Types, 8.3 
 - **Counterbalance valve.** Named in 8.3 and deferred to Chapter 10.
 - **Not covered.** Proportional valves and solenoids are deferred to Chapter 13. Series and parallel valve stacks are deferred to Chapter 12.
 - The DCV cross-sections site and the valve circuit animations named in the placeholder were not available. The class-edition lab page is still a placeholder.
+
+## Symbol corrections (2026-12-02)
+
+- **Relief valves.** The circuit drawings in the animations of Lessons 2.3, 8.2, 9.1 and 9.2 now use the ISO 1219-1 relief valve symbol from one shared function. They no longer show a ball and a spring.
+- **Check valves.** The ball now sits inside the V of the seat, with the point of the V at the free-flow inlet, in Figure 8.3-1, in the load-holding animation (Lesson 8.3) and in the one-piston pump animation (Lesson 5.1). The pilot line of the pilot-operated check valve ends at the seat side, with a note that its pressure pushes the ball off the seat.
+- **Spool valve (Lesson 8.1).** The section view now has one T port. A passage inside the body joins the two reservoir grooves.
+- **Still pictorial, not ISO:** the bottle jack check valves (Lesson 2.2) are drawn as real parts in a section view. The basic system animation (Lesson 1.2) already uses the shared ISO symbols.

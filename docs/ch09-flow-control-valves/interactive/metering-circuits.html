@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meter-in, meter-out and bleed-off</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.bar .lever button { padding: 6px 12px; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>Meter-in, meter-out and bleed-off</h1>
+    <p class="muted">A flow control valve can be in three places. Choose the place, the direction of the load and the setting of the valve.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> A load pulls on the rod in the direction of motion. The flow control valve is in the line to the cap end (meter-in). Does the valve control the speed?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="yes"> Yes, as with any load</label>
+    <label><input type="radio" name="pred" value="no"> No. The load pulls the piston ahead of the oil</label>
+    <label><input type="radio" name="pred" value="stop"> The cylinder does not move</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Place of the valve</legend>
+    <div class="lever">
+      <button type="button" data-mode="in" aria-pressed="true">Meter-in</button>
+      <button type="button" data-mode="out" aria-pressed="false">Meter-out</button>
+      <button type="button" data-mode="bleed" aria-pressed="false">Bleed-off</button>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Load</legend>
+    <div class="lever">
+      <button type="button" data-load="res" aria-pressed="true">Pushes back</button>
+      <button type="button" data-load="over" aria-pressed="false">Pulls along</button>
+    </div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Valve setting</legend>
+    <div class="row"><input type="range" id="sr" aria-label="Valve setting slider"><input type="number" id="sn" aria-label="Valve setting"><span class="unit" id="su">gpm</span></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The circuit while the cylinder extends (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 840 400" role="img" aria-label="A pump supplies the cap end of a cylinder, and the rod end returns to the reservoir. A relief valve is connected at the pump. A flow control valve is drawn in the line to the cap end, in the line from the rod end, or in a branch from the pump line to the reservoir. An arrow shows the direction of the load. The results table gives the speed and the pressures as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Red = high pressure. Orange = medium pressure. Blue = low pressure. The directional control valve is not drawn. The cylinder starts again when it reaches the end. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>While the cylinder extends</caption>
+      <tbody id="out" data-tiles="1,2,4,5"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The flow control valve is pressure-compensated, so it passes the flow of its setting. Friction and line losses are ignored. These are example values.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var HI = "#e06c66", LO = "#7fb0e0", MID = "#f0a35e", AIR = "#ffffff";
+  var S = ' stroke="#24292f" stroke-width="1.5"';
+  // US: gpm, psi, lb, in^2, in/s. SI: L/min, MPa, N, mm^2, mm/s.
+  var SYS = {
+    us: { Q: 10, relief: 2500, F: 5000, Ac: Math.PI * 6.25 / 4, Ar: Math.PI * (6.25 - 1.5625) / 4, s: [1, 9, 0.5, 4, "gpm"], txt: "Pump 10 gpm, relief valve 2,500 psi, bore 2.5 in, rod 1.25 in, load 5,000 lb.",
+          vol: function (q) { return q * 231 / 60; }, toQ: function (x) { return x * 60 / 231; }, fq: function (q) { return q.toFixed(1) + " gpm"; }, fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; }, fv: function (v) { return v.toFixed(1) + " in/s"; }, power: function (p, q) { return p * (q * 231 / 60) / 6600; }, fw: function (w) { return w.toFixed(1) + " hp"; } },
+    si: { Q: 40, relief: 17.5, F: 22000, Ac: Math.PI * 63 * 63 / 4, Ar: Math.PI * (63 * 63 - 32 * 32) / 4, s: [5, 35, 2.5, 15, "L/min"], txt: "Pump 40 L/min, relief valve 17.5 MPa, bore 63 mm, rod 32 mm, load 22 kN.",
+          vol: function (q) { return q * 1e6 / 60; }, toQ: function (x) { return x * 60 / 1e6; }, fq: function (q) { return q.toFixed(1) + " L/min"; }, fp: function (p) { return p.toFixed(1) + " MPa"; }, fv: function (v) { return fmt(v) + " mm/s"; }, power: function (p, q) { return p * 1e6 * (q / 60000) / 1000; }, fw: function (w) { return w.toFixed(1) + " kW"; } }
+  };
+  var NAME = { in: "Meter-in", out: "Meter-out", bleed: "Bleed-off" };
+  var U = SYS.us, st = { mode: "in", load: "res", s: 0 }, e = 0, phase = 0, last = null, lastKey = "";
+  function calc() {
+    var F = st.load === "res" ? U.F : -U.F, pL = F / U.Ac, c = { run: false, pCap: 0, pRod: 0, pPump: 0, qRelief: 0 }, qc;
+    if (st.mode === "in") {
+      qc = st.s; c.qRelief = U.Q - qc; c.pPump = U.relief;
+      if (F < 0) { c.run = true; c.pCap = 0; } else c.pCap = pL;
+    } else if (st.mode === "out") {
+      var v = Math.min(U.vol(st.s) / U.Ar, U.vol(U.Q) / U.Ac); qc = U.toQ(v * U.Ac);
+      c.qRelief = U.Q - qc; c.pPump = c.qRelief > 0.01 ? U.relief : pL; c.pCap = c.pPump; c.pRod = Math.max(0, (c.pCap * U.Ac - F) / U.Ar);
+    } else {
+      qc = U.Q - st.s; c.qBleed = st.s;
+      if (F < 0) { c.run = true; c.pCap = 0; c.pPump = 0; } else { c.pCap = pL; c.pPump = pL; }
+    }
+    c.qc = qc; c.v = U.vol(qc) / U.Ac; c.high = Math.max(c.pCap, c.pRod, c.pPump);
+    c.heat = c.run ? 0 : U.power(c.pPump, U.Q) - Math.max(0, F) * c.v / (U === SYS.us ? 6600 : 1e6);
+    return c;
+  }
+  function col(p) { return p > 0.75 * U.relief ? HI : p > 0.03 * U.relief ? MID : LO; }
+  function fcv(x, y) {   // flow control valve symbol in a box, centered on a vertical line
+    return '<rect x="' + (x - 20) + '" y="' + (y - 20) + '" width="40" height="40" fill="#fff3c4" stroke="#24292f" stroke-width="2"/><path d="M' + (x - 9) + ',' + (y - 13) + ' q9,13 0,26 M' + (x + 9) + ',' + (y - 13) + ' q-9,13 0,26" stroke="#24292f" stroke-width="2" fill="none"/><path d="M' + (x - 16) + ',' + (y + 14) + ' L' + (x + 13) + ',' + (y - 13) + '" stroke="#24292f" stroke-width="2"/><path d="M' + (x + 17) + ',' + (y - 17) + ' l-10,2 l7,7 z" fill="#24292f"/>';
+  }
+  function draw(c) {
+    if (!(st.s > 0)) return;
+    var FS = H.fit("pic", 840, 400, 15, 17), g = "", m = st.mode, mv = 1;
+    var cPump = col(c.pPump), cCap = c.run ? LO : col(c.pCap), cRod = col(c.pRod);
+    // pump line to the cap end, rod line to the reservoir, relief branch, bleed branch
+    g += H.pipe([[200, 372], [200, 330]], LO, 1, phase, 8);
+    g += H.pipe([[200, 290], [200, 200], [315, 200], [315, m === "in" ? 172 : 108]], cPump, mv, phase, 8);
+    if (m === "in") g += H.pipe([[315, 132], [315, 108]], cCap, mv, phase, 8);
+    g += H.pipe([[545, 108], [545, m === "out" ? 132 : 200]], cRod, mv, phase, 8);
+    g += H.pipe(m === "out" ? [[545, 172], [545, 200], [660, 200], [660, 372]] : [[545, 200], [660, 200], [660, 372]], LO, mv, phase, 8);
+    var rf = c.qRelief > 0.01 * U.Q ? 1 : 0;
+    g += H.pipe([[200, 236], [100, 236], [100, 252]], cPump, rf, phase, 7) + H.pipe([[100, 290], [100, 372]], LO, rf, phase, 7);
+    if (m === "bleed") g += H.pipe([[315, 200], [420, 200], [420, 250]], cPump, 1, phase, 7) + H.pipe([[420, 290], [420, 372]], LO, 1, phase, 7);
+    [100, 200, 660].concat(m === "bleed" ? [420] : []).forEach(function (x) { g += '<path d="M' + (x - 16) + ',372 v12 h32 v-12" stroke="#24292f" stroke-width="2" fill="none"/>'; });
+    // relief valve, pump, flow control valve
+    g += H.relief(100, 271, rf);
+    g += '<circle cx="200" cy="310" r="20" fill="#aeb6be"' + S + '/><path d="M200,290 l-9,14 h18 z" fill="#24292f"/>';
+    g += m === "in" ? fcv(315, 152) : m === "out" ? fcv(545, 152) : fcv(420, 270);
+    // cylinder and load arrow
+    var px = 312 + 190 * e, end = px + 18 + 220;
+    g += '<rect x="300" y="52" width="260" height="58" fill="#8b949e"' + S + '/><rect x="307" y="59" width="' + (px - 307).toFixed(1) + '" height="44" fill="' + (c.run ? AIR : cCap) + '"/><rect x="' + (px + 18).toFixed(1) + '" y="59" width="' + (553 - px - 18).toFixed(1) + '" height="44" fill="' + cRod + '"/>';
+    g += '<rect x="' + (px + 18).toFixed(1) + '" y="73" width="220" height="16" fill="#d8dee4"' + S + '/><rect x="' + px.toFixed(1) + '" y="59" width="18" height="44" fill="#57606a"' + S + '/>';
+    var ax = 770;
+    g += st.load === "res" ? '<line x1="' + (ax + 50) + '" y1="34" x2="' + (ax - 2) + '" y2="34" stroke="#24292f" stroke-width="4"/><path d="M' + (ax - 16) + ',34 l16,-9 v18 z" fill="#24292f"/>'
+                           : '<line x1="' + (ax - 16) + '" y1="34" x2="' + (ax + 36) + '" y2="34" stroke="#b42318" stroke-width="4"/><path d="M' + (ax + 50) + ',34 l-16,-9 v18 z" fill="#b42318"/>';
+    g += T(ax - 26, 39, st.load === "res" ? "Load pushes back" : "Load pulls along", "end", ' font-weight="700"' + (st.load === "over" ? ' fill="#b42318"' : ""));
+    // labels
+    g += T(300, 39, "Cap end " + (c.run ? "empty" : U.fp(c.pCap))) + T(600, 124, "Rod end " + U.fp(c.pRod), "start", c.pRod > U.relief ? ' font-weight="700" fill="#b42318"' : "");
+    var vx = m === "in" ? 345 : m === "out" ? 575 : 450, vy = m === "bleed" ? 266 : 148, an = "start";
+    if (m === "out") { vx = 515; an = "end"; }
+    g += T(vx, vy, NAME[m] + " valve", an, ' font-weight="700"') + T(vx, vy + 1.2 * FS, "set at " + U.fq(st.s), an);
+    g += T(230, 316, "Pump " + U.fq(U.Q)) + T(230, 316 + 1.2 * FS, U.fp(c.pPump), "start", ' font-weight="700"');
+    g += T(100, 196, "Relief valve", "middle") + T(100, 196 + 1.2 * FS, rf ? "OPEN" : "closed", "middle", rf ? ' font-weight="700" fill="#b42318"' : "");
+    if (c.run) g += T(540, 318, "NOT CONTROLLED", "middle", ' font-weight="700" fill="#b42318"') + T(540, 318 + 1.2 * FS, "the load runs ahead of the oil", "middle", ' fill="#b42318"');
+    $("sys").innerHTML = g;
+  }
+  function describe(c) {
+    var rows = [["Circuit", NAME[st.mode]], ["Speed", c.run ? "Not controlled" : U.fv(c.v)], ["Pump pressure", U.fp(c.pPump)], ["Cap-end pressure", c.run ? "None: the cap end is not full" : U.fp(c.pCap)], ["Rod-end pressure", U.fp(c.pRod)], ["Heat", c.run ? "Not calculated" : U.fw(Math.max(0, c.heat))]];
+    $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+    var msg, bad = c.run || c.pRod > U.relief;
+    if (c.run) msg = "The load pulls the piston faster than the oil arrives. The cap end does not stay full, and nothing holds the piston back. This circuit cannot control a load that pulls along. Use meter-out.";
+    else if (st.mode === "in") msg = "The valve limits the flow into the cap end, so it sets the speed. The pump works at the relief pressure, and the rest of its flow goes through the relief valve as heat.";
+    else if (st.mode === "out") msg = "The valve limits the flow out of the rod end, so the piston is held between two columns of oil. The speed is controlled with either load." + (c.pRod > U.relief ? " The rod-end pressure is ABOVE the relief setting: the pump pressure and the pulling load both push on the oil in the smaller rod-end area. The cylinder and the hoses must be rated for it." : " The rod-end pressure is high, because the pump pressure acts on the larger cap-end area.");
+    else msg = "The valve sends part of the pump flow to the reservoir, and the rest goes to the cylinder. The pump works only at the pressure of the load, so little heat is made. The speed changes if the load changes.";
+    var el = $("status"); el.className = "status" + (bad ? " stall" : ""); el.textContent = msg;
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.1, (ts - last) / 1000); last = ts;
+    var c = calc();
+    if (!H.still) { e += dt * (c.run ? 1.6 : 0.5 * c.qc / U.Q); if (e >= 1) e = 0; phase += dt * 50; } else e = 0.5;
+    draw(c);
+    var key = [st.mode, st.load, st.s, U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; describe(c); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  var sets = H.slider("s", function (x) { st.s = x; });
+  function press(attr, v) { document.querySelectorAll("[" + attr + "]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === v)); }); }
+  function setMode(v) { st.mode = v; press("data-mode", v); }
+  function setLoad(v) { st.load = v; press("data-load", v); }
+  document.querySelectorAll("[data-mode]").forEach(function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); }); });
+  document.querySelectorAll("[data-load]").forEach(function (b) { b.addEventListener("click", function () { setLoad(b.getAttribute("data-load")); }); });
+  function reset() { sets(U.s[3]); setMode("in"); setLoad("res"); H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; sets.range(U.s); $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("no", "Correct.", "Not quite. The valve does not control this load.",
+    "A meter-in valve limits only the oil that enters. A load that pulls along moves the piston faster than the oil arrives, and nothing on the other side holds it back. Try it: choose Pulls along with Meter-in, then choose Meter-out.");
+  window.__meter = { get: calc, set: function (v) { if (v.mode !== undefined) setMode(v.mode); if (v.load !== undefined) setLoad(v.load); if (v.s !== undefined) sets(v.s); if (v.e !== undefined) e = v.e; } };
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

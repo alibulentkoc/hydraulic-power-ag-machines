@@ -98,12 +98,14 @@
     g += H.pipe([[480, 318], [536, 318], [536, 260], [570, 260]], pocv && lv === "hold" ? LO : (lv === "hold" ? TR : cA), flowA, phase, 8);
     g += H.pipe([[300, 200], [660, 200], [660, 230]], cB, moving ? (lv === "lower" ? -1 : 1) : 0, phase, 8);
     // pilot line (dashed) from line B to the holding valve
-    if (pocv) g += '<path d="M450,204 V296" stroke="' + (lv === "lower" ? "#b42318" : "#24292f") + '" stroke-width="2" stroke-dasharray="7 5" fill="none"/>';
+    
     // holding valve block
-    g += '<rect x="420" y="296" width="60" height="44" fill="#d8dee4"' + S + '/>';
+    g += '<rect x="420" y="296" width="60" height="44" fill="#fff3c4" stroke="#24292f" stroke-width="2"/>';
     if (pocv) {
       var open = lv === "lower" || lv === "raise";
-      g += '<path d="M436,304 l14,14 l-14,14" fill="none" stroke="#24292f" stroke-width="2"/><circle cx="' + (open ? 462 : 452) + '" cy="318" r="7" fill="#57606a"' + S + '/>';
+      g += '<line x1="424" y1="318" x2="476" y2="318" stroke="#24292f" stroke-width="2"/><path d="M448,302 l16,16 l-16,16" fill="none" stroke="#24292f" stroke-width="2.5"/><circle cx="' + (open ? 440 : 453) + '" cy="318" r="7" fill="#ffffff" stroke="#24292f" stroke-width="2"/>';
+      // pilot line: its pressure acts at the seat side and pushes the ball off the seat
+      g += '<path d="M470,204 V310" stroke="' + (lv === "lower" ? "#b42318" : "#24292f") + '" stroke-width="2" stroke-dasharray="7 5" fill="none"/><path d="M462,312 l12,-2 l-4,-9 z" fill="' + (lv === "lower" ? "#b42318" : "#24292f") + '"/>';
     } else g += '<line x1="424" y1="318" x2="476" y2="318" stroke="#24292f" stroke-width="2"/>';
     // control valve
     g += '<rect x="570" y="230" width="120" height="60" fill="#fff3c4" stroke="#24292f" stroke-width="2"/>' + T(630, 256, "Control valve", "middle", ' font-weight="700"') + T(630, 256 + 1.2 * FS, lv === "hold" ? "Hold" : lv === "raise" ? "Raise" : "Lower", "middle");
@@ -119,7 +121,7 @@
     g += '<path d="M196,' + (py - 166) + ' l-12,-6 v12 z" fill="#b42318"/>';
     // labels
     g += T(450, 360, pocv ? "Pilot-operated check valve" : "No holding valve", "middle") + T(450, 360 + 1.2 * FS, pocv ? (lv === "hold" ? "seated: no leak" : lv === "lower" ? "opened by pilot pressure" : "free flow to the cylinder") : (leak ? "oil leaks past the spool" : ""), "middle", ' font-weight="700"' + (leak ? ' fill="#b42318"' : ""));
-    if (pocv) g += T(460, 256, "Pilot line");
+    if (pocv) g += T(460, 236, "Pilot line", "end", ' font-weight="700"') + T(460, 236 + 1.2 * FS, "its pressure pushes", "end") + T(460, 236 + 2.4 * FS, "the ball off the seat", "end");
     g += T(826, 40, "Time in Hold: " + st.min.toFixed(1) + " min", "end", ' font-weight="700"') + T(826, 40 + 1.3 * FS, "Load has sunk", "end");
     g += T(826, 40 + 2.5 * FS, U.fd(st.drop), "end", ' font-weight="700"' + (st.drop >= U.lim ? ' fill="#b42318"' : ""));
     $("sys").innerHTML = g;

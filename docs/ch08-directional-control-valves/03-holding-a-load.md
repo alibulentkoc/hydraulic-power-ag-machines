@@ -48,7 +48,7 @@ A seated poppet is a real seal. It leaks almost nothing.
 
 <figure markdown>
 ![Left: a check valve in section, with a ball pressed on a seat by a spring, and its ISO symbol, a ball on a V-shaped seat. Right: a pilot-operated check valve in section, with a small pilot piston that can push the ball off the seat, and its ISO symbol with a dashed pilot line.](assets/check-valves.svg)
-<figcaption>Figure 8.3-1. A check valve and a pilot-operated check valve, with their ISO symbols. Simplified drawing.</figcaption>
+<figcaption>Figure 8.3-1. A check valve and a pilot-operated check valve, with their ISO symbols. In the symbol, the ball sits inside the V of the seat. Oil that comes from the point of the V pushes the ball away and passes. Oil from the other side presses the ball into the V and is blocked. Simplified drawing.</figcaption>
 </figure>
 
 A plain check valve in the line to a cylinder would hold the load, but the load could never come down: the oil cannot return.
