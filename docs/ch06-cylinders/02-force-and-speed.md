@@ -294,7 +294,15 @@ These are example values for teaching. They are not from a specific machine.
 
     **Assumptions:** no friction, no leakage, no pressure loss in the hoses and valve, and a load that stays the same over the stroke. On a real loader the linkage changes the force the cylinder needs as the bucket rises. Chapter 14 covers linkage geometry.
 
-??? info "Deeper look (optional): more oil comes out than goes in"
+??? info "Deeper look (optional): the return flow is not the same as the inlet flow"
+    In a cylinder with one rod, the flow that leaves is different from the flow that enters. No oil is created or lost. The reason is the rod. When the rod retracts, it moves into the cylinder and takes up space that oil filled before. So the cylinder holds less oil at the end of the stroke, and that extra oil leaves through the cap-end port. When the rod extends, the opposite happens: the cylinder holds more oil at the end, so less oil leaves than enters.
+
+    The piston moves at one speed, so each side moves a volume in proportion to its area:
+
+    \[
+    \frac{Q_{cap}}{A_{cap}} = \frac{Q_{rod\ end}}{A_{ring}} = v
+    \]
+
     === "US customary"
 
         When the cylinder retracts, 10 gpm enters the rod end. The cap end is larger, so more oil leaves it:
