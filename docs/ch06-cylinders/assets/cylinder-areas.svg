@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 350" width="950" height="350" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#24292f">
   <title id="t">Section view of a double-acting cylinder and the two areas the oil pushes on</title>
-  <desc id="d">Simplified section of a double-acting cylinder: end cap with the cap-end port, barrel, piston with seals, chrome rod passing through the head with a rod seal and wiper, rod-end port, and rod eye. Oil at the cap end pushes on the full piston face. Oil at the rod end pushes only on the ring around the rod. End views at the right show the full circle and the smaller ring.</desc>
+  <desc id="d">Simplified section of a double-acting cylinder: end cap with the cap-end port, barrel, piston with two piston seals, O-rings that seal the barrel to the end cap and the head, chrome rod passing through the head with a rod seal inside and a wiper at the outer edge, rod-end port, and rod eye. Oil at the cap end pushes on the full piston face. Oil at the rod end pushes only on the ring around the rod. End views at the right show the full circle and the smaller ring.</desc>
   <defs>
         <pattern id="mh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
 <rect width="7" height="7" fill="#c3cad1">
@@ -89,14 +89,22 @@
 <text x="70" y="254" text-anchor="middle" font-weight="normal" font-size="15">End cap</text>
 <line x1="150" y1="212" x2="150" y2="238" stroke="#24292f"/>
 <text x="150" y="254" text-anchor="middle" font-weight="normal" font-size="15">Barrel</text>
-<line x1="221" y1="212" x2="241" y2="238" stroke="#24292f"/>
-<text x="255" y="254" text-anchor="middle" font-weight="normal" font-size="15">Piston and seals</text>
-<line x1="402" y1="218" x2="420" y2="238" stroke="#24292f"/>
-<text x="434" y="254" text-anchor="middle" font-weight="normal" font-size="15">Rod seal and wiper</text>
 <line x1="558" y1="182" x2="558" y2="238" stroke="#24292f"/>
 <text x="558" y="254" text-anchor="middle" font-weight="normal" font-size="15">Rod eye</text>
+<line x1="221" y1="118" x2="215" y2="58" stroke="#24292f"/>
+<circle cx="221" cy="118" r="2.5" fill="#24292f"/>
+<text x="215" y="50" text-anchor="middle" font-size="14">Piston</text>
+<line x1="382" y1="81" x2="322" y2="58" stroke="#24292f"/>
+<text x="300" y="50" text-anchor="middle" font-size="14">O-ring seal</text>
+<line x1="216" y1="202" x2="228" y2="238" stroke="#24292f"/>
+<text x="232" y="254" text-anchor="middle" font-size="14">Piston seals</text>
+<line x1="400" y1="185" x2="372" y2="238" stroke="#24292f"/>
+<text x="368" y="254" text-anchor="middle" font-size="14">Rod seal</text>
+<line x1="430" y1="184" x2="442" y2="238" stroke="#24292f"/>
+<text x="444" y="254" text-anchor="middle" font-size="14">Wiper</text>
 </g>
 <text x="40" y="318" text-anchor="start" font-weight="normal" font-size="13">D = bore diameter. d = rod diameter. Hatching = cut metal. Gold = oil.</text>
+<text x="40" y="336" text-anchor="start" font-weight="normal" font-size="13">Black = seals. O-rings seal parts that do not move. Red = wiper.</text>
 <line x1="632" y1="40" x2="632" y2="330" stroke="#d0d7de"/>
 <text x="790" y="24" text-anchor="middle" font-weight="bold" font-size="16">Areas the oil pushes on</text>
 <circle cx="710" cy="150" r="58" fill="#e3b341" stroke="#24292f" stroke-width="2"/>

@@ -39,7 +39,7 @@ So the same cylinder has two different areas:
 
 <figure markdown>
 ![Section view of a double-acting cylinder: end cap with the cap-end port, barrel, piston with seals, rod, head with rod seal and rod-end port. End views show the full circle of the cap-end area and the smaller ring of the rod-end area.](assets/cylinder-areas.svg)
-<figcaption>Figure 6.2-1. Section view of a double-acting cylinder (simplified, not to scale). Oil at the cap end pushes on the full piston face. Oil at the rod end pushes only on the ring around the rod, so the rod-end area is smaller. <a href="assets/cylinder-areas.svg" target="_blank" rel="noopener">Open the drawing larger</a>.</figcaption>
+<figcaption>Figure 6.2-1. Section view of a double-acting cylinder (simplified, not to scale). Oil at the cap end pushes on the full piston face. Oil at the rod end pushes only on the ring around the rod, so the rod-end area is smaller. The piston seals keep oil from passing between the two chambers. The rod seal keeps oil in where the rod leaves the cylinder, and the wiper keeps dirt out. <a href="assets/cylinder-areas.svg" target="_blank" rel="noopener">Open the drawing larger</a>.</figcaption>
 </figure>
 
 \[
