@@ -380,3 +380,10 @@ Two lessons: 9.1 How a Flow Control Valve Sets the Speed, 9.2 Meter-In, Meter-Ou
 - Not used yet: the fail-safe circuit of Module 07 Lesson 5, and the hydraulic-trainer-platform sizing tool (class edition).
 - Example values to confirm: losses 90 psi (0.6 MPa); counterbalance 2,100 psi (15 MPa) with pilot ratio 3:1; two-stage pump 13 + 3 gpm (50 + 10 L/min), unloading at 650 psi (4.5 MPa), engine 6.5 hp (5 kW); margin 10 to 20%.
 - Simplification to confirm: in Lower, the pressure of the pump on the rod end is not added to the load pressure at the counterbalance valve.
+
+## Review pass, Chapter 1 (December 2026)
+
+- Lesson 1.2 animation: page was more than two screens tall, with the lever under both drawings. Rebuilt with the loader layout: controls on top, the two drawings side by side, results at the right. Text now scales with the drawing.
+- Lesson 1.1 had no animation. It now shows the front loader of Lesson 6.2 as the first complete machine, with steps that need no equation.
+- Lesson 1.3 had no figure. Added Figure 1.3-1 (how to look for a leak; tire pressure against hose pressure).
+- Not changed: lesson text, tables, quizzes. Open: a figure for stored energy and mechanical locks in Lesson 1.3.

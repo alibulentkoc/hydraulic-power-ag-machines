@@ -50,6 +50,9 @@ Three facts cause most injuries:
 
 A pinhole leak in a hose can be almost invisible. The jet of oil can go through a glove and the skin under it. The wound often looks like a small puncture and may not hurt much at first. But the oil spreads inside the tissue and damages it. Without fast surgery, the result can be the loss of a finger, a hand or more.
 
+![Two drawings of a hose with a fine jet of oil from a pinhole. In the first, marked Wrong, a hand is close to the hose and the jet reaches it. In the second, marked Right, a piece of cardboard on a long handle is in the jet, and the hand is far away. Below, two bars compare the pressure in a car tire, 35 psi, with the pressure in a loader hose, 2,500 psi.](assets/leak-check.svg)
+<figcaption>Figure 1.3-1. How to look for a leak, and how high the pressure is. Simplified.</figcaption>
+
 !!! danger "Suspected fluid injection is a medical emergency"
     If oil may have gone through the skin, go to an emergency room immediately, even if the wound looks small. Tell the staff that it is a high-pressure fluid injection injury. Do not wait to see if it gets worse.
 

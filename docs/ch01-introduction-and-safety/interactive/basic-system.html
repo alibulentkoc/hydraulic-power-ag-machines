@@ -54,75 +54,127 @@
   h2.vh { font-family: "Bitter", Georgia, serif; font-size: 18px; color: #1f4e79; margin: 6px 0 2px; }
   .lever button[aria-pressed=true] { background: var(--acc); color: #fff; }
 </style>
+<style>
+  h2.vh { font-family: "Bitter", Georgia, serif; font-size: 18px; color: #1f4e79; margin: 0 0 4px; }
+</style>
+<style>
+  /* Layout that adapts to the screen. Narrow: everything in one column. Wide: loader, circuit and results side by side. */
+  body { max-width: 1700px; }
+  .top { display: flex; gap: 12px 24px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; }
+  .top .units { margin: 0; }
+  details.predict > summary { cursor: pointer; }
+  details.predict .radios { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+  details.predict .radios label { margin-right: 0; }
+  details.predict button { padding: 3px 12px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: stretch; margin-bottom: 12px; }
+  .bar fieldset { margin: 0; padding: 4px 10px 8px; }
+  .bar .grow { flex: 1 1 240px; }
+  .bar .row { display: flex; gap: 8px; align-items: center; }
+  .bar input[type=range] { flex: 1; accent-color: var(--acc); min-width: 80px; }
+  .bar input[type=number] { width: 84px; font: inherit; padding: 2px 4px; }
+  .bar > button { align-self: center; }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .stage section { min-width: 0; }
+  .stage .drawing { margin-bottom: 4px; }
+  .stage .drawing svg { max-width: none; }
+  .cap { font-size: 14px; color: var(--mut); margin: 0; }
+  .panel table { margin-top: 0; }
+  details.note > summary { cursor: pointer; }
+  @media (min-width: 701px) { .stage .drawing svg { min-width: 0; } }
+  @media (min-width: 1000px) {
+    .stage { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: start; }
+    .panel { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1200px) {
+    .stage { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr) 270px; }
+    .panel { grid-column: auto; }
+    .standalone .stage .drawing svg { max-height: calc(100vh - 350px); min-height: 200px; }
+    .panel caption { font-size: 15px; }
+    .panel th, .panel td { display: block; border: 0; padding: 0 2px; }
+    .panel th { font-size: 13px; color: var(--mut); font-weight: 400; }
+    .panel td { font-size: 15px; font-weight: 700; padding-bottom: 3px; border-bottom: 1px solid var(--line); }
+    .panel .status { font-size: 14px; line-height: 1.35; padding: 6px 10px; margin-top: 8px; }
+    .panel details.note { font-size: 14px; margin-top: 6px; }
+  }
+</style>
+<style>@media (min-width: 1100px) { .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 270px; } }</style>
 </head>
 <body>
-<h1>A basic hydraulic system</h1>
-<p class="muted">Simplified model of one cylinder that lifts a load. The pump runs all the time. Move the lever and watch where the oil goes.</p>
-
-<fieldset class="units"><legend>Units</legend>
-  <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
-</fieldset>
-<div class="predict" role="group" aria-labelledby="pq">
-  <p id="pq"><strong>Predict first.</strong> The lever is in Hold and the pump is running. What does the pressure gauge at the pump show?</p>
-  <div class="radios">
+<div class="top">
+  <div>
+    <h1>A basic hydraulic system</h1>
+    <p class="muted">Simplified model of one cylinder that lifts a load. The pump runs all the time. Move the lever and watch where the oil goes.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The lever is in Hold and the pump is running. What does the pressure gauge at the pump show?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
     <label><input type="radio" name="pred" value="relief"> The relief valve setting</label>
     <label><input type="radio" name="pred" value="zero"> Close to zero</label>
     <label><input type="radio" name="pred" value="load"> The pressure that holds the load</label>
+    <button type="button" id="checkPred">Check my prediction</button>
   </div>
-  <div class="buttons"><button type="button" id="checkPred">Check my prediction</button></div>
   <div class="feedback" id="predFb" aria-live="polite"></div>
-</div>
-
-<h2 class="vh">What the parts look like (simplified drawing)</h2>
-<div class="drawing">
-<svg id="pic" viewBox="0 0 820 510" role="img" aria-label="Drawing of the system: reservoir, pump, relief valve, pressure gauge, directional control valve, filter, and a cylinder with a load. The table under the controls gives the same information as text.">
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Lever of the control valve</legend>
+    <div class="lever">
+      <button type="button" data-lever="raise" aria-pressed="false">Raise</button>
+      <button type="button" data-lever="hold" aria-pressed="true">Hold</button>
+      <button type="button" data-lever="lower" aria-pressed="false">Lower</button>
+    </div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Load on the cylinder</legend>
+    <div class="row"><input type="range" id="Fr" min="0" max="15000" step="500" aria-label="Load slider"><input type="number" id="Fn" min="0" max="15000" step="500"><span class="unit" id="Fu">lb</span></div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Relief valve setting</legend>
+    <div class="row"><input type="range" id="Pr" min="1000" max="3000" step="100" aria-label="Relief setting slider"><input type="number" id="Pn" min="1000" max="3000" step="100"><span class="unit" id="Pu">psi</span></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">What the parts look like (simplified drawing)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 820 510" role="img" aria-label="Drawing of the system: reservoir, pump, relief valve, pressure gauge, directional control valve, filter, and a cylinder with a load. The table under the controls gives the same information as text.">
   <defs>
     <pattern id="mh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#c3cad1"/><line x1="0" y1="0" x2="0" y2="7" stroke="#6e7781" stroke-width="1.2"/></pattern>
     <linearGradient id="rg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f99a3"/><stop offset="0.3" stop-color="#f6f8fa"/><stop offset="0.65" stop-color="#c2cad2"/><stop offset="1" stop-color="#7b8792"/></linearGradient>
   </defs>
   <g id="sys"></g>
 </svg>
-</div>
-<h2 class="vh">The same system as a circuit diagram (ISO 1219 symbols)</h2>
-<p class="muted">A circuit diagram shows what each part does and how the parts connect. It does not show their shape or where they are on the machine. The valve boxes move when you move the lever.</p>
-<div class="drawing">
-<svg id="iso" viewBox="100 60 690 450" role="img" aria-label="Circuit diagram of the same system with ISO 1219 symbols: reservoir, engine, pump, pressure gauge, relief valve, directional control valve, filter and cylinder. The table under the controls gives the same information as text.">
+    </div>
+    <p class="cap">Red = high pressure. Blue = low pressure. Gold = trapped oil. Moving dashes = flow. Not to scale.</p>
+  </section>
+  <section>
+    <h2 class="vh">The same system as a circuit diagram (ISO 1219 symbols)</h2>
+    <div class="drawing">
+    <svg id="iso" viewBox="100 60 690 450" role="img" aria-label="Circuit diagram of the same system with ISO 1219 symbols: reservoir, engine, pump, pressure gauge, relief valve, directional control valve, filter and cylinder. The table under the controls gives the same information as text.">
   <defs>
     <marker id="ia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#24292f"/></marker>
   </defs>
   <g id="isog"></g>
 </svg>
-</div>
-
-<div class="grid">
-  <form onsubmit="return false">
-    <fieldset>
-      <legend>Lever of the control valve</legend>
-      <div class="lever">
-        <button type="button" data-lever="raise" aria-pressed="false">Raise</button>
-        <button type="button" data-lever="hold" aria-pressed="true">Hold</button>
-        <button type="button" data-lever="lower" aria-pressed="false">Lower</button>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>Load and relief valve</legend>
-      <div class="ctl"><label for="Fn">Load on the cylinder</label>
-        <div class="row"><input type="range" id="Fr" min="0" max="15000" step="500" aria-label="Load slider"><input type="number" id="Fn" min="0" max="15000" step="500"><span class="unit" id="Fu">lb</span></div></div>
-      <div class="ctl"><label for="Pn">Relief valve setting</label>
-        <div class="row"><input type="range" id="Pr" min="1000" max="3000" step="100" aria-label="Relief setting slider"><input type="number" id="Pn" min="1000" max="3000" step="100"><span class="unit" id="Pu">psi</span></div></div>
-    </fieldset>
-    <div class="buttons"><button type="button" id="reset">Reset</button></div>
-  </form>
-  <div>
+    </div>
+    <p class="cap">A circuit diagram shows what each part does and how the parts connect. It does not show shape or position. The valve boxes move when you move the lever.</p>
+  </section>
+  <section class="panel">
     <table>
       <caption>What is happening</caption>
       <tbody id="out"></tbody>
     </table>
     <div class="status" id="status" aria-live="polite"></div>
-    <p class="note"><strong>Assumptions:</strong> <span id="sysTxt">fixed pump flow of 5 gpm, a cylinder with a 2.5 in bore and a 12 in stroke</span>, no friction, no leakage and no pressure loss in the lines or the valve. The valve sends the pump flow back to the reservoir in Hold (an open-center valve). Other machines use other valve and pump types. The relief valve opens fully at its setting. Real pressures and speeds differ from these theoretical values.</p>
-  </div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt">fixed pump flow of 5 gpm, a cylinder with a 2.5 in bore and a 12 in stroke</span>, no friction, no leakage and no pressure loss in the lines or the valve. The valve sends the pump flow back to the reservoir in Hold (an open-center valve). Other machines use other valve and pump types. The relief valve opens fully at its setting. Real pressures and speeds differ from these theoretical values.</p>
+    </details>
+  </section>
 </div>
-
 <script src="../../javascripts/iso-symbols.js"></script>
 <script>
 (function () {
@@ -170,8 +222,9 @@
   function T(x, y, t, a, extra) { return '<text x="' + x + '" y="' + y + '" font-size="' + FS + '" text-anchor="' + (a || "start") + '"' + (extra || "") + '>' + t + '</text>'; }
   var S = ' stroke="#24292f" stroke-width="1"';
 
+  function fit(id, vbW, vbH, base, cap) { var e = $(id), k = Math.min((e.clientWidth || vbW) / vbW, (e.clientHeight || vbH) / vbH); return Math.round(Math.max(base, Math.min(cap, 12.5 / k))); }
   function draw(s) {
-    FS = 15;
+    FS = fit("pic", 820, 510, 15, 17);
     var col = s.pPump > U.hi ? HI : LO, g = "";
     var aCol, bCol, aFlow = 0, bFlow = 0;
     if (s.mode === "hold") { aCol = st.F > 0 ? TR : LO; bCol = LO; }
@@ -231,7 +284,6 @@
     g += T(680, ly + 20, "Load", "middle") + T(680, ly + 37, fmt(st.F) + " " + U.F[4], "middle");
     g += T(730, 290, "Cylinder");
     if (s.mode === "hold" && st.F > 0) g += T(730, 330, "Trapped oil:") + T(730, 349, U.fp(s.pLoad));
-    g += T(10, 20, "Red = high-pressure oil. Blue = low-pressure oil. Gold = trapped oil. Moving dashes = flow.", "start", ' fill="#57606a" style="font-size:14px"');
     $("sys").innerHTML = g;
   }
 
@@ -245,7 +297,7 @@
     return o;
   }
   function drawIso(s) {
-    FS = 13;
+    FS = fit("iso", 690, 450, 13, 17);
     var col = s.pPump > U.hi ? HI : LO, g = "", aCol, bCol, aFlow = 0, bFlow = 0;
     if (s.mode === "hold") { aCol = st.F > 0 ? TR : LO; bCol = LO; }
     else if (st.lever === "raise") { aCol = col; bCol = LO; aFlow = s.moving ? 1 : 0; bFlow = s.moving ? -1 : 0; }

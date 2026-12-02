@@ -91,6 +91,22 @@ So designers use hydraulics where a machine needs large forces, flexible routing
 
     **Why it matters:** a hydraulic system can never deliver more power than the engine gives the pump. If a loader works slowly at low engine speed, the cause is often the pump flow, which goes down with engine speed on many tractors.
 
+## See it work: a front-end loader
+
+Here is the whole path of power on one machine. You do not need any equation yet. Move the lever, and watch the oil and the loader. The circuit diagram beside the loader shows the same system with symbols. Lesson 1.2 explains each part, and Lesson 6.2 comes back to this loader with the calculations.
+
+<iframe class="interactive" src="../ch06-cylinders/interactive/loader.html" title="Front-end loader: a lever with Raise, Hold and Lower, sliders for engine speed and bucket load, a side view of the tractor and loader with its lift cylinder, a circuit diagram of the lift circuit with ISO symbols, and a table that states the pump flow, cylinder speed, lift time, cylinder force and the state of the relief valve"></iframe>
+
+[Open the loader in a new tab](../ch06-cylinders/interactive/loader.html){target="_blank" rel="noopener"}
+
+**Try this:**
+
+1. Select **Raise**. Follow the red oil from the pump to the cylinders. This is the path of power in Figure 1.1-1.
+2. Select **Hold**. Find what keeps the bucket up.
+3. Select **Lower**. Find where the oil from the cylinders goes.
+4. Raise the engine speed and select **Raise** again. Find what changes.
+5. Make the load heavier in steps until the loader does not lift. Read what the relief valve does.
+
 ## On the farm
 
 Look at a tractor with a front-end loader and find the path of power.
