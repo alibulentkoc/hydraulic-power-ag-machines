@@ -330,3 +330,21 @@ Three lessons: 8.1 How a Directional Control Valve Works, 8.2 Center Types, 8.3 
 - **Check valves.** The ball now sits inside the V of the seat, with the point of the V at the free-flow inlet, in Figure 8.3-1, in the load-holding animation (Lesson 8.3) and in the one-piston pump animation (Lesson 5.1). The pilot line of the pilot-operated check valve ends at the seat side, with a note that its pressure pushes the ball off the seat.
 - **Spool valve (Lesson 8.1).** The section view now has one T port. A passage inside the body joins the two reservoir grooves.
 - **Still pictorial, not ISO:** the bottle jack check valves (Lesson 2.2) are drawn as real parts in a section view. The basic system animation (Lesson 1.2) already uses the shared ISO symbols.
+
+## Chapter 9: Flow Control Valves
+
+Two lessons: 9.1 How a Flow Control Valve Sets the Speed, 9.2 Meter-In, Meter-Out and Bleed-Off. The metering idea comes from Module 06 of the earlier e-book, rewritten for this book.
+
+**Interactions.**
+
+- `interactive/flow-control.html` (9.1). Objective: a flow control valve on a fixed pump splits the flow between the actuator and the relief valve, and a needle valve changes its flow with the load. Controls: valve opening (5 to 100%), load pressure, needle or pressure-compensated valve. Default: 10 gpm pump, 2,500 psi, 20% opening, 1,000 psi load: 7.7 gpm to the cylinder, 2.3 gpm over the relief valve, 10.1 hp of heat.
+- `interactive/metering-circuits.html` (9.2). Objective: choose meter-in, meter-out or bleed-off for a load that pushes back or pulls along, and see pressure intensification. Default cylinder 2.5 in bore, 1.25 in rod, load 5,000 lb (SI: 63 mm, 32 mm, 22 kN). Meter-out with a pulling load shows 4,690 psi (33.1 MPa) at the rod end.
+
+**Open issues for the reviewers (Chapter 9).**
+
+- **Words for the two loads.** The lessons say a load "pushes back" (resistive) and "pulls along" (overrunning), and give the engineering terms once. Tell me if you prefer the engineering terms throughout.
+- **Orifice equation.** The main text uses only the square-root ratio rule. The full equation with the discharge coefficient is in an optional Deeper look, in SI units only.
+- **Model in the 9.1 animation.** At full opening the valve passes the pump flow with a pressure difference of 100 psi (0.7 MPa). This is an example value.
+- **Bleed-off speed.** The lesson says its speed changes with the load because of leakage. The animation does not model that change.
+- **Not covered.** Flow dividers and priority valves are named once in a challenge answer. Deceleration valves are not covered.
+- The class-edition lab page is still a placeholder.

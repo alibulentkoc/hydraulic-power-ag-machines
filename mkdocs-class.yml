@@ -53,7 +53,9 @@ nav:
       - "8.3 Holding a Load: Check Valves": ch08-directional-control-valves/03-holding-a-load.md
       - In the lab: ch08-directional-control-valves/lab.md
   - "9. Flow Control Valves":
-      - Chapter: ch09-flow-control-valves/index.md
+      - ch09-flow-control-valves/index.md
+      - "9.1 How a Flow Control Valve Sets the Speed": ch09-flow-control-valves/01-how-a-flow-control-valve-works.md
+      - "9.2 Meter-In, Meter-Out and Bleed-Off": ch09-flow-control-valves/02-meter-in-meter-out-bleed-off.md
       - In the lab: ch09-flow-control-valves/lab.md
   - "10. Pressure Control Valves":
       - Chapter: ch10-pressure-control-valves/index.md

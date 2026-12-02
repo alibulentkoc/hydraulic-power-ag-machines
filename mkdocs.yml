@@ -92,7 +92,10 @@ nav:
       - "8.1 How a Directional Control Valve Works": ch08-directional-control-valves/01-how-a-dcv-works.md
       - "8.2 Center Types: Closed, Tandem, Open and Float": ch08-directional-control-valves/02-center-types.md
       - "8.3 Holding a Load: Check Valves": ch08-directional-control-valves/03-holding-a-load.md
-  - "9. Flow Control Valves": ch09-flow-control-valves/index.md
+  - "9. Flow Control Valves":
+      - ch09-flow-control-valves/index.md
+      - "9.1 How a Flow Control Valve Sets the Speed": ch09-flow-control-valves/01-how-a-flow-control-valve-works.md
+      - "9.2 Meter-In, Meter-Out and Bleed-Off": ch09-flow-control-valves/02-meter-in-meter-out-bleed-off.md
   - "10. Pressure Control Valves": ch10-pressure-control-valves/index.md
   - "11. Contamination and Temperature Control": ch11-contamination-and-temperature/index.md
   - "12. Circuits and System Design": ch12-circuits-and-system-design/index.md

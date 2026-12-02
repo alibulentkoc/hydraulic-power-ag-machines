@@ -76,7 +76,16 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | \( v_\text{sink} = Q_\text{leak} / A \) | Speed at which a held load sinks | 8.3 |
 | \( p_\text{pilot} = p_\text{load} / \text{pilot ratio} \) | Pilot pressure that opens a pilot-operated check valve | 8.3 |
 
-<p class="table-caption">Table A-8. Unit facts for the equations.</p>
+<p class="table-caption">Table A-8. Equations from Chapter 9.</p>
+
+| Equation | Meaning | Lesson |
+| --- | --- | --- |
+| \( Q_2 / Q_1 = \sqrt{\Delta p_2 / \Delta p_1} \) | Flow through the same restriction at two pressure differences | 9.1 |
+| \( \Delta p = p_\text{relief} - p_\text{load} \) | Pressure difference across a flow control valve on a fixed pump | 9.1 |
+| \( P = \Delta p \times Q \) | Heat made in a restriction | 9.1 |
+| \( p_\text{rod} = (p_\text{cap} \times A_\text{cap} - F) / A_\text{ring} \) | Rod-end pressure with a meter-out valve; \( F \) is negative for a load that pulls along | 9.2 |
+
+<p class="table-caption">Table A-9. Unit facts for the equations.</p>
 
 | US customary | SI (metric) |
 | --- | --- |

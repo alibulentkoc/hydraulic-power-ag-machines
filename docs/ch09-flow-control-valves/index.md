@@ -1,51 +1,8 @@
-    # Chapter 9. Flow Control Valves
+# Chapter 9. Flow Control Valves
 
-    <!-- Sources to draw from (not shown on the site):
-     - Module 06 lesson 4 (metering)
-     Gap: No simulation site
--->
-    <!-- Assumed from earlier chapters: list the terms, symbols and equations this chapter uses without defining them. -->
+A flow control valve sets the speed of an actuator by limiting the flow. This chapter shows how a restriction works, what a fixed pump does with the flow that cannot pass, and where to put the valve: meter-in, meter-out or bleed-off.
 
-    !!! note "Draft"
-        This chapter is a placeholder. Content comes next.
+This chapter has 2 lessons:
 
-    **A practical question.** One machine operation that this chapter explains.
-
-    ## What you will be able to do
-
-    - Objective 1
-    - Objective 2
-
-    ## How it works
-
-    One concept at a time, from familiar ideas to new ones. For each component: what it does, where it is on the machine, what it connects to, and what the operator sees when it works or fails. Safety where the hazard arises.
-
-    ## See it work
-
-    The diagram, animation or simulation, when it helps. Simplified drawings are labeled as simplified.
-
-    ## Worked example
-
-    Each variable and its units before the equation. Every step and unit conversion. What the answer means for the machine. Assumptions stated; theoretical vs actual values kept apart.
-
-    ??? info "Deeper look (optional)"
-        More engineering detail for students who want it.
-
-    ## Check your understanding
-
-    ??? question "Question"
-        Answer and the reasoning. Why the likely wrong answer is wrong.
-
-    ## On the farm
-
-    The idea applied to one agricultural machine.
-
-    ## Key points
-
-    - Point 1
-    - Point 2
-
-    ## Practice questions
-
-    ??? question "Practice 1"
-        Answer and the reasoning.
+1. [9.1 How a Flow Control Valve Sets the Speed](01-how-a-flow-control-valve-works.md)
+2. [9.2 Meter-In, Meter-Out and Bleed-Off](02-meter-in-meter-out-bleed-off.md)
