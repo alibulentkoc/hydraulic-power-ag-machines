@@ -68,7 +68,15 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | \( P = T \times \omega \) | Shaft power of a motor | 7.2 |
 | \( \eta_o = P_\text{shaft} / (\Delta p \times Q) = \eta_v \times \eta_m \) | Overall efficiency of a motor | 7.2 |
 
-<p class="table-caption">Table A-7. Unit facts for the equations.</p>
+<p class="table-caption">Table A-7. Equations from Chapter 8.</p>
+
+| Equation | Meaning | Lesson |
+| --- | --- | --- |
+| \( P = p \times Q \) | Heat made while the pump flow passes a valve center or a relief valve at pressure \( p \) | 8.2 |
+| \( v_\text{sink} = Q_\text{leak} / A \) | Speed at which a held load sinks | 8.3 |
+| \( p_\text{pilot} = p_\text{load} / \text{pilot ratio} \) | Pilot pressure that opens a pilot-operated check valve | 8.3 |
+
+<p class="table-caption">Table A-8. Unit facts for the equations.</p>
 
 | US customary | SI (metric) |
 | --- | --- |

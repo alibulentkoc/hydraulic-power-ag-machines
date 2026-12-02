@@ -302,3 +302,24 @@ Two lessons: 7.1 How a Hydraulic Motor Works, 7.2 Motor Speed, Torque and Power.
 ## Continuity equation in Lesson 2.3 (added 2026-12-02)
 
 The section "Flow sets speed" now has a subsection "The continuity equation" with the area calculation, the reason why oil speeds up in a smaller section, a short example in both unit systems and a new animation. File: `docs/ch02-fluid-power-principles/interactive/continuity.html`. The student changes the left diameter, the right diameter (0.25 to 1.5 in; 6 to 40 mm) and the flow. Striped blocks of equal volume move through the two sections, and the area and speed of each section are calculated step by step under the drawing. Prediction: half the diameter gives four times the speed. Default: 10 gpm, 1 in and 1/2 in: 4.1 ft/s and 16.3 ft/s (SI: 40 L/min, 25 mm and 12.5 mm: 1.36 m/s and 5.43 m/s). A practice question (3b) was added.
+
+## Chapter 8: Directional Control Valves
+
+Three lessons: 8.1 How a Directional Control Valve Works, 8.2 Center Types, 8.3 Holding a Load: Check Valves. Topics and the main ideas come from Module 06 of the earlier e-book (the DCV, center types, holding the load), rewritten for this book with both unit systems and farm machines.
+
+**Interactions.**
+
+- `interactive/spool-valve.html` (8.1). Objective: relate the spool position to the oil paths and to the ISO symbol. Controls: lever (Extend, Center, Retract). Shows a five-groove body with a three-land spool, a cylinder and the 4/3 symbol with the active box marked. Prediction: the lever is released; the cylinder stops and holds.
+- `interactive/center-types.html` (8.2). Objective: state where the pump flow goes and what the cylinder does for each center type and pump type. Controls: center (closed, tandem, open, float), pump (fixed, pressure-compensated). Default values: 10 gpm, 2,500 psi relief, 50 psi center loss: 14.6 hp against 0.29 hp (SI: 40 L/min, 17.5 MPa, 0.35 MPa: 11.7 kW against 0.23 kW).
+- `interactive/load-holding.html` (8.3). Objective: explain spool drift and the pilot-operated check valve. Controls: spool only or check valve, lever (Raise, Hold, Lower), spool leakage (0.2 to 3 in3/min; 5 to 50 cm3/min). The clock runs at one minute per second in Hold. Default: 3 in bore, 1 in3/min: 0.14 in/min, 7.1 min to sink 1 in (SI: 80 mm, 15 cm3/min: 3.0 mm/min).
+
+**Open issues for the reviewers (Chapter 8).**
+
+- **Spool leakage values.** The sink examples use 1 to 3 in3/min (15 to 50 cm3/min). These are example values, not valve data.
+- **Center pressure loss.** 50 to 60 psi (0.35 to 0.4 MPa) through a tandem center is an example value.
+- **Pressure-compensated standby.** The animation takes the standby flow as 3% of full flow.
+- **Pilot ratio.** Lesson 8.3 uses 3 to 1 and 4 to 1 and ignores pressure on the rod side, as the assumptions state.
+- **Float center name.** The lesson calls the center with A and B to T and P blocked a "float center". Some texts call it a motor or float center. The center with all ports joined is called "open center".
+- **Counterbalance valve.** Named in 8.3 and deferred to Chapter 10.
+- **Not covered.** Proportional valves and solenoids are deferred to Chapter 13. Series and parallel valve stacks are deferred to Chapter 12.
+- The DCV cross-sections site and the valve circuit animations named in the placeholder were not available. The class-edition lab page is still a placeholder.

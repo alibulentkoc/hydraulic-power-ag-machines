@@ -87,7 +87,11 @@ nav:
       - ch07-motors/index.md
       - "7.1 How a Hydraulic Motor Works": ch07-motors/01-how-a-motor-works.md
       - "7.2 Motor Speed, Torque and Power": ch07-motors/02-motor-speed-torque-and-power.md
-  - "8. Directional Control Valves": ch08-directional-control-valves/index.md
+  - "8. Directional Control Valves":
+      - ch08-directional-control-valves/index.md
+      - "8.1 How a Directional Control Valve Works": ch08-directional-control-valves/01-how-a-dcv-works.md
+      - "8.2 Center Types: Closed, Tandem, Open and Float": ch08-directional-control-valves/02-center-types.md
+      - "8.3 Holding a Load: Check Valves": ch08-directional-control-valves/03-holding-a-load.md
   - "9. Flow Control Valves": ch09-flow-control-valves/index.md
   - "10. Pressure Control Valves": ch10-pressure-control-valves/index.md
   - "11. Contamination and Temperature Control": ch11-contamination-and-temperature/index.md
