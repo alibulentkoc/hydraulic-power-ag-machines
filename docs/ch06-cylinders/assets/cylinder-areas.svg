@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#24292f">
+  <title id="t">Double-acting cylinder: the two areas the oil pushes on</title>
+  <desc id="d">Simplified section of a double-acting cylinder. Oil enters the cap-end port and pushes on the full piston face, the cap-end area. Oil that enters the rod-end port pushes on a ring around the rod, the rod-end area, which is smaller. End views at the right show the full circle and the ring.</desc>
+  <defs>
+    <pattern id="hatchA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#dbe7f3"/><line x1="0" y1="0" x2="0" y2="8" stroke="#1f4e79" stroke-width="2"/>
+    </pattern>
+    <pattern id="dotsB" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#e6efe4"/><circle cx="4" cy="4" r="1.6" fill="#3d6b35"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#24292f"/>
+    </marker>
+  </defs>
+
+  <text x="40" y="30" font-weight="bold" font-size="16">Section view (simplified, not to scale)</text>
+  <!-- ports and labels -->
+  <rect x="94" y="62" width="18" height="28" fill="#57606a"/>
+  <rect x="410" y="62" width="18" height="28" fill="#57606a"/>
+  <text x="103" y="54" text-anchor="middle">Cap-end port</text>
+  <text x="419" y="54" text-anchor="middle">Rod-end port</text>
+  <!-- barrel walls, end caps -->
+  <rect x="70" y="90" width="380" height="14" fill="#8c959f"/>
+  <rect x="70" y="226" width="380" height="14" fill="#8c959f"/>
+  <rect x="50" y="90" width="20" height="150" fill="#57606a"/>
+  <rect x="450" y="90" width="24" height="54" fill="#57606a"/>
+  <rect x="450" y="186" width="24" height="54" fill="#57606a"/>
+  <!-- oil chambers -->
+  <rect x="70" y="104" width="150" height="122" fill="url(#hatchA)"/>
+  <rect x="236" y="104" width="214" height="40" fill="url(#dotsB)"/>
+  <rect x="236" y="186" width="214" height="40" fill="url(#dotsB)"/>
+  <!-- piston and rod -->
+  <rect x="220" y="104" width="16" height="122" fill="#24292f"/>
+  <rect x="236" y="144" width="320" height="42" fill="#c9d1d9" stroke="#57606a"/>
+  <!-- inside labels on white boxes -->
+  <rect x="96" y="154" width="72" height="22" fill="#ffffff" stroke="#1f4e79"/>
+  <text x="132" y="170" text-anchor="middle">Cap end</text>
+  <rect x="300" y="113" width="72" height="22" fill="#ffffff" stroke="#3d6b35"/>
+  <text x="336" y="129" text-anchor="middle">Rod end</text>
+  <text x="510" y="170" text-anchor="middle">Rod</text>
+  <!-- piston label -->
+  <line x1="228" y1="240" x2="228" y2="262" stroke="#24292f"/>
+  <text x="228" y="278" text-anchor="middle">Piston</text>
+  <!-- bore dimension -->
+  <line x1="32" y1="106" x2="32" y2="224" stroke="#24292f" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="14" y="170" font-weight="bold">D</text>
+  <!-- rod dimension -->
+  <line x1="580" y1="146" x2="580" y2="184" stroke="#24292f" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="590" y="170" font-weight="bold">d</text>
+  <!-- stroke -->
+  <line x1="236" y1="306" x2="436" y2="306" stroke="#24292f" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <text x="336" y="330" text-anchor="middle">Stroke: the distance the piston can move</text>
+  <text x="40" y="354" font-size="13" fill="#57606a">D = bore diameter. d = rod diameter.</text>
+
+  <!-- End views -->
+  <line x1="632" y1="40" x2="632" y2="340" stroke="#d0d7de"/>
+  <text x="790" y="30" text-anchor="middle" font-weight="bold" font-size="16">Areas the oil pushes on</text>
+  <circle cx="715" cy="150" r="60" fill="url(#hatchA)" stroke="#1f4e79" stroke-width="2"/>
+  <text x="715" y="240" text-anchor="middle" font-weight="bold">Cap-end area</text>
+  <text x="715" y="260" text-anchor="middle">Full circle of</text>
+  <text x="715" y="278" text-anchor="middle">diameter D</text>
+  <circle cx="870" cy="150" r="60" fill="url(#dotsB)" stroke="#3d6b35" stroke-width="2"/>
+  <circle cx="870" cy="150" r="21" fill="#c9d1d9" stroke="#57606a"/>
+  <text x="870" y="240" text-anchor="middle" font-weight="bold">Rod-end area</text>
+  <text x="870" y="260" text-anchor="middle">Ring: circle D</text>
+  <text x="870" y="278" text-anchor="middle">minus rod d</text>
+  <text x="790" y="320" text-anchor="middle" font-size="13" fill="#57606a">Hatched = cap-end oil. Dotted = rod-end oil.</text>
+</svg>
