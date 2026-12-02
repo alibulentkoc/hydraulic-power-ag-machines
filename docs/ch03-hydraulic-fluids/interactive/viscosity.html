@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viscosity and temperature</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>Viscosity and temperature</h1>
+    <p class="muted">The chart shows how thick three grades of hydraulic oil are at each temperature. Choose a grade and change the oil temperature.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> At a cold start, which oil is thicker: ISO VG 32 or ISO VG 68?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="32"> ISO VG 32</label>
+    <label><input type="radio" name="pred" value="68"> ISO VG 68</label>
+    <label><input type="radio" name="pred" value="same"> They are the same when cold</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Oil grade</legend>
+    <div class="lever">
+      <button type="button" data-vg="32" aria-pressed="false">ISO VG 32</button>
+      <button type="button" data-vg="46" aria-pressed="true">ISO VG 46</button>
+      <button type="button" data-vg="68" aria-pressed="false">ISO VG 68</button>
+    </div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Oil temperature</legend>
+    <div class="row"><input type="range" id="Tr" aria-label="Oil temperature slider"><input type="number" id="Tn" aria-label="Oil temperature"><span class="unit" id="Tu">&#176;F</span></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">Viscosity chart</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 820 392" role="img" aria-label="Chart of oil viscosity against oil temperature for ISO VG 32, 46 and 68 oils. Each curve falls steeply as the temperature rises. Colored bands mark where the oil is too thick, where it is suitable for warm-up only, the running range, and where it is too thin. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">The viscosity scale is logarithmic: each step up is ten times thicker. The curves are typical for mineral hydraulic oils with a viscosity index near 100. The limits of the bands are example values.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>What is happening</caption>
+      <tbody id="out"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p>The curves use the standard viscosity and temperature relation for mineral oils (ASTM D341) with a viscosity index near 100. A real oil can differ: read its data sheet. The band limits (13, 80 and 1,000 cSt) are example values. The pump manufacturer gives the real limits for each pump.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var LO_RUN = 13, HI_RUN = 80, HI_START = 1000, TMIN = -20, TMAX = 100, NMIN = 2, NMAX = 20000;
+  // Kinematic viscosity in cSt (mm^2/s) at temperature tc in deg C, for an ISO VG grade (ASTM D341 form, viscosity index near 100).
+  function nu(vg, tc) {
+    var Z = function (n) { return Math.log10(Math.log10(n + 0.7)); }, B = 3.6844, A = Z(vg) + B * Math.log10(313.15);
+    return Math.pow(10, Math.pow(10, A - B * Math.log10(tc + 273.15))) - 0.7;
+  }
+  function tempFor(vg, target) { var lo = -60, hi = 160; for (var i = 0; i < 50; i++) { var m = (lo + hi) / 2; if (nu(vg, m) > target) lo = m; else hi = m; } return lo; }
+  var SYS = {
+    us: { T: [-4, 212, 2, 104, "&#176;F"], toC: function (t) { return (t - 32) / 1.8; }, fromC: function (c) { return c * 1.8 + 32; }, ticks: [0, 32, 60, 90, 120, 150, 180, 212], u: "&#176;F" },
+    si: { T: [-20, 100, 1, 40, "&#176;C"], toC: function (t) { return t; }, fromC: function (c) { return c; }, ticks: [-20, 0, 20, 40, 60, 80, 100], u: "&#176;C" }
+  };
+  var U = SYS.us, st = { T: 104, vg: 46 };
+  var X0 = 92, X1 = 748, Y0 = 40, Y1 = 336;
+  function px(tc) { return X0 + (tc - TMIN) / (TMAX - TMIN) * (X1 - X0); }
+  function py(n) { n = Math.max(NMIN, Math.min(NMAX, n)); return Y1 - (Math.log10(n) - Math.log10(NMIN)) / (Math.log10(NMAX) - Math.log10(NMIN)) * (Y1 - Y0); }
+  function fnu(n) { return n >= 100 ? fmt(n) : n >= 10 ? n.toFixed(1) : n.toFixed(1); }
+  function ft(c) { return fmt(U.fromC(c)) + " " + U.u; }
+  function zone(n) { return n > HI_START ? 3 : n > HI_RUN ? 2 : n >= LO_RUN ? 1 : 0; }
+
+  function render() {
+    var FS = H.fit("pic", 820, 392, 14, 18), g = "", tc = U.toC(st.T), n = nu(st.vg, tc), z = zone(n);
+    function band(a, b, col) { return '<rect x="' + X0 + '" y="' + py(b).toFixed(1) + '" width="' + (X1 - X0) + '" height="' + (py(a) - py(b)).toFixed(1) + '" fill="' + col + '"/>'; }
+    g += band(HI_START, NMAX, "#f8d7d4") + band(HI_RUN, HI_START, "#fbeec2") + band(LO_RUN, HI_RUN, "#d5edd9") + band(NMIN, LO_RUN, "#f8d7d4");
+    // grid and axes
+    [10, 100, 1000, 10000].forEach(function (v) { g += '<line x1="' + X0 + '" y1="' + py(v).toFixed(1) + '" x2="' + X1 + '" y2="' + py(v).toFixed(1) + '" stroke="#ffffff" stroke-width="1.5"/>' + (v >= 1000 ? T(X0 - 8, (py(v) + 5).toFixed(1), fmt(v), "end") : ""); });
+    [LO_RUN, HI_RUN].forEach(function (v) { g += T(X0 - 8, (py(v) + 5).toFixed(1), String(v), "end", ' fill="#1a7f37" font-weight="700"'); });
+    U.ticks.forEach(function (t) { var x = px(U.toC(t)); g += '<line x1="' + x.toFixed(1) + '" y1="' + Y1 + '" x2="' + x.toFixed(1) + '" y2="' + (Y1 + 5) + '" stroke="#24292f" stroke-width="1.5"/>' + T(x.toFixed(1), Y1 + 10 + FS, String(t), "middle"); });
+    g += '<rect x="' + X0 + '" y="' + Y0 + '" width="' + (X1 - X0) + '" height="' + (Y1 - Y0) + '" fill="none" stroke="#24292f" stroke-width="1.5"/>';
+    g += T((X0 + X1) / 2, 386, "Oil temperature (" + U.u + ")", "middle") + '<text x="18" y="' + ((Y0 + Y1) / 2) + '" font-size="' + FS + '" text-anchor="middle" transform="rotate(-90 18 ' + ((Y0 + Y1) / 2) + ')">Viscosity (cSt)</text>';
+    // band names, placed where no curve passes
+    g += T(X1 - 10, py(4500) + 5, "Too thick: do not load the pump", "end", ' fill="#8a1c13"') + T(X1 - 10, py(260) + 5, "Thick: warm up at low load", "end", ' fill="#6b5200"');
+    g += T(X1 - 10, py(36) + 5, "Running range", "end", ' fill="#14602b" font-weight="700"') + T(X0 + 22, py(4) + 5, "Too thin", "start", ' fill="#8a1c13"');
+    // curves
+    [32, 46, 68].forEach(function (vg) {
+      var d = "", on = vg === st.vg;
+      for (var c = TMIN; c <= TMAX; c += 2) { var v = nu(vg, c); if (v > NMAX) continue; d += (d ? " L" : "M") + px(c).toFixed(1) + "," + py(v).toFixed(1); }
+      g += '<path d="' + d + '" fill="none" stroke="' + (on ? "#1f4e79" : "#8b949e") + '" stroke-width="' + (on ? 4 : 2) + '"' + (on ? "" : ' stroke-dasharray="6 4"') + '/>';
+    });
+    // names of the curves, at the right of the chart with short leader lines
+    [68, 46, 32].forEach(function (vg, k) {
+      var on = vg === st.vg, yc = py(nu(vg, TMAX)), yl = py(nu(46, TMAX)) + (k - 1) * (FS + 3) + 5;
+      g += '<line x1="' + X1 + '" y1="' + yc.toFixed(1) + '" x2="' + (X1 + 10) + '" y2="' + (yl - 5).toFixed(1) + '" stroke="#57606a"/>' + T(X1 + 13, yl.toFixed(1), "VG " + vg, "start", ' font-weight="700" fill="' + (on ? "#1f4e79" : "#57606a") + '"');
+    });
+    // selected point with guide lines
+    var x = px(tc), y = py(n), col = z === 1 ? "#1a7f37" : z === 2 ? "#9a6700" : "#b42318";
+    g += '<path d="M' + x.toFixed(1) + ',' + (Y1 + 1) + ' l-6,9 h12 z" fill="' + col + '"/><line x1="' + X0 + '" y1="' + y.toFixed(1) + '" x2="' + (X0 + 14) + '" y2="' + y.toFixed(1) + '" stroke="' + col + '" stroke-width="4"/>';
+    g += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="8" fill="' + col + '" stroke="#ffffff" stroke-width="2.5"/>';
+    g += T(X0, 26, "ISO VG " + st.vg + " at " + ft(tc) + ": " + (n > NMAX ? "more than " + fmt(NMAX) : fnu(n)) + " cSt", "start", ' font-weight="700" fill="' + col + '"');
+    g += T(818, 26, "Solid line = selected grade", "end", ' fill="#57606a" style="font-size:' + Math.min(FS, 14) + 'px"');
+    $("sys").innerHTML = g;
+
+    var names = ["Too thin", "In the running range", "Thick: warm up at low load", "Too thick to load the pump"];
+    var msg = ["The oil is too thin. It leaks past the small clearances inside the pump, the valves and the cylinders, so functions get slow and weak under load. The oil film between moving parts is thin, so parts wear faster. Find why the oil is so hot, or use the grade in the manual.",
+      "The oil is in the running range. It is thin enough to flow to the pump and through the lines, and thick enough to seal and lubricate.",
+      "The oil is thicker than the running range. The machine can start, but functions are slow and pressure losses are high. Warm up at low engine speed and low load until the oil is in the running range.",
+      "The oil is too thick to flow into the pump fast enough. The pump can be damaged by cavitation (Lesson 3.3). Do not load the hydraulics. Use the cold-weather oil or the warm-up procedure in the operator's manual."][z];
+    var rows = [["Oil grade", "ISO VG " + st.vg + " (" + st.vg + " cSt at " + ft(40) + ")"], ["Oil temperature", ft(tc)], ["Viscosity", (n > NMAX ? "more than " + fmt(NMAX) : fnu(n)) + " cSt"], ["Condition", names[z]],
+      ["Running range of this grade", ft(tempFor(st.vg, HI_RUN)) + " to " + ft(tempFor(st.vg, LO_RUN))], ["Too thick to load below", ft(tempFor(st.vg, HI_START))]];
+    $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+    var el = $("status"); el.className = "status" + (z === 1 ? "" : " stall"); el.textContent = msg;
+    H.report();
+  }
+  var setT = H.slider("T", function (x) { st.T = x; render(); });
+  function setVg(v) { st.vg = v; document.querySelectorAll("[data-vg]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-vg") === v)); }); }
+  document.querySelectorAll("[data-vg]").forEach(function (b) { b.addEventListener("click", function () { setVg(+b.getAttribute("data-vg")); render(); }); });
+  function reset() { setVg(46); setT(U.T[3]); H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; setT.range(U.T); $("Tu").innerHTML = U.u; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = render;
+  H.predict("68", "Correct.", "Not quite. ISO VG 68 is thicker.",
+    "The grade number is the viscosity at 40 degrees C (104 degrees F). A higher number is a thicker oil at every temperature. Cold makes every grade much thicker, so a high grade can be too thick to start. Try it: set the lowest temperature and select each grade.");
+  window.__visc = { nu: nu, get: function () { var c = U.toC(st.T); return { vg: st.vg, tc: c, nu: nu(st.vg, c) }; }, set: function (v) { if (v.vg) setVg(v.vg); if (v.T !== undefined) setT(v.T); render(); } };
+})();
+</script>
+</body>
+</html>

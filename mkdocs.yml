@@ -63,7 +63,11 @@ nav:
       - "2.1 Pressure and Pascal's Law": ch02-fluid-power-principles/01-pressure-and-pascals-law.md
       - "2.2 Force Multiplication: The Bottle Jack": ch02-fluid-power-principles/02-force-multiplication-bottle-jack.md
       - "2.3 Flow, Pressure and Power": ch02-fluid-power-principles/03-flow-pressure-and-power.md
-  - "3. Hydraulic Fluids": ch03-hydraulic-fluids/index.md
+  - "3. Hydraulic Fluids":
+      - ch03-hydraulic-fluids/index.md
+      - "3.1 What the Oil Does": ch03-hydraulic-fluids/01-what-the-oil-does.md
+      - "3.2 Viscosity and Temperature": ch03-hydraulic-fluids/02-viscosity-and-temperature.md
+      - "3.3 Air in the Oil: Aeration and Cavitation": ch03-hydraulic-fluids/03-air-in-the-oil.md
   - "4. Conductors and Connectors": ch04-conductors-and-connectors/index.md
   - "5. Pumps": ch05-pumps/index.md
   - "6. Cylinders":

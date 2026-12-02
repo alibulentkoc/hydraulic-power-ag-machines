@@ -1,50 +1,9 @@
-    # Chapter 3. Hydraulic Fluids
+# Chapter 3. Hydraulic Fluids
 
-    <!-- Sources to draw from (not shown on the site):
-     - Module 03 (working fluid, viscosity, bulk modulus)
--->
-    <!-- Assumed from earlier chapters: list the terms, symbols and equations this chapter uses without defining them. -->
+The oil is a working part of every hydraulic system. This chapter explains what the oil does, how its thickness changes with temperature, and how air in the oil damages pumps.
 
-    !!! note "Draft"
-        This chapter is a placeholder. Content comes next.
+This chapter has 3 lessons:
 
-    **A practical question.** One machine operation that this chapter explains.
-
-    ## What you will be able to do
-
-    - Objective 1
-    - Objective 2
-
-    ## How it works
-
-    One concept at a time, from familiar ideas to new ones. For each component: what it does, where it is on the machine, what it connects to, and what the operator sees when it works or fails. Safety where the hazard arises.
-
-    ## See it work
-
-    The diagram, animation or simulation, when it helps. Simplified drawings are labeled as simplified.
-
-    ## Worked example
-
-    Each variable and its units before the equation. Every step and unit conversion. What the answer means for the machine. Assumptions stated; theoretical vs actual values kept apart.
-
-    ??? info "Deeper look (optional)"
-        More engineering detail for students who want it.
-
-    ## Check your understanding
-
-    ??? question "Question"
-        Answer and the reasoning. Why the likely wrong answer is wrong.
-
-    ## On the farm
-
-    The idea applied to one agricultural machine.
-
-    ## Key points
-
-    - Point 1
-    - Point 2
-
-    ## Practice questions
-
-    ??? question "Practice 1"
-        Answer and the reasoning.
+1. [3.1 What the Oil Does](01-what-the-oil-does.md)
+2. [3.2 Viscosity and Temperature](02-viscosity-and-temperature.md)
+3. [3.3 Air in the Oil: Aeration and Cavitation](03-air-in-the-oil.md)

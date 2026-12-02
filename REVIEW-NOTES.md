@@ -97,3 +97,51 @@ File: `docs/ch02-fluid-power-principles/interactive/power.html`.
 - **Table 2.1-1** repeats the working pressure range from Lesson 1.3 (2,000 to 3,000 psi).
 - **Hydraulic brakes** are named in Lesson 2.2 as a second example of two pistons. No detail is given.
 - The Chapter 2 class-edition lab page (`lab.md`) is still a placeholder.
+
+# Review notes: Chapter 3 (Lessons 3.1 to 3.3)
+
+The three animations use the shared stylesheet and script. Each was tested in a headless browser at four widths, and the automatic check found no label on top of a line, a symbol or another label.
+
+## Interaction: read an oil sample (Lesson 3.1)
+
+File: `docs/ch03-hydraulic-fluids/interactive/oil-samples.html`.
+
+1. **Learning purpose:** recognize water, air, heat or age, and particles from the look of an oil sample, and know the first action for each.
+2. **What appears:** five jars (clear, milky, foamy, dark, with particles) and a text panel with what you see, the likely cause, the effect on the machine and what to do.
+3. **Student controls:** five sample buttons. The jars can also be selected in the drawing.
+4. **Expected behavior:** the selected jar is highlighted and the panel changes.
+5. **Explanation:** text only, no calculation.
+6. **Assumptions:** a visual check finds only large problems. The panel states this and points to laboratory oil analysis.
+
+## Interaction: viscosity and temperature (Lesson 3.2)
+
+File: `docs/ch03-hydraulic-fluids/interactive/viscosity.html`.
+
+1. **Learning purpose:** viscosity falls quickly with temperature; a grade suits only a range of temperatures; too thick and too thin both cause problems.
+2. **What appears:** a chart with a logarithmic viscosity scale, curves for ISO VG 32, 46 and 68, four colored bands, a marker for the selected grade and temperature, a results table and a status line.
+3. **Student controls:** grade (three buttons), oil temperature (-4 to 212 deg F or -20 to 100 deg C), Units, Reset, a predict-first question.
+4. **Expected behavior:** ISO VG 46 gives 46 cSt at 40 deg C (104 deg F), about 1,060 cSt at 20 deg F and about 14 cSt at 160 deg F. These match the worked example.
+5. **Explanation:** ASTM D341 (Walther) form with slope 3.6844, fixed at the grade value at 40 deg C. This is the same relation as in the Fluid Power Systems Engineering course material.
+6. **Assumptions:** mineral oil with a viscosity index near 100.
+
+## Interaction: the pump inlet (Lesson 3.3)
+
+File: `docs/ch03-hydraulic-fluids/interactive/pump-inlet.html`.
+
+1. **Learning purpose:** air pressure fills the pump; restrictions and thick oil raise the inlet vacuum and cause cavitation; a low oil level or an opening on the inlet side causes aeration; the two look different.
+2. **What appears:** reservoir with breather, strainer, inlet line with a fitting and a vacuum gauge, pump, system box and return line. Vapor bubbles have a blue edge and form at the pump inlet. Air bubbles have a dark edge and travel from where they enter. Foam appears on the oil surface with aeration.
+3. **Student controls:** oil temperature (cold start or working), strainer blockage (0 to 80%), low oil level, loose inlet fitting, Units (inHg or kPa), Reset, a predict-first question.
+4. **Expected behavior:** 2.0 inHg when normal; cavitation above 50% blockage at working temperature; 4.4 inHg at a cold start with a clean strainer and cavitation with a small blockage; aeration with either fault.
+5. **Explanation:** a simple teaching model: vacuum = f + f / (open fraction)^2 in inHg, with f = 1 at working temperature and 2.2 at a cold start.
+6. **Assumptions:** the numbers show direction and rough size only. They are not data for a pump.
+
+## Open issues for the reviewers
+
+- **Fluid types (Table 3.1-2).** Confirm the three fluid types and the example machines against the equipment your students see. The lesson does not name brands or specifications.
+- **Compressibility.** The lesson uses about 0.5% for each 1,000 psi and a bulk modulus of 250,000 psi (1,700 MPa) as typical values.
+- **Viscosity limits.** The chart bands use 13 to 80 cSt for running and 1,000 cSt as the cold-start limit. These are example values, taken partly from the earlier course material. Confirm them against a pump data sheet that you want the book to follow.
+- **SAE grades.** Lesson 3.2 states that SAE and ISO VG numbers are on different scales and does not give a conversion table. Add one if you want it.
+- **Inlet vacuum limit.** Lesson 3.3 uses 5 inHg (17 kPa) as an example limit. Confirm it against a pump data sheet.
+- **Pump sounds.** The descriptions (steady whine for cavitation, uneven rattle for aeration) are common shop guidance. The lesson states that they are a guide, not a rule.
+- **Lesson 3.3 has no static figure.** The animation and Table 3.3-1 carry the comparison.
+- The Chapter 3 class-edition lab page is still a placeholder.

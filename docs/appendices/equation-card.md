@@ -15,7 +15,14 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | \( P = p \times Q \) | Hydraulic power from pressure and flow | 2.3 |
 | \( P_\text{engine} = P_\text{hydraulic} / \text{efficiency} \) | Power that the pump needs from the engine | 2.3 |
 
-<p class="table-caption">Table A-2. Unit facts for the equations.</p>
+<p class="table-caption">Table A-2. Equations from Chapter 3.</p>
+
+| Equation | Meaning | Lesson |
+| --- | --- | --- |
+| \( \Delta V / V = \Delta p / \beta \) | Fraction by which oil compresses; \( \beta \) is the bulk modulus | 3.1 |
+| absolute pressure = air pressure - vacuum | Pressure at a pump inlet from a vacuum gauge reading | 3.3 |
+
+<p class="table-caption">Table A-3. Unit facts for the equations.</p>
 
 | US customary | SI (metric) |
 | --- | --- |
@@ -23,5 +30,7 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | 1 gal = 231 in³ | 1 L = 1,000,000 mm³; 1 m³ = 1,000 L |
 | 1 hp = 550 ft-lb/s = 6,600 in-lb/s | 1 kW = 1,000 W; 1 W = 1 N-m/s |
 | 1 MPa is about 145 psi | 1 bar is about 14.5 psi |
+| 1 inHg = 0.491 psi | 1 bar = 100 kPa |
+| Air pressure at sea level: 14.7 psi | Air pressure at sea level: 101 kPa |
 
 Equations from later chapters are added as the chapters are written.
