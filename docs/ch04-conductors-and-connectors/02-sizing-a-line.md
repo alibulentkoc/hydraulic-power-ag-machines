@@ -70,20 +70,21 @@ d = \sqrt{\frac{4A}{\pi}}
 
 Hose catalogs and textbooks give a chart for these steps, called a **nomogram**. It has three scales: flow, inside diameter and oil speed. A straight line through any two known values crosses the third scale at the answer. No calculation is needed.
 
+The usual use has three steps. First choose the type of line: suction, return or pressure. That fixes the oil speed. Then mark the flow from the pump. The line through the two points crosses the middle scale at the inside diameter. A **suction line** is another name for the pump inlet line.
+
 The nomogram below works the same way, and you can move the line.
 
-<iframe class="interactive" src="interactive/nomogram.html" title="Line sizing nomogram: three vertical scales for flow, inside diameter and oil speed, joined by a straight line that you can move. Set the flow and the oil speed to find the line size, or set the flow and a diameter to find the oil speed. A table states the reading"></iframe>
+<iframe class="interactive" src="interactive/nomogram.html" title="Line sizing nomogram: three vertical scales for flow, inside diameter and oil speed, joined by a straight line that you can move. Choose the type of line, which fixes the oil speed, and set the flow from the pump to find the hose size. A second mode finds the oil speed from a flow and a size. A table states the reading"></iframe>
 
 [Open the nomogram in a new tab](interactive/nomogram.html){target="_blank" rel="noopener"}
 
 **Try this:**
 
-1. Set the flow of your pump on the left scale. Drag the handle, or use the slider.
-2. Set the oil speed on the right scale. Start with the guideline for a pressure line.
-3. Read where the line crosses the middle scale. That is the smallest inside diameter. Choose the next standard size above it.
-4. For the same flow, select **Return line** and then **Inlet line**. Compare the three sizes.
-5. Drag the speed handle slowly from the top of its scale to the bottom. Watch the diameter fall as the speed rises.
-6. Select **Oil speed** to work the other way: set a flow and a line size, and read the oil speed.
+1. Select the type of line: **Suction (pump inlet)**, **Return** or **Pressure**. This fixes the oil speed on the right scale at the guideline for that line.
+2. Set the flow from the pump on the left scale. Drag the handle, or use the slider.
+3. Read where the line crosses the middle scale. That is the smallest inside diameter. Choose the next standard hose size above it.
+4. Keep the flow and select the other two types of line. Compare the three sizes.
+5. Select **Check a size** to work the other way: set a flow and a hose size, and read the oil speed.
 
 The colored parts of the speed scale show the guidelines of Table 4.2-1. The nomogram solves only \( v = Q / A \). It does not show the pressure loss, which the next animation does.
 
@@ -291,13 +292,13 @@ The 3/8 in (10 mm) hose is not a good replacement, although its pressure rating 
 ??? question "Practice 4: Use the nomogram"
     === "US customary"
 
-        Use the nomogram. A pump delivers 20 gpm. Set the flow, then set the oil speed to each guideline. Find the standard size for (a) the pressure line, (b) the return line and (c) the pump inlet line.
+        Use the nomogram. A pump delivers 20 gpm. Select each type of line in turn. Find the standard size for (a) the pressure line, (b) the return line and (c) the suction line.
 
         **Answer:** (a) 3/4 in (the smallest diameter is 0.64 in). (b) 1 in (0.90 in). (c) 1-1/2 in (1.43 in).
 
     === "SI (metric)"
 
-        Use the nomogram. A pump delivers 80 L/min. Set the flow, then set the oil speed to each guideline. Find the standard size for (a) the pressure line, (b) the return line and (c) the pump inlet line.
+        Use the nomogram. A pump delivers 80 L/min. Select each type of line in turn. Find the standard size for (a) the pressure line, (b) the return line and (c) the suction line.
 
         **Answer:** (a) 19 mm (the smallest diameter is 16.8 mm). (b) 25 mm (23.8 mm). (c) 38 mm (37.6 mm).
 
