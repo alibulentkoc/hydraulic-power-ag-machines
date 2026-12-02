@@ -50,6 +50,9 @@
   h2.vh { font-family: "Bitter", Georgia, serif; font-size: 18px; color: #1f4e79; margin: 6px 0 2px; }
   .lever button[aria-pressed=true] { background: var(--acc); color: #fff; }
 </style>
+<style>
+  h2.vh { font-family: "Bitter", Georgia, serif; font-size: 18px; color: #1f4e79; margin: 6px 0 2px; }
+</style>
 </head>
 <body>
 <h1>Front-end loader: raising the bucket</h1>
@@ -67,12 +70,23 @@
   <div class="buttons"><button type="button" id="checkPred">Check my prediction</button></div>
   <div class="feedback" id="predFb" aria-live="polite"></div>
 </div>
+<h2 class="vh">The loader (simplified drawing)</h2>
 <div class="drawing">
 <svg id="pic" viewBox="0 -70 820 410" role="img" aria-label="Side view of a tractor with a front-end loader. A lift cylinder between the tractor frame and the loader arm raises the arm and the bucket. The table under the controls gives the same information as text.">
   <defs>
     <linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f99a3"/><stop offset="0.3" stop-color="#f6f8fa"/><stop offset="0.65" stop-color="#c2cad2"/><stop offset="1" stop-color="#7b8792"/></linearGradient>
   </defs>
   <g id="sys"></g>
+</svg>
+</div>
+<h2 class="vh">The loader's lift circuit (ISO 1219 symbols)</h2>
+<p class="muted">The same system as a circuit diagram. The two lift cylinders are connected in parallel, so they share the oil. The valve boxes move when you move the lever.</p>
+<div class="drawing">
+<svg id="iso" viewBox="100 60 690 450" role="img" aria-label="Circuit diagram of the loader lift circuit with ISO 1219 symbols: reservoir, engine, pump, pressure gauge, relief valve, directional control valve, filter and two lift cylinders in parallel. The table under the controls gives the same information as text.">
+  <defs>
+    <marker id="ia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#24292f"/></marker>
+  </defs>
+  <g id="isog"></g>
 </svg>
 </div>
 <div class="grid">
@@ -103,6 +117,7 @@
     <p class="note"><strong>Assumptions:</strong> <span id="sysTxt"></span>. The pump flow is in proportion to the engine speed. The weight of the loader arms and bucket, friction, leakage and line losses are ignored. The two cylinders share the load and the flow equally. The relief valve opens fully at its setting. This is a teaching model, not a specific loader.</p>
   </div>
 </div>
+<script src="../../javascripts/iso-symbols.js"></script>
 <script>
 (function () {
   "use strict";
@@ -127,7 +142,9 @@
           fq: function (q) { return (q * 60 / 1e6).toFixed(1) + " L/min"; }, fp: function (x) { return x.toFixed(1) + " MPa (" + fmt(x * 10) + " bar)"; }, fv: function (v) { return fmt(v) + " mm/s"; }, ff: function (f) { return (f / 1000).toFixed(1) + " kN"; } }
   };
   var unitKey = "us", U = SYS.us, Acap, Aring, stroke;
-  var st = { lever: "hold", N: 1500, F: 2500 }, ext = 0, last = null, lastKey = "";
+  var st = { lever: "hold", N: 1500, F: 2500 }, ext = 0, last = null, lastKey = "", phase = 0;
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var SYM = window.HPAM_SYM;
   function $(id) { return document.getElementById(id); }
   function fmt(x) { return Math.round(x).toLocaleString("en-US"); }
 
@@ -191,6 +208,43 @@
     $("sys").innerHTML = g;
   }
 
+  function wire(pts, color, flow) {
+    var dd = "M" + pts.map(function (p) { return p[0] + "," + p[1]; }).join(" L");
+    var o = '<path d="' + dd + '" stroke="' + color + '" stroke-width="5" fill="none" stroke-linejoin="round"/>';
+    if (flow) o += '<path d="' + dd + '" stroke="#ffffff" stroke-width="1.8" fill="none" stroke-dasharray="7 7" stroke-dashoffset="' + (-flow * phase).toFixed(1) + '"/>';
+    return o;
+  }
+  function drawIso(s) {
+    var HI = "#e06c66", LO = "#7fb0e0", TR = "#e3b341";
+    var col = s.pPump > U.hi ? HI : LO, g = "", aCol, bCol, aFlow = 0, bFlow = 0;
+    if (s.mode === "hold") { aCol = st.F > 0 ? TR : LO; bCol = LO; }
+    else if (st.lever === "raise") { aCol = col; bCol = LO; aFlow = s.moving ? 1 : 0; bFlow = s.moving ? -1 : 0; }
+    else { aCol = LO; bCol = col; aFlow = s.moving ? -1 : 0; bFlow = s.moving ? 1 : 0; }
+    g += wire([[200, 480], [200, 442]], LO, 1);
+    g += wire([[200, 398], [200, 380], [360, 380]], col, 1);
+    g += wire([[360, 380], [515, 380], [515, 340]], col, s.relief ? 0 : 1);
+    g += wire([[360, 380], [360, 410]], col, s.relief ? 1 : 0);
+    g += wire([[360, 450], [360, 480]], LO, s.relief ? 1 : 0);
+    var rf = (s.mode === "hold" || s.moving) ? 1 : 0;
+    g += wire([[545, 340], [545, 410]], LO, rf) + wire([[545, 440], [545, 480]], LO, rf);
+    // cap ends in parallel (port A) and rod ends in parallel (port B)
+    g += wire([[515, 280], [515, 215], [485, 215], [485, 140]], aCol, aFlow) + wire([[485, 215], [225, 215], [225, 140]], aCol, aFlow);
+    g += wire([[545, 280], [545, 190], [595, 190], [595, 140]], bCol, bFlow) + wire([[545, 190], [335, 190], [335, 140]], bCol, bFlow);
+    g += '<circle cx="485" cy="215" r="4" fill="#24292f"/><circle cx="545" cy="190" r="4" fill="#24292f"/>';
+    g += '<line x1="260" y1="380" x2="260" y2="354" stroke="#24292f" stroke-width="2"/><circle cx="260" cy="380" r="4" fill="#24292f"/><circle cx="360" cy="380" r="4" fill="#24292f"/>';
+    g += SYM.tank(200) + SYM.tank(360) + SYM.tank(545) + SYM.engine() + SYM.pump() + SYM.gauge() + SYM.relief(s.relief) + SYM.filter();
+    g += SYM.dcv(st.lever === "raise" ? 60 : st.lever === "lower" ? -60 : 0);
+    g += SYM.cyl(ext, aCol, bCol, true) + '<g transform="translate(-260,0)">' + SYM.cyl(ext, aCol, bCol, false) + '</g>';
+    g += T(505, 272, "A", "end") + T(556, 272, "B") + T(505, 358, "P", "end") + T(556, 358, "T");
+    g += T(134, 454, "Engine", "middle") + T(134, 396, fmt(st.N) + " rpm", "middle") + T(232, 438, "Pump");
+    var gp = s.mode === "hold" || s.mode === "down" ? 0 : s.pPump;
+    g += T(282, 336, "Gauge: " + U.fp(gp).replace(/ \(.*/, ""), "start", ' font-weight="700"');
+    g += T(420, 428, "Relief valve:") + T(420, 445, s.relief ? "OPEN" : "closed", "start", s.relief ? ' font-weight="700" fill="#b42318"' : "");
+    g += T(568, 430, "Filter") + T(600, 374, "Directional control valve (DCV)") + T(410, 80, "Lift cylinders (two, in parallel)", "middle");
+    g += T(280, 498, "The three reservoir symbols are the same reservoir.", "start", ' fill="#57606a" font-size="12"');
+    $("isog").innerHTML = g;
+  }
+
   function describe(s) {
     var msg, bad = false, cyl;
     if (s.mode === "hold") { cyl = "Held by trapped oil at " + U.fp(s.pLoad); msg = "Hold. The valve traps the oil in the cylinders, and the trapped oil holds the load."; }
@@ -211,7 +265,9 @@
     var dt = Math.min(0.1, (ts - last) / 1000); last = ts;
     var s = state();
     if (s.moving) { ext += s.moving * dt * (s.moving > 0 ? s.vUp : s.vDown) / stroke; ext = Math.max(0, Math.min(1, ext)); s = state(); }
+    if (!still) phase += dt * 28;
     draw(s);
+    drawIso(s);
     var key = s.mode + "|" + st.F + "|" + st.N + "|" + unitKey + "|" + (s.mode === "hold" ? "" : Math.round(s.pLoad / U.P * 40));
     if (key !== lastKey) { lastKey = key; describe(s); report(); }
     requestAnimationFrame(tick);

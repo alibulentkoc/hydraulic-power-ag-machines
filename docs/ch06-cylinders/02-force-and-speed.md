@@ -346,18 +346,18 @@ These are example values for teaching. They are not from a specific machine.
 
 ## On the farm
 
-A front-end loader uses these ideas every time the operator moves the lever. Use the loader below to see each point in this section.
+A front-end loader uses these ideas every time the operator moves the lever. Use the loader below to see each point in this section. Under the loader, the same system is shown as a circuit diagram with ISO symbols. Both move together.
 
-<iframe class="interactive" src="interactive/loader.html" title="Front-end loader: a lever with Raise, Hold and Lower, sliders for engine speed and bucket load, a side view of the tractor and loader with its lift cylinder, and a table that states the pump flow, cylinder speed, lift time, cylinder force and the state of the relief valve"></iframe>
+<iframe class="interactive" src="interactive/loader.html" title="Front-end loader: a lever with Raise, Hold and Lower, sliders for engine speed and bucket load, a side view of the tractor and loader with its lift cylinder, a circuit diagram of the lift circuit with ISO symbols, and a table that states the pump flow, cylinder speed, lift time, cylinder force and the state of the relief valve"></iframe>
 
 [Open the loader in a new tab](interactive/loader.html){target="_blank" rel="noopener"}
 
 **Try this:**
 
 1. Answer the prediction question.
-2. Select **Raise** and time the lift. Watch the cylinder pressure change as the arm rises.
+2. Select **Raise** and time the lift. Watch the cylinder pressure change as the arm rises. In the circuit diagram, find the box of the DCV that is now at the lines, and follow the oil to the cap ends of both cylinders.
 3. Lower the bucket. Set the engine speed to 2,400 rpm and raise it again. Compare the lift time and the pressure.
-4. Lower the bucket. Increase the load until the loader stalls part of the way up. Then change the engine speed. Does it help?
+4. Lower the bucket. Increase the load until the loader stalls part of the way up. Then change the engine speed. Does it help? Watch the relief valve symbol when the loader stalls.
 
 What to notice:
 
