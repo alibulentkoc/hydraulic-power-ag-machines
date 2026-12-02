@@ -365,7 +365,7 @@ What to notice:
 - **Lowering the bucket** retracts the cylinders. The smaller ring area makes the rod move faster at the same flow. The weight of the loader also pushes the rod in, so the valve must control the lowering speed. Chapter 10 covers this kind of load, called an overrunning load.
 - **Engine speed:** on tractors with a fixed-displacement pump, pump flow goes up with engine speed. More flow gives a faster lift. The force limit does not change, because the relief setting does not change.
 - **Too heavy a load:** the bucket does not rise, and you may hear the relief valve. Do not hold the lever there. The oil heats quickly.
-- **Two cylinders:** most loaders use two lift cylinders that share the flow and the load. The loader above assumes they share equally. How the flow divides on a real machine depends on its circuit.
+- **Two cylinders:** most loaders use two lift cylinders, one on each side of the tractor, that share the flow and the load. The side view shows the near one clearly and the far one faded behind it. The circuit diagram shows both. The loader above assumes they share equally. How the flow divides on a real machine depends on its circuit.
 - **The arm changes the force.** The pressure changes during the lift, even with the same load. The arm and the cylinder change their angles, so the cylinders need a different force at each position. A load that rises from the ground can still stall higher up. Chapter 14 shows how to calculate this.
 
 A loader that slowly drifts down with the lever in neutral can have leakage at a piston seal or in the valve. Chapters 8 and 10 cover how valves hold a load.

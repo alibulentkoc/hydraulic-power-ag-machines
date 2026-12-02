@@ -56,7 +56,7 @@
 </head>
 <body>
 <h1>Front-end loader: raising the bucket</h1>
-<p class="muted">Simplified model of a tractor loader with two lift cylinders. Move the lever, change the engine speed and the load, and watch the cylinders.</p>
+<p class="muted">Simplified model of a tractor loader with two lift cylinders, one on each side of the tractor. Move the lever, change the engine speed and the load, and watch the cylinders.</p>
 <fieldset class="units"><legend>Units</legend>
   <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
 </fieldset>
@@ -72,7 +72,7 @@
 </div>
 <h2 class="vh">The loader (simplified drawing)</h2>
 <div class="drawing">
-<svg id="pic" viewBox="0 -70 820 410" role="img" aria-label="Side view of a tractor with a front-end loader. A lift cylinder between the tractor frame and the loader arm raises the arm and the bucket. The table under the controls gives the same information as text.">
+<svg id="pic" viewBox="0 -70 820 426" role="img" aria-label="Side view of a tractor with a front-end loader. A lift cylinder between the tractor frame and the loader arm raises the arm and the bucket. The table under the controls gives the same information as text.">
   <defs>
     <linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f99a3"/><stop offset="0.3" stop-color="#f6f8fa"/><stop offset="0.65" stop-color="#c2cad2"/><stop offset="1" stop-color="#7b8792"/></linearGradient>
   </defs>
@@ -80,7 +80,7 @@
 </svg>
 </div>
 <h2 class="vh">The loader's lift circuit (ISO 1219 symbols)</h2>
-<p class="muted">The same system as a circuit diagram. The two lift cylinders are connected in parallel, so they share the oil. The valve boxes move when you move the lever.</p>
+<p class="muted">The same system as a circuit diagram. The two lift cylinders, one on each side of the loader, are connected in parallel, so they share the oil. The valve boxes move when you move the lever.</p>
 <div class="drawing">
 <svg id="iso" viewBox="100 60 690 450" role="img" aria-label="Circuit diagram of the loader lift circuit with ISO 1219 symbols: reservoir, engine, pump, pressure gauge, relief valve, directional control valve, filter and two lift cylinders in parallel. The table under the controls gives the same information as text.">
   <defs>
@@ -178,18 +178,24 @@
     g += '<rect x="315" y="140" width="30" height="140" fill="#57606a"' + S + '/>';
     g += '<circle cx="160" cy="232" r="70" fill="#24292f"/><circle cx="160" cy="232" r="34" fill="#c9d1d9"' + S + '/>';
     g += '<circle cx="372" cy="262" r="40" fill="#24292f"/><circle cx="372" cy="262" r="18" fill="#c9d1d9"' + S + '/>';
-    // lift cylinder: barrel from B toward C, rod to C
-    var ang = Math.atan2(C.y - B.y, C.x - B.x) * 180 / Math.PI, Lc = Math.hypot(C.x - B.x, C.y - B.y), bl = L0 - 14;
-    g += '<g transform="translate(' + B.x + ',' + B.y + ') rotate(' + ang.toFixed(2) + ')">';
-    g += '<rect x="' + bl + '" y="-4" width="' + (Lc - bl).toFixed(1) + '" height="8" fill="url(#rg)"' + S + '/>';
-    g += '<rect x="0" y="-9" width="' + bl + '" height="18" rx="2" fill="#8c959f"' + S + '/>';
-    g += '<rect x="3" y="-6" width="' + Math.max(0, Lc - L0 + 6).toFixed(1) + '" height="12" fill="' + oil + '"/>';
-    g += '</g>';
-    g += '<circle cx="' + B.x + '" cy="' + B.y + '" r="5" fill="#ffffff"' + S + '/>';
-    // loader arm, bucket and load
-    g += '<line x1="' + A.x + '" y1="' + A.y + '" x2="' + E.x.toFixed(1) + '" y2="' + E.y.toFixed(1) + '" stroke="#f2b705" stroke-width="16" stroke-linecap="round"/>';
-    g += '<line x1="' + A.x + '" y1="' + A.y + '" x2="' + E.x.toFixed(1) + '" y2="' + E.y.toFixed(1) + '" stroke="#24292f" stroke-width="1" />';
-    g += '<circle cx="' + A.x + '" cy="' + A.y + '" r="6" fill="#ffffff"' + S + '/><circle cx="' + C.x.toFixed(1) + '" cy="' + C.y.toFixed(1) + '" r="5" fill="#ffffff"' + S + '/>';
+    // Lift cylinder and arm, drawn twice: first the far side (offset and faded), then the near side.
+    function side() {
+      var g = "";
+      var ang = Math.atan2(C.y - B.y, C.x - B.x) * 180 / Math.PI, Lc = Math.hypot(C.x - B.x, C.y - B.y), bl = L0 - 14;
+      g += '<g transform="translate(' + B.x + ',' + B.y + ') rotate(' + ang.toFixed(2) + ')">';
+      g += '<rect x="' + bl + '" y="-4" width="' + (Lc - bl).toFixed(1) + '" height="8" fill="url(#rg)"' + S + '/>';
+      g += '<rect x="0" y="-9" width="' + bl + '" height="18" rx="2" fill="#8c959f"' + S + '/>';
+      g += '<rect x="3" y="-6" width="' + Math.max(0, Lc - L0 + 6).toFixed(1) + '" height="12" fill="' + oil + '"/>';
+      g += '</g>';
+      g += '<circle cx="' + B.x + '" cy="' + B.y + '" r="5" fill="#ffffff"' + S + '/>';
+      // loader arm, bucket and load
+      g += '<line x1="' + A.x + '" y1="' + A.y + '" x2="' + E.x.toFixed(1) + '" y2="' + E.y.toFixed(1) + '" stroke="#f2b705" stroke-width="16" stroke-linecap="round"/>';
+      g += '<line x1="' + A.x + '" y1="' + A.y + '" x2="' + E.x.toFixed(1) + '" y2="' + E.y.toFixed(1) + '" stroke="#24292f" stroke-width="1" />';
+      g += '<circle cx="' + A.x + '" cy="' + A.y + '" r="6" fill="#ffffff"' + S + '/><circle cx="' + C.x.toFixed(1) + '" cy="' + C.y.toFixed(1) + '" r="5" fill="#ffffff"' + S + '/>';
+      return g;
+    }
+    g += '<g transform="translate(16,-11)" opacity="0.45">' + side() + '</g>';
+    g += side();
     var bx = E.x, by = E.y;
     g += '<path d="M' + (bx - 6).toFixed(1) + ',' + (by - 26).toFixed(1) + ' l0,44 l78,0 l14,-10 l-70,0 l0,-34 z" fill="#57606a"' + S + '/>';
     if (st.F > 0) {
@@ -199,12 +205,13 @@
     // labels
     // Labels sit where no moving part passes: readouts at the top left, the cylinder label beside the front wheel.
     var mx = B.x + (C.x - B.x) * 0.5 + 7, my = B.y + (C.y - B.y) * 0.5 + 6;
-    g += '<line x1="' + mx.toFixed(1) + '" y1="' + my.toFixed(1) + '" x2="418" y2="268" stroke="#ffffff" stroke-width="4"/><line x1="' + mx.toFixed(1) + '" y1="' + my.toFixed(1) + '" x2="418" y2="268" stroke="#24292f"/>';
-    g += T(420, 280, "Lift cylinder") + T(420, 296, "(one of two)");
+    g += '<line x1="' + mx.toFixed(1) + '" y1="' + my.toFixed(1) + '" x2="408" y2="268" stroke="#ffffff" stroke-width="4"/><line x1="' + mx.toFixed(1) + '" y1="' + my.toFixed(1) + '" x2="408" y2="268" stroke="#24292f"/>';
+    g += T(408, 282, "Lift cylinders:") + T(408, 298, "one on each side");
     g += T(20, -44, "Cylinder pressure: " + U.fp(s.mode === "hold" || s.mode === "down" ? s.pLoad : s.pPump).replace(/ \(.*/, ""), "start", ' font-weight="700" style="font-size:15px"');
     g += T(20, -22, s.relief ? "Relief valve: OPEN" : "Relief valve: closed", "start", s.relief ? ' font-weight="700" fill="#b42318"' : "");
     g += T(20, 0, "Rod out: " + Math.round(ext * 100) + "% of the stroke");
-    g += T(20, 330, "Red = high-pressure oil. Blue = low-pressure oil. Gold = trapped oil. Simplified drawing, not to scale.", "start", ' fill="#57606a" font-size="12"');
+    g += T(20, 328, "Red = high-pressure oil. Blue = low-pressure oil. Gold = trapped oil.", "start", ' fill="#57606a" font-size="12"');
+    g += T(20, 346, "The faded arm and cylinder are on the far side of the tractor. Simplified drawing, not to scale.", "start", ' fill="#57606a" font-size="12"');
     $("sys").innerHTML = g;
   }
 
