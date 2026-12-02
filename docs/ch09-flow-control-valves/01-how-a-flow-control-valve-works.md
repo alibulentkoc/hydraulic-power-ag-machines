@@ -94,7 +94,7 @@ The speed then stays the same when the load changes, as long as the pressure bef
 
 A fixed pump supplies a cylinder through a flow control valve. Predict first, then try each step.
 
-<iframe class="interactive" src="interactive/flow-control.html" title="A flow control valve sets the speed: sliders for the valve opening and the pressure that the load needs, buttons for a needle valve or a pressure-compensated valve, a circuit with a pump, a relief valve, the flow control valve, two gauges and a cylinder, and tiles that state the flow, the speed and the heat"></iframe>
+<iframe class="interactive" src="interactive/flow-control.html" title="A flow control valve sets the speed: sliders for the valve opening and the pressure that the load needs, buttons for a needle valve or a pressure-compensated valve, a cross section of the valve with its needle, seat and compensator spool, and tiles that state the flow, the speed and the heat"></iframe>
 
 [Open the animation in a new tab](interactive/flow-control.html){target="_blank" rel="noopener"}
 

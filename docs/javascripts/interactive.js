@@ -71,6 +71,21 @@ window.HPAM = (function () {
       '<line x1="' + (x + 23) + '" y1="' + (y + 17) + '" x2="' + (x + 45) + '" y2="' + (y - 13) + '" stroke="#24292f" stroke-width="1.5"/><path d="M' + (x + 49) + ',' + (y - 18) + ' l-9,3 l6,5 z" fill="#24292f"/>' +
       '<path d="M' + x + ',' + (y - 30) + ' H' + (x - 32) + ' V' + y + ' H' + (x - 20) + '" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>';
   };
+  // ISO 1219-1 pressure control valve on a vertical line (inlet above, outlet below), box 40 by 40 centered at (x, y).
+  // o.open: the arrow is in line with the ports (normally open valve, or a valve that has opened).
+  // o.pilot: "in" senses the inlet (relief, sequence, counterbalance); "out" senses the outlet (reducing).
+  // o.drain: a drain line from the spring side to a reservoir symbol. o.rot: turn the symbol, in degrees.
+  api.pvalve = function (x, y, o) {
+    o = o || {};
+    var K = ' stroke="#24292f" stroke-width="2" fill="none"', ax = o.open ? x : x - 11, py = o.pilot === "out" ? y + 30 : y - 30;
+    var g = '<rect x="' + (x - 20) + '" y="' + (y - 20) + '" width="40" height="40" fill="#fff3c4" stroke="#24292f" stroke-width="2"/>' +
+      '<line x1="' + ax + '" y1="' + (y - 15) + '" x2="' + ax + '" y2="' + (y + 8) + '" stroke="#24292f" stroke-width="2"/><path d="M' + ax + ',' + (y + 16) + ' l-5,-10 h10 z" fill="#24292f"/>' +
+      '<path d="M' + (x + 20) + ',' + y + ' l3,-7 l6,14 l6,-14 l6,14 l6,-14 l3,7"' + K + '/>' +
+      '<line x1="' + (x + 23) + '" y1="' + (y + 17) + '" x2="' + (x + 45) + '" y2="' + (y - 13) + '" stroke="#24292f" stroke-width="1.5"/><path d="M' + (x + 49) + ',' + (y - 18) + ' l-9,3 l6,5 z" fill="#24292f"/>' +
+      '<path d="M' + x + ',' + py + ' H' + (x - 32) + ' V' + y + ' H' + (x - 20) + '" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>';
+    if (o.drain) g += '<path d="M' + (x + 52) + ',' + (y + 4) + ' V' + (y + 30) + '" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/><path d="M' + (x + 44) + ',' + (y + 30) + ' v7 h16 v-7"' + K + '/>';
+    return o.rot ? '<g transform="rotate(' + o.rot + ' ' + x + ' ' + y + ')">' + g + '</g>' : g;
+  };
   // Result tiles: rows of [label, value, class]. Class is "", "ok", "warn" or "bad".
   api.tiles = function (id, rows) {
     document.documentElement.classList.add("has-tiles");
