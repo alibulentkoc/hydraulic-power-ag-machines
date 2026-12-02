@@ -1,0 +1,61 @@
+INHERIT: mkdocs.yml
+site_name: "Hydraulic Power for Agricultural Machines: An Interactive Guide (Class edition)"
+site_dir: site-class
+# Class edition builds every page.
+exclude_docs: |
+  .nothing-excluded
+nav:
+  - Home: index.md
+  - "1. Introduction and Safety":
+      - Chapter: ch01-introduction-and-safety/index.md
+      - In the lab: ch01-introduction-and-safety/lab.md
+  - "2. Fluid Power Principles and Pascal's Law":
+      - Chapter: ch02-fluid-power-principles/index.md
+      - In the lab: ch02-fluid-power-principles/lab.md
+  - "3. Hydraulic Fluids":
+      - Chapter: ch03-hydraulic-fluids/index.md
+      - In the lab: ch03-hydraulic-fluids/lab.md
+  - "4. Conductors and Connectors":
+      - Chapter: ch04-conductors-and-connectors/index.md
+      - In the lab: ch04-conductors-and-connectors/lab.md
+  - "5. Pumps":
+      - Chapter: ch05-pumps/index.md
+      - In the lab: ch05-pumps/lab.md
+  - "6. Cylinders":
+      - ch06-cylinders/index.md
+      - "6.1 Cylinder Types and Parts": ch06-cylinders/01-cylinder-types.md
+      - "6.2 Cylinder Force and Speed": ch06-cylinders/02-force-and-speed.md
+      - "6.3 Will the Rod Buckle?": ch06-cylinders/03-buckling.md
+      - In the lab: ch06-cylinders/lab.md
+  - "7. Motors and Rotary Actuators":
+      - Chapter: ch07-motors/index.md
+      - In the lab: ch07-motors/lab.md
+  - "8. Directional Control Valves":
+      - Chapter: ch08-directional-control-valves/index.md
+      - In the lab: ch08-directional-control-valves/lab.md
+  - "9. Flow Control Valves":
+      - Chapter: ch09-flow-control-valves/index.md
+      - In the lab: ch09-flow-control-valves/lab.md
+  - "10. Pressure Control Valves":
+      - Chapter: ch10-pressure-control-valves/index.md
+      - In the lab: ch10-pressure-control-valves/lab.md
+  - "11. Contamination and Temperature Control":
+      - Chapter: ch11-contamination-and-temperature/index.md
+      - In the lab: ch11-contamination-and-temperature/lab.md
+  - "12. Circuits and System Design":
+      - Chapter: ch12-circuits-and-system-design/index.md
+      - In the lab: ch12-circuits-and-system-design/lab.md
+  - "13. Electrohydraulic Control (optional)":
+      - Chapter: ch13-electrohydraulic-control/index.md
+      - In the lab: ch13-electrohydraulic-control/lab.md
+  - "14. Capstone: A Two-Cylinder Pick-and-Place Arm":
+      - Chapter: ch14-capstone-pick-and-place/index.md
+      - In the lab: ch14-capstone-pick-and-place/lab.md
+  - Appendices:
+      - "A. Equation card": appendices/equation-card.md
+      - "B. Symbols": appendices/symbols.md
+  - Class edition:
+      - Overview: class/index.md
+      - HTS-2 reference: class/hts2-reference.md
+      - Using FluidSIM: class/fluidsim-guide.md
+      - Course pages: class/course-pages.md

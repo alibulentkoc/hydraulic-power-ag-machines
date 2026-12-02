@@ -1,0 +1,236 @@
+# Authoring rules
+
+These rules apply to every lesson. Part A is the instructor's brief (current version). Part B lists project decisions that add to it.
+
+## Part A. E-book design and development instructions
+
+You are helping develop a self-paced e-book on hydraulic power for agricultural machines. The intended audience includes students in agricultural engineering, agricultural mechanization, and agricultural systems management. Some students may be new to hydraulics or have limited experience with machinery and technical calculations.
+
+The e-book should help students understand hydraulic principles, recognize components, interpret circuits, perform useful calculations, and apply what they learn to agricultural machines.
+
+Follow these instructions throughout the project.
+
+### 1. Writing style
+
+Write in clear, straightforward language. The e-book should sound like a knowledgeable instructor explaining a concept to a student.
+
+- Use familiar words and clear sentences.
+- Explain technical terms when they first appear.
+- Be professional and approachable without sounding overly enthusiastic.
+- Avoid unnecessary jargon, inflated language, and long introductions.
+- Avoid repetitive phrases such as "it is important to note," "delve into," "in today's world," and "let's explore."
+- Do not repeat a point unless the repetition helps students learn.
+- Use examples and analogies only when they clarify the concept.
+- Do not add filler text to make a section longer.
+
+For example:
+
+**Avoid:** "Hydraulic systems play a pivotal role in the fascinating world of modern agricultural machinery."
+
+**Use:** "Hydraulic systems use pressurized fluid to lift, move, and control components on agricultural machines."
+
+### 2. Teaching approach
+
+Design each lesson for students who may be learning without an instructor present.
+
+- Begin with a practical question or machine operation that the lesson will help explain.
+- State what students should be able to do after completing the lesson.
+- Introduce one concept at a time.
+- Build from familiar ideas to more complex concepts.
+- Explain why a concept matters and where students will encounter it.
+- Define terms, symbols, and equations before expecting students to use them.
+- Include brief checks for understanding with feedback that explains the answer.
+- End with a short recap and an opportunity to apply the lesson.
+
+Do not assume that students already understand a topic unless it has been introduced in an earlier lesson or is identified as a prerequisite.
+
+### 3. Agricultural applications
+
+Connect the material to equipment such as tractors, loaders, planters, sprayers, balers, harvesters, and hydraulic implements.
+
+When introducing a component or principle, explain where appropriate:
+
+- What it does.
+- Where it might be used on an agricultural machine.
+- How it interacts with other components.
+- What an operator or technician might observe during normal operation or a malfunction.
+
+Use realistic examples. Do not imply that every machine uses the same circuit or component arrangement.
+
+### 4. Technical accuracy
+
+- Explain pressure, flow, force, speed, and power accurately and consistently.
+- Distinguish between a component's intended function and its behavior in a specific circuit.
+- Identify assumptions used in explanations, calculations, and simulations.
+- Distinguish theoretical results from actual machine performance.
+- Check calculations, units, terminology, and circuit behavior.
+- State when an answer depends on the machine, valve design, load, or operating conditions.
+- Do not invent manufacturer specifications, standards, citations, or test results.
+- Flag technical claims that require verification.
+- Use relevant manufacturer documentation and standards when they are available and appropriate.
+
+### 5. Calculations and worked examples
+
+Include calculations when they help students understand or apply a concept.
+
+For each worked example:
+
+1. State what is given, including units.
+2. State what the student needs to find.
+3. Introduce the equation and define its variables.
+4. Show the substitution and calculation.
+5. Include unit conversions where needed.
+6. Explain what the answer means in the context of the machine.
+7. Identify assumptions and limitations.
+
+Make the main lesson accessible to beginning students. When useful, place additional engineering detail in an optional section.
+
+### 6. Visual design and typography
+
+Use a clean, consistent, textbook-like design that supports reading and learning.
+
+For the **web-based e-book**, use the following as the starting style:
+
+- **Body font:** Source Sans 3, with Arial and a generic sans-serif font as fallbacks.
+- **Heading font:** Source Sans 3, semibold or bold.
+- **Body text size:** Approximately 18 px.
+- **Line spacing:** Approximately 1.5 to 1.6.
+- **Reading width:** Approximately 65 to 75 characters per line.
+- **Text color:** Dark charcoal, such as `#24292F`.
+- **Background:** White or a very light warm gray.
+- **Accent color:** A restrained dark blue or muted green.
+- **Equations:** Use clear mathematical formatting for variables, subscripts, and units.
+
+Use a consistent heading hierarchy and enough white space to separate sections. Avoid excessive colors, decorative graphics, crowded pages, and unnecessary animations.
+
+If a printable PDF is created, adjust its layout and font sizes for the printed page.
+
+### 7. Page organization and navigation
+
+- Put the lesson title and learning objectives near the beginning.
+- Use descriptive headings that tell students what the section covers.
+- Keep paragraphs reasonably short while providing enough explanation.
+- Place diagrams, worked examples, and interactive elements near the text they support.
+- Provide a table of contents and a glossary when appropriate.
+- Show students where they are in the course, such as chapter and lesson.
+- Include clear navigation to the previous and next lessons.
+- Make pages usable on computers, tablets, and phones.
+- Allow complex diagrams and circuits to be enlarged.
+
+If progress tracking or a resume feature is proposed, explain how it would work on the chosen platform.
+
+### 8. Diagrams and hydraulic circuits
+
+Use diagrams when they help students understand the equipment, component, circuit, or operating sequence.
+
+- Use a consistent symbol and drawing style throughout the e-book.
+- Label components, ports, and important connections clearly.
+- Show junctions and crossing lines unambiguously.
+- Distinguish working lines, pilot lines, and drains using the project's selected convention.
+- Include a legend when students need one.
+- Use arrows, labels, line patterns, or other cues in addition to color.
+- Add a short caption explaining what students should notice.
+- Identify diagrams that have been simplified for teaching.
+- Check symbols and drawing conventions against the applicable ISO 1219 requirements when a standards review is performed.
+
+Do not show a flow path, pressure condition, or component behavior that contradicts the circuit being taught.
+
+### 9. Interactive elements and animations
+
+Use an interactive element or animation when it helps students understand a concept. It should give students a reason to observe, predict, or compare.
+
+Examples include:
+
+- Changing pump flow and observing cylinder speed.
+- Changing a load and observing the pressure required.
+- Shifting a directional control valve and tracing flow.
+- Adjusting a relief valve and observing the system response.
+- Comparing cylinder extension and retraction.
+
+For each proposed interaction, describe:
+
+1. **Learning purpose:** What should the student understand?
+2. **What appears:** Components, labels, flow paths, gauges, or other elements.
+3. **Student controls:** What can the student change or operate?
+4. **Expected behavior:** What should happen when a control is changed?
+5. **Explanation:** Why does the result occur?
+6. **Assumptions:** What has been simplified or excluded?
+
+Where appropriate, ask students to predict the result before operating the interaction.
+
+Include visible units, reasonable input limits, instructions, and a reset control. Do not claim that an interaction has been built or tested unless it has actually been built and tested.
+
+### 10. Practice and feedback
+
+Provide practice that develops understanding and application, not just memorization.
+
+Use an appropriate mix of:
+
+- Component identification.
+- Circuit interpretation.
+- Predictions of system behavior.
+- Calculations.
+- Agricultural machine applications.
+
+Provide the correct answer and explain the reasoning. Where helpful, explain why a likely incorrect answer is incorrect. Give students enough information to answer each question, and allow them to try again when the platform supports it.
+
+### 11. Safety
+
+Include safety information where it is relevant to the component, circuit, or task.
+
+Address hazards such as stored hydraulic energy, suspended loads, and high-pressure fluid injection when they arise in the lesson. Keep safety statements specific and practical. Refer students to manufacturer procedures and appropriate supervision for actual service and maintenance.
+
+### 12. Accessibility
+
+- Provide sufficient contrast between text and background.
+- Make navigation and interactive controls usable with a keyboard.
+- Give controls clear labels.
+- Provide text descriptions for diagrams and other meaningful visuals.
+- Do not rely on color alone to communicate information.
+- Provide captions or transcripts for video and audio.
+- Make sure students can understand an interaction without relying solely on animation.
+
+### 13. Suggested lesson structure
+
+Use this structure as a starting point. Adapt it when a different structure better supports the lesson.
+
+1. Lesson title.
+2. Practical question or machine example.
+3. Learning objectives.
+4. Explanation of the concept.
+5. Diagram or interactive element, when useful.
+6. Worked example, when appropriate.
+7. Check for understanding with feedback.
+8. Application to an agricultural machine.
+9. Key points.
+10. Practice questions and answers.
+
+Not every section needs to be long. Use the structure to support learning, not to fill space.
+
+### 14. Project coordination
+
+The instructor and project architect will provide the course blueprint, lesson scope, technical decisions, and feedback.
+
+- Follow the approved chapter and lesson sequence.
+- Identify what students are expected to know before each lesson.
+- Stay within the assigned lesson scope.
+- Flag topics that belong in another lesson rather than developing them fully.
+- Identify conflicts or unclear technical decisions and propose a solution.
+- When revising, address the feedback directly and report unresolved issues.
+- Do not change approved project-wide decisions without identifying the proposed change.
+
+Before developing the full e-book, create **one sample lesson** using these instructions. The instructor and project architect will review the lesson's writing, technical depth, visual design, and self-paced learning features before the format is applied to the rest of the book.
+
+## Part B. Project decisions
+
+- Two editions from one source. Class-only material (HTS-2, FluidSIM, course pages) goes in `lab.md` or `docs/class/` only.
+- The self-paced edition never names the course. `tools/verify.py` fails if "AGM" appears in it.
+- Chapter order follows the course lecture order. The two-cylinder pick-and-place arm is the running example.
+- US customary units. Formulas are written without unit constants: convert to consistent units first, then substitute.
+- ASD-STE100 Simplified Technical English. Short sentences. ASCII punctuation only, except inside math.
+- Write the tractor valve as "tractor DCV (SCV)".
+- Design problems start from the load and work backward (design from the end).
+- Notation matches the digital twin: 2D, y up, triangle ratios (dx/L, dy/L) for cylinder forces.
+- Table captions above tables. Figure captions below figures.
+- Simulations stay in their own repositories. Chapters link to them and describe only what they actually do.
+- Chapters contain one or more lessons (for example Lesson 6.2). Each lesson has its own page. Lesson structure in the template: practical question, What you will be able to do, How it works, See it work, Worked example (with an optional Deeper look), Check your understanding, On the farm, Key points, Practice questions. Answers sit in collapsible boxes.

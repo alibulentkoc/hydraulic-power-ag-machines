@@ -1,0 +1,74 @@
+site_name: "Hydraulic Power for Agricultural Machines: An Interactive Guide"
+site_description: Hydraulic power for agricultural machines, taught with browser animations.
+site_author: Ali Bulent Koc
+site_url: https://alibulentkoc.github.io/hydraulic-power-ag-machines/
+use_directory_urls: false
+
+theme:
+  name: material
+  font:
+    text: Source Sans 3
+    code: Source Code Pro
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+  features:
+    - navigation.sections
+    - navigation.path
+    - navigation.footer
+    - navigation.top
+    - navigation.indexes
+    - content.code.copy
+    - toc.follow
+
+extra_css:
+  - stylesheets/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - abbr
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - javascripts/iframe-height.js
+  - vendor/mathjax/tex-chtml.js   # MathJax 3.2.2, bundled so the book works offline
+
+# Self-paced edition: class-only pages are not built.
+exclude_docs: |
+  */lab.md
+  class/
+
+nav:
+  - Home: index.md
+  - "1. Introduction and Safety": ch01-introduction-and-safety/index.md
+  - "2. Fluid Power Principles and Pascal's Law": ch02-fluid-power-principles/index.md
+  - "3. Hydraulic Fluids": ch03-hydraulic-fluids/index.md
+  - "4. Conductors and Connectors": ch04-conductors-and-connectors/index.md
+  - "5. Pumps": ch05-pumps/index.md
+  - "6. Cylinders":
+      - ch06-cylinders/index.md
+      - "6.1 Cylinder Types and Parts": ch06-cylinders/01-cylinder-types.md
+      - "6.2 Cylinder Force and Speed": ch06-cylinders/02-force-and-speed.md
+      - "6.3 Will the Rod Buckle?": ch06-cylinders/03-buckling.md
+  - "7. Motors and Rotary Actuators": ch07-motors/index.md
+  - "8. Directional Control Valves": ch08-directional-control-valves/index.md
+  - "9. Flow Control Valves": ch09-flow-control-valves/index.md
+  - "10. Pressure Control Valves": ch10-pressure-control-valves/index.md
+  - "11. Contamination and Temperature Control": ch11-contamination-and-temperature/index.md
+  - "12. Circuits and System Design": ch12-circuits-and-system-design/index.md
+  - "13. Electrohydraulic Control (optional)": ch13-electrohydraulic-control/index.md
+  - "14. Capstone: A Two-Cylinder Pick-and-Place Arm": ch14-capstone-pick-and-place/index.md
+  - Appendices:
+      - "A. Equation card": appendices/equation-card.md
+      - "B. Symbols": appendices/symbols.md
