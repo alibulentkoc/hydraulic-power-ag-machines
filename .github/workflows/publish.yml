@@ -23,7 +23,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install mkdocs-material
+      # Typography check, both builds, and the self-paced edition checks
+      # (no lab or class pages, no course name). Stops here if any check fails.
       - run: python tools/verify.py
+      # The self-paced edition only. mkdocs-class.yml is never published here.
       - run: mkdocs build --strict -f mkdocs.yml
       - uses: actions/upload-pages-artifact@v3
         with:

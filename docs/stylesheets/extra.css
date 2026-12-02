@@ -1,5 +1,5 @@
 /* Book design: Source Sans 3, about 18 px body, 1.55 line height,
-   about 70 characters per line, charcoal text, restrained dark blue accent. */
+   about 75 characters per line, charcoal text, restrained dark blue accent. */
 :root {
   --md-primary-fg-color: #1f4e79;
   --md-primary-fg-color--light: #2f6aa0;
@@ -19,14 +19,14 @@
   .md-typeset { font-size: 0.85rem; }
 }
 
-/* Reading width: about 70 characters per line for prose. */
+/* Reading width: about 75 characters per line for prose. */
 .md-typeset > p,
 .md-typeset > ul,
 .md-typeset > ol,
 .md-typeset > .admonition,
 .md-typeset > details,
 .md-typeset > blockquote {
-  max-width: 70ch;
+  max-width: 75ch;
 }
 
 .md-typeset h1, .md-typeset h2, .md-typeset h3 {
@@ -34,7 +34,16 @@
   color: #24292f;
   letter-spacing: 0;
 }
-.md-typeset h2 { margin-top: 2em; }
+.md-typeset h1 { margin: 0 0 0.5em; }
+.md-typeset h2 { margin: 1.4em 0 0.5em; }
+.md-typeset h3 { margin: 1.2em 0 0.4em; }
+.md-typeset p, .md-typeset ul, .md-typeset ol { margin-top: 0; margin-bottom: 0.75em; }
+.md-typeset li { margin-bottom: 0.25em; }
+.md-typeset li > p { margin-bottom: 0.25em; }
+
+/* Compact page: menu and text only (page contents sit in the menu), no empty band. */
+.md-grid { max-width: 54rem; }
+.md-main__inner { margin-top: 0.8rem; }
 
 /* Lesson header line: chapter and lesson. */
 .md-typeset .lesson-path {
@@ -46,7 +55,7 @@
 }
 
 /* Figures: caption below, centered drawing, link to enlarge. */
-.md-typeset figure { margin: 1.5em 0; max-width: 100%; }
+.md-typeset figure { margin: 1em 0; max-width: 100%; }
 .md-typeset figure img { border: 1px solid #d0d7de; background: #fff; }
 .md-typeset figcaption { max-width: 70ch; font-size: 0.8rem; color: #444c56; text-align: left; margin: 0.6em auto 0; }
 

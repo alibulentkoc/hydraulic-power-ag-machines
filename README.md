@@ -42,4 +42,4 @@ mkdocs serve                          # preview the self-paced edition
 mkdocs serve -f mkdocs-class.yml      # preview the class edition
 ```
 
-Only the self-paced edition is published to GitHub Pages (see `.github/workflows/publish.yml`). A GitHub Pages site is public, so the class edition goes to Canvas or another private place.
+Only the self-paced edition is published to GitHub Pages, by `.github/workflows/publish.yml`. In the repo, set Settings -> Pages -> Source to **GitHub Actions**. A GitHub Pages site is public, so the class edition goes to Canvas or another private place.
