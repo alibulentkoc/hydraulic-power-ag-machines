@@ -6,7 +6,9 @@
 <title>Line sizing nomogram</title>
 <link rel="stylesheet" href="../../stylesheets/interactive.css">
 <style>
-  .bar .grow { flex: 1 1 200px; }
+  .bar .grow { flex: 1 1 170px; }
+  .bar input[type=range] { min-width: 50px; width: 50px; }
+  .bar input[type=number] { width: 70px; }
   .bar .lever button { padding: 6px 10px; }
   #pic { touch-action: none; }
   #pic .handle { cursor: ns-resize; }
@@ -17,7 +19,7 @@
 <div class="top">
   <div>
     <h1>Line sizing nomogram</h1>
-    <p class="muted">Three scales: flow, inside diameter and oil speed. A straight line through two known values crosses the third scale at the answer.</p>
+    <p class="muted">Set the flow and the oil speed. The straight line through them crosses the middle scale at the inside diameter you need.</p>
   </div>
   <fieldset class="units"><legend>Units</legend>
     <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
@@ -27,25 +29,29 @@
   <fieldset>
     <legend>What do you want to find?</legend>
     <div class="lever">
-      <button type="button" data-mode="speed" aria-pressed="true">Oil speed</button>
-      <button type="button" data-mode="size" aria-pressed="false">Line size</button>
+      <button type="button" data-mode="size" aria-pressed="true">Line size</button>
+      <button type="button" data-mode="speed" aria-pressed="false">Oil speed</button>
     </div>
   </fieldset>
   <fieldset class="grow">
     <legend>Flow</legend>
     <div class="row"><input type="range" id="Qr" aria-label="Flow slider"><input type="number" id="Qn" aria-label="Flow"><span class="unit" id="Qu">gpm</span></div>
   </fieldset>
-  <fieldset id="fsSize">
+  <fieldset class="grow" id="fsV">
+    <legend>Oil speed</legend>
+    <div class="row"><input type="range" id="Vr" aria-label="Oil speed slider"><input type="number" id="Vn" aria-label="Oil speed"><span class="unit" id="Vu">ft/s</span></div>
+  </fieldset>
+  <fieldset id="fsLine">
+    <legend>Use the guideline for a</legend>
+    <div class="lever">
+      <button type="button" data-line="p" aria-pressed="true">Pressure line</button>
+      <button type="button" data-line="r" aria-pressed="false">Return line</button>
+      <button type="button" data-line="i" aria-pressed="false">Inlet line</button>
+    </div>
+  </fieldset>
+  <fieldset id="fsSize" hidden>
     <legend>Inside diameter</legend>
     <select id="size" aria-label="Inside diameter"></select>
-  </fieldset>
-  <fieldset id="fsLine" hidden>
-    <legend>Type of line</legend>
-    <div class="lever">
-      <button type="button" data-line="p" aria-pressed="true">Pressure</button>
-      <button type="button" data-line="r" aria-pressed="false">Return</button>
-      <button type="button" data-line="i" aria-pressed="false">Pump inlet</button>
-    </div>
   </fieldset>
   <button type="button" id="reset">Reset</button>
 </form>
@@ -76,28 +82,28 @@
   "use strict";
   var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
   var XQ = 150, XD = 400, XV = 640, YTOP = 70, A = 165;   // A = drawing units for a factor of 10
-  var NAMES = { p: "pressure line", r: "return line", i: "pump inlet line" };
-  // k changes flow / diameter^2 into the speed unit: v = k * Q / d^2
+    // k changes flow / diameter^2 into the speed unit: v = k * Q / d^2
   var SYS = {
-    us: { Q: [1, 100, 1, 10, "gpm"], qT: [1, 2, 3, 5, 7, 10, 15, 20, 30, 50, 70, 100], vT: [1, 2, 3, 4, 7, 10, 15, 20, 30, 50], vMin: 1, vMax: 50,
+    us: { Q: [1, 100, 1, 10, "gpm"], V: [1, 50, 0.5, 20, "ft/s"], qT: [1, 2, 3, 5, 7, 10, 15, 20, 30, 50, 70, 100], vT: [1, 2, 3, 4, 7, 10, 15, 20, 30, 50], vMin: 1, vMax: 50,
           sizes: [[0.25, "1/4"], [0.375, "3/8"], [0.5, "1/2"], [0.625, "5/8"], [0.75, "3/4"], [1, "1"], [1.25, "1-1/4"], [1.5, "1-1/2"], [2, "2"]], size0: 2,
           k: 231 / 60 / (Math.PI / 4) / 12, lim: { i: 4, r: 10, p: 20 }, qU: "gpm", dU: "in", vU: "ft/s",
           fd: function (d) { return d.toFixed(2) + " in"; }, fv: function (v) { return v.toFixed(1) + " ft/s"; } },
-    si: { Q: [4, 400, 1, 40, "L/min"], qT: [4, 6, 10, 15, 20, 30, 40, 60, 100, 150, 200, 300, 400], vT: [0.3, 0.5, 0.7, 1.2, 2, 3, 4, 6, 10, 15], vMin: 0.3, vMax: 15,
+    si: { Q: [4, 400, 1, 40, "L/min"], V: [0.3, 15, 0.1, 6, "m/s"], qT: [4, 6, 10, 15, 20, 30, 40, 60, 100, 150, 200, 300, 400], vT: [0.3, 0.5, 0.7, 1.2, 2, 3, 4, 6, 10, 15], vMin: 0.3, vMax: 15,
           sizes: [[6.3, "6.3"], [10, "10"], [12.5, "12.5"], [16, "16"], [19, "19"], [25, "25"], [31.5, "31.5"], [38, "38"], [51, "51"]], size0: 2,
           k: 1e6 / 60 / (Math.PI / 4) / 1000, lim: { i: 1.2, r: 3, p: 6 }, qU: "L/min", dU: "mm", vU: "m/s",
           fd: function (d) { return d.toFixed(1) + " mm"; }, fv: function (v) { return v.toFixed(2) + " m/s"; } }
   };
-  var U = SYS.us, st = { Q: 10, size: 2, line: "p", mode: "speed" }, drag = null;
+  var U = SYS.us, st = { Q: 10, V: 20, size: 2, mode: "size" }, drag = null;
   var L10 = function (x) { return Math.log(x) / Math.LN10; };
   function yQ(q) { return YTOP + A * (L10(U.Q[1]) - L10(q)); }                 // more flow is higher
   function yV(v) { return YTOP + A * (L10(v) - L10(U.vMin)); }                 // more speed is lower
   function yD(d) { return (yQ(U.Q[0]) + yV(U.k * U.Q[0] / (d * d))) / 2; }     // the middle scale is halfway between the other two
   function qAt(y) { return Math.pow(10, L10(U.Q[1]) - (y - YTOP) / A); }
+  function vAt(y) { return U.vMin * Math.pow(10, (y - YTOP) / A); }
   function calc() {
     var r = { Q: st.Q };
     if (st.mode === "speed") { r.d = U.sizes[st.size][0]; r.v = U.k * r.Q / (r.d * r.d); r.name = U.sizes[st.size][1]; }
-    else { r.v = U.lim[st.line]; r.d = Math.sqrt(U.k * r.Q / r.v); r.best = -1; U.sizes.forEach(function (s, i) { if (r.best < 0 && s[0] >= r.d - 1e-9) r.best = i; }); }
+    else { r.v = st.V; r.d = Math.sqrt(U.k * r.Q / r.v); r.best = -1; U.sizes.forEach(function (s, i) { if (r.best < 0 && s[0] >= r.d - 1e-9) r.best = i; }); }
     return r;
   }
   function render() {
@@ -123,8 +129,9 @@
     g += '<line x1="' + XQ + '" y1="' + y1.toFixed(1) + '" x2="' + xe.toFixed(1) + '" y2="' + ye.toFixed(1) + '" stroke="#b42318" stroke-width="2.5"' + (off ? ' stroke-dasharray="7 5"' : "") + '/>';
     g += '<circle class="handle" data-h="Q" cx="' + XQ + '" cy="' + y1.toFixed(1) + '" r="10" fill="#1f4e79" stroke="#ffffff" stroke-width="2.5"/>';
     g += '<circle ' + (st.mode === "speed" ? 'class="handle" data-h="D" ' : "") + 'cx="' + XD + '" cy="' + y2.toFixed(1) + '" r="' + (st.mode === "speed" ? 10 : 7) + '" fill="' + (st.mode === "speed" ? "#1f4e79" : "#ffffff") + '" stroke="' + (st.mode === "speed" ? "#ffffff" : "#b42318") + '" stroke-width="2.5"/>';
-    if (!off) g += '<circle cx="' + XV + '" cy="' + y3.toFixed(1) + '" r="7" fill="' + (st.mode === "size" ? "#1f4e79" : "#ffffff") + '" stroke="' + (st.mode === "size" ? "#ffffff" : "#b42318") + '" stroke-width="2.5"/>';
-    g += T(14, 462, st.mode === "speed" ? "Blue handles: the values you set. White circle: the answer." : "Blue circles: flow and speed limit. White circle: the smallest diameter. Choose the next size above it.", "start", ' fill="#57606a" style="font-size:' + Math.min(FS, 14) + 'px"');
+    if (st.mode === "size") g += '<circle class="handle" data-h="V" cx="' + XV + '" cy="' + y3.toFixed(1) + '" r="10" fill="#1f4e79" stroke="#ffffff" stroke-width="2.5"/>';
+    else if (!off) g += '<circle cx="' + XV + '" cy="' + y3.toFixed(1) + '" r="7" fill="#ffffff" stroke="#b42318" stroke-width="2.5"/>';
+    g += T(14, 462, st.mode === "speed" ? "Blue handles: the values you set. White circle: the answer." : "Blue handles: the flow and the oil speed you set. White circle: the smallest diameter. Choose the next size above it.", "start", ' fill="#57606a" style="font-size:' + Math.min(FS, 14) + 'px"');
     $("sys").innerHTML = g;
 
     var rows, msg, bad = false;
@@ -140,8 +147,11 @@
         "The oil speed suits a pressure line only. It is too fast for a return line or a pump inlet line.";
     } else {
       var bt = c.best < 0 ? "larger than the sizes on this chart" : U.sizes[c.best][1] + " " + U.dU;
-      rows = [["Flow", fmt(c.Q) + " " + U.qU], ["Type of line", NAMES[st.line]], ["Largest oil speed", U.fv(c.v)], ["Smallest inside diameter", U.fd(c.d)], ["Next larger standard size", bt]];
-      msg = "For a " + NAMES[st.line] + " that carries " + fmt(c.Q) + " " + U.qU + ", the line crosses the middle scale at " + U.fd(c.d) + ". Choose the next size above that point: " + bt + ". Then check the pressure rating of that size.";
+      var suits = c.v <= U.lim.i + 1e-9 ? "Pressure, return and pump inlet lines" : c.v <= U.lim.r + 1e-9 ? "Pressure and return lines" : c.v <= U.lim.p + 1e-9 ? "Pressure lines only" : "No line: above every guideline";
+      bad = c.v > U.lim.p + 1e-9;
+      rows = [["Flow", fmt(c.Q) + " " + U.qU], ["Oil speed", U.fv(c.v)], ["This speed suits", suits], ["Smallest inside diameter", U.fd(c.d)], ["Next larger standard size", bt]];
+      msg = bad ? "This oil speed is above the guideline for every kind of line. Move the speed handle up, to " + U.fv(U.lim.p) + " or less for a pressure line." :
+        "The line through " + fmt(c.Q) + " " + U.qU + " and " + U.fv(c.v) + " crosses the middle scale at " + U.fd(c.d) + ". Choose the next size above that point: " + bt + ". Then check the pressure rating of that size.";
     }
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
     var el = $("status"); el.className = "status" + (bad ? " stall" : ""); el.textContent = msg;
@@ -149,9 +159,11 @@
   }
   var setQ = H.slider("Q", function (x) { st.Q = x; render(); });
   function setSize(i) { st.size = i; $("size").value = String(i); }
-  function setLine(v) { st.line = v; document.querySelectorAll("[data-line]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-line") === v)); }); }
-  function setMode(m) { st.mode = m; document.querySelectorAll("[data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === m)); }); $("fsSize").hidden = m !== "speed"; $("fsLine").hidden = m !== "size"; }
-  document.querySelectorAll("[data-line]").forEach(function (b) { b.addEventListener("click", function () { setLine(b.getAttribute("data-line")); render(); }); });
+  var setV = H.slider("V", function (x) { st.V = x; markLine(); render(); });
+  function markLine() { document.querySelectorAll("[data-line]").forEach(function (b) { b.setAttribute("aria-pressed", String(Math.abs(U.lim[b.getAttribute("data-line")] - st.V) < 1e-9)); }); }
+  function setLine(v) { setV(U.lim[v]); }
+  function setMode(m) { st.mode = m; document.querySelectorAll("[data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === m)); }); $("fsSize").hidden = m !== "speed"; $("fsLine").hidden = m !== "size"; $("fsV").hidden = m !== "size"; }
+  document.querySelectorAll("[data-line]").forEach(function (b) { b.addEventListener("click", function () { setLine(b.getAttribute("data-line")); }); });
   document.querySelectorAll("[data-mode]").forEach(function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); render(); }); });
   $("size").addEventListener("change", function () { st.size = +this.value; render(); });
   // drag the handles
@@ -161,18 +173,19 @@
     if (!drag) return;
     var y = svgY(e);
     if (drag === "Q") setQ(Math.round(qAt(y) / U.Q[2]) * U.Q[2]);
+    else if (drag === "V") setV(Math.round(vAt(y) / U.V[2]) * U.V[2]);
     else { var best = 0, bd = 1e9; U.sizes.forEach(function (s, i) { var dd = Math.abs(yD(s[0]) - y); if (dd < bd) { bd = dd; best = i; } }); if (best !== st.size) { setSize(best); render(); } }
   });
   ["pointerup", "pointercancel"].forEach(function (n) { $("pic").addEventListener(n, function () { drag = null; }); });
-  function reset() { setMode("speed"); setLine("p"); setSize(U.size0); setQ(U.Q[3]); }
+  function reset() { setMode("size"); setSize(U.size0); st.Q = U.Q[3]; setV(U.V[3]); setQ(U.Q[3]); }
   H.units(function (k) {
-    U = SYS[k]; setQ.range(U.Q);
+    U = SYS[k]; setQ.range(U.Q); setV.range(U.V);
     $("size").innerHTML = U.sizes.map(function (s, i) { return '<option value="' + i + '">' + s[1] + " " + U.dU + '</option>'; }).join("");
     reset();
   });
   $("reset").addEventListener("click", reset);
   H.onResize = render;
-  window.__nomo = { get: calc, set: function (v) { if (v.mode) setMode(v.mode); if (v.line) setLine(v.line); if (v.size !== undefined) setSize(v.size); if (v.Q !== undefined) setQ(v.Q); render(); } };
+  window.__nomo = { get: calc, set: function (v) { if (v.mode) setMode(v.mode); if (v.line) setLine(v.line); if (v.V !== undefined) setV(v.V); if (v.size !== undefined) setSize(v.size); if (v.Q !== undefined) setQ(v.Q); render(); } };
 })();
 </script>
 </body>
