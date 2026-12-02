@@ -29,7 +29,7 @@ This lesson uses these ideas:
 
 A pump takes rotation from the engine and gives a flow of oil. A **hydraulic motor** does the opposite: it takes a flow of oil and gives rotation. A cylinder gives motion in a straight line over a limited stroke. A motor gives rotation with no limit.
 
-Inside, a motor looks like a pump. Take a gear motor:
+Inside, a motor looks like a pump. Take an external gear motor:
 
 1. Oil at high pressure enters at one port.
 2. The oil cannot pass between the meshed gears, so it pushes on the teeth and turns the gears. It travels around the outside, between the teeth and the housing.
@@ -66,13 +66,13 @@ This answers the first part of the practical question. On the second tractor, th
 
 | Type | How it works | Speed and torque | Where you find it |
 | --- | --- | --- | --- |
-| Gear motor | Oil pushes the teeth of two meshed gears | High speed, low torque. Up to about 3,000 rpm | Fans, small conveyors, spinner discs |
-| Gerotor or orbital motor | An inner rotor rolls inside an outer ring with one more tooth. The output shaft turns once while the rotor rolls around several times | Low speed, high torque. About 10 to 800 rpm | Augers, conveyors, reels, planter drives, small wheel drives. The most common motor on implements |
+| External gear motor | Oil pushes the teeth of two gears that mesh side by side | High speed, low torque. Up to about 3,000 rpm | Fans, small conveyors, spinner discs |
+| Internal gear motor (gerotor) | An inner gear turns and rolls inside an outer ring gear that has one more tooth. The output shaft turns once while the rotor rolls around several times | Low speed, high torque. About 10 to 800 rpm | Augers, conveyors, reels, planter drives, small wheel drives. The most common motor on implements |
 | Vane motor | Oil pushes on vanes in a rotor | Medium speed and torque | Less common on farm machines |
 | Axial piston motor | Oil pushes pistons against a tilted swashplate | High speed, high pressure, high efficiency. Fixed or variable | Hydrostatic drives, large fans |
 | Radial piston motor | Pistons push outward on a cam ring | Very low speed, very high torque | Wheel drives of sprayers and harvesters |
 
-The **orbital motor** matters most for implements. It gives a high torque at a low speed, so it can turn an auger or a reel directly, with no gearbox.
+The **internal gear motor** matters most for implements. It gives a high torque at a low speed, so it can turn an auger or a reel directly, with no gearbox. Catalogs and dealers often call this motor a gerotor motor or an orbital motor. These are names for the same kind of internal gear motor.
 
 ## The ISO symbols
 
@@ -111,9 +111,9 @@ A **rotary actuator** turns through a limited angle, for example 90, 180 or 360 
 
 ## See it work
 
-A control valve sends oil to a gear motor. Predict first, then try each step.
+A control valve sends oil to an external gear motor. Predict first, then try each step.
 
-<iframe class="interactive" src="interactive/motor-direction.html" title="Inside a gear motor: a valve lever with forward, stop and reverse, a slider for the flow, a moving section view of the motor with the oil colored by pressure, and a table that states the speed and the direction of the shaft"></iframe>
+<iframe class="interactive" src="interactive/motor-direction.html" title="Inside an external gear motor: a valve lever with forward, stop and reverse, a slider for the flow, a moving section view of the motor with the oil colored by pressure, and a table that states the speed and the direction of the shaft"></iframe>
 
 [Open the animation in a new tab](interactive/motor-direction.html){target="_blank" rel="noopener"}
 
@@ -139,7 +139,7 @@ This is the pump equation of Lesson 5.1, \( Q = V_d \times N \), solved for the 
 
 === "US customary"
 
-    **Given:** an orbital motor with a displacement of 8 in³/rev turns an auger. The tractor supplies 12 gpm.
+    **Given:** an internal gear motor with a displacement of 8 in³/rev turns an auger. The tractor supplies 12 gpm.
 
     **Find:** the theoretical speed of the auger.
 
@@ -159,7 +159,7 @@ This is the pump equation of Lesson 5.1, \( Q = V_d \times N \), solved for the 
 
 === "SI (metric)"
 
-    **Given:** an orbital motor with a displacement of 125 cm³/rev turns an auger. The tractor supplies 45 L/min.
+    **Given:** an internal gear motor with a displacement of 125 cm³/rev turns an auger. The tractor supplies 45 L/min.
 
     **Find:** the theoretical speed of the auger.
 
@@ -206,7 +206,7 @@ This is the pump equation of Lesson 5.1, \( Q = V_d \times N \), solved for the 
 
 ## On the farm
 
-**Orbital motors everywhere.** Look at the implements on a farm: the unloading auger of a grain cart, the conveyor of a bale wagon, the reel of a header, the fan and the seed meters of a planter. Most are turned by orbital motors. Each motor is connected to a tractor DCV (SCV), and the tractor's flow control sets its speed.
+**Internal gear motors everywhere.** Look at the implements on a farm: the unloading auger of a grain cart, the conveyor of a bale wagon, the reel of a header, the fan and the seed meters of a planter. Most are turned by internal gear motors. Each motor is connected to a tractor DCV (SCV), and the tractor's flow control sets its speed.
 
 **Motor position on the tractor valve.** Many tractor valves have a position or a setting for motors. With it, the motor can coast to a stop when the lever returns to the center. Use it for fans and other loads with a lot of momentum. A valve that blocks both ports stops a fan suddenly and can damage the motor.
 
@@ -225,7 +225,7 @@ This is the pump equation of Lesson 5.1, \( Q = V_d \times N \), solved for the 
 - A hydraulic motor changes pressure and flow into rotation. It works like a pump in reverse.
 - Flow sets the speed: \( N = Q / V_d \). Pressure sets the torque.
 - The direction of the flow sets the direction of rotation. Swapped hoses reverse the motor.
-- Orbital motors give a high torque at a low speed and are the most common motors on implements.
+- Internal gear motors give a high torque at a low speed and are the most common motors on implements.
 - In ISO symbols, the triangle of a motor points in and the triangle of a pump points out.
 - A case drain takes leaked oil to the reservoir at low pressure and protects the shaft seal.
 - A motor is not a brake, and a turning load that is stopped suddenly makes a pressure peak.
@@ -259,11 +259,11 @@ The direction of the flow sets the direction of rotation.
 <div class="kq" data-ok="2" markdown>
 **3. Which motor type turns an auger directly at a low speed with a high torque?**
 
-- Gear motor
-- Orbital motor
+- External gear motor
+- Internal gear motor
 - Centrifugal motor
 
-An orbital (gerotor) motor gives a high torque at a low speed, so it needs no gearbox.
+An internal gear motor gives a high torque at a low speed, so it needs no gearbox.
 {: .why }
 </div>
 
@@ -294,20 +294,20 @@ A triangle that points in means that energy arrives with the oil: a motor. One t
 ??? question "Practice 1: Speed"
     === "US customary"
 
-        A gear motor of 2.5 in³/rev receives 6 gpm. What is its theoretical speed?
+        An external gear motor of 2.5 in³/rev receives 6 gpm. What is its theoretical speed?
 
         **Answer:** \( Q = 6 \times 231 = 1{,}386 \) in³/min. \( N = 1{,}386 / 2.5 = 554 \) rpm.
 
     === "SI (metric)"
 
-        A gear motor of 40 cm³/rev receives 25 L/min. What is its theoretical speed?
+        An external gear motor of 40 cm³/rev receives 25 L/min. What is its theoretical speed?
 
         **Answer:** \( Q = 25{,}000 \) cm³/min. \( N = 25{,}000 / 40 = 625 \) rpm.
 
 ??? question "Practice 2: Choose a motor type"
     Choose a motor type for each use: (a) the unloading auger of a grain cart at about 300 rpm, (b) the wheel drive of a self-propelled sprayer, (c) a small cooling fan at 2,500 rpm.
 
-    **Answer:** (a) an orbital motor, (b) a radial piston motor, or an axial piston motor with a gearbox, (c) a gear motor.
+    **Answer:** (a) an internal gear motor, (b) a radial piston motor, or an axial piston motor with a gearbox, (c) an external gear motor.
 
 ??? question "Practice 3: Flow or pressure?"
     For each change at a motor, state if it mainly changes the speed or the pressure: (a) more flow from the tractor, (b) a heavier load, (c) a motor with a smaller displacement at the same flow and load.

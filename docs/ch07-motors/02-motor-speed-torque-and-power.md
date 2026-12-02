@@ -120,7 +120,7 @@ The table and the tiles state the same results as text.
 
 ## Worked example: a motor on an auger
 
-An orbital motor turns the auger of a grain cart.
+An internal gear motor turns the auger of a grain cart.
 
 === "US customary"
 
