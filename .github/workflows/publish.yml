@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -39,5 +40,21 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # While the Pages source is "Deploy from a branch", GitHub also publishes the raw
+      # repo (the README) on every push. Wait for that run to finish, so the book is
+      # always published last. With the source set to "GitHub Actions", no such run
+      # appears and this step ends after about one minute.
+      - name: Wait for the branch-based Pages run of this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 40); do
+            state=$(gh run list -R "$GITHUB_REPOSITORY" --workflow pages-build-deployment \
+              --commit "$GITHUB_SHA" --json status --jq '.[0].status' 2>/dev/null || true)
+            echo "check $i: ${state:-none}"
+            if [ "$state" = "completed" ]; then break; fi
+            if [ -z "$state" ] && [ "$i" -ge 6 ]; then break; fi
+            sleep 10
+          done
       - id: deployment
         uses: actions/deploy-pages@v4
