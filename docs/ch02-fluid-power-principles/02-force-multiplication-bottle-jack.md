@@ -89,6 +89,14 @@ Compare this list with the seven basic parts in Lesson 1.2. A bottle jack has a 
 
 The jack multiplies force two times. First the handle multiplies the hand force, as any lever does. Then the two piston areas multiply it again.
 
+The handle turns on a pivot. The hand pushes at a distance \( L \) from the pivot, and the plunger is joined to the handle at a much shorter distance \( a \) from the pivot. The **lever ratio** is
+
+\[
+\text{lever ratio} = \frac{L}{a}
+\]
+
+The force on the plunger is the hand force multiplied by the lever ratio. The hand also moves farther than the plunger by the same ratio. A longer handle gives a larger ratio: less hand force and more hand travel for each stroke.
+
 ### One pump cycle
 
 - **Upstroke.** The plunger rises and makes room in the pump chamber. The pressure there falls below the pressure in the reservoir. Oil from the reservoir lifts the suction check valve and fills the chamber. The delivery check valve stays closed, so the oil under the ram cannot return.
@@ -100,7 +108,7 @@ The jack multiplies force two times. First the handle multiplies the hand force,
 
 The drawing is a section view of a bottle jack. Predict first, then try each step.
 
-<iframe class="interactive" src="interactive/bottle-jack.html" title="Bottle jack section view: buttons to pump once, pump automatically and open the release valve, sliders for the load and the ram diameter, and a table that states the pressure, the hand force, the ram rise for each stroke and the number of strokes"></iframe>
+<iframe class="interactive" src="interactive/bottle-jack.html" title="Bottle jack section view: buttons to pump once, pump automatically and open the release valve, sliders for the load, the ram diameter and the handle length, and a table that states the pressure, the hand force, the ram rise for each stroke and the number of strokes"></iframe>
 
 [Open the animation in a new tab](interactive/bottle-jack.html){target="_blank" rel="noopener"}
 
@@ -113,7 +121,8 @@ The drawing is a section view of a bottle jack. Predict first, then try each ste
 5. Stop pumping. Find what holds the load.
 6. Select **Open release valve** and follow the oil.
 7. Select **Reset**. Make the ram diameter larger and lift the same load. Compare the hand force and the number of strokes.
-8. Set the smallest ram diameter and the largest load. Read the message.
+8. Return the ram diameter to its first value. Make the handle longer, then shorter. Compare the hand force and the hand travel for each stroke. Find what does not change.
+9. Set the smallest ram diameter and the largest load. Read the message.
 
 The table beside the drawing states the same results as text.
 
@@ -121,7 +130,7 @@ The table beside the drawing states the same results as text.
 
 === "US customary"
 
-    **Given:** the load is 4,000 lb. The ram diameter is 1.5 in. The pump plunger diameter is 0.5 in and its stroke is 1 in. The handle is a 10 to 1 lever: the hand moves 10 in while the plunger moves 1 in.
+    **Given:** the load is 4,000 lb. The ram diameter is 1.5 in. The pump plunger diameter is 0.5 in and its stroke is 1 in. The handle is 15 in long from the pivot to the hand, and the plunger is joined to it 1.5 in from the pivot.
 
     **Find:** (a) the oil pressure under the ram, (b) the hand force, (c) the ram rise for each stroke, and (d) the number of strokes to lift the load 4 in.
 
@@ -145,11 +154,17 @@ The table beside the drawing states the same results as text.
     F_1 = p \times A_1 = 2{,}264\ \frac{\text{lb}}{\text{in}^2} \times 0.1963\ \text{in}^2 = 444\ \text{lb}
     \]
 
-    **Step 4. Hand force.** The handle multiplies the hand force by 10.
+    **Step 4. Lever ratio and hand force.**
+
+    \[
+    \text{lever ratio} = \frac{L}{a} = \frac{15\ \text{in}}{1.5\ \text{in}} = 10
+    \]
 
     \[
     F_\text{hand} = \frac{444\ \text{lb}}{10} = 44.4\ \text{lb}
     \]
+
+    The hand moves 10 times as far as the plunger: 10 in for each 1 in stroke.
 
     **Step 5. Ram rise for each stroke.**
 
@@ -169,7 +184,7 @@ The table beside the drawing states the same results as text.
 
 === "SI (metric)"
 
-    **Given:** the load is 20 kN, which is 20,000 N. The ram diameter is 40 mm. The pump plunger diameter is 12 mm and its stroke is 25 mm. The handle is a 10 to 1 lever: the hand moves 250 mm while the plunger moves 25 mm.
+    **Given:** the load is 20 kN, which is 20,000 N. The ram diameter is 40 mm. The pump plunger diameter is 12 mm and its stroke is 25 mm. The handle is 400 mm long from the pivot to the hand, and the plunger is joined to it 40 mm from the pivot.
 
     **Find:** (a) the oil pressure under the ram, (b) the hand force, (c) the ram rise for each stroke, and (d) the number of strokes to lift the load 100 mm.
 
@@ -193,11 +208,17 @@ The table beside the drawing states the same results as text.
     F_1 = p \times A_1 = 15.9\ \frac{\text{N}}{\text{mm}^2} \times 113.1\ \text{mm}^2 = 1{,}800\ \text{N}
     \]
 
-    **Step 4. Hand force.** The handle multiplies the hand force by 10.
+    **Step 4. Lever ratio and hand force.**
+
+    \[
+    \text{lever ratio} = \frac{L}{a} = \frac{400\ \text{mm}}{40\ \text{mm}} = 10
+    \]
 
     \[
     F_\text{hand} = \frac{1{,}800\ \text{N}}{10} = 180\ \text{N}
     \]
+
+    The hand moves 10 times as far as the plunger: 250 mm for each 25 mm stroke.
 
     **Step 5. Ram rise for each stroke.**
 
@@ -252,6 +273,7 @@ The table beside the drawing states the same results as text.
 - Two pistons joined by oil have the same pressure. The larger piston gives the larger force: \( F_2 = F_1 \times A_2 / A_1 \).
 - The larger piston moves a shorter distance: \( s_2 = s_1 \times A_1 / A_2 \).
 - Work out equals work in, without losses. Force is gained and distance is lost by the same ratio.
+- The handle is a lever. Its ratio is the handle length divided by the distance from the pivot to the plunger.
 - A bottle jack adds a lever, two check valves, a reservoir and a release valve to the two pistons.
 - The check valves let the plunger refill and keep the load from sinking between strokes.
 - Trapped oil holds the load. Use stands or blocks under any load before you work under it.
@@ -297,17 +319,30 @@ The table beside the drawing states the same results as text.
 
         **Answer:** (a) the diameter ratio is 4, so the area ratio is \( 4^2 = 16 \). (b) \( A_2 = 2{,}827 \) mm², so \( p = 30{,}000 / 2{,}827 = 10.6 \) MPa. (c) \( 30{,}000 / 16 = 1{,}875 \) N. (d) \( 1{,}875 / 12 = 156 \) N.
 
-??? question "Practice 4: Trace the oil"
+??? question "Practice 4: A longer handle"
+    === "US customary"
+
+        The jack in the worked example gets a handle that is 22.5 in long. The plunger is still 1.5 in from the pivot, and the load is still 4,000 lb. Find (a) the lever ratio, (b) the hand force and (c) the hand travel for each stroke. (d) Does the number of strokes change?
+
+        **Answer:** (a) \( 22.5 / 1.5 = 15 \). (b) \( 444 / 15 = 29.6 \) lb. (c) \( 1 \times 15 = 15 \) in. (d) No. The plunger stroke and the piston areas are the same, so the ram rises 0.111 in for each stroke and the lift still takes 36 strokes.
+
+    === "SI (metric)"
+
+        The jack in the worked example gets a handle that is 600 mm long. The plunger is still 40 mm from the pivot, and the load is still 20 kN. Find (a) the lever ratio, (b) the hand force and (c) the hand travel for each stroke. (d) Does the number of strokes change?
+
+        **Answer:** (a) \( 600 / 40 = 15 \). (b) \( 1{,}800 / 15 = 120 \) N. (c) \( 25 \times 15 = 375 \) mm. (d) No. The plunger stroke and the piston areas are the same, so the ram rises 2.25 mm for each stroke and the lift still takes 45 strokes.
+
+??? question "Practice 5: Trace the oil"
     List the path of the oil during one upstroke and one downstroke of the handle.
 
     **Answer:** upstroke: reservoir, suction check valve, pump chamber. Downstroke: pump chamber, delivery check valve, chamber under the ram.
 
-??? question "Practice 5: Find the fault"
+??? question "Practice 6: Find the fault"
     A jack lifts a load on each downstroke, but the load sinks again during each upstroke. The release valve is fully closed. Which part is the most likely cause?
 
     **Answer:** the delivery check valve. It does not seal, so oil returns from under the ram to the pump chamber when the plunger rises. Dirt on the seat is a common cause.
 
-??? question "Practice 6: Explain"
+??? question "Practice 7: Explain"
     A classmate says that a jack "makes energy," because 44 lb in gives 4,000 lb out. Explain the mistake.
 
     **Answer:** force is not energy. Energy, or work, is force multiplied by distance. The hand moves 90 times as far as the load, so the work in equals the work out. With friction, the work out is a little less.

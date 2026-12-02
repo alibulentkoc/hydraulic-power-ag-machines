@@ -73,9 +73,9 @@ File: `docs/ch02-fluid-power-principles/interactive/bottle-jack.html`.
 
 1. **Learning purpose:** two pistons multiply force and divide distance; check valves let a pump refill and hold the load; trapped oil holds the load; the release valve lowers it.
 2. **What appears:** a section view with handle, pump plunger, suction and delivery check valves (green when open), ram, reservoir, release valve, oil colored by state, hand force and pressure readouts, a results table and a status line.
-3. **Student controls:** Pump once, Auto pump, release valve, load (0 to 8,000 lb or 0 to 40 kN), ram diameter (1 to 2.5 in or 25 to 65 mm), Units, Reset, a predict-first question.
+3. **Student controls:** Pump once, Auto pump, release valve, load (0 to 8,000 lb or 0 to 40 kN), ram diameter (1 to 2.5 in or 25 to 65 mm), handle length (9 to 22.5 in or 240 to 600 mm, lever ratio 6 to 15, drawn to scale), Units, Reset, a predict-first question.
 4. **Expected behavior:** defaults match the worked example: 2,264 psi, 44.4 lb hand force, 0.111 in for each stroke, 36 strokes (SI: 15.9 MPa, 180 N, 2.25 mm, 45 strokes). A load that needs more than the overload setting does not rise.
-5. **Explanation:** p = F / A_ram; F_plunger = p x A_plunger; F_hand = F_plunger / 10; rise = stroke x A_plunger / A_ram.
+5. **Explanation:** p = F / A_ram; F_plunger = p x A_plunger; lever ratio = L / a; F_hand = F_plunger / lever ratio; hand travel = stroke x lever ratio; rise = stroke x A_plunger / A_ram.
 6. **Assumptions:** no friction or leakage; ram weight ignored; fixed pivot for the handle; the overload valve is not drawn. Dimensions are teaching values, not a specific jack.
 
 ## Interaction: flow, pressure and power (Lesson 2.3)
