@@ -80,15 +80,15 @@
   .cap { font-size: 14px; color: var(--mut); margin: 0; }
   .panel table { margin-top: 0; }
   details.note > summary { cursor: pointer; }
-  @media (min-width: 701px) {
-    .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
-    .stage .drawing svg { min-width: 0; }
+  @media (min-width: 701px) { .stage .drawing svg { min-width: 0; } }
+  @media (min-width: 1000px) {
+    .stage { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: start; }
     .panel { grid-column: 1 / -1; }
   }
-  @media (min-width: 1180px) {
-    .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 290px; }
+  @media (min-width: 1200px) {
+    .stage { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr) 270px; }
     .panel { grid-column: auto; }
-    .standalone .stage .drawing svg { max-height: calc(100vh - 345px); min-height: 200px; }
+    .standalone .stage .drawing svg { max-height: calc(100vh - 350px); min-height: 200px; }
     .panel caption { font-size: 15px; }
     .panel th, .panel td { display: block; border: 0; padding: 0 2px; }
     .panel th { font-size: 13px; color: var(--mut); font-weight: 400; }
@@ -141,14 +141,14 @@
   <section>
     <h2 class="vh">The loader (simplified drawing)</h2>
     <div class="drawing">
-    <svg id="pic" viewBox="70 -70 640 396" role="img" aria-label="Side view of a tractor with a front-end loader. A lift cylinder between the tractor frame and the loader arm raises the arm and the bucket. The results table gives the same information as text.">
+    <svg id="pic" viewBox="70 -70 640 410" role="img" aria-label="Side view of a tractor with a front-end loader. A lift cylinder between the tractor frame and the loader arm raises the arm and the bucket. The results table gives the same information as text.">
       <defs>
         <linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f99a3"/><stop offset="0.3" stop-color="#f6f8fa"/><stop offset="0.65" stop-color="#c2cad2"/><stop offset="1" stop-color="#7b8792"/></linearGradient>
       </defs>
       <g id="sys"></g>
     </svg>
     </div>
-    <p class="cap">Red = high-pressure oil. Blue = low-pressure oil. Gold = trapped oil. The faded arm and cylinder are on the far side of the tractor. Not to scale.</p>
+    <p class="cap">Red = high pressure. Blue = low pressure. Gold = trapped oil. The faded arm and cylinder are on the far side. Not to scale.</p>
   </section>
   <section>
     <h2 class="vh">The lift circuit (ISO 1219 symbols)</h2>
@@ -160,7 +160,7 @@
       <g id="isog"></g>
     </svg>
     </div>
-    <p class="cap">The two lift cylinders are connected in parallel, so they share the oil. The valve boxes move with the lever. DCV = directional control valve. The three reservoir symbols are the same reservoir.</p>
+    <p class="cap">The two cylinders are in parallel: they share the oil and the load. DCV = directional control valve. The three reservoir symbols are the same reservoir.</p>
   </section>
   <section class="panel">
     <table>
@@ -222,9 +222,9 @@
   var S = ' stroke="#24292f" stroke-width="1.5"';
   var FS = 15;
   function T(x, y, t, a, extra) { return '<text x="' + x + '" y="' + y + '" font-size="' + FS + '" text-anchor="' + (a || "start") + '"' + (extra || "") + '>' + t + '</text>'; }
-  function fit(id, vbW, vbH, base) { var e = $(id), k = Math.min((e.clientWidth || vbW) / vbW, (e.clientHeight || vbH) / vbH); return Math.round(Math.max(base, Math.min(24, 12.5 / k))); }
+  function fit(id, vbW, vbH, base, cap) { var e = $(id), k = Math.min((e.clientWidth || vbW) / vbW, (e.clientHeight || vbH) / vbH); return Math.round(Math.max(base, Math.min(cap, 12.5 / k))); }
   function draw(s) {
-    FS = fit("pic", 640, 396, 15);
+    FS = fit("pic", 640, 410, 15, 20);
     var th = s.th, C = ptC(th), E = { x: A.x + R * Math.cos(th), y: A.y - R * Math.sin(th) }, g = "";
     var HI = "#e06c66", LO = "#7fb0e0", TR = "#e3b341";
     var oil = s.mode === "hold" ? (st.F > 0 ? TR : LO) : (st.lever === "raise" ? (s.pPump > U.hi ? HI : LO) : LO);
@@ -264,8 +264,8 @@
     // labels
     // Labels sit where no moving part passes: readouts at the top left, the cylinder label beside the front wheel.
     var mx = B.x + (C.x - B.x) * 0.5 + 7, my = B.y + (C.y - B.y) * 0.5 + 6;
-    g += '<line x1="' + mx.toFixed(1) + '" y1="' + my.toFixed(1) + '" x2="418" y2="303" stroke="#ffffff" stroke-width="4"/><line x1="' + mx.toFixed(1) + '" y1="' + my.toFixed(1) + '" x2="418" y2="303" stroke="#24292f"/>';
-    g += T(420, 318, "Lift cylinders (2)");
+    g += '<line x1="' + mx.toFixed(1) + '" y1="' + my.toFixed(1) + '" x2="418" y2="306" stroke="#ffffff" stroke-width="4"/><line x1="' + mx.toFixed(1) + '" y1="' + my.toFixed(1) + '" x2="418" y2="306" stroke="#24292f"/>';
+    g += T(420, 308 + FS, "Lift cylinders (2)");
     g += T(84, -46, "Cylinder pressure: " + U.fp(s.mode === "hold" || s.mode === "down" ? s.pLoad : s.pPump).replace(/ \(.*/, ""), "start", ' font-weight="700"');
     g += T(84, -46 + 1.4 * FS, s.relief ? "Relief valve: OPEN" : "Relief valve: closed", "start", s.relief ? ' font-weight="700" fill="#b42318"' : "");
     g += T(84, -46 + 2.8 * FS, "Rod out: " + Math.round(ext * 100) + "% of the stroke");
@@ -279,7 +279,7 @@
     return o;
   }
   function drawIso(s) {
-    FS = fit("iso", 706, 430, 13);
+    FS = fit("iso", 706, 430, 13, 16);
     var HI = "#e06c66", LO = "#7fb0e0", TR = "#e3b341";
     var col = s.pPump > U.hi ? HI : LO, g = "", aCol, bCol, aFlow = 0, bFlow = 0;
     if (s.mode === "hold") { aCol = st.F > 0 ? TR : LO; bCol = LO; }
@@ -293,19 +293,19 @@
     var rf = (s.mode === "hold" || s.moving) ? 1 : 0;
     g += wire([[545, 340], [545, 410]], LO, rf) + wire([[545, 440], [545, 480]], LO, rf);
     // cap ends in parallel (port A) and rod ends in parallel (port B)
-    g += wire([[515, 280], [515, 215], [485, 215], [485, 140]], aCol, aFlow) + wire([[485, 215], [225, 215], [225, 140]], aCol, aFlow);
-    g += wire([[545, 280], [545, 190], [595, 190], [595, 140]], bCol, bFlow) + wire([[545, 190], [335, 190], [335, 140]], bCol, bFlow);
+    g += wire([[515, 280], [515, 215], [485, 215], [485, 140]], aCol, aFlow) + wire([[485, 215], [155, 215], [155, 140]], aCol, aFlow);
+    g += wire([[545, 280], [545, 190], [595, 190], [595, 140]], bCol, bFlow) + wire([[545, 190], [265, 190], [265, 140]], bCol, bFlow);
     g += '<circle cx="485" cy="215" r="4" fill="#24292f"/><circle cx="545" cy="190" r="4" fill="#24292f"/>';
     g += '<line x1="260" y1="380" x2="260" y2="354" stroke="#24292f" stroke-width="2"/><circle cx="260" cy="380" r="4" fill="#24292f"/><circle cx="360" cy="380" r="4" fill="#24292f"/>';
     g += SYM.tank(200) + SYM.tank(360) + SYM.tank(545) + SYM.engine() + SYM.pump() + SYM.gauge() + SYM.relief(s.relief) + SYM.filter();
     g += SYM.dcv(st.lever === "raise" ? 60 : st.lever === "lower" ? -60 : 0);
-    g += SYM.cyl(ext, aCol, bCol, true) + '<g transform="translate(-260,0)">' + SYM.cyl(ext, aCol, bCol, false) + '</g>';
+    g += SYM.cyl(ext, aCol, bCol, true) + '<g transform="translate(-330,0)">' + SYM.cyl(ext, aCol, bCol, true) + '</g>';
     g += T(505, 272, "A", "end") + T(556, 272, "B") + T(505, 358, "P", "end") + T(556, 358, "T");
     g += T(134, 454, "Engine", "middle") + T(134, 396, fmt(st.N) + " rpm", "middle") + T(232, 438, "Pump");
     var gp = s.mode === "hold" || s.mode === "down" ? 0 : s.pPump;
-    g += T(282, 336, "Gauge: " + U.fp(gp).replace(/ \(.*/, ""), "start", ' font-weight="700"');
-    g += T(420, 428, "Relief valve:") + T(420, 445, s.relief ? "OPEN" : "closed", "start", s.relief ? ' font-weight="700" fill="#b42318"' : "");
-    g += T(568, 430, "Filter") + T(600, 374, "DCV") + T(410, 80, "Lift cylinders (2, in parallel)", "middle");
+    g += T(260, 320 - 1.2 * FS, "Gauge", "middle") + T(260, 320, U.fp(gp).replace(/ \(.*/, ""), "middle", ' font-weight="700"');
+    g += T(416, 428, "Relief valve") + T(416, 428 + 1.2 * FS, s.relief ? "OPEN" : "closed", "start", s.relief ? ' font-weight="700" fill="#b42318"' : "");
+    g += T(568, 430, "Filter") + T(600, 374, "DCV") + T(140, 80, "Lift cylinders (2, in parallel). Each one carries half of the load.");
     $("isog").innerHTML = g;
   }
 

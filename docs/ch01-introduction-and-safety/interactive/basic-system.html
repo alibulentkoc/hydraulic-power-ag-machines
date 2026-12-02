@@ -210,7 +210,7 @@
     g += '<rect x="444" y="366" width="32" height="38" fill="#ffffff"' + S + '/><path d="M448,372 l24,6 l-24,6 l24,6 l-24,6" stroke="#57606a" fill="none"/>' + T(484, 390, "Filter");
     // directional control valve with lever
     g += '<rect x="400" y="240" width="120" height="80" fill="#d8dee4"' + S + '/>';
-    g += T(408, 284, "P") + T(455, 314, "T") + T(504, 304, "A") + T(504, 264, "B");
+    g += T(393, 267, "P", "end") + T(472, 338, "T") + T(528, 291, "A") + T(528, 250, "B");
     var txt = st.lever === "raise" ? ["P to A", "B to T"] : st.lever === "lower" ? ["P to B", "A to T"] : ["P to T", "A, B blocked"];
     g += T(458, 270, txt[0], "middle", ' font-weight="700"') + T(458, 288, txt[1], "middle", ' font-weight="700"');
     var lx = st.lever === "raise" ? -30 : st.lever === "lower" ? 30 : 0;
@@ -264,9 +264,9 @@
     g += SYM.dcv(st.lever === "raise" ? 60 : st.lever === "lower" ? -60 : 0);
     g += SYM.cyl(pos, aCol, bCol, true);
     g += T(505, 272, "A", "end") + T(556, 272, "B") + T(505, 358, "P", "end") + T(556, 358, "T");
-    g += T(134, 454, "Engine", "middle") + T(232, 438, "Pump") + T(282, 336, "Gauge: " + U.fp(s.pPump), "start", ' font-weight="700"');
-    g += T(420, 428, "Relief valve:") + T(420, 445, s.relief ? "OPEN" : "closed", "start", s.relief ? ' font-weight="700" fill="#b42318"' : "");
-    g += T(568, 430, "Filter") + T(600, 374, "Directional control valve (DCV)") + T(540, 80, "Cylinder", "middle");
+    g += T(134, 454, "Engine", "middle") + T(232, 438, "Pump") + T(260, 302, "Gauge", "middle") + T(260, 319, U.fp(s.pPump), "middle", ' font-weight="700"');
+    g += T(416, 428, "Relief valve") + T(420, 445, s.relief ? "OPEN" : "closed", "start", s.relief ? ' font-weight="700" fill="#b42318"' : "");
+    g += T(568, 430, "Filter") + T(786, 372, "Directional control", "end") + T(786, 388, "valve (DCV)", "end") + T(540, 80, "Cylinder", "middle");
     g += T(280, 498, "The three reservoir symbols are the same reservoir.", "start", ' fill="#57606a" font-size="12"');
     $("isog").innerHTML = g;
   }
