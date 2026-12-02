@@ -192,18 +192,18 @@
     g += pipe([[520, 260], [580, 260], [580, 228], [642, 228]], bCol, bFlow);
     g += T(325, 268, "Pressure line", "middle") + T(380, 474, "Return line", "middle");
     // pump
-    g += '<circle cx="140" cy="330" r="28" fill="#aeb6be"' + S + '/><path d="M140,312 L152,334 L128,334 z" fill="#24292f"/>';
+    g += '<circle cx="140" cy="330" r="28" fill="#ffffff"' + S + '/><path d="M140,302 l-10,16 h20 z" fill="#24292f"/>';
     g += T(104, 322, "Pump,", "end") + T(104, 338, "driven by", "end") + T(104, 354, "the engine", "end");
     // gauge
     g += '<line x1="200" y1="280" x2="200" y2="256" stroke="#24292f" stroke-width="5"/><circle cx="200" cy="236" r="20" fill="#ffffff"' + S + '/>';
     var ang = Math.PI * (1.25 - 1.5 * Math.min(1, s.pPump / U.pMax));
     g += '<line x1="200" y1="236" x2="' + (200 + 15 * Math.cos(ang)).toFixed(1) + '" y2="' + (236 - 15 * Math.sin(ang)).toFixed(1) + '" stroke="#b42318" stroke-width="2.5"/>';
     g += T(200, 206, "Gauge: " + U.fp(s.pPump), "middle", ' font-weight="700"');
-    // relief valve: ball held on its seat by a spring
+    // relief valve: cone poppet held on its seat by a spring
     var by = s.relief ? 330 : 322;
     g += '<rect x="228" y="310" width="44" height="50" fill="#d8dee4"' + S + '/>';
     g += '<path d="M238,310 L246,320 M262,310 L254,320" stroke="#24292f" stroke-width="2"/>';
-    g += '<circle cx="250" cy="' + by + '" r="6" fill="#57606a"' + S + '/>';
+    g += '<path d="M250,' + (by - 9) + ' l-8,15 h16 z" fill="#aeb6be"' + S + '/>';
     g += '<path d="M250,' + (by + 6) + ' l-6,4 l12,5 l-12,5 l12,5 l-6,4" stroke="#24292f" stroke-width="1.5" fill="none" transform="translate(0,0) scale(1,' + ((356 - by - 6) / 23).toFixed(2) + ')" transform-origin="250 ' + (by + 6) + '"/>';
     g += T(282, 330, "Relief valve:") + T(282, 349, s.relief ? "OPEN" : "closed", "start", s.relief ? ' font-weight="700" fill="#b42318"' : "");
     // filter

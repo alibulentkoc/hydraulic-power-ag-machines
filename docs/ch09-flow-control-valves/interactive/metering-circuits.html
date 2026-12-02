@@ -122,7 +122,7 @@
     [100, 200, 660].concat(m === "bleed" ? [420] : []).forEach(function (x) { g += '<path d="M' + (x - 16) + ',372 v12 h32 v-12" stroke="#24292f" stroke-width="2" fill="none"/>'; });
     // relief valve, pump, flow control valve
     g += H.relief(100, 271, rf);
-    g += '<circle cx="200" cy="310" r="20" fill="#aeb6be"' + S + '/><path d="M200,290 l-9,14 h18 z" fill="#24292f"/>';
+    g += '<circle cx="200" cy="310" r="20" fill="#ffffff"' + S + '/><path d="M200,290 l-9,14 h18 z" fill="#24292f"/>';
     g += m === "in" ? fcv(315, 152) : m === "out" ? fcv(545, 152) : fcv(420, 270);
     // cylinder and load arrow
     var px = 312 + 190 * e, end = px + 18 + 220;

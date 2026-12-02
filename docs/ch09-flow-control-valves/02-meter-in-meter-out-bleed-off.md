@@ -32,7 +32,7 @@ Many machines have both in one cycle: the same boom is a load that pushes back o
 ## Three places for the valve
 
 <figure markdown>
-![Three small circuits. Meter-in: the flow control valve is in the line from the pump to the cylinder. Meter-out: the valve is in the line from the cylinder to the reservoir. Bleed-off: the valve is in a branch from the pump line to the reservoir.](assets/three-circuits.svg)
+![Three small circuits, each with a pump and a relief valve. Meter-in: the flow control valve is in the line from the pump to the cylinder. Meter-out: the valve is in the line from the cylinder to the reservoir. Bleed-off: the valve is in a branch from the pump line to the reservoir.](assets/three-circuits.svg)
 <figcaption>Figure 9.2-1. The three places for a flow control valve. Simplified.</figcaption>
 </figure>
 

@@ -242,3 +242,10 @@ Before developing the full e-book, create **one sample lesson** using these inst
 - **Earlier e-book as a source of topics.** Chapters 8 to 10: DCV center types, load holding with a pilot-operated check valve, metering, the relief valve, the counterbalance valve. Chapter 11: fluid cleanliness and the reservoir. Chapters 12 and 13: reading a circuit, operating states, pressure and flow budget, fail-safe circuit, solenoids, on/off against proportional valves, position and pressure sensors. Rewrite every item in this book's style, with both unit systems and farm machines.
 - **Vocabulary: gear pumps and motors.** Write "external gear pump", "external gear motor", "internal gear pump" and "internal gear motor". Do not use "orbital motor" as the main term. Lesson 7.1 states once that catalogs call the internal gear motor a gerotor or orbital motor.
 - **Valve symbols (decided 2026-12-02).** Relief valves in every circuit drawing use the ISO 1219-1 symbol (`HPAM.relief(x, y, open)` in `docs/javascripts/interactive.js`): a square with an arrow that is beside the flow line when closed, a spring with an adjustment arrow, and a dashed pilot line from the inlet. Never draw a relief valve as a ball and a spring. Check valve symbols: the ball sits inside the V of the seat, and the point of the V is at the inlet of the free-flow direction ("<o" for free flow from left to right). A pilot-operated check valve shows a dashed pilot line that ends at the seat side, where its pressure pushes the ball off the seat.
+
+## Symbol review (December 2026)
+
+- Pumps and motors in circuits and simplified drawings: the ISO symbol only. A white circle with a small solid triangle at the edge. The triangle points out at the pump outlet and points in at the motor inlet. No gray circles and no large arrows.
+- A relief valve in a pictorial drawing is a cone poppet with a spring, never a ball. A ball on a seat is a check valve.
+- A circuit with a fixed pump always shows its relief valve.
+- A valve that is the subject of a lesson is drawn as a cross section (hatched body, steel parts, oil colored by pressure), with its ISO symbol in the lesson figure.
