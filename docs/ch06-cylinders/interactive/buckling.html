@@ -58,6 +58,7 @@
       <g id="sys"></g>
     </svg>
     </div>
+    <div class="tiles" id="tiles" aria-hidden="true"></div>
     <p class="cap">The drawing changes with the length and the rod diameter, but it is not to scale. The bend is exaggerated.</p>
   </section>
   <section class="panel">
@@ -130,6 +131,7 @@
   function describe(c) {
     var rows = [["Mounting factor K", c.K.toFixed(1)], ["Effective length = K &#215; length", U.fl(Math.round(c.Le * 10) / 10)], ["Buckling load", U.ff(c.crit)], ["Allowable load (safety factor " + SF + ")", U.ff(c.allow)], ["Load on the rod", U.ff(c.load)], ["Load as a share of the buckling load", (100 * c.load / c.crit).toFixed(0) + "%"]];
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+    H.tiles("tiles", [["Buckling load", U.ff(c.crit)], ["Allowable load", U.ff(c.allow), "ok"], ["Load on the rod", U.ff(c.load), c.state === 2 ? "bad" : c.state === 1 ? "warn" : ""], ["Result", c.state === 2 ? "Buckles" : c.state === 1 ? "Margin too small" : "Safe", c.state === 2 ? "bad" : c.state === 1 ? "warn" : "ok"]]);
     var msg = c.state === 2 ? "The load is above the buckling load. The rod bends sideways and the cylinder is destroyed. Use a larger rod, a shorter cylinder or a different mounting."
             : c.state === 1 ? "The rod does not buckle in this calculation, but the load is above the allowable load. The margin is too small: a side load, a worn mount or a shock can buckle it. Use a larger rod or reduce the load."
             : "The load is below the allowable load. The rod is safe against buckling in this calculation.";

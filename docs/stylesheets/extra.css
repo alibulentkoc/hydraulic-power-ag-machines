@@ -92,3 +92,20 @@ body, input, .md-typeset {
 .md-typeset details {
   font-size: 17px;
 }
+
+/* Quick quiz (docs/javascripts/quiz.js) */
+.md-typeset .kq { border: 1px solid #d0d7de; border-radius: 4px; padding: 0.5em 0.9em 0.6em; margin: 0.8em 0; background: #f6f8fa; }
+.md-typeset .kq > p:first-child { margin-top: 0.2em; }
+.md-typeset .kq-opts { display: flex; flex-direction: column; gap: 0.35em; margin: 0.4em 0; }
+.md-typeset .kq-opt { text-align: left; font: inherit; padding: 0.45em 0.8em; border: 1px solid #8b949e; border-radius: 4px; background: #ffffff; color: inherit; cursor: pointer; }
+.md-typeset .kq-opt:hover:not(:disabled) { border-color: #1f4e79; }
+.md-typeset .kq-opt:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+.md-typeset .kq-opt.right { background: #e7f6ee; border-color: #1a7f37; color: #14532d; font-weight: 700; }
+.md-typeset .kq-opt.wrong { background: #fdf0ef; border-color: #b42318; color: #7a1c13; text-decoration: line-through; }
+.md-typeset .kq-opt:disabled { cursor: default; }
+.md-typeset .kq-fb { margin: 0.2em 0; font-weight: 700; min-height: 1.2em; }
+.js .md-typeset .kq .why { display: none; }
+.js .md-typeset .kq.done .why { display: block; margin: 0.2em 0 0; }
+.md-typeset .kq-score { display: flex; gap: 1em; align-items: center; justify-content: space-between; flex-wrap: wrap; background: #1f4e79; color: #ffffff; border-radius: 4px; padding: 0.5em 0.9em; margin: 0.8em 0 1.2em; }
+.md-typeset .kq-score button { font: inherit; font-weight: 700; padding: 0.25em 0.9em; border: 1px solid #ffffff; border-radius: 4px; background: transparent; color: #ffffff; cursor: pointer; }
+@media print { .md-typeset .kq-score { display: none; } }

@@ -258,6 +258,15 @@ A cylinder with a pin at each end unfolds the wing of an implement.
 
 **A bent rod.** Replace a bent rod. Do not straighten it. Then find the cause: a rod that is too thin for the length, a worn or seized pin, a mount that is out of line, or a relief setting that someone raised.
 
+## Common mistakes
+
+- **Checking only the force that the pressure can give.** The rod has its own limit. Check both.
+- **Using the retracted length.** The column is longest, and weakest, at full extension.
+- **Using the stroke as the length.** Use the distance between the two mounts.
+- **Choosing a stronger steel to stop buckling.** Stiffness and diameter matter, not strength. Choose a larger rod.
+- **Leaving out the safety factor.** The buckling load is the load at which the rod fails, not a working load.
+- **Mixing units.** With E in psi, use inches and pounds. With E in MPa (N/mm²), use millimeters and newtons.
+
 ## Key points
 
 - Buckling is the sudden sideways bending of a long, thin rod that is pushed.
@@ -267,6 +276,65 @@ A cylinder with a pin at each end unfolds the wing of an implement.
 - The mounting factor \( K \) is 1.0 for a pin at both ends.
 - Allowable load = buckling load / safety factor. This book uses 3.
 - The push force of a cylinder and the allowable load of its rod are separate limits. Check both.
+
+## Quick quiz
+
+Select an answer. You can try again as often as you like. Nothing is recorded.
+
+<div class="kq" data-ok="2" markdown>
+**1. When can a cylinder rod buckle?**
+
+- When the cylinder pulls
+- When the cylinder pushes
+- In both cases
+
+Only a push loads the rod as a column. A pull keeps it straight.
+{: .why }
+</div>
+
+<div class="kq" data-ok="3" markdown>
+**2. The rod diameter doubles. How does the buckling load change?**
+
+- 2 times larger
+- 4 times larger
+- 16 times larger
+
+The area moment of inertia depends on the diameter to the fourth power.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**3. The extended length doubles. How does the buckling load change?**
+
+- It falls to one half
+- It falls to one quarter
+- It does not change
+
+The length is squared in the bottom of the equation.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**4. What is the mounting factor K for a cylinder with a pin at each end?**
+
+- 0.5
+- 1.0
+- 2.0
+
+Pinned ends give K = 1.0. This is the usual case on farm machines.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**5. The buckling load of a rod is 30,000 lb (or 30 kN). The safety factor is 3. What is the allowable load?**
+
+- 10,000 lb (10 kN)
+- 30,000 lb (30 kN)
+- 90,000 lb (90 kN)
+
+The allowable load is the buckling load divided by the safety factor.
+{: .why }
+</div>
 
 ## Practice questions
 
@@ -323,6 +391,17 @@ A cylinder with a pin at each end unfolds the wing of an implement.
     Explain the answer to the practical question at the start of this lesson in two or three sentences.
 
     **Answer:** a cylinder has two limits: the force that the pressure can give and the load at which its rod buckles. On a long, thin cylinder the buckling load can be lower than the force at the relief pressure. When the wing was blocked, the push rose above the buckling load, and the rod bent sideways.
+
+## Challenge problem
+
+An implement builder needs a wing-fold cylinder with a distance of 80 in (2,000 mm) between its pins at full extension. The cylinder can push with 12,000 lb (48 kN) at the relief setting. Rods of 1.5, 1.75 and 2 in (40, 45 and 50 mm) are offered. Find the smallest rod that is safe with a safety factor of 3. Then name one change to the machine that would allow a smaller rod.
+
+??? question "What a good answer includes"
+    - For each rod, calculate the area moment of inertia, then the buckling load with K = 1.0, then the allowable load.
+    - US customary: the allowable loads are about 3,830 lb, 7,100 lb and 12,110 lb. Only the rod of 2 in is above 12,000 lb.
+    - SI: the allowable loads are about 20.7 kN, 33.1 kN and 50.5 kN. Only the rod of 50 mm is above 48 kN.
+    - A change that allows a smaller rod: a shorter distance between the pins, a lower relief setting on this circuit, or a mounting that holds the ends more firmly.
+
 
 *[psi]: pounds per square inch
 *[MPa]: megapascals

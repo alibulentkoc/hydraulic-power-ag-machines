@@ -273,3 +273,9 @@ File: `docs/ch06-cylinders/interactive/buckling.html`.
 - **Not covered in 6.1.** Cushions, rephasing cylinders (one sentence only) and the test that separates a piston seal leak from a valve leak.
 - **ISO symbols.** Figure 6.1-2 is simplified. Check the telescopic symbol against the standard that you teach.
 - The Chapter 6 class-edition lab page is still a placeholder.
+
+## Items taken from the earlier e-book (2026-12-02)
+
+- Chapter 6 is the first chapter with the new lesson parts: Common mistakes, Quick quiz (clickable, five questions), Challenge problem. The buckling animation has result tiles. Chapters 1 to 5 still need these parts.
+- **Friction (Lesson 6.2).** The new section states that a cylinder in good condition gives "about 90 to 95% of its theoretical force". Confirm the value.
+- **Cushions (Lesson 6.1).** A short section without numbers. The earlier e-book has a worked cushion example (stopping force = energy / cushion length) that can be added as a Deeper look if you want it.

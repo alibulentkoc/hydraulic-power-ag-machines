@@ -58,3 +58,9 @@ details.note > summary { cursor: pointer; }
   .panel .status { font-size: 14px; line-height: 1.35; padding: 6px 10px; margin-top: 8px; }
   .panel details.note { font-size: 14px; margin-top: 6px; }
 }
+/* Result tiles: the key numbers in large type, under the drawing. */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 8px 0 4px; }
+.tile { border: 1px solid var(--line); border-radius: 4px; background: var(--card); padding: 6px 10px; text-align: center; }
+.tile .lab { display: block; font-size: 13px; color: var(--mut); }
+.tile .val { display: block; font-size: 22px; font-weight: 700; line-height: 1.25; }
+.tile.ok .val { color: var(--ok); } .tile.warn .val { color: #b45309; } .tile.bad .val { color: var(--bad); }

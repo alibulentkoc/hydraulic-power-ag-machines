@@ -154,6 +154,16 @@ The same flow fills the smaller rod-end area faster. So **a double-acting cylind
 
     **A common wrong answer** is "2 times faster." That compares the diameters, not the areas.
 
+## Friction: the force that you can use
+
+The equations in this lesson give the **theoretical** force. A real cylinder gives a little less, because the seals rub on the barrel and on the rod.
+
+- **The loss is small.** A cylinder in good condition gives about 90 to 95% of its theoretical force. Use the manufacturer's value when you have it.
+- **Starting takes more than moving.** Seals grip harder when the piston stands still. The pressure must rise a little above the value that the load needs before the piston starts to move.
+- **Very slow motion can be jerky.** At a very low speed the piston can stick, jump forward and stick again. Cold, thick oil and dry seals make this worse.
+
+When you choose a cylinder, do not size it so that the load needs the full relief pressure. Leave a margin for friction and for pressure losses in the hoses and the valves.
+
 ## See it work
 
 Use the explorer to test the two equations. Predict first, then change one control at a time.
@@ -379,6 +389,14 @@ A loader that slowly drifts down with the lever in neutral can have leakage at a
 
     For actual service, follow the manufacturer's procedures and work under supervision.
 
+## Common mistakes
+
+- **Using the diameter where the area is needed.** Calculate the area first. Twice the diameter gives four times the area.
+- **Using the cap-end area for retraction.** When the rod retracts, the oil pushes on the ring around the rod.
+- **Expecting more flow to give more force.** Flow sets the speed. Pressure sets the force.
+- **Mixing units.** Change gpm to in³/s or L/min to mm³/s before you divide by an area.
+- **Treating the relief setting as the working pressure.** The load sets the pressure. The relief setting is only the upper limit.
+
 ## Key points
 
 - Force is pressure times area: \( F = p A \). The load sets the pressure; the relief valve limits it.
@@ -388,6 +406,65 @@ A loader that slowly drifts down with the lever in neutral can have leakage at a
 - A double-acting cylinder has two areas. It extends with more force and retracts with more speed.
 - Area grows with the square of the diameter. Doubling the bore gives 4 times the force and one quarter of the speed.
 - These are theoretical values. Friction, leakage and pressure losses make a real cylinder slower and weaker.
+
+## Quick quiz
+
+Select an answer. You can try again as often as you like. Nothing is recorded.
+
+<div class="kq" data-ok="1" markdown>
+**1. The pressure stays the same and the bore is larger. What happens to the force?**
+
+- It is larger
+- It is the same
+- It is smaller
+
+Force is pressure multiplied by area, and a larger bore gives a larger area.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**2. The pump flow is the same in both directions. Which stroke of a double-acting cylinder is faster?**
+
+- Extension
+- Retraction
+- Both are the same
+
+Speed is flow divided by area. The rod-end area is smaller, so the rod retracts faster.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**3. A load needs more pressure than the relief setting. What happens?**
+
+- The cylinder moves slowly
+- The cylinder does not move and the relief valve opens
+- The pump gives more flow
+
+The pressure cannot rise above the relief setting, so the force is too small. The pump flow passes through the relief valve.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**4. The engine speed doubles, so the pump flow doubles. What changes at the cylinder?**
+
+- The speed doubles and the largest force is the same
+- The force doubles and the speed is the same
+- Both double
+
+Flow sets speed. The largest force depends on the relief setting and the area, which did not change.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**5. At the same pressure, in which direction does a double-acting cylinder give more force?**
+
+- Extension
+- Retraction
+- Both are the same
+
+In extension the oil pushes on the full piston face. In retraction it pushes only on the ring around the rod.
+{: .why }
+</div>
 
 ## Practice questions
 
@@ -453,6 +530,17 @@ A loader that slowly drifts down with the lever in neutral can have leakage at a
     A student says: "A bigger cylinder is always better, because it gives more force." Give one reason this is not true.
 
     **Answer:** at the same pump flow, a bigger bore moves more slowly. Doubling the bore gives 4 times the force, but one quarter of the speed. A bigger cylinder also costs more and weighs more. Choose the smallest cylinder that gives enough force at the relief setting, with a safety margin.
+
+## Challenge problem
+
+A loader lifts its rated load, but the owner wants it to rise faster. Two changes are proposed: (a) cylinders with a smaller bore, and (b) a pump with more flow. For each change, explain what happens to the speed, to the largest load that the loader can lift, and to the engine power that is needed. State which change you recommend and why.
+
+??? question "What a good answer includes"
+    - (a) A smaller bore gives a smaller area: the speed rises, but the largest force falls in the same proportion. The loader may no longer lift its rated load.
+    - (b) More flow raises the speed and leaves the largest force the same.
+    - More flow at the same pressure needs more engine power, because power is pressure multiplied by flow. The hoses and valves must also suit the higher flow.
+    - A recommendation with a reason, for example: more pump flow, if the engine has the power and the lines are large enough.
+
 
 *[psi]: pounds per square inch
 *[gpm]: gallons per minute

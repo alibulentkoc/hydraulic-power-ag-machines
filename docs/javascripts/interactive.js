@@ -60,6 +60,10 @@ window.HPAM = (function () {
     });
   };
   api.clearPredict = function () { document.querySelectorAll("input[name=pred]").forEach(function (r) { r.checked = false; }); $("predFb").textContent = ""; };
+  // Result tiles: rows of [label, value, class]. Class is "", "ok", "warn" or "bad".
+  api.tiles = function (id, rows) {
+    $(id).innerHTML = rows.map(function (r) { return '<div class="tile ' + (r[2] || "") + '"><span class="lab">' + r[0] + '</span><span class="val">' + r[1] + '</span></div>'; }).join("");
+  };
   // Tell the lesson page how tall this frame is.
   var lastH = 0;
   api.report = function () {

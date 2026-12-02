@@ -111,6 +111,14 @@ Most cylinders on agricultural machines are **welded** cylinders: the cap is wel
 
 Most farm cylinders are mounted with a pin at each end. The pins let the cylinder pivot as the machine moves, so that the force stays along the center line of the rod. A cylinder is made to push and pull along its center line only. A force from the side bends the rod and wears the seals and the head on one side.
 
+### Cushions: a soft stop at the end of the stroke
+
+A piston that reaches the end of its stroke at full speed hits the cap or the head. The moving parts and the load must stop within a very short distance, so the stopping force is very large. The machine shakes, and mounts and welds crack in time.
+
+Some cylinders have a **cushion** at one or both ends. Near the end of the stroke, a plug on the piston closes the main path of the oil that leaves the cylinder. The oil that remains must pass through a small opening. This slows the piston over the last part of the stroke, so the stop is spread over a longer distance and the force is much smaller.
+
+Most simple farm cylinders have no cushions. The operator gives the soft stop: slow down before the end of the stroke, and do not drive a loaded cylinder hard into its stop.
+
 ## Leaks: outside and inside
 
 A cylinder can leak in two ways:
@@ -232,6 +240,14 @@ A cylinder takes oil from the reservoir when it extends. The volume is the pisto
 
 **Care of the rod.** The chrome surface of the rod is the sealing surface. Store implements with the rods retracted when you can. A rod that stays out for a season rusts and pits, and the pits cut the rod seal the first time the rod moves.
 
+## Common mistakes
+
+- **Calling the two ends by the wrong names.** The cap end is the closed end. The rod end is the end where the rod comes out.
+- **Expecting oil pressure to retract a single-acting cylinder.** Only the load or a spring pushes it in.
+- **Looking for oil on the ground to find every leak.** An internal leak past the piston seal leaves no oil outside.
+- **Blaming the cylinder at once when a load sinks.** A leaking control valve gives the same sign. Test first.
+- **Trusting trapped oil to hold a load while you work under it.** Lower the load or fit the mechanical lock.
+
 ## Key points
 
 - A cylinder changes pressure and flow into a force and a movement in a straight line.
@@ -241,6 +257,65 @@ A cylinder takes oil from the reservoir when it extends. The volume is the pisto
 - A telescopic cylinder gives a long stroke from a short closed length. A double-rod cylinder moves the same in both directions.
 - An external leak passes the rod seal. An internal leak passes the piston seal.
 - Trapped oil holds a load. Never work under a load that only a cylinder holds.
+
+## Quick quiz
+
+Select an answer. You can try again as often as you like. Nothing is recorded.
+
+<div class="kq" data-ok="2" markdown>
+**1. Which part keeps oil from passing between the two sides of a cylinder?**
+
+- The wiper
+- The piston seal
+- The rod seal
+
+The piston seal slides on the inside of the barrel and separates the two sides. The rod seal keeps oil from leaving the cylinder around the rod.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**2. A cylinder has one hose and a vent. What retracts it?**
+
+- Oil from the pump
+- The weight of the load or a spring
+- A vacuum in the hose
+
+It is a single-acting cylinder. Oil pressure can only extend it.
+{: .why }
+</div>
+
+<div class="kq" data-ok="3" markdown>
+**3. Which cylinder type moves with the same speed and force in both directions?**
+
+- Double-acting
+- Telescopic
+- Double-rod
+
+A double-rod cylinder has a rod on both sides of the piston, so both areas are equal.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**4. In a telescopic cylinder, which stage moves out first?**
+
+- The largest stage
+- The smallest stage
+- All stages together
+
+The largest stage has the largest area, so it moves at the lowest pressure.
+{: .why }
+</div>
+
+<div class="kq" data-ok="3" markdown>
+**5. You must work under a raised implement. What is the safe support?**
+
+- The oil trapped in the cylinder
+- The control lever in Hold
+- The mechanical lock or stand from the manufacturer
+
+Trapped oil can escape through a failed hose, a loose fitting or a leaking valve. Only a mechanical support is safe.
+{: .why }
+</div>
 
 ## Practice questions
 
@@ -291,6 +366,18 @@ A cylinder takes oil from the reservoir when it extends. The volume is the pisto
     You must replace a hose on a raised loader. State two things to do before you loosen the fitting.
 
     **Answer:** lower the loader to the ground, or fit the manufacturer's mechanical lock. Then stop the engine and move the levers to release the trapped pressure.
+
+## Challenge problem
+
+A trailer builder must choose a lift cylinder for a tipping box. The space under the box is 30 in (750 mm) long. The box needs a lift of 70 in (1,800 mm). Explain which cylinder type fits and why a normal double-acting cylinder does not. Then state one thing that the tractor must supply and one safety point for the operator.
+
+??? question "What a good answer includes"
+    - A normal cylinder is longer than its stroke when it is closed, so a stroke of 70 in (1,800 mm) cannot fit in 30 in (750 mm).
+    - A telescopic cylinder with three or more stages gives a stroke that is several times its closed length.
+    - It is single-acting: the box comes down by its own weight, and one hose is enough.
+    - The tractor must supply the oil volume of all stages without emptying its reservoir.
+    - Safety: tip only on level ground, and prop the box before you work under it.
+
 
 *[psi]: pounds per square inch
 *[MPa]: megapascals
