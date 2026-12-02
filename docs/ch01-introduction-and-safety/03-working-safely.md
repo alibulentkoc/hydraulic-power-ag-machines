@@ -103,6 +103,14 @@ Good habits prevent most hydraulic injuries.
 - **Keep other people away** from loaders, booms and folding implements when they move. A folding toolbar has many pinch points.
 - **Report and repair leaks.** A small leak is a warning, and it also wastes oil and harms soil and water.
 
+## Common mistakes
+
+- **Using a hand to find a leak.** A pinhole jet can inject oil through the skin. Use cardboard or wood.
+- **Thinking that engine off means no pressure.** Trapped oil and raised loads keep the pressure.
+- **Waiting to see if an injection injury gets worse.** It is an emergency, even when the wound looks small.
+- **Working under a load that only the oil holds.** Lower it or support it first.
+- **Loosening a fitting quickly.** Loosen it slowly, so that any remaining pressure can escape.
+
 ## Key points
 
 - Hydraulic oil is under high pressure. A pinhole leak can inject oil through the skin. Treat a suspected injection as an emergency.
@@ -110,6 +118,65 @@ Good habits prevent most hydraulic injuries.
 - A system can hold pressure and energy with the engine off. A raised load is held only by trapped oil.
 - Before service: lower or support the load, stop the engine, relieve the pressure, let it cool, wear protection, loosen fittings slowly.
 - Follow the manufacturer's procedures and work under supervision.
+
+## Quick quiz
+
+Select an answer. You can try again as often as you like. Nothing is recorded.
+
+<div class="kq" data-ok="3" markdown>
+**1. What do you use to find a small leak?**
+
+- A bare hand
+- A gloved hand
+- A piece of cardboard or wood
+
+A fine jet of oil can pass through a glove and through the skin.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**2. A worker thinks that oil was injected into a finger. The wound is small. What is correct?**
+
+- Clean it and watch it
+- Get emergency medical treatment at once
+- Wait until the next day
+
+Injected oil destroys tissue quickly. Treatment within hours is needed.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**3. The engine is off and the loader is raised. Is there pressure in the system?**
+
+- No
+- Yes, in the oil that holds the load
+- Only in the reservoir
+
+The weight of the load keeps the trapped oil under pressure.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**4. What comes first before service on a raised implement?**
+
+- Loosen the fitting
+- Lower or support the load
+- Start the engine
+
+Remove the stored energy first. Then stop the engine and relieve the pressure.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**5. Why do you loosen a fitting slowly?**
+
+- To save the thread
+- So that any remaining pressure can escape gradually
+- To keep the oil warm
+
+Some pressure can remain even after the levers were moved.
+{: .why }
+</div>
 
 ## Practice questions
 
@@ -132,6 +199,19 @@ Good habits prevent most hydraulic injuries.
     A coupler on an implement hose will not push into the tractor's rear coupler. Why does this happen, and what is the safe response?
 
     **Answer:** oil is trapped under pressure in the hose or in the tractor coupler. Heat from the sun can raise the pressure in a disconnected hose. Relieve the pressure with the procedure in the manual, for example by moving the tractor lever with the engine off. Do not hit the coupler or loosen fittings under pressure.
+
+## Challenge problem
+
+Write a safe procedure for the worker in the practical question, who must find the leak and replace the hose near the bucket. Give the steps in order and one reason for each step.
+
+??? question "What a good answer includes"
+    - Lower the loader to the ground, or fit its mechanical support: this removes the stored energy.
+    - Stop the engine and move the levers to relieve trapped pressure.
+    - Let the oil cool: hot oil burns.
+    - Wear eye protection and gloves, and find the leak with cardboard, never with a hand.
+    - Loosen the fitting slowly, replace the hose with one that matches, and check for leaks from a distance after starting.
+    - Follow the manufacturer's procedure, and get medical help at once if oil may have entered the skin.
+
 
 *[psi]: pounds per square inch
 *[DCV]: directional control valve

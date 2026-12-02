@@ -230,6 +230,14 @@ A cylinder holds an implement in the raised position.
 !!! warning "Safety: pressure does not need a running engine"
     Trapped oil under a load is at full pressure with the engine off. Before you loosen any fitting, lower the load, stop the engine and move the control levers to release the pressure. Follow the procedure in the operator's manual.
 
+## Common mistakes
+
+- **Using the diameter where the area is needed.** Calculate the area first.
+- **Mixing unit systems.** Use lb with in² and psi, or N with mm² and MPa.
+- **Thinking that a small hose limits the force.** The hose carries pressure. The piston area makes the force.
+- **Thinking that pressure pushes only in the direction of flow.** It pushes on every surface, at a right angle.
+- **Forgetting trapped pressure.** Oil under a load stays under pressure with the engine off.
+
 ## Key points
 
 - Pressure is force divided by area: \( p = F / A \). Force is pressure multiplied by area: \( F = p \times A \).
@@ -239,6 +247,65 @@ A cylinder holds an implement in the raised position.
 - A hose carries pressure. The piston area changes that pressure into force.
 - Oil is used because liquids compress very little.
 - Trapped oil under a load stays under pressure with the engine off.
+
+## Quick quiz
+
+Select an answer. You can try again as often as you like. Nothing is recorded.
+
+<div class="kq" data-ok="3" markdown>
+**1. The same force acts on half the area. What happens to the pressure?**
+
+- It is one half
+- It is the same
+- It doubles
+
+Pressure is force divided by area.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**2. A force in pounds is divided by an area in square inches. What is the unit of the result?**
+
+- psi
+- MPa
+- gpm
+
+One psi is one pound on one square inch.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**3. What does Pascal's law say about confined oil at rest?**
+
+- The pressure is highest near the pump
+- The pressure is the same everywhere
+- The pressure acts only downward
+
+The pressure is the same at every point and pushes at a right angle on every surface.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**4. About how many psi is 1 bar?**
+
+- 1.45
+- 14.5
+- 145
+
+One bar is 0.1 MPa, about 14.5 psi.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**5. A thin hose carries oil to a large cylinder. What gives the cylinder its large force?**
+
+- The size of the hose
+- The area of the piston
+- The length of the hose
+
+Force is pressure multiplied by the piston area.
+{: .why }
+</div>
 
 ## Practice questions
 
@@ -289,6 +356,16 @@ A cylinder holds an implement in the raised position.
     A raised header rests on its lift cylinders with the engine off. Why is it dangerous to loosen a hose fitting on one of those cylinders?
 
     **Answer:** the weight of the header keeps the oil in the cylinders and hoses under pressure. Oil can escape at high pressure and injure you, and the header can fall. Lower the header onto its stops and release the pressure first.
+
+## Challenge problem
+
+A cylinder must lift 9,000 lb (40 kN). The pressure must not be above 2,500 psi (17.5 MPa). Find the smallest piston area and the smallest piston diameter. Then choose a standard bore from 2, 2.5 and 3 in (50, 63 and 80 mm). Explain in one sentence why the hose size is not part of this calculation.
+
+??? question "What a good answer includes"
+    - US customary: A = F / p = 9,000 / 2,500 = 3.6 in². The diameter is 2.14 in, so choose the bore of 2.5 in.
+    - SI: A = 40,000 N / 17.5 N/mm² = 2,286 mm². The diameter is 54 mm, so choose the bore of 63 mm.
+    - The hose only carries the pressure. The force comes from the pressure on the piston area. The hose size matters for the speed of the oil, not for the force.
+
 
 *[psi]: pounds per square inch
 *[MPa]: megapascals

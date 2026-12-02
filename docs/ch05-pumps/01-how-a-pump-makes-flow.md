@@ -229,6 +229,14 @@ A tractor has a fixed displacement pump that turns at the speed of the engine.
 
 **Two pump families on one sprayer.** The pump that moves the spray liquid on most sprayers is a centrifugal pump. On many machines a hydraulic motor turns it. The tractor's positive displacement pump supplies the motor, and the centrifugal pump supplies the nozzles.
 
+## Common mistakes
+
+- **Saying that the pump sucks the oil in.** The pump makes space. Air pressure pushes the oil in.
+- **Mixing up displacement and flow.** Displacement is the volume in one turn. Flow is the volume in one minute.
+- **Expecting the flow to fall much when the pressure rises.** A positive displacement pump gives almost the same flow.
+- **Running a pump against a closed line with no relief valve.** The pressure rises until a part fails.
+- **Using the engine speed when the pump turns at another speed.** Use the speed of the pump shaft.
+
 ## Key points
 
 - A hydraulic pump moves oil in closed chambers: the chamber grows at the inlet, closes, and shrinks at the outlet.
@@ -237,6 +245,65 @@ A tractor has a fixed displacement pump that turns at the speed of the engine.
 - Theoretical flow: \( Q = V_d \times N \).
 - A fixed displacement pump changes its flow only with speed. A variable displacement pump can change its flow at the same speed.
 - Pressure changes the flow of a positive displacement pump very little, so the pump needs a relief valve.
+
+## Quick quiz
+
+Select an answer. You can try again as often as you like. Nothing is recorded.
+
+<div class="kq" data-ok="1" markdown>
+**1. What is the displacement of a pump?**
+
+- The volume that it moves in one turn of the shaft
+- The volume that it moves in one minute
+- Its largest pressure
+
+Displacement belongs to the pump. Flow also depends on the speed.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**2. The shaft speed of a fixed displacement pump doubles. What happens to the flow?**
+
+- It stays the same
+- It doubles
+- It is four times larger
+
+Flow is displacement multiplied by speed.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**3. What pushes the oil into the pump inlet?**
+
+- The pump pulls it in
+- Air pressure on the oil in the reservoir
+- The relief valve
+
+The growing chamber lowers the pressure, and air pressure pushes the oil in.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**4. A positive displacement pump runs against a closed line with no relief valve. What happens?**
+
+- The flow stops and nothing else happens
+- The pressure rises until a part fails
+- The pump turns backward
+
+Each chamber of oil must leave the pump, and the oil compresses very little.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**5. What can a variable displacement pump do that a fixed pump cannot?**
+
+- Change its flow at the same shaft speed
+- Work with no oil
+- Turn with no engine
+
+Its mechanism changes the size of the chambers while it runs.
+{: .why }
+</div>
 
 ## Practice questions
 
@@ -301,6 +368,17 @@ A tractor has a fixed displacement pump that turns at the speed of the engine.
     Explain the answer to the practical question at the start of this lesson in two or three sentences.
 
     **Answer:** the number is the displacement: the volume of oil that the pump moves in one turn of its shaft. The flow is the displacement multiplied by the shaft speed, so it depends on the machine. At 2,200 rpm this pump gives a theoretical flow of 14.3 gpm (55 L/min).
+
+## Challenge problem
+
+An implement needs 15 gpm (57 L/min) from a pump on the PTO shaft. The PTO turns at 540 rpm. Find the displacement that the pump needs. Then find the displacement if a gearbox turns the pump three times as fast as the PTO. State one advantage of the gearbox.
+
+??? question "What a good answer includes"
+    - US customary: 15 x 231 / 540 = 6.4 in³/rev at PTO speed. At 1,620 rpm: 15 x 231 / 1,620 = 2.1 in³/rev.
+    - SI: 57,000 / 540 = 106 cm³/rev at PTO speed. At 1,620 rpm: 57,000 / 1,620 = 35 cm³/rev.
+    - With the gearbox, a much smaller and cheaper pump gives the same flow.
+    - These are theoretical values. A real pump needs a little more displacement, because of internal leakage.
+
 
 *[psi]: pounds per square inch
 *[kPa]: kilopascals

@@ -268,6 +268,14 @@ The table beside the drawing states the same results as text.
 
 **The same idea in other places.** Hydraulic brakes use a small master cylinder at the pedal and larger cylinders at the brakes. A hand pump on a shop press or on a cab tilt system works like a bottle jack. On an engine-driven system, the engine and the pump do the work of the hand and the plunger: a small flow at high pressure goes into a large cylinder and gives a large force.
 
+## Common mistakes
+
+- **Thinking that the force is gained for nothing.** The load moves a shorter distance by the same ratio.
+- **Using the ratio of the diameters.** Use the ratio of the areas.
+- **Leaving out the handle.** The lever multiplies the hand force before the pistons do.
+- **Using a jack as a stand.** Trapped oil holds the load. Put stands under it.
+- **Forgetting what the check valves do.** They let the plunger refill and keep the load from sinking.
+
 ## Key points
 
 - Two pistons joined by oil have the same pressure. The larger piston gives the larger force: \( F_2 = F_1 \times A_2 / A_1 \).
@@ -277,6 +285,65 @@ The table beside the drawing states the same results as text.
 - A bottle jack adds a lever, two check valves, a reservoir and a release valve to the two pistons.
 - The check valves let the plunger refill and keep the load from sinking between strokes.
 - Trapped oil holds the load. Use stands or blocks under any load before you work under it.
+
+## Quick quiz
+
+Select an answer. You can try again as often as you like. Nothing is recorded.
+
+<div class="kq" data-ok="1" markdown>
+**1. The large piston has 10 times the area of the small piston. How do the forces compare?**
+
+- The large piston gives 10 times the force
+- The forces are equal
+- The large piston gives one tenth of the force
+
+The pressure is the same on both pistons, and force is pressure multiplied by area.
+{: .why }
+</div>
+
+<div class="kq" data-ok="3" markdown>
+**2. In the same jack, the small piston moves 1 in (25 mm). How far does the large piston move?**
+
+- 10 times as far
+- The same distance
+- One tenth as far
+
+The oil volume is the same, so the larger area moves a shorter distance.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**3. What keeps the load from sinking between strokes of the handle?**
+
+- The release valve
+- A check valve
+- The lever
+
+The check valve to the ram closes when the plunger is lifted.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**4. The handle is made longer. What happens to the hand force for the same load?**
+
+- It is smaller
+- It is the same
+- It is larger
+
+A longer handle gives a larger lever ratio.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**5. What must you do before you work under a load on a jack?**
+
+- Pump the handle once more
+- Put stands or blocks under the load
+- Open the release valve
+
+Only a mechanical support is safe.
+{: .why }
+</div>
 
 ## Practice questions
 
@@ -346,6 +413,17 @@ The table beside the drawing states the same results as text.
     A classmate says that a jack "makes energy," because 44 lb in gives 4,000 lb out. Explain the mistake.
 
     **Answer:** force is not energy. Energy, or work, is force multiplied by distance. The hand moves 90 times as far as the load, so the work in equals the work out. With friction, the work out is a little less.
+
+## Challenge problem
+
+Design a bottle jack. It must lift 6,000 lb (27 kN) with a hand force of not more than 40 lb (180 N). The lever ratio of the handle is 10, and the plunger has a diameter of 0.5 in (12 mm). Find the pressure in the oil and the smallest ram diameter. Then state what the user gives up when the ram is made larger.
+
+??? question "What a good answer includes"
+    - The plunger force is the hand force multiplied by the lever ratio: 400 lb (1,800 N).
+    - US customary: the plunger area is 0.196 in², so the pressure is about 2,040 psi. The ram area is 6,000 / 2,040 = 2.95 in², a diameter of about 1.94 in. Choose 2 in.
+    - SI: the plunger area is 113 mm², so the pressure is about 15.9 MPa. The ram area is 27,000 / 15.9 = 1,700 mm², a diameter of about 46.5 mm. Choose 50 mm.
+    - A larger ram rises less with each stroke, so the user needs more strokes for the same lift.
+
 
 *[psi]: pounds per square inch
 *[MPa]: megapascals

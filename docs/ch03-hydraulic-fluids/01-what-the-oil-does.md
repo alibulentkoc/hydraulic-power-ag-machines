@@ -178,6 +178,14 @@ A large bulk modulus means a stiff fluid. For hydraulic oil, \( \beta \) is abou
 
 **Handle oil with care.** Used oil must be collected and recycled, not poured on the ground. Wear gloves: long contact with oil harms the skin.
 
+## Common mistakes
+
+- **Saying "oil is oil".** Fluid types differ in viscosity and additives. Use the one that the manual names.
+- **Mixing fluid types.** Additives of different fluids can work against each other.
+- **Ignoring how the oil looks.** Milky, foamy or dark oil is a sign of a problem.
+- **Topping up with any oil on the shelf.** The wrong oil can damage wet brakes, clutches and pumps.
+- **Thinking that oil cannot be compressed at all.** It compresses about 1% at working pressure, and air in it compresses far more.
+
 ## Key points
 
 - Hydraulic oil carries power, lubricates, seals, carries heat away, carries dirt to the filter and protects from rust.
@@ -187,6 +195,65 @@ A large bulk modulus means a stiff fluid. For hydraulic oil, \( \beta \) is abou
 - Use the fluid that the operator's manual names, and do not mix types.
 - Oil compresses about 1% at working pressure. Air in the oil compresses far more.
 - Milky oil shows water. Foamy oil shows air. Dark oil with a burnt smell shows heat or age. Particles show dirt or wear.
+
+## Quick quiz
+
+Select an answer. You can try again as often as you like. Nothing is recorded.
+
+<div class="kq" data-ok="3" markdown>
+**1. Which of these is not a function of the oil?**
+
+- To carry power
+- To lubricate
+- To make the flow
+
+The pump makes the flow. The oil carries power, lubricates, seals, cools, carries dirt to the filter and protects from rust.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**2. The oil on the dipstick looks milky. What does this show?**
+
+- Water in the oil
+- Air in the oil
+- Normal oil
+
+Water mixed into oil makes it milky.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**3. The oil in the reservoir is foamy. What does this show?**
+
+- Water in the oil
+- Air in the oil
+- Worn additives
+
+Foam is air that is mixed into the oil.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**4. Which fluid do you put into a hydraulic system?**
+
+- The cheapest hydraulic oil
+- The fluid that the operator's manual names
+- Engine oil of the same thickness
+
+The manufacturer chose the fluid for the pumps, the seals and, on many tractors, the wet brakes and the transmission.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**5. What lubricates a hydraulic pump?**
+
+- A separate grease supply
+- The hydraulic oil itself
+- Nothing. It runs dry
+
+The oil is the only lubricant of the pumps, valves and motors.
+{: .why }
+</div>
 
 ## Practice questions
 
@@ -227,6 +294,17 @@ A large bulk modulus means a stiff fluid. For hydraulic oil, \( \beta \) is abou
     Explain to the neighbor in the practical question why "oil is oil" is wrong. Use two functions of the oil in your answer.
 
     **Answer (example):** the oil is the only lubricant of the pump, so it needs the correct anti-wear additives and thickness. On a tractor the same oil runs the wet brakes, so it must give the correct friction. An oil that is good at one function can be poor at another.
+
+## Challenge problem
+
+After a winter of storage outside, the oil on the dipstick of a tractor looks milky. Explain the most likely cause, name two functions of the oil that are harmed, and state what the owner should do before the tractor works again.
+
+??? question "What a good answer includes"
+    - Water entered the oil: condensation in a reservoir that warms and cools, or rain through a bad cap, breather or seal.
+    - Functions harmed: lubrication and protection from rust. The additives are also damaged.
+    - Do not work the machine with this oil. Find and repair the place where the water entered.
+    - Drain and replace the oil and the filters as the manual states. A badly contaminated system may need a second change.
+
 
 *[psi]: pounds per square inch
 *[MPa]: megapascals

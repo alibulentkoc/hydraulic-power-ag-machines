@@ -247,6 +247,14 @@ The 3/8 in (10 mm) hose is not a good replacement, although its pressure rating 
 
 **Return lines of hydraulic motors.** Some motors need a return line with very low pressure, or a separate small line for leakage oil, called a case drain. A return line that is too small can damage the shaft seal of the motor. Chapter 7 covers this.
 
+## Common mistakes
+
+- **Choosing a hose by its pressure rating only.** The size must also suit the flow.
+- **Using a smaller hose because it is rated higher.** The oil speed, the pressure loss and the heat all rise.
+- **Using the pressure-line size for the pump inlet.** The inlet line needs the lowest speed and the largest size.
+- **Rounding down to the smaller standard size.** Choose the next larger size.
+- **Treating the burst pressure as a working pressure.** It is a safety margin.
+
 ## Key points
 
 - The pump sets the flow. The size of the line sets the oil speed.
@@ -255,6 +263,65 @@ The 3/8 in (10 mm) hose is not a good replacement, although its pressure rating 
 - To size a line: \( A = Q / v \), then \( d = \sqrt{4A / \pi} \), then the next larger standard size. A nomogram gives the same answer with a straight line.
 - The working pressure of the hose must be at least the highest pressure in the line. The burst pressure is a safety margin, not a usable pressure.
 - Check the pressure rating of the size that you choose, and of the fittings and couplers.
+
+## Quick quiz
+
+Select an answer. You can try again as often as you like. Nothing is recorded.
+
+<div class="kq" data-ok="1" markdown>
+**1. What sets the speed of the oil in a line?**
+
+- The flow and the size of the line
+- The pressure
+- The length of the line
+
+Speed is flow divided by the inside area.
+{: .why }
+</div>
+
+<div class="kq" data-ok="3" markdown>
+**2. Which speed guideline does this book use for pressure lines?**
+
+- 4 ft/s (1.2 m/s)
+- 10 ft/s (3 m/s)
+- 20 ft/s (6 m/s)
+
+Pressure lines 20 ft/s, return lines 10 ft/s, pump inlet lines 4 ft/s.
+{: .why }
+</div>
+
+<div class="kq" data-ok="3" markdown>
+**3. Which line of a system needs the largest diameter for the same flow?**
+
+- The pressure line
+- The return line
+- The pump inlet line
+
+The inlet line has the lowest speed limit, because only air pressure pushes the oil into the pump.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**4. The calculation gives a diameter between two standard sizes. Which do you choose?**
+
+- The smaller size
+- The larger size
+- Either one
+
+The larger size keeps the speed below the guideline.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**5. What is the burst pressure of a hose?**
+
+- The pressure at which it can work all day
+- A safety margin above the working pressure
+- The relief setting
+
+Use the working pressure to choose a hose. Never use the burst pressure.
+{: .why }
+</div>
 
 ## Practice questions
 
@@ -316,6 +383,17 @@ The 3/8 in (10 mm) hose is not a good replacement, although its pressure rating 
     A student says, "A hose with a higher pressure rating is always a better replacement." Give one reason why this can be wrong.
 
     **Answer:** the pressure rating says nothing about the inside diameter. A stronger hose with a smaller inside diameter raises the oil speed and the pressure loss. A hose with more wire layers is also stiffer and has a larger smallest bend radius, so it can be hard to route correctly.
+
+## Challenge problem
+
+A pump gives 22 gpm (80 L/min). Size the pressure line, the return line and the pump inlet line with the speed guidelines of this lesson. Choose from the standard sizes 1/2, 5/8, 3/4, 1, 1-1/4 and 1-1/2 in (12.5, 16, 19, 25, 31.5 and 38 mm).
+
+??? question "What a good answer includes"
+    - Use A = Q / v, then d = the square root of 4A / pi, then the next larger standard size.
+    - US customary: the flow is 84.7 in³/s. Pressure line: 0.353 in², 0.67 in, choose 3/4 in. Return line: 0.706 in², 0.95 in, choose 1 in. Inlet line: 1.76 in², 1.50 in, choose 1-1/2 in.
+    - SI: the flow is 1,333,000 mm³/s. Pressure line: 222 mm², 16.8 mm, choose 19 mm. Return line: 444 mm², 23.8 mm, choose 25 mm. Inlet line: 1,111 mm², 37.6 mm, choose 38 mm.
+    - A check that each hose and its fittings are rated for the pressure in that line.
+
 
 *[psi]: pounds per square inch
 *[MPa]: megapascals

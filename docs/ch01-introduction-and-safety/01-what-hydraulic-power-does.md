@@ -102,6 +102,14 @@ Look at a tractor with a front-end loader and find the path of power.
 
 When the system works normally, the load moves smoothly when the lever moves and stops when the lever returns to the center. Signs of a problem include a load that slowly sinks, jerky motion, oil on the hoses or the ground, and unusual noise from the pump. Later chapters explain the causes.
 
+## Common mistakes
+
+- **Thinking that the lever carries the force.** The lever only moves a valve. The oil carries the force.
+- **Thinking that the hydraulic system makes power.** The engine supplies the power. The hydraulic system carries it.
+- **Mixing up cylinders and motors.** A cylinder moves in a straight line. A motor turns.
+- **Forgetting the losses.** Part of the power always becomes heat in the oil.
+- **Treating oil under pressure as harmless.** It can injure. Lesson 1.3 covers the hazards.
+
 ## Key points
 
 - A hydraulic system carries power with oil under pressure. The engine supplies the power.
@@ -109,6 +117,65 @@ When the system works normally, the load moves smoothly when the lever moves and
 - Cylinders give straight-line motion. Hydraulic motors give turning motion.
 - Hydraulics give large forces, flexible routing, easy control and overload protection.
 - The costs are power lost as heat, the need for clean oil, and hazards from oil under pressure.
+
+## Quick quiz
+
+Select an answer. You can try again as often as you like. Nothing is recorded.
+
+<div class="kq" data-ok="2" markdown>
+**1. Where does the power of a hydraulic system come from?**
+
+- The oil
+- The engine
+- The control valve
+
+The engine turns the pump. The oil only carries the power to the actuator.
+{: .why }
+</div>
+
+<div class="kq" data-ok="3" markdown>
+**2. Which actuator gives motion in a straight line?**
+
+- A hydraulic motor
+- A pump
+- A cylinder
+
+A cylinder pushes or pulls in a straight line. A motor gives turning motion.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**3. Which order is the path of power?**
+
+- Engine, pump, lines, control valve, actuator, load
+- Pump, engine, actuator, control valve, load
+- Engine, control valve, pump, load, actuator
+
+The engine turns the pump, the lines carry the oil, the valve directs it, and the actuator moves the load.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**4. Which is an advantage of hydraulic power?**
+
+- No power is lost
+- A large force from small parts that are easy to route
+- The oil never needs care
+
+Hoses can go around corners, and a small cylinder can give a large force. Some power is always lost as heat, and the oil must be kept clean.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**5. What does the operator's lever do?**
+
+- It pushes the load through a rod
+- It moves a valve that directs the oil
+- It changes the engine speed
+
+The lever needs little force because it only moves a valve.
+{: .why }
+</div>
 
 ## Practice questions
 
@@ -135,3 +202,14 @@ When the system works normally, the load moves smoothly when the lever moves and
     The oil in a hydraulic system gets warm during work. Where does this heat come from?
 
     **Answer:** from power lost to friction in the pump, lines, valves and actuators. This lost power does not reach the load.
+
+## Challenge problem
+
+Choose one machine that you know, for example a front-end loader, a round baler or a dump trailer. Name one hydraulic motion on it. Then describe the path of power for that motion, from the engine to the load, and name each part on the way. Give one reason why the builder used hydraulics for this motion and one cost of that choice.
+
+??? question "What a good answer includes"
+    - A clear motion, for example "the loader arms rise".
+    - The path in order: engine, pump, lines, control valve, actuator (cylinder or motor), load.
+    - A reason that fits the machine: a large force in a small space, power around a pivot or a corner, easy control, or overload protection.
+    - A cost: power lost as heat, the need for clean oil, leaks, or the hazards of oil under pressure.
+

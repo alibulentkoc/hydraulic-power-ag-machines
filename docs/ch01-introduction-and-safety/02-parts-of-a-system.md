@@ -189,6 +189,14 @@ You can hear a relief valve. When an operator holds the three-point hitch or loa
 
 A cylinder that slowly sinks in Hold points to oil that is leaking past a seal in the cylinder or past the DCV. Chapter 10 shows the valves that hold a load securely.
 
+## Common mistakes
+
+- **Saying that the pump makes pressure.** The pump makes flow. The load sets the pressure.
+- **Thinking that the pump holds a raised load.** Trapped oil behind the valve holds it.
+- **Raising the relief setting to lift more.** The setting protects the hoses, the pump and the structure.
+- **Holding the lever after the cylinder has stopped.** The relief valve opens and the power becomes heat.
+- **Reading a symbol as a picture of the part.** A symbol shows what a part does, not what it looks like.
+
 ## Key points
 
 - The seven basic parts are the reservoir, pump, relief valve, directional control valve, actuator, lines and filter.
@@ -198,6 +206,65 @@ A cylinder that slowly sinks in Hold points to oil that is leaking past a seal i
 - When the relief valve is open, the pump's power turns into heat.
 - Circuit diagrams use ISO 1219-1 symbols. A symbol shows what a part does. A valve has one box for each position.
 - Do not change a relief valve setting to get more force.
+
+## Quick quiz
+
+Select an answer. You can try again as often as you like. Nothing is recorded.
+
+<div class="kq" data-ok="2" markdown>
+**1. What does the pump make?**
+
+- Pressure
+- Flow
+- Force
+
+The pump moves a volume of oil each minute. Pressure appears only when something resists the flow.
+{: .why }
+</div>
+
+<div class="kq" data-ok="3" markdown>
+**2. What sets the pressure in the system?**
+
+- The pump
+- The engine speed
+- The load
+
+The pressure rises until it is high enough to move the load, up to the relief setting.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**3. In the system of this lesson, the lever is in Hold. Where does the pump flow go?**
+
+- Into the cylinder
+- Through the valve to the reservoir at low pressure
+- Through the relief valve
+
+This valve lets the pump flow pass straight to the reservoir in its center position.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**4. When does the relief valve open?**
+
+- When the load is too heavy or the cylinder reaches the end of its stroke
+- Each time the lever is moved
+- When the oil is cold
+
+In both cases the oil has nowhere to go and the pressure rises to the relief setting.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**5. The relief valve is open. What happens to the pump's power?**
+
+- It lifts the load faster
+- It becomes heat in the oil
+- It returns to the engine
+
+Oil that passes the relief valve does no work, so all its power becomes heat.
+{: .why }
+</div>
 
 ## Practice questions
 
@@ -252,6 +319,18 @@ A cylinder that slowly sinks in Hold points to oil that is leaking past a seal i
     A neighbor wants more lifting force from an old loader and plans to tighten the relief valve adjusting screw. Give two reasons not to do this.
 
     **Answer:** (1) the hoses, pump and cylinders are rated for the original pressure, and a higher pressure can burst a hose or break a part. (2) The loader frame and the tractor's front axle are designed for the original force. Without a pressure gauge, nobody knows what pressure the new setting gives.
+
+## Challenge problem
+
+An operator reports: "The loader lifts an empty bucket, but it does not lift a full bucket of wet soil. I hear a hiss when I try." Explain what happens in the system, part by part. Then state what should be checked, and explain why turning up the relief valve is the wrong repair.
+
+??? question "What a good answer includes"
+    - The full bucket needs more pressure than the relief setting allows.
+    - The pressure reaches the setting, the relief valve opens, and the pump flow returns to the reservoir. The hiss is the oil in the relief valve.
+    - All the pump's power becomes heat while the lever is held.
+    - Check the load against the rated capacity of the loader. A trained person can check the relief setting with a gauge.
+    - A higher setting can burst a hose or break a part, because the machine was designed for the original pressure.
+
 
 *[psi]: pounds per square inch
 *[MPa]: megapascals

@@ -166,6 +166,14 @@ A vacuum gauge is fitted at the pump inlet. Vacuum gauges often read in inches o
 !!! warning "Safety: look and listen from a safe place"
     Stop the engine and release the pressure before you put your hands near hoses, clamps or the reservoir. Do not feel for leaks with your hand (Lesson 1.3). Hot oil in a reservoir burns.
 
+## Common mistakes
+
+- **Calling every noisy pump "cavitation".** Aeration and cavitation have different causes and repairs.
+- **Replacing the pump before the cause is found.** The new pump fails in the same way.
+- **Looking for an air leak on the pressure side.** Air enters where the pressure is below air pressure: on the inlet side.
+- **Forgetting the oil level.** A low level lets the pump draw air.
+- **Running a cold machine at high speed.** Thick oil cannot fill the pump in time.
+
 ## Key points
 
 - Air pressure pushes the oil into the pump. The push is about 14.7 psi (101 kPa) at most.
@@ -174,6 +182,65 @@ A vacuum gauge is fitted at the pump inlet. Vacuum gauges often read in inches o
 - In both cases the bubbles collapse in the pump, remove metal and make heat.
 - Foamy oil and spongy actuators point to aeration. A high inlet vacuum with normal-looking oil points to cavitation.
 - Find and correct the cause before you replace a damaged pump.
+
+## Quick quiz
+
+Select an answer. You can try again as often as you like. Nothing is recorded.
+
+<div class="kq" data-ok="2" markdown>
+**1. Air from outside mixes into the oil. What is this called?**
+
+- Cavitation
+- Aeration
+- Compression
+
+Aeration is air that enters from outside.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**2. Bubbles form in the oil because the pressure at the pump inlet is too low. What is this called?**
+
+- Cavitation
+- Aeration
+- Foaming
+
+In cavitation the bubbles come from the oil itself.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**3. The oil in the reservoir is foamy and the cylinders feel spongy. Which is more likely?**
+
+- Cavitation
+- Aeration
+- A worn relief valve
+
+Foam and spongy motion show air that is mixed into the oil.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**4. Which of these can cause cavitation?**
+
+- A blocked inlet strainer
+- A loose fitting on the pressure line
+- A high oil level
+
+A blocked strainer lowers the pressure at the pump inlet.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**5. Where can air enter a hydraulic system?**
+
+- Anywhere on the pressure side
+- On the inlet side of the pump, where the pressure is below air pressure
+- Only through the relief valve
+
+On the pressure side, oil leaks out. On the inlet side, air leaks in.
+{: .why }
+</div>
 
 ## Practice questions
 
@@ -214,6 +281,17 @@ A vacuum gauge is fitted at the pump inlet. Vacuum gauges often read in inches o
     Explain the difference between aeration and cavitation in two sentences.
 
     **Answer (example):** in aeration, air from outside gets into the oil through a low oil level or an opening on the inlet side. In cavitation, no outside air enters: the pressure at the pump inlet is so low that bubbles form from the oil itself.
+
+## Challenge problem
+
+A pump is noisy for the first ten minutes on cold mornings and quiet for the rest of the day. The oil in the reservoir looks clear, with no foam. A vacuum gauge at the pump inlet reads high when the oil is cold and normal when it is warm. State the problem, explain the evidence, and give three actions.
+
+??? question "What a good answer includes"
+    - The problem is cavitation, not aeration.
+    - Evidence: clear oil with no foam, a high inlet vacuum, and noise only when the oil is cold and thick.
+    - Actions: warm up at a low engine speed before working; check and clean the inlet strainer and the inlet line; check that the oil grade suits the temperature.
+    - If the noise continues with warm oil, look for other inlet restrictions before the pump is damaged.
+
 
 *[psi]: pounds per square inch
 *[kPa]: kilopascals

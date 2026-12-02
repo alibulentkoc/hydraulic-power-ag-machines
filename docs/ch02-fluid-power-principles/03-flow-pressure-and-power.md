@@ -258,6 +258,14 @@ A pump supplies an implement through a hose.
 
 **Heat.** Every part of the hydraulic power that does not reach the load becomes heat in the oil. An open relief valve, a hose that is too small and a partly closed valve all make heat. Hot oil gets thin, protects the pump less and shortens the life of seals and hoses. Chapter 11 covers temperature control.
 
+## Common mistakes
+
+- **Expecting more pressure to give more speed.** Flow sets the speed. Pressure sets the force.
+- **Using gpm or L/min directly with an area.** Change the flow to in³/s or mm³/s first.
+- **Saying that half the hose diameter gives twice the speed.** It gives four times the speed, because the area is one quarter.
+- **Thinking that a pump at no load uses its full power.** With almost no pressure there is almost no power.
+- **Holding a lever against the relief valve.** All the power becomes heat.
+
 ## Key points
 
 - Flow is the volume of oil in each unit of time. It comes from the pump.
@@ -266,6 +274,65 @@ A pump supplies an implement through a hose.
 - Hydraulic power is pressure multiplied by flow: \( P = p \times Q \). Use consistent units, then change to hp or kW.
 - The engine must supply the hydraulic power divided by the pump efficiency.
 - Power that does not reach the load becomes heat. An open relief valve changes all of its power into heat.
+
+## Quick quiz
+
+Select an answer. You can try again as often as you like. Nothing is recorded.
+
+<div class="kq" data-ok="2" markdown>
+**1. What sets the speed of an actuator?**
+
+- The pressure
+- The flow
+- The relief setting
+
+Speed is flow divided by area.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**2. How do you calculate hydraulic power?**
+
+- Pressure multiplied by flow
+- Pressure divided by flow
+- Flow divided by area
+
+P = p x Q, in consistent units.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**3. A hose is replaced by one with half the inside diameter. The flow is the same. What happens to the oil speed?**
+
+- Twice as fast
+- Four times as fast
+- The same
+
+Half the diameter gives one quarter of the area.
+{: .why }
+</div>
+
+<div class="kq" data-ok="3" markdown>
+**4. A pump sends its full flow to the reservoir at almost zero pressure. How much hydraulic power does it give?**
+
+- Its full power
+- Half of its power
+- Almost none
+
+Power is pressure multiplied by flow, and the pressure is almost zero.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**5. All the pump flow passes through the open relief valve. Where does the power go?**
+
+- To the load
+- It becomes heat
+- It is stored in the oil
+
+The oil falls from high pressure to low pressure and does no work.
+{: .why }
+</div>
 
 ## Practice questions
 
@@ -322,6 +389,17 @@ A pump supplies an implement through a hose.
     Explain the answer to the practical question at the start of this lesson in two or three sentences.
 
     **Answer:** both tractors have the same relief setting, so their cylinders give the same largest force. The faster tractor has more pump flow, and speed is flow divided by area. It also uses more engine power during the lift, because power is pressure multiplied by flow.
+
+## Challenge problem
+
+A tractor can supply 20 gpm at 2,900 psi (75 L/min at 20 MPa) at its remote couplers. An implement needs 12 gpm at 2,000 psi (45 L/min at 14 MPa). Find the largest hydraulic power of the tractor and the hydraulic power that the implement uses. State if the tractor can run the implement. Then find the engine power that the implement takes, with a pump efficiency of 85%.
+
+??? question "What a good answer includes"
+    - US customary: tractor 20 x 231 / 60 = 77 in³/s, and 2,900 x 77 / 6,600 = 33.8 hp. Implement: 46.2 in³/s, and 2,000 x 46.2 / 6,600 = 14.0 hp. Engine power: 14.0 / 0.85 = 16.5 hp.
+    - SI: tractor 20,000,000 x 75 / 60,000 = 25,000 W = 25 kW. Implement: 14,000,000 x 45 / 60,000 = 10,500 W = 10.5 kW. Engine power: 10.5 / 0.85 = 12.4 kW.
+    - The tractor can run the implement: it has more flow and more pressure than the implement needs.
+    - The flow must be set to the value that the implement needs, or its motors turn too fast.
+
 
 *[psi]: pounds per square inch
 *[MPa]: megapascals

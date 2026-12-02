@@ -276,7 +276,7 @@ File: `docs/ch06-cylinders/interactive/buckling.html`.
 
 ## Items taken from the earlier e-book (2026-12-02)
 
-- Chapter 6 is the first chapter with the new lesson parts: Common mistakes, Quick quiz (clickable, five questions), Challenge problem. The buckling animation has result tiles. Chapters 1 to 5 still need these parts.
+- Chapter 6 is the first chapter with the new lesson parts: Common mistakes, Quick quiz (clickable, five questions), Challenge problem. The buckling animation has result tiles. Chapters 1 to 5 and Chapter 7 received the same parts on the same day, so every lesson now has them.
 - **Friction (Lesson 6.2).** The new section states that a cylinder in good condition gives "about 90 to 95% of its theoretical force". Confirm the value.
 - **Cushions (Lesson 6.1).** A short section without numbers. The earlier e-book has a worked cushion example (stopping force = energy / cushion length) that can be added as a Deeper look if you want it.
 
@@ -296,3 +296,5 @@ Two lessons: 7.1 How a Hydraulic Motor Works, 7.2 Motor Speed, Torque and Power.
 - **Case drain advice.** Lesson 7.1 says to connect the case drain line first. Confirm that this matches the tractors that your students use.
 - **Starting torque.** Lesson 7.2 states that a motor gives less torque from a standstill, with no number.
 - The hydraulic-motors site and the dynamometer simulator named in the placeholder were not available, so the chapter was not matched to them. The class-edition lab page is still a placeholder.
+- **Result tiles on the animations.** The animations of Chapters 2 to 7 that use the shared script now show their key numbers in tiles under the drawing (`data-tiles` on the results table). On a wide screen the table rows that the tiles repeat are hidden from view, but screen readers still read them. Three older pages have no tiles yet, because they do not use the shared script: the basic system (Lesson 1.2), the cylinder explorer and the loader (Lesson 6.2).
+- **Quick quiz and challenge answers.** The quiz questions and the challenge problems for Chapters 1 to 5 were written from the key points of each lesson. Review them for wording and for the level that you want.

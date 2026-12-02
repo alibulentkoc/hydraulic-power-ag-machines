@@ -297,6 +297,14 @@ A technician tests the pump of a tractor with a flow tester.
 
 **Pump size and engine power.** A larger pump gives more flow, but it also needs more torque at the same pressure. A pump that is too large for the engine can slow or stall the engine when a function reaches high pressure.
 
+## Common mistakes
+
+- **Testing a pump with no load.** A worn pump gives almost its full flow at low pressure.
+- **Expecting the speed to change the torque.** Pressure and displacement set the torque. Speed sets the flow.
+- **Using rpm in the power equation.** Change the speed to radians per second first.
+- **Multiplying where you should divide.** The shaft power is the hydraulic power divided by the overall efficiency.
+- **Replacing the pump before testing.** A leak in a cylinder or a valve gives similar signs.
+
 ## Key points
 
 - Oil leaks back through the clearances inside a pump. The actual flow is lower than the theoretical flow.
@@ -306,6 +314,65 @@ A technician tests the pump of a tractor with a flow tester.
 - Shaft power: \( P = T \times \omega \), with \( \omega = N \times 2\pi / 60 \).
 - Overall efficiency: \( \eta_o = \eta_v \times \eta_m \) = hydraulic power out divided by shaft power in.
 - A worn pump looks healthy at low pressure. Test it at working pressure and temperature.
+
+## Quick quiz
+
+Select an answer. You can try again as often as you like. Nothing is recorded.
+
+<div class="kq" data-ok="1" markdown>
+**1. Why is the actual flow of a pump lower than its theoretical flow?**
+
+- Oil leaks back inside the pump
+- The oil is compressed to half its volume
+- The relief valve is always open
+
+A little oil passes through the clearances from the outlet side to the inlet side.
+{: .why }
+</div>
+
+<div class="kq" data-ok="3" markdown>
+**2. Which of these increases the leakage inside a pump?**
+
+- A lower pressure
+- Cold, thick oil
+- Wear
+
+Leakage grows with pressure, with wear and with thin oil.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**3. How do you calculate the volumetric efficiency?**
+
+- Actual flow divided by theoretical flow
+- Theoretical flow divided by actual flow
+- Pressure multiplied by flow
+
+It is the share of the theoretical flow that reaches the outlet.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**4. What sets the torque that turns a pump?**
+
+- The shaft speed
+- The pressure and the displacement
+- The oil level
+
+T = p x V_d / (2 pi). The speed is not in this equation.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**5. A pump has a volumetric efficiency of 90% and a mechanical efficiency of 90%. What is its overall efficiency?**
+
+- 90%
+- 81%
+- 180%
+
+Multiply the two: 0.90 x 0.90 = 0.81.
+{: .why }
+</div>
 
 ## Practice questions
 
@@ -375,6 +442,17 @@ A technician tests the pump of a tractor with a flow tester.
     Explain the answer to the practical question at the start of this lesson in two or three sentences.
 
     **Answer:** the pump is worn, so oil leaks back through its clearances. The leakage is largest when the oil is hot and thin and the pressure is high, which is the case with a full bucket after an hour of work. With cool oil or a light load the leakage is small, and the loader seems normal.
+
+## Challenge problem
+
+A pump has a displacement of 2.0 in³/rev (32 cm³/rev) and turns at 2,200 rpm. A flow test with hot oil gives 18.1 gpm at 300 psi and 15.2 gpm at 2,500 psi (68 L/min at 2 MPa and 57 L/min at 17.5 MPa). The shop repairs a pump when its volumetric efficiency at working pressure is below 85%. Find the volumetric efficiency at each pressure and decide.
+
+??? question "What a good answer includes"
+    - US customary: the theoretical flow is 2.0 x 2,200 / 231 = 19.0 gpm. At 300 psi: 18.1 / 19.0 = 95%. At 2,500 psi: 15.2 / 19.0 = 80%.
+    - SI: the theoretical flow is 32 x 2,200 / 1,000 = 70.4 L/min. At 2 MPa: 68 / 70.4 = 97%. At 17.5 MPa: 57 / 70.4 = 81%.
+    - The pump looks healthy at low pressure but is below 85% at working pressure, so it needs repair.
+    - A note that the test must be at working temperature, and that a cylinder or valve leak should be ruled out.
+
 
 *[psi]: pounds per square inch
 *[MPa]: megapascals

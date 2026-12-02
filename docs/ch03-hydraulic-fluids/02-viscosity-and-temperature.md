@@ -222,6 +222,14 @@ A machine uses ISO VG 46 oil. The pump manufacturer gives these limits: 13 to 80
 
 **Keep to the grade in the manual.** Many manuals give a chart of oil grades against the outdoor temperature. A machine that moves to a colder or hotter region, or that changes from summer work to winter work, can need a different grade.
 
+## Common mistakes
+
+- **Giving a viscosity with no temperature.** Every value needs its temperature.
+- **Thinking that a thicker oil always protects better.** Oil that is too thick does not fill the pump when it is cold.
+- **Mixing up cSt and cP.** Centistokes is kinematic viscosity. Centipoise is dynamic viscosity.
+- **Working hard with cold oil.** Warm up first at a low engine speed.
+- **Ignoring a dirty oil cooler.** Hot oil gets thin, leaks inside the parts and lubricates poorly.
+
 ## Key points
 
 - Viscosity is the resistance of a fluid to flow. Oil grades use kinematic viscosity in centistokes (cSt).
@@ -233,6 +241,65 @@ A machine uses ISO VG 46 oil. The pump manufacturer gives these limits: 13 to 80
 - The ISO VG number is the viscosity in cSt at 40 °C (104 °F). A higher number is a thicker oil.
 - A higher viscosity index means less change with temperature.
 - Use the grade that the manual names for the temperatures where you work. Warm up in cold weather and keep the cooler clean in hot weather.
+
+## Quick quiz
+
+Select an answer. You can try again as often as you like. Nothing is recorded.
+
+<div class="kq" data-ok="1" markdown>
+**1. What does ISO VG 46 mean?**
+
+- A viscosity of 46 cSt at 40 °C (104 °F)
+- A viscosity of 46 cP at any temperature
+- An oil for 46 °C
+
+The ISO viscosity grade is the kinematic viscosity in centistokes at 40 °C.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**2. The oil gets warmer. What happens to its viscosity?**
+
+- It rises
+- It falls
+- It stays the same
+
+Oil gets thinner as it warms, and the change is large.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**3. What happens when the oil is too thick?**
+
+- It leaks inside the pump
+- It does not fill the pump, and the actuators are slow
+- It boils
+
+Thick oil flows slowly into the pump inlet and through the lines.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**4. What happens when the oil is too thin?**
+
+- It leaks inside the components and lubricates poorly
+- It cannot pass the filter
+- It makes the pump cavitate
+
+Thin oil passes through clearances easily and gives a thin lubricating film.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**5. What does a higher viscosity index mean?**
+
+- A thicker oil
+- Less change of viscosity with temperature
+- A higher price only
+
+An oil with a high viscosity index stays closer to its grade from cold to hot.
+{: .why }
+</div>
 
 ## Practice questions
 
@@ -293,6 +360,17 @@ A machine uses ISO VG 46 oil. The pump manufacturer gives these limits: 13 to 80
     Explain why the answer "use a thinner oil" does not solve the cold-start problem of a machine that also does hard work in summer.
 
     **Answer:** a thinner oil is easier to pump when cold, but it is also thinner when hot. In hard summer work it can fall below the lowest viscosity that the pump needs. The correct answer is the grade in the manual for the season, a high viscosity index oil, or a warm-up procedure.
+
+## Challenge problem
+
+The manual of a tractor names ISO VG 46. A neighbor suggests ISO VG 68 "to protect the pump better in summer". Explain what the thicker oil would do on a cold morning and on a hot afternoon. Then give two better ways to protect the pump in hot weather.
+
+??? question "What a good answer includes"
+    - On a cold morning the thicker oil is even thicker: the pump fills poorly, it may cavitate, and the actuators are slow for longer.
+    - On a hot afternoon the thicker oil is a little thicker than VG 46, but the manufacturer chose VG 46 for the clearances and the temperatures of this machine.
+    - Better ways: keep the oil cooler and the reservoir clean, keep the oil level correct, and do not hold levers against the relief valve.
+    - Also acceptable: an oil of the named grade with a high viscosity index, if the manual allows it.
+
 
 *[cSt]: centistokes
 *[cP]: centipoise

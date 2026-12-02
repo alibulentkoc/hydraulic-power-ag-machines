@@ -51,6 +51,8 @@ details.note > summary { cursor: pointer; }
 @media (min-width: 1000px) {
   .stage { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; }
   .standalone .drawing svg { max-height: calc(100vh - 330px); min-height: 220px; }
+  .standalone.has-tiles .drawing svg { max-height: calc(100vh - 425px); min-height: 200px; }
+  .has-tiles .panel tr.in-tile { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .panel caption { font-size: 15px; }
   .panel th, .panel td { display: block; border: 0; padding: 0 2px; }
   .panel th { font-size: 13px; color: var(--mut); }
@@ -60,7 +62,7 @@ details.note > summary { cursor: pointer; }
 }
 /* Result tiles: the key numbers in large type, under the drawing. */
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 8px 0 4px; }
-.tile { border: 1px solid var(--line); border-radius: 4px; background: var(--card); padding: 6px 10px; text-align: center; }
+.tile { border: 1px solid var(--line); border-radius: 4px; background: var(--card); padding: 3px 10px; text-align: center; }
 .tile .lab { display: block; font-size: 13px; color: var(--mut); }
-.tile .val { display: block; font-size: 22px; font-weight: 700; line-height: 1.25; }
+.tile .val { display: block; font-size: 20px; font-weight: 700; line-height: 1.2; }
 .tile.ok .val { color: var(--ok); } .tile.warn .val { color: #b45309; } .tile.bad .val { color: var(--bad); }

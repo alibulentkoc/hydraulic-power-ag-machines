@@ -213,6 +213,14 @@ A variable displacement piston pump supplies one hydraulic motor.
 
 **More than one pump.** Many tractors have two or three pumps on one drive: for example, a piston pump for the remote valves and the hitch, and a small gear pump for steering or for the transmission.
 
+## Common mistakes
+
+- **Drawing the oil through the middle of a gear pump.** It travels around the outside. The meshed teeth seal the middle.
+- **Thinking that a variable pump with no flow is broken.** At zero displacement it turns and gives no flow. This is normal.
+- **Choosing a piston pump for a dirty, low-cost machine.** Piston pumps need clean oil and cost more.
+- **Thinking that a pressure-compensated pump waits at low pressure.** At standby its pressure is high and its flow is almost zero.
+- **Mixing up fixed and variable.** Gear pumps are fixed. Vane and piston pumps can be variable.
+
 ## Key points
 
 - Gear, vane and piston pumps all move oil in chambers. They differ in how they make the chambers.
@@ -222,6 +230,65 @@ A variable displacement piston pump supplies one hydraulic motor.
 - Gear pumps are fixed. Vane and piston pumps can be variable.
 - A pressure-compensated pump lowers its own flow when the system does not use it. This saves power and reduces heat.
 - Gear pumps cost least and tolerate dirt best. Piston pumps reach the highest pressure and efficiency and need the cleanest oil.
+
+## Quick quiz
+
+Select an answer. You can try again as often as you like. Nothing is recorded.
+
+<div class="kq" data-ok="2" markdown>
+**1. Which way does the oil travel through an external gear pump?**
+
+- Between the two gears, through the middle
+- Around the outside of the gears
+- Through the shafts
+
+The spaces between the teeth carry the oil around the outside. The mesh seals the middle.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**2. What sets the displacement of an axial piston pump?**
+
+- The swashplate angle
+- The number of ports
+- The oil temperature
+
+A larger angle gives a longer piston stroke.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**3. Which pump type tolerates oil that is not perfectly clean best?**
+
+- Gear pump
+- Vane pump
+- Piston pump
+
+A gear pump has few parts and larger clearances.
+{: .why }
+</div>
+
+<div class="kq" data-ok="3" markdown>
+**4. The swashplate angle is zero and the shaft turns. What is the flow?**
+
+- Full flow
+- Half flow
+- No flow
+
+The pistons do not move in and out, so no oil is moved.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**5. A pressure-compensated pump runs with no lever moved. What does it give?**
+
+- Full flow at low pressure
+- Almost no flow at high pressure
+- Full flow at high pressure
+
+It holds the pressure at its setting and gives only the flow that covers leakage.
+{: .why }
+</div>
 
 ## Practice questions
 
@@ -262,6 +329,17 @@ A variable displacement piston pump supplies one hydraulic motor.
     Give one advantage and one disadvantage of a piston pump compared with a gear pump.
 
     **Answer:** advantages: higher pressure, higher efficiency, and the displacement can be variable. Disadvantages: higher cost, and it needs cleaner oil.
+
+## Challenge problem
+
+Choose a pump type for each machine and give three reasons for each choice: (a) a wood splitter with a small engine, built at low cost, and (b) a large tractor that supplies several remote valves, a hitch and the steering at the same time.
+
+??? question "What a good answer includes"
+    - (a) A gear pump: low cost, tolerant of oil that is not perfectly clean, simple, and the splitter needs no variable flow.
+    - (b) A variable displacement piston pump with a pressure-compensated or load-sensing control.
+    - Reasons for (b): it makes only the flow that is used, so it wastes less power and makes less heat; it works at high pressure; it can supply several actuators that need different flows.
+    - A note that (b) needs clean oil and good filters.
+
 
 *[psi]: pounds per square inch
 *[MPa]: megapascals

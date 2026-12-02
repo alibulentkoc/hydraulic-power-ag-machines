@@ -282,6 +282,14 @@ Five hoses run between a fixed fitting and a fitting on a part that moves. One i
 !!! warning "Safety: release the pressure first"
     Before you loosen any fitting, lower all loads, stop the engine and release the pressure as the manual describes. A fitting that is loosened under pressure can spray oil or let a load fall.
 
+## Common mistakes
+
+- **Matching only the length and the thread.** The size, the working pressure, the fitting type and the oil must also match.
+- **Fitting a hose with a twist.** Keep the layline straight. Hold the hose end with a second wrench.
+- **Using the tube dash size for a hose.** For hose the dash size is the inside diameter. For tube it is the outside diameter.
+- **Tightening a leaking fitting harder without knowing its type.** A damaged seat or O-ring does not seal with more torque.
+- **Bending a hose sharply at the fitting.** Leave a straight length next to each fitting.
+
 ## Key points
 
 - Hoses are for connections that move. Tubes are for fixed runs on a machine. Pipes are for stationary systems and large low-pressure lines.
@@ -293,6 +301,65 @@ Five hoses run between a fixed fitting and a fitting on a part that moves. One i
 - Fittings seal with tapered threads, a metal seat or an O-ring. Identify the type before you replace or tighten one.
 - Route hoses with slack, without twist, with wide bends and away from edges and heat.
 - Replace a damaged hose. Release the pressure before you loosen a fitting.
+
+## Quick quiz
+
+Select an answer. You can try again as often as you like. Nothing is recorded.
+
+<div class="kq" data-ok="2" markdown>
+**1. What is the inside diameter of a -8 hose?**
+
+- 1/4 in
+- 1/2 in
+- 8 in
+
+The dash size is the diameter in sixteenths of an inch: 8/16 in is 1/2 in.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**2. The layline of a fitted hose winds around the hose. What does this show?**
+
+- The hose is twisted
+- The hose is too long
+- The hose is worn out
+
+The layline is printed straight, so a winding line shows a twist.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**3. Which layer of a hose carries the pressure?**
+
+- The inner tube
+- The reinforcement
+- The cover
+
+The wire or textile reinforcement carries the pressure. The inner tube holds the oil and the cover protects the wire.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**4. Which conductor is used for a connection that moves?**
+
+- Hose
+- Tube
+- Pipe
+
+A hose bends with the machine. Tubes and pipes are for fixed runs.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**5. What does the dash size of a steel tube give?**
+
+- Its inside diameter
+- Its outside diameter
+- Its wall thickness
+
+Tube is sized by its outside diameter.
+{: .why }
+</div>
 
 ## Practice questions
 
@@ -343,6 +410,18 @@ Five hoses run between a fixed fitting and a fitting on a part that moves. One i
     Explain why most hoses fail because of routing and not because of pressure.
 
     **Answer:** a hose of the correct rating has a large margin above the system pressure. A twist, a tight bend, a pull on the fittings or rubbing damages the wire or the cover a little with each movement of the machine, until the weakened hose bursts at normal pressure.
+
+## Challenge problem
+
+A lift hose on a loader must be replaced. Make a checklist for the person who buys and fits the new hose. Include what must match the old hose and how to route and check the new one.
+
+??? question "What a good answer includes"
+    - Match: the inside diameter (dash size), the working pressure or the hose standard, the fitting type and size at both ends, the length, and the oil type.
+    - Read the layline of the old hose. Do not choose by length and thread only.
+    - Route with slack, with wide bends, with a straight length at each fitting, and away from sharp edges and heat.
+    - Fit it with no twist: the layline must run straight. Hold the hose end with a second wrench.
+    - Release the pressure before the work. After the work, check for leaks from a distance and never with a hand.
+
 
 *[psi]: pounds per square inch
 *[MPa]: megapascals

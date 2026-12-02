@@ -62,6 +62,7 @@ window.HPAM = (function () {
   api.clearPredict = function () { document.querySelectorAll("input[name=pred]").forEach(function (r) { r.checked = false; }); $("predFb").textContent = ""; };
   // Result tiles: rows of [label, value, class]. Class is "", "ok", "warn" or "bad".
   api.tiles = function (id, rows) {
+    document.documentElement.classList.add("has-tiles");
     $(id).innerHTML = rows.map(function (r) { return '<div class="tile ' + (r[2] || "") + '"><span class="lab">' + r[0] + '</span><span class="val">' + r[1] + '</span></div>'; }).join("");
   };
   // Tell the lesson page how tall this frame is.
@@ -74,6 +75,30 @@ window.HPAM = (function () {
   window.addEventListener("load", api.report);
   window.addEventListener("resize", function () { api.onResize(); api.report(); });
   document.addEventListener("click", function () { setTimeout(api.report, 50); });
+  // Tiles made from rows of the results table: <tbody id="out" data-tiles="1,3,5"> (row numbers start at 0).
+  // A page that fills its own tiles can name the table rows that the tiles repeat: data-tiles-hide="2,3".
+  // On a wide screen these rows are hidden from view (not from screen readers), so the page stays short.
+  document.addEventListener("DOMContentLoaded", function () {
+    var out = $("out"); if (!out) return;
+    var pick = out.getAttribute("data-tiles"), hide = out.getAttribute("data-tiles-hide") || pick, draw = document.querySelector(".drawing");
+    if (!hide || !draw) return;
+    var idx = pick ? pick.split(",").map(Number) : [], hid = hide.split(",").map(Number);
+    if (pick && !$("tiles")) {
+      var box = document.createElement("div"); box.className = "tiles"; box.id = "tiles"; box.setAttribute("aria-hidden", "true");
+      draw.insertAdjacentElement("afterend", box);
+    }
+    function fill() {
+      var tr = out.querySelectorAll("tr"), rows = [];
+      hid.forEach(function (i) { if (tr[i]) tr[i].classList.add("in-tile"); });
+      if (pick) {
+        idx.forEach(function (i) { if (tr[i]) rows.push([tr[i].children[0].textContent.split(" = ")[0].split(" (")[0], tr[i].children[1].innerHTML]); });
+        api.tiles("tiles", rows);
+      }
+      api.report();
+    }
+    new MutationObserver(fill).observe(out, { childList: true });
+    fill();
+  });
   document.addEventListener("DOMContentLoaded", function () {
     var alone = window.parent === window, box = $("predBox");
     if (alone) document.documentElement.classList.add("standalone");
