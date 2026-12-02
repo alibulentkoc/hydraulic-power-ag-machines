@@ -7,7 +7,10 @@ exclude_docs: |
 nav:
   - Home: index.md
   - "1. Introduction and Safety":
-      - Chapter: ch01-introduction-and-safety/index.md
+      - ch01-introduction-and-safety/index.md
+      - "1.1 What Hydraulic Power Does on a Farm Machine": ch01-introduction-and-safety/01-what-hydraulic-power-does.md
+      - "1.2 The Parts of a Hydraulic System": ch01-introduction-and-safety/02-parts-of-a-system.md
+      - "1.3 Working Safely Around Hydraulics": ch01-introduction-and-safety/03-working-safely.md
       - In the lab: ch01-introduction-and-safety/lab.md
   - "2. Fluid Power Principles and Pascal's Law":
       - Chapter: ch02-fluid-power-principles/index.md

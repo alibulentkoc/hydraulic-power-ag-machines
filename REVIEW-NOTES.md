@@ -19,3 +19,22 @@ File: `docs/ch06-cylinders/interactive/cylinder-explorer.html`. Built and tested
 - **Fonts.** Source Sans 3 loads from Google Fonts. For offline use it can be bundled like MathJax.
 - **Loader example values** are teaching values, not a specific machine.
 - **Chapter 14** is named as the place for linkage geometry; confirm.
+
+# Review notes: Chapter 1 (Lessons 1.1 to 1.3)
+
+## Interaction: a basic hydraulic system (Lesson 1.2)
+
+File: `docs/ch01-introduction-and-safety/interactive/basic-system.html`. Built and tested in a headless browser (Hold, Raise, top of stroke, Lower, bottom of stroke, stall, limits, keyboard, phone width).
+
+1. **Learning purpose:** the pump makes flow and the load sets the pressure; the DCV chooses raise, hold or lower; the relief valve opens when the load is too heavy or the cylinder reaches the end of its stroke.
+2. **What appears:** reservoir, pump, pressure gauge, relief valve (ball and spring), DCV with lever, filter, lines with moving oil, a vertical cylinder and its load. High-pressure oil is red, low-pressure oil is blue, trapped oil is gold. A table states the same results as text.
+3. **Student controls:** lever (Raise, Hold, Lower), load 0 to 15,000 lb, relief setting 1,000 to 3,000 psi, Reset, and a predict-first question.
+4. **Expected behavior:** Hold: gauge near zero, flow returns through the valve, load held by trapped oil. Raise: gauge shows load divided by area (1,222 psi for 6,000 lb), load rises at 3.9 in/s. End of stroke or a load above the limit: gauge at the relief setting, relief valve OPEN.
+5. **Explanation:** p = F / A with a 2.5 in bore; v = Q / A with 5 gpm.
+6. **Assumptions:** fixed pump flow, open-center valve, no friction, leakage or line loss, relief valve opens fully at its setting, near-zero pump pressure while lowering.
+
+## Open issues for the reviewers
+
+- Lesson 1.3 has no figure. A drawing of the cardboard leak check is possible.
+- Lesson 1.3 gives "often between about 2,000 and 3,000 psi" as a typical range for working pressure. Confirm that this range suits the machines the students see.
+- Lesson 1.2 uses p = F / A before Lesson 2.1 explains pressure in full. It is introduced there in one sentence.

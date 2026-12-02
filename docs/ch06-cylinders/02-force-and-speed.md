@@ -21,8 +21,9 @@ After this lesson, you will be able to:
 
 This lesson uses these ideas from earlier lessons:
 
-- **Pressure** is force divided by area, \( p = F / A \), in pounds per square inch (psi). (Chapter 2)
-- **Flow rate** is the volume of oil the pump delivers each minute, in gallons per minute (gpm). The pump makes flow. The load sets the pressure. (Chapter 5)
+- **Pressure** is force divided by area, \( p = F / A \), in pounds per square inch (psi). (Lesson 2.1)
+- **Flow rate** is the volume of oil the pump delivers each minute, in gallons per minute (gpm). The pump makes flow. The load sets the pressure. (Lessons 1.2 and 5.1)
+- **The relief valve** limits the pressure and protects the system. (Lesson 1.2)
 - **Cylinder parts:** barrel, piston, rod, cap end, rod end and stroke. (Lesson 6.1)
 - **Area of a circle:** \( A = \pi D^2 / 4 \), where \( D \) is the diameter.
 
@@ -204,7 +205,7 @@ v_{ret} = \frac{38.5\ \text{in}^3/\text{s}}{3.142\ \text{in}^2} = 12.25\ \text{i
     Q_{out} = Q_{in} \times \frac{A_{cap}}{A_{ring}} = 10\ \text{gpm} \times \frac{4.909}{3.142} = 15.6\ \text{gpm}
     \]
 
-    The return hose and the valve must pass 15.6 gpm, not 10 gpm. Chapter 4 uses this when you size hoses. The opposite happens when the cylinder extends: 10 gpm enters the cap end and only 6.4 gpm leaves the rod end.
+    The return hose and the valve must pass 15.6 gpm, not 10 gpm. Use this larger flow when you check the size of the return line with the method from Lesson 4.2. The opposite happens when the cylinder extends: 10 gpm enters the cap end and only 6.4 gpm leaves the rod end.
 
 ??? question "Check your understanding 3: Will it lift?"
     Use the worked example cylinder. A heavier load needs 13,000 lb of cylinder force. What happens when the operator moves the lever to raise it?
