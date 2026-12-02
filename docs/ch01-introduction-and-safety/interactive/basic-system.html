@@ -42,6 +42,10 @@
   .status.stall { border-left-color: var(--bad); background: #fdf0ef; }
   .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   .note { font-size: 15px; color: var(--mut); margin-top: 12px; }
+  /* Page width and drawing size: readable in a new tab on a wide screen, and on a phone. */
+  body { max-width: 1120px; margin-left: auto; margin-right: auto; }
+  .drawing { overflow-x: auto; }
+  .drawing svg { min-width: 640px; max-width: 980px; margin: 0 auto; }
 </style>
 <style>
   .lever { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -162,10 +166,12 @@
     if (flow) o += '<path d="' + dd + '" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-dasharray="7 7" stroke-dashoffset="' + (-flow * phase).toFixed(1) + '"/>';
     return o;
   }
-  function T(x, y, t, a, extra) { return '<text x="' + x + '" y="' + y + '" font-size="13" text-anchor="' + (a || "start") + '"' + (extra || "") + '>' + t + '</text>'; }
+  var FS = 15;
+  function T(x, y, t, a, extra) { return '<text x="' + x + '" y="' + y + '" font-size="' + FS + '" text-anchor="' + (a || "start") + '"' + (extra || "") + '>' + t + '</text>'; }
   var S = ' stroke="#24292f" stroke-width="1"';
 
   function draw(s) {
+    FS = 15;
     var col = s.pPump > U.hi ? HI : LO, g = "";
     var aCol, bCol, aFlow = 0, bFlow = 0;
     if (s.mode === "hold") { aCol = st.F > 0 ? TR : LO; bCol = LO; }
@@ -199,7 +205,7 @@
     g += '<path d="M238,310 L246,320 M262,310 L254,320" stroke="#24292f" stroke-width="2"/>';
     g += '<circle cx="250" cy="' + by + '" r="6" fill="#57606a"' + S + '/>';
     g += '<path d="M250,' + (by + 6) + ' l-6,4 l12,5 l-12,5 l12,5 l-6,4" stroke="#24292f" stroke-width="1.5" fill="none" transform="translate(0,0) scale(1,' + ((356 - by - 6) / 23).toFixed(2) + ')" transform-origin="250 ' + (by + 6) + '"/>';
-    g += T(280, 330, "Relief valve:") + T(280, 347, s.relief ? "OPEN" : "closed", "start", s.relief ? ' font-weight="700" fill="#b42318"' : "");
+    g += T(282, 330, "Relief valve:") + T(282, 349, s.relief ? "OPEN" : "closed", "start", s.relief ? ' font-weight="700" fill="#b42318"' : "");
     // filter
     g += '<rect x="444" y="366" width="32" height="38" fill="#ffffff"' + S + '/><path d="M448,372 l24,6 l-24,6 l24,6 l-24,6" stroke="#57606a" fill="none"/>' + T(484, 390, "Filter");
     // directional control valve with lever
@@ -223,9 +229,9 @@
     var ly = pY - 150 - 46;
     g += '<rect x="640" y="' + ly.toFixed(1) + '" width="80" height="46" fill="#e8d8b0" stroke="#7a5c12"/>';
     g += T(680, ly + 20, "Load", "middle") + T(680, ly + 37, fmt(st.F) + " " + U.F[4], "middle");
-    g += T(732, 290, "Cylinder");
-    if (s.mode === "hold" && st.F > 0) g += T(732, 330, "Trapped oil:") + T(732, 346, U.fp(s.pLoad));
-    g += T(10, 20, "Red = high-pressure oil. Blue = low-pressure oil. Gold = trapped oil. Moving dashes = flow.", "start", ' fill="#57606a" font-size="12"');
+    g += T(730, 290, "Cylinder");
+    if (s.mode === "hold" && st.F > 0) g += T(730, 330, "Trapped oil:") + T(730, 349, U.fp(s.pLoad));
+    g += T(10, 20, "Red = high-pressure oil. Blue = low-pressure oil. Gold = trapped oil. Moving dashes = flow.", "start", ' fill="#57606a" style="font-size:14px"');
     $("sys").innerHTML = g;
   }
 
@@ -239,6 +245,7 @@
     return o;
   }
   function drawIso(s) {
+    FS = 13;
     var col = s.pPump > U.hi ? HI : LO, g = "", aCol, bCol, aFlow = 0, bFlow = 0;
     if (s.mode === "hold") { aCol = st.F > 0 ? TR : LO; bCol = LO; }
     else if (st.lever === "raise") { aCol = col; bCol = LO; aFlow = s.moving ? 1 : 0; bFlow = s.moving ? -1 : 0; }

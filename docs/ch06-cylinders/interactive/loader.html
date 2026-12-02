@@ -42,6 +42,10 @@
   .status.stall { border-left-color: var(--bad); background: #fdf0ef; }
   .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   .note { font-size: 15px; color: var(--mut); margin-top: 12px; }
+  /* Page width and drawing size: readable in a new tab on a wide screen, and on a phone. */
+  body { max-width: 1120px; margin-left: auto; margin-right: auto; }
+  .drawing { overflow-x: auto; }
+  .drawing svg { min-width: 640px; max-width: 980px; margin: 0 auto; }
 </style>
 <style>
   .lever { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -164,8 +168,10 @@
   }
 
   var S = ' stroke="#24292f" stroke-width="1.5"';
-  function T(x, y, t, a, extra) { return '<text x="' + x + '" y="' + y + '" font-size="13" text-anchor="' + (a || "start") + '"' + (extra || "") + '>' + t + '</text>'; }
+  var FS = 15;
+  function T(x, y, t, a, extra) { return '<text x="' + x + '" y="' + y + '" font-size="' + FS + '" text-anchor="' + (a || "start") + '"' + (extra || "") + '>' + t + '</text>'; }
   function draw(s) {
+    FS = 15;
     var th = s.th, C = ptC(th), E = { x: A.x + R * Math.cos(th), y: A.y - R * Math.sin(th) }, g = "";
     var HI = "#e06c66", LO = "#7fb0e0", TR = "#e3b341";
     var oil = s.mode === "hold" ? (st.F > 0 ? TR : LO) : (st.lever === "raise" ? (s.pPump > U.hi ? HI : LO) : LO);
@@ -200,18 +206,18 @@
     g += '<path d="M' + (bx - 6).toFixed(1) + ',' + (by - 26).toFixed(1) + ' l0,44 l78,0 l14,-10 l-70,0 l0,-34 z" fill="#57606a"' + S + '/>';
     if (st.F > 0) {
       g += '<circle cx="' + (bx + 44).toFixed(1) + '" cy="' + (by - 16).toFixed(1) + '" r="30" fill="#e8d8b0" stroke="#7a5c12" stroke-width="1.5"/>';
-      g += T((bx + 44).toFixed(1), (by - 20).toFixed(1), "Load", "middle") + T((bx + 44).toFixed(1), (by - 4).toFixed(1), fmt(st.F) + " " + U.F[4], "middle", ' font-size="12"');
+      g += T((bx + 44).toFixed(1), (by - 20).toFixed(1), "Load", "middle", ' style="font-size:13px"') + T((bx + 44).toFixed(1), (by - 4).toFixed(1), fmt(st.F) + " " + U.F[4], "middle", ' style="font-size:13px"');
     }
     // labels
     // Labels sit where no moving part passes: readouts at the top left, the cylinder label beside the front wheel.
     var mx = B.x + (C.x - B.x) * 0.5 + 7, my = B.y + (C.y - B.y) * 0.5 + 6;
     g += '<line x1="' + mx.toFixed(1) + '" y1="' + my.toFixed(1) + '" x2="418" y2="268" stroke="#ffffff" stroke-width="4"/><line x1="' + mx.toFixed(1) + '" y1="' + my.toFixed(1) + '" x2="418" y2="268" stroke="#24292f"/>';
-    g += T(420, 282, "Lift cylinders:") + T(420, 298, "one each side");
-    g += T(20, -44, "Cylinder pressure: " + U.fp(s.mode === "hold" || s.mode === "down" ? s.pLoad : s.pPump).replace(/ \(.*/, ""), "start", ' font-weight="700" style="font-size:15px"');
-    g += T(20, -22, s.relief ? "Relief valve: OPEN" : "Relief valve: closed", "start", s.relief ? ' font-weight="700" fill="#b42318"' : "");
-    g += T(20, 0, "Rod out: " + Math.round(ext * 100) + "% of the stroke");
-    g += T(20, 328, "Red = high-pressure oil. Blue = low-pressure oil. Gold = trapped oil.", "start", ' fill="#57606a" font-size="12"');
-    g += T(20, 346, "The faded arm and cylinder are on the far side of the tractor. Simplified drawing, not to scale.", "start", ' fill="#57606a" font-size="12"');
+    g += T(420, 290, "Lift cylinders (2)");
+    g += T(20, -44, "Cylinder pressure: " + U.fp(s.mode === "hold" || s.mode === "down" ? s.pLoad : s.pPump).replace(/ \(.*/, ""), "start", ' font-weight="700" style="font-size:17px"');
+    g += T(20, -21, s.relief ? "Relief valve: OPEN" : "Relief valve: closed", "start", s.relief ? ' font-weight="700" fill="#b42318"' : "");
+    g += T(20, 2, "Rod out: " + Math.round(ext * 100) + "% of the stroke");
+    g += T(20, 328, "Red = high-pressure oil. Blue = low-pressure oil. Gold = trapped oil.", "start", ' fill="#57606a" style="font-size:14px"');
+    g += T(20, 347, "The faded arm and cylinder are on the far side of the tractor. Simplified drawing, not to scale.", "start", ' fill="#57606a" style="font-size:14px"');
     $("sys").innerHTML = g;
   }
 
@@ -222,6 +228,7 @@
     return o;
   }
   function drawIso(s) {
+    FS = 13;
     var HI = "#e06c66", LO = "#7fb0e0", TR = "#e3b341";
     var col = s.pPump > U.hi ? HI : LO, g = "", aCol, bCol, aFlow = 0, bFlow = 0;
     if (s.mode === "hold") { aCol = st.F > 0 ? TR : LO; bCol = LO; }
@@ -248,7 +255,7 @@
     g += T(282, 336, "Gauge: " + U.fp(gp).replace(/ \(.*/, ""), "start", ' font-weight="700"');
     g += T(420, 428, "Relief valve:") + T(420, 445, s.relief ? "OPEN" : "closed", "start", s.relief ? ' font-weight="700" fill="#b42318"' : "");
     g += T(568, 430, "Filter") + T(600, 374, "Directional control valve (DCV)") + T(410, 80, "Lift cylinders (two, in parallel)", "middle");
-    g += T(280, 498, "The three reservoir symbols are the same reservoir.", "start", ' fill="#57606a" font-size="12"');
+    g += T(280, 498, "The three reservoir symbols are the same reservoir.", "start", ' fill="#57606a"');
     $("isog").innerHTML = g;
   }
 

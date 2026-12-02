@@ -46,6 +46,10 @@
   .status.stall { border-left-color: var(--bad); background: #fdf0ef; }
   .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   .note { font-size: 15px; color: var(--mut); margin-top: 12px; }
+  /* Page width and drawing size: readable in a new tab on a wide screen, and on a phone. */
+  body { max-width: 1120px; margin-left: auto; margin-right: auto; }
+  .drawing { overflow-x: auto; }
+  .drawing svg { min-width: 640px; max-width: 980px; margin: 0 auto; }
 </style>
 </head>
 <body>
@@ -67,7 +71,7 @@
 </div>
 
 <div class="drawing">
-<svg id="pic" viewBox="0 0 820 300" role="img" aria-label="Cylinder drawing. The text table under the drawing gives the same information.">
+<svg id="pic" viewBox="0 0 872 322" role="img" aria-label="Cylinder drawing. The text table under the drawing gives the same information.">
       <defs>
         <pattern id="mh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#c3cad1"/><line x1="0" y1="0" x2="0" y2="7" stroke="#6e7781" stroke-width="1.2"/></pattern>
         <pattern id="mh2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="7" height="7" fill="#aeb6be"/><line x1="0" y1="0" x2="0" y2="7" stroke="#57606a" stroke-width="1.2"/></pattern>
@@ -244,12 +248,12 @@
     var g = "";
     // ground line and load block (drawn first, behind the rod eye)
     var gy0 = c.bot + 8, lx = c.rodEnd + c.er - 4, ly = c.cy - 40;
-    g += '<line x1="' + (c.x0 + c.len + c.headW + 10) + '" y1="' + gy0 + '" x2="815" y2="' + gy0 + '" stroke="#8c959f" stroke-width="2"/>';
-    g += '<rect x="' + lx.toFixed(1) + '" y="' + ly + '" width="60" height="' + (gy0 - ly) + '" fill="#e8d8b0" stroke="#7a5c12"/>';
-    g += '<text x="' + (lx + 30).toFixed(1) + '" y="' + (ly + 26) + '" font-size="13" text-anchor="middle">Load</text>';
-    g += '<text x="' + (lx + 30).toFixed(1) + '" y="' + (ly + 44) + '" font-size="12" text-anchor="middle">' + fmt(st.F, 0) + ' ' + U.F[4] + '</text>';
+    g += '<line x1="' + (c.x0 + c.len + c.headW + 10) + '" y1="' + gy0 + '" x2="862" y2="' + gy0 + '" stroke="#8c959f" stroke-width="2"/>';
+    g += '<rect x="' + lx.toFixed(1) + '" y="' + ly + '" width="86" height="' + (gy0 - ly) + '" fill="#e8d8b0" stroke="#7a5c12"/>';
+    g += '<text x="' + (lx + 43).toFixed(1) + '" y="' + (ly + 26) + '" font-size="16" text-anchor="middle">Load</text>';
+    g += '<text x="' + (lx + 43).toFixed(1) + '" y="' + (ly + 46) + '" font-size="15" text-anchor="middle">' + fmt(st.F, 0) + ' ' + U.F[4] + '</text>';
     var fy = ly - 12;
-    if (inCap) g += '<line x1="' + (lx + 60).toFixed(1) + '" y1="' + fy + '" x2="' + (lx + 8).toFixed(1) + '" y2="' + fy + '" stroke="#7a5c12" stroke-width="2" marker-end="url(#ar)"/>';
+    if (inCap) g += '<line x1="' + (lx + 84).toFixed(1) + '" y1="' + fy + '" x2="' + (lx + 8).toFixed(1) + '" y2="' + fy + '" stroke="#7a5c12" stroke-width="2" marker-end="url(#ar)"/>';
     else g += '<line x1="' + lx.toFixed(1) + '" y1="' + fy + '" x2="' + (lx + 52).toFixed(1) + '" y2="' + fy + '" stroke="#7a5c12" stroke-width="2" marker-end="url(#ar)"/>';
     // hoses with moving oil
     function hose(x, isIn, fill, label) {
@@ -258,27 +262,28 @@
       var out = '<path d="' + d + '" stroke="#24292f" stroke-width="13" fill="none"/>';
       out += '<path d="' + d + '" stroke="' + fill + '" stroke-width="8" fill="none"/>';
       out += '<path d="' + d + '" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-dasharray="7 7" stroke-dashoffset="' + off.toFixed(1) + '"/>';
-      out += '<text x="' + (x + 14) + '" y="22" font-size="13">' + label + '</text>';
+      out += '<text x="' + (x + 14) + '" y="22" font-size="16">' + label + '</text>';
       return out;
     }
     g += hose(c.capX, inCap, inCap ? RED : BLUE, "Cap end: " + (inCap ? "oil IN from valve" : "oil OUT to tank"));
     g += hose(c.rodX, !inCap, inCap ? BLUE : RED, "Rod end: " + (inCap ? "oil OUT to tank" : "oil IN from valve"));
     g += c.g;
     // inlet pressure gauge
-    var gx = 628, gy = 22, gp = r.stall ? st.P : r.p;
+    var gx = 660, gy = 24, gp = r.stall ? st.P : r.p;
     g += '<circle cx="' + gx + '" cy="' + gy + '" r="15" fill="#ffffff" stroke="#24292f"/>';
     var ang = Math.PI * (1.25 - 1.5 * Math.min(1, gp / U.pMax));
     g += '<line x1="' + gx + '" y1="' + gy + '" x2="' + (gx + 11 * Math.cos(ang)).toFixed(1) + '" y2="' + (gy - 11 * Math.sin(ang)).toFixed(1) + '" stroke="#b42318" stroke-width="2"/>';
-    g += '<text x="' + (gx + 22) + '" y="' + (gy + 5) + '" font-size="13">Inlet pressure ' + fmt(gp, U.pN) + ' ' + U.P[4] + '</text>';
+    g += '<text x="' + (gx + 22) + '" y="' + (gy + 5) + '" font-size="16">Inlet: ' + fmt(gp, U.pN) + ' ' + U.P[4] + '</text>';
     // status lines
     var sy = gy0 + 26;
     if (!r.stall) {
-      g += '<text x="50" y="' + sy + '" font-size="14">Rod out: ' + fmt(sp * st.L, unitKey === "si" ? 0 : 1) + ' of ' + fmt(st.L, 0) + ' ' + U.len + '</text>';
-      g += '<text x="260" y="' + sy + '" font-size="14">' + (inCap ? "Rod extends" : "Rod retracts") + ' at ' + fmt(r.v, U.vN) + ' ' + U.spd + '</text>';
+      g += '<text x="50" y="' + sy + '" font-size="17">Rod out: ' + fmt(sp * st.L, unitKey === "si" ? 0 : 1) + ' of ' + fmt(st.L, 0) + ' ' + U.len + '</text>';
+      g += '<text x="300" y="' + sy + '" font-size="17">' + (inCap ? "Rod extends" : "Rod retracts") + ' at ' + fmt(r.v, U.vN) + ' ' + U.spd + '</text>';
     } else {
-      g += '<text x="50" y="' + sy + '" font-size="14" fill="#b42318" font-weight="700">STALLED: the relief valve is open. Oil goes to tank, the rod does not move.</text>';
+      g += '<text x="50" y="' + sy + '" font-size="17" fill="#b42318" font-weight="700">STALLED: the relief valve is open. The rod does not move.</text>';
     }
-    g += '<text x="10" y="' + (sy + 24) + '" font-size="12" fill="#57606a">Simplified section view, not to scale. Red = oil under pressure from the pump. Blue = return oil to tank. Hatching = cut metal.</text>';
+    g += '<text x="10" y="' + (sy + 26) + '" font-size="14" fill="#57606a">Simplified section view, not to scale. Hatching = cut metal.</text>';
+    g += '<text x="10" y="' + (sy + 45) + '" font-size="14" fill="#57606a">Red = oil under pressure from the pump. Blue = return oil to tank. Moving dashes = flow.</text>';
     $("cyl").innerHTML = g;
   }
 
