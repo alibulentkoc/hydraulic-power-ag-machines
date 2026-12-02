@@ -5,7 +5,7 @@
 File: `docs/ch06-cylinders/interactive/cylinder-explorer.html`. Built and tested (numbers checked against the worked example; limits, reset and keyboard use checked in a headless browser at desktop and phone widths).
 
 1. **Learning purpose:** force depends on pressure and area; speed depends on flow and area; the rod-end ring area makes retraction faster and weaker; a load that needs more than the relief setting stalls the cylinder.
-2. **What appears:** a simplified section of one double-acting cylinder (cap-end oil hatched, rod-end oil dotted), oil IN and OUT labels at each port, a motion arrow or a STALLED label, a results table and a status line in text.
+2. **What appears:** a section view of one double-acting cylinder (end cap, barrel, piston with seals, chrome rod, head with rod seal, ports), with pressure oil in red and return oil in blue, hoses with moving oil, IN and OUT labels at each port, a load block that moves with the rod, an inlet pressure gauge, a rod-position readout or a STALLED message, a results table and a status line in text.
 3. **Student controls:** bore 1.5 to 5 in, rod 0.75 to 3 in (kept at least 0.5 in under the bore), stroke 4 to 36 in, pump flow 2 to 30 gpm, load 0 to 20,000 lb, relief setting 500 to 3,000 psi, direction (extend or retract), Play or Pause, Reset. A predict-first question with feedback sits at the top.
 4. **Expected behavior:** area, pressure needed, largest force, flow in in^3/s, speed and stroke time update at once. Retract shows a smaller area, higher speed and lower force. A load above the relief limit shows a stall message and no motion.
 5. **Explanation:** F = p x A, p = F / A, v = Q / A, Q (in^3/s) = Q (gpm) x 231 / 60, t = stroke / v.

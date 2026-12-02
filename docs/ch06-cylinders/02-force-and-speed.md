@@ -38,8 +38,8 @@ So the same cylinder has two different areas:
 - **Rod-end area**, \( A_{ring} \): the bore circle minus the rod circle.
 
 <figure markdown>
-![Simplified section of a double-acting cylinder. Oil at the cap-end port pushes on the full piston face. Oil at the rod-end port pushes on the ring around the rod. End views show the full circle and the ring.](assets/cylinder-areas.svg)
-<figcaption>Figure 6.2-1. The two areas of a double-acting cylinder (simplified drawing, not to scale). The hatched cap-end area is larger than the dotted rod-end ring, because the rod takes up part of the piston face. <a href="assets/cylinder-areas.svg" target="_blank" rel="noopener">Open the drawing larger</a>.</figcaption>
+![Section view of a double-acting cylinder: end cap with the cap-end port, barrel, piston with seals, rod, head with rod seal and rod-end port. End views show the full circle of the cap-end area and the smaller ring of the rod-end area.](assets/cylinder-areas.svg)
+<figcaption>Figure 6.2-1. Section view of a double-acting cylinder (simplified, not to scale). Oil at the cap end pushes on the full piston face. Oil at the rod end pushes only on the ring around the rod, so the rod-end area is smaller. <a href="assets/cylinder-areas.svg" target="_blank" rel="noopener">Open the drawing larger</a>.</figcaption>
 </figure>
 
 \[

@@ -60,10 +60,12 @@
 </div>
 
 <div class="drawing">
-<svg id="pic" viewBox="0 0 800 260" role="img" aria-label="Cylinder drawing. The text table under the drawing gives the same information.">
+<svg id="pic" viewBox="0 0 820 300" role="img" aria-label="Cylinder drawing. The text table under the drawing gives the same information.">
       <defs>
-        <pattern id="hA" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#dbe7f3"/><line x1="0" y1="0" x2="0" y2="8" stroke="#1f4e79" stroke-width="2"/></pattern>
-        <pattern id="hB" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#e6efe4"/><circle cx="4" cy="4" r="1.6" fill="#3d6b35"/></pattern>
+        <pattern id="mh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#c3cad1"/><line x1="0" y1="0" x2="0" y2="7" stroke="#6e7781" stroke-width="1.2"/></pattern>
+        <pattern id="mh2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="7" height="7" fill="#aeb6be"/><line x1="0" y1="0" x2="0" y2="7" stroke="#57606a" stroke-width="1.2"/></pattern>
+        <linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f99a3"/><stop offset="0.3" stop-color="#f6f8fa"/><stop offset="0.65" stop-color="#c2cad2"/><stop offset="1" stop-color="#7b8792"/></linearGradient>
+        <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f6973"/><stop offset="0.3" stop-color="#a9b2bb"/><stop offset="0.7" stop-color="#7d8791"/><stop offset="1" stop-color="#4b545d"/></linearGradient>
         <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#24292f"/></marker>
       </defs>
       <g id="cyl"></g>
@@ -152,78 +154,103 @@
     return { Acap: Acap, Aring: Aring, A: A, p: p, Fmax: Fmax, q: q, v: v, t: t, stall: stall };
   }
 
-  function draw(r) {
-    // Geometry in drawing units (simplified, not to scale). The rod has a fixed
-    // length, so the rod end and the load move with the piston.
-    var x0 = 70, len = 330, y0 = 70, h = 110;           // barrel
-    var dpx = Math.max(10, Math.min(h - 24, h * st.d / st.D));
-    var travel = len - 50;                               // piston travel in the drawing
-    var rodLen = len + 30;
-    var sp = st.dir === "ext" ? pos : 1 - pos;          // 0 = rod in, 1 = rod out
-    var px = x0 + 10 + sp * travel;                      // piston left face
-    var ry = y0 + (h - dpx) / 2;                         // rod top edge
-    var rodEnd = px + 12 + rodLen;                       // rod end (eye center)
-    var moving = playing && !r.stall && hold <= 0 && pos < 1;
-    var inCap = st.dir === "ext";
+  // Section view of the cylinder. sp: 0 = rod in, 1 = rod out.
+  function parts(sp, capFill, rodFill) {
+    var x0 = 90, len = 300, y0 = 90, h = 110, wall = 12, capW = 40, headW = 46, pw = 30;
+    var dpx = Math.max(14, Math.min(h - 28, h * st.d / st.D));
+    var ry = y0 + (h - dpx) / 2, cy = y0 + h / 2;
+    var pmin = x0 + 18, pmax = x0 + len - pw - 6;
+    var px = pmin + sp * (pmax - pmin);
+    var rodLen = (x0 + len + headW + 24) - (pmin + pw);
+    var rodEnd = px + pw + rodLen;
+    var top = y0 - wall - 6, bot = y0 + h + wall + 6;
+    var capX = x0 - capW / 2, rodX = x0 + len + 18;
+    var S = ' stroke="#24292f" stroke-width="1"';
+    function R(x, y, w, hh, fill, extra) { return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(0, w).toFixed(1) + '" height="' + Math.max(0, hh).toFixed(1) + '" fill="' + fill + '"' + (extra || "") + '/>'; }
     var g = "";
-    // end cap, barrel, rod-end head (with the rod passing through)
-    g += '<rect x="' + (x0 - 16) + '" y="' + (y0 - 10) + '" width="16" height="' + (h + 20) + '" fill="#57606a"/>';
-    g += '<rect x="' + x0 + '" y="' + (y0 - 10) + '" width="' + len + '" height="10" fill="#8c959f"/>';
-    g += '<rect x="' + x0 + '" y="' + (y0 + h) + '" width="' + len + '" height="10" fill="#8c959f"/>';
-    g += '<rect x="' + (x0 + len) + '" y="' + (y0 - 10) + '" width="18" height="' + ((h - dpx) / 2 + 10) + '" fill="#57606a"/>';
-    g += '<rect x="' + (x0 + len) + '" y="' + (ry + dpx) + '" width="18" height="' + ((h - dpx) / 2 + 10) + '" fill="#57606a"/>';
-    // mounting clevis at the cap end
-    g += '<rect x="' + (x0 - 40) + '" y="' + (y0 + h / 2 - 9) + '" width="24" height="18" fill="#57606a"/>';
-    g += '<circle cx="' + (x0 - 32) + '" cy="' + (y0 + h / 2) + '" r="5" fill="#ffffff" stroke="#24292f"/>';
-    // oil chambers: cap end (hatched) and rod end (dotted)
-    g += '<rect x="' + x0 + '" y="' + y0 + '" width="' + (px - x0) + '" height="' + h + '" fill="url(#hA)"/>';
-    g += '<rect x="' + (px + 12) + '" y="' + y0 + '" width="' + (x0 + len - px - 12) + '" height="' + (ry - y0) + '" fill="url(#hB)"/>';
-    g += '<rect x="' + (px + 12) + '" y="' + (ry + dpx) + '" width="' + (x0 + len - px - 12) + '" height="' + (y0 + h - ry - dpx) + '" fill="url(#hB)"/>';
-    // piston with seal, rod, rod eye
-    g += '<rect x="' + px + '" y="' + y0 + '" width="12" height="' + h + '" fill="#24292f"/>';
-    g += '<rect x="' + (px + 12) + '" y="' + ry + '" width="' + rodLen + '" height="' + dpx + '" fill="#c9d1d9" stroke="#57606a"/>';
-    g += '<circle cx="' + rodEnd + '" cy="' + (y0 + h / 2) + '" r="' + (dpx / 2 + 3) + '" fill="#c9d1d9" stroke="#57606a"/>';
-    g += '<circle cx="' + rodEnd + '" cy="' + (y0 + h / 2) + '" r="5" fill="#ffffff" stroke="#24292f"/>';
-    // load block pinned to the rod eye, sliding on the ground line
-    var lx = rodEnd + 14, ly = y0 + h / 2 - 34;
-    g += '<line x1="' + (x0 + len + 30) + '" y1="' + (y0 + h + 22) + '" x2="790" y2="' + (y0 + h + 22) + '" stroke="#8c959f" stroke-width="2"/>';
-    g += '<rect x="' + lx + '" y="' + ly + '" width="58" height="' + (y0 + h + 22 - ly) + '" fill="#e8d8b0" stroke="#7a5c12"/>';
-    g += '<text x="' + (lx + 29) + '" y="' + (ly + 24) + '" font-size="13" text-anchor="middle">Load</text>';
-    g += '<text x="' + (lx + 29) + '" y="' + (ly + 42) + '" font-size="12" text-anchor="middle">' + fmt(st.F, 0) + ' lb</text>';
-    // load force arrow: always opposes the motion
+    // cap-end mount
+    g += R(x0 - capW - 24, cy - 12, 26, 24, "#8c959f", S);
+    g += '<circle cx="' + (x0 - capW - 12) + '" cy="' + cy + '" r="6" fill="#ffffff"' + S + '/>';
+    // end cap, barrel walls, rod-end head (cut metal shown with section hatching)
+    g += R(x0 - capW, top, capW, bot - top, "url(#mh2)", S);
+    g += R(x0, y0 - wall, len, wall, "url(#mh)", S);
+    g += R(x0, y0 + h, len, wall, "url(#mh)", S);
+    g += R(x0 + len, top, headW, ry - top, "url(#mh2)", S);
+    g += R(x0 + len, ry + dpx, headW, bot - ry - dpx, "url(#mh2)", S);
+    // oil: cap-end chamber and rod-end chamber
+    g += R(x0, y0, px - x0, h, capFill);
+    g += R(px + pw, y0, x0 + len - px - pw, ry - y0, rodFill);
+    g += R(px + pw, ry + dpx, x0 + len - px - pw, y0 + h - ry - dpx, rodFill);
+    // port bosses and drilled passages through the end cap and the head
+    g += R(capX - 10, top - 14, 20, 14, "#6e7781", S);
+    g += R(capX - 4, top - 14, 8, y0 + 24 - top + 14, capFill);
+    g += R(capX - 4, y0 + 16, x0 - capX + 4, 8, capFill);
+    g += R(rodX - 10, top - 14, 20, 14, "#6e7781", S);
+    g += R(rodX - 4, top - 14, 8, y0 + 10 - top + 14, rodFill);
+    g += R(x0 + len, y0 + 2, rodX - x0 - len + 4, 8, rodFill);
+    // static O-rings between the barrel and the end pieces
+    [[x0 + 4, y0 - wall / 2], [x0 + 4, y0 + h + wall / 2], [x0 + len - 4, y0 - wall / 2], [x0 + len - 4, y0 + h + wall / 2]].forEach(function (c) {
+      g += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="3" fill="#24292f"/>';
+    });
+    // rod (chrome), piston with two seals, piston nut
+    g += R(px + pw, ry, rodLen, dpx, "url(#rg)", S);
+    g += R(px - 12, cy - 11, 12, 22, "#6e7781", S);
+    g += R(px, y0, pw, h, "url(#pg)", S);
+    [6, 18].forEach(function (o) { g += R(px + o, y0, 6, 6, "#24292f") + R(px + o, y0 + h - 6, 6, 6, "#24292f"); });
+    // rod seal and wiper in the head
+    g += R(x0 + len + 8, ry - 5, 7, 5, "#24292f") + R(x0 + len + 8, ry + dpx, 7, 5, "#24292f");
+    g += R(x0 + len + headW - 9, ry - 4, 5, 4, "#b42318") + R(x0 + len + headW - 9, ry + dpx, 5, 4, "#b42318");
+    // rod eye
+    var er = Math.max(dpx / 2 + 4, 17);
+    g += '<circle cx="' + rodEnd.toFixed(1) + '" cy="' + cy + '" r="' + er.toFixed(1) + '" fill="#aeb6be"' + S + '/>';
+    g += '<circle cx="' + rodEnd.toFixed(1) + '" cy="' + cy + '" r="6" fill="#ffffff"' + S + '/>';
+    return { g: g, x0: x0, len: len, y0: y0, h: h, wall: wall, capW: capW, headW: headW, pw: pw, px: px, ry: ry, dpx: dpx, cy: cy, rodEnd: rodEnd, er: er, top: top, bot: bot, capX: capX, rodX: rodX };
+  }
+
+  function draw(r) {
+    var RED = "#e06c66", BLUE = "#7fb0e0";
+    var inCap = st.dir === "ext";
+    var sp = inCap ? pos : 1 - pos;
+    var moving = playing && !r.stall && hold <= 0 && pos < 1;
+    var c = parts(sp, inCap ? RED : BLUE, inCap ? BLUE : RED);
+    var g = "";
+    // ground line and load block (drawn first, behind the rod eye)
+    var gy0 = c.bot + 8, lx = c.rodEnd + c.er - 4, ly = c.cy - 40;
+    g += '<line x1="' + (c.x0 + c.len + c.headW + 10) + '" y1="' + gy0 + '" x2="815" y2="' + gy0 + '" stroke="#8c959f" stroke-width="2"/>';
+    g += '<rect x="' + lx.toFixed(1) + '" y="' + ly + '" width="60" height="' + (gy0 - ly) + '" fill="#e8d8b0" stroke="#7a5c12"/>';
+    g += '<text x="' + (lx + 30).toFixed(1) + '" y="' + (ly + 26) + '" font-size="13" text-anchor="middle">Load</text>';
+    g += '<text x="' + (lx + 30).toFixed(1) + '" y="' + (ly + 44) + '" font-size="12" text-anchor="middle">' + fmt(st.F, 0) + ' lb</text>';
     var fy = ly - 12;
-    if (inCap) g += '<line x1="' + (lx + 58) + '" y1="' + fy + '" x2="' + (lx + 8) + '" y2="' + fy + '" stroke="#7a5c12" stroke-width="2" marker-end="url(#ar)"/>';
-    else g += '<line x1="' + lx + '" y1="' + fy + '" x2="' + (lx + 50) + '" y2="' + fy + '" stroke="#7a5c12" stroke-width="2" marker-end="url(#ar)"/>';
-    // ports and hoses with moving oil (dash offset follows the flow)
-    var capX = x0 + 22, rodX = x0 + len - 22, top = 8;
-    var capIn = inCap, flowOn = moving;
-    function hose(x, isIn, label) {
-      var d = 'M' + x + ',' + (y0 - 10) + ' L' + x + ',' + top;
-      var off = flowOn ? (isIn ? phase : -phase) : 0;
-      var out = '<path d="' + d + '" stroke="#57606a" stroke-width="10" fill="none"/>';
-      out += '<path d="' + d + '" stroke="' + (isIn ? "#1f4e79" : "#3d6b35") + '" stroke-width="4" fill="none" stroke-dasharray="8 6" stroke-dashoffset="' + off.toFixed(1) + '"/>';
-      out += '<text x="' + (x + 12) + '" y="' + (top + 14) + '" font-size="13">' + label + '</text>';
+    if (inCap) g += '<line x1="' + (lx + 60).toFixed(1) + '" y1="' + fy + '" x2="' + (lx + 8).toFixed(1) + '" y2="' + fy + '" stroke="#7a5c12" stroke-width="2" marker-end="url(#ar)"/>';
+    else g += '<line x1="' + lx.toFixed(1) + '" y1="' + fy + '" x2="' + (lx + 52).toFixed(1) + '" y2="' + fy + '" stroke="#7a5c12" stroke-width="2" marker-end="url(#ar)"/>';
+    // hoses with moving oil
+    function hose(x, isIn, fill, label) {
+      var d = 'M' + x + ',' + (c.top - 14) + ' L' + x + ',6';
+      var off = moving ? (isIn ? phase : -phase) : 0;
+      var out = '<path d="' + d + '" stroke="#24292f" stroke-width="13" fill="none"/>';
+      out += '<path d="' + d + '" stroke="' + fill + '" stroke-width="8" fill="none"/>';
+      out += '<path d="' + d + '" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-dasharray="7 7" stroke-dashoffset="' + off.toFixed(1) + '"/>';
+      out += '<text x="' + (x + 14) + '" y="22" font-size="13">' + label + '</text>';
       return out;
     }
-    g += hose(capX, capIn, "Cap end: " + (capIn ? "oil IN from valve" : "oil OUT to tank"));
-    g += hose(rodX, !capIn, "Rod end: " + (capIn ? "oil OUT to tank" : "oil IN from valve"));
-    // pressure gauge on the port that receives pump oil
-    var gx = 600, gy = 26;
-    var gp = r.stall ? st.P : r.p;
+    g += hose(c.capX, inCap, inCap ? RED : BLUE, "Cap end: " + (inCap ? "oil IN from valve" : "oil OUT to tank"));
+    g += hose(c.rodX, !inCap, inCap ? BLUE : RED, "Rod end: " + (inCap ? "oil OUT to tank" : "oil IN from valve"));
+    g += c.g;
+    // inlet pressure gauge
+    var gx = 628, gy = 22, gp = r.stall ? st.P : r.p;
     g += '<circle cx="' + gx + '" cy="' + gy + '" r="15" fill="#ffffff" stroke="#24292f"/>';
     var ang = Math.PI * (1.25 - 1.5 * Math.min(1, gp / 3000));
     g += '<line x1="' + gx + '" y1="' + gy + '" x2="' + (gx + 11 * Math.cos(ang)).toFixed(1) + '" y2="' + (gy - 11 * Math.sin(ang)).toFixed(1) + '" stroke="#b42318" stroke-width="2"/>';
     g += '<text x="' + (gx + 22) + '" y="' + (gy + 5) + '" font-size="13">Inlet pressure ' + fmt(gp, 0) + ' psi</text>';
-    // status line under the drawing
-    var sy = y0 + h + 48;
-    var outIn = (sp * st.L);
+    // status lines
+    var sy = gy0 + 26;
     if (!r.stall) {
-      g += '<text x="' + x0 + '" y="' + sy + '" font-size="14">Rod out: ' + fmt(outIn, 1) + ' of ' + fmt(st.L, 0) + ' in</text>';
-      g += '<text x="' + (x0 + 210) + '" y="' + sy + '" font-size="14">' + (inCap ? "Rod extends" : "Rod retracts") + ' at ' + fmt(r.v, 2) + ' in/s</text>';
+      g += '<text x="50" y="' + sy + '" font-size="14">Rod out: ' + fmt(sp * st.L, 1) + ' of ' + fmt(st.L, 0) + ' in</text>';
+      g += '<text x="260" y="' + sy + '" font-size="14">' + (inCap ? "Rod extends" : "Rod retracts") + ' at ' + fmt(r.v, 2) + ' in/s</text>';
     } else {
-      g += '<text x="' + x0 + '" y="' + sy + '" font-size="14" fill="#b42318" font-weight="700">STALLED: the relief valve is open. Oil goes to tank, the rod does not move.</text>';
+      g += '<text x="50" y="' + sy + '" font-size="14" fill="#b42318" font-weight="700">STALLED: the relief valve is open. Oil goes to tank, the rod does not move.</text>';
     }
-    g += '<text x="10" y="' + (sy + 24) + '" font-size="12" fill="#57606a">Simplified drawing, not to scale. Hatched = cap-end oil. Dotted = rod-end oil. Moving dashes = oil flow.</text>';
+    g += '<text x="10" y="' + (sy + 24) + '" font-size="12" fill="#57606a">Simplified section view, not to scale. Red = oil under pressure from the pump. Blue = return oil to tank. Hatching = cut metal.</text>';
     $("cyl").innerHTML = g;
   }
 
@@ -330,6 +357,7 @@
   window.addEventListener("load", reportHeight);
   window.addEventListener("resize", reportHeight);
   document.addEventListener("click", function () { setTimeout(reportHeight, 50); });
+  window.__figure = function (sp) { var c = parts(sp, "#e3b341", "#e3b341"); return JSON.stringify(c); };
   window.__explorer = { set: function (v) { setAll(Object.assign({}, DEF, v)); return render(); } };
 })();
 </script>
