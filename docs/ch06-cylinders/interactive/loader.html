@@ -205,8 +205,8 @@
     // labels
     // Labels sit where no moving part passes: readouts at the top left, the cylinder label beside the front wheel.
     var mx = B.x + (C.x - B.x) * 0.5 + 7, my = B.y + (C.y - B.y) * 0.5 + 6;
-    g += '<line x1="' + mx.toFixed(1) + '" y1="' + my.toFixed(1) + '" x2="408" y2="268" stroke="#ffffff" stroke-width="4"/><line x1="' + mx.toFixed(1) + '" y1="' + my.toFixed(1) + '" x2="408" y2="268" stroke="#24292f"/>';
-    g += T(408, 282, "Lift cylinders:") + T(408, 298, "one on each side");
+    g += '<line x1="' + mx.toFixed(1) + '" y1="' + my.toFixed(1) + '" x2="418" y2="268" stroke="#ffffff" stroke-width="4"/><line x1="' + mx.toFixed(1) + '" y1="' + my.toFixed(1) + '" x2="418" y2="268" stroke="#24292f"/>';
+    g += T(420, 282, "Lift cylinders:") + T(420, 298, "one each side");
     g += T(20, -44, "Cylinder pressure: " + U.fp(s.mode === "hold" || s.mode === "down" ? s.pLoad : s.pPump).replace(/ \(.*/, ""), "start", ' font-weight="700" style="font-size:15px"');
     g += T(20, -22, s.relief ? "Relief valve: OPEN" : "Relief valve: closed", "start", s.relief ? ' font-weight="700" fill="#b42318"' : "");
     g += T(20, 0, "Rod out: " + Math.round(ext * 100) + "% of the stroke");
