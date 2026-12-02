@@ -348,3 +348,11 @@ Two lessons: 9.1 How a Flow Control Valve Sets the Speed, 9.2 Meter-In, Meter-Ou
 - **Bleed-off speed.** The lesson says its speed changes with the load because of leakage. The animation does not model that change.
 - **Not covered.** Flow dividers and priority valves are named once in a challenge answer. Deceleration valves are not covered.
 - The class-edition lab page is still a placeholder.
+
+## Chapter 10: Pressure Control Valves
+
+- Lessons chosen by me: 10.1 The Relief Valve; 10.2 Reducing, Sequence and Counterbalance Valves. Please confirm.
+- Animations use cross sections (hatched body, spool or poppet, spring, adjusting screw, pilot passage, drain). Figures 10.1-1 and 10.2-1 give the ISO symbols.
+- Open: the pilot-operated relief valve has no cross section of its pilot stage (only its pressure curve differs). The earlier hydraulic-pressure-valves site has one; a link or a new drawing can be added.
+- Open: the unloading valve is left for Chapter 12 (circuits).
+- Example values to confirm: direct-acting valve starts to open at 80% of the setting, pilot-operated at 95%; counterbalance setting 1.3 times the load pressure.

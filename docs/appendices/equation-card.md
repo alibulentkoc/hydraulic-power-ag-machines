@@ -85,7 +85,17 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | \( P = \Delta p \times Q \) | Heat made in a restriction | 9.1 |
 | \( p_\text{rod} = (p_\text{cap} \times A_\text{cap} - F) / A_\text{ring} \) | Rod-end pressure with a meter-out valve; \( F \) is negative for a load that pulls along | 9.2 |
 
-<p class="table-caption">Table A-9. Unit facts for the equations.</p>
+<p class="table-caption">Table A-9. Rules from Chapter 10.</p>
+
+| Rule | Lesson |
+|---|---|
+| Relief valve: starts to open at the cracking pressure, passes the full pump flow at the setting | 10.1 |
+| Pressure override = setting - cracking pressure | 10.1 |
+| Heat from a relief valve = pressure drop × flow through the valve | 10.1 |
+| Reducing valve: normally open, senses its outlet. Other pressure valves: normally closed, sense their inlet | 10.2 |
+| Counterbalance valve setting: about 1.3 × the pressure that the load makes | 10.2 |
+
+<p class="table-caption">Table A-10. Unit facts for the equations.</p>
 
 | US customary | SI (metric) |
 | --- | --- |
