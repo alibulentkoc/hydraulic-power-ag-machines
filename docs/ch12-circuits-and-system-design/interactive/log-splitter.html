@@ -85,7 +85,7 @@
           fp: function (p) { return p.toFixed(1) + " MPa"; }, fq: function (q) { return q.toFixed(0) + " L/min"; }, fv: function (v) { return fmt(Math.round(v)) + " mm/s"; }, fw: function (w) { return w.toFixed(1) + " kW"; }, ff: function (f) { return fmt(Math.round(f)) + " kN"; } }
   };
   var U = SYS.us, st = { F: 0, U: 0, lever: "hold" }, e = 0, split = false, phase = 0, last = null, lastKey = "";
-  var EC = 0.44, ES = 0.81;   // the ram meets the log, the log is split
+  var EC = 0.5, ES = 0.87;   // the ram meets the log, the log is split
   function col(p) { return p > 0.6 * U.relief ? HI : p > 0.1 * U.relief ? MID : LO; }
   function calc() {
     var a = st.lever === "a", b = st.lever === "b", s = { relief: false, moving: false, unloaded: false, over: false, q: 0, v: 0, p: 0, inLog: false };
@@ -127,15 +127,15 @@
     if (!(st.F > 0)) return;
     var FS = H.fit("pic", 840, 420, 15, 17), g = "", a = st.lever === "a", b = st.lever === "b", hold = !a && !b, mv = s.moving ? 1 : 0;
     // ---------- machine, side view ----------
-    var xp = 170 + 160 * e, pen = split ? 60 : Math.max(0, xp - 240), lx = 240 + pen, gap = split ? 26 : pen * 0.35;
+    var xp = 176 + 108 * e, pen = split ? 40 : Math.max(0, xp - 230), lx = 230 + pen, gap = split ? 26 : pen * 0.5;
     g += '<rect x="20" y="262" width="372" height="18" fill="#57606a"' + S + '/><rect x="60" y="280" width="14" height="70" fill="#8b949e"' + S + '/><rect x="330" y="280" width="14" height="70" fill="#8b949e"' + S + '/><line x1="10" y1="350" x2="400" y2="350" stroke="#57606a" stroke-width="2"/>';
-    g += '<path d="M350,236 L388,214 V262 H350 z" fill="#24292f"/><path d="M350,236 L388,258" stroke="#8b949e" stroke-width="1"/>';
     // log: two halves that open on the wedge
-    g += '<rect x="' + lx.toFixed(1) + '" y="' + (212 - gap).toFixed(1) + '" width="110" height="24" fill="#c9a26b" stroke="#7a5c12" stroke-width="1.5"/><rect x="' + lx.toFixed(1) + '" y="' + (236 + (split ? 0 : 0)).toFixed(1) + '" width="110" height="24" fill="#b98f55" stroke="#7a5c12" stroke-width="1.5"/>';
-    g += '<rect x="30" y="218" width="130" height="36" fill="#8b949e"' + S + '/><rect x="36" y="224" width="' + (xp - 170 + 10).toFixed(1) + '" height="24" fill="' + (hold ? GOLD : a ? col(s.p) : LO) + '"/><rect x="' + (xp - 124).toFixed(1) + '" y="224" width="10" height="24" fill="#24292f"/>';
-    g += '<rect x="' + (xp - 114).toFixed(1) + '" y="231" width="104" height="10" fill="#d8dee4"' + S + '/><rect x="' + (xp - 10).toFixed(1) + '" y="206" width="10" height="56" fill="#2f6b3a"' + S + '/>';
+    g += '<rect x="' + lx.toFixed(1) + '" y="' + (212 - gap).toFixed(1) + '" width="120" height="24" fill="#c9a26b" stroke="#7a5c12" stroke-width="1.5"/><rect x="' + lx.toFixed(1) + '" y="' + (236 + (split ? 0 : 0)).toFixed(1) + '" width="120" height="24" fill="#b98f55" stroke="#7a5c12" stroke-width="1.5"/>';
+    g += '<path d="M350,236 L388,214 V262 H350 z" fill="#24292f" stroke="#ffffff" stroke-width="1"/><path d="M350,236 L388,258" stroke="#8b949e" stroke-width="1"/>';
+    g += '<rect x="30" y="218" width="130" height="36" fill="#8b949e"' + S + '/><rect x="36" y="224" width="118" height="24" fill="' + (hold ? GOLD : b ? col(s.p) : LO) + '"/><rect x="36" y="224" width="' + (xp - 176).toFixed(1) + '" height="24" fill="' + (hold ? GOLD : a ? col(s.p) : LO) + '"/><rect x="' + (xp - 140).toFixed(1) + '" y="224" width="10" height="24" fill="#24292f"/>';
+    g += '<rect x="' + (xp - 130).toFixed(1) + '" y="231" width="120" height="10" fill="#d8dee4"' + S + '/><rect x="' + (xp - 10).toFixed(1) + '" y="206" width="10" height="56" fill="#2f6b3a"' + S + '/>';
     g += T(20, 24, "Log splitter, side view", "start", ' font-weight="700"') + T(20, 24 + 1.25 * FS, "Force of the ram: " + (a ? U.ff(s.p * U.Ac / (U === SYS.us ? 1 : 1000)) : "0"));
-    g += T(95, 206, "Cylinder", "middle") + T(lx + 55, 196 - gap, split ? "Split" : "Log", "middle", ' font-weight="700"') + T(392, 196, "Wedge", "end") + T(200, 300, "Beam", "middle");
+    g += T(95, 206, "Cylinder", "middle") + T(lx + 60, 196 - gap, split ? "Split" : "Log", "middle", ' font-weight="700"') + T(372, 300, "Wedge", "middle") + T(200, 300, "Beam", "middle");
     if (s.stall) g += T(200, 150, "The log is too tough: stall", "middle", ' font-weight="700" fill="#b42318"');
     if (s.over) g += T(200, 150, "The engine is overloaded", "middle", ' font-weight="700" fill="#b42318"');
     // ---------- circuit ----------
