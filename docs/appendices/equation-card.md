@@ -56,7 +56,17 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | \( F_\text{buckle} = \pi^2 \times E \times I / (K \times L)^2 \) | Buckling load of a rod; \( K \) is the mounting factor | 6.3 |
 | \( F_\text{allowable} = F_\text{buckle} / \text{safety factor} \) | Allowable push load on a rod | 6.3 |
 
-<p class="table-caption">Table A-6. Unit facts for the equations.</p>
+<p class="table-caption">Table A-6. Equations from Chapter 7.</p>
+
+| Equation | Meaning | Lesson |
+| --- | --- | --- |
+| \( N = \eta_v \times Q / V_d \) | Speed of a motor; use \( \eta_v = 1 \) for the theoretical speed | 7.1, 7.2 |
+| \( T = \eta_m \times \Delta p \times V_d / (2\pi) \) | Torque of a motor from the pressure difference across it | 7.2 |
+| \( \Delta p = 2\pi \times T / (\eta_m \times V_d) \) | Pressure difference that a load torque needs | 7.2 |
+| \( P = T \times \omega \) | Shaft power of a motor | 7.2 |
+| \( \eta_o = P_\text{shaft} / (\Delta p \times Q) = \eta_v \times \eta_m \) | Overall efficiency of a motor | 7.2 |
+
+<p class="table-caption">Table A-7. Unit facts for the equations.</p>
 
 | US customary | SI (metric) |
 | --- | --- |

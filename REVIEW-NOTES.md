@@ -279,3 +279,20 @@ File: `docs/ch06-cylinders/interactive/buckling.html`.
 - Chapter 6 is the first chapter with the new lesson parts: Common mistakes, Quick quiz (clickable, five questions), Challenge problem. The buckling animation has result tiles. Chapters 1 to 5 still need these parts.
 - **Friction (Lesson 6.2).** The new section states that a cylinder in good condition gives "about 90 to 95% of its theoretical force". Confirm the value.
 - **Cushions (Lesson 6.1).** A short section without numbers. The earlier e-book has a worked cushion example (stopping force = energy / cushion length) that can be added as a Deeper look if you want it.
+
+## Chapter 7: Motors and Rotary Actuators
+
+Two lessons: 7.1 How a Hydraulic Motor Works, 7.2 Motor Speed, Torque and Power. Both have the new parts (Common mistakes, Quick quiz, Challenge problem) and result tiles.
+
+**Interaction: inside a gear motor (Lesson 7.1).** File: `docs/ch07-motors/interactive/motor-direction.html`. Objective: flow direction sets the direction of rotation, and flow sets the speed. Controls: lever (Forward, Stop, Reverse) and flow (2 to 20 gpm; 10 to 80 L/min). Shows a gear motor with the oil colored by pressure. Prediction: the two hoses are swapped. Default: 6 in3/rev at 10 gpm gives 385 rpm; 100 cm3/rev at 40 L/min gives 400 rpm.
+
+**Interaction: motor speed, torque and power (Lesson 7.2).** File: `docs/ch07-motors/interactive/motor-performance.html`. Objective: flow and displacement set speed, load torque and displacement set pressure, and the motor stalls above the relief setting. Controls: flow, load torque (25 to 400 lb-ft; 50 to 600 N-m), three motor sizes (3, 6, 12 in3/rev; 50, 100, 200 cm3/rev), real motor checkbox (95% and 90%). Default: 385 rpm, 1,880 psi, 11.0 hp; SI 400 rpm, 12.6 MPa, 8.4 kW.
+
+**Open issues for the reviewers (Chapter 7).**
+
+- **Number of lessons.** The chapter has two lessons. Rotary actuators have one short section in Lesson 7.1. A third lesson on hydrostatic drives can be added if the course covers them here.
+- **Table 7.1-2.** The speed ranges for the motor types are typical values. Confirm them.
+- **Efficiencies.** The worked example uses 95% volumetric and 90% mechanical as example values.
+- **Case drain advice.** Lesson 7.1 says to connect the case drain line first. Confirm that this matches the tractors that your students use.
+- **Starting torque.** Lesson 7.2 states that a motor gives less torque from a standstill, with no number.
+- The hydraulic-motors site and the dynamometer simulator named in the placeholder were not available, so the chapter was not matched to them. The class-edition lab page is still a placeholder.

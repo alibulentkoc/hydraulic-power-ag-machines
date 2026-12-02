@@ -42,7 +42,9 @@ nav:
       - "6.3 Will the Rod Buckle?": ch06-cylinders/03-buckling.md
       - In the lab: ch06-cylinders/lab.md
   - "7. Motors and Rotary Actuators":
-      - Chapter: ch07-motors/index.md
+      - ch07-motors/index.md
+      - "7.1 How a Hydraulic Motor Works": ch07-motors/01-how-a-motor-works.md
+      - "7.2 Motor Speed, Torque and Power": ch07-motors/02-motor-speed-torque-and-power.md
       - In the lab: ch07-motors/lab.md
   - "8. Directional Control Valves":
       - Chapter: ch08-directional-control-valves/index.md
