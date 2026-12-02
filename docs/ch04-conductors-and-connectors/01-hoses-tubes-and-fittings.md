@@ -1,4 +1,4 @@
-# Lesson 4.1 Hoses, Tubes and Fittings
+# Lesson 4.1 Hoses, Tubes, Pipes and Fittings
 
 <p class="lesson-path">Chapter 4. Conductors and Connectors | Lesson 4.1 of 2</p>
 
@@ -8,7 +8,7 @@
 
 After this lesson, you will be able to:
 
-- Explain where a machine uses tubes and where it uses hoses.
+- Explain where a hydraulic system uses hoses, tubes and pipes, and how each one is sized.
 - Name the three layers of a hose and read the data printed on it.
 - Describe the three ways that fittings seal.
 - Recognize the common faults in hose routing and the signs that a hose must be replaced.
@@ -20,15 +20,29 @@ This lesson uses these ideas:
 - The oil pushes on the wall of a hose with the full system pressure (Lesson 2.1).
 - A leak of oil under pressure can inject oil through the skin (Lesson 1.3).
 
-Two terms are needed. A **conductor** is a part that carries the oil: a tube, a hose or a pipe. A **connector** joins conductors to each other or to a component: a fitting or a quick coupler.
+Two terms are needed. A **conductor** is a part that carries the oil: a hose, a tube or a pipe. A **connector** joins conductors to each other or to a component: a fitting or a quick coupler.
 
-## Tubes and hoses
+## Hoses, tubes and pipes
+
+A hydraulic system uses three kinds of conductor.
+
+<p class="table-caption">Table 4.1-1. The three kinds of conductor.</p>
+
+| Conductor | What it is | How its size is given | Where it is used |
+| --- | --- | --- | --- |
+| Hose | Flexible. Rubber or plastic with wire reinforcement | Inside diameter | Between parts that move against each other; to implements |
+| Tube | Rigid, with a thin wall. It is bent to shape and joined with fittings | Outside diameter and wall thickness | Fixed runs on a machine |
+| Pipe | Rigid, with a thick wall. Its ends are usually threaded | A nominal size and a schedule number for the wall thickness | Stationary systems, reservoirs and large low-pressure lines |
 
 **Steel tubes** are rigid. A machine uses them for fixed runs, for example along a loader arm or a frame. A tube is strong, lasts for many years, loses little pressure and takes little space. It cannot follow a part that moves.
 
 **Hoses** are flexible. A machine uses them between parts that move against each other: from the frame to a cylinder that swings, across a hinge, or from a tractor to an implement. A hose also absorbs vibration. A hose wears out: it has a limited life.
 
 Many lines use both. A tube carries the oil along the arm, and a short hose makes the last connection to the cylinder.
+
+**Pipes** have a thick wall and threaded ends. They are common in stationary hydraulic systems, such as a shop press or a power unit in a building, and for large lines at low pressure. Mobile machines use few pipes: threaded joints tend to loosen and leak with vibration, and pipe is heavy and cannot be bent easily.
+
+A pipe size is a name, not a measurement. A "1/2 in" pipe has an outside diameter of 0.840 in (21.3 mm), and its inside diameter depends on the wall thickness. The wall thickness is given by a **schedule** number: for the same nominal size, schedule 80 pipe has a thicker wall, a smaller inside diameter and a higher pressure rating than schedule 40 pipe. Read the inside diameter and the pressure rating from a pipe table. Do not measure a pipe and assume that the size name is one of its dimensions.
 
 ### How a hose is built
 
@@ -50,6 +64,26 @@ Every hose has a line of print along its length, called the **layline**. It give
 - **Standard.** The specification that the hose is built to, which fixes its construction and performance.
 - **Date of manufacture.** Rubber ages, even on a shelf.
 
+An example of a layline:
+
+```text
+MAKER NAME   SAE 100R2AT   -8   1/2 in   DN 12   WP 3,500 PSI (24 MPa)   2Q26
+```
+
+<p class="table-caption">Table 4.1-2. How to read the example layline. The content and its order differ between manufacturers.</p>
+
+| Printed text | Meaning |
+| --- | --- |
+| MAKER NAME | The manufacturer, often with a product name or part number |
+| SAE 100R2AT | The standard and the hose type. In this example, a hose with two layers of wire braid |
+| -8 | The dash size: 8/16 in |
+| 1/2 in | The inside diameter in inches |
+| DN 12 | The nominal inside diameter in millimeters |
+| WP 3,500 PSI (24 MPa) | The working pressure: the highest pressure for continuous use |
+| 2Q26 | The date of manufacture: the second quarter of 2026 |
+
+If the layline of an old hose is worn away, do not guess. Take the hose to a hose shop, or use the parts book of the machine.
+
 === "US customary"
 
     Hose sizes are often given as a **dash size**: the inside diameter in sixteenths of an inch. A -8 hose ("dash 8") has an inside diameter of 8/16 in, which is 1/2 in. A -12 hose is 12/16 in, which is 3/4 in.
@@ -68,11 +102,11 @@ This answers the practical question. Length and thread are not enough. The new h
 
 A fitting must hold the hose or tube and seal against the full pressure. Three sealing methods are common. They look alike, and parts of different types can start to thread together, so identify the type before you order or tighten a fitting.
 
-<p class="table-caption">Table 4.1-1. Three ways that fittings seal.</p>
+<p class="table-caption">Table 4.1-3. Three ways that fittings seal.</p>
 
 | Sealing method | How it seals | What to know |
 | --- | --- | --- |
-| Tapered thread | The threads get tighter as they screw in and seal on each other | Needs thread sealant. Can leak after it is disturbed, and can crack a port if it is tightened too far. Common on older machines |
+| Tapered thread | The threads get tighter as they screw in and seal on each other | The usual joint for pipe. Needs thread sealant. Can leak after it is disturbed, and can crack a port if it is tightened too far. Common on older machines |
 | Metal seat | A cone on one part presses on a matching flare or seat on the other | Needs no sealant. A scratch on the seat causes a leak. More torque does not cure a damaged seat |
 | Soft seal (O-ring) | A rubber O-ring is pressed between two flat or shaped surfaces | The most leak-free method. The O-ring must be present, undamaged and of the correct material |
 
@@ -92,7 +126,7 @@ Three things go wrong with couplers:
 
 Most hoses fail early because of the way they are fitted, not because of the pressure.
 
-<p class="table-caption">Table 4.1-2. Rules for hose routing.</p>
+<p class="table-caption">Table 4.1-4. Rules for hose routing.</p>
 
 | Rule | Reason |
 | --- | --- |
@@ -195,7 +229,8 @@ Five hoses run between a fixed fitting and a fitting on a part that moves. One i
 
 ## Key points
 
-- Tubes are for fixed runs. Hoses are for connections that move.
+- Hoses are for connections that move. Tubes are for fixed runs on a machine. Pipes are for stationary systems and large low-pressure lines.
+- A hose is sized by its inside diameter, a tube by its outside diameter and wall thickness, and a pipe by a nominal size and a schedule.
 - A hose has an inner tube, wire reinforcement and a cover. Its printed line gives the size, the working pressure, the standard and the date.
 - A dash size is the diameter in sixteenths of an inch: the inside diameter for hose, the outside diameter for tube.
 - Fittings seal with tapered threads, a metal seat or an O-ring. Identify the type before you replace or tighten one.
@@ -209,17 +244,27 @@ Five hoses run between a fixed fitting and a fitting on a part that moves. One i
 
     **Answer:** -6 is 6/16 in = 3/8 in = 9.5 mm. -16 is 16/16 in = 1 in = 25.4 mm.
 
-??? question "Practice 2: Match the replacement"
+??? question "Practice 2: Read a layline"
+    A layline reads: `MAKER NAME  SAE 100R1AT  -6  3/8 in  DN 10  WP 2,600 PSI (18 MPa)  4Q24`. (a) What is the inside diameter? (b) Can this hose be used in a line where the relief valve is set at 3,000 psi (21 MPa)? (c) When was it made?
+
+    **Answer:** (a) 3/8 in, about 10 mm. (b) No. Its working pressure of 2,600 psi (18 MPa) is below the highest pressure in the line. (c) In the fourth quarter of 2024.
+
+??? question "Practice 3: Hose, tube or pipe?"
+    Choose a hose, a tube or a pipe for each line: (a) from a tractor coupler to an implement cylinder, (b) a fixed run along the frame of a sprayer, (c) a large return line on a stationary power unit in a shop.
+
+    **Answer:** (a) hose, because the implement moves against the tractor. (b) tube. (c) pipe, or a large tube.
+
+??? question "Practice 4: Match the replacement"
     List four things that a replacement hose must match.
 
     **Answer:** the inside diameter, the working pressure, the type of fittings and the length. It must also suit the type of oil and the temperature.
 
-??? question "Practice 3: Name the fault"
+??? question "Practice 5: Name the fault"
     Name the routing fault in each case: (a) a hose is straight and tight when the cylinder is fully extended, (b) a hose makes a sharp bend right at the fitting, (c) the cover of a hose is worn through where it crosses a bracket.
 
     **Answer:** (a) too short: no slack. (b) the bend is too tight and starts at the fitting. (c) rubbing.
 
-??? question "Practice 4: Slack"
+??? question "Practice 6: Slack"
     === "US customary"
 
         The straight distance between two fittings is 45 in. How much slack does a 4% allowance give?
@@ -232,12 +277,12 @@ Five hoses run between a fixed fitting and a fitting on a part that moves. One i
 
         **Answer:** \( 0.04 \times 1{,}200 = 48 \) mm.
 
-??? question "Practice 5: The coupler does not connect"
+??? question "Practice 7: The coupler does not connect"
     An implement hose does not go into the tractor coupler, although it did last week. The implement has stood in the sun. What is the likely cause, and what do you do?
 
     **Answer:** oil is trapped in the hose, and the heat has raised its pressure. Release the pressure with the procedure in the manual. Do not hit the coupler or loosen a fitting under pressure.
 
-??? question "Practice 6: Explain"
+??? question "Practice 8: Explain"
     Explain why most hoses fail because of routing and not because of pressure.
 
     **Answer:** a hose of the correct rating has a large margin above the system pressure. A twist, a tight bend, a pull on the fittings or rubbing damages the wire or the cover a little with each movement of the machine, until the weakened hose bursts at normal pressure.

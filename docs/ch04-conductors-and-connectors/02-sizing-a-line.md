@@ -11,6 +11,7 @@ After this lesson, you will be able to:
 - Explain why the oil speed decides the inside diameter of a line.
 - Use speed guidelines for pressure lines, return lines and pump inlet lines.
 - Calculate the smallest inside diameter for a flow and choose a standard size.
+- Read a line sizing nomogram.
 - Explain working pressure and burst pressure, and choose a hose by its working pressure.
 
 ## Before you start
@@ -64,6 +65,26 @@ d = \sqrt{\frac{4A}{\pi}}
 \]
 
 4. Choose the next **larger** standard size.
+
+## A sizing chart: the nomogram
+
+Hose catalogs and textbooks give a chart for these steps, called a **nomogram**. It has three scales: flow, inside diameter and oil speed. A straight line through any two known values crosses the third scale at the answer. No calculation is needed.
+
+The nomogram below works the same way, and you can move the line.
+
+<iframe class="interactive" src="interactive/nomogram.html" title="Line sizing nomogram: three vertical scales for flow, inside diameter and oil speed, joined by a straight line that you can move. Choose to find the oil speed from a flow and a diameter, or the line size from a flow and a type of line. A table states the reading"></iframe>
+
+[Open the nomogram in a new tab](interactive/nomogram.html){target="_blank" rel="noopener"}
+
+**Try this:**
+
+1. Read the oil speed for the start values. Check which kinds of line this size suits.
+2. Drag the handle on the flow scale up and down. Watch the line turn about the diameter.
+3. Drag the handle on the diameter scale to a larger size. Watch the speed fall.
+4. Select **Line size**. Choose a flow and a type of line. Read the smallest diameter and the next larger standard size.
+5. For one flow, select **Pressure**, **Return** and **Pump inlet** in turn. Compare the three sizes.
+
+The colored parts of the speed scale show the guidelines of Table 4.2-1. The nomogram solves only \( v = Q / A \). It does not show the pressure loss, which the next animation does.
 
 ## Pressure rating
 
@@ -229,7 +250,7 @@ The 3/8 in (10 mm) hose is not a good replacement, although its pressure rating 
 - The pump sets the flow. The size of the line sets the oil speed.
 - A smaller line gives a higher speed, a much larger pressure loss and more heat.
 - Common speed guidelines are 20 ft/s (6 m/s) for pressure lines, 10 ft/s (3 m/s) for return lines and 4 ft/s (1.2 m/s) for pump inlet lines.
-- To size a line: \( A = Q / v \), then \( d = \sqrt{4A / \pi} \), then the next larger standard size.
+- To size a line: \( A = Q / v \), then \( d = \sqrt{4A / \pi} \), then the next larger standard size. A nomogram gives the same answer with a straight line.
 - The working pressure of the hose must be at least the highest pressure in the line. The burst pressure is a safety margin, not a usable pressure.
 - Check the pressure rating of the size that you choose, and of the fittings and couplers.
 
@@ -266,17 +287,30 @@ The 3/8 in (10 mm) hose is not a good replacement, although its pressure rating 
 
         **Answer:** the 21 MPa hose or the 28 MPa hose. The 16 MPa hose is below the highest pressure in the line.
 
-??? question "Practice 4: Use the animation"
+??? question "Practice 4: Use the nomogram"
+    === "US customary"
+
+        Use the nomogram. A pump delivers 20 gpm. Find the standard size for (a) the pressure line, (b) the return line and (c) the pump inlet line.
+
+        **Answer:** (a) 3/4 in (the smallest diameter is 0.64 in). (b) 1 in (0.90 in). (c) 1-1/2 in (1.43 in).
+
+    === "SI (metric)"
+
+        Use the nomogram. A pump delivers 80 L/min. Find the standard size for (a) the pressure line, (b) the return line and (c) the pump inlet line.
+
+        **Answer:** (a) 19 mm (the smallest diameter is 16.8 mm). (b) 25 mm (23.8 mm). (c) 38 mm (37.6 mm).
+
+??? question "Practice 5: Use the animation"
     Use the animation with the start values for the flow and the length. Select the pressure line. By what factor does the pressure loss change when you go from the start size to the next smaller size?
 
     **Answer:** in US units, from about 12 psi in the 1/2 in hose to about 70 psi in the 3/8 in hose: almost 6 times. In SI units, from about 0.93 bar in the 12.5 mm hose to about 4.1 bar in the 10 mm hose: more than 4 times.
 
-??? question "Practice 5: The slow fan"
+??? question "Practice 6: The slow fan"
     A planter fan motor turns too slowly. The hoses from the tractor are long, and a previous owner replaced one section with a smaller hose. Explain how this can cause the fault.
 
     **Answer:** the small section forces the oil to a high speed and loses much pressure. Less pressure is left at the motor, and the oil is hotter. If the pressure at the pump reaches its limit, less flow reaches the motor, so it turns more slowly. Replace the section with hose of the correct inside diameter.
 
-??? question "Practice 6: Explain"
+??? question "Practice 7: Explain"
     A student says, "A hose with a higher pressure rating is always a better replacement." Give one reason why this can be wrong.
 
     **Answer:** the pressure rating says nothing about the inside diameter. A stronger hose with a smaller inside diameter raises the oil speed and the pressure loss. A hose with more wire layers is also stiffer and has a larger smallest bend radius, so it can be hard to route correctly.

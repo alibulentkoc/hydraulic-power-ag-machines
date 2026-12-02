@@ -26,7 +26,7 @@ nav:
       - In the lab: ch03-hydraulic-fluids/lab.md
   - "4. Conductors and Connectors":
       - ch04-conductors-and-connectors/index.md
-      - "4.1 Hoses, Tubes and Fittings": ch04-conductors-and-connectors/01-hoses-tubes-and-fittings.md
+      - "4.1 Hoses, Tubes, Pipes and Fittings": ch04-conductors-and-connectors/01-hoses-tubes-and-fittings.md
       - "4.2 Sizing a Line: Velocity and Pressure Rating": ch04-conductors-and-connectors/02-sizing-a-line.md
       - In the lab: ch04-conductors-and-connectors/lab.md
   - "5. Pumps":
