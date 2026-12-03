@@ -131,7 +131,7 @@ The conveyor motor turns slowly with a high torque. It moves a belt or a chain o
 
 The spinner motor turns fast with a low torque. It turns a disc that throws the material in a wide band behind the truck. The spinner speed sets the width of the band.
 
-<iframe class="interactive" src="interactive/spreader.html?v=6" title="Granular spreader truck: sliders for the flow to the conveyor motor, the flow to the spinner motor and the ground speed, a lever for manual or automatic rate control, a lever for dry or wet material, a drawing of the truck from above and from the side, the circuit with ISO symbols for one pump, a priority valve and two motors, and tiles that state the application rate, the belt speed, the spinner speed and the band width"></iframe>
+<iframe class="interactive" src="interactive/spreader.html?v=7" title="Granular spreader truck: sliders for the flow to the conveyor motor, the flow to the spinner motor and the ground speed, a lever for manual or automatic rate control, a lever for dry or wet material, a drawing of the truck from above and from the side, the circuit with ISO symbols for one pump, a priority valve and two motors, and tiles that state the application rate, the belt speed, the spinner speed and the band width"></iframe>
 
 [Open the animation in a new tab](interactive/spreader.html){target="_blank" rel="noopener"}
 
@@ -143,9 +143,12 @@ One pump supplies both motors. Follow the oil from the bottom to the top.
 2. The square with an arrow and a spring, at the right of the pump, is the main relief valve. Its arrow is not in line with the ports, so the valve is closed.
 3. The frame with the dash-dot line above the pump is the priority valve. The frame shows that the parts inside are one valve. It has three ports: the inlet below, the priority port at the left and the port for the remaining flow at the right.
     - The two arcs with a long arrow are an adjustable orifice in the priority line. Its opening sets the flow to the conveyor motor.
-    - The two boxes are the two end positions of the compensator spool. The long lines above and below them mean that the spool can also stop at any position between the two. In the left box the inlet connects to the priority port. In the right box the inlet connects to the other port.
-    - The two dashed lines are pilot lines. One brings the pressure before the orifice to the right end of the spool. The other brings the pressure after the orifice to the spring end.
-    - A symbol shows a valve at rest, with the pump off. Then the spring holds the left box at the ports, and the right port is closed. When the pump runs, the spool does not stay there. It moves to a position between the two boxes, so both ports are partly open and oil flows to both motors. The drawing shows this: the two boxes slide to the left when more oil leaves at the right port.
+    - The three boxes are the positions of the compensator spool. The lines of the ports end at the box that is in use.
+    - The left box is the rest position, with the pump off. The spring holds it there. The inlet connects to the priority port, and the right port is closed.
+    - The middle box, with dashed sides, is the working position. The inlet connects to both ports, so oil flows to both motors. With the pump on, the spool is here, and the drawing shows this box at the ports.
+    - The right box is the other end position. The inlet connects to the right port only.
+    - The long lines above and below the boxes mean that the spool can stop at any place between the end positions. In the working position it opens one port more and the other port less until the flows are correct.
+    - The two dashed lines outside the boxes are pilot lines. One brings the pressure before the orifice to the right end of the spool. The other brings the pressure after the orifice to the spring end.
     - The spool moves until the pressure difference across the orifice balances the spring. A constant pressure difference across an orifice gives a constant flow (Lesson 9.1). All the flow above this value leaves at the right port.
 4. The circle with a triangle that points in is a motor. The oil leaves each motor and returns to the reservoir.
 5. The second relief valve, at the left, protects the conveyor motor line. It opens when the belt cannot move.
