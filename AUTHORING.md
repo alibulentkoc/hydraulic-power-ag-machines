@@ -255,3 +255,12 @@ Before developing the full e-book, create **one sample lesson** using these inst
 - Before a new animation or example is written, check the earlier sites of this project: hydraulic-cylinders, hydraulic-motors, hydraulic-pressure-valves, hydraulic-dynamometer, hydraulic-bottle-jack, hydraulic-circuit-designer, viscosity-measurement-lab, and the earlier e-book fluid-power-hydraulics. Link to them with a "Full simulation" box, and reuse their applications, values and drawing style.
 - Do not link from the self-paced edition to a page that names the course.
 - Each chapter has one complete agricultural machine example built like the front loader of Lesson 6.2: the machine, its circuit with ISO symbols, and controls, moving together. Chapter 10: the bale squeeze.
+
+## Direction from the instructor (December 2, 2026)
+
+These four points come before the other rules in this file.
+
+1. **The site must not look machine-made.** The layout is fine. Remove the things that give it away: the same eleven headings in every lesson, list items and paragraphs that start with a bold phrase, no author, no photographs, the stock theme icon.
+2. **Show me, then I follow.** Students of agricultural mechanization learn from a real example that they can see and operate. Each topic needs a real machine application with its look, an interactive simulation, and the circuit animation beside it, as in the pressure valves site. Do not ask the student to imagine.
+3. **ISO symbols and circuit reading are a main goal.** Every component is introduced with its ISO symbol. Every machine example shows its circuit with ISO symbols. Students must be able to read a hydraulic circuit by the end.
+4. **Agricultural first, not agricultural only.** Use other hydraulic machines where they show a circuit well. The instructor's list: a shop press; a cylinder that clamps a part while a second cylinder lowers a grinder driven by a hydraulic motor; hydraulic reels and other motor drives; cylinders in series; a cylinder and a motor in series; construction equipment; the combine (header height control, thresher, fan and other drives); hydraulic seeders; a granular applicator with a conveyor belt on a truck bed and a spinner driven by hydraulic motors; sprayer boom fold, extend and wrap for the road; other precision agriculture uses.
