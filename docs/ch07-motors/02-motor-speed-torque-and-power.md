@@ -140,7 +140,7 @@ The conveyor motor turns slowly with a high torque. It moves a belt or a chain o
 
 The spinner motor turns fast with a low torque. It turns a disc that throws the material in a wide band behind the truck. The spinner speed sets the width of the band.
 
-<iframe class="interactive" src="interactive/spreader.html" title="Granular spreader truck: sliders for the flow to the conveyor motor, the flow to the spinner motor and the ground speed, a lever for manual or automatic rate control, a lever for dry or wet material, a drawing of the truck from above and from the side, the circuit with ISO symbols, and tiles that state the application rate, the belt speed, the spinner speed and the band width"></iframe>
+<iframe class="interactive" src="interactive/spreader.html?v=2" title="Granular spreader truck: sliders for the flow to the conveyor motor, the flow to the spinner motor and the ground speed, a lever for manual or automatic rate control, a lever for dry or wet material, a drawing of the truck from above and from the side, the circuit with ISO symbols, and tiles that state the application rate, the belt speed, the spinner speed and the band width"></iframe>
 
 [Open the animation in a new tab](interactive/spreader.html){target="_blank" rel="noopener"}
 
