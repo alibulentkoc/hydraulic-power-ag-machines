@@ -1,6 +1,6 @@
 # Lesson 13.2 Proportional Valves, Sensors and Closed-Loop Control
 
-<p class="lesson-path">Chapter 13. Electrohydraulic Control (optional) | Lesson 13.2 of 2</p>
+<p class="lesson-path">Chapter 13. Electrohydraulic Control (optional) | Lesson 13.2 of 4</p>
 
 **A practical question.** A sprayer boom must stay about 20 in (50 cm) above the crop. The field is rolling, and the sprayer travels fast. No operator can correct the height of both boom wings all day. A sensor and a controller do it. But with the first setup the boom jerks up and down in steps. With another setup it follows the ground smoothly. What is the difference?
 

@@ -395,3 +395,7 @@ Two lessons: 9.1 How a Flow Control Valve Sets the Speed, 9.2 Meter-In, Meter-Ou
 - Example values to confirm: coil 8 ohms at 12 V, shift at 9 V and above; deadband 10 to 20%; sensor delay 0.25 s; boom speed 8 in/s (20 cm/s); gain 40%/in (16%/cm).
 - Tables 13.1-2 and 13.2-3 list common uses on farm machines from general knowledge, not from a project site. Please check them.
 - Not included: PVG valve wiring, CAN bus and ISOBUS, PID control beyond the proportional part.
+
+- Added on request: Lesson 13.3 (wiring diagrams, voltage loss, fault finding with a voltmeter; animation wiring-faults.html with a hidden-fault mode) and Lesson 13.4 (CAN bus, ISOBUS functionalities, PID control; animation pid-position.html).
+- ISOBUS functionality names follow the AEF (UT, AUX-N, TECU, TC-BAS, TC-GEO, TC-SC, TIM, ISB). CAN values (250,000 bits each second, 120 ohm terminators, 60 ohm check, about 130 bits for a message) are typical values; please check them against ISO 11783 for the final edition.
+- Example values to confirm: wire resistances in Table 13.3-3; corroded connector 6 ohms; bad ground 5 ohms; PID model with a 10% deadband and a 0.1 s delay.

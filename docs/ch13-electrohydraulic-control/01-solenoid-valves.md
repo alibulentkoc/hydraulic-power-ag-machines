@@ -1,6 +1,6 @@
 # Lesson 13.1 Solenoid Valves: Control with a Switch
 
-<p class="lesson-path">Chapter 13. Electrohydraulic Control (optional) | Lesson 13.1 of 2</p>
+<p class="lesson-path">Chapter 13. Electrohydraulic Control (optional) | Lesson 13.1 of 4</p>
 
 **A practical question.** A sprayer folds its booms with a small switch box in the cab. No hydraulic lever is near the operator. One morning the left boom does not unfold. The right boom works, and there is no oil leak. Is the fault in the hydraulic system or in the wiring, and how can you find out in one minute?
 

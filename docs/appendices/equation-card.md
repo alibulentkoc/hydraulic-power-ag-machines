@@ -129,6 +129,10 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | Sensor resolution | range / \( 2^N \) | 13.2 |
 | Error | target - measured value | 13.2 |
 | Proportional control | \( u = K \times \) error | 13.2 |
+| Voltage lost in a resistance | \( V_\text{lost} = I \times R \) | 13.3 |
+| Two terminators of a CAN bus | 120 ohms each, about 60 ohms between the two wires | 13.4 |
+| PID control | \( u = K_P \times e + K_I \times \) (sum of \( e \) over time) \( + K_D \times \) (rate of change of \( e \)) | 13.4 |
+| Error that stays with P only | deadband / \( K_P \) | 13.4 |
 
 <p class="table-caption">Table A-13. Unit facts for the equations.</p>
 

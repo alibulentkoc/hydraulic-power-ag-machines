@@ -76,6 +76,8 @@ nav:
       - ch13-electrohydraulic-control/index.md
       - "13.1 Solenoid Valves: Control with a Switch": ch13-electrohydraulic-control/01-solenoid-valves.md
       - "13.2 Proportional Valves, Sensors and Closed-Loop Control": ch13-electrohydraulic-control/02-proportional-valves-and-closed-loop.md
+      - "13.3 Wiring a Valve and Finding Electrical Faults": ch13-electrohydraulic-control/03-wiring-a-valve.md
+      - "13.4 CAN Bus, ISOBUS and PID Control": ch13-electrohydraulic-control/04-can-bus-isobus-and-pid.md
       - In the lab: ch13-electrohydraulic-control/lab.md
   - "14. Capstone: A Two-Cylinder Pick-and-Place Arm":
       - Chapter: ch14-capstone-pick-and-place/index.md
