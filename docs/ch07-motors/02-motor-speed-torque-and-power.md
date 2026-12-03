@@ -131,30 +131,33 @@ The conveyor motor turns slowly with a high torque. It moves a belt or a chain o
 
 The spinner motor turns fast with a low torque. It turns a disc that throws the material in a wide band behind the truck. The spinner speed sets the width of the band.
 
-<iframe class="interactive" src="interactive/spreader.html?v=3" title="Granular spreader truck: sliders for the flow to the conveyor motor, the flow to the spinner motor and the ground speed, a lever for manual or automatic rate control, a lever for dry or wet material, a drawing of the truck from above and from the side, the circuit with ISO symbols, and tiles that state the application rate, the belt speed, the spinner speed and the band width"></iframe>
+<iframe class="interactive" src="interactive/spreader.html?v=4" title="Granular spreader truck: sliders for the flow to the conveyor motor, the flow to the spinner motor and the ground speed, a lever for manual or automatic rate control, a lever for dry or wet material, a drawing of the truck from above and from the side, the circuit with ISO symbols for one pump, a priority valve and two motors, and tiles that state the application rate, the belt speed, the spinner speed and the band width"></iframe>
 
 [Open the animation in a new tab](interactive/spreader.html){target="_blank" rel="noopener"}
 
 ### Read the circuit
 
-Follow one motor circuit from the bottom to the top. The two circuits are the same.
+One pump supplies both motors. Follow the oil from the bottom to the top.
 
-1. The square with the letter M is the engine. The line through it is the shaft that turns the two pumps.
-2. Each circle with a triangle that points out is a fixed pump. The line below it comes from the reservoir.
-3. The square with an arrow and a spring at the side is the relief valve. Its arrow is not in line with the ports, so the valve is closed. It opens only when the motor cannot turn.
-4. The square with two arcs and a long arrow is an adjustable flow control valve. This type has three ports. It sends a set flow to the motor and returns the remaining pump flow to the reservoir at a low pressure.
-5. The circle with a triangle that points in is the motor. The oil leaves the motor and returns to the reservoir.
-6. The dashed line from the rate controller is an electrical signal. It is not an oil line.
+1. The square with the letter M is the engine. The circle with a triangle that points out is the fixed pump. The line below it comes from the reservoir.
+2. The square with an arrow and a spring, at the right of the pump, is the main relief valve. Its arrow is not in line with the ports, so the valve is closed.
+3. The wide box above the pump is the priority valve, drawn as a simplified symbol. The two arcs with a long arrow are an adjustable orifice. The valve sends a set flow to the left, to the conveyor motor. The remaining flow leaves at the right.
+4. The circle with a triangle that points in is a motor. The oil leaves each motor and returns to the reservoir.
+5. The second relief valve, at the left, protects the conveyor motor line. It opens when the belt cannot move.
+6. The square with two arcs and a long arrow, below the spinner motor, is an adjustable flow control valve with three ports. It sends a set flow to the spinner motor and returns the remaining flow to the reservoir.
+7. The dashed line from the rate controller is an electrical signal. It is not an oil line.
+
+Why a priority valve? Two motors on one pump do not share the flow by themselves. The oil takes the easier path, so a change of load at one motor changes the speed of the other. The priority valve gives the conveyor motor its set flow at any load. The application rate depends on this flow, so the conveyor comes first.
 
 ### Try this
 
 1. Answer the prediction question at the top.
 2. Increase the flow to the conveyor motor. Read the belt speed and the application rate.
-3. Increase the flow to the spinner motor. The band becomes wider. Find out why the application rate falls.
-4. Increase the ground speed. Read the application rate again.
-5. Select Automatic and change the ground speed. Watch the flow control valve of the conveyor motor.
-6. In Automatic, increase the ground speed to its largest value. Read the message.
-7. Select Wet, packed. Find the relief valve that opens, and read the pressure.
+3. Read the flow at the right port of the priority valve. Add it to the conveyor flow, and compare the sum with the pump flow.
+4. Set both flows to their largest values. Find out why the spinner motor does not get its set flow.
+5. Return to the first values and increase the ground speed. Read the application rate again.
+6. Select Automatic and change the ground speed. Watch the flow at the priority valve.
+7. Select Wet, packed. Find the relief valve that opens, and read the pressures.
 
 ### The application rate, step by step
 

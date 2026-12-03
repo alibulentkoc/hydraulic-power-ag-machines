@@ -11,7 +11,7 @@
 <div class="top">
   <div>
     <h1>Granular spreader truck: two hydraulic motors</h1>
-    <p class="muted">One motor drives the conveyor belt on the bed. A second motor turns the spinner at the rear. Simplified model.</p>
+    <p class="muted">One pump supplies two motors. One motor drives the conveyor belt on the bed. The second motor turns the spinner at the rear. Simplified model.</p>
   </div>
   <fieldset class="units"><legend>Units</legend>
     <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
@@ -60,7 +60,7 @@
   <section>
     <h2 class="vh">The spreader truck from the side and from above, and its circuit with ISO 1219 symbols (simplified)</h2>
     <div class="drawing">
-    <svg id="pic" viewBox="0 0 840 420" role="img" aria-label="On the left, a spreader truck from above with the band of material behind it, and from the side: a hopper, a conveyor belt on the bed that carries material to the rear, and a spinner disc that throws it. On the right, the circuit with ISO symbols: an engine drives two pumps. Each pump supplies one motor through a relief valve and an adjustable flow control valve. The flow that the motor does not use returns to the reservoir. The results table gives the same information as text.">
+    <svg id="pic" viewBox="0 0 840 420" role="img" aria-label="On the left, a spreader truck from above with the band of material behind it, and from the side: a hopper, a conveyor belt on the bed that carries material to the rear, and a spinner disc that throws it. On the right, the circuit with ISO symbols: an engine drives one pump with a main relief valve. A priority valve sends a set flow to the conveyor motor first. The remaining flow goes to the spinner motor through an adjustable flow control valve. A second relief valve protects the conveyor motor line. The results table gives the same information as text.">
       <g id="sys"></g>
     </svg>
     </div>
@@ -87,30 +87,33 @@
   // nC = motor rev/min per unit of flow, belt = belt travel per roller rev, m = material on one unit length of belt,
   // area = factor from (mass/min) / (speed x width) to the rate unit, vmin = ground speed in length per minute
   var SYS = {
-    us: { C: [1, 10, 0.5, 4, "gpm"], Sp: [4, 10, 0.5, 8, "gpm"], V: [4, 20, 1, 10, "mph"], Qp: 10, relief: 2000, pDry: 900, pWet: 2300, pSpin: 600, nRef: 660, target: 400,
+    us: { C: [1, 10, 0.5, 4, "gpm"], Sp: [4, 10, 0.5, 8, "gpm"], V: [4, 20, 1, 10, "mph"], Qp: 16, relief: 2000, main: 2500, dp: 100, pDry: 900, pWet: 2300, pSpin: 600, nRef: 660, target: 400,
           nC: 231 / 12, nS: 231 / 2.8, gear: 6, belt: Math.PI * 6 / 12, m: 18.75, wk: 13, area: 43560, vmin: 88,
-          txt: "Conveyor motor: 12 in³/rev with a 6:1 gearbox and a 6 in drive roller. Gate: 1.5 in by 30 in. Material: 60 lb/ft³. Spinner motor: 2.8 in³/rev. Each pump: 10 gpm. Relief valves: 2,000 psi. Target rate in Automatic: 400 lb/acre.",
+          txt: "Conveyor motor: 12 in³/rev with a 6:1 gearbox and a 6 in drive roller. Gate: 1.5 in by 30 in. Material: 60 lb/ft³. Spinner motor: 2.8 in³/rev. Pump: 16 gpm. Relief valve of the conveyor line: 2,000 psi. Main relief valve: 2,500 psi. Target rate in Automatic: 400 lb/acre.",
           fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; }, fq: function (q) { return q.toFixed(1) + " gpm"; }, fb: function (b) { return b.toFixed(1) + " ft/min"; },
           fr: function (r) { return fmt(Math.round(r / 5) * 5) + " lb/acre"; }, fw: function (w) { return w.toFixed(0) + " ft"; }, fm: function (m) { return fmt(Math.round(m)) + " lb/min"; }, fv: function (v) { return v + " mph"; } },
-    si: { C: [4, 40, 1, 15, "L/min"], Sp: [15, 40, 1, 30, "L/min"], V: [6, 32, 1, 16, "km/h"], Qp: 40, relief: 14, pDry: 6, pWet: 16, pSpin: 4, nRef: 650, target: 450,
+    si: { C: [4, 40, 1, 15, "L/min"], Sp: [15, 40, 1, 30, "L/min"], V: [6, 32, 1, 16, "km/h"], Qp: 60, relief: 14, main: 17, dp: 0.7, pDry: 6, pWet: 16, pSpin: 4, nRef: 650, target: 450,
           nC: 1000 / 200, nS: 1000 / 46, gear: 6, belt: Math.PI * 0.15, m: 30, wk: 43, area: 10000, vmin: 1000 / 60,
-          txt: "Conveyor motor: 200 cm³/rev with a 6:1 gearbox and a 150 mm drive roller. Gate: 40 mm by 750 mm. Material: 1,000 kg/m³. Spinner motor: 46 cm³/rev. Each pump: 40 L/min. Relief valves: 14 MPa. Target rate in Automatic: 450 kg/ha.",
+          txt: "Conveyor motor: 200 cm³/rev with a 6:1 gearbox and a 150 mm drive roller. Gate: 40 mm by 750 mm. Material: 1,000 kg/m³. Spinner motor: 46 cm³/rev. Pump: 60 L/min. Relief valve of the conveyor line: 14 MPa. Main relief valve: 17 MPa. Target rate in Automatic: 450 kg/ha.",
           fp: function (p) { return p.toFixed(1) + " MPa"; }, fq: function (q) { return q.toFixed(0) + " L/min"; }, fb: function (b) { return b.toFixed(1) + " m/min"; },
           fr: function (r) { return fmt(Math.round(r / 5) * 5) + " kg/ha"; }, fw: function (w) { return w.toFixed(1) + " m"; }, fm: function (m) { return fmt(Math.round(m)) + " kg/min"; }, fv: function (v) { return v + " km/h"; } }
   };
   var U = SYS.us, st = { C: 0, Sp: 0, V: 0, mode: "man", mat: "dry" }, phase = 0, bph = 0, sph = 0, wph = 0, last = null, lastKey = "";
   function col(p) { return p > 0.6 * U.relief ? HI : p > 0.1 * U.relief ? MID : LO; }
   function calc() {
-    var s = {};
-    s.nS = st.Sp * U.nS; s.w = s.nS / U.wk; s.pS = U.pSpin * Math.pow(s.nS / U.nRef, 2);
-    var perQ = U.nC / U.gear * U.belt * U.m;                 // mass per minute for one unit of flow
-    s.need = U.target * st.V * U.vmin * s.w / U.area / perQ;  // flow that the target rate needs
+    var s = {}, perQ = U.nC / U.gear * U.belt * U.m;          // mass per minute for one unit of flow
+    var k = U.target * st.V * U.vmin / U.area / perQ * U.nS / U.wk; // conveyor flow that the target needs for one unit of spinner flow
+    s.need = k * st.Sp + st.Sp <= U.Qp ? k * st.Sp : k * U.Qp / (1 + k);
     s.stall = st.mat === "wet";
+    s.rest = U.Qp - st.C;                                     // flow that the priority valve passes on
+    s.qS = Math.min(st.Sp, s.rest); s.starve = st.Sp > s.rest + 1e-6;
+    s.nS = s.qS * U.nS; s.w = s.nS / U.wk; s.pS = U.pSpin * Math.pow(s.nS / U.nRef, 2);
     s.pC = s.stall ? U.relief : U.pDry;
     s.qC = s.stall ? 0 : st.C;
+    s.pP = Math.max(s.pC, s.pS) + U.dp;
     s.nC = s.qC * U.nC; s.belt = s.nC / U.gear * U.belt; s.mdot = s.belt * U.m;
     s.rate = s.mdot / (st.V * U.vmin * s.w) * U.area;
-    s.short = st.mode === "auto" && !s.stall && s.need > U.Qp + 1e-6;
+    s.short = st.mode === "auto" && !s.stall && s.need > U.C[1] + 1e-6;
     return s;
   }
   function tank(x, y) { return '<path d="M' + (x - 12) + ',' + y + ' v8 h24 v-8"' + K + '/>'; }
@@ -121,20 +124,35 @@
       '<path d="M' + (x - 9) + ',' + (y - 11) + ' q8,11 0,22 M' + (x + 9) + ',' + (y - 11) + ' q-8,11 0,22"' + K + '/>' +
       '<line x1="' + (x - 15) + '" y1="' + (y + 15) + '" x2="' + (x + 12) + '" y2="' + (y - 12) + '" stroke="#24292f" stroke-width="1.8"/><path d="M' + (x + 16) + ',' + (y - 16) + ' l-9,2 l7,7 z" fill="#24292f"/>';
   }
-  // one motor circuit: pump at the bottom, relief valve at the right, flow control valve, motor, return line at the left
-  function branch(x, q, p, stall, lbl, rpm) {
-    var g = "", c = col(p), xr = x + 60, xt = x - 50, by = stall ? 0 : (U.Qp - q > 1e-6 ? 1 : 0), mv = q > 0 ? 1 : 0;
-    g += H.pipe([[x, 398], [x, 386]], LO, 0, phase, 6) + H.pipe([[x, 358], [x, 245]], c, 1, phase, 6);
-    g += H.pipe([[x, 262], [xr, 262], [xr, 280]], c, stall ? 1 : 0, phase, 6) + H.pipe([[xr, 320], [xr, 332]], LO, stall ? 1 : 0, phase, 6);
-    g += H.pipe([[x, 205], [x, 176]], c, mv, phase, 6);
-    g += H.pipe([[x, 144], [x, 122], [xt, 122], [xt, 262]], LO, mv, phase, 6) + H.pipe([[x - 20, 235], [xt, 235]], LO, by, phase, 6);
-    g += H.relief(xr, 300, stall) + fcv(x, 225) + motor(x, 160) + pump(x, 372);
-    g += '<circle cx="' + x + '" cy="262" r="3.5" fill="#24292f"/><circle cx="' + xt + '" cy="235" r="3.5" fill="#24292f"/>';
-    g += tank(x, 398) + tank(xr, 332) + tank(xt, 262);
-    g += T(x + 24, 154, lbl) + T(x + 24, 154 + 1.15 * H.FS, rpm, "start", ' font-weight="700"');
-    g += T(x + 26, 221, "Flow control") + T(x + 26, 221 + 1.15 * H.FS, U.fq(q), "start", ' font-weight="700"');
-    g += T(x - 9, 300, U.fp(p), "end", ' font-weight="700"');
-    g += T(xr - 22, 357, stall ? "Relief: open" : "Relief: closed", "start", stall ? ' font-weight="700" fill="#b42318"' : "");
+  // priority valve, simplified symbol: inlet below, priority port at the left through an adjustable orifice, remaining flow at the right
+  function prio(x, y) {
+    return '<rect x="' + (x - 30) + '" y="' + (y - 20) + '" width="60" height="40" fill="#fff3c4" stroke="#24292f" stroke-width="2"/>' +
+      '<path d="M' + x + ',' + (y + 20) + ' V' + y + ' M' + (x - 30) + ',' + y + ' H' + (x + 22) + '"' + K + '/><path d="M' + (x + 29) + ',' + y + ' l-9,-4 v8 z" fill="#24292f"/>' +
+      '<path d="M' + (x - 23) + ',' + (y - 9) + ' q8,6 16,0 M' + (x - 23) + ',' + (y + 9) + ' q8,-6 16,0"' + K + '/>' +
+      '<line x1="' + (x - 26) + '" y1="' + (y + 14) + '" x2="' + (x - 6) + '" y2="' + (y - 12) + '" stroke="#24292f" stroke-width="1.8"/><path d="M' + (x - 3) + ',' + (y - 16) + ' l-9,3 l6,6 z" fill="#24292f"/>';
+  }
+  function circuit(s) {
+    var g = "", FS = H.FS, cP = col(s.pP), cC = col(s.pC), cS = col(s.pS), mC = s.qC > 0 ? 1 : 0, by = st.Sp < s.rest - 1e-6 ? 1 : 0;
+    // pump, main relief valve
+    g += H.pipe([[630, 398], [630, 386]], LO, 0, phase, 6) + H.pipe([[630, 358], [630, 300]], cP, 1, phase, 6);
+    g += H.pipe([[630, 340], [700, 340], [700, 346]], cP, 0, phase, 6) + H.pipe([[700, 386], [700, 396]], LO, 0, phase, 6);
+    // priority port to the conveyor motor, with its relief valve
+    g += H.pipe([[600, 280], [520, 280], [520, 176]], cC, s.stall ? 0 : 1, phase, 6) + H.pipe([[600, 280], [520, 280], [520, 236]], cC, s.stall ? 1 : 0, phase, 6);
+    g += H.pipe([[520, 236], [458, 236], [458, 250]], cC, s.stall ? 1 : 0, phase, 6) + H.pipe([[458, 290], [458, 302]], LO, s.stall ? 1 : 0, phase, 6);
+    g += H.pipe([[520, 144], [520, 122], [470, 122], [470, 190]], LO, mC, phase, 6);
+    // remaining flow to the spinner motor
+    g += H.pipe([[660, 280], [740, 280], [740, 245]], cS, 1, phase, 6) + H.pipe([[740, 205], [740, 176]], cS, 1, phase, 6);
+    g += H.pipe([[740, 144], [740, 122], [690, 122], [690, 240]], LO, 1, phase, 6) + H.pipe([[720, 235], [690, 235]], LO, by, phase, 6);
+    g += H.relief(700, 366, false) + H.relief(458, 270, s.stall) + prio(630, 280) + fcv(740, 225) + motor(520, 160) + motor(740, 160) + pump(630, 372);
+    g += '<circle cx="630" cy="340" r="3.5" fill="#24292f"/><circle cx="520" cy="236" r="3.5" fill="#24292f"/><circle cx="690" cy="235" r="3.5" fill="#24292f"/>';
+    g += tank(630, 398) + tank(700, 396) + tank(458, 302) + tank(470, 190) + tank(690, 240);
+    g += '<line x1="595" y1="372" x2="616" y2="372" stroke="#24292f" stroke-width="3"/><rect x="575" y="362" width="20" height="20" fill="#ffffff" stroke="#24292f" stroke-width="2"/>' + T(585, 377, "M", "middle", ' font-weight="700" font-size="12"');
+    g += T(512, 92, "Conveyor motor", "middle") + T(512, 92 + 1.15 * FS, fmt(Math.round(s.nC)) + " rpm", "middle", ' font-weight="700"');
+    g += T(748, 92, "Spinner motor", "middle") + T(748, 92 + 1.15 * FS, fmt(Math.round(s.nS / 10) * 10) + " rpm", "middle", s.starve ? ' font-weight="700" fill="#b42318"' : ' font-weight="700"');
+    g += T(535, 222, U.fp(s.pC), "start", ' font-weight="700"') + T(566, 267, U.fq(st.C), "middle", ' font-weight="700"');
+    g += T(701, 267, U.fq(s.rest), "middle", ' font-weight="700"') + T(766, 230, U.fq(s.qS), "start", ' font-weight="700"') + T(754, 270, U.fp(s.pS), "start", ' font-weight="700"');
+    g += T(668, 309, "Priority valve") + T(616, 326, U.fp(s.pP), "end", ' font-weight="700"') + T(568, 377, "Pump: " + U.fq(U.Qp).replace(".0", ""), "end");
+    g += T(424, 330, s.stall ? "Relief: open" : "Relief: closed", "start", s.stall ? ' font-weight="700" fill="#b42318"' : "") + T(712, 332, "Relief: closed");
     return g;
   }
   function draw(s) {
@@ -178,25 +196,23 @@
     g += T(16, 396, "Rate: " + (on ? U.fr(s.rate) : "0"), "start", ' font-weight="700"') + T(318, 252, "Gate", "end");
     // ---------- circuit ----------
     g += T(426, 24, "Circuit, ISO 1219 symbols", "start", ' font-weight="700"');
-    g += '<line x1="494" y1="372" x2="676" y2="372" stroke="#24292f" stroke-width="3"/>';
-    g += branch(480, s.qC, s.pC, s.stall, "Conveyor motor", fmt(Math.round(s.nC)) + " rpm") + branch(690, st.Sp, s.pS, false, "Spinner motor", fmt(Math.round(s.nS / 10) * 10) + " rpm");
-    g += '<rect x="575" y="362" width="20" height="20" fill="#ffffff" stroke="#24292f" stroke-width="2"/>' + T(585, 377, "M", "middle", ' font-weight="700" font-size="12"');
-    g += T(585, 404, "Two pumps, " + U.fq(U.Qp).replace(".0", "") + " each", "middle");
+    g += circuit(s);
     // rate controller
     g += '<rect x="520" y="44" width="130" height="28" rx="4" fill="' + (auto ? "#dbe9f6" : "#f6f8fa") + '" stroke="#24292f" stroke-width="1.5"/>' + T(585, 63, "Rate controller", "middle", auto ? ' font-weight="700"' : ' fill="#57606a"');
     g += T(658, 63, auto ? "on" : "off", "start", auto ? ' font-weight="700"' : ' fill="#57606a"');
-    g += '<path d="M520,58 H455 V215 H460" stroke="' + (auto ? "#1f6feb" : "#8b949e") + '" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>';
+    g += '<path d="M585,72 V200 H614 V262" stroke="' + (auto ? "#1f6feb" : "#8b949e") + '" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>';
     $("sys").innerHTML = g;
   }
   function describe(s) {
     var auto = st.mode === "auto";
     var rows = [["Application rate", s.belt > 0 ? U.fr(s.rate) : "0"], ["Belt speed", U.fb(s.belt)], ["Material off the belt", U.fm(s.mdot)], ["Spinner speed", fmt(Math.round(s.nS / 10) * 10) + " rpm"], ["Band width", U.fw(s.w)],
-      ["Conveyor motor", fmt(Math.round(s.nC)) + " rpm at " + U.fp(s.pC)], ["Spinner motor pressure", U.fp(s.pS)], ["Rate control", auto ? "Automatic, target " + U.fr(U.target) : "Manual"]];
+      ["Conveyor motor", fmt(Math.round(s.nC)) + " rpm at " + U.fp(s.pC)], ["Spinner motor", U.fq(s.qS) + " at " + U.fp(s.pS)], ["Pump", U.fq(U.Qp) + " at " + U.fp(s.pP)], ["Rate control", auto ? "Automatic, target " + U.fr(U.target) : "Manual"]];
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
-    var msg = s.stall ? "The wet, packed material needs more torque than the conveyor motor can make at the relief setting. The pressure rises to " + U.fp(U.relief) + ", the relief valve opens, and the belt stops. The spinner still turns, but no material reaches it. A motor with a larger displacement, or a smaller gate opening, gets the belt moving again."
-      : s.short ? "The target rate needs " + U.fq(s.need) + " at the conveyor motor, but the pump gives only " + U.fq(U.Qp) + ". The controller has the valve fully open, and the rate is below the target. Slow down, or make the band narrower."
-      : auto ? "The controller reads the ground speed and sets the flow control valve. The belt speed follows the ground speed, so the rate stays at the target. Change the ground speed and watch the flow to the conveyor motor."
-      : "Manual. The flow sets the motor speed. The conveyor motor sets how much material leaves the belt each minute. The spinner motor sets the width of the band. The rate on the field also depends on the ground speed: change it and watch the rate.";
+    var msg = s.stall ? "The wet, packed material needs more torque than the conveyor motor can make at the relief setting. The pressure in the conveyor line rises to " + U.fp(U.relief) + ", the relief valve of that line opens, and the belt stops. The spinner still turns, but no material reaches it. A motor with a larger displacement, or a smaller gate opening, gets the belt moving again."
+      : s.short ? "The target rate needs " + U.fq(s.need) + " at the conveyor motor, but the priority valve gives only " + U.fq(U.C[1]) + " when it is fully open. The rate is below the target. Slow down, or make the band narrower."
+      : s.starve ? "The conveyor motor has priority. It takes " + U.fq(st.C) + " of the " + U.fq(U.Qp) + " from the pump. Only " + U.fq(s.rest) + " remains for the spinner motor, which is less than its setting. The spinner slows down, and the band becomes narrower."
+      : auto ? "The controller reads the ground speed and sets the priority valve. The belt speed follows the ground speed, so the rate stays at the target. Change the ground speed and watch the flow to the conveyor motor."
+      : "Manual. One pump supplies both motors. The priority valve sends a set flow to the conveyor motor first, and the remaining flow goes to the spinner motor. The conveyor motor sets how much material leaves the belt each minute. The spinner motor sets the width of the band. The rate on the field also depends on the ground speed.";
     var el = $("status"); el.className = "status" + (s.stall || s.short ? " stall" : ""); el.textContent = msg;
   }
   var setC, setS, setV;
@@ -205,15 +221,15 @@
     var dt = Math.min(0.1, (ts - last) / 1000); last = ts;
     var s = calc();
     if (st.mode === "auto") {
-      var q = Math.max(U.C[0], Math.min(U.Qp, Math.round(s.need / U.C[2] * 5) * U.C[2] / 5));
+      var q = Math.max(U.C[0], Math.min(U.C[1], Math.round(s.need / U.C[2] * 5) * U.C[2] / 5));
       if (Math.abs(q - st.C) > 1e-6) { setC(q); s = calc(); }
     }
     if (!H.still) {
       phase += dt * 50;
-      bph += dt * 40 * s.qC / U.Qp; sph += dt * (1.2 + 2.6 * st.Sp / U.Qp); wph += dt * 3 * st.V / U.V[1];
+      bph += dt * 40 * s.qC / U.C[1]; sph += dt * (1.2 + 2.6 * s.qS / U.Sp[1]); wph += dt * 3 * st.V / U.V[1];
     }
     draw(s);
-    var key = [st.C, st.Sp, st.V, st.mode, st.mat, U === SYS.us].join("|");
+    var key = [st.C, st.Sp, st.V, st.mode, st.mat, U === SYS.us].join("|") + s.starve;
     if (key !== lastKey) { lastKey = key; describe(s); H.report(); }
     requestAnimationFrame(tick);
   }
