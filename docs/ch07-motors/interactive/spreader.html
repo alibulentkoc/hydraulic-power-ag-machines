@@ -11,7 +11,7 @@
 <div class="top">
   <div>
     <h1>Granular spreader truck: two hydraulic motors</h1>
-    <p class="muted">One pump supplies two motors. One motor drives the conveyor belt on the bed. The second motor turns the spinner at the rear. Simplified model.</p>
+    <p class="muted">One pump supplies two hydraulic motors. One motor drives the conveyor belt on the bed. The second motor turns the spinner at the rear. Simplified model.</p>
   </div>
   <fieldset class="units"><legend>Units</legend>
     <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
@@ -58,13 +58,13 @@
 </form>
 <div class="stage">
   <section>
-    <h2 class="vh">The spreader truck from the side and from above, and its circuit with ISO 1219 symbols (simplified)</h2>
+    <h2 class="vh">The spreader truck from the side and from above (simplified)</h2>
     <div class="drawing">
-    <svg id="pic" viewBox="0 0 840 420" role="img" aria-label="On the left, a spreader truck from above with the band of material behind it, and from the side: a hopper, a conveyor belt on the bed that carries material to the rear, and a spinner disc that throws it. On the right, the circuit with ISO symbols: an engine drives one pump with a main relief valve. A priority valve, drawn with its full symbol (an adjustable orifice and a compensator spool with three positions and two pilot lines), sends a set flow to the conveyor motor first. The remaining flow goes to the spinner motor through an adjustable flow control valve. A second relief valve protects the conveyor motor line. The results table gives the same information as text.">
+    <svg id="pic" viewBox="0 70 840 258" role="img" aria-label="On the left, a spreader truck from the side: a hopper, a conveyor belt on the bed that carries material to the rear, and a spinner disc that throws it. On the right, the truck from above with the band of material behind it. The results table gives the same information as text.">
       <g id="sys"></g>
     </svg>
     </div>
-    <p class="cap">Red = high pressure. Orange = medium pressure. Blue = low pressure. The truck and the circuit move together. Not to scale.</p>
+    <p class="cap">The belt, the spinner and the band follow the controls. Not to scale.</p>
   </section>
   <section class="panel">
     <table>
@@ -116,71 +116,17 @@
     s.short = st.mode === "auto" && !s.stall && s.need > U.C[1] + 1e-6;
     return s;
   }
-  function tank(x, y) { return '<path d="M' + (x - 12) + ',' + y + ' v8 h24 v-8"' + K + '/>'; }
-  function pump(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="14" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M' + x + ',' + (y - 14) + ' l-6,10 h12 z" fill="#24292f"/>'; }
-  function motor(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="16" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M' + x + ',' + (y + 5) + ' l-6,10 h12 z" fill="#24292f"/>'; }
-  function fcv(x, y) {
-    return '<rect x="' + (x - 20) + '" y="' + (y - 20) + '" width="40" height="40" fill="#fff3c4" stroke="#24292f" stroke-width="2"/>' +
-      '<path d="M' + (x - 9) + ',' + (y - 11) + ' q8,11 0,22 M' + (x + 9) + ',' + (y - 11) + ' q-8,11 0,22"' + K + '/>' +
-      '<line x1="' + (x - 15) + '" y1="' + (y + 15) + '" x2="' + (x + 12) + '" y2="' + (y - 12) + '" stroke="#24292f" stroke-width="1.8"/><path d="M' + (x + 16) + ',' + (y - 16) + ' l-9,2 l7,7 z" fill="#24292f"/>';
-  }
-  // Priority valve, ISO 1219-1 detailed symbol inside a dash-dot enclosure (x 548 to 704, y 216 to 308).
-  // P below at x = 630. CF (priority port) leaves at the left through the adjustable orifice. EF (remaining flow) leaves at the right.
-  // The compensator spool is drawn with three boxes: the two end positions, and between them the working position
-  // (dashed sides), in which P connects to both ports. With the pump on, the working position is at the ports.
-  function prio() {
-    var g = "", D = ' stroke="#24292f" stroke-width="1.4" fill="none" stroke-dasharray="5 3"', i, bx;
-    g += '<rect x="548" y="216" width="156" height="92" fill="#fff8dc" stroke="#24292f" stroke-width="1.5" stroke-dasharray="10 3 2 3"/>';
-    g += '<path d="M622,262 V236 H548 M638,262 V248 H704 M630,296 V308"' + K + '/>';
-    // adjustable orifice in the priority line
-    g += '<path d="M572,228 q9,6 18,0 M572,244 q9,-6 18,0"' + K + '/><line x1="570" y1="250" x2="589" y2="225" stroke="#24292f" stroke-width="1.8"/><path d="M592,221 l-9,3 l6,6 z" fill="#24292f"/>';
-    // pilot lines: before the orifice to the right end of the spool, after the orifice to the spring end
-    g += '<path d="M602,236 V225 H696 V279 H675"' + D + '/><path d="M559,236 V279"' + D + '/>';
-    g += '<circle cx="602" cy="236" r="2.5" fill="#24292f"/><circle cx="559" cy="236" r="2.5" fill="#24292f"/>';
-    g += '<rect x="585" y="262" width="90" height="34" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M615,262 V296 M645,262 V296" stroke="#24292f" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>';
-    g += '<line x1="585" y1="258" x2="675" y2="258" stroke="#24292f" stroke-width="1.5"/><line x1="585" y1="300" x2="675" y2="300" stroke="#24292f" stroke-width="1.5"/>';
-    function toCF(b) { return '<line x1="' + (b + 15) + '" y1="296" x2="' + (b + 8) + '" y2="273" stroke="#24292f" stroke-width="2"/><path d="M' + (b + 7) + ',263 l-3,11 h8 z" fill="#24292f"/>'; }
-    function toEF(b) { return '<line x1="' + (b + 15) + '" y1="296" x2="' + (b + 22) + '" y2="273" stroke="#24292f" stroke-width="2"/><path d="M' + (b + 23) + ',263 l-5,11 h8 z" fill="#24292f"/>'; }
-    function shut(x) { return '<path d="M' + x + ',262 v8 m-4,0 h8"' + K + '/>'; }
-    g += toCF(585) + shut(608) + toCF(615) + toEF(615) + toEF(645) + shut(652);
-    g += '<path d="M585,279 l-2,-6 l-5,12 l-5,-12 l-5,12 l-5,-12 l-4,6" stroke="#24292f" stroke-width="1.5" fill="none"/>';
-    return g;
-  }
-  function circuit(s) {
-    var g = "", FS = H.FS, cP = col(s.pP), cC = col(s.pC), cS = col(s.pS), mC = s.qC > 0 ? 1 : 0, by = st.Sp < s.rest - 1e-6 ? 1 : 0;
-    // pump, main relief valve
-    g += H.pipe([[630, 398], [630, 386]], LO, 0, phase, 6) + H.pipe([[630, 358], [630, 308]], cP, 1, phase, 6);
-    g += H.pipe([[630, 340], [700, 340], [700, 346]], cP, 0, phase, 6) + H.pipe([[700, 386], [700, 396]], LO, 0, phase, 6);
-    // priority port to the conveyor motor, with its relief valve
-    g += H.pipe([[520, 214], [520, 176]], cC, mC, phase, 6) + H.pipe([[548, 236], [520, 236], [520, 214]], cC, 1, phase, 6);
-    g += H.pipe([[520, 214], [458, 214], [458, 228]], cC, s.stall ? 1 : 0, phase, 6) + H.pipe([[458, 268], [458, 280]], LO, s.stall ? 1 : 0, phase, 6);
-    g += H.pipe([[520, 144], [520, 122], [470, 122], [470, 190]], LO, mC, phase, 6);
-    // remaining flow to the spinner motor
-    g += H.pipe([[704, 248], [740, 248], [740, 235]], cS, 1, phase, 6) + H.pipe([[740, 195], [740, 176]], cS, 1, phase, 6);
-    g += H.pipe([[740, 144], [740, 122], [790, 122], [790, 240]], LO, 1, phase, 6) + H.pipe([[760, 225], [790, 225]], LO, by, phase, 6);
-    g += prio();
-    g += H.relief(700, 366, false) + H.relief(458, 248, s.stall) + fcv(740, 215) + motor(520, 160) + motor(740, 160) + pump(630, 372);
-    g += '<circle cx="630" cy="340" r="3.5" fill="#24292f"/><circle cx="520" cy="214" r="3.5" fill="#24292f"/><circle cx="790" cy="225" r="3.5" fill="#24292f"/>';
-    g += tank(630, 398) + tank(700, 396) + tank(458, 280) + tank(470, 190) + tank(790, 240);
-    g += '<line x1="595" y1="372" x2="616" y2="372" stroke="#24292f" stroke-width="3"/><rect x="575" y="362" width="20" height="20" fill="#ffffff" stroke="#24292f" stroke-width="2"/>' + T(585, 377, "M", "middle", ' font-weight="700" font-size="12"');
-    g += T(512, 92, "Conveyor motor", "middle") + T(512, 92 + 1.15 * FS, fmt(Math.round(s.nC)) + " rpm", "middle", ' font-weight="700"');
-    g += T(748, 92, "Spinner motor", "middle") + T(748, 92 + 1.15 * FS, fmt(Math.round(s.nS / 10) * 10) + " rpm", "middle", s.starve ? ' font-weight="700" fill="#b42318"' : ' font-weight="700"');
-    g += T(530, 186, U.fq(st.C), "start", ' font-weight="700"') + T(530, 186 + 1.15 * FS, U.fp(s.pC), "start", ' font-weight="700"');
-    g += T(712, 272, U.fq(s.rest), "start", ' font-weight="700"') + T(712, 272 + 1.15 * FS, U.fp(s.pS), "start", ' font-weight="700"');
-    g += T(714, 208, U.fq(s.qS), "end", ' font-weight="700"');
-    g += T(640, 325, "Priority valve") + T(616, 332, U.fp(s.pP), "end", ' font-weight="700"') + T(568, 377, "Pump: " + U.fq(U.Qp).replace(".0", ""), "end");
-    g += T(424, 306, s.stall ? "Relief: open" : "Relief: closed", "start", s.stall ? ' font-weight="700" fill="#b42318"' : "") + T(756, 364, "Relief:") + T(756, 364 + 1.15 * FS, "closed");
-    return g;
-  }
   function draw(s) {
     if (!(st.V > 0)) return;
-    var FS = H.fit("pic", 840, 420, 15, 17), g = "", i, auto = st.mode === "auto", on = s.belt > 0;
+    var FS = H.fit("pic", 840, 258, 15, 17), g = "", i, auto = st.mode === "auto", on = s.belt > 0;
     // ---------- top view ----------
     var hw = Math.max(6, Math.min(30, s.w * (U === SYS.us ? 0.45 : 1.48))), op = on ? Math.max(0.25, Math.min(1, s.rate / (2 * U.target))) : 0;
-    g += T(16, 24, "Spreader truck, top view and side view", "start", ' font-weight="700"');
+    g += T(16, 92, "Side view", "start", ' font-weight="700"') + T(440, 92, "Top view", "start", ' font-weight="700"');
+    g += '<g transform="translate(410,95)">';
     g += '<path d="M84,100 L130,' + (100 - hw).toFixed(1) + ' H400 V' + (100 + hw).toFixed(1) + ' H130 z" fill="' + TAN + '" fill-opacity="' + op.toFixed(2) + '" stroke="#7a5c12" stroke-width="1" stroke-dasharray="4 3"/>';
     g += '<rect x="30" y="90" width="18" height="20" rx="3" fill="#2f6b3a"' + S + '/><rect x="48" y="88" width="38" height="24" fill="#8b949e"' + S + '/>';
     g += T(30, 76, "&lt;- " + U.fv(st.V)) + T(265, 105, on ? "Band: " + U.fw(s.w) + " wide" : "No material", "middle", ' font-weight="700"');
+    g += '</g><g transform="translate(0,-80)">';
     // ---------- side view ----------
     g += '<line x1="6" y1="370" x2="412" y2="370" stroke="#57606a" stroke-width="2"/>';
     g += '<path d="M30,322 V272 L50,248 H106 V322 z" fill="#2f6b3a"' + S + '/><path d="M40,274 L55,255 H98 V282 H40 z" fill="#dbe9f6"' + S + '/><rect x="24" y="318" width="10" height="8" fill="#57606a"' + S + '/>';
@@ -211,13 +157,7 @@
     g += '<path d="M352,295 L372,196" stroke="#24292f" stroke-width="1"/>' + T(410, 190, "Conveyor motor", "end");
     g += '<path d="M366,361 L366,382" stroke="#24292f" stroke-width="1"/>' + T(410, 396, "Spinner motor", "end");
     g += T(16, 396, "Rate: " + (on ? U.fr(s.rate) : "0"), "start", ' font-weight="700"') + T(318, 252, "Gate", "end");
-    // ---------- circuit ----------
-    g += T(426, 24, "Circuit, ISO 1219 symbols", "start", ' font-weight="700"');
-    g += circuit(s);
-    // rate controller
-    g += '<rect x="520" y="44" width="130" height="28" rx="4" fill="' + (auto ? "#dbe9f6" : "#f6f8fa") + '" stroke="#24292f" stroke-width="1.5"/>' + T(585, 63, "Rate controller", "middle", auto ? ' font-weight="700"' : ' fill="#57606a"');
-    g += T(658, 63, auto ? "on" : "off", "start", auto ? ' font-weight="700"' : ' fill="#57606a"');
-    g += '<path d="M596,72 V218" stroke="' + (auto ? "#1f6feb" : "#8b949e") + '" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>';
+    g += "</g>";
     $("sys").innerHTML = g;
   }
   function describe(s) {
@@ -226,10 +166,10 @@
       ["Conveyor motor", fmt(Math.round(s.nC)) + " rpm at " + U.fp(s.pC)], ["Spinner motor", U.fq(s.qS) + " at " + U.fp(s.pS)], ["Pump", U.fq(U.Qp) + " at " + U.fp(s.pP)], ["Rate control", auto ? "Automatic, target " + U.fr(U.target) : "Manual"]];
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
     var msg = s.stall ? "The wet, packed material needs more torque than the conveyor motor can make at the relief setting. The pressure in the conveyor line rises to " + U.fp(U.relief) + ", the relief valve of that line opens, and the belt stops. The spinner still turns, but no material reaches it. A motor with a larger displacement, or a smaller gate opening, gets the belt moving again."
-      : s.short ? "The target rate needs " + U.fq(s.need) + " at the conveyor motor, but the priority valve gives only " + U.fq(U.C[1]) + " when it is fully open. The rate is below the target. Slow down, or make the band narrower."
+      : s.short ? "The target rate needs " + U.fq(s.need) + " at the conveyor motor, but the valve gives only " + U.fq(U.C[1]) + " when it is fully open. The rate is below the target. Slow down, or make the band narrower."
       : s.starve ? "The conveyor motor has priority. It takes " + U.fq(st.C) + " of the " + U.fq(U.Qp) + " from the pump. Only " + U.fq(s.rest) + " remains for the spinner motor, which is less than its setting. The spinner slows down, and the band becomes narrower."
-      : auto ? "The controller reads the ground speed and sets the priority valve. The belt speed follows the ground speed, so the rate stays at the target. Change the ground speed and watch the flow to the conveyor motor."
-      : "Manual. One pump supplies both motors. The priority valve sends a set flow to the conveyor motor first, and the remaining flow goes to the spinner motor. Its spool is in the middle position, so both ports are open. The conveyor motor sets how much material leaves the belt each minute. The spinner motor sets the width of the band. The rate on the field also depends on the ground speed.";
+      : auto ? "The controller reads the ground speed and sets the flow to the conveyor motor. The belt speed follows the ground speed, so the rate stays at the target. Change the ground speed and watch the flow to the conveyor motor."
+      : "Manual. One pump supplies both motors. The priority valve sends a set flow to the conveyor motor first, and the remaining flow goes to the spinner motor. The conveyor motor sets how much material leaves the belt each minute. The spinner motor sets the width of the band. The rate on the field also depends on the ground speed.";
     var el = $("status"); el.className = "status" + (s.stall || s.short ? " stall" : ""); el.textContent = msg;
   }
   var setC, setS, setV;

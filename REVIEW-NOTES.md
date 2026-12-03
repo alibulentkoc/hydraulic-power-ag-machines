@@ -400,9 +400,9 @@ Two lessons: 9.1 How a Flow Control Valve Sets the Speed, 9.2 Meter-In, Meter-Ou
 - ISOBUS functionality names follow the AEF (UT, AUX-N, TECU, TC-BAS, TC-GEO, TC-SC, TIM, ISB). CAN values (250,000 bits each second, 120 ohm terminators, 60 ohm check, about 130 bits for a message) are typical values; please check them against ISO 11783 for the final edition.
 - Example values to confirm: wire resistances in Table 13.3-3; corroded connector 6 ohms; bad ground 5 ohms; PID model with a 10% deadband and a 0.1 s delay.
 
-## Lesson 7.2 sample: the granular spreader truck (drawing -> circuit)
+## Lesson 7.2 sample: the granular spreader truck (machine drawing only)
 
 - No real photos (decision of December 2, 2026). Each machine example is a drawing that moves, with its ISO circuit.
 - The band width in the animation is the spinner speed divided by a constant (13 rpm per ft, 43 rpm per m). This is a teaching model, not a measured pattern.
 - The conveyor and spinner pressures (900 psi and 600 psi, 6 MPa and 4 MPa) and the motor sizes are example values to confirm.
-- The circuit has one pump, a priority valve (full ISO symbol: adjustable orifice, compensator spool with three boxes and the working position at the ports, two pilot lines, enclosure) for the conveyor motor, a relief valve on the conveyor line and a three-port flow control valve for the spinner motor (instructor's choice: one pump for both motors). Main relief 2,500 psi (17 MPa), conveyor line relief 2,000 psi (14 MPa), pump 16 gpm (60 L/min): example values to confirm.
+- The spreader example shows the machine only, with no circuit (instructor's decision, December 2, 2026). The model still has one pump with priority to the conveyor motor: pump 16 gpm (60 L/min), conveyor line relief 2,000 psi (14 MPa). Example values to confirm.
