@@ -131,7 +131,7 @@ The conveyor motor turns slowly with a high torque. It moves a belt or a chain o
 
 The spinner motor turns fast with a low torque. It turns a disc that throws the material in a wide band behind the truck. The spinner speed sets the width of the band.
 
-<iframe class="interactive" src="interactive/spreader.html?v=4" title="Granular spreader truck: sliders for the flow to the conveyor motor, the flow to the spinner motor and the ground speed, a lever for manual or automatic rate control, a lever for dry or wet material, a drawing of the truck from above and from the side, the circuit with ISO symbols for one pump, a priority valve and two motors, and tiles that state the application rate, the belt speed, the spinner speed and the band width"></iframe>
+<iframe class="interactive" src="interactive/spreader.html?v=5" title="Granular spreader truck: sliders for the flow to the conveyor motor, the flow to the spinner motor and the ground speed, a lever for manual or automatic rate control, a lever for dry or wet material, a drawing of the truck from above and from the side, the circuit with ISO symbols for one pump, a priority valve and two motors, and tiles that state the application rate, the belt speed, the spinner speed and the band width"></iframe>
 
 [Open the animation in a new tab](interactive/spreader.html){target="_blank" rel="noopener"}
 
@@ -141,7 +141,11 @@ One pump supplies both motors. Follow the oil from the bottom to the top.
 
 1. The square with the letter M is the engine. The circle with a triangle that points out is the fixed pump. The line below it comes from the reservoir.
 2. The square with an arrow and a spring, at the right of the pump, is the main relief valve. Its arrow is not in line with the ports, so the valve is closed.
-3. The wide box above the pump is the priority valve, drawn as a simplified symbol. The two arcs with a long arrow are an adjustable orifice. The valve sends a set flow to the left, to the conveyor motor. The remaining flow leaves at the right.
+3. The frame with the dash-dot line above the pump is the priority valve. The frame shows that the parts inside are one valve. It has three ports: the inlet below, the priority port at the left and the port for the remaining flow at the right.
+    - The two arcs with a long arrow are an adjustable orifice in the priority line. Its opening sets the flow to the conveyor motor.
+    - The two boxes are the two end positions of the compensator spool. The long lines above and below them mean that the spool can also stop at any position between the two. In the left box the inlet connects to the priority port. In the right box the inlet connects to the other port.
+    - The two dashed lines are pilot lines. One brings the pressure before the orifice to the right end of the spool. The other brings the pressure after the orifice to the spring end.
+    - The spool moves until the pressure difference across the orifice balances the spring. A constant pressure difference across an orifice gives a constant flow (Lesson 9.1). All the flow above this value leaves at the right port.
 4. The circle with a triangle that points in is a motor. The oil leaves each motor and returns to the reservoir.
 5. The second relief valve, at the left, protects the conveyor motor line. It opens when the belt cannot move.
 6. The square with two arcs and a long arrow, below the spinner motor, is an adjustable flow control valve with three ports. It sends a set flow to the spinner motor and returns the remaining flow to the reservoir.

@@ -60,7 +60,7 @@
   <section>
     <h2 class="vh">The spreader truck from the side and from above, and its circuit with ISO 1219 symbols (simplified)</h2>
     <div class="drawing">
-    <svg id="pic" viewBox="0 0 840 420" role="img" aria-label="On the left, a spreader truck from above with the band of material behind it, and from the side: a hopper, a conveyor belt on the bed that carries material to the rear, and a spinner disc that throws it. On the right, the circuit with ISO symbols: an engine drives one pump with a main relief valve. A priority valve sends a set flow to the conveyor motor first. The remaining flow goes to the spinner motor through an adjustable flow control valve. A second relief valve protects the conveyor motor line. The results table gives the same information as text.">
+    <svg id="pic" viewBox="0 0 840 420" role="img" aria-label="On the left, a spreader truck from above with the band of material behind it, and from the side: a hopper, a conveyor belt on the bed that carries material to the rear, and a spinner disc that throws it. On the right, the circuit with ISO symbols: an engine drives one pump with a main relief valve. A priority valve, drawn with its full symbol (an adjustable orifice and a compensator spool with two pilot lines), sends a set flow to the conveyor motor first. The remaining flow goes to the spinner motor through an adjustable flow control valve. A second relief valve protects the conveyor motor line. The results table gives the same information as text.">
       <g id="sys"></g>
     </svg>
     </div>
@@ -124,35 +124,53 @@
       '<path d="M' + (x - 9) + ',' + (y - 11) + ' q8,11 0,22 M' + (x + 9) + ',' + (y - 11) + ' q-8,11 0,22"' + K + '/>' +
       '<line x1="' + (x - 15) + '" y1="' + (y + 15) + '" x2="' + (x + 12) + '" y2="' + (y - 12) + '" stroke="#24292f" stroke-width="1.8"/><path d="M' + (x + 16) + ',' + (y - 16) + ' l-9,2 l7,7 z" fill="#24292f"/>';
   }
-  // priority valve, simplified symbol: inlet below, priority port at the left through an adjustable orifice, remaining flow at the right
-  function prio(x, y) {
-    return '<rect x="' + (x - 30) + '" y="' + (y - 20) + '" width="60" height="40" fill="#fff3c4" stroke="#24292f" stroke-width="2"/>' +
-      '<path d="M' + x + ',' + (y + 20) + ' V' + y + ' M' + (x - 30) + ',' + y + ' H' + (x + 22) + '"' + K + '/><path d="M' + (x + 29) + ',' + y + ' l-9,-4 v8 z" fill="#24292f"/>' +
-      '<path d="M' + (x - 23) + ',' + (y - 9) + ' q8,6 16,0 M' + (x - 23) + ',' + (y + 9) + ' q8,-6 16,0"' + K + '/>' +
-      '<line x1="' + (x - 26) + '" y1="' + (y + 14) + '" x2="' + (x - 6) + '" y2="' + (y - 12) + '" stroke="#24292f" stroke-width="1.8"/><path d="M' + (x - 3) + ',' + (y - 16) + ' l-9,3 l6,6 z" fill="#24292f"/>';
+  // Priority valve, ISO 1219-1 detailed symbol inside a dash-dot enclosure (x 560 to 704, y 216 to 308).
+  // P below at x = 630. CF (priority port) leaves at the left through the adjustable orifice. EF (remaining flow) leaves at the right.
+  // The compensator spool has two end positions and all positions between them (the two long lines).
+  // The spring and the pressure after the orifice push it one way. The pressure before the orifice pushes it the other way.
+  function prio() {
+    var g = "", D = ' stroke="#24292f" stroke-width="1.4" fill="none" stroke-dasharray="5 3"', x0 = 613;
+    g += '<rect x="560" y="216" width="144" height="92" fill="#fff8dc" stroke="#24292f" stroke-width="1.5" stroke-dasharray="10 3 2 3"/>';
+    g += '<path d="M622,262 V236 H560 M638,262 V248 H704 M630,296 V308"' + K + '/>';
+    // adjustable orifice in the priority line
+    g += '<path d="M580,228 q9,6 18,0 M580,244 q9,-6 18,0"' + K + '/><line x1="578" y1="250" x2="597" y2="225" stroke="#24292f" stroke-width="1.8"/><path d="M600,221 l-9,3 l6,6 z" fill="#24292f"/>';
+    // pilot lines: before the orifice to the right end of the spool, after the orifice to the spring end
+    g += '<path d="M608,236 V225 H696 V279 H' + (x0 + 68) + '"' + D + '/><path d="M570,236 V279 H' + (x0 - 21) + '"' + D + '/>';
+    g += '<circle cx="608" cy="236" r="2.5" fill="#24292f"/><circle cx="570" cy="236" r="2.5" fill="#24292f"/>';
+    // spool: two boxes, spring at the left
+    g += '<rect x="' + x0 + '" y="262" width="34" height="34" fill="#ffffff" stroke="#24292f" stroke-width="2"/><rect x="' + (x0 + 34) + '" y="262" width="34" height="34" fill="#ffffff" stroke="#24292f" stroke-width="2"/>';
+    g += '<line x1="' + x0 + '" y1="258" x2="' + (x0 + 68) + '" y2="258" stroke="#24292f" stroke-width="1.5"/><line x1="' + x0 + '" y1="300" x2="' + (x0 + 68) + '" y2="300" stroke="#24292f" stroke-width="1.5"/>';
+    // left box: P to CF, EF closed
+    g += '<line x1="' + (x0 + 17) + '" y1="296" x2="' + (x0 + 10) + '" y2="273" stroke="#24292f" stroke-width="2"/><path d="M' + (x0 + 9) + ',263 l-3,11 h8 z" fill="#24292f"/><path d="M' + (x0 + 25) + ',262 v8 m-4,0 h8"' + K + '/>';
+    // right box: P to EF, CF closed
+    g += '<line x1="' + (x0 + 51) + '" y1="296" x2="' + (x0 + 58) + '" y2="273" stroke="#24292f" stroke-width="2"/><path d="M' + (x0 + 59) + ',263 l-5,11 h8 z" fill="#24292f"/><path d="M' + (x0 + 43) + ',262 v8 m-4,0 h8"' + K + '/>';
+    g += '<path d="M' + x0 + ',279 l-2,-6 l-4,12 l-4,-12 l-4,12 l-4,-12 l-3,6" stroke="#24292f" stroke-width="1.5" fill="none"/>';
+    return g;
   }
   function circuit(s) {
     var g = "", FS = H.FS, cP = col(s.pP), cC = col(s.pC), cS = col(s.pS), mC = s.qC > 0 ? 1 : 0, by = st.Sp < s.rest - 1e-6 ? 1 : 0;
     // pump, main relief valve
-    g += H.pipe([[630, 398], [630, 386]], LO, 0, phase, 6) + H.pipe([[630, 358], [630, 300]], cP, 1, phase, 6);
+    g += H.pipe([[630, 398], [630, 386]], LO, 0, phase, 6) + H.pipe([[630, 358], [630, 308]], cP, 1, phase, 6);
     g += H.pipe([[630, 340], [700, 340], [700, 346]], cP, 0, phase, 6) + H.pipe([[700, 386], [700, 396]], LO, 0, phase, 6);
     // priority port to the conveyor motor, with its relief valve
-    g += H.pipe([[600, 280], [520, 280], [520, 176]], cC, s.stall ? 0 : 1, phase, 6) + H.pipe([[600, 280], [520, 280], [520, 236]], cC, s.stall ? 1 : 0, phase, 6);
-    g += H.pipe([[520, 236], [458, 236], [458, 250]], cC, s.stall ? 1 : 0, phase, 6) + H.pipe([[458, 290], [458, 302]], LO, s.stall ? 1 : 0, phase, 6);
+    g += H.pipe([[520, 214], [520, 176]], cC, mC, phase, 6) + H.pipe([[560, 236], [520, 236], [520, 214]], cC, 1, phase, 6);
+    g += H.pipe([[520, 214], [458, 214], [458, 228]], cC, s.stall ? 1 : 0, phase, 6) + H.pipe([[458, 268], [458, 280]], LO, s.stall ? 1 : 0, phase, 6);
     g += H.pipe([[520, 144], [520, 122], [470, 122], [470, 190]], LO, mC, phase, 6);
     // remaining flow to the spinner motor
-    g += H.pipe([[660, 280], [740, 280], [740, 245]], cS, 1, phase, 6) + H.pipe([[740, 205], [740, 176]], cS, 1, phase, 6);
-    g += H.pipe([[740, 144], [740, 122], [690, 122], [690, 240]], LO, 1, phase, 6) + H.pipe([[720, 235], [690, 235]], LO, by, phase, 6);
-    g += H.relief(700, 366, false) + H.relief(458, 270, s.stall) + prio(630, 280) + fcv(740, 225) + motor(520, 160) + motor(740, 160) + pump(630, 372);
-    g += '<circle cx="630" cy="340" r="3.5" fill="#24292f"/><circle cx="520" cy="236" r="3.5" fill="#24292f"/><circle cx="690" cy="235" r="3.5" fill="#24292f"/>';
-    g += tank(630, 398) + tank(700, 396) + tank(458, 302) + tank(470, 190) + tank(690, 240);
+    g += H.pipe([[704, 248], [740, 248], [740, 235]], cS, 1, phase, 6) + H.pipe([[740, 195], [740, 176]], cS, 1, phase, 6);
+    g += H.pipe([[740, 144], [740, 122], [790, 122], [790, 240]], LO, 1, phase, 6) + H.pipe([[760, 225], [790, 225]], LO, by, phase, 6);
+    g += prio();
+    g += H.relief(700, 366, false) + H.relief(458, 248, s.stall) + fcv(740, 215) + motor(520, 160) + motor(740, 160) + pump(630, 372);
+    g += '<circle cx="630" cy="340" r="3.5" fill="#24292f"/><circle cx="520" cy="214" r="3.5" fill="#24292f"/><circle cx="790" cy="225" r="3.5" fill="#24292f"/>';
+    g += tank(630, 398) + tank(700, 396) + tank(458, 280) + tank(470, 190) + tank(790, 240);
     g += '<line x1="595" y1="372" x2="616" y2="372" stroke="#24292f" stroke-width="3"/><rect x="575" y="362" width="20" height="20" fill="#ffffff" stroke="#24292f" stroke-width="2"/>' + T(585, 377, "M", "middle", ' font-weight="700" font-size="12"');
     g += T(512, 92, "Conveyor motor", "middle") + T(512, 92 + 1.15 * FS, fmt(Math.round(s.nC)) + " rpm", "middle", ' font-weight="700"');
     g += T(748, 92, "Spinner motor", "middle") + T(748, 92 + 1.15 * FS, fmt(Math.round(s.nS / 10) * 10) + " rpm", "middle", s.starve ? ' font-weight="700" fill="#b42318"' : ' font-weight="700"');
-    g += T(535, 222, U.fp(s.pC), "start", ' font-weight="700"') + T(566, 267, U.fq(st.C), "middle", ' font-weight="700"');
-    g += T(701, 267, U.fq(s.rest), "middle", ' font-weight="700"') + T(766, 230, U.fq(s.qS), "start", ' font-weight="700"') + T(754, 270, U.fp(s.pS), "start", ' font-weight="700"');
-    g += T(668, 309, "Priority valve") + T(616, 326, U.fp(s.pP), "end", ' font-weight="700"') + T(568, 377, "Pump: " + U.fq(U.Qp).replace(".0", ""), "end");
-    g += T(424, 330, s.stall ? "Relief: open" : "Relief: closed", "start", s.stall ? ' font-weight="700" fill="#b42318"' : "") + T(712, 332, "Relief: closed");
+    g += T(530, 186, U.fq(st.C), "start", ' font-weight="700"') + T(530, 186 + 1.15 * FS, U.fp(s.pC), "start", ' font-weight="700"');
+    g += T(712, 272, U.fq(s.rest), "start", ' font-weight="700"') + T(712, 272 + 1.15 * FS, U.fp(s.pS), "start", ' font-weight="700"');
+    g += T(714, 208, U.fq(s.qS), "end", ' font-weight="700"');
+    g += T(640, 325, "Priority valve") + T(616, 332, U.fp(s.pP), "end", ' font-weight="700"') + T(568, 377, "Pump: " + U.fq(U.Qp).replace(".0", ""), "end");
+    g += T(424, 306, s.stall ? "Relief: open" : "Relief: closed", "start", s.stall ? ' font-weight="700" fill="#b42318"' : "") + T(756, 364, "Relief:") + T(756, 364 + 1.15 * FS, "closed");
     return g;
   }
   function draw(s) {
@@ -200,7 +218,7 @@
     // rate controller
     g += '<rect x="520" y="44" width="130" height="28" rx="4" fill="' + (auto ? "#dbe9f6" : "#f6f8fa") + '" stroke="#24292f" stroke-width="1.5"/>' + T(585, 63, "Rate controller", "middle", auto ? ' font-weight="700"' : ' fill="#57606a"');
     g += T(658, 63, auto ? "on" : "off", "start", auto ? ' font-weight="700"' : ' fill="#57606a"');
-    g += '<path d="M585,72 V200 H614 V262" stroke="' + (auto ? "#1f6feb" : "#8b949e") + '" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>';
+    g += '<path d="M604,72 V218" stroke="' + (auto ? "#1f6feb" : "#8b949e") + '" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>';
     $("sys").innerHTML = g;
   }
   function describe(s) {
