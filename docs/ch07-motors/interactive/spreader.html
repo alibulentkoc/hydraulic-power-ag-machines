@@ -160,11 +160,12 @@
     if (on) g += '<rect x="337" y="292" width="16" height="6" fill="' + TAN + '" stroke="#7a5c12" stroke-width="0.8"/>';
     g += '<circle cx="352" cy="303" r="8" fill="#e3b341"' + S + '/>';
     // spinner
-    g += '<rect x="359" y="345" width="14" height="16" fill="#e3b341"' + S + '/><ellipse cx="366" cy="341" rx="28" ry="5" fill="#d8dee4"' + S + '/>';
-    for (i = 0; i < 3; i++) { var vx = 366 + 26 * Math.cos(sph + i * 2.094); g += '<line x1="366" y1="341" x2="' + vx.toFixed(1) + '" y2="' + (341 + 4 * Math.sin(sph + i * 2.094)).toFixed(1) + '" stroke="#24292f" stroke-width="2"/>'; }
+    g += '<rect x="359" y="347" width="14" height="15" fill="#e3b341"' + S + '/><ellipse cx="366" cy="340" rx="30" ry="8" fill="#d8dee4"' + S + '/>';
+    for (i = 0; i < 4; i++) { var an = sph + i * 1.5708; g += '<line x1="' + (366 + 6 * Math.cos(an)).toFixed(1) + '" y1="' + (340 + 1.6 * Math.sin(an)).toFixed(1) + '" x2="' + (366 + 27 * Math.cos(an)).toFixed(1) + '" y2="' + (340 + 7 * Math.sin(an)).toFixed(1) + '" stroke="#57606a" stroke-width="2.5" stroke-linecap="round"/>'; }
+    g += '<ellipse cx="366" cy="340" rx="6" ry="1.8" fill="#24292f"/>';
     if (on) {
       for (i = 0; i < 4; i++) { var f = ((bph / 16 + i / 4) % 1 + 1) % 1; g += '<circle cx="' + (356 + 8 * f).toFixed(1) + '" cy="' + (300 + 36 * f).toFixed(1) + '" r="2.2" fill="#b98f55"/>'; }
-      for (i = 0; i < 6; i++) { var f2 = ((sph / 9 + i / 6) % 1 + 1) % 1, dir = i % 2 ? 1 : -1, reach = 10 + hw * 1.3; g += '<circle cx="' + (366 + dir * (26 + reach * f2)).toFixed(1) + '" cy="' + (338 + 24 * f2 * f2).toFixed(1) + '" r="2" fill="#b98f55"/>'; }
+      for (i = 0; i < 6; i++) { var f2 = ((phase / 60 + i / 6) % 1 + 1) % 1, dir = i % 2 ? 1 : -1, reach = 10 + hw * 1.3; g += '<circle cx="' + (366 + dir * (30 + reach * f2)).toFixed(1) + '" cy="' + (340 + 26 * f2 * f2).toFixed(1) + '" r="2" fill="#b98f55"/>'; }
     }
     // wheels
     [74, 232, 286].forEach(function (wx) {
@@ -209,7 +210,7 @@
     }
     if (!H.still) {
       phase += dt * 50;
-      bph += dt * 40 * s.qC / U.Qp; sph += dt * 14 * st.Sp / U.Qp; wph += dt * 6 * st.V / U.V[1];
+      bph += dt * 40 * s.qC / U.Qp; sph += dt * (1.2 + 2.6 * st.Sp / U.Qp); wph += dt * 3 * st.V / U.V[1];
     }
     draw(s);
     var key = [st.C, st.Sp, st.V, st.mode, st.mat, U === SYS.us].join("|");
