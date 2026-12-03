@@ -73,7 +73,9 @@ nav:
       - "12.2 Sizing a System from the Load": ch12-circuits-and-system-design/02-sizing-a-system.md
       - In the lab: ch12-circuits-and-system-design/lab.md
   - "13. Electrohydraulic Control (optional)":
-      - Chapter: ch13-electrohydraulic-control/index.md
+      - ch13-electrohydraulic-control/index.md
+      - "13.1 Solenoid Valves: Control with a Switch": ch13-electrohydraulic-control/01-solenoid-valves.md
+      - "13.2 Proportional Valves, Sensors and Closed-Loop Control": ch13-electrohydraulic-control/02-proportional-valves-and-closed-loop.md
       - In the lab: ch13-electrohydraulic-control/lab.md
   - "14. Capstone: A Two-Cylinder Pick-and-Place Arm":
       - Chapter: ch14-capstone-pick-and-place/index.md

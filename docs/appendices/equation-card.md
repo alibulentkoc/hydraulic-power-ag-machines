@@ -118,7 +118,19 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | Margin below the relief setting | 10 to 20% | 12.2 |
 | Line diameter from its area | \( d = \sqrt{4A/\pi} \) | 12.2 |
 
-<p class="table-caption">Table A-12. Unit facts for the equations.</p>
+<p class="table-caption">Table A-12. Equations from Chapter 13.</p>
+
+| Quantity | Equation | Lesson |
+|---|---|---|
+| Coil current | \( I = V / R \) | 13.1 |
+| Coil power | \( P = V \times I \) | 13.1 |
+| Overshoot of an on/off valve | speed × delay | 13.1 |
+| Flow of a proportional valve | \( Q = Q_\text{max} \times (u - u_\text{dead}) / (100\% - u_\text{dead}) \) | 13.2 |
+| Sensor resolution | range / \( 2^N \) | 13.2 |
+| Error | target - measured value | 13.2 |
+| Proportional control | \( u = K \times \) error | 13.2 |
+
+<p class="table-caption">Table A-13. Unit facts for the equations.</p>
 
 | US customary | SI (metric) |
 | --- | --- |

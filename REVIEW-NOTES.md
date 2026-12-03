@@ -387,3 +387,11 @@ Two lessons: 9.1 How a Flow Control Valve Sets the Speed, 9.2 Meter-In, Meter-Ou
 - Lesson 1.1 had no animation. It now shows the front loader of Lesson 6.2 as the first complete machine, with steps that need no equation.
 - Lesson 1.3 had no figure. Added Figure 1.3-1 (how to look for a leak; tire pressure against hose pressure).
 - Not changed: lesson text, tables, quizzes. Open: a figure for stored energy and mechanical locks in Lesson 1.3.
+
+## Chapter 13: Electrohydraulic Control (optional)
+
+- Lessons chosen by me: 13.1 Solenoid Valves: Control with a Switch; 13.2 Proportional Valves, Sensors and Closed-Loop Control. Source: Module 08 of the earlier e-book (command chain, on/off against proportional, position and pressure sensing, the loop), rewritten for farm machines.
+- Animations: solenoid-valve.html (cross section with coils, armatures, push pins, manual override, ISO symbol); boom-height.html (complete machine: sprayer boom height control, on/off against proportional, gain, error chart).
+- Example values to confirm: coil 8 ohms at 12 V, shift at 9 V and above; deadband 10 to 20%; sensor delay 0.25 s; boom speed 8 in/s (20 cm/s); gain 40%/in (16%/cm).
+- Tables 13.1-2 and 13.2-3 list common uses on farm machines from general knowledge, not from a project site. Please check them.
+- Not included: PVG valve wiring, CAN bus and ISOBUS, PID control beyond the proportional part.

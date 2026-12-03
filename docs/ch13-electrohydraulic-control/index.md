@@ -1,52 +1,10 @@
-    # Chapter 13. Electrohydraulic Control (optional)
+# Chapter 13. Electrohydraulic Control (optional)
 
-    <!-- Sources to draw from (not shown on the site):
-     - Module 08
-     - PVG 16 wiring page (generic parts only)
-     Gap: Decide if in scope
--->
-    <!-- Assumed from earlier chapters: list the terms, symbols and equations this chapter uses without defining them. -->
+On many machines, a switch, a sensor and a controller now do the work of the hand lever. This chapter shows how a solenoid shifts a valve, how a proportional valve gives fine control, and how a sensor and a controller close the loop.
 
-    !!! note "Draft"
-        This chapter is a placeholder. Content comes next.
+This chapter is optional. It uses the valves and the circuits of Chapters 8 to 12.
 
-    **A practical question.** One machine operation that this chapter explains.
+This chapter has 2 lessons:
 
-    ## What you will be able to do
-
-    - Objective 1
-    - Objective 2
-
-    ## How it works
-
-    One concept at a time, from familiar ideas to new ones. For each component: what it does, where it is on the machine, what it connects to, and what the operator sees when it works or fails. Safety where the hazard arises.
-
-    ## See it work
-
-    The diagram, animation or simulation, when it helps. Simplified drawings are labeled as simplified.
-
-    ## Worked example
-
-    Each variable and its units before the equation. Every step and unit conversion. What the answer means for the machine. Assumptions stated; theoretical vs actual values kept apart.
-
-    ??? info "Deeper look (optional)"
-        More engineering detail for students who want it.
-
-    ## Check your understanding
-
-    ??? question "Question"
-        Answer and the reasoning. Why the likely wrong answer is wrong.
-
-    ## On the farm
-
-    The idea applied to one agricultural machine.
-
-    ## Key points
-
-    - Point 1
-    - Point 2
-
-    ## Practice questions
-
-    ??? question "Practice 1"
-        Answer and the reasoning.
+1. [13.1 Solenoid Valves: Control with a Switch](01-solenoid-valves.md)
+2. [13.2 Proportional Valves, Sensors and Closed-Loop Control](02-proportional-valves-and-closed-loop.md)
