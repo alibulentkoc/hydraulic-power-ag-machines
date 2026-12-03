@@ -109,3 +109,8 @@ body, input, .md-typeset {
 .md-typeset .kq-score { display: flex; gap: 1em; align-items: center; justify-content: space-between; flex-wrap: wrap; background: #1f4e79; color: #ffffff; border-radius: 4px; padding: 0.5em 0.9em; margin: 0.8em 0 1.2em; }
 .md-typeset .kq-score button { font: inherit; font-weight: 700; padding: 0.25em 0.9em; border: 1px solid #ffffff; border-radius: 4px; background: transparent; color: #ffffff; cursor: pointer; }
 @media print { .md-typeset .kq-score { display: none; } }
+
+/* A row of photos in one figure: three across on a wide screen, stacked on a phone. */
+.md-typeset .photo-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.md-typeset .photo-row img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+@media (max-width: 600px) { .md-typeset .photo-row { grid-template-columns: 1fr; } }

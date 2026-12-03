@@ -399,3 +399,10 @@ Two lessons: 9.1 How a Flow Control Valve Sets the Speed, 9.2 Meter-In, Meter-Ou
 - Added on request: Lesson 13.3 (wiring diagrams, voltage loss, fault finding with a voltmeter; animation wiring-faults.html with a hidden-fault mode) and Lesson 13.4 (CAN bus, ISOBUS functionalities, PID control; animation pid-position.html).
 - ISOBUS functionality names follow the AEF (UT, AUX-N, TECU, TC-BAS, TC-GEO, TC-SC, TIM, ISB). CAN values (250,000 bits each second, 120 ohm terminators, 60 ohm check, about 130 bits for a message) are typical values; please check them against ISO 11783 for the final edition.
 - Example values to confirm: wire resistances in Table 13.3-3; corroded connector 6 ohms; bad ground 5 ohms; PID model with a 10% deadband and a 0.1 s delay.
+
+## Lesson 7.2 sample: the granular spreader truck (photo -> drawing -> circuit)
+
+- Three photo files are placeholders: `docs/ch07-motors/assets/photos/spreader-truck.jpg`, `spreader-conveyor.jpg`, `spreader-spinner.jpg`. Replace them with real photos under the same names (landscape, about 1200 by 800). Then put the author and the license in the caption of Figure 7.2-2.
+- The band width in the animation is the spinner speed divided by a constant (13 rpm per ft, 43 rpm per m). This is a teaching model, not a measured pattern.
+- The conveyor and spinner pressures (900 psi and 600 psi, 6 MPa and 4 MPa) and the motor sizes are example values to confirm.
+- The circuit has two pumps and two bypass flow control valves. Many real trucks use one pump and a priority valve, or PWM proportional valves. Confirm the circuit that the course should show.

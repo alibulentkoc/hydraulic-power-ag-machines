@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Granular spreader truck: two hydraulic motors</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.bar .lever button { padding: 6px 9px; } .bar .grow { flex: 1 1 170px; } .bar input[type=number] { width: 62px; } .bar input[type=range] { min-width: 60px; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>Granular spreader truck: two hydraulic motors</h1>
+    <p class="muted">One motor drives the conveyor belt on the bed. A second motor turns the spinner at the rear. Simplified model.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The driver goes faster and changes nothing else. What happens to the application rate on the field?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="same"> It stays the same</label>
+    <label><input type="radio" name="pred" value="less"> It falls</label>
+    <label><input type="radio" name="pred" value="more"> It rises</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset class="grow">
+    <legend>Flow to the conveyor motor</legend>
+    <div class="row"><input type="range" id="Cr" aria-label="Conveyor motor flow slider"><input type="number" id="Cn" aria-label="Flow to the conveyor motor"><span class="unit" id="Cu">gpm</span></div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Flow to the spinner motor</legend>
+    <div class="row"><input type="range" id="Sr" aria-label="Spinner motor flow slider"><input type="number" id="Sn" aria-label="Flow to the spinner motor"><span class="unit" id="Su">gpm</span></div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Ground speed</legend>
+    <div class="row"><input type="range" id="Vr" aria-label="Ground speed slider"><input type="number" id="Vn" aria-label="Ground speed"><span class="unit" id="Vu">mph</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Rate control</legend>
+    <div class="lever">
+      <button type="button" data-mode="man" aria-pressed="true">Manual</button>
+      <button type="button" data-mode="auto" aria-pressed="false">Automatic</button>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Material</legend>
+    <div class="lever">
+      <button type="button" data-mat="dry" aria-pressed="true">Dry</button>
+      <button type="button" data-mat="wet" aria-pressed="false">Wet, packed</button>
+    </div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The spreader truck from the side and from above, and its circuit with ISO 1219 symbols (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 840 420" role="img" aria-label="On the left, a spreader truck from above with the band of material behind it, and from the side: a hopper, a conveyor belt on the bed that carries material to the rear, and a spinner disc that throws it. On the right, the circuit with ISO symbols: an engine drives two pumps. Each pump supplies one motor through a relief valve and an adjustable flow control valve. The flow that the motor does not use returns to the reservoir. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Red = high pressure. Orange = medium pressure. Blue = low pressure. The truck and the circuit move together. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>What is happening</caption>
+      <tbody id="out" data-tiles="0,1,3,4"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The width of the band follows the spinner speed in a simple way. A real spreader needs a pan test to find the true width and pattern. Motor losses are ignored. These are example values.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var HI = "#e06c66", LO = "#7fb0e0", MID = "#f0a35e", TAN = "#d9c08a";
+  var S = ' stroke="#24292f" stroke-width="1.5"', K = ' stroke="#24292f" stroke-width="2" fill="none"';
+  // nC = motor rev/min per unit of flow, belt = belt travel per roller rev, m = material on one unit length of belt,
+  // area = factor from (mass/min) / (speed x width) to the rate unit, vmin = ground speed in length per minute
+  var SYS = {
+    us: { C: [1, 10, 0.5, 4, "gpm"], Sp: [4, 10, 0.5, 8, "gpm"], V: [4, 20, 1, 10, "mph"], Qp: 10, relief: 2000, pDry: 900, pWet: 2300, pSpin: 600, nRef: 660, target: 400,
+          nC: 231 / 12, nS: 231 / 2.8, gear: 6, belt: Math.PI * 6 / 12, m: 18.75, wk: 13, area: 43560, vmin: 88,
+          txt: "Conveyor motor: 12 in³/rev with a 6:1 gearbox and a 6 in drive roller. Gate: 1.5 in by 30 in. Material: 60 lb/ft³. Spinner motor: 2.8 in³/rev. Each pump: 10 gpm. Relief valves: 2,000 psi. Target rate in Automatic: 400 lb/acre.",
+          fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; }, fq: function (q) { return q.toFixed(1) + " gpm"; }, fb: function (b) { return b.toFixed(1) + " ft/min"; },
+          fr: function (r) { return fmt(Math.round(r / 5) * 5) + " lb/acre"; }, fw: function (w) { return w.toFixed(0) + " ft"; }, fm: function (m) { return fmt(Math.round(m)) + " lb/min"; }, fv: function (v) { return v + " mph"; } },
+    si: { C: [4, 40, 1, 15, "L/min"], Sp: [15, 40, 1, 30, "L/min"], V: [6, 32, 1, 16, "km/h"], Qp: 40, relief: 14, pDry: 6, pWet: 16, pSpin: 4, nRef: 650, target: 450,
+          nC: 1000 / 200, nS: 1000 / 46, gear: 6, belt: Math.PI * 0.15, m: 30, wk: 43, area: 10000, vmin: 1000 / 60,
+          txt: "Conveyor motor: 200 cm³/rev with a 6:1 gearbox and a 150 mm drive roller. Gate: 40 mm by 750 mm. Material: 1,000 kg/m³. Spinner motor: 46 cm³/rev. Each pump: 40 L/min. Relief valves: 14 MPa. Target rate in Automatic: 450 kg/ha.",
+          fp: function (p) { return p.toFixed(1) + " MPa"; }, fq: function (q) { return q.toFixed(0) + " L/min"; }, fb: function (b) { return b.toFixed(1) + " m/min"; },
+          fr: function (r) { return fmt(Math.round(r / 5) * 5) + " kg/ha"; }, fw: function (w) { return w.toFixed(1) + " m"; }, fm: function (m) { return fmt(Math.round(m)) + " kg/min"; }, fv: function (v) { return v + " km/h"; } }
+  };
+  var U = SYS.us, st = { C: 0, Sp: 0, V: 0, mode: "man", mat: "dry" }, phase = 0, bph = 0, sph = 0, wph = 0, last = null, lastKey = "";
+  function col(p) { return p > 0.6 * U.relief ? HI : p > 0.1 * U.relief ? MID : LO; }
+  function calc() {
+    var s = {};
+    s.nS = st.Sp * U.nS; s.w = s.nS / U.wk; s.pS = U.pSpin * Math.pow(s.nS / U.nRef, 2);
+    var perQ = U.nC / U.gear * U.belt * U.m;                 // mass per minute for one unit of flow
+    s.need = U.target * st.V * U.vmin * s.w / U.area / perQ;  // flow that the target rate needs
+    s.stall = st.mat === "wet";
+    s.pC = s.stall ? U.relief : U.pDry;
+    s.qC = s.stall ? 0 : st.C;
+    s.nC = s.qC * U.nC; s.belt = s.nC / U.gear * U.belt; s.mdot = s.belt * U.m;
+    s.rate = s.mdot / (st.V * U.vmin * s.w) * U.area;
+    s.short = st.mode === "auto" && !s.stall && s.need > U.Qp + 1e-6;
+    return s;
+  }
+  function tank(x, y) { return '<path d="M' + (x - 12) + ',' + y + ' v8 h24 v-8"' + K + '/>'; }
+  function pump(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="14" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M' + x + ',' + (y - 14) + ' l-6,10 h12 z" fill="#24292f"/>'; }
+  function motor(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="16" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M' + x + ',' + (y + 5) + ' l-6,10 h12 z" fill="#24292f"/>'; }
+  function fcv(x, y) {
+    return '<rect x="' + (x - 20) + '" y="' + (y - 20) + '" width="40" height="40" fill="#fff3c4" stroke="#24292f" stroke-width="2"/>' +
+      '<path d="M' + (x - 9) + ',' + (y - 11) + ' q8,11 0,22 M' + (x + 9) + ',' + (y - 11) + ' q-8,11 0,22"' + K + '/>' +
+      '<line x1="' + (x - 15) + '" y1="' + (y + 15) + '" x2="' + (x + 12) + '" y2="' + (y - 12) + '" stroke="#24292f" stroke-width="1.8"/><path d="M' + (x + 16) + ',' + (y - 16) + ' l-9,2 l7,7 z" fill="#24292f"/>';
+  }
+  // one motor circuit: pump at the bottom, relief valve at the right, flow control valve, motor, return line at the left
+  function branch(x, q, p, stall, lbl, rpm) {
+    var g = "", c = col(p), xr = x + 60, xt = x - 50, by = stall ? 0 : (U.Qp - q > 1e-6 ? 1 : 0), mv = q > 0 ? 1 : 0;
+    g += H.pipe([[x, 398], [x, 386]], LO, 0, phase, 6) + H.pipe([[x, 358], [x, 245]], c, 1, phase, 6);
+    g += H.pipe([[x, 262], [xr, 262], [xr, 280]], c, stall ? 1 : 0, phase, 6) + H.pipe([[xr, 320], [xr, 332]], LO, stall ? 1 : 0, phase, 6);
+    g += H.pipe([[x, 205], [x, 176]], c, mv, phase, 6);
+    g += H.pipe([[x, 144], [x, 122], [xt, 122], [xt, 262]], LO, mv, phase, 6) + H.pipe([[x - 20, 235], [xt, 235]], LO, by, phase, 6);
+    g += H.relief(xr, 300, stall) + fcv(x, 225) + motor(x, 160) + pump(x, 372);
+    g += '<circle cx="' + x + '" cy="262" r="3.5" fill="#24292f"/><circle cx="' + xt + '" cy="235" r="3.5" fill="#24292f"/>';
+    g += tank(x, 398) + tank(xr, 332) + tank(xt, 262);
+    g += T(x + 24, 154, lbl) + T(x + 24, 154 + 1.15 * H.FS, rpm, "start", ' font-weight="700"');
+    g += T(x + 26, 221, "Flow control") + T(x + 26, 221 + 1.15 * H.FS, U.fq(q), "start", ' font-weight="700"');
+    g += T(x - 9, 300, U.fp(p), "end", ' font-weight="700"');
+    g += T(xr - 22, 357, stall ? "Relief: open" : "Relief: closed", "start", stall ? ' font-weight="700" fill="#b42318"' : "");
+    return g;
+  }
+  function draw(s) {
+    if (!(st.V > 0)) return;
+    var FS = H.fit("pic", 840, 420, 15, 17), g = "", i, auto = st.mode === "auto", on = s.belt > 0;
+    // ---------- top view ----------
+    var hw = Math.max(6, Math.min(30, s.w * (U === SYS.us ? 0.45 : 1.48))), op = on ? Math.max(0.25, Math.min(1, s.rate / (2 * U.target))) : 0;
+    g += T(16, 24, "Spreader truck, top view and side view", "start", ' font-weight="700"');
+    g += '<path d="M84,100 L130,' + (100 - hw).toFixed(1) + ' H400 V' + (100 + hw).toFixed(1) + ' H130 z" fill="' + TAN + '" fill-opacity="' + op.toFixed(2) + '" stroke="#7a5c12" stroke-width="1" stroke-dasharray="4 3"/>';
+    g += '<rect x="30" y="90" width="18" height="20" rx="3" fill="#2f6b3a"' + S + '/><rect x="48" y="88" width="38" height="24" fill="#8b949e"' + S + '/>';
+    g += T(30, 76, "&lt;- " + U.fv(st.V)) + T(265, 105, on ? "Band: " + U.fw(s.w) + " wide" : "No material", "middle", ' font-weight="700"');
+    // ---------- side view ----------
+    g += '<line x1="6" y1="370" x2="412" y2="370" stroke="#57606a" stroke-width="2"/>';
+    g += '<path d="M30,322 V272 L50,248 H106 V322 z" fill="#2f6b3a"' + S + '/><path d="M40,274 L55,255 H98 V282 H40 z" fill="#dbe9f6"' + S + '/><rect x="24" y="318" width="10" height="8" fill="#57606a"' + S + '/>';
+    g += '<rect x="30" y="312" width="322" height="10" fill="#57606a"' + S + '/>';
+    g += '<path d="M118,224 H336 V296 H134 L118,270 z" fill="#c9d1d9"' + S + '/><path d="M122,236 q30,-14 60,-3 q40,-13 80,0 q40,-9 70,3 V294 H136 L122,270 z" fill="' + TAN + '"/>';
+    g += '<rect x="114" y="220" width="226" height="6" fill="#8b949e"' + S + '/>';
+    g += '<rect x="332" y="262" width="5" height="28" fill="#24292f"/>';
+    g += '<path d="M344,311 L352,334 M377,300 L376,334" stroke="#24292f" stroke-width="2" fill="none"/>';
+    // belt and rollers
+    g += '<path d="M140,298 H352 a5,5 0 0 1 0,10 H140 a5,5 0 0 1 0,-10 z" fill="#57606a" stroke="#24292f" stroke-width="2"/>';
+    g += '<path d="M140,298 H352 a5,5 0 0 1 0,10 H140 a5,5 0 0 1 0,-10 z" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 11" stroke-dashoffset="' + (-bph).toFixed(1) + '"/>';
+    if (on) g += '<rect x="337" y="292" width="16" height="6" fill="' + TAN + '" stroke="#7a5c12" stroke-width="0.8"/>';
+    g += '<circle cx="352" cy="303" r="8" fill="#e3b341"' + S + '/>';
+    // spinner
+    g += '<rect x="359" y="345" width="14" height="16" fill="#e3b341"' + S + '/><ellipse cx="366" cy="341" rx="28" ry="5" fill="#d8dee4"' + S + '/>';
+    for (i = 0; i < 3; i++) { var vx = 366 + 26 * Math.cos(sph + i * 2.094); g += '<line x1="366" y1="341" x2="' + vx.toFixed(1) + '" y2="' + (341 + 4 * Math.sin(sph + i * 2.094)).toFixed(1) + '" stroke="#24292f" stroke-width="2"/>'; }
+    if (on) {
+      for (i = 0; i < 4; i++) { var f = ((bph / 16 + i / 4) % 1 + 1) % 1; g += '<circle cx="' + (356 + 8 * f).toFixed(1) + '" cy="' + (300 + 36 * f).toFixed(1) + '" r="2.2" fill="#b98f55"/>'; }
+      for (i = 0; i < 6; i++) { var f2 = ((sph / 9 + i / 6) % 1 + 1) % 1, dir = i % 2 ? 1 : -1, reach = 10 + hw * 1.3; g += '<circle cx="' + (366 + dir * (26 + reach * f2)).toFixed(1) + '" cy="' + (338 + 24 * f2 * f2).toFixed(1) + '" r="2" fill="#b98f55"/>'; }
+    }
+    // wheels
+    [74, 232, 286].forEach(function (wx) {
+      g += '<circle cx="' + wx + '" cy="348" r="22" fill="#24292f"/><circle cx="' + wx + '" cy="348" r="10" fill="#d8dee4"' + S + '/>';
+      for (i = 0; i < 3; i++) g += '<line x1="' + wx + '" y1="348" x2="' + (wx + 10 * Math.cos(-wph + i * 2.094)).toFixed(1) + '" y2="' + (348 + 10 * Math.sin(-wph + i * 2.094)).toFixed(1) + '" stroke="#24292f" stroke-width="1.5"/>';
+    });
+    g += T(226, 256, "Hopper", "middle", ' font-weight="700"') + T(226, 286, s.stall ? "Belt stopped" : "Conveyor belt ->", "middle", s.stall ? ' font-weight="700" fill="#b42318"' : "");
+    g += '<path d="M352,295 L372,196" stroke="#24292f" stroke-width="1"/>' + T(410, 190, "Conveyor motor", "end");
+    g += '<path d="M366,361 L366,382" stroke="#24292f" stroke-width="1"/>' + T(410, 396, "Spinner motor", "end");
+    g += T(16, 396, "Rate: " + (on ? U.fr(s.rate) : "0"), "start", ' font-weight="700"') + T(318, 252, "Gate", "end");
+    // ---------- circuit ----------
+    g += T(426, 24, "Circuit, ISO 1219 symbols", "start", ' font-weight="700"');
+    g += '<line x1="494" y1="372" x2="676" y2="372" stroke="#24292f" stroke-width="3"/>';
+    g += branch(480, s.qC, s.pC, s.stall, "Conveyor motor", fmt(Math.round(s.nC)) + " rpm") + branch(690, st.Sp, s.pS, false, "Spinner motor", fmt(Math.round(s.nS / 10) * 10) + " rpm");
+    g += '<rect x="575" y="362" width="20" height="20" fill="#ffffff" stroke="#24292f" stroke-width="2"/>' + T(585, 377, "M", "middle", ' font-weight="700" font-size="12"');
+    g += T(585, 404, "Two pumps, " + U.fq(U.Qp).replace(".0", "") + " each", "middle");
+    // rate controller
+    g += '<rect x="520" y="44" width="130" height="28" rx="4" fill="' + (auto ? "#dbe9f6" : "#f6f8fa") + '" stroke="#24292f" stroke-width="1.5"/>' + T(585, 63, "Rate controller", "middle", auto ? ' font-weight="700"' : ' fill="#57606a"');
+    g += T(658, 63, auto ? "on" : "off", "start", auto ? ' font-weight="700"' : ' fill="#57606a"');
+    g += '<path d="M520,58 H455 V215 H460" stroke="' + (auto ? "#1f6feb" : "#8b949e") + '" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>';
+    $("sys").innerHTML = g;
+  }
+  function describe(s) {
+    var auto = st.mode === "auto";
+    var rows = [["Application rate", s.belt > 0 ? U.fr(s.rate) : "0"], ["Belt speed", U.fb(s.belt)], ["Material off the belt", U.fm(s.mdot)], ["Spinner speed", fmt(Math.round(s.nS / 10) * 10) + " rpm"], ["Band width", U.fw(s.w)],
+      ["Conveyor motor", fmt(Math.round(s.nC)) + " rpm at " + U.fp(s.pC)], ["Spinner motor pressure", U.fp(s.pS)], ["Rate control", auto ? "Automatic, target " + U.fr(U.target) : "Manual"]];
+    $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+    var msg = s.stall ? "The wet, packed material needs more torque than the conveyor motor can make at the relief setting. The pressure rises to " + U.fp(U.relief) + ", the relief valve opens, and the belt stops. The spinner still turns, but no material reaches it. A motor with a larger displacement, or a smaller gate opening, gets the belt moving again."
+      : s.short ? "The target rate needs " + U.fq(s.need) + " at the conveyor motor, but the pump gives only " + U.fq(U.Qp) + ". The controller has the valve fully open, and the rate is below the target. Slow down, or make the band narrower."
+      : auto ? "The controller reads the ground speed and sets the flow control valve. The belt speed follows the ground speed, so the rate stays at the target. Change the ground speed and watch the flow to the conveyor motor."
+      : "Manual. The flow sets the motor speed. The conveyor motor sets how much material leaves the belt each minute. The spinner motor sets the width of the band. The rate on the field also depends on the ground speed: change it and watch the rate.";
+    var el = $("status"); el.className = "status" + (s.stall || s.short ? " stall" : ""); el.textContent = msg;
+  }
+  var setC, setS, setV;
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.1, (ts - last) / 1000); last = ts;
+    var s = calc();
+    if (st.mode === "auto") {
+      var q = Math.max(U.C[0], Math.min(U.Qp, Math.round(s.need / U.C[2] * 5) * U.C[2] / 5));
+      if (Math.abs(q - st.C) > 1e-6) { setC(q); s = calc(); }
+    }
+    if (!H.still) {
+      phase += dt * 50;
+      bph += dt * 40 * s.qC / U.Qp; sph += dt * 14 * st.Sp / U.Qp; wph += dt * 6 * st.V / U.V[1];
+    }
+    draw(s);
+    var key = [st.C, st.Sp, st.V, st.mode, st.mat, U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; describe(s); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  setC = H.slider("C", function (x) { st.C = x; }); setS = H.slider("S", function (x) { st.Sp = x; }); setV = H.slider("V", function (x) { st.V = x; });
+  function press(attr, v) { document.querySelectorAll("[" + attr + "]").forEach(function (bn) { bn.setAttribute("aria-pressed", String(bn.getAttribute(attr) === v)); }); }
+  function setMode(v) { st.mode = v; press("data-mode", v); $("Cr").disabled = $("Cn").disabled = v === "auto"; }
+  function setMat(v) { st.mat = v; press("data-mat", v); }
+  document.querySelectorAll("[data-mode]").forEach(function (bn) { bn.addEventListener("click", function () { setMode(bn.getAttribute("data-mode")); }); });
+  document.querySelectorAll("[data-mat]").forEach(function (bn) { bn.addEventListener("click", function () { setMat(bn.getAttribute("data-mat")); }); });
+  function reset() { setMode("man"); setMat("dry"); setC(U.C[3]); setS(U.Sp[3]); setV(U.V[3]); H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; setC.range(U.C); setS.range(U.Sp); setV.range(U.V); $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("less", "Correct.", "Not quite. The rate falls.",
+    "The belt still delivers the same amount of material each minute. At a higher ground speed the truck covers more area in that minute, so each acre or hectare gets less. Try it: move the ground speed slider in Manual. Then select Automatic and move it again.");
+  window.__spreader = { get: calc, set: function (v) { if (v.mode) setMode(v.mode); if (v.mat) setMat(v.mat); if (v.C !== undefined) setC(v.C); if (v.S !== undefined) setS(v.S); if (v.V !== undefined) setV(v.V); } };
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

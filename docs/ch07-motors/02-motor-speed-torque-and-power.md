@@ -123,6 +123,114 @@ The table and the tiles state the same results as text.
     
     The [hydraulic dynamometer activity](https://alibulentkoc.github.io/hydraulic-dynamometer/){target="_blank" rel="noopener"} measures the torque and the power of a motor on a test rig.
 
+## A complete machine: the granular spreader truck
+
+A spreader truck carries dry fertilizer or lime in a hopper. It has two hydraulic motors, and each one does a different job. Look at the real machine first. Then operate the drawing, and read the circuit.
+
+<figure>
+<div class="photo-row">
+<img src="assets/photos/spreader-truck.jpg" alt="A spreader truck with a hopper on the bed and spinner discs at the rear.">
+<img src="assets/photos/spreader-conveyor.jpg" alt="The rear of the hopper: the conveyor on the floor of the hopper and the gate above it.">
+<img src="assets/photos/spreader-spinner.jpg" alt="The spinner discs below the end of the conveyor, with a hydraulic motor and two hoses under each disc.">
+</div>
+<figcaption>Figure 7.2-2. A granular spreader: (a) the machine, (b) the conveyor and the gate at the rear of the hopper, (c) the spinner discs and their hydraulic motors. Photo credits: to be added with the photos.</figcaption>
+</figure>
+
+The conveyor motor turns slowly with a high torque. It moves a belt or a chain on the floor of the hopper. The belt carries a layer of material under the gate to the rear. The belt speed and the gate opening set how much material leaves the hopper each minute.
+
+The spinner motor turns fast with a low torque. It turns a disc that throws the material in a wide band behind the truck. The spinner speed sets the width of the band.
+
+<iframe class="interactive" src="interactive/spreader.html" title="Granular spreader truck: sliders for the flow to the conveyor motor, the flow to the spinner motor and the ground speed, a lever for manual or automatic rate control, a lever for dry or wet material, a drawing of the truck from above and from the side, the circuit with ISO symbols, and tiles that state the application rate, the belt speed, the spinner speed and the band width"></iframe>
+
+[Open the animation in a new tab](interactive/spreader.html){target="_blank" rel="noopener"}
+
+### Read the circuit
+
+Follow one motor circuit from the bottom to the top. The two circuits are the same.
+
+1. The square with the letter M is the engine. The line through it is the shaft that turns the two pumps.
+2. Each circle with a triangle that points out is a fixed pump. The line below it comes from the reservoir.
+3. The square with an arrow and a spring at the side is the relief valve. Its arrow is not in line with the ports, so the valve is closed. It opens only when the motor cannot turn.
+4. The square with two arcs and a long arrow is an adjustable flow control valve. This type has three ports. It sends a set flow to the motor and returns the remaining pump flow to the reservoir at a low pressure.
+5. The circle with a triangle that points in is the motor. The oil leaves the motor and returns to the reservoir.
+6. The dashed line from the rate controller is an electrical signal. It is not an oil line.
+
+### Try this
+
+1. Answer the prediction question at the top.
+2. Increase the flow to the conveyor motor. Read the belt speed and the application rate.
+3. Increase the flow to the spinner motor. The band becomes wider. Find out why the application rate falls.
+4. Increase the ground speed. Read the application rate again.
+5. Select Automatic and change the ground speed. Watch the flow control valve of the conveyor motor.
+6. In Automatic, increase the ground speed to its largest value. Read the message.
+7. Select Wet, packed. Find the relief valve that opens, and read the pressure.
+
+### The application rate, step by step
+
+The values are the first values of the animation.
+
+=== "US customary"
+
+    The flow to the conveyor motor is 4 gpm, and the motor displacement is 12 in³/rev. A 6:1 gearbox is between the motor and the drive roller. The roller diameter is 6 in.
+
+    \[
+    N_\text{motor} = \frac{4\ \text{gal/min} \times 231\ \text{in}^3/\text{gal}}{12\ \text{in}^3/\text{rev}} = 77\ \text{rpm}
+    \qquad
+    N_\text{roller} = \frac{77\ \text{rpm}}{6} = 12.8\ \text{rpm}
+    \]
+
+    \[
+    v_\text{belt} = \pi \times 6\ \text{in} \times 12.8\ \text{rev/min} \times \frac{1\ \text{ft}}{12\ \text{in}} = 20.2\ \text{ft/min}
+    \]
+
+    The gate opening is 1.5 in by 30 in, which is 0.3125 ft². The material weighs 60 lb/ft³.
+
+    \[
+    \text{Material each minute} = 20.2\ \text{ft/min} \times 0.3125\ \text{ft}^2 \times 60\ \text{lb/ft}^3 = 378\ \text{lb/min}
+    \]
+
+    The ground speed is 10 mph, which is 880 ft/min. The band is 51 ft wide.
+
+    \[
+    \text{Area each minute} = 880\ \text{ft/min} \times 51\ \text{ft} \times \frac{1\ \text{acre}}{43{,}560\ \text{ft}^2} = 1.03\ \text{acre/min}
+    \]
+
+    \[
+    \text{Application rate} = \frac{378\ \text{lb/min}}{1.03\ \text{acre/min}} \approx 370\ \text{lb/acre}
+    \]
+
+=== "SI (metric)"
+
+    The flow to the conveyor motor is 15 L/min, and the motor displacement is 200 cm³/rev. A 6:1 gearbox is between the motor and the drive roller. The roller diameter is 150 mm.
+
+    \[
+    N_\text{motor} = \frac{15\ \text{L/min} \times 1{,}000\ \text{cm}^3/\text{L}}{200\ \text{cm}^3/\text{rev}} = 75\ \text{rpm}
+    \qquad
+    N_\text{roller} = \frac{75\ \text{rpm}}{6} = 12.5\ \text{rpm}
+    \]
+
+    \[
+    v_\text{belt} = \pi \times 0.150\ \text{m} \times 12.5\ \text{rev/min} = 5.89\ \text{m/min}
+    \]
+
+    The gate opening is 40 mm by 750 mm, which is 0.030 m². The material has a density of 1,000 kg/m³.
+
+    \[
+    \text{Material each minute} = 5.89\ \text{m/min} \times 0.030\ \text{m}^2 \times 1{,}000\ \text{kg/m}^3 = 177\ \text{kg/min}
+    \]
+
+    The ground speed is 16 km/h, which is 267 m/min. The band is 15.2 m wide.
+
+    \[
+    \text{Area each minute} = 267\ \text{m/min} \times 15.2\ \text{m} \times \frac{1\ \text{ha}}{10{,}000\ \text{m}^2} = 0.405\ \text{ha/min}
+    \]
+
+    \[
+    \text{Application rate} = \frac{177\ \text{kg/min}}{0.405\ \text{ha/min}} \approx 435\ \text{kg/ha}
+    \]
+
+A motor turns the flow into a speed. The machine turns that speed into the quantity that the farmer needs, here the application rate. This is why a rate controller measures the ground speed and changes the flow to the conveyor motor.
+
 ## Worked example: a motor on an auger
 
 An internal gear motor turns the auger of a grain cart.
