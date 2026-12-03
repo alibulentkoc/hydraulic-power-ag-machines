@@ -92,12 +92,21 @@ window.HPAM = (function () {
     $(id).innerHTML = rows.map(function (r) { return '<div class="tile ' + (r[2] || "") + '"><span class="lab">' + r[0] + '</span><span class="val">' + r[1] + '</span></div>'; }).join("");
   };
   // Tell the lesson page how tall this frame is.
-  var lastH = 0;
+  var lastH = 0, prevH = 0, lastT = 0, holdUntil = 0, flips = 0;
   api.report = function () {
     var h = Math.ceil(document.body.getBoundingClientRect().height);
-    if (window.parent !== window && Math.abs(h - lastH) > 2) { lastH = h; window.parent.postMessage({ type: "explorer-height", h: h }, "*"); }
+    if (window.parent === window || Math.abs(h - lastH) <= 2) return;
+    var now = Date.now();
+    // Guard: if the height goes back and forth between two values several times, keep the larger one.
+    if (Math.abs(h - prevH) <= 2 && now - lastT < 1500) { if (++flips >= 3) holdUntil = now + 60000; } else flips = 0;
+    if (now < holdUntil && h < lastH) return;
+    prevH = lastH; lastH = h; lastT = now;
+    window.parent.postMessage({ type: "explorer-height", h: h }, "*");
   };
   api.onResize = function () {};
+  // In a lesson, the frame takes the height of its content. A vertical scroll bar inside the frame would change
+  // the width, then the height, and the frame would jump without end. So the frame never shows one.
+  if (window.parent !== window) document.documentElement.style.overflowY = "hidden";
   window.addEventListener("load", api.report);
   window.addEventListener("resize", function () { api.onResize(); api.report(); });
   document.addEventListener("click", function () { setTimeout(api.report, 50); });
