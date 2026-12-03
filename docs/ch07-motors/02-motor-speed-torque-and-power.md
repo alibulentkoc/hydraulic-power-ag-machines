@@ -125,16 +125,7 @@ The table and the tiles state the same results as text.
 
 ## A complete machine: the granular spreader truck
 
-A spreader truck carries dry fertilizer or lime in a hopper. It has two hydraulic motors, and each one does a different job. Look at the real machine first. Then operate the drawing, and read the circuit.
-
-<figure>
-<div class="photo-row">
-<img src="assets/photos/spreader-truck.jpg" alt="A spreader truck with a hopper on the bed and spinner discs at the rear.">
-<img src="assets/photos/spreader-conveyor.jpg" alt="The rear of the hopper: the conveyor on the floor of the hopper and the gate above it.">
-<img src="assets/photos/spreader-spinner.jpg" alt="The spinner discs below the end of the conveyor, with a hydraulic motor and two hoses under each disc.">
-</div>
-<figcaption>Figure 7.2-2. A granular spreader: (a) the machine, (b) the conveyor and the gate at the rear of the hopper, (c) the spinner discs and their hydraulic motors. Photo credits: to be added with the photos.</figcaption>
-</figure>
+A spreader truck carries dry fertilizer or lime in a hopper. It has two hydraulic motors, and each one does a different job. Operate the drawing first. Then read the circuit.
 
 The conveyor motor turns slowly with a high torque. It moves a belt or a chain on the floor of the hopper. The belt carries a layer of material under the gate to the rear. The belt speed and the gate opening set how much material leaves the hopper each minute.
 
