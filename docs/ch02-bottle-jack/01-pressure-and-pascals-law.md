@@ -24,9 +24,9 @@ A = \frac{\pi d^2}{4}
 
 ## Start with the machine: the bottle jack
 
-Operate the jack before you read further. Pump the handle, observe the oil, and read the pressure.
+Operate the jack before you read further. Pump the handle, observe the oil, and read the pressure. The drawing at the right is the circuit of the same jack with ISO symbols. Lesson 2.2 explains it.
 
-<iframe class="interactive" src="interactive/bottle-jack.html" title="Bottle jack in cross section: a handle that drives a small plunger, two check valves, a large ram that lifts a load, a release valve, and a table that states the forces, the areas and the oil pressure"></iframe>
+<iframe class="interactive" src="interactive/bottle-jack.html" title="Bottle jack: a section view with a handle that drives a small plunger, two check valves, a large ram that lifts a load, a release valve and an overload relief valve, the circuit of the same jack with ISO symbols, and a table that states the forces and the oil pressure"></iframe>
 
 [Open the bottle jack in a new tab](interactive/bottle-jack.html){target="_blank" rel="noopener"}
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#24292f">
 <title id="t">Circuit of a bottle jack with ISO 1219-1 symbols</title>
-<desc id="d">From left to right: the reservoir, the suction check valve, the pump plunger with its handle, the delivery check valve, the ram with the load, the release valve and the overload relief valve. The release valve and the overload relief valve each connect the line under the ram to the reservoir.</desc>
+<desc id="d">The handle is at the left of the pump plunger. From left to right: the reservoir, the suction check valve, the pump plunger with its handle, the delivery check valve, the ram with the load, the release valve and the overload relief valve. The release valve and the overload relief valve each connect the line under the ram to the reservoir.</desc>
 <text x="20" y="26" font-weight="bold" font-size="16">Circuit of a bottle jack (ISO 1219-1 symbols, simplified)</text>
 <g transform="translate(0,34)">
 <g stroke="#24292f" stroke-width="2" fill="none" stroke-linejoin="round">
@@ -19,10 +19,11 @@
 <!-- pump plunger: small single-acting cylinder with a hand lever -->
 <rect x="112" y="80" width="36" height="70" fill="#ffffff"/>
 <path d="M112,112 H148 M130,112 V50"/>
-<path d="M70,62 L230,34" stroke-width="3"/>
-<circle cx="70" cy="62" r="5" fill="#24292f"/>
+<path d="M196,62 L30,34" stroke-width="3"/>
+<path d="M74,41 L30,34" stroke-width="8" stroke-linecap="round"/>
+<circle cx="196" cy="62" r="5" fill="#24292f"/>
 <circle cx="130" cy="51" r="4" fill="#ffffff"/>
-<path d="M70,62 V80 M58,80 H82"/>
+<path d="M196,62 V80 M184,80 H208"/>
 <!-- ram: large single-acting cylinder with the load -->
 <rect x="350" y="70" width="80" height="80" fill="#ffffff"/>
 <path d="M350,112 H430" stroke-width="5"/>
@@ -42,9 +43,9 @@
 <circle cx="130" cy="190" r="4"/><circle cx="390" cy="190" r="4"/><circle cx="470" cy="190" r="4"/><circle cx="560" cy="206" r="3.5"/>
 </g>
 <text x="390" y="42" text-anchor="middle" font-size="13">Load</text>
-<text x="238" y="52">Handle</text>
-<text x="158" y="104">Pump plunger</text>
-<text x="158" y="122" font-size="13" fill="#57606a">(small piston)</text>
+<text x="30" y="20">Handle</text>
+<text x="102" y="104" text-anchor="end">Pump plunger</text>
+<text x="102" y="122" text-anchor="end" font-size="13" fill="#57606a">(small piston)</text>
 <text x="440" y="104">Ram</text>
 <text x="440" y="122" font-size="13" fill="#57606a">(large piston)</text>
 <text x="152" y="258">Suction</text><text x="152" y="275">check valve</text>

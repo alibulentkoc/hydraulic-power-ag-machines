@@ -15,18 +15,18 @@ The lesson builds on Lesson 2.1: the oil pressure is the force divided by the ar
 
 ## The jack and its circuit
 
-Operate the jack first, with one question in mind: what must each component do so that the load rises a little with each stroke and does not sink between strokes?
+Operate the jack first, with one question in mind: what must each component do so that the load rises a little with each stroke and does not sink between strokes? The animation shows the jack two times: as a section view at the left, and as a circuit with ISO 1219-1 symbols at the right. The two drawings move together.
 
-<iframe class="interactive" src="interactive/bottle-jack.html" title="Bottle jack section view: buttons to pump once, pump automatically and open the release valve, sliders for the load, the ram diameter and the handle length, and a table that states the pressure, the hand force, the ram rise for each stroke and the number of strokes"></iframe>
+<iframe class="interactive" src="interactive/bottle-jack.html" title="Bottle jack: buttons to pump once, pump automatically and open the release valve, sliders for the load, the ram diameter and the handle length, a section view of the jack, the circuit of the same jack with ISO symbols that moves with it, and a table that states the pressure, the hand force, the ram rise for each stroke and the number of strokes"></iframe>
 
 [Open the animation in a new tab](interactive/bottle-jack.html){target="_blank" rel="noopener"}
 
 1. Answer the prediction question at the top.
-2. Select **Pump once**. Observe the two check valves during the upstroke and during the downstroke. A green ball indicates an open valve.
-3. Stop and determine what holds the load.
-4. Select **Open release valve** and follow the oil.
+2. Select **Pump once**. Observe the two check valves during the upstroke and during the downstroke, in the section view and in the circuit. A green ball indicates an open valve.
+3. Stop and determine what holds the load. Find the same oil in the circuit.
+4. Select **Open release valve** and follow the oil in both drawings.
 
-Figure 2.2-1 shows the same jack as a circuit diagram. Each component of the section view has one symbol.
+Figure 2.2-1 repeats the circuit as a still drawing, with a name on each symbol. Each component of the section view has one symbol.
 
 <figure markdown>
 ![Circuit of a bottle jack with ISO symbols. From left to right: the reservoir, the suction check valve, the pump plunger with its handle, the delivery check valve, the ram with the load, the release valve and the overload relief valve. The release valve and the overload relief valve each connect the line under the ram to the reservoir.](assets/jack-circuit.svg)
@@ -44,7 +44,7 @@ Figure 2.2-1 shows the same jack as a circuit diagram. Each component of the sec
 | Delivery check valve | A ball on a seat, in the line to the ram | Admits oil from the pump chamber to the ram and blocks the return |
 | Ram | A large cylinder with one port | The large piston. It lifts the load |
 | Release valve | Two triangles point to point, with a manual control | A valve that the operator opens to return the oil to the reservoir, so that the load descends |
-| Overload relief valve | A square with an offset arrow and a spring | Opens if the load exceeds the capacity of the jack |
+| Overload relief valve | A square with an offset arrow and a spring | A small spring-loaded valve in the base of the jack, between the passage under the ram and the reservoir. The manufacturer sets it. It opens if the load exceeds the capacity of the jack |
 
 A **check valve** permits flow in one direction only. A ball or a cone rests on a seat. Oil from the inlet side lifts the ball and passes, and oil from the other side presses the ball onto the seat and is blocked. In the symbol, the point of the V is at the inlet. Lesson 2.3 examines check valves in detail.
 
