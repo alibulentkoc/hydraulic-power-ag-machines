@@ -2,7 +2,7 @@
 
 <p class="lesson-path">Chapter 1. Introduction and Safety | Lesson 1.1 of 3</p>
 
-An operator moves a small lever with two fingers. A front-end loader lifts a round bale that weighs more than half a ton. No rod or cable connects the lever to the loader arms. How does such a small movement control such a large force?
+An operator moves a lever by hand. A front-end loader lifts a round bale that weighs more than half a ton. No rod or cable connects the lever to the loader arms. How does the lever control such a large force?
 
 After this lesson, you will be able to:
 
@@ -33,7 +33,7 @@ The loader is a **hydraulic system**: it uses oil under pressure to move power f
 
 The oil does not make power. The engine makes the power. The oil only carries it, in the same way that a drive shaft or a belt carries power. The difference is that oil can go through a flexible hose to almost any place on the machine.
 
-This answers the question about the lever. The operator's fingers do not lift the bale. They only move a valve. The valve directs oil that carries the engine's power to the loader cylinders.
+This answers the question about the lever. The operator's hand does not lift the bale. It only moves a valve. The valve directs oil that carries the engine's power to the loader cylinders.
 
 ## From the engine to the load
 
@@ -47,7 +47,7 @@ Each hydraulic system has the same basic path. Figure 1.1-1 shows it two times: 
 1. The engine turns the pump shaft.
 2. The pump pushes oil into the lines.
 3. Hoses and tubes carry the oil.
-4. The directional control valve (DCV) sends the oil where the operator chooses. This is the part that the small lever moves.
+4. The directional control valve (DCV) sends the oil where the operator chooses. This is the part that the lever moves.
 5. A cylinder or a hydraulic motor uses the oil to push, pull or turn. A part that changes hydraulic power back into motion is called an **actuator**.
 6. The load moves.
 
