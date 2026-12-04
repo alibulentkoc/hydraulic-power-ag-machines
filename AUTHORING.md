@@ -277,3 +277,4 @@ These four points come before the other rules in this file.
 - Each lecture or topic adds to the one before it. Order the content and the machine examples from simple to medium to complex.
 - Simple: one cylinder and a small pump (bottle jack, shop press, log splitter, truck liftgate, dump bed). Medium: several actuators with one job each (front-end loader, tractor, forklift, zero-turn mower, spreader truck, baler, sprayer, planter). Complex: many cylinders and motors at the same time (skid steer, backhoe loader, excavator, bulldozer, crane, combine).
 - Table 1.1-1 is the reference list. When a lesson needs a machine example, take the simplest machine that shows the idea.
+- For each topic, show the realistic application (the machine, animated) and its circuit with ISO symbols next to each other. The two move together, as in the front-end loader animation.
