@@ -420,3 +420,10 @@ To do in the chapter-by-chapter pass:
 - The equation card (Appendix A) is still grouped by the old chapters.
 - Class edition: the lab pages keep their old topics and are listed under the new chapter of their first lesson.
 - Each old address has a small page that sends the reader to the new address.
+
+## Chapter 2 pass (in progress)
+
+- Lesson 2.1 is rewritten: bottle jack first, higher reading level, gauge and absolute pressure, compressibility of oil (about 0.5% for each 1,000 psi or 7 MPa: a rule of thumb to confirm).
+- Table 2.1-1 gives 5,000 to 10,000 psi (35 to 70 MPa) for a bottle jack at its rated load: typical values to confirm.
+- The bottle jack animation has no circuit with ISO symbols beside it yet. To add in the Lesson 2.2 pass (hand pump, two check valves, single-acting cylinder, release valve, reservoir).
+- Still to do in Chapter 2: Lessons 2.2 and 2.3, the quiz and practice questions of 2.1 at the higher level, and the review page.

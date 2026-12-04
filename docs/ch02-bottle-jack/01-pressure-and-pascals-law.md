@@ -2,48 +2,54 @@
 
 <p class="lesson-path">Chapter 2. The Bottle Jack: Force from Pressure | Lesson 2.1 of 3</p>
 
-**A practical question.** A hose that is thinner than your thumb connects a tractor to a cylinder on an implement. Through that hose, the tractor lifts a load of several tons. How can a small hose carry enough force to do that?
-
-## What you will be able to do
+A mechanic raises the front axle of a tractor with a bottle jack. The force on the handle is a small fraction of the weight that the jack lifts, and the handle is not connected to the ram by any lever that could explain the difference. The explanation is the pressure of the oil inside the jack.
 
 After this lesson, you will be able to:
 
-- Explain pressure as a force that is spread over an area.
-- Calculate a pressure from a force and an area, and a force from a pressure and an area.
-- Use the common units of pressure: psi, MPa and bar.
-- State Pascal's law and explain what it means for a pressure gauge on a machine.
+- Define pressure as the normal force on a unit of area, and calculate a pressure from a force and an area.
+- Calculate the force that a given pressure produces on the piston of a cylinder.
+- Convert between the common units of pressure: psi, MPa and bar.
+- State Pascal's law and apply it to the reading of a pressure gauge on a machine.
+- Distinguish between gauge pressure and absolute pressure.
 
-## Before you start
-
-This lesson uses these ideas from Chapter 1:
-
-- The pump makes flow. The load sets the pressure (Lesson 3.1).
-- Oil under pressure is dangerous. Stored pressure can stay in a system after the engine stops (Lesson 1.2).
-
-You need the area of a circle. A piston with diameter \( d \) has the area
+The lesson uses two points from Chapter 1: the load determines the pressure in a hydraulic system, and oil that supports a load stays under pressure after the prime mover stops (Lesson 1.2). It also uses the area of a circle. A piston of diameter \( d \) has the cross-sectional area
 
 \[
 A = \frac{\pi d^2}{4}
 \]
 
 !!! note "Units"
-    This book gives examples in US customary units and in SI units. Select a tab to choose. The animations follow your choice. The two versions use different round numbers; one is not a conversion of the other.
+    This book gives each example in US customary units and in SI units. Select a tab to choose. The animations follow the selection. The two versions use different round numbers; one is not a conversion of the other.
 
-## Pressure: force spread over an area
+## Start with the machine: the bottle jack
 
-A tractor that weighs 12,000 lb does not sink into firm soil. Its tires spread the weight over a large patch of ground. Put the same weight on four narrow steel wheels and the tractor sinks. The force is the same. The area is different.
+Operate the jack before you read further. Pump the handle, observe the oil, and read the pressure.
 
-**Pressure** is the force on each unit of area:
+<iframe class="interactive" src="interactive/bottle-jack.html" title="Bottle jack in cross section: a handle that drives a small plunger, two check valves, a large ram that lifts a load, a release valve, and a table that states the forces, the areas and the oil pressure"></iframe>
+
+[Open the bottle jack in a new tab](interactive/bottle-jack.html){target="_blank" rel="noopener"}
+
+1. Select Pump once several times. Observe which part moves a long distance and which part moves a short distance.
+2. Read the pressure under the ram during a stroke.
+3. Compare the hand force and the force on the plunger with the load on the ram.
+
+Two facts about the jack are the subject of this lesson. During a pumping stroke, the oil under the small plunger is connected to the oil under the large ram, and the two are at the same pressure. The forces on the plunger and on the ram are nevertheless very different. The rest of the lesson explains both facts, and Lesson 2.2 returns to the jack with the calculations.
+
+## Pressure: the normal force on a unit of area
+
+A tractor that weighs 12,000 lb (5,400 kg) does not sink into firm soil, because its tires distribute the weight over a large contact area. The same weight on four narrow steel wheels sinks in. The force is identical in the two cases, and only the area differs.
+
+**Pressure** is the force that acts perpendicular to a surface, divided by the area of that surface:
 
 \[
 p = \frac{F}{A}
 \]
 
-where \( p \) is the pressure, \( F \) is the force and \( A \) is the area that the force pushes on. The force must push straight at the surface, at a right angle to it.
+where \( p \) is the pressure, \( F \) is the normal force (the force at a right angle to the surface) and \( A \) is the area on which the force acts.
 
-This is why farmers fit dual tires or tracks to reduce soil compaction. The machine does not get lighter. The weight is spread over more area, so the pressure on the soil is lower.
+Dual tires and tracks reduce soil compaction for this reason. The machine is not lighter, but its weight acts on a larger contact area, so the pressure on the soil is lower.
 
-The same idea works inside a cylinder. Oil pushes on the piston. The pressure of the oil, multiplied by the piston area, gives the force:
+The same relation governs a hydraulic cylinder, in the opposite direction. The oil pressure acts on the piston, and the force on the piston is the oil pressure times the cross-sectional area of the piston:
 
 \[
 F = p \times A
@@ -51,8 +57,10 @@ F = p \times A
 
 <figure markdown>
 ![Two cylinders full of oil with the same force on each piston. The large piston gives a low pressure. The small piston gives a high pressure.](assets/force-and-area.svg)
-<figcaption>Figure 2.1-1. The same force gives a low pressure on a large area and a high pressure on a small area. Simplified drawing.</figcaption>
+<figcaption>Figure 2.1-1. The same force produces a low pressure on a large piston and a high pressure on a small piston. Simplified drawing.</figcaption>
 </figure>
+
+This explains the difference between the forces in the jack. The force on the plunger acts on the small area of the plunger and produces a high oil pressure. That pressure acts on the much larger area of the ram and produces a much larger force.
 
 ## Units of pressure
 
@@ -82,171 +90,158 @@ F = p \times A
 
     Many gauges use the bar. One bar is 0.1 MPa, so 17.5 MPa is 175 bar. To compare with US gauges: 1 MPa is about 145 psi, and 1 bar is about 14.5 psi.
 
-<p class="table-caption">Table 2.1-1. Some pressures for comparison. The values are approximate.</p>
+<p class="table-caption">Table 2.1-1. Typical pressures for comparison. The values are approximate.</p>
 
-| Where | psi | MPa | bar |
+| Location | psi | MPa | bar |
 | --- | --- | --- | --- |
-| Air around us (atmospheric pressure) | 14.7 | 0.1 | 1 |
-| Car tire | 35 | 0.24 | 2.4 |
-| Working pressure on many agricultural machines | 2,000 to 3,000 | 14 to 21 | 140 to 210 |
+| Atmosphere at sea level (absolute) | 14.7 | 0.1 | 1 |
+| Car tire (gauge) | 35 | 0.24 | 2.4 |
+| Bottle jack at its rated load (gauge) | 5,000 to 10,000 | 35 to 70 | 350 to 700 |
+| Operating pressure of many agricultural machines (gauge) | 2,000 to 3,000 | 14 to 21 | 140 to 210 |
 
-The working pressure depends on the machine. Use the value in the operator's manual.
+The operating pressure depends on the machine. Use the value in the operator's manual.
+
+### Gauge pressure and absolute pressure
+
+The atmosphere acts on every surface with about 14.7 psi (0.1 MPa). A hydraulic gauge reads zero in open air, so it indicates the pressure above atmospheric pressure. This is the **gauge pressure**. The **absolute pressure** is the gauge pressure plus the atmospheric pressure. All pressures in this book are gauge pressures unless the text states otherwise. Absolute pressure becomes important at the pump inlet, where the pressure is below atmospheric (Chapter 3).
 
 ## Pascal's law
 
-Oil in a hydraulic system is **confined**: it is closed in by the walls of the cylinders, hoses and valves, and it cannot escape. Blaise Pascal described how a confined fluid behaves. In plain words:
+The oil in a hydraulic system is **confined**: the walls of the cylinders, the hoses and the valves enclose it completely. Blaise Pascal stated how a confined fluid transmits pressure:
 
-> Pressure put on a confined fluid at rest passes to every part of the fluid without loss. It pushes on every surface at a right angle to that surface.
+> A pressure that is applied to a confined fluid at rest is transmitted undiminished to every part of the fluid, and it acts at a right angle on every surface that the fluid touches.
 
-Three results follow for a machine:
+Three consequences follow for a machine.
 
-1. **The pressure is the same everywhere in connected oil that is at rest.** A gauge at the tractor coupler and a gauge at the cylinder, 15 ft (5 m) away, read the same pressure when nothing moves.
-2. **The shape and the length of the path do not matter.** The pressure goes around bends, through fittings and along a thin hose.
-3. **The oil pushes on every surface, not only on the piston.** It pushes on the walls of the hose, the seals and the fittings with the same pressure. This is why every part must be rated for the system pressure.
+1. The pressure is the same at every point of connected oil that is at rest. A gauge at the tractor coupler and a gauge at the cylinder, 15 ft (5 m) away, indicate the same pressure when nothing moves. This is the reason that the plunger and the ram of the jack are at the same pressure: the oil connects them.
+2. The shape and the length of the path have no effect. The pressure is transmitted around bends, through fittings and along a hose of any diameter.
+3. The oil acts on every surface, not only on the piston. It loads the wall of the hose, the seals and the fittings with the same pressure, which is why every component must be rated for the system pressure.
 
-This answers the practical question. The thin hose does not carry the force as a rod does. It carries **pressure**. At the cylinder, that pressure acts on the large area of the piston and gives a large force.
+A hose therefore does not transmit force as a rod does. It transmits pressure, and at the cylinder that pressure acts on the piston area and produces the force. A hose of small diameter can supply a cylinder that lifts several tons.
 
-Pascal's law is for oil at rest. When oil flows, friction in the hoses and valves uses some pressure, so a gauge near the pump reads a little higher than a gauge far from it. Chapter 6 covers this pressure loss.
+Pascal's law applies to oil at rest. When oil flows, friction in the hoses and the valves causes a pressure loss, so a gauge near the pump indicates a higher pressure than a gauge farther downstream. Chapter 6 covers this pressure loss.
 
-### Why oil and not air
+Two secondary effects are small enough to neglect in most calculations. The weight of the oil raises the pressure at the bottom of a column by about 0.4 psi for each foot of height (about 0.009 MPa for each meter), which is negligible at an operating pressure of 2,500 psi (17.5 MPa). It is significant only at the pump inlet, where the pressures are very low.
 
-Oil is a liquid. Liquids compress very little. When the pump pushes oil into a cylinder, the piston moves at once and holds its position firmly.
+### Why the fluid is a liquid
 
-Air is a gas. Gases compress easily, like a spring. A cylinder that is filled with air moves in a soft, springy way, and it cannot hold a heavy load in an exact position. Air mixed into hydraulic oil causes the same problem: the cylinder feels spongy and moves in jerks.
+A liquid is nearly incompressible. The volume of hydraulic oil decreases by only about 0.5% for each 1,000 psi (7 MPa) of pressure. When the pump delivers oil to a cylinder, the piston therefore moves at once and holds its position firmly under load.
 
-## See it work
+A gas is highly compressible and behaves like a spring. A cylinder that is filled with air moves in a soft, elastic way and cannot hold a heavy load at an exact position. Air that is mixed into hydraulic oil causes the same fault: the cylinder responds slowly and moves irregularly (Chapter 10).
 
-A force pushes a piston down on oil in a closed container. Three gauges are connected at three different places. Predict first, then try each step.
+## Test the law: pressure in a closed container
+
+A force acts on a piston that rests on oil in a closed container. Three gauges are connected at three different points. Make the prediction first, and then carry out each step.
 
 <iframe class="interactive" src="interactive/pascal.html" title="Pressure in a closed container: sliders for the force on a piston and for the piston diameter, a drawing with three pressure gauges and arrows on the walls, and a table that states the piston area and the pressure"></iframe>
 
 [Open the animation in a new tab](interactive/pascal.html){target="_blank" rel="noopener"}
 
-**Try this:**
-
 1. Answer the prediction question at the top.
-2. Read the three gauges. Find the one that is farthest from the piston.
-3. Increase the force in steps. Watch the gauges and the arrows on the walls.
-4. Set the force to zero. Read the gauges.
-5. Keep one force and move the piston diameter slider from left to right. Find the diameter that gives the highest pressure.
-6. Find two different pairs of force and diameter that give the same pressure.
+2. Read the three gauges, including the one that is farthest from the piston.
+3. Increase the force in steps, and observe the gauges and the arrows on the walls.
+4. Set the force to zero and read the gauges.
+5. Keep the force constant and move the piston diameter slider through its range. Determine which diameter gives the highest pressure, and explain the result with \( p = F / A \).
+6. Find two different combinations of force and diameter that give the same pressure.
 
-The table beside the drawing states the same results as text.
-
-## Worked example: pressure in a lift cylinder
+## Worked example: the pressure in a lift cylinder
 
 A cylinder holds an implement in the raised position.
 
 === "US customary"
 
-    **Given:** the piston diameter (bore) is 3 in. The load on the cylinder is 10,000 lb. The relief valve is set at 2,500 psi.
+    Given: the piston diameter (bore) is 3 in. The load on the cylinder is 10,000 lb. The relief valve is set at 2,500 psi.
 
-    **Find:** (a) the pressure of the oil under the piston. (b) The largest load that the cylinder can hold before the relief valve opens.
+    Find: (a) the pressure of the oil under the piston. (b) The largest load that the cylinder can hold before the relief valve opens.
 
-    **Step 1. Piston area.**
+    Step 1: Piston area.
 
     \[
     A = \frac{\pi d^2}{4} = \frac{\pi \times (3\ \text{in})^2}{4} = 7.07\ \text{in}^2
     \]
 
-    **Step 2. Pressure.** The load is spread over the piston area.
+    Step 2: Pressure. The oil pressure under the piston is the load on the cylinder divided by the cross-sectional area of the piston.
 
     \[
     p = \frac{F}{A} = \frac{10{,}000\ \text{lb}}{7.07\ \text{in}^2} = 1{,}414\ \text{psi}
     \]
 
-    **Step 3. Largest load.** The pressure cannot go above the relief valve setting.
+    Step 3: Largest load. The pressure under the piston cannot exceed the relief valve setting, so the largest load is the relief valve setting times the piston area.
 
     \[
     F = p \times A = 2{,}500\ \frac{\text{lb}}{\text{in}^2} \times 7.07\ \text{in}^2 = 17{,}675\ \text{lb}
     \]
 
-    **What the answer means:** a gauge anywhere in the oil that is connected to this side of the piston reads about 1,410 psi. The cylinder can hold about 17,700 lb at most.
+    Interpretation: a gauge anywhere in the oil that is connected to this side of the piston reads about 1,410 psi. The cylinder can hold about 17,700 lb at most.
 
 === "SI (metric)"
 
-    **Given:** the piston diameter (bore) is 80 mm. The load on the cylinder is 50 kN, which is 50,000 N. The relief valve is set at 17.5 MPa (175 bar).
+    Given: the piston diameter (bore) is 80 mm. The load on the cylinder is 50 kN, which is 50,000 N. The relief valve is set at 17.5 MPa (175 bar).
 
-    **Find:** (a) the pressure of the oil under the piston. (b) The largest load that the cylinder can hold before the relief valve opens.
+    Find: (a) the pressure of the oil under the piston. (b) The largest load that the cylinder can hold before the relief valve opens.
 
-    **Step 1. Piston area.**
+    Step 1: Piston area.
 
     \[
     A = \frac{\pi d^2}{4} = \frac{\pi \times (80\ \text{mm})^2}{4} = 5{,}027\ \text{mm}^2
     \]
 
-    **Step 2. Pressure.** The load is spread over the piston area.
+    Step 2: Pressure. The oil pressure under the piston is the load on the cylinder divided by the cross-sectional area of the piston.
 
     \[
     p = \frac{F}{A} = \frac{50{,}000\ \text{N}}{5{,}027\ \text{mm}^2} = 9.95\ \frac{\text{N}}{\text{mm}^2} = 9.95\ \text{MPa}
     \]
 
-    **Step 3. Largest load.** The pressure cannot go above the relief valve setting.
+    Step 3: Largest load. The pressure under the piston cannot exceed the relief valve setting, so the largest load is the relief valve setting times the piston area.
 
     \[
     F = p \times A = 17.5\ \frac{\text{N}}{\text{mm}^2} \times 5{,}027\ \text{mm}^2 = 87{,}970\ \text{N} = 88.0\ \text{kN}
     \]
 
-    **What the answer means:** a gauge anywhere in the oil that is connected to this side of the piston reads about 9.95 MPa (99.5 bar). The cylinder can hold about 88 kN at most.
+    Interpretation: a gauge anywhere in the oil that is connected to this side of the piston reads about 9.95 MPa (99.5 bar). The cylinder can hold about 88 kN at most.
 
-**Assumptions:** the oil is at rest, the piston has no friction, and the other side of the piston is at zero pressure. A real cylinder holds a little less.
-
-??? info "Deeper look (optional): gauge pressure and the weight of the oil"
-    **Gauge pressure.** The air around us pushes on everything with about 14.7 psi (0.1 MPa). A hydraulic gauge reads zero in open air, so it shows the pressure **above** the air pressure. This is called gauge pressure. All pressures in this book are gauge pressures unless the text states otherwise. Absolute pressure matters at the pump inlet, which Chapter 3 explains.
-
-    **The weight of the oil.** Oil has weight, so the pressure at the bottom of a tall column of oil is a little higher than at the top. For hydraulic oil the difference is about 0.4 psi for each foot of height (about 0.009 MPa for each meter). On a machine that works at 2,500 psi (17.5 MPa), this is too small to matter, and Pascal's law is used without it. It does matter at the pump inlet, where the pressures are very low.
+The calculation assumes that the oil is at rest, that the piston seal has no friction, and that the rod side of the piston is at zero gauge pressure. A real cylinder holds slightly less.
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Three gauges"
-    A cylinder holds a raised load and nothing moves. One gauge is at the cylinder port. A second gauge is at the other end of a 20 ft (6 m) hose that is connected to the same port. Which gauge reads the higher pressure?
+??? question "Check your understanding 1: Two gauges"
+    A cylinder holds a raised load and nothing moves. One gauge is at the cylinder port. A second gauge is at the other end of a 20 ft (6 m) hose that is connected to the same port. Which gauge indicates the higher pressure?
 
-    **Answer:** they read the same pressure.
+    Both indicate the same pressure. The oil is confined and at rest, so Pascal's law applies, and the length of the hose has no effect.
 
-    **Why:** the oil is confined and at rest, so Pascal's law applies. The length of the hose does not change the pressure.
+    A common incorrect answer is that the pressure decreases along the hose. A pressure loss occurs only when oil flows.
 
-    **A common wrong answer** is that the pressure "wears off" along the hose. That happens only when oil flows.
+??? question "Check your understanding 2: A smaller piston"
+    The same load rests on a cylinder with a smaller piston. Does the oil pressure rise, fall or stay the same?
 
-??? question "Check your understanding 2: Smaller piston"
-    The same load sits on a cylinder with a smaller piston. Does the oil pressure rise, fall or stay the same?
+    It rises. The oil pressure is the load divided by the piston area, \( p = F / A \). The force is unchanged and the area is smaller, so the pressure is higher.
 
-    **Answer:** it rises.
+??? question "Check your understanding 3: The direction of the pressure"
+    Oil at 2,500 psi (17.5 MPa) fills a hose. A student states that the oil acts only along the hose, toward the cylinder. Is this correct?
 
-    **Why:** \( p = F / A \). The force is the same and the area is smaller, so each unit of area carries more force.
+    No. The oil acts at a right angle on every surface that it touches, so it loads the wall of the hose with the same pressure.
 
-??? question "Check your understanding 3: Where does the oil push?"
-    Oil at 2,500 psi (17.5 MPa) fills a hose. A student says that the oil pushes only along the hose, toward the cylinder. Is this correct?
+    The consequence is practical: the hose wall and the fittings must withstand the full system pressure, and a damaged hose can burst through its side.
 
-    **Answer:** no. The oil pushes on every surface it touches, at a right angle to the surface. It pushes outward on the hose wall with the same pressure.
+## Pascal's law on a machine
 
-    **Why it matters:** the hose wall and the fittings must be strong enough for the full system pressure. A damaged hose can burst sideways.
+A gauge gives information about a component that is not accessible. A technician connects a pressure gauge at the rear coupler of the tractor to check a cylinder on a planter several meters away. When the cylinder holds its load and no oil moves, the gauge indicates the pressure in the cylinder.
 
-## On the farm
+A raised implement keeps its oil under pressure. The weight of the implement acts on the oil in its cylinders, and the oil stays at the pressure that the load requires for as long as the implement is raised, with the engine on or off. The same is true of a vehicle on a bottle jack.
 
-**A gauge tells you about a part you cannot see.** A technician connects a pressure gauge at the tractor's rear coupler to check a cylinder on a planter several meters away. When the cylinder holds its load and no oil moves, the gauge shows the pressure in the cylinder. That is Pascal's law at work.
+!!! warning "Safety: pressure does not require a running engine"
+    Oil that supports a load is at full pressure with the engine off. Before you loosen any fitting, lower the load, stop the engine and move the control levers to release the pressure. Follow the procedure in the operator's manual.
 
-**A raised implement keeps the oil under pressure.** The weight of a raised implement pushes on the oil in its cylinders. The engine can be off for hours, and that oil is still at the pressure the load needs. Lower implements to the ground or onto mechanical stops before you disconnect a hose or work under the implement.
+## What to remember
 
-!!! warning "Safety: pressure does not need a running engine"
-    Trapped oil under a load is at full pressure with the engine off. Before you loosen any fitting, lower the load, stop the engine and move the control levers to release the pressure. Follow the procedure in the operator's manual.
-
-## Common mistakes
-
-- **Using the diameter where the area is needed.** Calculate the area first.
-- **Mixing unit systems.** Use lb with in² and psi, or N with mm² and MPa.
-- **Thinking that a small hose limits the force.** The hose carries pressure. The piston area makes the force.
-- **Thinking that pressure pushes only in the direction of flow.** It pushes on every surface, at a right angle.
-- **Forgetting trapped pressure.** Oil under a load stays under pressure with the engine off.
-
-## Key points
-
-- Pressure is force divided by area: \( p = F / A \). Force is pressure multiplied by area: \( F = p \times A \).
-- The same force gives a higher pressure on a smaller area.
-- Use lb, in² and psi together, or N, mm² and MPa together. One bar is 0.1 MPa, about 14.5 psi.
-- Pascal's law: pressure in confined oil at rest is the same everywhere and pushes at a right angle on every surface.
-- A hose carries pressure. The piston area changes that pressure into force.
-- Oil is used because liquids compress very little.
-- Trapped oil under a load stays under pressure with the engine off.
+- Pressure is the normal force divided by the area on which it acts: \( p = F / A \). The force on a piston is the oil pressure times the cross-sectional area of the piston: \( F = p \times A \). Calculate the area from the diameter first.
+- The same force produces a higher pressure on a smaller area.
+- Use lb, in² and psi together, or N, mm² and MPa together. One bar is 0.1 MPa, or about 14.5 psi.
+- A gauge indicates gauge pressure, which is the pressure above atmospheric pressure.
+- Pascal's law: the pressure in confined oil at rest is the same at every point and acts at a right angle on every surface. It does not act only in the direction of flow.
+- A hose transmits pressure. The piston area converts that pressure into force, so a small hose does not limit the force.
+- Oil is used because a liquid is nearly incompressible.
+- Oil that supports a load stays under pressure with the engine off.
 
 ## Quick quiz
 
@@ -314,48 +309,48 @@ Force is pressure multiplied by the piston area.
 
         A load of 12,000 lb rests on a piston with an area of 4 in². What is the oil pressure?
 
-        **Answer:** \( p = 12{,}000 / 4 = 3{,}000 \) psi.
+        \( p = 12{,}000 / 4 = 3{,}000 \) psi.
 
     === "SI (metric)"
 
         A load of 40 kN rests on a piston with an area of 2,500 mm². What is the oil pressure?
 
-        **Answer:** \( p = 40{,}000 / 2{,}500 = 16 \) MPa (160 bar).
+        \( p = 40{,}000 / 2{,}500 = 16 \) MPa (160 bar).
 
 ??? question "Practice 2: Calculate a force"
     === "US customary"
 
         Oil at 1,500 psi pushes on a piston with a diameter of 2 in. What force does the piston give?
 
-        **Answer:** \( A = \pi \times 2^2 / 4 = 3.14 \) in². \( F = 1{,}500 \times 3.14 = 4{,}710 \) lb.
+        \( A = \pi \times 2^2 / 4 = 3.14 \) in². \( F = 1{,}500 \times 3.14 = 4{,}710 \) lb.
 
     === "SI (metric)"
 
         Oil at 10 MPa pushes on a piston with a diameter of 50 mm. What force does the piston give?
 
-        **Answer:** \( A = \pi \times 50^2 / 4 = 1{,}963 \) mm². \( F = 10 \times 1{,}963 = 19{,}630 \) N = 19.6 kN.
+        \( A = \pi \times 50^2 / 4 = 1{,}963 \) mm². \( F = 10 \times 1{,}963 = 19{,}630 \) N = 19.6 kN.
 
 ??? question "Practice 3: Twice the diameter"
     A cylinder is replaced by one with twice the piston diameter. The load is the same. How does the oil pressure change?
 
-    **Answer:** it falls to one quarter.
+    It falls to one quarter.
 
-    **Why:** the area depends on the diameter squared. Twice the diameter gives four times the area, so the same force gives one quarter of the pressure.
+    The area depends on the diameter squared. Twice the diameter gives four times the area, so the same force gives one quarter of the pressure.
 
 ??? question "Practice 4: Read the units"
     A gauge on an imported machine reads 180 bar. (a) What is this in MPa? (b) About what is it in psi?
 
-    **Answer:** (a) 18 MPa. (b) about \( 180 \times 14.5 = 2{,}610 \) psi.
+    (a) 18 MPa. (b) about \( 180 \times 14.5 = 2{,}610 \) psi.
 
 ??? question "Practice 5: Explain"
     Two neighbors compare tractors. One says, "My tractor has higher pressure, so it must have a bigger pump." Use the ideas of this lesson and of Lesson 3.1 to explain what is wrong with this statement.
 
-    **Answer:** the pump makes flow. The load sets the pressure, and the relief valve limits it. A higher pressure reading means a heavier load, a smaller cylinder or a higher relief valve setting. It does not show the size of the pump.
+    The pump makes flow. The load sets the pressure, and the relief valve limits it. A higher pressure reading means a heavier load, a smaller cylinder or a higher relief valve setting. It does not show the size of the pump.
 
 ??? question "Practice 6: Safety"
     A raised header rests on its lift cylinders with the engine off. Why is it dangerous to loosen a hose fitting on one of those cylinders?
 
-    **Answer:** the weight of the header keeps the oil in the cylinders and hoses under pressure. Oil can escape at high pressure and injure you, and the header can fall. Lower the header onto its stops and release the pressure first.
+    The weight of the header keeps the oil in the cylinders and hoses under pressure. Oil can escape at high pressure and injure you, and the header can fall. Lower the header onto its stops and release the pressure first.
 
 ## Challenge problem
 
