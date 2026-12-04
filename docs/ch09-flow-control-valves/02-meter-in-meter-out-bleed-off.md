@@ -11,7 +11,7 @@ After this lesson, you will be able to:
 - Describe meter-in, meter-out and bleed-off flow control.
 - Explain the difference between a load that pushes back and a load that pulls along.
 - Choose a circuit for each kind of load.
-- Explain why the pressure at the rod end can rise above the relief setting in a meter-out circuit, and calculate it.
+- Explain why the pressure at the rod end can rise above the relief valve setting in a meter-out circuit, and calculate it.
 - Compare the heat that the three circuits make.
 
 ## Before you start
@@ -42,14 +42,14 @@ The valve is in the line **to** the cylinder. It limits the oil that enters.
 
 - It controls a load that pushes back.
 - It does not control a load that pulls along. The load moves the piston faster than the oil arrives, the space behind the piston does not stay full, and nothing holds the piston back.
-- The pump works at the relief pressure, so the circuit makes much heat.
+- The pump works at the relief valve pressure, so the circuit makes much heat.
 
 ### Meter-out
 
 The valve is in the line **from** the cylinder. It limits the oil that leaves.
 
 - The piston is held between two columns of oil, so it controls both kinds of load. This is the usual choice for a cylinder.
-- The pump works at the relief pressure, so the circuit makes much heat.
+- The pump works at the relief valve pressure, so the circuit makes much heat.
 - The pressure at the rod end can be higher than the pump pressure. This is called **pressure intensification**.
 
 When a cylinder extends against a meter-out valve, the pump pressure acts on the large cap-end area. The oil at the rod end must push back with the same force on a smaller area, so its pressure is higher. A load that pulls along adds to it:
@@ -60,8 +60,8 @@ p_\text{rod} = \frac{p_\text{cap} \times A_\text{cap} - F}{A_\text{ring}}
 
 Here \( F \) is the load: positive when it pushes back, negative when it pulls along.
 
-!!! warning "The rod end can see more than the relief setting"
-    The relief valve at the pump does not protect the rod end of a cylinder with a meter-out valve. With a load that pulls along, the pressure there can be almost twice the relief setting. The cylinder, the hose and the fittings at the rod end must be rated for it.
+!!! warning "The rod end can see more than the relief valve setting"
+    The relief valve at the pump does not protect the rod end of a cylinder with a meter-out valve. With a load that pulls along, the pressure there can be almost twice the relief valve setting. The cylinder, the hose and the fittings at the rod end must be rated for it.
 
 ### Bleed-off
 
@@ -78,7 +78,7 @@ The valve is in a branch from the pump line to the reservoir. It lets part of th
 | Place of the valve | In the line to the actuator | In the line from the actuator | In a branch from the pump line to the reservoir |
 | Load that pushes back | Controlled | Controlled | Controlled |
 | Load that pulls along | Not controlled | Controlled | Not controlled |
-| Pump pressure | Relief setting | Relief setting | Load pressure only |
+| Pump pressure | Relief valve setting | Relief valve setting | Load pressure only |
 | Heat | High | High | Low |
 | Watch for | A piston that runs ahead | Pressure intensification at the rod end | Speed that changes with the load |
 
@@ -101,7 +101,7 @@ A cylinder extends. Choose the place of the flow control valve and the direction
 1. Answer the prediction question at the top.
 2. With **Meter-in** and a load that **Pushes back**, change the valve setting. Read the speed and the pump pressure.
 3. Choose **Pulls along**. Read what happens to the cap end.
-4. Choose **Meter-out** with the same load. Read the rod-end pressure and compare it with the relief setting.
+4. Choose **Meter-out** with the same load. Read the rod-end pressure and compare it with the relief valve setting.
 5. Choose **Pushes back** with meter-out. Read the rod-end pressure again.
 6. Choose **Bleed-off** with a load that pushes back. Compare the pump pressure and the heat with meter-in.
 
@@ -141,7 +141,7 @@ A cylinder extends with a meter-out valve in its rod-end line.
     p_\text{rod} = \frac{12{,}270\ \text{lb} + 5{,}000\ \text{lb}}{3.682\ \text{in}^2} = 4{,}690\ \text{psi}
     \]
 
-    **What the answer means:** with the load that pulls along, the rod end is at 4,690 psi, almost twice the relief setting of 2,500 psi. A hose rated for 3,000 psi at the rod end is not safe in this circuit.
+    **What the answer means:** with the load that pulls along, the rod end is at 4,690 psi, almost twice the relief valve setting of 2,500 psi. A hose rated for 3,000 psi at the rod end is not safe in this circuit.
 
 === "SI (metric)"
 
@@ -173,9 +173,9 @@ A cylinder extends with a meter-out valve in its rod-end line.
     p_\text{rod} = \frac{54{,}550\ \text{N} + 22{,}000\ \text{N}}{2{,}313\ \text{mm}^2} = 33.1\ \text{MPa}
     \]
 
-    **What the answer means:** with the load that pulls along, the rod end is at 33.1 MPa, almost twice the relief setting of 17.5 MPa. A hose rated for 21 MPa at the rod end is not safe in this circuit.
+    **What the answer means:** with the load that pulls along, the rod end is at 33.1 MPa, almost twice the relief valve setting of 17.5 MPa. A hose rated for 21 MPa at the rod end is not safe in this circuit.
 
-**Assumptions:** the piston moves at a steady speed, the pump works at the relief pressure, and friction is ignored.
+**Assumptions:** the piston moves at a steady speed, the pump works at the relief valve pressure, and friction is ignored.
 
 ## Check your understanding
 
@@ -191,10 +191,10 @@ A cylinder extends with a meter-out valve in its rod-end line.
 
     **Answer:** bleed-off.
 
-    **Why:** the pump works only at the pressure of the load. In meter-in and meter-out it works at the relief pressure.
+    **Why:** the pump works only at the pressure of the load. In meter-in and meter-out it works at the relief valve pressure.
 
-??? question "Check your understanding 3: Pressure above the relief setting"
-    A gauge at the rod end of a cylinder with a meter-out valve reads more than the relief setting. A student says the relief valve must be faulty. Is that correct?
+??? question "Check your understanding 3: Pressure above the relief valve setting"
+    A gauge at the rod end of a cylinder with a meter-out valve reads more than the relief valve setting. A student says the relief valve must be faulty. Is that correct?
 
     **Answer:** no.
 
@@ -212,7 +212,7 @@ A cylinder extends with a meter-out valve in its rod-end line.
 
 - **Using meter-in for a load that pulls along.** The piston runs ahead of the oil. Use meter-out.
 - **Fitting a flow control valve the wrong way around.** The check valve then passes the oil that you wanted to restrict.
-- **Trusting the pump relief valve to protect the rod end in a meter-out circuit.** The rod-end pressure can be far above the relief setting.
+- **Trusting the pump relief valve to protect the rod end in a meter-out circuit.** The rod-end pressure can be far above the relief valve setting.
 - **Expecting an exact speed from bleed-off.** Its speed changes with the load.
 - **Forgetting that a load can change direction in one stroke.** A wing that passes its balance point changes from pushing back to pulling along.
 
@@ -222,7 +222,7 @@ A cylinder extends with a meter-out valve in its rod-end line.
 - Meter-in limits the oil that enters. It controls only a load that pushes back.
 - Meter-out limits the oil that leaves. It controls both kinds of load.
 - Bleed-off sends part of the pump flow to the reservoir. It makes the least heat, and it controls only a load that pushes back.
-- In a meter-out circuit, the rod-end pressure can be higher than the relief setting: \( p_\text{rod} = (p_\text{cap} \times A_\text{cap} - F) / A_\text{ring} \).
+- In a meter-out circuit, the rod-end pressure can be higher than the relief valve setting: \( p_\text{rod} = (p_\text{cap} \times A_\text{cap} - F) / A_\text{ring} \).
 - A flow control valve with a check valve controls one direction only. Its place and its direction in the line decide what it does.
 
 ## Quick quiz
@@ -334,7 +334,7 @@ The check valve gives free flow in the other direction.
 
 ## Challenge problem
 
-A cylinder with a bore of 4 in and a rod of 2 in (100 mm and 50 mm) folds a wing. Past the balance point, the wing pulls on the rod with 6,000 lb (27 kN) while the cylinder extends. The pump works at its relief setting of 2,250 psi (15.5 MPa), and a meter-out orifice controls the speed. Find the pressure at the rod end. The rod-end hose is rated for 3,000 psi (21 MPa). State if it is safe, and suggest one change.
+A cylinder with a bore of 4 in and a rod of 2 in (100 mm and 50 mm) folds a wing. Past the balance point, the wing pulls on the rod with 6,000 lb (27 kN) while the cylinder extends. The pump works at its relief valve setting of 2,250 psi (15.5 MPa), and a meter-out orifice controls the speed. Find the pressure at the rod end. The rod-end hose is rated for 3,000 psi (21 MPa). State if it is safe, and suggest one change.
 
 ??? question "What a good answer includes"
     - US customary: the cap-end area is 12.57 in² and the rod-end area is 9.42 in². The rod-end pressure is (2,250 x 12.57 + 6,000) / 9.42 = 3,640 psi.

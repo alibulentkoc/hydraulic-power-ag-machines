@@ -52,7 +52,7 @@ A_{cap} = \frac{\pi D^2}{4} \qquad A_{ring} = \frac{\pi D^2}{4} - \frac{\pi d^2}
 
 where \( D \) is the bore diameter and \( d \) is the rod diameter. With diameters in inches, the areas are in square inches (in²). With diameters in millimeters, they are in square millimeters (mm²).
 
-## Force: pressure times area
+## Force: pressure times the piston area
 
 Oil pressure pushes equally on every square inch of the piston. The force on the rod is the pressure times the area the oil pushes on:
 
@@ -82,9 +82,9 @@ p = \frac{F}{A}
 
 The pump does not choose the pressure. The pressure rises until it is high enough to move the load. A heavier load needs a higher pressure.
 
-The **relief valve** limits the pressure. It opens at its setting and sends the pump flow back to the tank. If a load needs more pressure than the relief setting, the cylinder **stalls**: it does not move, and the oil goes over the relief valve. The hiss in the practical question is oil flowing through the relief valve. That energy turns into heat in the oil.
+The **relief valve** limits the pressure. It opens at its setting and sends the pump flow back to the tank. If a load needs more pressure than the relief valve setting, the cylinder **stalls**: it does not move, and the oil goes over the relief valve. The hiss in the practical question is oil flowing through the relief valve. That energy turns into heat in the oil.
 
-So the largest force a cylinder can give is the relief setting times the area.
+So the largest force that a cylinder can give is the relief valve setting times the cross-sectional area of its piston.
 
 ??? question "Check your understanding 1: The load doubles"
     === "US customary"
@@ -93,7 +93,7 @@ So the largest force a cylinder can give is the relief setting times the area.
 
         **Answer:** the pressure doubles to about 2,000 psi. The rod speed stays the same (in this simple model).
 
-        **Why:** \( p = F / A \). The area does not change, so twice the force needs twice the pressure. 2,000 psi is below the 2,500 psi relief setting, so the cylinder still moves. Speed depends on flow and area, not on the load.
+        **Why:** \( p = F / A \). The area does not change, so twice the force needs twice the pressure. 2,000 psi is below the 2,500 psi relief valve setting, so the cylinder still moves. Speed depends on flow and area, not on the load.
 
     === "SI (metric)"
 
@@ -101,11 +101,11 @@ So the largest force a cylinder can give is the relief setting times the area.
 
         **Answer:** the pressure doubles to about 14 MPa. The rod speed stays the same (in this simple model).
 
-        **Why:** \( p = F / A \). The area does not change, so twice the force needs twice the pressure. 14 MPa is below the 17.5 MPa relief setting, so the cylinder still moves. Speed depends on flow and area, not on the load.
+        **Why:** \( p = F / A \). The area does not change, so twice the force needs twice the pressure. 14 MPa is below the 17.5 MPa relief valve setting, so the cylinder still moves. Speed depends on flow and area, not on the load.
 
     **A common wrong answer** is "the rod moves at half speed." With a fixed-displacement pump, the flow stays nearly the same as the load increases. On a real machine, the speed can drop a little because leakage increases at higher pressure.
 
-## Speed: flow divided by area
+## Speed: pump flow rate divided by the piston area
 
 The pump sends a volume of oil into the cylinder each second. The piston must move far enough to make room for that oil. A large area needs only a short movement to hold the same volume. A small area needs a longer movement.
 
@@ -150,7 +150,7 @@ The same flow fills the smaller rod-end area faster. So **a double-acting cylind
 
     **Answer:** cylinder A is 4 times faster.
 
-    **Why:** speed is flow divided by area, and area grows with the square of the diameter. Twice the diameter gives \( 2^2 = 4 \) times the area, so one quarter of the speed.
+    **Why:** the speed of the rod is the flow rate into the cylinder divided by the cross-sectional area of the piston, and this area grows with the square of the bore diameter. Twice the diameter gives \( 2^2 = 4 \) times the area, so one quarter of the speed.
 
     **A common wrong answer** is "2 times faster." That compares the diameters, not the areas.
 
@@ -162,13 +162,13 @@ The equations in this lesson give the **theoretical** force. A real cylinder giv
 - **Starting takes more than moving.** Seals grip harder when the piston stands still. The pressure must rise a little above the value that the load needs before the piston starts to move.
 - **Very slow motion can be jerky.** At a very low speed the piston can stick, jump forward and stick again. Cold, thick oil and dry seals make this worse.
 
-When you choose a cylinder, do not size it so that the load needs the full relief pressure. Leave a margin for friction and for pressure losses in the hoses and the valves.
+When you choose a cylinder, do not size it so that the load needs the full relief valve pressure. Leave a margin for friction and for pressure losses in the hoses and the valves.
 
 ## See it work
 
 Use the explorer to test the two equations. Predict first, then change one control at a time.
 
-<iframe class="interactive" src="interactive/cylinder-explorer.html" title="Cylinder force and speed explorer: controls for bore, rod, stroke, pump flow, load, relief setting and direction, with a results table"></iframe>
+<iframe class="interactive" src="interactive/cylinder-explorer.html" title="Cylinder force and speed explorer: controls for bore, rod, stroke, pump flow, load, relief valve setting and direction, with a results table"></iframe>
 
 [Open the explorer in a new tab](interactive/cylinder-explorer.html){target="_blank" rel="noopener"}
 
@@ -213,7 +213,7 @@ These are example values for teaching. They are not from a specific machine.
     p = \frac{F}{A_{cap}} = \frac{6{,}000\ \text{lb}}{4.909\ \text{in}^2} = 1{,}222\ \text{psi}
     \]
 
-    1,222 psi is below the 2,500 psi relief setting. The cylinder moves.
+    1,222 psi is below the 2,500 psi relief valve setting. The cylinder moves.
 
     <span class="step-label">Step 3. Largest force (extend).</span>
 
@@ -221,7 +221,7 @@ These are example values for teaching. They are not from a specific machine.
     F_{max} = 2{,}500\ \frac{\text{lb}}{\text{in}^2} \times 4.909\ \text{in}^2 = 12{,}272\ \text{lb}
     \]
 
-    This is the theoretical force at the relief setting. The real force is less, because of seal friction and pressure losses.
+    This is the theoretical force at the relief valve setting. The real force is less, because of seal friction and pressure losses.
 
     <span class="step-label">Step 4. Convert the flow.</span>
 
@@ -272,7 +272,7 @@ These are example values for teaching. They are not from a specific machine.
     p = \frac{F}{A_{cap}} = \frac{27{,}000\ \text{N}}{3{,}117\ \text{mm}^2} = 8.66\ \frac{\text{N}}{\text{mm}^2} = 8.66\ \text{MPa}
     \]
 
-    8.66 MPa (about 87 bar) is below the 17.5 MPa relief setting. The cylinder moves.
+    8.66 MPa (about 87 bar) is below the 17.5 MPa relief valve setting. The cylinder moves.
 
     <span class="step-label">Step 3. Largest force (extend).</span>
 
@@ -280,7 +280,7 @@ These are example values for teaching. They are not from a specific machine.
     F_{max} = 17.5\ \frac{\text{N}}{\text{mm}^2} \times 3{,}117\ \text{mm}^2 = 54{,}550\ \text{N} = 54.6\ \text{kN}
     \]
 
-    This is the theoretical force at the relief setting. The real force is less, because of seal friction and pressure losses.
+    This is the theoretical force at the relief valve setting. The real force is less, because of seal friction and pressure losses.
 
     <span class="step-label">Step 4. Convert the flow.</span>
 
@@ -342,7 +342,7 @@ These are example values for teaching. They are not from a specific machine.
 
         **Answer:** the cylinder stalls.
 
-        **Why:** \( p = 13{,}000 / 4.909 = 2{,}648 \) psi. This is above the 2,500 psi relief setting. The relief valve opens, the pump flow goes back to the tank, and the oil heats up.
+        **Why:** \( p = 13{,}000 / 4.909 = 2{,}648 \) psi. This is above the 2,500 psi relief valve setting. The relief valve opens, the pump flow goes back to the tank, and the oil heats up.
 
     === "SI (metric)"
 
@@ -350,9 +350,9 @@ These are example values for teaching. They are not from a specific machine.
 
         **Answer:** the cylinder stalls.
 
-        **Why:** \( p = 58{,}000 / 3{,}117 = 18.6 \) MPa. This is above the 17.5 MPa relief setting. The relief valve opens, the pump flow goes back to the tank, and the oil heats up.
+        **Why:** \( p = 58{,}000 / 3{,}117 = 18.6 \) MPa. This is above the 17.5 MPa relief valve setting. The relief valve opens, the pump flow goes back to the tank, and the oil heats up.
 
-    **A common wrong answer** is "it lifts, but slowly." In this simple model the cylinder gets all the flow below the relief setting and none above it. A real relief valve starts to open a little below its full setting, so a load close to the setting can move slowly while some oil goes over the relief valve. Chapter 10 explains this.
+    **A common wrong answer** is "it lifts, but slowly." In this simple model the cylinder gets all the flow below the relief valve setting and none above it. A real relief valve starts to open a little below its full setting, so a load close to the setting can move slowly while some oil goes over the relief valve. Chapter 10 explains this.
 
 ## On the farm
 
@@ -373,7 +373,7 @@ What to notice:
 
 - **Raising the bucket** extends the lift cylinders on most loaders. The oil pushes on the cap-end area, which gives the most force.
 - **Lowering the bucket** retracts the cylinders. The smaller ring area makes the rod move faster at the same flow. The weight of the loader also pushes the rod in, so the valve must control the lowering speed. Chapter 10 covers this kind of load, called an overrunning load.
-- **Engine speed:** on tractors with a fixed-displacement pump, pump flow goes up with engine speed. More flow gives a faster lift. The force limit does not change, because the relief setting does not change.
+- **Engine speed:** on tractors with a fixed-displacement pump, pump flow goes up with engine speed. More flow gives a faster lift. The force limit does not change, because the relief valve setting does not change.
 - **Too heavy a load:** the bucket does not rise, and you may hear the relief valve. Do not hold the lever there. The oil heats quickly.
 - **Two cylinders:** most loaders use two lift cylinders, one on each side of the tractor, that share the flow and the load. The side view shows the near one clearly and the far one faded behind it. The circuit diagram shows both. The loader above assumes they share equally. How the flow divides on a real machine depends on its circuit.
 - **The arm changes the force.** The pressure changes during the lift, even with the same load. The arm and the cylinder change their angles, so the cylinders need a different force at each position. A load that rises from the ground can still stall higher up. Chapter 14 shows how to calculate this.
@@ -395,13 +395,13 @@ A loader that slowly drifts down with the lever in neutral can have leakage at a
 - **Using the cap-end area for retraction.** When the rod retracts, the oil pushes on the ring around the rod.
 - **Expecting more flow to give more force.** Flow sets the speed. Pressure sets the force.
 - **Mixing units.** Change gpm to in³/s or L/min to mm³/s before you divide by an area.
-- **Treating the relief setting as the working pressure.** The load sets the pressure. The relief setting is only the upper limit.
+- **Treating the relief valve setting as the working pressure.** The load sets the pressure. The relief valve setting is only the upper limit.
 
 ## Key points
 
-- Force is pressure times area: \( F = p A \). The load sets the pressure; the relief valve limits it.
-- If the load needs more pressure than the relief setting, the cylinder stalls and the oil heats.
-- Speed is flow divided by area: \( v = Q / A \). Convert the pump flow to volume per second first: gpm to in³/s with 231 / 60, or L/min to mm³/s with 1,000,000 / 60.
+- The force of a cylinder is the oil pressure times the cross-sectional area of the piston that the oil pushes on: \( F = p A \). The load sets the pressure; the relief valve limits it.
+- If the load needs more pressure than the relief valve setting, the cylinder stalls and the oil heats.
+- The speed of the rod is the flow rate into the cylinder divided by the same piston area: \( v = Q / A \). Convert the pump flow to volume per second first: gpm to in³/s with 231 / 60, or L/min to mm³/s with 1,000,000 / 60.
 - Use consistent units: lb, in² and psi, or N, mm² and MPa.
 - A double-acting cylinder has two areas. It extends with more force and retracts with more speed.
 - Area grows with the square of the diameter. Doubling the bore gives 4 times the force and one quarter of the speed.
@@ -429,18 +429,18 @@ Force is pressure multiplied by area, and a larger bore gives a larger area.
 - Retraction
 - Both are the same
 
-Speed is flow divided by area. The rod-end area is smaller, so the rod retracts faster.
+The speed of the rod is the flow rate divided by the piston area that the oil pushes on. The rod-end area is smaller, so the rod retracts faster.
 {: .why }
 </div>
 
 <div class="kq" data-ok="2" markdown>
-**3. A load needs more pressure than the relief setting. What happens?**
+**3. A load needs more pressure than the relief valve setting. What happens?**
 
 - The cylinder moves slowly
 - The cylinder does not move and the relief valve opens
 - The pump gives more flow
 
-The pressure cannot rise above the relief setting, so the force is too small. The pump flow passes through the relief valve.
+The pressure cannot rise above the relief valve setting, so the force is too small. The pump flow passes through the relief valve.
 {: .why }
 </div>
 
@@ -451,7 +451,7 @@ The pressure cannot rise above the relief setting, so the force is too small. Th
 - The force doubles and the speed is the same
 - Both double
 
-Flow sets speed. The largest force depends on the relief setting and the area, which did not change.
+Flow sets speed. The largest force depends on the relief valve setting and the area, which did not change.
 {: .why }
 </div>
 
@@ -522,14 +522,14 @@ In extension the oil pushes on the full piston face. In retraction it pushes onl
 
         **Answer:** the speed doubles to about 428 mm/s (stroke time about 1.2 s). The pressure stays at about 8.66 MPa. The largest force stays at about 54.6 kN.
 
-    **Why:** speed depends on flow. Pressure depends on load and area. The largest force depends on the relief setting and area. Only the flow changed.
+    **Why:** speed depends on flow. Pressure depends on load and area. The largest force depends on the relief valve setting and area. Only the flow changed.
 
     **A common wrong answer** is "the pressure doubles too." More flow does not mean more pressure. The load sets the pressure.
 
 ??? question "Practice 5: Explain"
     A student says: "A bigger cylinder is always better, because it gives more force." Give one reason this is not true.
 
-    **Answer:** at the same pump flow, a bigger bore moves more slowly. Doubling the bore gives 4 times the force, but one quarter of the speed. A bigger cylinder also costs more and weighs more. Choose the smallest cylinder that gives enough force at the relief setting, with a safety margin.
+    **Answer:** at the same pump flow, a bigger bore moves more slowly. Doubling the bore gives 4 times the force, but one quarter of the speed. A bigger cylinder also costs more and weighs more. Choose the smallest cylinder that gives enough force at the relief valve setting, with a safety margin.
 
 ## Challenge problem
 

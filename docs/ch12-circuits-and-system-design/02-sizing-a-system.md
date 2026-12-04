@@ -9,7 +9,7 @@
 After this lesson, you will be able to:
 
 - Size a simple system in order: from the load to the cylinder, the pump, the engine and the lines.
-- Choose a working pressure and a relief setting with a margin.
+- Choose a working pressure and a relief valve setting with a margin.
 - Calculate the flow in each line, and use it to choose line sizes.
 - Add up the pressures that the pump must overcome: a pressure budget.
 - Explain how a two-stage pump with an unloading valve saves engine power.
@@ -51,7 +51,7 @@ The pump must overcome more than the load. Each part on the pressure path and on
 p_\text{pump} = p_\text{load} + \text{losses in the valves} + \text{losses in the lines and the filter}
 \]
 
-List these pressures like a budget. The total must be below the relief setting, with a margin. A relief valve starts to open below its setting (Lesson 10.1), so a common margin is 10 to 20%.
+List these pressures like a budget. The total must be below the relief valve setting, with a margin. A relief valve starts to open below its setting (Lesson 10.1), so a common margin is 10 to 20%.
 
 <p class="table-caption">Table 12.2-2. A pressure budget for the lift circuit of Lesson 12.1. Example values.</p>
 
@@ -61,7 +61,7 @@ List these pressures like a budget. The total must be below the relief setting, 
 | Directional control valve | 60 psi | 0.4 MPa |
 | Lines and filter | 30 psi | 0.2 MPa |
 | **Pump pressure to raise the load** | **1,310 psi** | **9.3 MPa** |
-| Relief setting | 2,000 psi | 14 MPa |
+| Relief valve setting | 2,000 psi | 14 MPa |
 | Margin | 690 psi | 4.7 MPa |
 
 This budget has a large margin, so the same system can lift a heavier load. If the margin is small, the relief valve opens during normal work, and the machine is slow and hot.
@@ -82,7 +82,7 @@ A machine such as a log splitter needs a high flow for a fast stroke, and a high
 A **two-stage pump** uses this. It has two pumps on one shaft:
 
 - A **large pump** gives a high flow. It works only at low pressure.
-- A **small pump** gives a low flow. It can work up to the relief pressure.
+- A **small pump** gives a low flow. It can work up to the relief valve pressure.
 
 An **unloading valve** watches the pressure after the pumps through a pilot line. Below its setting, both pumps feed the cylinder. Above its setting, it opens and sends the flow of the large pump to the reservoir at almost no pressure. A check valve keeps the high pressure away from the large pump.
 
@@ -171,7 +171,7 @@ The table and the tiles state the same results as text.
     A_\text{return} = \frac{82.0\ \text{in}^3/\text{s}}{120\ \text{in/s}} = 0.683\ \text{in}^2 \quad \Rightarrow \quad d = 0.93\ \text{in: choose } 1\ \text{in}
     \]
 
-    **Step 8. Relief setting.** The full force needs 2,390 psi. With about 150 psi of losses, the pump sees 2,540 psi. A relief setting of 3,000 psi leaves a margin of 15%, and it is the rating of the parts.
+    **Step 8. Relief valve setting.** The full force needs 2,390 psi. With about 150 psi of losses, the pump sees 2,540 psi. A relief valve setting of 3,000 psi leaves a margin of 15%, and it is the rating of the parts.
 
 === "SI (metric)"
 
@@ -230,7 +230,7 @@ The table and the tiles state the same results as text.
     A_\text{return} = \frac{1{,}333{,}000\ \text{mm}^3/\text{s}}{3{,}000\ \text{mm/s}} = 444\ \text{mm}^2 \quad \Rightarrow \quad d = 23.8\ \text{mm: choose } 25\ \text{mm}
     \]
 
-    **Step 8. Relief setting.** The full force needs 17.2 MPa. With about 1 MPa of losses, the pump sees 18.2 MPa. A relief setting of 21 MPa leaves a margin of 13%, and it is the rating of the parts.
+    **Step 8. Relief valve setting.** The full force needs 17.2 MPa. With about 1 MPa of losses, the pump sees 18.2 MPa. A relief valve setting of 21 MPa leaves a margin of 13%, and it is the rating of the parts.
 
 **What the answer means:** the two-stage pump gives the fast travel of a large pump and the force of a high pressure with an engine of less than one third of the power. The price is a slow ram while the log splits.
 
@@ -255,7 +255,7 @@ The table and the tiles state the same results as text.
 ??? question "Check your understanding 3: Unloading or relief?"
     In the log splitter, the large pump could also be limited by its own relief valve set at the same pressure. Why is the unloading valve better?
 
-    **Answer:** the unloaded pump works at almost no pressure. A pump on a relief valve works at the relief pressure.
+    **Answer:** the unloaded pump works at almost no pressure. A pump on a relief valve works at the relief valve pressure.
 
     **Why:** with a relief valve, the large pump would still deliver its full flow at 650 psi (4.5 MPa), and all of that power would become heat and load the engine. The unloading valve is opened by the pressure of another line, so the large pump sees almost no pressure.
 
@@ -273,7 +273,7 @@ The table and the tiles state the same results as text.
 | Tractors and harvesters | Charging circuit of an accumulator | The pump charges the accumulator for the brakes or the suspension and is then unloaded. A check valve keeps the charge. | Two pressures: unload and reload |
 | PTO hydraulic power packs | Power unit with a fixed pump | The pump is unloaded between work strokes. This reduces heat and fuel use. | Unloaded pressure: about 50 to 150 psi (0.3 to 1 MPa) |
 
-**A tractor already does part of the design.** For an implement, Steps 5 and 7 are fixed by the tractor: its pump flow, its relief setting and its couplers. The designer of the implement starts from the load and must end inside what the tractor gives. Check the flow and the pressure of the tractor remote valves before you buy a cylinder or a motor.
+**A tractor already does part of the design.** For an implement, Steps 5 and 7 are fixed by the tractor: its pump flow, its relief valve setting and its couplers. The designer of the implement starts from the load and must end inside what the tractor gives. Check the flow and the pressure of the tractor remote valves before you buy a cylinder or a motor.
 
 **The return line.** Many home-built machines have a return line of the same size as the pressure line. The worked example shows why the return line is larger: it carries more flow, at a lower oil speed.
 
@@ -289,7 +289,7 @@ The table and the tiles state the same results as text.
 
 - Design from the load backward: load, pressure, cylinder, flow, power, lines, relief valve, heat.
 - Choose standard parts, then calculate again with their real sizes.
-- The pump pressure is the load pressure plus all the losses. Keep a margin of 10 to 20% below the relief setting.
+- The pump pressure is the load pressure plus all the losses. Keep a margin of 10 to 20% below the relief valve setting.
 - Size each line for its largest flow. The return flow of a cylinder that retracts is larger than the pump flow.
 - Power is pressure times flow. A machine that needs high flow and high pressure at different times can use a two-stage pump.
 - An unloading valve sends the flow of a pump to the reservoir at almost no pressure. It is opened by the pressure of another line.
@@ -315,7 +315,7 @@ The load gives the force and the speed. All other parts follow from these.
 
 - Only the load
 - The load and all the losses on the path
-- Only the relief setting
+- Only the relief valve setting
 - Only the losses
 
 The pump pressure is the load pressure plus the losses in the valves, the lines and the filter.
@@ -339,7 +339,7 @@ The cap end pushes out more oil than the pump sends into the rod end.
 
 - It stops the engine
 - It sends the flow of the large pump to the reservoir at almost no pressure
-- It raises the relief setting
+- It raises the relief valve setting
 - It filters the oil
 
 Above its setting, only the small pump feeds the cylinder.
@@ -389,7 +389,7 @@ Power is pressure times flow. The two-stage pump gives high flow at low pressure
     **Why:** US: 11 gpm at 600 psi is 42.4 in³/s × 600 = 25,400 in-lb/s = 3.9 hp. 2 gpm at 2,500 psi is 7.7 × 2,500 = 19,250 in-lb/s = 2.9 hp. SI: 43 L/min at 4 MPa is 2.9 kW. 8 L/min at 17.5 MPa is 2.3 kW.
 
 ??? question "Practice 5: Budget"
-    A load makes 1,500 psi (10 MPa). The directional control valve takes 80 psi (0.5 MPa), a flow control valve takes 200 psi (1.5 MPa), and the lines and the filter take 70 psi (0.5 MPa). Find the pump pressure. Is a relief setting of 2,200 psi (15 MPa) enough for a margin of 15%?
+    A load makes 1,500 psi (10 MPa). The directional control valve takes 80 psi (0.5 MPa), a flow control valve takes 200 psi (1.5 MPa), and the lines and the filter take 70 psi (0.5 MPa). Find the pump pressure. Is a relief valve setting of 2,200 psi (15 MPa) enough for a margin of 15%?
 
     **Answer:** 1,850 psi (12.5 MPa). Yes.
 
@@ -397,13 +397,13 @@ Power is pressure times flow. The two-stage pump gives high flow at low pressure
 
 ## Challenge problem
 
-A bale lift on a three-point hitch must raise 2,500 lb (11 kN) through 20 in (500 mm) in 5 s. The tractor gives up to 12 gpm (45 L/min) at a relief setting of 2,500 psi (17.5 MPa). Size the cylinder and find the flow that it needs. Write a pressure budget with losses of 150 psi (1 MPa). Then say which other valves the circuit needs to hold and lower the load safely.
+A bale lift on a three-point hitch must raise 2,500 lb (11 kN) through 20 in (500 mm) in 5 s. The tractor gives up to 12 gpm (45 L/min) at a relief valve setting of 2,500 psi (17.5 MPa). Size the cylinder and find the flow that it needs. Write a pressure budget with losses of 150 psi (1 MPa). Then say which other valves the circuit needs to hold and lower the load safely.
 
 ??? question "What a good answer includes"
-    - Speed: 4 in/s (100 mm/s). A working pressure well below the relief setting is chosen, and the area follows from A = F / p.
+    - Speed: 4 in/s (100 mm/s). A working pressure well below the relief valve setting is chosen, and the area follows from A = F / p.
     - A standard bore is chosen, and the pressure is calculated again with its real area.
     - Flow: Q = v × A, and it is below the flow that the tractor gives.
-    - The budget lists the load pressure and the losses, and shows the margin below the relief setting.
+    - The budget lists the load pressure and the losses, and shows the margin below the relief valve setting.
     - A counterbalance valve or a pilot-operated check valve on the cylinder holds the load. A flow control or the counterbalance valve controls the descent.
     - The return flow is found with the area ratio.
 

@@ -134,7 +134,7 @@
   </fieldset>
   <fieldset class="grow">
     <legend>Relief valve setting</legend>
-    <div class="row"><input type="range" id="Pr" min="1000" max="3000" step="100" aria-label="Relief setting slider"><input type="number" id="Pn" min="1000" max="3000" step="100"><span class="unit" id="Pu">psi</span></div>
+    <div class="row"><input type="range" id="Pr" min="1000" max="3000" step="100" aria-label="Relief valve setting slider"><input type="number" id="Pn" min="1000" max="3000" step="100"><span class="unit" id="Pu">psi</span></div>
   </fieldset>
   <button type="button" id="reset">Reset</button>
 </form>
@@ -344,9 +344,9 @@
   function describe(s) {
     var where, cyl, msg, bad = false;
     if (s.mode === "hold") { where = "Through the control valve and back to the reservoir, at low pressure"; cyl = "Held. Both cylinder ports are blocked, so the oil under the piston is trapped"; msg = "Hold. The pump still makes flow, but nothing resists it, so the gauge is close to zero. The trapped oil holds the load."; }
-    else if (s.mode === "up") { where = "To the cylinder"; cyl = "Rises at " + U.fv(s.v); msg = "Raise. The pressure rises only until it is high enough to lift the load: " + U.fpl(s.pPump) + ". This is below the relief setting, so the relief valve stays closed."; }
+    else if (s.mode === "up") { where = "To the cylinder"; cyl = "Rises at " + U.fv(s.v); msg = "Raise. The pressure rises only until it is high enough to lift the load: " + U.fpl(s.pPump) + ". This is below the relief valve setting, so the relief valve stays closed."; }
     else if (s.mode === "stall") { where = "Over the relief valve, back to the reservoir"; cyl = "Does not move. The load is too heavy"; bad = true; msg = "The load needs " + U.fpl(s.pLoad) + ", but the relief valve opens at " + U.fpl(st.P) + ". The relief valve protects the pump, hoses and cylinder. All the pump power turns to heat in the oil."; }
-    else if (s.mode === "top" || s.mode === "bottom") { where = "Over the relief valve, back to the reservoir"; cyl = "At the end of its stroke"; bad = true; msg = "The piston is at the end of its stroke, so the oil has nowhere to go. The pressure rises to the relief setting and the relief valve opens. Move the lever to Hold."; }
+    else if (s.mode === "top" || s.mode === "bottom") { where = "Over the relief valve, back to the reservoir"; cyl = "At the end of its stroke"; bad = true; msg = "The piston is at the end of its stroke, so the oil has nowhere to go. The pressure rises to the relief valve setting and the relief valve opens. Move the lever to Hold."; }
     else { where = "To the rod end of the cylinder"; cyl = "Lowers at " + U.fv(s.v); msg = "Lower. The load pushes the piston down, so the pump needs almost no pressure. Real machines add a valve to control the lowering speed."; }
     var rows = [["Pressure at the pump", U.fpl(s.pPump)], ["Where the pump flow goes", where], ["Cylinder", cyl], ["Relief valve", s.relief ? "OPEN" : "Closed (set at " + U.fpl(st.P) + ")"]];
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");

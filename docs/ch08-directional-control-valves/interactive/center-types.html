@@ -90,7 +90,7 @@
   function draw(c) {
     var FS = H.fit("pic", 840, 440, 15, 17), g = "", ce = st.center, moving = c.free && st.e > 0.02;
     var cP = c.pOpen ? LO : HI, cAB = c.free ? LO : TR;
-    // lines: P from the pump, relief branch, T to the reservoir, A and B to the cylinder
+    // lines: P from the pump, relief valve branch, T to the reservoir, A and B to the cylinder
     g += H.pipe([[390, 330], [390, 270]], cP, c.pOpen ? 1 : 0, phase, 8) + H.pipe([[390, 398], [390, 370]], LO, c.q > 0.5 * U.Q ? 1 : 0, phase, 8);
     g += H.pipe([[390, 282], [240, 282], [240, 300]], cP, c.relief ? 1 : 0, phase, 7) + H.pipe([[240, 338], [240, 398]], LO, c.relief ? 1 : 0, phase, 7);
     g += H.pipe([[450, 270], [450, 296], [720, 296], [720, 398]], LO, c.pOpen || moving ? 1 : 0, phase, 8);

@@ -155,7 +155,7 @@ A cylinder holds an implement in the raised position.
     p = \frac{F}{A} = \frac{10{,}000\ \text{lb}}{7.07\ \text{in}^2} = 1{,}414\ \text{psi}
     \]
 
-    **Step 3. Largest load.** The pressure cannot go above the relief setting.
+    **Step 3. Largest load.** The pressure cannot go above the relief valve setting.
 
     \[
     F = p \times A = 2{,}500\ \frac{\text{lb}}{\text{in}^2} \times 7.07\ \text{in}^2 = 17{,}675\ \text{lb}
@@ -181,7 +181,7 @@ A cylinder holds an implement in the raised position.
     p = \frac{F}{A} = \frac{50{,}000\ \text{N}}{5{,}027\ \text{mm}^2} = 9.95\ \frac{\text{N}}{\text{mm}^2} = 9.95\ \text{MPa}
     \]
 
-    **Step 3. Largest load.** The pressure cannot go above the relief setting.
+    **Step 3. Largest load.** The pressure cannot go above the relief valve setting.
 
     \[
     F = p \times A = 17.5\ \frac{\text{N}}{\text{mm}^2} \times 5{,}027\ \text{mm}^2 = 87{,}970\ \text{N} = 88.0\ \text{kN}
@@ -350,7 +350,7 @@ Force is pressure multiplied by the piston area.
 ??? question "Practice 5: Explain"
     Two neighbors compare tractors. One says, "My tractor has higher pressure, so it must have a bigger pump." Use the ideas of this lesson and of Lesson 1.2 to explain what is wrong with this statement.
 
-    **Answer:** the pump makes flow. The load sets the pressure, and the relief valve limits it. A higher pressure reading means a heavier load, a smaller cylinder or a higher relief setting. It does not show the size of the pump.
+    **Answer:** the pump makes flow. The load sets the pressure, and the relief valve limits it. A higher pressure reading means a heavier load, a smaller cylinder or a higher relief valve setting. It does not show the size of the pump.
 
 ??? question "Practice 6: Safety"
     A raised header rests on its lift cylinders with the engine off. Why is it dangerous to loosen a hose fitting on one of those cylinders?

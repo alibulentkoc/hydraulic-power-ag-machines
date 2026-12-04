@@ -341,7 +341,7 @@ The cap end has the larger area, so it pushes out more oil than the pump sends t
 ??? question "Practice 5: Center box"
     The same lift gets a directional control valve with a closed center, and the pump is a fixed pump. What changes in Hold?
 
-    **Answer:** the pump flow has no path to the reservoir except the relief valve. The pump works at the relief pressure, and all its power becomes heat.
+    **Answer:** the pump flow has no path to the reservoir except the relief valve. The pump works at the relief valve pressure, and all its power becomes heat.
 
     **Why:** a closed center blocks P. A fixed pump always delivers its flow, so the pressure rises until the relief valve opens (Lesson 8.2).
 

@@ -116,15 +116,15 @@
     g += '<line x1="150" y1="170" x2="' + (150 + (r - 8) * Math.cos(ang)).toFixed(1) + '" y2="' + (170 + (r - 8) * Math.sin(ang)).toFixed(1) + '" stroke="#8c959f" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="170" r="5" fill="#8c959f"/>';
     g += T(204, 152, "Motor " + c.D + U.du) + T(575, 112, "Auger: " + (c.stall ? "stopped" : fmt(c.n) + " rpm"), "middle", ' font-weight="700"' + (c.stall ? ' fill="#b42318"' : ""));
     g += T(575, 240, "Load torque " + U.ft(st.T), "middle") + T(40, 314, "To the reservoir");
-    if (c.stall) g += T(575, 240 + 1.3 * FS, "STALLED: the load needs more pressure than the relief setting", "middle", ' font-weight="700" fill="#b42318"');
+    if (c.stall) g += T(575, 240 + 1.3 * FS, "STALLED: the load needs more pressure than the relief valve setting", "middle", ' font-weight="700" fill="#b42318"');
     $("sys").innerHTML = g;
   }
   function describe(c) {
-    var rows = [["Shaft speed = flow / displacement", c.stall ? "0 (stalled)" : fmt(c.n) + " rpm"], ["Pressure that the load needs", U.fp(c.need)], ["Largest torque at the relief setting", U.ft(Math.round(c.tmax))], ["Power to the auger = torque &#215; speed", U.fw(c.w)]];
+    var rows = [["Shaft speed = flow / displacement", c.stall ? "0 (stalled)" : fmt(c.n) + " rpm"], ["Pressure that the load needs", U.fp(c.need)], ["Largest torque at the relief valve setting", U.ft(Math.round(c.tmax))], ["Power to the auger = torque &#215; speed", U.fw(c.w)]];
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
     H.tiles("tiles", [["Speed", c.stall ? "Stalled" : fmt(c.n) + " rpm", c.stall ? "bad" : ""], ["Load torque", U.ft(st.T)], ["Pressure", U.fp(c.p), c.stall ? "bad" : c.p > 0.85 * U.relief ? "warn" : ""], ["Power to the auger", U.fw(c.w)]]);
     var el = $("status"); el.className = "status" + (c.stall ? " stall" : "");
-    el.textContent = c.stall ? "The load needs " + U.fp(c.need) + ", which is above the relief setting. The motor stalls and the pump flow passes through the relief valve as heat. Reduce the load or choose a motor with a larger displacement."
+    el.textContent = c.stall ? "The load needs " + U.fp(c.need) + ", which is above the relief valve setting. The motor stalls and the pump flow passes through the relief valve as heat. Reduce the load or choose a motor with a larger displacement."
       : "The flow and the displacement set the speed. The load torque and the displacement set the pressure. A larger motor turns slower at the same flow, but it needs less pressure for the same load.";
   }
   function tick(ts) {

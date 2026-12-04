@@ -193,7 +193,7 @@ This is the pump equation of Lesson 5.1, \( Q = V_d \times N \), solved for the 
 
     **Why:** flow sets the speed, and the flow did not change. The heavier load needs more torque, and torque comes from pressure.
 
-    **A common wrong answer** is "the motor slows down in proportion to the load." It slows only a little, from extra leakage, until the pressure reaches the relief setting. Then it stops.
+    **A common wrong answer** is "the motor slows down in proportion to the load." It slows only a little, from extra leakage, until the pressure reaches the relief valve setting. Then it stops.
 
 ??? question "Check your understanding 2: The symbol"
     A circuit diagram shows a circle with two filled triangles that point toward its center. What is it?

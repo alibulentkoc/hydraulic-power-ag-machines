@@ -20,7 +20,7 @@ This lesson uses these ideas:
 
 - A spool has no seals. It fits its bore with a very small clearance (Lesson 8.1).
 - A center with A and B blocked holds the cylinder (Lesson 8.2).
-- Speed is flow divided by area, \( v = Q / A \) (Lesson 2.3).
+- The speed of a cylinder rod is the flow rate into the cylinder divided by the cross-sectional area of the piston, \( v = Q / A \) (Lesson 2.3).
 - The check valves of the bottle jack (Lesson 2.2).
 
 ## A block is not a seal

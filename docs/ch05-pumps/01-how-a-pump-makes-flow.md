@@ -163,7 +163,7 @@ A tractor has a fixed displacement pump that turns at the speed of the engine.
     Q = 1.5\ \frac{\text{in}^3}{\text{rev}} \times 900\ \frac{\text{rev}}{\text{min}} \times \frac{1\ \text{gal}}{231\ \text{in}^3} = 5.8\ \text{gpm}
     \]
 
-    **What the answer means:** this pump gives 14.3 gpm at full engine speed and 5.8 gpm at low idle. Every function on the tractor is about 2.4 times slower at low idle. The largest force is the same at both speeds, because the relief setting does not change.
+    **What the answer means:** this pump gives 14.3 gpm at full engine speed and 5.8 gpm at low idle. Every function on the tractor is about 2.4 times slower at low idle. The largest force is the same at both speeds, because the relief valve setting does not change.
 
 === "SI (metric)"
 
@@ -189,7 +189,7 @@ A tractor has a fixed displacement pump that turns at the speed of the engine.
     Q = 25\ \frac{\text{cm}^3}{\text{rev}} \times 900\ \frac{\text{rev}}{\text{min}} \times \frac{1\ \text{L}}{1{,}000\ \text{cm}^3} = 22.5\ \text{L/min}
     \]
 
-    **What the answer means:** this pump gives 55 L/min at full engine speed and 22.5 L/min at low idle. Every function on the tractor is about 2.4 times slower at low idle. The largest force is the same at both speeds, because the relief setting does not change.
+    **What the answer means:** this pump gives 55 L/min at full engine speed and 22.5 L/min at low idle. Every function on the tractor is about 2.4 times slower at low idle. The largest force is the same at both speeds, because the relief valve setting does not change.
 
 **Assumptions:** the pump turns at engine speed. On many machines a gear set drives the pump faster or slower than the engine, and then \( N \) is the speed of the pump shaft. The result is the theoretical flow, with no leakage inside the pump.
 

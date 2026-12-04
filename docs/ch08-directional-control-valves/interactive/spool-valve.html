@@ -120,7 +120,7 @@
     var rows = [["Spool position", m === "ext" ? "Moved to the right" : m === "ret" ? "Moved to the left" : "Center"], ["Pump port P connects to", m === "ext" ? "A" : m === "ret" ? "B" : "Nothing: blocked"], ["Reservoir port T connects to", m === "ext" ? "B" : m === "ret" ? "A" : "Nothing: blocked"], ["Cylinder", end ? "At the end of its stroke" : m === "ext" ? "Extends" : m === "ret" ? "Retracts" : "Held by trapped oil"]];
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
     var el = $("status"); el.className = "status" + (end ? " stall" : "");
-    el.textContent = end ? "The cylinder is at the end of its stroke. The oil has nowhere to go, so the pressure rises to the relief setting. Return the lever to the center."
+    el.textContent = end ? "The cylinder is at the end of its stroke. The oil has nowhere to go, so the pressure rises to the relief valve setting. Return the lever to the center."
       : m === "ext" ? "The center land has moved off the pump groove. Oil from P flows around the narrow part of the spool to port A and extends the cylinder. Oil from the rod end returns through port B to the reservoir."
       : m === "ret" ? "The spool has moved the other way. Oil from P flows to port B and retracts the cylinder. Oil from the cap end returns through port A to the reservoir."
       : "The lands of the spool cover the pump groove and both reservoir grooves. Ports A and B are blocked, so the oil in the cylinder is trapped and the cylinder holds its position.";

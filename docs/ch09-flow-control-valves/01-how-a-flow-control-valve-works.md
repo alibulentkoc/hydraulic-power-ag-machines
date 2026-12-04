@@ -66,20 +66,20 @@ Follow what happens when the valve is closed part of the way:
 
 1. Less oil can pass the valve than the pump gives.
 2. The pressure before the valve rises.
-3. At the relief setting, the relief valve opens.
-4. The valve passes the flow that the relief pressure can push through it. The rest of the pump flow goes through the relief valve.
+3. At the relief valve setting, the relief valve opens.
+4. The valve passes the flow that the relief valve pressure can push through it. The rest of the pump flow goes through the relief valve.
 
-So the pump works at the relief pressure the whole time, even with a light load. Two streams make heat: the oil through the relief valve, and the oil that loses pressure in the flow control valve. This answers the second part of the practical question.
+So the pump works at the relief valve pressure the whole time, even with a light load. Two streams make heat: the oil through the relief valve, and the oil that loses pressure in the flow control valve. This answers the second part of the practical question.
 
 !!! note "A flow control valve wastes power on purpose"
     With a fixed pump, a simple flow control valve sets the speed by turning the power that is not needed into heat. This is acceptable for small flows and for motions that last a short time. For a large flow or a long working time, a variable pump or a different circuit is better (Lesson 9.2 and Chapter 12).
 
 ## Why the speed changes with the load
 
-The pressure after the valve is the pressure that the load needs. The pressure before the valve is the relief setting. So the pressure difference across the valve is
+The pressure after the valve is the pressure that the load needs. The pressure before the valve is the relief valve setting. So the pressure difference across the valve is
 
 \[
-\Delta p = p_\text{relief} - p_\text{load}
+\Delta p = p_\text{relief valve} - p_\text{load}
 \]
 
 A heavier load needs more pressure. This leaves a smaller pressure difference across the valve, so less oil passes and the actuator slows down. This answers the first part of the practical question: the soil on the wing raised the load pressure.
@@ -209,7 +209,7 @@ A fixed pump supplies a cylinder through a needle valve.
 ??? question "Check your understanding 1: Where the flow goes"
     A fixed pump gives 10 gpm (40 L/min). A needle valve lets 3 gpm (12 L/min) pass to a motor. Where is the other oil, and at what pressure does the pump work?
 
-    **Answer:** the other 7 gpm (28 L/min) goes through the relief valve. The pump works at the relief pressure.
+    **Answer:** the other 7 gpm (28 L/min) goes through the relief valve. The pump works at the relief valve pressure.
 
     **Why:** a fixed pump cannot reduce its flow. The pressure rises until the relief valve opens.
 
@@ -250,8 +250,8 @@ A fixed pump supplies a cylinder through a needle valve.
 - A restriction limits flow. The oil loses pressure in it, and that power becomes heat.
 - The flow through a restriction rises with the square root of the pressure difference.
 - A needle valve is an adjustable restriction. A check valve beside it gives free flow in one direction.
-- A flow control valve does not reduce the flow of a fixed pump. The rest goes through the relief valve at the relief pressure.
-- With a needle valve, the speed falls when the load rises, because \( \Delta p = p_\text{relief} - p_\text{load} \) gets smaller.
+- A flow control valve does not reduce the flow of a fixed pump. The rest goes through the relief valve at the relief valve pressure.
+- With a needle valve, the speed falls when the load rises, because \( \Delta p = p_\text{relief valve} - p_\text{load} \) gets smaller.
 - A pressure-compensated valve holds the flow, and so the speed, when the load changes.
 
 ## Quick quiz
@@ -265,7 +265,7 @@ Select an answer. You can try again as often as you like. Nothing is recorded.
 - Through the relief valve
 - Into the cylinder
 
-The pressure before the valve rises to the relief setting, and the relief valve opens.
+The pressure before the valve rises to the relief valve setting, and the relief valve opens.
 {: .why }
 </div>
 
@@ -359,7 +359,7 @@ The lost power is the pressure difference multiplied by the flow.
 ??? question "Practice 6: Explain"
     Explain the answer to the practical question at the start of this lesson in two or three sentences.
 
-    **Answer:** the needle valve passes a flow that depends on the pressure difference across it, which is the relief pressure minus the load pressure. Soil on the wing raises the load pressure, so less oil passes and the wing folds slower. The rest of the pump flow goes through the relief valve at full pressure, and that power heats the oil.
+    **Answer:** the needle valve passes a flow that depends on the pressure difference across it, which is the relief valve pressure minus the load pressure. Soil on the wing raises the load pressure, so less oil passes and the wing folds slower. The rest of the pump flow goes through the relief valve at full pressure, and that power heats the oil.
 
 ## Challenge problem
 

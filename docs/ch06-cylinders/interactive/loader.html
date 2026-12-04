@@ -362,7 +362,7 @@
   $("checkPred").addEventListener("click", function () {
     var sel = document.querySelector("input[name=pred]:checked"), fb = $("predFb");
     if (!sel) { fb.textContent = "Choose one answer first."; return; }
-    var base = " More engine speed gives more pump flow, and speed is flow divided by area. The largest force is the relief setting times the area, and the engine speed does not change either of them. Try it: time a lift at 1,000 rpm and at 2,400 rpm. Then try a load that stalls at both speeds.";
+    var base = " More engine speed gives more pump flow, and the lift speed is the pump flow rate divided by the cross-sectional area of the lift cylinders. The largest lift force is the relief valve setting times the same area, and the engine speed does not change either of them. Try it: time a lift at 1,000 rpm and at 2,400 rpm. Then try a load that stalls at both speeds.";
     fb.textContent = (sel.value === "fast" ? "Correct." : "Not quite. The loader lifts faster, but it cannot lift a heavier load.") + base;
   });
   var lastH = 0;

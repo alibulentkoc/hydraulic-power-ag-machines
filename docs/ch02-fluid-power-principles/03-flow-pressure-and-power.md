@@ -57,7 +57,7 @@ v = \frac{Q}{A}
 
 where \( v \) is the speed, \( Q \) is the flow and \( A \) is the area that the oil fills. More flow gives more speed. A larger area gives less speed, because the same oil must fill more space.
 
-This answers the first part of the practical question. The faster tractor has a pump that gives more flow. Its relief setting, and so its largest force, is the same.
+This answers the first part of the practical question. The faster tractor has a pump that gives more flow. Its relief valve setting, and so its largest force, is the same.
 
 The same equation gives the speed of the oil inside a hose. Here \( A \) is the area of the inside of the hose. The same flow moves slowly in a large hose and fast in a small one.
 
@@ -140,7 +140,7 @@ Half the diameter gives one quarter of the area and four times the speed. One th
 | Quantity | What sets it | What it controls at the actuator |
 | --- | --- | --- |
 | Flow | The pump: its size and its speed | Speed |
-| Pressure | The load, up to the relief setting | Force |
+| Pressure | The load, up to the relief valve setting | Force |
 | Flow and pressure together | | Power |
 
 ## Hydraulic power
@@ -175,7 +175,7 @@ Write the efficiency as a decimal in this equation: 85% is 0.85. Efficiency depe
 
 ### When the relief valve is open
 
-Oil that passes through an open relief valve goes from high pressure to low pressure and does no useful work. Its power, \( p \times Q \), becomes heat in the oil. With the full pump flow at the relief pressure, this is the largest hydraulic power in the system, and all of it is wasted. This is the reason for the advice in Lesson 1.2: do not hold a lever after the cylinder has stopped.
+Oil that passes through an open relief valve goes from high pressure to low pressure and does no useful work. Its power, \( p \times Q \), becomes heat in the oil. With the full pump flow at the relief valve pressure, this is the largest hydraulic power in the system, and all of it is wasted. This is the reason for the advice in Lesson 1.2: do not hold a lever after the cylinder has stopped.
 
 ## See it work
 
@@ -353,9 +353,9 @@ Select an answer. You can try again as often as you like. Nothing is recorded.
 
 - The pressure
 - The flow
-- The relief setting
+- The relief valve setting
 
-Speed is flow divided by area.
+The speed of a cylinder rod is the flow rate into the cylinder divided by the cross-sectional area of the piston.
 {: .why }
 </div>
 
@@ -457,7 +457,7 @@ The oil falls from high pressure to low pressure and does no work.
 ??? question "Practice 6: Explain"
     Explain the answer to the practical question at the start of this lesson in two or three sentences.
 
-    **Answer:** both tractors have the same relief setting, so their cylinders give the same largest force. The faster tractor has more pump flow, and speed is flow divided by area. It also uses more engine power during the lift, because power is pressure multiplied by flow.
+    **Answer:** both tractors have the same relief valve setting, so their cylinders give the same largest force. The faster tractor has more pump flow, and speed is flow divided by area. It also uses more engine power during the lift, because power is pressure multiplied by flow.
 
 ??? question "Practice 7: Continuity"
     === "US customary"

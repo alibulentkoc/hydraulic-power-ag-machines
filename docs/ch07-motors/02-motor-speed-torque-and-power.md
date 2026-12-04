@@ -65,7 +65,7 @@ A motor does not choose its pressure. The load needs a certain torque, and the p
 \Delta p = \frac{2\pi \times T}{\eta_m \times V_d}
 \]
 
-If this pressure is above the relief setting, the motor **stalls**: it stops, and the pump flow passes through the relief valve as heat. The hiss in the practical question is the relief valve.
+If this pressure is above the relief valve setting, the motor **stalls**: it stops, and the pump flow passes through the relief valve as heat. The hiss in the practical question is the relief valve.
 
 Starting is the hardest moment. A motor gives less torque from a standstill than when it turns, because friction is highest at rest. A motor that only just carries its load when it runs may not start it.
 
@@ -93,7 +93,7 @@ For a motor, the hydraulic power is the power **in** and the shaft power is the 
 | --- | --- |
 | Speed | One half |
 | Pressure that the load needs | One half |
-| Largest torque at the relief setting | Twice as large |
+| Largest torque at the relief valve setting | Twice as large |
 | Power to the load | One half, because the speed is one half |
 
 A larger motor trades speed for torque. This answers the practical question: the larger motor needs less pressure to turn the wet grain, so it does not stall. It also turns the auger slower, so the cart takes longer to unload unless the tractor can supply more flow.
@@ -244,7 +244,7 @@ An internal gear motor turns the auger of a grain cart.
     \Delta p = \frac{2\pi \times T}{\eta_m \times V_d} = \frac{2\pi \times 1{,}800\ \text{in} \cdot \text{lb}}{0.90 \times 6\ \text{in}^3} = 2{,}090\ \text{psi}
     \]
 
-    This is below the relief setting of 3,000 psi, so the motor turns.
+    This is below the relief valve setting of 3,000 psi, so the motor turns.
 
     **Step 4. Shaft power.**
 
@@ -298,7 +298,7 @@ An internal gear motor turns the auger of a grain cart.
     \Delta p = \frac{2\pi \times T}{\eta_m \times V_d} = \frac{2\pi \times 200\ \text{N} \cdot \text{m}}{0.90 \times 0.0001\ \text{m}^3} = 13{,}960{,}000\ \frac{\text{N}}{\text{m}^2} = 14.0\ \text{MPa}
     \]
 
-    This is below the relief setting of 21 MPa, so the motor turns.
+    This is below the relief valve setting of 21 MPa, so the motor turns.
 
     **Step 4. Shaft power.**
 
@@ -340,7 +340,7 @@ An internal gear motor turns the auger of a grain cart.
 
     **Answer:** a motor gives less torque at a standstill than when it turns, and the belt also needs extra torque to start moving.
 
-    **Why:** friction inside the motor and in the conveyor is highest at rest. The pressure reaches the relief setting before the torque is enough. Unload part of the belt, or use a motor with a larger displacement.
+    **Why:** friction inside the motor and in the conveyor is highest at rest. The pressure reaches the relief valve setting before the torque is enough. Unload part of the belt, or use a motor with a larger displacement.
 
 ??? question "Check your understanding 3: Which motor is faster?"
     Two motors receive the same flow. Motor A has twice the displacement of motor B. Which turns faster, and by how much?
@@ -353,9 +353,9 @@ An internal gear motor turns the auger of a grain cart.
 
 ## On the farm
 
-**The answer to the practical question.** Wet grain needs more torque. The pressure rose to the relief setting, the motor stalled, and the relief valve hissed. A motor with a larger displacement gives the same torque at a lower pressure, so it keeps turning. The price is speed: at the same flow, the larger motor turns the auger slower.
+**The answer to the practical question.** Wet grain needs more torque. The pressure rose to the relief valve setting, the motor stalled, and the relief valve hissed. A motor with a larger displacement gives the same torque at a lower pressure, so it keeps turning. The price is speed: at the same flow, the larger motor turns the auger slower.
 
-**Read the motor plate against the tractor.** A motor has a largest continuous pressure and a largest speed. Compare them with the tractor's relief setting and with the speed at the tractor's full flow. A small motor on a tractor with a large flow can turn too fast and fail early.
+**Read the motor plate against the tractor.** A motor has a largest continuous pressure and a largest speed. Compare them with the tractor's relief valve setting and with the speed at the tractor's full flow. A small motor on a tractor with a large flow can turn too fast and fail early.
 
 **A hydrostatic drive is a pump and a motor.** In the drive of a combine, a variable pump supplies a motor. The motor speed is the pump flow divided by the motor displacement, so the swashplate of the pump sets the ground speed with no gear change (Lesson 5.2).
 
@@ -388,7 +388,7 @@ These are real motor drives on agricultural machines, with the quantity that dec
 
 - Speed: \( N = \eta_v \times Q / V_d \). Flow and displacement set the speed.
 - Torque: \( T = \eta_m \times \Delta p \times V_d / (2\pi) \). Pressure and displacement set the torque.
-- The load sets the pressure: \( \Delta p = 2\pi \times T / (\eta_m \times V_d) \). Above the relief setting, the motor stalls.
+- The load sets the pressure: \( \Delta p = 2\pi \times T / (\eta_m \times V_d) \). Above the relief valve setting, the motor stalls.
 - Shaft power: \( P = T \times \omega \). Overall efficiency: \( \eta_o = \eta_v \times \eta_m \).
 - A larger displacement gives more torque and less speed at the same pressure and flow.
 - A motor gives less torque from a standstill than when it turns.
@@ -431,13 +431,13 @@ Each turn takes twice the oil, and each unit of pressure gives twice the torque.
 </div>
 
 <div class="kq" data-ok="2" markdown>
-**4. The load needs more pressure than the relief setting. What happens?**
+**4. The load needs more pressure than the relief valve setting. What happens?**
 
 - The motor turns slowly
 - The motor stalls and the relief valve opens
 - The pump gives more flow
 
-The pressure cannot rise above the relief setting, so the torque is too small.
+The pressure cannot rise above the relief valve setting, so the torque is too small.
 {: .why }
 </div>
 
@@ -485,13 +485,13 @@ A motor takes in hydraulic power and gives out shaft power. A pump does the oppo
 
         A load needs 250 lb-ft from a motor of 12 in³/rev. The relief valve is set at 2,500 psi. Ignore losses. (a) What pressure does the load need? (b) Does the motor turn?
 
-        **Answer:** (a) \( T = 250 \times 12 = 3{,}000 \) in-lb. \( \Delta p = 2\pi \times 3{,}000 / 12 = 1{,}570 \) psi. (b) Yes. The pressure is below the relief setting.
+        **Answer:** (a) \( T = 250 \times 12 = 3{,}000 \) in-lb. \( \Delta p = 2\pi \times 3{,}000 / 12 = 1{,}570 \) psi. (b) Yes. The pressure is below the relief valve setting.
 
     === "SI (metric)"
 
         A load needs 400 N-m from a motor of 200 cm³/rev. The relief valve is set at 17.5 MPa. Ignore losses. (a) What pressure does the load need? (b) Does the motor turn?
 
-        **Answer:** (a) \( \Delta p = 2\pi \times 400 / 0.0002 = 12{,}570{,}000 \) Pa = 12.6 MPa. (b) Yes. The pressure is below the relief setting.
+        **Answer:** (a) \( \Delta p = 2\pi \times 400 / 0.0002 = 12{,}570{,}000 \) Pa = 12.6 MPa. (b) Yes. The pressure is below the relief valve setting.
 
 ??? question "Practice 4: Power"
     === "US customary"
@@ -522,14 +522,14 @@ A motor takes in hydraulic power and gives out shaft power. A pump does the oppo
 ??? question "Practice 6: Explain"
     Explain the answer to the practical question at the start of this lesson in two or three sentences.
 
-    **Answer:** wet grain needs more torque, so the pressure rose to the relief setting and the motor stalled. A motor with a larger displacement gives the same torque at a lower pressure, so it keeps turning. At the same flow it turns slower, so unloading takes longer.
+    **Answer:** wet grain needs more torque, so the pressure rose to the relief valve setting and the motor stalled. A motor with a larger displacement gives the same torque at a lower pressure, so it keeps turning. At the same flow it turns slower, so unloading takes longer.
 
 ## Challenge problem
 
-A bale wagon conveyor needs 180 lb-ft (250 N-m) at 150 rpm. The tractor gives up to 15 gpm (57 L/min), and its relief valve is set at 2,500 psi (17.5 MPa). Motors of 6, 12 and 18 in³/rev (100, 200 and 300 cm³/rev) are offered. Ignore losses. Choose a motor so that the working pressure is below 70% of the relief setting. Then find the flow that gives 150 rpm with that motor.
+A bale wagon conveyor needs 180 lb-ft (250 N-m) at 150 rpm. The tractor gives up to 15 gpm (57 L/min), and its relief valve is set at 2,500 psi (17.5 MPa). Motors of 6, 12 and 18 in³/rev (100, 200 and 300 cm³/rev) are offered. Ignore losses. Choose a motor so that the working pressure is below 70% of the relief valve setting. Then find the flow that gives 150 rpm with that motor.
 
 ??? question "What a good answer includes"
-    - The pressure limit is 70% of the relief setting: 1,750 psi (12.25 MPa).
+    - The pressure limit is 70% of the relief valve setting: 1,750 psi (12.25 MPa).
     - US customary: the load needs about 2,260 psi, 1,130 psi and 750 psi with the three motors. The motor of 12 in³/rev is the smallest that fits. Flow: 12 x 150 / 231 = 7.8 gpm.
     - SI: the load needs about 15.7 MPa, 7.9 MPa and 5.2 MPa. The motor of 200 cm³/rev is the smallest that fits. Flow: 200 x 150 / 1,000 = 30 L/min.
     - The flow is within what the tractor can give. A note that real motors need a little more flow and pressure, because of losses.

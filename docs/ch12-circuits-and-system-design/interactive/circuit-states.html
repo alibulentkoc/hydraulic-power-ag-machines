@@ -149,9 +149,9 @@
   }
   function describe(s) {
     var a = st.lever === "a", b = st.lever === "b";
-    var rows = [["State", a ? (s.moving ? "Raise" : "At the top") : b ? (s.moving ? "Lower" : "At the bottom") : "Hold"], ["Pump pressure", U.fp(s.pP)], ["Pressure that the load makes in the cap end", U.fp(s.pL)], ["Flow in the return line", s.moving ? U.fq(s.qRet) : a || b ? U.fq(U.Q) + " (relief)" : U.fq(U.Q)], ["Cylinder speed", s.moving ? U.fv(s.v) : "0"], ["Pump flow", U.fq(U.Q)]];
+    var rows = [["State", a ? (s.moving ? "Raise" : "At the top") : b ? (s.moving ? "Lower" : "At the bottom") : "Hold"], ["Pump pressure", U.fp(s.pP)], ["Pressure that the load makes in the cap end", U.fp(s.pL)], ["Flow in the return line", s.moving ? U.fq(s.qRet) : a || b ? U.fq(U.Q) + " (through the relief valve)" : U.fq(U.Q)], ["Cylinder speed", s.moving ? U.fv(s.v) : "0"], ["Pump flow", U.fq(U.Q)]];
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
-    var msg = s.relief ? "The cylinder is at the end of its stroke. The pressure rises to the relief setting, and the pump flow passes the relief valve. Return the lever to Hold."
+    var msg = s.relief ? "The cylinder is at the end of its stroke. The pressure rises to the relief valve setting, and the pump flow passes the relief valve. Return the lever to Hold."
       : a ? "The oil lifts the ball of the check valve and enters the cap end. The pump pressure is the load pressure plus the losses. Less oil returns than the pump delivers, because the rod end has a smaller area."
       : b ? "The pump fills the rod end. The pilot line opens the counterbalance valve, and the load comes down under control. More oil leaves the cap end than the pump delivers. The return line and the filter must be large enough for this flow."
       : "The tandem center connects P to T. The pump flow returns to the reservoir at low pressure, so little heat is made. The counterbalance valve and the blocked ports hold the load.";

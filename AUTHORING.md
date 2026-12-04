@@ -282,3 +282,21 @@ These four points come before the other rules in this file.
 ## The instructor's voice (December 4, 2026)
 
 - State things the plain way, as in the classroom: "An operator moves a lever by hand", not "with two fingers". No dramatic or decorative details. Do not exaggerate a contrast to make a point.
+
+## Exact words (instructor's rules, December 4, 2026)
+
+- Write "relief valve" in full. Never "relief" alone, and never "relief setting" or "relief pressure": write "relief valve setting".
+- Be specific in each statement of a relation. Name the quantity, the machine and the part. Not "speed is flow divided by area", but "the lift speed of the front loader is the pump flow rate divided by the cross-sectional area of the lift cylinder". Not "force is pressure times area", but "the force of the cylinder is the oil pressure times the cross-sectional area of the piston".
+- Say "flow rate" for a quantity in gpm or L/min.
+
+## General approach of the book (instructor, December 4, 2026)
+
+The book is built around the system that the student can make work. Each part adds one actuator, from simple to complex:
+
+1. One cylinder, in detail (bottle jack, shop press, log splitter, liftgate, front-end loader): pressure, force and area; the pump; the relief valve; the DCV; check valves; speed control; holding a load.
+2. One motor (spinner, reel, auger, fan, conveyor): flow rate and speed; torque and pressure; motor types; braking.
+3. One cylinder and one motor (clamp and grinder; header lift and reel; spreader): sharing one pump, parallel and series, priority valve, sequence valve.
+4. Two cylinders and one motor (pick-and-place arm, sprayer boom, baler): sequencing, synchronizing, flow dividers, counterbalance valves.
+5. Many actuators (skid steer, backhoe, excavator, combine): reading a full circuit, load sensing, electrohydraulic control.
+
+Components are taught when the system first needs them. Solenoid-operated DCVs and sensor applications are introduced inside these parts, where a machine uses them, not only in a last chapter. Safety comes first. Oil, hoses and fittings, contamination and heat are short support chapters where they are first needed.

@@ -81,7 +81,7 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | Equation | Meaning | Lesson |
 | --- | --- | --- |
 | \( Q_2 / Q_1 = \sqrt{\Delta p_2 / \Delta p_1} \) | Flow through the same restriction at two pressure differences | 9.1 |
-| \( \Delta p = p_\text{relief} - p_\text{load} \) | Pressure difference across a flow control valve on a fixed pump | 9.1 |
+| \( \Delta p = p_\text{relief valve} - p_\text{load} \) | Pressure difference across a flow control valve on a fixed pump | 9.1 |
 | \( P = \Delta p \times Q \) | Heat made in a restriction | 9.1 |
 | \( p_\text{rod} = (p_\text{cap} \times A_\text{cap} - F) / A_\text{ring} \) | Rod-end pressure with a meter-out valve; \( F \) is negative for a load that pulls along | 9.2 |
 
@@ -115,7 +115,7 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | Pilot pressure to open a counterbalance valve | (setting - load pressure) / pilot ratio | 12.1 |
 | Design order | Load, pressure, cylinder, flow, power, lines, relief valve, heat | 12.2 |
 | Pump pressure | \( p_\text{pump} = p_\text{load} + \) losses | 12.2 |
-| Margin below the relief setting | 10 to 20% | 12.2 |
+| Margin below the relief valve setting | 10 to 20% | 12.2 |
 | Line diameter from its area | \( d = \sqrt{4A/\pi} \) | 12.2 |
 
 <p class="table-caption">Table A-12. Equations from Chapter 13.</p>

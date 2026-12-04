@@ -100,7 +100,7 @@
     g += H.pipe([[170, 198], [170, 124]], LO, 1, phase, 6);
     g += '<rect x="20" y="62" width="88" height="66" rx="5" fill="#eef1f4"' + S + '/>' + T(64, 100, "Engine", "middle", ' font-weight="700"');
     g += '<rect x="108" y="90" width="34" height="10" fill="#8b949e"' + S + '/>';
-    // pressure hose to the valve and actuator; relief branch
+    // pressure hose to the valve and actuator; relief valve branch
     g += H.pipe([[198, 95], [400, 95]], col, 1, phase, w);
     g += H.pipe([[400, 95], [660, 95]], col, flow, phase, w);
     g += H.pipe([[400, 95], [400, 152]], col, st.stall ? 1 : 0, phase, 6) + H.pipe([[400, 186], [400, 206]], LO, st.stall ? 1 : 0, phase, 6);
@@ -130,7 +130,7 @@
   }
   function describe(c) {
     var msg, bad = false;
-    if (st.stall) { bad = true; msg = "The actuator has stopped, so the pressure rises to the relief setting and all the pump flow goes through the relief valve. The actuator does no work. All the power turns into heat in the oil. Release the lever."; }
+    if (st.stall) { bad = true; msg = "The actuator has stopped, so the pressure rises to the relief valve setting and all the pump flow goes through the relief valve. The actuator does no work. All the power turns into heat in the oil. Release the lever."; }
     else if (c.p <= 0) msg = "Flow with no pressure gives no hydraulic power. The oil moves, but nothing resists it.";
     else if (c.v > U.vLim) { bad = true; msg = "The oil speed in this hose is above a common guideline for pressure hoses (about " + U.fv(U.vLim) + "). Fast oil loses more pressure and makes more heat. Choose a larger hose."; }
     else msg = "Hydraulic power is pressure multiplied by flow. More flow at the same pressure gives more power. More pressure at the same flow also gives more power.";

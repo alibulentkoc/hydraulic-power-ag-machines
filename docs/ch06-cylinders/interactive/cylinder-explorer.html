@@ -101,7 +101,7 @@
       <div class="ctl"><label for="Fn">Load, F (opposes the motion)</label>
         <div class="row"><input type="range" id="Fr" min="0" max="20000" step="100" aria-label="Load slider"><input type="number" id="Fn" min="0" max="20000" step="100"><span class="unit" id="Fu">lb</span></div></div>
       <div class="ctl"><label for="Pn">Relief valve setting</label>
-        <div class="row"><input type="range" id="Pr" min="500" max="3000" step="50" aria-label="Relief setting slider"><input type="number" id="Pn" min="500" max="3000" step="50"><span class="unit" id="Pu">psi</span></div></div>
+        <div class="row"><input type="range" id="Pr" min="500" max="3000" step="50" aria-label="Relief valve setting slider"><input type="number" id="Pn" min="500" max="3000" step="50"><span class="unit" id="Pu">psi</span></div></div>
       <div class="ctl radios" role="radiogroup" aria-label="Direction">
         <span style="font-weight:600;font-size:15px;display:block">Direction</span>
         <label><input type="radio" name="dir" value="ext" checked> Extend</label>
@@ -292,7 +292,7 @@
     var rows = [
       ["Area the oil pushes on, A (" + (st.dir === "ext" ? "cap-end area" : "rod-end ring area") + ")", fmt(r.A, U.aN) + " " + U.area],
       ["Pressure needed to move the load, p = F / A", fp(r.p)],
-      ["Largest force at the relief setting, F = p x A", U.force(r.Fmax)],
+      ["Largest force at the relief valve setting, F = p x A", U.force(r.Fmax)],
       ["Pump flow in " + U.vol + ", " + U.qTxt, fmt(r.q, U.qN) + " " + U.vol],
       ["Rod speed, v = Q / A", r.stall ? "0 (stalled)" : fmt(r.v, U.vN) + " " + U.spd],
       ["Time for the full stroke, t = stroke / v", r.stall ? "does not finish" : fmt(r.t, 2) + " s"]
@@ -304,7 +304,7 @@
       s.textContent = "Stalls. The load needs " + fp(r.p) + ", but the relief valve opens at " + fp(st.P) + ". The pump flow goes back to tank through the relief valve, and the cylinder does not move.";
     } else {
       s.className = "status";
-      s.textContent = "Moves. Pressure rises to about " + fp(r.p) + ", which is below the relief setting of " + fp(st.P) + ". The rod " + (st.dir === "ext" ? "extends" : "retracts") + " at " + fmt(r.v, U.vN) + " " + U.spd + ".";
+      s.textContent = "Moves. Pressure rises to about " + fp(r.p) + ", which is below the relief valve setting of " + fp(st.P) + ". The rod " + (st.dir === "ext" ? "extends" : "retracts") + " at " + fmt(r.v, U.vN) + " " + U.spd + ".";
     }
     draw(r);
     return r;

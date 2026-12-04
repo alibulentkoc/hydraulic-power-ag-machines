@@ -181,7 +181,7 @@ The table and the tiles state the same results as text.
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Relief or reducing?"
+??? question "Check your understanding 1: Relief valve or reducing valve?"
     Which valve is open at rest, and which pressure does it sense?
 
     **Answer:** the pressure-reducing valve. It senses the pressure at its outlet.
@@ -356,7 +356,7 @@ The check valve gives free flow to the actuator. The counterbalance valve contro
 ??? question "Practice 4: Sequence setting"
     In a clamp-and-drill circuit, the clamp cylinder needs 400 psi (2.8 MPa) to move, and it must clamp with at least 1,000 psi (7 MPa) before the drill cylinder moves. Which setting of the sequence valve fits: 300 psi (2 MPa), 1,000 psi (7 MPa) or 3,500 psi (24 MPa), if the relief valve is set at 2,500 psi (17.5 MPa)?
 
-    **Answer:** 1,000 psi (7 MPa). The lowest value opens the valve before the clamp has closed. The highest value is above the relief setting, so the valve would never open.
+    **Answer:** 1,000 psi (7 MPa). The lowest value opens the valve before the clamp has closed. The highest value is above the relief valve setting, so the valve would never open.
 
 ??? question "Practice 5: Drain line"
     Why does a sequence valve need a separate drain line, when a relief valve does not?

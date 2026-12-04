@@ -58,7 +58,7 @@ The **relief valve** prevents this. Inside it, a spring holds a ball or a cone a
 The relief valve is a safety part, not a working part. When it is open, all the pump's power turns into heat in the oil. An operator who holds a lever after the cylinder has reached the end of its stroke heats the oil and wastes fuel.
 
 !!! warning "Safety: do not change a relief valve setting"
-    The manufacturer chooses the relief setting to protect the hoses, the pump and the structure of the machine. Turning it up to get more force can burst a hose or break a part. Only trained people adjust relief valves, with a pressure gauge and the manufacturer's procedure.
+    The manufacturer chooses the relief valve setting to protect the hoses, the pump and the structure of the machine. Turning it up to get more force can burst a hose or break a part. Only trained people adjust relief valves, with a pressure gauge and the manufacturer's procedure.
 
 ## Symbols for the parts
 
@@ -175,7 +175,7 @@ where \( p \) is the pressure, \( F \) is the force and \( A \) is the area the 
 ??? question "Check your understanding 2: When does the relief valve open?"
     Name two conditions in which the relief valve opens.
 
-    **Answer:** (1) the load needs more pressure than the relief setting, so the cylinder cannot move. (2) The piston reaches the end of its stroke while the lever is still in Raise or Lower.
+    **Answer:** (1) the load needs more pressure than the relief valve setting, so the cylinder cannot move. (2) The piston reaches the end of its stroke while the lever is still in Raise or Lower.
 
     **Why:** in both cases the pump flow has no other path. The pressure rises to the setting and the valve opens.
 
@@ -193,7 +193,7 @@ A cylinder that slowly sinks in Hold points to oil that is leaking past a seal i
 
 - **Saying that the pump makes pressure.** The pump makes flow. The load sets the pressure.
 - **Thinking that the pump holds a raised load.** Trapped oil behind the valve holds it.
-- **Raising the relief setting to lift more.** The setting protects the hoses, the pump and the structure.
+- **Raising the relief valve setting to lift more.** The setting protects the hoses, the pump and the structure.
 - **Holding the lever after the cylinder has stopped.** The relief valve opens and the power becomes heat.
 - **Reading a symbol as a picture of the part.** A symbol shows what a part does, not what it looks like.
 
@@ -229,7 +229,7 @@ The pump moves a volume of oil each minute. Pressure appears only when something
 - The engine speed
 - The load
 
-The pressure rises until it is high enough to move the load, up to the relief setting.
+The pressure rises until it is high enough to move the load, up to the relief valve setting.
 {: .why }
 </div>
 
@@ -251,7 +251,7 @@ This valve lets the pump flow pass straight to the reservoir in its center posit
 - Each time the lever is moved
 - When the oil is cold
 
-In both cases the oil has nowhere to go and the pressure rises to the relief setting.
+In both cases the oil has nowhere to go and the pressure rises to the relief valve setting.
 {: .why }
 </div>
 
@@ -291,7 +291,7 @@ Oil that passes the relief valve does no work, so all its power becomes heat.
 
         **Answer:** (a) about 12 MPa. (b) 17.5 MPa.
 
-    **Why:** while the load moves, the pressure is only what the load needs. At the end of the stroke the oil has nowhere to go, so the pressure rises to the relief setting.
+    **Why:** while the load moves, the pressure is only what the load needs. At the end of the stroke the oil has nowhere to go, so the pressure rises to the relief valve setting.
 
 ??? question "Practice 4: Calculate"
     === "US customary"
@@ -325,10 +325,10 @@ Oil that passes the relief valve does no work, so all its power becomes heat.
 An operator reports: "The loader lifts an empty bucket, but it does not lift a full bucket of wet soil. I hear a hiss when I try." Explain what happens in the system, part by part. Then state what should be checked, and explain why turning up the relief valve is the wrong repair.
 
 ??? question "What a good answer includes"
-    - The full bucket needs more pressure than the relief setting allows.
+    - The full bucket needs more pressure than the relief valve setting allows.
     - The pressure reaches the setting, the relief valve opens, and the pump flow returns to the reservoir. The hiss is the oil in the relief valve.
     - All the pump's power becomes heat while the lever is held.
-    - Check the load against the rated capacity of the loader. A trained person can check the relief setting with a gauge.
+    - Check the load against the rated capacity of the loader. A trained person can check the relief valve setting with a gauge.
     - A higher setting can burst a hose or break a part, because the machine was designed for the original pressure.
 
 

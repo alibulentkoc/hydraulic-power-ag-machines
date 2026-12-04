@@ -110,7 +110,7 @@
     if (!(st.s > 0)) return;
     var FS = H.fit("pic", 840, 400, 15, 17), g = "", m = st.mode, mv = 1;
     var cPump = col(c.pPump), cCap = c.run ? LO : col(c.pCap), cRod = col(c.pRod);
-    // pump line to the cap end, rod line to the reservoir, relief branch, bleed branch
+    // pump line to the cap end, rod line to the reservoir, relief valve branch, bleed branch
     g += H.pipe([[200, 372], [200, 330]], LO, 1, phase, 8);
     g += H.pipe([[200, 290], [200, 200], [315, 200], [315, m === "in" ? 172 : 108]], cPump, mv, phase, 8);
     if (m === "in") g += H.pipe([[315, 132], [315, 108]], cCap, mv, phase, 8);
@@ -147,8 +147,8 @@
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
     var msg, bad = c.run || c.pRod > U.relief;
     if (c.run) msg = "The load pulls the piston faster than the oil arrives. The cap end does not stay full, and nothing holds the piston back. This circuit cannot control a load that pulls along. Use meter-out.";
-    else if (st.mode === "in") msg = "The valve limits the flow into the cap end, so it sets the speed. The pump works at the relief pressure, and the rest of its flow goes through the relief valve as heat.";
-    else if (st.mode === "out") msg = "The valve limits the flow out of the rod end, so the piston is held between two columns of oil. The speed is controlled with either load." + (c.pRod > U.relief ? " The rod-end pressure is ABOVE the relief setting: the pump pressure and the pulling load both push on the oil in the smaller rod-end area. The cylinder and the hoses must be rated for it." : " The rod-end pressure is high, because the pump pressure acts on the larger cap-end area.");
+    else if (st.mode === "in") msg = "The valve limits the flow into the cap end, so it sets the speed. The pump works at the relief valve pressure, and the rest of its flow goes through the relief valve as heat.";
+    else if (st.mode === "out") msg = "The valve limits the flow out of the rod end, so the piston is held between two columns of oil. The speed is controlled with either load." + (c.pRod > U.relief ? " The rod-end pressure is ABOVE the relief valve setting: the pump pressure and the pulling load both push on the oil in the smaller rod-end area. The cylinder and the hoses must be rated for it." : " The rod-end pressure is high, because the pump pressure acts on the larger cap-end area.");
     else msg = "The valve sends part of the pump flow to the reservoir, and the rest goes to the cylinder. The pump works only at the pressure of the load, so little heat is made. The speed changes if the load changes.";
     var el = $("status"); el.className = "status" + (bad ? " stall" : ""); el.textContent = msg;
   }

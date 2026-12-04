@@ -92,7 +92,7 @@
   function calc() {
     var o = st.o / 100, room = U.relief - st.L, q, p1;
     if (st.type === "needle") {
-      var cap = U.k * o * Math.sqrt(Math.max(0, room));           // flow that passes with the relief pressure before the valve
+      var cap = U.k * o * Math.sqrt(Math.max(0, room));           // flow that passes with the relief valve pressure before the valve
       if (cap >= U.Q) { q = U.Q; p1 = st.L + Math.pow(U.Q / (U.k * o), 2); } else { q = cap; p1 = U.relief; }
     } else {
       var set = o * U.Q;
@@ -168,7 +168,7 @@
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
     var msg;
     if (!c.relief) msg = "The valve is open far enough to pass the full pump flow. The cylinder moves at full speed, and the relief valve stays closed. The valve does not control the speed at this opening.";
-    else if (st.type === "needle") msg = "The valve passes only part of the pump flow. The pressure before the valve rises to the relief setting, and the rest of the flow goes through the relief valve as heat. Change the load: the flow through a needle valve changes with it.";
+    else if (st.type === "needle") msg = "The valve passes only part of the pump flow. The pressure before the valve rises to the relief valve setting, and the rest of the flow goes through the relief valve as heat. Change the load: the flow through a needle valve changes with it.";
     else msg = "The spool has moved and partly closes the inlet. It holds the pressure between the spool and the needle a fixed amount above the outlet pressure. The pressure difference across the needle is then constant, so the flow, and the speed, do not change with the load.";
     var el = $("status"); el.className = "status"; el.textContent = msg;
   }

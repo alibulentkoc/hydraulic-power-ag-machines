@@ -94,9 +94,9 @@
     // colors of side A and side B, and flow directions at ports A and B
     var m = moving(), L = st.lever;
     if (L === "hold") return { a: TR, b: st.type === "sa" || st.type === "te" ? AIR : TR, da: 0, db: 0, sa: "blocked by the valve", sb: "blocked by the valve" };
-    if (L === "ext") return { a: HI, b: LO, da: m ? 1 : 0, db: m ? -1 : 0, sa: m ? "oil in, from the pump" : "at the relief pressure", sb: m ? "oil out, to the reservoir" : "no flow" };
+    if (L === "ext") return { a: HI, b: LO, da: m ? 1 : 0, db: m ? -1 : 0, sa: m ? "oil in, from the pump" : "at the relief valve pressure", sb: m ? "oil out, to the reservoir" : "no flow" };
     if (st.type === "sa" || st.type === "te") return { a: LO, b: AIR, da: m ? -1 : 0, db: 0, sa: m ? "oil out, to the reservoir" : "no flow", sb: "" };
-    return { a: LO, b: HI, da: m ? -1 : 0, db: m ? 1 : 0, sa: m ? "oil out, to the reservoir" : "no flow", sb: m ? "oil in, from the pump" : "at the relief pressure" };
+    return { a: LO, b: HI, da: m ? -1 : 0, db: m ? 1 : 0, sa: m ? "oil out, to the reservoir" : "no flow", sb: m ? "oil in, from the pump" : "at the relief valve pressure" };
   }
   function drawBasic(FS, single) {
     var c = cols(), px = 80 + 230 * st.e, end = px + 26 + 330, g = "";
@@ -142,7 +142,7 @@
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
     var msg, single = st.type === "sa" || st.type === "te";
     if (st.lever === "hold") msg = "The valve blocks the port" + (single ? "" : "s") + ". The oil is trapped, so the rod cannot move. The load is held by trapped oil, not by the pump.";
-    else if (atEnd()) msg = st.lever === "ext" ? "The cylinder is at the end of its stroke. The oil has nowhere to go, so the pressure rises to the relief setting. Return the lever to Hold." : (single ? "The rod is fully in. No more oil leaves the cylinder." : "The cylinder is at the end of its stroke. The pressure rises to the relief setting. Return the lever to Hold.");
+    else if (atEnd()) msg = st.lever === "ext" ? "The cylinder is at the end of its stroke. The oil has nowhere to go, so the pressure rises to the relief valve setting. Return the lever to Hold." : (single ? "The rod is fully in. No more oil leaves the cylinder." : "The cylinder is at the end of its stroke. The pressure rises to the relief valve setting. Return the lever to Hold.");
     else if (st.lever === "ext") msg = st.type === "te" ? "Oil from the pump pushes the stages out. The largest stage has the largest area, so it moves first. Each smaller stage moves faster and pushes with less force." : st.type === "dr" ? "Oil enters at port A and pushes the piston to the right. The same volume leaves at port B, because the two areas are equal." : "Oil from the pump enters at the cap end and pushes on the full face of the piston. The rod extends." + (single ? " Air leaves the rod end through the vent." : " The oil on the rod side returns to the reservoir.");
     else msg = single ? "The valve opens port A to the reservoir. The pump does not push the rod in. The weight of the load pushes the oil out. With no load, the rod stays out." : st.type === "dr" ? "Oil enters at port B and pushes the piston to the left. The speed and the force are the same in both directions." : "Oil from the pump enters at the rod end and pushes on the ring around the rod. The rod retracts faster than it extends, because this area is smaller (Lesson 6.2).";
     var el = $("status"); el.className = "status" + (atEnd() && st.lever === "ext" || (atEnd() && !single) ? " stall" : ""); el.textContent = msg;

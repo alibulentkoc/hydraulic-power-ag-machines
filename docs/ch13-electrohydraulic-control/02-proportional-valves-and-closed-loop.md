@@ -300,7 +300,7 @@ The controller compares the measured value with the target and corrects the erro
 
 - Raise the gain
 - Lower the gain
-- Raise the relief setting
+- Raise the relief valve setting
 - Drive faster
 
 With too much gain, each correction passes the target. A lower gain makes smaller corrections.

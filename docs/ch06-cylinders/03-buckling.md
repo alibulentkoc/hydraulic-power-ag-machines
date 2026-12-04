@@ -2,7 +2,7 @@
 
 <p class="lesson-path">Chapter 6. Cylinders | Lesson 6.3 of 3</p>
 
-**A practical question.** A long, thin cylinder unfolds the wing of a toolbar. One day the rod bends sideways and the cylinder is destroyed. The pressure was below the relief setting, and the cylinder was pushing less than its rated force. What went wrong?
+**A practical question.** A long, thin cylinder unfolds the wing of a toolbar. One day the rod bends sideways and the cylinder is destroyed. The pressure was below the relief valve setting, and the cylinder was pushing less than its rated force. What went wrong?
 
 ## What you will be able to do
 
@@ -252,11 +252,11 @@ A cylinder with a pin at each end unfolds the wing of an implement.
 
 ## On the farm
 
-**The answer to the practical question.** The force that a cylinder can give, \( p \times A \), and the load that its rod can carry are two separate limits. A long cylinder with a thin rod can push harder than its own rod can stand. On the toolbar, the wing met an obstruction, the pressure rose toward the relief setting, and the push passed the buckling load of the long rod. The pressure was "within limits", but the rod was not.
+**The answer to the practical question.** The force that a cylinder can give, \( p \times A \), and the load that its rod can carry are two separate limits. A long cylinder with a thin rod can push harder than its own rod can stand. On the toolbar, the wing met an obstruction, the pressure rose toward the relief valve setting, and the push passed the buckling load of the long rod. The pressure was "within limits", but the rod was not.
 
 **Where to look for the risk.** Buckling is a risk for long cylinders that push: wing-fold cylinders, the lift cylinders of high-lift loaders and telescopic handlers, and long hitch or steering cylinders on wide implements. The last stage of a telescopic cylinder is thin and far from its base, which is one reason why a trailer must stand on level ground when it tips.
 
-**A bent rod.** Replace a bent rod. Do not straighten it. Then find the cause: a rod that is too thin for the length, a worn or seized pin, a mount that is out of line, or a relief setting that someone raised.
+**A bent rod.** Replace a bent rod. Do not straighten it. Then find the cause: a rod that is too thin for the length, a worn or seized pin, a mount that is out of line, or a relief valve setting that someone raised.
 
 ## Common mistakes
 
@@ -390,17 +390,17 @@ The allowable load is the buckling load divided by the safety factor.
 ??? question "Practice 6: Explain"
     Explain the answer to the practical question at the start of this lesson in two or three sentences.
 
-    **Answer:** a cylinder has two limits: the force that the pressure can give and the load at which its rod buckles. On a long, thin cylinder the buckling load can be lower than the force at the relief pressure. When the wing was blocked, the push rose above the buckling load, and the rod bent sideways.
+    **Answer:** a cylinder has two limits: the force that the pressure can give and the load at which its rod buckles. On a long, thin cylinder the buckling load can be lower than the force at the relief valve pressure. When the wing was blocked, the push rose above the buckling load, and the rod bent sideways.
 
 ## Challenge problem
 
-An implement builder needs a wing-fold cylinder with a distance of 80 in (2,000 mm) between its pins at full extension. The cylinder can push with 12,000 lb (48 kN) at the relief setting. Rods of 1.5, 1.75 and 2 in (40, 45 and 50 mm) are offered. Find the smallest rod that is safe with a safety factor of 3. Then name one change to the machine that would allow a smaller rod.
+An implement builder needs a wing-fold cylinder with a distance of 80 in (2,000 mm) between its pins at full extension. The cylinder can push with 12,000 lb (48 kN) at the relief valve setting. Rods of 1.5, 1.75 and 2 in (40, 45 and 50 mm) are offered. Find the smallest rod that is safe with a safety factor of 3. Then name one change to the machine that would allow a smaller rod.
 
 ??? question "What a good answer includes"
     - For each rod, calculate the area moment of inertia, then the buckling load with K = 1.0, then the allowable load.
     - US customary: the allowable loads are about 3,830 lb, 7,100 lb and 12,110 lb. Only the rod of 2 in is above 12,000 lb.
     - SI: the allowable loads are about 20.7 kN, 33.1 kN and 50.5 kN. Only the rod of 50 mm is above 48 kN.
-    - A change that allows a smaller rod: a shorter distance between the pins, a lower relief setting on this circuit, or a mounting that holds the ends more firmly.
+    - A change that allows a smaller rod: a shorter distance between the pins, a lower relief valve setting on this circuit, or a mounting that holds the ends more firmly.
 
 
 *[psi]: pounds per square inch

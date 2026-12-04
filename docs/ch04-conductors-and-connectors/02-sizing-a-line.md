@@ -95,7 +95,7 @@ The size is one half of the choice. The other half is strength.
 - The **working pressure** of a hose is the highest pressure for continuous use. It is the number on the layline. It must be equal to or higher than the highest pressure in that line, which is usually the relief valve setting.
 - The **burst pressure** is the pressure at which a new hose fails in a test. For most hydraulic hose it is four times the working pressure. The burst pressure is a safety margin. It is not a pressure that you can use.
 
-The margin exists for good reasons. The pressure in a real system jumps above the relief setting for an instant when a valve closes or a load stops suddenly. Hoses also get weaker with age, heat, bending and wear.
+The margin exists for good reasons. The pressure in a real system jumps above the relief valve setting for an instant when a valve closes or a load stops suddenly. Hoses also get weaker with age, heat, bending and wear.
 
 Two more points:
 
@@ -317,7 +317,7 @@ The larger size keeps the speed below the guideline.
 
 - The pressure at which it can work all day
 - A safety margin above the working pressure
-- The relief setting
+- The relief valve setting
 
 Use the working pressure to choose a hose. Never use the burst pressure.
 {: .why }

@@ -170,7 +170,7 @@
     var stTxt = a ? (s.stall ? "Stall" : s.over ? "Engine overloaded" : s.relief ? "End of the stroke" : s.inLog ? (s.unloaded ? "Splitting: high pressure, slow" : "Splitting: low pressure, fast") : "Fast travel") : b ? (s.moving ? "Fast return" : "Fully back") : "Hold";
     var rows = [["State", stTxt], ["Pressure", U.fp(s.p)], ["Flow to the cylinder", U.fq(s.moving ? s.q : 0)], ["Ram speed", s.moving ? U.fv(s.v) : "0"], ["Engine power needed", U.fw(s.pw) + " of " + U.fw(U.eng)], ["Power if both pumps worked at this pressure", U.fw(s.pwBoth)], ["Large pump", s.unloaded ? "Unloaded" : "Working"]];
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
-    var msg = s.stall ? "The log needs more force than the cylinder can make at the relief setting. The relief valve opens, and the ram stops. Return the ram and turn the log."
+    var msg = s.stall ? "The log needs more force than the cylinder can make at the relief valve setting. The relief valve opens, and the ram stops. Return the ram and turn the log."
       : s.over ? "The pressure is below the setting of the unloading valve, so both pumps still work. Together they need more power than the engine has. The engine slows down and can stall. Lower the setting of the unloading valve."
       : s.relief ? "The ram is at the end of its stroke. Only the small pump works against the relief valve, so the heat is small. Move the lever."
       : a && s.unloaded ? "The pressure is above the setting of the unloading valve. The pilot line opens the valve, and the large pump sends its flow to the reservoir at low pressure. The check valve keeps the high pressure away from it. Only the small pump pushes the ram: slow, but with a high force, and within the power of the engine."
@@ -200,7 +200,7 @@
   $("reset").addEventListener("click", reset);
   H.onResize = function () { lastKey = ""; };
   H.predict("slow", "Correct.", "Not quite. It slows down, but it can push much harder.",
-    "Above the setting, the unloading valve sends the flow of the large pump to the reservoir. Only the small pump fills the cylinder, so the ram is slow. But the engine can now drive the small pump up to the relief pressure. Try it: select Split and watch the ram meet the log.");
+    "Above the setting, the unloading valve sends the flow of the large pump to the reservoir. Only the small pump fills the cylinder, so the ram is slow. But the engine can now drive the small pump up to the relief valve pressure. Try it: select Split and watch the ram meet the log.");
   window.__splitter = { get: calc, set: function (v) { if (v.F !== undefined) setF(v.F); if (v.U !== undefined) setU(v.U); if (v.lever) setLever(v.lever); if (v.e !== undefined) e = v.e; } };
   requestAnimationFrame(tick);
 })();

@@ -87,7 +87,7 @@ A relief valve is a safety valve. It is not a way to control speed or force duri
 
 A fixed pump works against a load. Predict first, then try each step.
 
-<iframe class="interactive" src="interactive/relief-valve.html" title="Inside a relief valve: sliders for the relief setting and the pressure that the load needs, buttons for a direct-acting or pilot-operated valve, a section view with a poppet and a spring, the ISO symbol, a chart of pressure against the flow through the valve, and tiles that state the pressure, the flows and the heat"></iframe>
+<iframe class="interactive" src="interactive/relief-valve.html" title="Inside a relief valve: sliders for the relief valve setting and the pressure that the load needs, buttons for a direct-acting or pilot-operated valve, a section view with a poppet and a spring, the ISO symbol, a chart of pressure against the flow through the valve, and tiles that state the pressure, the flows and the heat"></iframe>
 
 [Open the animation in a new tab](interactive/relief-valve.html){target="_blank" rel="noopener"}
 
@@ -125,7 +125,7 @@ A fixed pump lifts a heavy load.
     **Step 2. Flow through the valve.** Between 2,000 psi and 2,500 psi the flow through the valve rises from zero to 10 gpm. At 2,300 psi the valve is this far along:
 
     \[
-    \frac{2{,}300 - 2{,}000}{2{,}500 - 2{,}000} = 0.60 \qquad Q_\text{relief} = 0.60 \times 10\ \text{gpm} = 6\ \text{gpm}
+    \frac{2{,}300 - 2{,}000}{2{,}500 - 2{,}000} = 0.60 \qquad Q_\text{relief valve} = 0.60 \times 10\ \text{gpm} = 6\ \text{gpm}
     \]
 
     **Step 3. Flow to the actuator.**
@@ -157,7 +157,7 @@ A fixed pump lifts a heavy load.
     **Step 2. Flow through the valve.** Between 14 MPa and 17.5 MPa the flow through the valve rises from zero to 40 L/min. At 16 MPa the valve is this far along:
 
     \[
-    \frac{16 - 14}{17.5 - 14} = 0.57 \qquad Q_\text{relief} = 0.57 \times 40\ \text{L/min} = 22.9\ \text{L/min}
+    \frac{16 - 14}{17.5 - 14} = 0.57 \qquad Q_\text{relief valve} = 0.57 \times 40\ \text{L/min} = 22.9\ \text{L/min}
     \]
 
     **Step 3. Flow to the actuator.**
@@ -186,7 +186,7 @@ A fixed pump lifts a heavy load.
     **Why:** the symbol shows the valve at rest. The spring holds the arrow away from the ports until the pilot pressure pushes it into line.
 
 ??? question "Check your understanding 2: A slow machine below the setting"
-    A machine is slow under a heavy load, and its gauge reads a little below the relief setting. Name one possible cause that is in the relief valve itself.
+    A machine is slow under a heavy load, and its gauge reads a little below the relief valve setting. Name one possible cause that is in the relief valve itself.
 
     **Answer:** the valve is partly open, because the pressure is above its cracking pressure.
 
@@ -197,13 +197,13 @@ A fixed pump lifts a heavy load.
 
     **Answer:** a hose, a fitting or a cylinder can burst, and the structure or the pump can be overloaded.
 
-    **Why:** every part of the machine was chosen for the original pressure. The relief setting is the safety limit of the whole machine.
+    **Why:** every part of the machine was chosen for the original pressure. The relief valve setting is the safety limit of the whole machine.
 
 ## On the farm
 
 **The answer to the practical question.** The loader's relief valve starts to open below its setting. At 2,300 psi (16 MPa) part of the pump flow already passes it, so the lift is slow and the oil is heated. If this happens with loads that the loader carried before, have the relief valve and the pump tested.
 
-**More than one relief valve.** A machine usually has a main relief valve at the pump or in the valve block. Many loader and backhoe valves also have small relief valves at the work ports, called port relief or shock valves. They protect a cylinder when a sudden outside force hits it while the control valve is in the center.
+**More than one relief valve.** A machine usually has a main relief valve at the pump or in the valve block. Many loader and backhoe valves also have small relief valves at the work ports, called port relief valves or shock valves. They protect a cylinder when a sudden outside force hits it while the control valve is in the center.
 
 **How to hear it.** An open relief valve makes a hiss or a squeal, and the engine works harder. When you hear it, the function has reached its limit. Release the lever.
 
@@ -227,7 +227,7 @@ These are real uses of relief valves on agricultural machines.
 - **Thinking that the relief valve is closed until the setting.** It starts to open at the cracking pressure, which is lower. Above that pressure, part of the pump flow already goes to the reservoir.
 - **Raising the setting to get more force.** The setting protects the hoses, the pump and the frame. A higher setting can break a part. Find the reason for the low force first.
 - **Reading the symbol as a check valve.** A check valve has a ball in a V-shaped seat. A relief valve has a square, an arrow, an adjustable spring and a dashed pilot line.
-- **Working for long periods at the relief pressure.** All the flow through the relief valve becomes heat. The oil gets hot and loses viscosity.
+- **Working for long periods at the relief valve pressure.** All the flow through the relief valve becomes heat. The oil gets hot and loses viscosity.
 
 ## Key points
 
@@ -360,7 +360,7 @@ A pilot-operated valve stays closed until the pressure is close to the setting. 
 
 ## Challenge problem
 
-A loader lifts slowly when the bucket is full, and the oil is hot after an hour. With an empty bucket the speed is normal. A gauge at the pump shows a pressure a little below the relief setting when the full bucket rises. Explain what happens in the relief valve. Then list what you would check before anyone touches the adjusting screw.
+A loader lifts slowly when the bucket is full, and the oil is hot after an hour. With an empty bucket the speed is normal. A gauge at the pump shows a pressure a little below the relief valve setting when the full bucket rises. Explain what happens in the relief valve. Then list what you would check before anyone touches the adjusting screw.
 
 ??? question "What a good answer includes"
     - The load pressure is above the cracking pressure, so the relief valve is partly open.
