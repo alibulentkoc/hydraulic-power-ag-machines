@@ -114,93 +114,99 @@ Most hydraulic injuries are prevented by routine practice, not by special equipm
 Select an answer. You can try again as often as you like. Nothing is recorded.
 
 <div class="kq" data-ok="3" markdown>
-**1. What do you use to find a small leak?**
+**1. Which method is correct to locate a pinhole leak in a pressurized hose?**
 
-- A bare hand
-- A gloved hand
-- A piece of cardboard or wood
+- Move a bare hand along the hose
+- Move a gloved hand along the hose
+- Move a piece of cardboard or wood along the hose, with the hand at a distance
 
-A fine jet of oil can pass through a glove and through the skin.
+A fine jet of oil at operating pressure penetrates a glove and the skin under it.
 {: .why }
 </div>
 
 <div class="kq" data-ok="2" markdown>
-**2. A worker thinks that oil was injected into a finger. The wound is small. What is correct?**
+**2. A worker suspects that oil was injected into a finger. The wound is small and causes little pain. What is the correct response?**
 
-- Clean it and watch it
-- Get emergency medical treatment at once
-- Wait until the next day
+- Clean the wound and observe it
+- Obtain emergency medical treatment immediately
+- Report it at the end of the shift
 
-Injected oil destroys tissue quickly. Treatment within hours is needed.
+Injected oil spreads through the tissue and destroys it. The outcome depends on surgical treatment within hours.
 {: .why }
 </div>
 
 <div class="kq" data-ok="2" markdown>
-**3. The engine is off and the loader is raised. Is there pressure in the system?**
+**3. The engine is off and the loader is raised. What is the state of the oil in the lift cylinders?**
 
-- No
-- Yes, in the oil that holds the load
-- Only in the reservoir
+- At zero pressure, because the pump is not running
+- Under pressure, because the weight of the loader acts on the trapped oil
+- Under pressure only if the oil is hot
 
-The weight of the load keeps the trapped oil under pressure.
+The load pressurizes the oil that supports it. The pump is not the only source of pressure.
 {: .why }
 </div>
 
 <div class="kq" data-ok="2" markdown>
-**4. What comes first before service on a raised implement?**
+**4. Which step comes first before a repair on a raised implement?**
 
-- Loosen the fitting
-- Lower or support the load
-- Start the engine
+- Loosen the fitting slowly
+- Lower the implement or support it mechanically
+- Stop the engine and remove the key
 
-Remove the stored energy first. Then stop the engine and release the pressure.
+The stored energy of the raised load is removed first. The engine is stopped and the pressure is released afterward.
 {: .why }
 </div>
 
-<div class="kq" data-ok="2" markdown>
-**5. Why do you loosen a fitting slowly?**
+<div class="kq" data-ok="1" markdown>
+**5. Which of these stores energy in a hydraulic system after the engine stops?**
 
-- To save the thread
-- So that any remaining pressure can escape gradually
-- To keep the oil warm
+- An accumulator
+- The filter
+- The reservoir
 
-Some pressure can remain even after the levers were moved.
+An accumulator holds oil under pressure. A raised load and oil trapped in a cylinder or a hose also store energy.
 {: .why }
 </div>
 
 ## Practice questions
 
-??? question "Practice 1: Find the hazard"
-    For each case, name the main hazard. (a) A worker runs a bare hand along a hose to find a leak. (b) A worker stands under a raised dump box to grease a hinge. (c) A worker opens a fitting right after two hours of loader work.
+??? question "Practice 1: Identify the hazard"
+    Identify the principal hazard in each case. (a) A worker moves a bare hand along a hose to locate a leak. (b) A worker stands under a raised dump bed to grease a hinge. (c) A worker opens a fitting immediately after two hours of loader work. (d) A worker forces a coupler that does not connect.
 
-    (a) fluid injection. (b) a falling load, because only trapped oil holds the box. (c) burns from hot oil, and oil spray if the pressure was not released.
+    (a) Fluid injection. (b) A falling load, because only trapped oil supports the bed. (c) Burns from hot oil, and a spray of oil if the pressure was not released. (d) Trapped pressure behind the coupler, which can release suddenly.
 
-??? question "Practice 2: True or false"
-    "If the wound from an oil jet is small and does not hurt, it can wait until the end of the day."
+??? question "Practice 2: Compare the pressures"
+    A liftgate cylinder holds its platform with an oil pressure of 1,800 psi (12.4 MPa). A car tire is at 36 psi (0.25 MPa). Calculate the ratio of the two pressures, and state what this means for a pinhole leak.
 
-    False. Injected oil damages tissue under the skin even when the wound looks minor. Go to an emergency room immediately.
+    The ratio is 1,800 / 36 = 50 in US customary units, and 12.4 / 0.25 = about 50 in SI units. The oil is at 50 times the tire pressure, which is sufficient to drive a fine jet through a glove and the skin.
 
 ??? question "Practice 3: Put the steps in order"
-    Put these steps in order: loosen the fitting slowly; stop the engine and remove the key; lower the implement to the ground; release the pressure; put on safety glasses and gloves.
+    Arrange these steps in the correct order: loosen the fitting slowly; stop the engine and remove the key; lower the implement to the ground; release the pressure; put on safety glasses and gloves; let the system cool.
 
-    Lower the implement to the ground; stop the engine and remove the key; release the pressure; put on safety glasses and gloves; loosen the fitting slowly. (Let the system cool before you open it.)
+    Lower the implement to the ground; stop the engine and remove the key; release the pressure; let the system cool; put on safety glasses and gloves; loosen the fitting slowly.
 
-??? question "Practice 4: Explain"
-    A coupler on an implement hose will not push into the tractor's rear coupler. Why does this happen, and what is the safe response?
+??? question "Practice 4: Explain the cause"
+    The coupler of an implement hose does not push into the rear coupler of the tractor. Explain the cause and state the safe response.
 
-    Oil is trapped under pressure in the hose or in the tractor coupler. Heat from the sun can raise the pressure in a disconnected hose. Release the pressure with the procedure in the manual, for example by moving the tractor lever with the engine off. Do not hit the coupler or loosen fittings under pressure.
+    Oil is trapped under pressure in the hose or in the tractor coupler. Heat from the sun raises the pressure in a disconnected hose, because the oil expands more than the hose does. Release the pressure with the procedure in the operator's manual, for example by moving the tractor lever with the engine off. Do not strike the coupler and do not loosen a fitting under pressure.
+
+??? question "Practice 5: Evaluate a statement"
+    A worker says: "I lowered the loader to the ground and stopped the engine, so there is no pressure anywhere in the system." Evaluate the statement.
+
+    The two actions remove the largest hazard, the raised load. Pressure can still be present: in a line between a closed valve and a cylinder, in an accumulator, and in a hose that has warmed up. The levers are therefore moved in all directions with the engine off, and fittings are loosened slowly.
 
 ## Challenge problem
 
-Write a safe procedure for the worker in the practical question, who must find the leak and replace the hose near the bucket. Give the steps in order and one reason for each step.
+Write a safe work procedure for the worker at the start of this lesson, who must locate the leak and replace the hose near the bucket. Give the steps in order. For each step, name the hazard from Table 1.2-1 that it controls.
 
 ??? question "What a good answer includes"
-    - Lower the loader to the ground, or fit its mechanical support: this removes the stored energy.
-    - Stop the engine and move the levers to release trapped pressure.
-    - Let the oil cool: hot oil burns.
-    - Wear eye protection and gloves, and find the leak with cardboard, never with a hand.
-    - Loosen the fitting slowly, replace the hose with one that matches, and check for leaks from a distance after starting.
-    - Follow the manufacturer's procedure, and get medical help at once if oil may have entered the skin.
+    - Lower the loader to the ground, or fit its mechanical support. This controls the hazard of a falling load and removes the stored energy.
+    - Stop the engine, remove the key, and move the levers in all directions. This controls stored pressure.
+    - Let the oil cool. This controls burns.
+    - Wear safety glasses and gloves, and locate the leak with cardboard, never by hand. This controls fluid injection.
+    - Loosen the fitting slowly, and install a hose of the correct pressure rating. This controls stored pressure and later hose failure.
+    - Clean any spilled oil, start the machine with all persons clear, and check for leaks from a distance. This controls slips, fire and injection.
+    - Follow the manufacturer's procedure, and obtain emergency treatment at once if oil may have entered the skin.
 
 
 *[psi]: pounds per square inch

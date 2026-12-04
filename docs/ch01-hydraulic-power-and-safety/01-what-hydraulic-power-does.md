@@ -156,93 +156,96 @@ In normal operation, the load moves smoothly when the lever moves and stops when
 Select an answer. You can try again as often as you like. Nothing is recorded.
 
 <div class="kq" data-ok="2" markdown>
-**1. Where does the power of a hydraulic system come from?**
+**1. Which component is the source of the power in the lift circuit of a tractor loader?**
 
-- The oil
+- The pump
 - The engine
-- The control valve
+- The directional control valve
 
-The engine turns the pump. The oil only carries the power to the actuator.
+The engine is the prime mover. The pump converts the mechanical energy of the engine into hydraulic energy, and the oil transmits it.
 {: .why }
 </div>
 
 <div class="kq" data-ok="3" markdown>
-**2. Which actuator gives motion in a straight line?**
+**2. Which energy conversion takes place in the pump?**
 
-- A hydraulic motor
-- A pump
-- A cylinder
+- Hydraulic energy into mechanical energy
+- Chemical energy into mechanical energy
+- Mechanical energy into hydraulic energy
 
-A cylinder pushes or pulls in a straight line. A motor gives turning motion.
+The pump shaft receives mechanical energy from the prime mover, and the pump delivers a flow of oil that can do work against pressure.
 {: .why }
 </div>
 
 <div class="kq" data-ok="1" markdown>
-**3. Which order is the path of power?**
+**3. Hydraulic power is the product of which two quantities?**
 
-- Engine, pump, lines, control valve, actuator, load
-- Pump, engine, actuator, control valve, load
-- Engine, control valve, pump, load, actuator
+- Pressure and flow rate
+- Force and linear velocity
+- Torque and rotational speed
 
-The engine turns the pump, the lines carry the oil, the valve directs it, and the actuator moves the load.
+Pressure and flow rate describe hydraulic power. The other two pairs describe mechanical power: at a cylinder rod and at a shaft.
+{: .why }
+</div>
+
+<div class="kq" data-ok="3" markdown>
+**4. A truck liftgate has an electric motor, a pump and a cylinder. In which order is the energy converted?**
+
+- Mechanical, electrical, hydraulic, mechanical
+- Electrical, hydraulic, mechanical, hydraulic
+- Electrical, mechanical, hydraulic, mechanical
+
+The electric motor converts electrical energy into mechanical energy at its shaft, the pump converts it into hydraulic energy, and the cylinder converts it back into mechanical energy at the rod.
 {: .why }
 </div>
 
 <div class="kq" data-ok="2" markdown>
-**4. Which is an advantage of hydraulic power?**
+**5. A function runs for many hours at constant speed and constant load. Which drive usually has the lower losses?**
 
-- No power is lost
-- A large force from small parts that are easy to route
-- The oil never needs care
+- A hydraulic drive
+- A mechanical drive
+- The two are always equal
 
-Hoses can go around corners, and a small cylinder can give a large force. Some power is always lost as heat, and the oil must be kept clean.
-{: .why }
-</div>
-
-<div class="kq" data-ok="2" markdown>
-**5. What does the operator's lever do?**
-
-- It pushes the load through a rod
-- It moves a valve that directs the oil
-- It changes the engine speed
-
-The lever needs little force because it only moves a valve.
+Each energy conversion in a hydraulic system has a loss that appears as heat. A gear or belt drive has fewer conversions.
 {: .why }
 </div>
 
 ## Practice questions
 
-??? question "Practice 1: Put the parts in order"
-    Put these in the order that power passes through them: control valve, engine, cylinder, pump, hoses.
+??? question "Practice 1: Trace the path of power"
+    The reel of a combine is driven by a hydraulic motor. Trace the path of power from the fuel tank to the reel, and state the energy conversion at each component.
 
-    Engine, pump, hoses, control valve, cylinder. (Hoses also connect the valve to the cylinder.)
+    Combustion of the fuel releases chemical energy, and the engine converts part of it into mechanical energy at the crankshaft. The crankshaft drives the pump shaft, and the pump converts the mechanical energy into hydraulic energy. The lines transmit the oil, and a valve directs it to the hydraulic motor. The motor converts the hydraulic energy into mechanical energy at its shaft, as a torque with rotation, and the shaft turns the reel.
 
-??? question "Practice 2: Choose the actuator"
-    Which actuator fits each job: (a) raise a combine header, (b) turn a sprayer's centrifugal pump, (c) fold a planter marker arm?
+??? question "Practice 2: Select the actuator"
+    Select the actuator for each function and give the reason: (a) raise a combine header, (b) drive the centrifugal pump of a sprayer, (c) fold the marker arm of a planter, (d) drive the rear wheels of a zero-turn mower.
 
-    (a) cylinder, (b) hydraulic motor, (c) cylinder.
+    (a) and (c): a cylinder, because the motion is linear, has a limited stroke and must hold a position. (b) and (d): a hydraulic motor, because the function requires continuous rotation.
 
-    (a) and (c) are straight-line moves that stop at a position. (b) turns continuously.
+??? question "Practice 3: Where did the power go?"
+    The engine of a small loader supplies 20 hp (15 kW) to the pump shaft. The lift cylinders deliver 15 hp (11 kW) to the load. What fraction of the input power does not reach the load, and what becomes of it?
 
-??? question "Practice 3: Explain the choice"
-    The main drive from a tractor engine to the rear wheels of most tractors uses gears, not hydraulics. The loader on the same tractor uses hydraulics. Give one reason for each choice.
+    The loss is 5 hp of 20 hp, or about 4 kW of 15 kW. This is about 25% of the input power. Friction and internal leakage in the pump, the lines, the valves and the cylinders convert it into heat, which raises the oil temperature.
 
-    The wheel drive runs for many hours at steady load, so the high efficiency of gears saves fuel. The loader needs large forces at the end of moving arms and simple control from one lever, which hydraulics do well.
+??? question "Practice 4: Justify the design"
+    The main drive from the engine to the rear wheels of most tractors uses gears. The loader on the same tractor uses hydraulic power. Justify each choice.
 
-    Some machines do drive their wheels with hydraulics, for example skid steer loaders and many combines. There the easy speed control is worth the extra losses.
+    The wheel drive runs for long periods at steady load, so the high efficiency of gears reduces fuel consumption. The loader requires large forces at the end of moving arms and simple control from one lever, and it works for short periods. Power density, flexible routing and simple control are more important there than efficiency.
 
-??? question "Practice 4: Where did the power go?"
-    The oil in a hydraulic system gets warm during work. Where does this heat come from?
+    Some machines do drive their wheels hydraulically, for example skid steer loaders, zero-turn mowers and many combines. In these machines, continuous control of speed and direction justifies the additional losses.
 
-    From power lost to friction in the pump, lines, valves and actuators. This lost power does not reach the load.
+??? question "Practice 5: One statement, two errors"
+    A classmate writes: "The pump creates the pressure, and the pressure lifts the load." Identify what is imprecise in each half of the sentence.
+
+    The pump delivers a flow of oil. The pressure rises only as far as the load requires, so the load determines the pressure (Chapter 2 develops this point). Pressure alone lifts nothing: the pressure acts on the area of the piston and produces a force, and the flow of oil into the cylinder produces the motion.
 
 ## Challenge problem
 
-Choose one machine that you know, for example a front-end loader, a round baler or a dump trailer. Name one hydraulic motion on it. Then describe the path of power for that motion, from the engine to the load, and name each part on the way. Give one reason why the builder used hydraulics for this motion and one cost of that choice.
+Select one machine from Table 1.1-2 at the medium or complex level. For one of its hydraulic functions, (a) trace the path of power from the prime mover to the load and state the energy conversion at each component, (b) name the two quantities whose product is the power at the pump shaft, in the lines and at the actuator, and (c) give one reason for the use of hydraulic power for this function and one disadvantage of that choice.
 
 ??? question "What a good answer includes"
-    - A clear motion, for example "the loader arms rise".
-    - The path in order: engine, pump, lines, control valve, actuator (cylinder or motor), load.
-    - A reason that fits the machine: a large force in a small space, power around a pivot or a corner, easy control, or overload protection.
-    - A cost: power lost as heat, the need for clean oil, leaks, or the hazards of oil under pressure.
-
+    - A specific function, for example "the lift arms of a skid steer loader rise".
+    - The path in order: prime mover, pump, lines, directional control valve, actuator, load, with the conversion at the prime mover, at the pump and at the actuator.
+    - The power variables: torque and rotational speed at the pump shaft, pressure and flow rate in the lines, and force and linear velocity (cylinder) or torque and rotational speed (motor) at the actuator.
+    - A reason that fits the machine: power density, routing through a pivot, simple control or overload protection.
+    - A disadvantage: losses that appear as heat, sensitivity to contamination, leakage, or the hazards of oil under pressure.
