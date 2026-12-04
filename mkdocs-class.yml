@@ -10,6 +10,7 @@ nav:
       - ch01-hydraulic-power-and-safety/index.md
       - "1.1 What Hydraulic Power Does on a Farm Machine": ch01-hydraulic-power-and-safety/01-what-hydraulic-power-does.md
       - "1.2 Working Safely Around Hydraulics": ch01-hydraulic-power-and-safety/02-working-safely.md
+      - "Review, problems and assignment": ch01-hydraulic-power-and-safety/review.md
       - "In the lab: introduction": ch01-hydraulic-power-and-safety/lab-introduction.md
   - "2. The Bottle Jack: Force from Pressure":
       - ch02-bottle-jack/index.md
