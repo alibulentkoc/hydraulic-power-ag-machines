@@ -21,11 +21,11 @@
 </style>
 <style>
 @media (min-width: 900px) {
-  .stage { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: start; }
+  .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: start; }
   .stage .panel { grid-column: 1 / -1; }
 }
 @media (min-width: 1300px) {
-  .stage { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 270px; }
+  .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) 270px; }
   .stage .panel { grid-column: auto; }
 }
 .stage h2 { font-size: 18px; margin: 0 0 6px; }
@@ -92,11 +92,11 @@
   <section>
     <h2>The same jack as a circuit (ISO 1219 symbols)</h2>
     <div class="drawing">
-    <svg id="ckt" viewBox="0 0 600 470" role="img" aria-label="Circuit of the bottle jack with ISO symbols. A handle moves the pump plunger. A suction check valve connects the reservoir to the pump plunger. A delivery check valve connects the pump plunger to the ram. A release valve and an overload relief valve each connect the line under the ram to the reservoir. The symbols move with the section view of the jack.">
+    <svg id="ckt" viewBox="0 0 800 430" role="img" aria-label="Circuit of the bottle jack with ISO symbols. A handle moves the pump plunger. A suction check valve connects the reservoir to the pump plunger. A delivery check valve connects the pump plunger to the ram. A release valve and an overload relief valve each connect the line under the ram to the reservoir. The symbols move with the section view of the jack.">
       <g id="cs"></g>
     </svg>
     </div>
-    <p class="cap">The circuit moves with the section view. A green ball is an open check valve. The three reservoir symbols are the same reservoir.</p>
+    <p class="cap">This is the circuit of Figure 2.2-1. It moves with the section view. The color behind a line shows its pressure, and white dashes show flow. A green ball is an open check valve. The three reservoir symbols are the same reservoir.</p>
   </section>
   <section class="panel">
     <table>
@@ -216,57 +216,59 @@
     $("sys").innerHTML = g;
   }
 
-  // ---------- circuit with ISO 1219-1 symbols, in step with the section view ----------
-  function tank(x, y) { return '<path d="M' + (x - 14) + ',' + y + ' v10 h28 v-10" stroke="#24292f" stroke-width="2" fill="none"/>'; }
-  // check valve: the point of the V is at the inlet. dir "up": inlet below. dir "right": inlet at the left.
-  function check(x, y, open, d) {
-    var K = ' stroke="#24292f" stroke-width="2.5" fill="none"', col = open ? "#1a7f37" : "#ffffff", k = open ? 7 : 0;
-    if (d === "up") return '<path d="M' + (x - 14) + ',' + (y - 34) + ' L' + x + ',' + y + ' L' + (x + 14) + ',' + (y - 34) + '"' + K + '/><circle cx="' + x + '" cy="' + (y - 21 - k) + '" r="8" fill="' + col + '" stroke="#24292f" stroke-width="2"/>';
-    return '<path d="M' + (x + 34) + ',' + (y - 14) + ' L' + x + ',' + y + ' L' + (x + 34) + ',' + (y + 14) + '"' + K + '/><circle cx="' + (x + 21 + k) + '" cy="' + y + '" r="8" fill="' + col + '" stroke="#24292f" stroke-width="2"/>';
+  // ---------- circuit with ISO 1219-1 symbols: the drawing of Figure 2.2-1 of the lesson, in step with the section view ----------
+  // Thin black lines and symbols, as in the figure. A colored band behind a line shows its pressure, and white dashes show flow.
+  function band(pts, color, flow) {
+    var d = "M" + pts.map(function (q) { return q[0] + "," + q[1]; }).join(" L"), o = '<path d="' + d + '" stroke="' + color + '" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/>';
+    if (flow) o += '<path d="' + d + '" stroke="#ffffff" stroke-width="5" fill="none" stroke-dasharray="7 7" stroke-dashoffset="' + (-phase).toFixed(1) + '"/>';
+    return o;
   }
   function drawCkt(c, m) {
-    var FS = H.fit("ckt", 600, 470, 15, 18), g = "", K = ' stroke="#24292f" stroke-width="2" fill="none"';
+    var FS = H.fit("ckt", 800, 430, 15, 21), g = '<g transform="translate(36,34)">', K = ' stroke="#24292f" stroke-width="2" fill="none" stroke-linejoin="round"';
     var loaded = c.F > 0 && (h > 0 || m === "deliver" || m === "over");
     var ramCol = m === "deliver" || m === "over" || m === "top" || m === "lowering" || (m === "round" && h > 0) ? (c.F > 0 ? HI : LO) : loaded ? TR : LO;
     var pumpCol = dir < 0 && m !== "round" && c.F > 0 ? HI : LO;
     var fS = m === "suction" ? 1 : 0, fD = m === "deliver" || m === "round" || m === "over" ? 1 : 0, fR = m === "lowering" || m === "round" ? 1 : 0, fO = m === "over" ? 1 : 0;
-    var yP = 162 - 34 * u, yPin = yP - 58, yR = 166 - 44 * h;
-    // lines
-    g += H.pipe([[150, 372], [150, 312]], LO, fS, phase, 6);
-    g += fD ? H.pipe([[150, 176], [150, 226], [232, 226]], pumpCol, 1, phase, 6) + H.pipe([[150, 278], [150, 226]], pumpCol, 0, phase, 6)
-            : H.pipe([[150, 278], [150, 226], [150, 176]], pumpCol, fS, phase, 6) + H.pipe([[150, 226], [232, 226]], pumpCol, 0, phase, 6);
-    g += H.pipe([[266, 226], [350, 226], [350, 176]], ramCol, fD && !fR && !fO ? 1 : 0, phase, 6);
-    g += H.pipe([[410, 226], [520, 226], [520, 280]], ramCol, fO, phase, 6) + H.pipe([[520, 320], [520, 372]], LO, fO, phase, 6);
-    g += fR && m === "lowering" ? H.pipe([[350, 176], [350, 226], [410, 226], [410, 264]], ramCol, 1, phase, 6) : H.pipe([[350, 226], [410, 226], [410, 264]], ramCol, fR, phase, 6);
-    g += H.pipe([[410, 300], [410, 372]], LO, fR, phase, 6);
-    g += '<circle cx="150" cy="226" r="4.5" fill="#24292f"/><circle cx="350" cy="226" r="4.5" fill="#24292f"/><circle cx="410" cy="226" r="4.5" fill="#24292f"/>';
-    g += tank(150, 372) + tank(410, 372) + tank(520, 372);
-    g += check(150, 312, m === "suction", "up") + check(232, 226, fD === 1, "right");
-    // pump plunger (small single-acting cylinder) and handle; the grip is at the left
-    g += '<rect x="132" y="' + (yP).toFixed(1) + '" width="36" height="' + (176 - yP).toFixed(1) + '" fill="' + pumpCol + '"/>';
-    g += '<rect x="132" y="106" width="36" height="70" fill="none" stroke="#24292f" stroke-width="2.5"/>';
-    g += '<path d="M132,' + yP.toFixed(1) + ' H168" stroke="#24292f" stroke-width="5"/><path d="M150,' + yP.toFixed(1) + ' V' + yPin.toFixed(1) + '" stroke="#24292f" stroke-width="4"/>';
-    var px = 206, py = 86, k2 = (yPin - py) / (150 - px), xg = 34, yg = py + k2 * (xg - px);
-    g += '<path d="M' + px + ',' + py + ' V106 M' + (px - 12) + ',106 H' + (px + 12) + '"' + K + '/>';
-    g += '<line x1="' + px + '" y1="' + py + '" x2="' + xg + '" y2="' + yg.toFixed(1) + '" stroke="#24292f" stroke-width="5" stroke-linecap="round"/>';
-    g += '<line x1="' + (xg + 44) + '" y1="' + (py + k2 * (xg + 44 - px)).toFixed(1) + '" x2="' + xg + '" y2="' + yg.toFixed(1) + '" stroke="#24292f" stroke-width="10" stroke-linecap="round"/>';
-    g += '<circle cx="' + px + '" cy="' + py + '" r="5" fill="#24292f"/><circle cx="150" cy="' + yPin.toFixed(1) + '" r="4.5" fill="#ffffff" stroke="#24292f" stroke-width="2"/>';
-    // ram (large single-acting cylinder) and load
-    g += '<rect x="310" y="' + yR.toFixed(1) + '" width="80" height="' + (176 - yR).toFixed(1) + '" fill="' + ramCol + '"/>';
-    g += '<rect x="310" y="96" width="80" height="80" fill="none" stroke="#24292f" stroke-width="2.5"/>';
-    g += '<path d="M310,' + yR.toFixed(1) + ' H390" stroke="#24292f" stroke-width="6"/><path d="M350,' + yR.toFixed(1) + ' V' + (yR - 62).toFixed(1) + '" stroke="#24292f" stroke-width="9"/>';
-    g += '<rect x="314" y="' + (yR - 88).toFixed(1) + '" width="72" height="26" fill="#e8d9a8" stroke="#7a5c00" stroke-width="1.5"/>' + T(350, (yR - 70).toFixed(1), "Load", "middle", ' style="font-size:' + Math.min(FS, 15) + 'px"');
-    // release valve: manual shut-off valve. Closed = filled. Open = white.
-    g += '<path d="M398,264 h24 l-24,36 h24 z" fill="' + (relOpen ? "#ffffff" : "#57606a") + '" stroke="#24292f" stroke-width="2" stroke-linejoin="round"/><path d="M410,282 H436 M436,272 V292"' + K + '/>';
-    // overload relief valve
-    g += H.relief(520, 300, fO === 1);
-    // labels
-    g += T(30, 62, "Handle") + T(124, 170, "Pump", "end") + T(124, 170 + 1.15 * FS, "plunger", "end") + T(398, 132, "Ram");
-    g += T(170, 296, "Suction") + T(170, 296 + 1.15 * FS, "check valve");
-    g += T(246, 184, "Delivery", "middle") + T(246, 184 + 1.15 * FS, "check valve", "middle");
-    g += T(390, 318, "Release", "end") + T(390, 318 + 1.15 * FS, "valve: " + (relOpen ? "OPEN" : "closed"), "end", relOpen ? ' font-weight="700" fill="#b42318"' : "");
-    g += T(150, 406, "Reservoir", "middle") + T(592, 406, "Overload relief valve:", "end", fO ? ' font-weight="700" fill="#b42318"' : "") + T(592, 406 + 1.15 * FS, fO ? "OPEN" : "closed", "end", fO ? ' font-weight="700" fill="#b42318"' : "");
-    g += T(8, 24, "Pressure under the ram: " + U.fp(loaded ? (m === "over" ? U.pOver : c.p) : 0), "start", ' font-weight="700"');
+    var yP = 132 - 28 * u, yPin = yP - 61, yR = 132 - 40 * h;
+    // colored bands (pressure) and dashes (flow), behind the symbols
+    g += band([[130, 330], [130, 280]], LO, fS);
+    g += fD ? band([[130, 236], [130, 190]], pumpCol, 0) + band([[130, 150], [130, 190], [250, 190]], pumpCol, 1)
+            : band([[130, 190], [250, 190]], pumpCol, 0) + band([[130, 236], [130, 190], [130, 150]], pumpCol, fS);
+    g += band([[294, 190], [390, 190], [390, 150]], ramCol, fD && !fR && !fO ? 1 : 0);
+    g += m === "lowering" ? band([[390, 150], [390, 190], [470, 190], [470, 232]], ramCol, 1) : band([[390, 190], [470, 190], [470, 232]], ramCol, fR);
+    g += band([[470, 190], [560, 190], [560, 230]], ramCol, fO);
+    g += band([[470, 268], [470, 330]], LO, fR) + band([[560, 270], [560, 330]], LO, fO);
+    g += '<rect x="113" y="' + yP.toFixed(1) + '" width="34" height="' + (149 - yP).toFixed(1) + '" fill="' + pumpCol + '"/><rect x="351" y="' + yR.toFixed(1) + '" width="78" height="' + (149 - yR).toFixed(1) + '" fill="' + ramCol + '"/>';
+    // lines, as in the figure
+    g += '<path d="M130,330 V280 M130,236 V190 H250 M294,190 H560 M130,190 V150 M390,190 V150 M470,190 V232 M470,268 V330 M560,190 V230 M560,270 V330"' + K + '/>';
+    g += '<path d="M112,322 v14 h36 v-14 M452,322 v14 h36 v-14 M542,322 v14 h36 v-14"' + K + '/>';
+    // suction check valve (free flow upward) and delivery check valve (free flow to the right): the point of the V is at the inlet
+    var ks = m === "suction" ? 7 : 0, kd = fD ? 7 : 0;
+    g += '<path d="M116,246 L130,280 L144,246"' + K + '/><circle cx="130" cy="' + (258 - ks) + '" r="8" fill="' + (ks ? "#1a7f37" : "#ffffff") + '" stroke="#24292f" stroke-width="2"/>';
+    g += '<path d="M284,176 L250,190 L284,204"' + K + '/><circle cx="' + (272 + kd) + '" cy="190" r="8" fill="' + (kd ? "#1a7f37" : "#ffffff") + '" stroke="#24292f" stroke-width="2"/>';
+    // pump plunger: small single-acting cylinder with the hand lever. The grip is at the left.
+    g += '<rect x="112" y="80" width="36" height="70"' + K + '/><path d="M112,' + yP.toFixed(1) + ' H148 M130,' + yP.toFixed(1) + ' V' + yPin.toFixed(1) + '"' + K + '/>';
+    var yG = 62 + (yPin - 62) * (30 - 196) / (130 - 196), yG2 = 62 + (yPin - 62) * (74 - 196) / (130 - 196);
+    g += '<path d="M196,62 L30,' + yG.toFixed(1) + '" stroke="#24292f" stroke-width="3"/><path d="M74,' + yG2.toFixed(1) + ' L30,' + yG.toFixed(1) + '" stroke="#24292f" stroke-width="8" stroke-linecap="round"/>';
+    g += '<circle cx="196" cy="62" r="5" fill="#24292f"/><circle cx="130" cy="' + yPin.toFixed(1) + '" r="4" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M196,62 V80 M184,80 H208"' + K + '/>';
+    // ram: large single-acting cylinder with the load
+    g += '<rect x="350" y="70" width="80" height="80"' + K + '/><path d="M350,' + yR.toFixed(1) + ' H430" stroke="#24292f" stroke-width="5"/><path d="M390,' + yR.toFixed(1) + ' V' + (yR - 60).toFixed(1) + '" stroke="#24292f" stroke-width="8"/>';
+    g += '<rect x="352" y="' + (yR - 90).toFixed(1) + '" width="76" height="30" fill="#e7d7a8" stroke="#24292f" stroke-width="2"/>' + T(390, (yR - 70).toFixed(1), "Load", "middle", ' style="font-size:' + Math.min(FS, 14) + 'px"');
+    // release valve: manual shut-off valve. Filled = closed.
+    g += '<path d="M458,232 h24 l-24,36 h24 z" fill="' + (relOpen ? "#ffffff" : "#57606a") + '" stroke="#24292f" stroke-width="2" stroke-linejoin="round"/><path d="M470,250 H500 M500,240 V260"' + K + '/>';
+    // overload relief valve: the arrow moves in line with the ports when the valve opens
+    var ax = fO ? 560 : 550;
+    g += '<rect x="540" y="230" width="40" height="40" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M' + ax + ',236 V258"' + K + '/><path d="M' + ax + ',264 l-5,-10 h10 z" fill="#24292f"/>';
+    g += '<path d="M580,250 l4,-8 l7,16 l7,-16 l7,16 l4,-8"' + K + '/><path d="M560,206 H522 V250 H540" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>';
+    g += '<circle cx="130" cy="190" r="4" fill="#24292f"/><circle cx="390" cy="190" r="4" fill="#24292f"/><circle cx="470" cy="190" r="4" fill="#24292f"/><circle cx="560" cy="206" r="3.5" fill="#24292f"/>';
+    // names, as in the figure
+    g += T(214, 58, "Handle") + T(102, 104, "Pump plunger", "end") + T(102, 104 + 1.2 * FS, "(small piston)", "end", ' fill="#57606a"');
+    g += T(440, 104, "Ram") + T(440, 104 + 1.2 * FS, "(large piston)", "start", ' fill="#57606a"');
+    g += T(152, 258, "Suction") + T(152, 258 + 1.2 * FS, "check valve") + T(272, 224, "Delivery check valve", "middle");
+    g += T(450, 290, "Release", "end") + T(450, 290 + 1.2 * FS, "valve: " + (relOpen ? "OPEN" : "closed"), "end", relOpen ? ' font-weight="700" fill="#b42318"' : "");
+    g += T(600, 290, "Overload") + T(600, 290 + 1.2 * FS, "relief valve:") + T(600, 290 + 2.4 * FS, fO ? "OPEN" : "closed", "start", fO ? ' font-weight="700" fill="#b42318"' : "");
+    g += T(130, 358, "Reservoir", "middle");
+    g += '</g>' + T(8, 22, "Pressure under the ram: " + U.fp(loaded ? (m === "over" ? U.pOver : c.p) : 0), "start", ' font-weight="700"');
     $("cs").innerHTML = g;
   }
 
