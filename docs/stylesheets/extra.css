@@ -9,14 +9,15 @@
 @font-face { font-family: "Bitter"; font-weight: 700; font-style: normal; font-display: swap; src: url("../vendor/fonts/bitter-latin-700-normal.woff2") format("woff2"); }
 
 :root {
+  /* Colors of the cover: deep oil blue, oil amber, pressure red, return blue, steel gray. */
   --md-text-font: "Atkinson Hyperlegible";
-  --md-primary-fg-color: #1f4e79;
-  --md-primary-fg-color--light: #2f6aa0;
-  --md-primary-fg-color--dark: #163a5a;
-  --md-accent-fg-color: #1f4e79;
+  --md-primary-fg-color: #0F2A3D;
+  --md-primary-fg-color--light: #1E4A66;
+  --md-primary-fg-color--dark: #0A1E2C;
+  --md-accent-fg-color: #B5560B;
   --md-typeset-color: #24292f;
   --md-default-fg-color: #24292f;
-  --md-typeset-a-color: #1f4e79;
+  --md-typeset-a-color: #17567F;
 }
 
 /* Body text at 18 px on every screen size. */
@@ -46,7 +47,7 @@ body, input, .md-typeset {
   font-weight: 700;
   letter-spacing: 0;
 }
-.md-typeset h1, .md-typeset h2 { color: #1f4e79; }
+.md-typeset h1, .md-typeset h2 { color: #0F2A3D; }
 .md-typeset h3 { color: #24292f; font-weight: 600; }
 .md-typeset h1 { margin: 0 0 0.5em; }
 .md-typeset h2 { margin: 1.1em 0 0.4em; }
@@ -98,7 +99,7 @@ body, input, .md-typeset {
 .md-typeset .kq > p:first-child { margin-top: 0.2em; }
 .md-typeset .kq-opts { display: flex; flex-direction: column; gap: 0.35em; margin: 0.4em 0; }
 .md-typeset .kq-opt { text-align: left; font: inherit; padding: 0.45em 0.8em; border: 1px solid #8b949e; border-radius: 4px; background: #ffffff; color: inherit; cursor: pointer; }
-.md-typeset .kq-opt:hover:not(:disabled) { border-color: #1f4e79; }
+.md-typeset .kq-opt:hover:not(:disabled) { border-color: #163F5C; }
 .md-typeset .kq-opt:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
 .md-typeset .kq-opt.right { background: #e7f6ee; border-color: #1a7f37; color: #14532d; font-weight: 700; }
 .md-typeset .kq-opt.wrong { background: #fdf0ef; border-color: #b42318; color: #7a1c13; text-decoration: line-through; }
@@ -106,10 +107,23 @@ body, input, .md-typeset {
 .md-typeset .kq-fb { margin: 0.2em 0; font-weight: 700; min-height: 1.2em; }
 .js .md-typeset .kq .why { display: none; }
 .js .md-typeset .kq.done .why { display: block; margin: 0.2em 0 0; }
-.md-typeset .kq-score { display: flex; gap: 1em; align-items: center; justify-content: space-between; flex-wrap: wrap; background: #1f4e79; color: #ffffff; border-radius: 4px; padding: 0.5em 0.9em; margin: 0.8em 0 1.2em; }
+.md-typeset .kq-score { display: flex; gap: 1em; align-items: center; justify-content: space-between; flex-wrap: wrap; background: #163F5C; color: #ffffff; border-radius: 4px; padding: 0.5em 0.9em; margin: 0.8em 0 1.2em; }
 .md-typeset .kq-score button { font: inherit; font-weight: 700; padding: 0.25em 0.9em; border: 1px solid #ffffff; border-radius: 4px; background: transparent; color: #ffffff; cursor: pointer; }
 @media print { .md-typeset .kq-score { display: none; } }
 
 /* Author line under the title of each page. The same name is in the footer of each page. */
 .md-typeset h1::after { content: "Dr. Ali Bulent Koc"; display: block; margin-top: 0.35em; font-family: var(--md-text-font-family, sans-serif); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.02em; color: var(--md-default-fg-color--light); }
 .md-copyright { font-size: 0.72rem; color: #ffffff; }
+
+/* Cover colors on the frame of the site. */
+.md-header { border-bottom: 3px solid #F2A93B; }
+.md-header__button.md-logo img { height: 1.5rem; width: 1.5rem; }
+.md-footer-meta { background: #0A1E2C; }
+/* Home page: the cover beside the introduction. */
+.md-typeset .home-top { display: grid; grid-template-columns: minmax(200px, 320px) 1fr; gap: 2rem; align-items: start; margin-bottom: 1rem; }
+.md-typeset .home-top img { width: 100%; height: auto; display: block; box-shadow: 0 6px 20px rgba(15, 42, 61, 0.35); }
+.md-typeset .home-top p { max-width: 60ch; }
+.md-typeset .start-button { display: inline-block; margin-top: 0.4rem; padding: 0.55em 1.1em; background: #0F2A3D; color: #ffffff; font-weight: 700; border-radius: 4px; border-bottom: 3px solid #F2A93B; }
+.md-typeset .start-button:hover { background: #1E4A66; color: #ffffff; }
+@media (max-width: 700px) { .md-typeset .home-top { grid-template-columns: 1fr; } .md-typeset .home-top img { max-width: 280px; } }
+.md-footer { background: #0F2A3D; }

@@ -103,12 +103,12 @@
     [32, 46, 68].forEach(function (vg) {
       var d = "", on = vg === st.vg;
       for (var c = TMIN; c <= TMAX; c += 2) { var v = nu(vg, c); if (v > NMAX) continue; d += (d ? " L" : "M") + px(c).toFixed(1) + "," + py(v).toFixed(1); }
-      g += '<path d="' + d + '" fill="none" stroke="' + (on ? "#1f4e79" : "#8b949e") + '" stroke-width="' + (on ? 4 : 2) + '"' + (on ? "" : ' stroke-dasharray="6 4"') + '/>';
+      g += '<path d="' + d + '" fill="none" stroke="' + (on ? "#163F5C" : "#8b949e") + '" stroke-width="' + (on ? 4 : 2) + '"' + (on ? "" : ' stroke-dasharray="6 4"') + '/>';
     });
     // names of the curves, at the right of the chart with short leader lines
     [68, 46, 32].forEach(function (vg, k) {
       var on = vg === st.vg, yc = py(nu(vg, TMAX)), yl = py(nu(46, TMAX)) + (k - 1) * (FS + 3) + 5;
-      g += '<line x1="' + X1 + '" y1="' + yc.toFixed(1) + '" x2="' + (X1 + 10) + '" y2="' + (yl - 5).toFixed(1) + '" stroke="#57606a"/>' + T(X1 + 13, yl.toFixed(1), "VG " + vg, "start", ' font-weight="700" fill="' + (on ? "#1f4e79" : "#57606a") + '"');
+      g += '<line x1="' + X1 + '" y1="' + yc.toFixed(1) + '" x2="' + (X1 + 10) + '" y2="' + (yl - 5).toFixed(1) + '" stroke="#57606a"/>' + T(X1 + 13, yl.toFixed(1), "VG " + vg, "start", ' font-weight="700" fill="' + (on ? "#163F5C" : "#57606a") + '"');
     });
     // selected point with guide lines
     var x = px(tc), y = py(n), col = z === 1 ? "#1a7f37" : z === 2 ? "#9a6700" : "#b42318";

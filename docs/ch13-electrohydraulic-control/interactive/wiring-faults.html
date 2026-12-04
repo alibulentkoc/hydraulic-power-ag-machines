@@ -84,7 +84,7 @@
   }
   function meter(x, y, name, val, FS, below) {
     var yy = below ? y + 16 : y - 46;
-    return '<circle cx="' + x + '" cy="' + y + '" r="5" fill="#1f4e79"/><line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + (below ? yy : yy + 30) + '" stroke="#1f4e79" stroke-width="1.5"/><rect x="' + (x - 44) + '" y="' + yy + '" width="88" height="30" rx="4" fill="#eef4fa" stroke="#1f4e79" stroke-width="1.5"/>' + T(x, yy + 21, name + ": " + val.toFixed(1) + " V", "middle", ' font-weight="700"');
+    return '<circle cx="' + x + '" cy="' + y + '" r="5" fill="#163F5C"/><line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + (below ? yy : yy + 30) + '" stroke="#163F5C" stroke-width="1.5"/><rect x="' + (x - 44) + '" y="' + yy + '" width="88" height="30" rx="4" fill="#eef4fa" stroke="#163F5C" stroke-width="1.5"/>' + T(x, yy + 21, name + ": " + val.toFixed(1) + " V", "middle", ' font-weight="700"');
   }
   function draw(c) {
     var FS = H.fit("pic", 840, 420, 15, 17), g = "", on = c.I > 0, RED = "#b42318", BLK = "#24292f", hid = !!st.hidden;

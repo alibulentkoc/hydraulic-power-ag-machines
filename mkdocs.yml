@@ -9,6 +9,8 @@ extra:
   generator: false
 theme:
   name: material
+  logo: assets/logo.svg
+  favicon: assets/favicon.svg
   font: false   # fonts are bundled in docs/vendor/fonts (see extra.css)
   palette:
     - scheme: default

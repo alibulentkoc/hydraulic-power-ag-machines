@@ -120,7 +120,7 @@
     if (bad) g += T(x0, 28 + 1.35 * FS, "THE ROD BUCKLES", "start", ' font-weight="700" fill="#b42318"');
     // bars
     var bx = 290, bw = 420, top = Math.max(c.crit, c.load) * 1.08;
-    var bars = [["Buckling load", c.crit, "#57606a"], ["Allowable load (buckling load / " + SF + ")", c.allow, "#1a7f37"], ["Load on the rod", c.load, c.state === 0 ? "#1f4e79" : c.state === 1 ? "#d97706" : "#b42318"]];
+    var bars = [["Buckling load", c.crit, "#57606a"], ["Allowable load (buckling load / " + SF + ")", c.allow, "#1a7f37"], ["Load on the rod", c.load, c.state === 0 ? "#163F5C" : c.state === 1 ? "#d97706" : "#b42318"]];
     g += T(40, 256, "Compare the loads", "start", ' font-weight="700"');
     bars.forEach(function (b, i) {
       var y = 272 + 38 * i;

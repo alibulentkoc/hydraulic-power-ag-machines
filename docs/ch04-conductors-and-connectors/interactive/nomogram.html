@@ -113,7 +113,7 @@
     g += '<line x1="' + XV + '" y1="' + YTOP + '" x2="' + XV + '" y2="' + yvb.toFixed(1) + '" stroke="#24292f" stroke-width="1"/>';
     U.qT.forEach(function (q) { var y = yQ(q).toFixed(1); g += '<line x1="' + (XQ - 8) + '" y1="' + y + '" x2="' + XQ + '" y2="' + y + '"' + S2 + '/>' + T(XQ - 13, +y + 5, String(q), "end"); });
     U.sizes.forEach(function (s, i) { var y = yD(s[0]).toFixed(1), on = (st.mode === "speed" && i === st.size) || (st.mode === "size" && i === c.best);
-      g += '<line x1="' + (XD - 8) + '" y1="' + y + '" x2="' + (XD + 8) + '" y2="' + y + '"' + S2 + '/>' + T(i % 2 ? XD - 15 : XD + 15, +y + 5, s[1], i % 2 ? "end" : "start", on ? ' font-weight="700" fill="#1f4e79"' : ""); });
+      g += '<line x1="' + (XD - 8) + '" y1="' + y + '" x2="' + (XD + 8) + '" y2="' + y + '"' + S2 + '/>' + T(i % 2 ? XD - 15 : XD + 15, +y + 5, s[1], i % 2 ? "end" : "start", on ? ' font-weight="700" fill="#163F5C"' : ""); });
     var limName = {}; limName[U.lim.i] = "suction line"; limName[U.lim.r] = "return line"; limName[U.lim.p] = "pressure line";
     U.vT.forEach(function (v) { var y = yV(v).toFixed(1); g += '<line x1="' + (XV + 7) + '" y1="' + y + '" x2="' + (XV + 14) + '" y2="' + y + '"' + S2 + '/>' + T(XV + 19, +y + 5, String(v) + (limName[v] ? "  " + limName[v] : ""), "start", limName[v] ? ' font-weight="700"' : ""); });
     g += T(XQ, 30, "Flow", "middle", ' font-weight="700"') + T(XQ, 30 + 1.15 * FS, "(" + U.qU + ")", "middle");
@@ -124,9 +124,9 @@
     var y3true = yV(c.v), xe = XV, ye = y3true;
     if (off) { ye = c.v > U.vMax ? yvb + 16 : YTOP - 16; xe = XQ + (XV - XQ) * (ye - y1) / (y3true - y1); }
     g += '<line x1="' + XQ + '" y1="' + y1.toFixed(1) + '" x2="' + xe.toFixed(1) + '" y2="' + ye.toFixed(1) + '" stroke="#b42318" stroke-width="2.5"' + (off ? ' stroke-dasharray="7 5"' : "") + '/>';
-    g += '<circle class="handle" data-h="Q" cx="' + XQ + '" cy="' + y1.toFixed(1) + '" r="10" fill="#1f4e79" stroke="#ffffff" stroke-width="2.5"/>';
-    g += '<circle ' + (st.mode === "speed" ? 'class="handle" data-h="D" ' : "") + 'cx="' + XD + '" cy="' + y2.toFixed(1) + '" r="' + (st.mode === "speed" ? 10 : 7) + '" fill="' + (st.mode === "speed" ? "#1f4e79" : "#ffffff") + '" stroke="' + (st.mode === "speed" ? "#ffffff" : "#b42318") + '" stroke-width="2.5"/>';
-    if (st.mode === "size") g += '<circle cx="' + XV + '" cy="' + y3.toFixed(1) + '" r="8" fill="#1f4e79" stroke="#ffffff" stroke-width="2.5"/>';
+    g += '<circle class="handle" data-h="Q" cx="' + XQ + '" cy="' + y1.toFixed(1) + '" r="10" fill="#163F5C" stroke="#ffffff" stroke-width="2.5"/>';
+    g += '<circle ' + (st.mode === "speed" ? 'class="handle" data-h="D" ' : "") + 'cx="' + XD + '" cy="' + y2.toFixed(1) + '" r="' + (st.mode === "speed" ? 10 : 7) + '" fill="' + (st.mode === "speed" ? "#163F5C" : "#ffffff") + '" stroke="' + (st.mode === "speed" ? "#ffffff" : "#b42318") + '" stroke-width="2.5"/>';
+    if (st.mode === "size") g += '<circle cx="' + XV + '" cy="' + y3.toFixed(1) + '" r="8" fill="#163F5C" stroke="#ffffff" stroke-width="2.5"/>';
     else if (!off) g += '<circle cx="' + XV + '" cy="' + y3.toFixed(1) + '" r="7" fill="#ffffff" stroke="#b42318" stroke-width="2.5"/>';
     g += T(14, 462, st.mode === "speed" ? "Blue handles: the values you set. White circle: the answer." : "Blue: the pump flow (drag it) and the speed for this type of line. White circle: the smallest diameter. Choose the next size above it.", "start", ' fill="#57606a" style="font-size:' + Math.min(FS, 14) + 'px"');
     $("sys").innerHTML = g;

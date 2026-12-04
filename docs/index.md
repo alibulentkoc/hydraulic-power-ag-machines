@@ -1,8 +1,22 @@
 # Hydraulic Power
 
+<div class="home-top" markdown>
+
+![Cover of the book Hydraulic Power: An Interactive Approach, by Dr. Ali Bulent Koc. It shows a hydraulic cylinder in cross section above a circuit with a directional control valve, a relief valve, a pump, a motor and a reservoir.](assets/cover.png)
+
+<div markdown>
+
 **An Interactive Approach**
 
-This book teaches hydraulic power through the machines that use it on the farm. You do not need a hydraulic trainer or simulation software. Every chapter runs in a web browser.
+This book teaches hydraulic power through the machines that use it, on the farm and beyond. You do not need a hydraulic trainer or simulation software. Every chapter runs in a web browser.
+
+You see each idea on a machine first. Then you operate it, read its circuit, and calculate it.
+
+[Start with Chapter 1](ch01-introduction-and-safety/index.md){ .start-button }
+
+</div>
+
+</div>
 
 ## How each chapter works
 

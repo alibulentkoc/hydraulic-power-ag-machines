@@ -264,3 +264,10 @@ These four points come before the other rules in this file.
 2. **Show me, then I follow.** Students of agricultural mechanization learn from a real example that they can see and operate. Each topic needs a real machine application with its look, an interactive simulation, and the circuit animation beside it, as in the pressure valves site. Do not ask the student to imagine.
 3. **ISO symbols and circuit reading are a main goal.** Every component is introduced with its ISO symbol. Every machine example shows its circuit with ISO symbols. Students must be able to read a hydraulic circuit by the end.
 4. **Agricultural first, not agricultural only.** Use other hydraulic machines where they show a circuit well. The instructor's list: a shop press; a cylinder that clamps a part while a second cylinder lowers a grinder driven by a hydraulic motor; hydraulic reels and other motor drives; cylinders in series; a cylinder and a motor in series; construction equipment; the combine (header height control, thresher, fan and other drives); hydraulic seeders; a granular applicator with a conveyor belt on a truck bed and a spinner driven by hydraulic motors; sprayer boom fold, extend and wrap for the road; other precision agriculture uses.
+
+## Title, cover and colors (December 4, 2026)
+
+- Title: "Hydraulic Power: An Interactive Approach". Author line on every page: "Dr. Ali Bulent Koc".
+- Cover: option A, "Deep oil". The picture is `docs/assets/cover.png`. Its source is on the design canvas "cover and colors".
+- Colors of the site come from the cover: deep oil blue #0F2A3D (header, headings, buttons), oil amber #F2A93B (accents on dark), pressure red #E0533D, return blue #4A93D1, steel gray #DCE3E9. Links are #17567F. The blue in animations and figures is #163F5C.
+- The logo and the favicon are the pump symbol (`docs/assets/logo.svg`, `docs/assets/favicon.svg`).

@@ -112,7 +112,7 @@
     var x0 = 250, w = 440, g = T(x0 - 10, y + 16, label, "end");
     g += '<rect x="' + x0 + '" y="' + y + '" width="' + w + '" height="22" fill="#f6f8fa" stroke="#d0d7de"/>';
     if (limFrac) g += '<rect x="' + x0 + '" y="' + y + '" width="' + (w * limFrac).toFixed(1) + '" height="22" fill="#d5edd9"/><line x1="' + (x0 + w * limFrac).toFixed(1) + '" y1="' + (y - 5) + '" x2="' + (x0 + w * limFrac).toFixed(1) + '" y2="' + (y + 27) + '" stroke="#1a7f37" stroke-width="2.5"/>';
-    g += '<rect x="' + x0 + '" y="' + (y + 6) + '" width="' + (w * Math.min(1, frac)).toFixed(1) + '" height="10" fill="' + (bad ? "#b42318" : "#1f4e79") + '"/>';
+    g += '<rect x="' + x0 + '" y="' + (y + 6) + '" width="' + (w * Math.min(1, frac)).toFixed(1) + '" height="10" fill="' + (bad ? "#b42318" : "#163F5C") + '"/>';
     if (frac > 1) g += '<path d="M' + (x0 + w - 12) + ',' + (y + 3) + ' l10,8 l-10,8 z" fill="#ffffff"/>';
     g += T(x0 + w + 10, y + 16, value, "start", ' font-weight="700"' + (bad ? ' fill="#b42318"' : ""));
     if (limTxt) g += T((x0 + w * limFrac).toFixed(1), y + 27 + H.FS, limTxt, "middle", ' fill="#14602b"');
