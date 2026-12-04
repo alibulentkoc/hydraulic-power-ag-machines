@@ -271,3 +271,9 @@ These four points come before the other rules in this file.
 - Cover: option A, "Deep oil". The picture is `docs/assets/cover.png`. Its source is on the design canvas "cover and colors".
 - Colors of the site come from the cover: deep oil blue #0F2A3D (header, headings, buttons), oil amber #F2A93B (accents on dark), pressure red #E0533D, return blue #4A93D1, steel gray #DCE3E9. Links are #17567F. The blue in animations and figures is #163F5C.
 - The logo and the favicon are the pump symbol (`docs/assets/logo.svg`, `docs/assets/favicon.svg`).
+
+## Simple to medium to complex (instructor's approach, December 4, 2026)
+
+- Each lecture or topic adds to the one before it. Order the content and the machine examples from simple to medium to complex.
+- Simple: one cylinder and a small pump (bottle jack, shop press, log splitter, truck liftgate, dump bed). Medium: several actuators with one job each (front-end loader, tractor, forklift, zero-turn mower, spreader truck, baler, sprayer, planter). Complex: many cylinders and motors at the same time (skid steer, backhoe loader, excavator, bulldozer, crane, combine).
+- Table 1.1-1 is the reference list. When a lesson needs a machine example, take the simplest machine that shows the idea.

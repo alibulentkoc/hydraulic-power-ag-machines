@@ -55,27 +55,34 @@ Some power is lost on the way. Friction in the pump, the lines, the valves and t
 
 You do not need to remember the symbols now. Lesson 1.2 explains each one. From this lesson, keep one habit: when you see a machine, look for this path, and when you see a circuit diagram, look for the same path in it.
 
-## Hydraulics on the farm and in the shop
+## Where you find hydraulics: from simple to complex
 
-<p class="table-caption">Table 1.1-1. Examples of hydraulic jobs on agricultural machines and on other machines. Machines differ; these are common examples.</p>
+Hydraulic machines are not all alike. Some have one cylinder and a hand pump. Some have many cylinders and motors that work at the same time. Table 1.1-1 puts common machines in three levels. This book follows the same order: each lesson adds one new part or one new idea to what you know.
 
-| Machine | Job | Actuator |
-| --- | --- | --- |
-| Tractor | Raise and lower the three-point hitch | Cylinder |
-| Tractor | Steer the front wheels (power steering) | Cylinder |
-| Tractor | Supply oil to implements through the rear couplers | Depends on the implement |
-| Front-end loader | Lift the arms and tilt the bucket | Cylinders |
-| Planter | Fold the toolbar for transport; drive a vacuum fan | Cylinders; hydraulic motor |
-| Sprayer | Fold and raise the booms | Cylinders |
-| Round baler | Open the tailgate; tension the belts | Cylinders |
-| Combine | Raise the header; drive the reel | Cylinders; hydraulic motor |
-| Spreader truck | Move the conveyor belt; turn the spinner | Hydraulic motors |
-| Skid steer loader | Drive the wheels | Hydraulic motors |
-| Excavator | Move the boom, the arm and the bucket; drive the tracks | Cylinders; hydraulic motors |
-| Shop press | Press a bearing into or out of a part | Cylinder |
-| Log splitter | Push a log against a wedge | Cylinder |
+<p class="table-caption">Table 1.1-1. Hydraulic machines from simple to complex. Machines differ; these are common examples.</p>
 
-The table has two kinds of motion. Cylinders give straight-line motion: lift, fold, tilt, steer, press. Hydraulic motors give turning motion: fans, reels, belts, spinners and wheels.
+| Level | Machine | Hydraulic job | Actuators | Pump driven by |
+| --- | --- | --- | --- | --- |
+| Simple | Bottle jack | Lift a vehicle or a machine | One cylinder | Hand |
+| Simple | Shop press | Press a bearing into or out of a part | One cylinder | Hand, or a small electric motor |
+| Simple | Log splitter | Push a log against a wedge | One cylinder | Small engine |
+| Simple | Truck liftgate | Raise and lower the platform at the back of a truck | One or two cylinders | 12 V electric motor |
+| Simple | Dump trailer or dump truck | Raise the bed | One telescopic cylinder | Tractor, or truck engine |
+| Medium | Front-end loader | Lift the arms and tilt the bucket | Cylinders | Tractor engine |
+| Medium | Tractor | Raise the three-point hitch; steer; supply oil to implements | Cylinders | Tractor engine |
+| Medium | Forklift | Lift and tilt the mast; steer | Cylinders | Engine, or electric motor |
+| Medium | Zero-turn mower | Drive each rear wheel at its own speed, which also steers the mower | Two hydraulic motors | Engine |
+| Medium | Spreader truck | Move the conveyor belt; turn the spinner | Two hydraulic motors | Truck engine |
+| Medium | Round baler, sprayer, planter | Open the tailgate; fold the booms or the toolbar; drive a fan | Cylinders; hydraulic motor | Tractor engine |
+| Complex | Skid steer loader | Drive the wheels; lift and tilt; power attachments | Hydraulic motors; cylinders | Engine |
+| Complex | Backhoe loader | Loader, backhoe, swing and stabilizers | Many cylinders | Engine |
+| Complex | Excavator | Move the boom, the arm and the bucket; swing the cab; drive the tracks | Cylinders; hydraulic motors | Engine |
+| Complex | Bulldozer or truck crane | Raise and tilt the blade; extend and raise the boom | Cylinders; hydraulic motors | Engine |
+| Complex | Combine | Raise the header; drive the reel; steer; drive the wheels on many models | Cylinders; hydraulic motors | Engine |
+
+The simple machines have the same path of power as the complex ones. A bottle jack has a pump, a valve and a cylinder, as an excavator has. The difference is the number of parts and the number of motions at the same time.
+
+The table also has two kinds of motion. Cylinders give straight-line motion: lift, fold, tilt, steer, press. Hydraulic motors give turning motion: fans, reels, belts, spinners and wheels.
 
 ??? question "Check your understanding 1: Cylinder or motor?"
     A grain cart has an unloading auger that turns, and a spout that tilts up and down. Which actuator fits each job?
