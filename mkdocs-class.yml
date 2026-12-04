@@ -6,82 +6,84 @@ exclude_docs: |
   .nothing-excluded
 nav:
   - Home: index.md
-  - "1. Introduction and Safety":
-      - ch01-introduction-and-safety/index.md
-      - "1.1 What Hydraulic Power Does on a Farm Machine": ch01-introduction-and-safety/01-what-hydraulic-power-does.md
-      - "1.2 The Parts of a Hydraulic System": ch01-introduction-and-safety/02-parts-of-a-system.md
-      - "1.3 Working Safely Around Hydraulics": ch01-introduction-and-safety/03-working-safely.md
-      - In the lab: ch01-introduction-and-safety/lab.md
-  - "2. Fluid Power Principles and Pascal's Law":
-      - ch02-fluid-power-principles/index.md
-      - "2.1 Pressure and Pascal's Law": ch02-fluid-power-principles/01-pressure-and-pascals-law.md
-      - "2.2 Force Multiplication: The Bottle Jack": ch02-fluid-power-principles/02-force-multiplication-bottle-jack.md
-      - "2.3 Flow, Pressure and Power": ch02-fluid-power-principles/03-flow-pressure-and-power.md
-      - In the lab: ch02-fluid-power-principles/lab.md
-  - "3. Hydraulic Fluids":
-      - ch03-hydraulic-fluids/index.md
-      - "3.1 What the Oil Does": ch03-hydraulic-fluids/01-what-the-oil-does.md
-      - "3.2 Viscosity and Temperature": ch03-hydraulic-fluids/02-viscosity-and-temperature.md
-      - "3.3 Air in the Oil: Aeration and Cavitation": ch03-hydraulic-fluids/03-air-in-the-oil.md
-      - In the lab: ch03-hydraulic-fluids/lab.md
-  - "4. Conductors and Connectors":
-      - ch04-conductors-and-connectors/index.md
-      - "4.1 Hoses, Tubes, Pipes and Fittings": ch04-conductors-and-connectors/01-hoses-tubes-and-fittings.md
-      - "4.2 Sizing a Line: Velocity and Pressure Rating": ch04-conductors-and-connectors/02-sizing-a-line.md
-      - In the lab: ch04-conductors-and-connectors/lab.md
-  - "5. Pumps":
-      - ch05-pumps/index.md
-      - "5.1 How a Pump Makes Flow": ch05-pumps/01-how-a-pump-makes-flow.md
-      - "5.2 Gear, Vane and Piston Pumps": ch05-pumps/02-gear-vane-and-piston-pumps.md
-      - "5.3 Pump Flow, Power and Efficiency": ch05-pumps/03-pump-flow-power-and-efficiency.md
-      - In the lab: ch05-pumps/lab.md
-  - "6. Cylinders":
-      - ch06-cylinders/index.md
-      - "6.1 Cylinder Types and Parts": ch06-cylinders/01-cylinder-types.md
-      - "6.2 Cylinder Force and Speed": ch06-cylinders/02-force-and-speed.md
-      - "6.3 Will the Rod Buckle?": ch06-cylinders/03-buckling.md
-      - In the lab: ch06-cylinders/lab.md
-  - "7. Motors and Rotary Actuators":
-      - ch07-motors/index.md
-      - "7.1 How a Hydraulic Motor Works": ch07-motors/01-how-a-motor-works.md
-      - "7.2 Motor Speed, Torque and Power": ch07-motors/02-motor-speed-torque-and-power.md
-      - In the lab: ch07-motors/lab.md
-  - "8. Directional Control Valves":
-      - ch08-directional-control-valves/index.md
-      - "8.1 How a Directional Control Valve Works": ch08-directional-control-valves/01-how-a-dcv-works.md
-      - "8.2 Center Types: Closed, Tandem, Open and Float": ch08-directional-control-valves/02-center-types.md
-      - "8.3 Holding a Load: Check Valves": ch08-directional-control-valves/03-holding-a-load.md
-      - In the lab: ch08-directional-control-valves/lab.md
-  - "9. Flow Control Valves":
-      - ch09-flow-control-valves/index.md
-      - "9.1 How a Flow Control Valve Sets the Speed": ch09-flow-control-valves/01-how-a-flow-control-valve-works.md
-      - "9.2 Meter-In, Meter-Out and Bleed-Off": ch09-flow-control-valves/02-meter-in-meter-out-bleed-off.md
-      - In the lab: ch09-flow-control-valves/lab.md
-  - "10. Pressure Control Valves":
-      - ch10-pressure-control-valves/index.md
-      - "10.1 The Relief Valve": ch10-pressure-control-valves/01-the-relief-valve.md
-      - "10.2 Reducing, Sequence and Counterbalance Valves": ch10-pressure-control-valves/02-reducing-sequence-counterbalance.md
-      - In the lab: ch10-pressure-control-valves/lab.md
-  - "11. Contamination and Temperature Control":
-      - ch11-contamination-and-temperature/index.md
-      - "11.1 Contamination and Filters": ch11-contamination-and-temperature/01-contamination-and-filters.md
-      - "11.2 Heat, the Reservoir and Coolers": ch11-contamination-and-temperature/02-heat-reservoir-and-coolers.md
-      - In the lab: ch11-contamination-and-temperature/lab.md
-  - "12. Circuits and System Design":
-      - ch12-circuits-and-system-design/index.md
-      - "12.1 Reading a Circuit: States and Paths": ch12-circuits-and-system-design/01-reading-a-circuit.md
-      - "12.2 Sizing a System from the Load": ch12-circuits-and-system-design/02-sizing-a-system.md
-      - In the lab: ch12-circuits-and-system-design/lab.md
-  - "13. Electrohydraulic Control (optional)":
-      - ch13-electrohydraulic-control/index.md
-      - "13.1 Solenoid Valves: Control with a Switch": ch13-electrohydraulic-control/01-solenoid-valves.md
-      - "13.2 Proportional Valves, Sensors and Closed-Loop Control": ch13-electrohydraulic-control/02-proportional-valves-and-closed-loop.md
-      - "13.3 Wiring a Valve and Finding Electrical Faults": ch13-electrohydraulic-control/03-wiring-a-valve.md
-      - "13.4 CAN Bus, ISOBUS and PID Control": ch13-electrohydraulic-control/04-can-bus-isobus-and-pid.md
-      - In the lab: ch13-electrohydraulic-control/lab.md
-  - "14. Capstone: A Two-Cylinder Pick-and-Place Arm":
-      - Chapter: ch14-capstone-pick-and-place/index.md
-      - In the lab: ch14-capstone-pick-and-place/lab.md
+  - "1. Hydraulic Power and Safety":
+      - ch01-hydraulic-power-and-safety/index.md
+      - "1.1 What Hydraulic Power Does on a Farm Machine": ch01-hydraulic-power-and-safety/01-what-hydraulic-power-does.md
+      - "1.2 Working Safely Around Hydraulics": ch01-hydraulic-power-and-safety/02-working-safely.md
+      - "In the lab: introduction": ch01-hydraulic-power-and-safety/lab-introduction.md
+  - "2. The Bottle Jack: Force from Pressure":
+      - ch02-bottle-jack/index.md
+      - "2.1 Pressure and Pascal's Law": ch02-bottle-jack/01-pressure-and-pascals-law.md
+      - "2.2 Force Multiplication: The Bottle Jack": ch02-bottle-jack/02-force-multiplication-bottle-jack.md
+      - "2.3 Holding a Load: Check Valves": ch02-bottle-jack/03-holding-a-load.md
+      - "In the lab: principles": ch02-bottle-jack/lab-principles.md
+  - "3. The Shop Press: A Pump, a Relief Valve and the Oil":
+      - ch03-shop-press/index.md
+      - "3.1 The Parts of a Hydraulic System": ch03-shop-press/01-parts-of-a-system.md
+      - "3.2 How a Pump Makes Flow": ch03-shop-press/02-how-a-pump-makes-flow.md
+      - "3.3 The Relief Valve": ch03-shop-press/03-the-relief-valve.md
+      - "3.4 What the Oil Does": ch03-shop-press/04-what-the-oil-does.md
+      - "In the lab: fluids": ch03-shop-press/lab-fluids.md
+      - "In the lab: pumps": ch03-shop-press/lab-pumps.md
+      - "In the lab: pressure control": ch03-shop-press/lab-pressure-control.md
+  - "4. The Log Splitter: Direction, Force and Speed":
+      - ch04-log-splitter/index.md
+      - "4.1 How a Directional Control Valve Works": ch04-log-splitter/01-how-a-dcv-works.md
+      - "4.2 Cylinder Types and Parts": ch04-log-splitter/02-cylinder-types.md
+      - "4.3 Cylinder Force and Speed": ch04-log-splitter/03-force-and-speed.md
+      - "4.4 Flow, Pressure and Power": ch04-log-splitter/04-flow-pressure-and-power.md
+      - "In the lab: cylinders": ch04-log-splitter/lab-cylinders.md
+      - "In the lab: directional valves": ch04-log-splitter/lab-directional-valves.md
+  - "5. The Liftgate: A Switch Operates the Valve":
+      - ch05-liftgate/index.md
+      - "5.1 Solenoid Valves: Control with a Switch": ch05-liftgate/01-solenoid-valves.md
+      - "5.2 Wiring a Valve and Finding Electrical Faults": ch05-liftgate/02-wiring-a-valve.md
+      - "In the lab: electrohydraulic": ch05-liftgate/lab-electrohydraulic.md
+  - "6. The Front-End Loader: Control, Holding and Lines":
+      - ch06-front-end-loader/index.md
+      - "6.1 Center Types: Closed, Tandem, Open and Float": ch06-front-end-loader/01-center-types.md
+      - "6.2 How a Flow Control Valve Sets the Speed": ch06-front-end-loader/02-how-a-flow-control-valve-works.md
+      - "6.3 Meter-In, Meter-Out and Bleed-Off": ch06-front-end-loader/03-meter-in-meter-out-bleed-off.md
+      - "6.4 Will the Rod Buckle?": ch06-front-end-loader/04-buckling.md
+      - "6.5 Hoses, Tubes, Pipes and Fittings": ch06-front-end-loader/05-hoses-tubes-and-fittings.md
+      - "6.6 Sizing a Line: Velocity and Pressure Rating": ch06-front-end-loader/06-sizing-a-line.md
+      - "In the lab: conductors": ch06-front-end-loader/lab-conductors.md
+      - "In the lab: flow control": ch06-front-end-loader/lab-flow-control.md
+  - "7. The Auger and the Fan: Hydraulic Motors":
+      - ch07-auger-and-fan/index.md
+      - "7.1 How a Hydraulic Motor Works": ch07-auger-and-fan/01-how-a-motor-works.md
+      - "7.2 Motor Speed, Torque and Power": ch07-auger-and-fan/02-motor-speed-torque-and-power.md
+      - "7.3 Gear, Vane and Piston Pumps": ch07-auger-and-fan/03-gear-vane-and-piston-pumps.md
+      - "In the lab: motors": ch07-auger-and-fan/lab-motors.md
+  - "8. The Conveyor and the Mower: Motor Drives":
+      - ch08-conveyor-and-mower/index.md
+      - "8.1 Pump Flow, Power and Efficiency": ch08-conveyor-and-mower/01-pump-flow-power-and-efficiency.md
+      - "8.2 Viscosity and Temperature": ch08-conveyor-and-mower/02-viscosity-and-temperature.md
+  - "9. The Clamp and the Grinder: One Pump, Two Actuators":
+      - ch09-clamp-and-grinder/index.md
+      - "9.1 Reducing, Sequence and Counterbalance Valves": ch09-clamp-and-grinder/01-reducing-sequence-counterbalance.md
+  - "10. The Spreader Truck: Priority and Supply":
+      - ch10-spreader-truck/index.md
+      - "10.1 Air in the Oil: Aeration and Cavitation": ch10-spreader-truck/01-air-in-the-oil.md
+  - "11. The Sprayer Boom: Cylinders Together and Sensors":
+      - ch11-squeeze-and-boom/index.md
+      - "11.1 Proportional Valves, Sensors and Closed-Loop Control": ch11-squeeze-and-boom/01-proportional-valves-and-closed-loop.md
+  - "12. The Pick-and-Place Arm: A Design Project":
+      - ch12-pick-and-place-arm/index.md
+      - "12.1 Sizing a System from the Load": ch12-pick-and-place-arm/01-sizing-a-system.md
+      - "In the lab: capstone": ch12-pick-and-place-arm/lab-capstone.md
+  - "13. Reading a Full Circuit":
+      - ch13-reading-a-full-circuit/index.md
+      - "13.1 Reading a Circuit: States and Paths": ch13-reading-a-full-circuit/01-reading-a-circuit.md
+      - "In the lab: circuits": ch13-reading-a-full-circuit/lab-circuits.md
+  - "14. Keeping the System in Good Condition":
+      - ch14-system-condition/index.md
+      - "14.1 Contamination and Filters": ch14-system-condition/01-contamination-and-filters.md
+      - "14.2 Heat, the Reservoir and Coolers": ch14-system-condition/02-heat-reservoir-and-coolers.md
+      - "In the lab: contamination": ch14-system-condition/lab-contamination.md
+  - "15. Electronic Control on the Tractor and the Combine":
+      - ch15-electronic-control/index.md
+      - "15.1 CAN Bus, ISOBUS and PID Control": ch15-electronic-control/01-can-bus-isobus-and-pid.md
   - Appendices:
       - "A. Equation card": appendices/equation-card.md
       - "B. Symbols": appendices/symbols.md

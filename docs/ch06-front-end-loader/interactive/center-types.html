@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Center types of a directional control valve</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.bar .lever button { padding: 6px 12px; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>The center position: four types</h1>
+    <p class="muted">The lever is in the center and a load pushes on the cylinder. Choose the center type and the pump.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> A fixed displacement pump supplies a valve with a closed center. The lever is in the center. Where does the pump flow go?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="cyl"> Into the cylinder</label>
+    <label><input type="radio" name="pred" value="valve"> Through the valve to the reservoir at low pressure</label>
+    <label><input type="radio" name="pred" value="relief"> Through the relief valve</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Center type</legend>
+    <div class="lever">
+      <button type="button" data-center="closed" aria-pressed="true">Closed</button>
+      <button type="button" data-center="tandem" aria-pressed="false">Tandem</button>
+      <button type="button" data-center="open" aria-pressed="false">Open</button>
+      <button type="button" data-center="float" aria-pressed="false">Float</button>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Pump</legend>
+    <div class="lever">
+      <button type="button" data-pump="fixed" aria-pressed="true">Fixed displacement</button>
+      <button type="button" data-pump="pc" aria-pressed="false">Pressure-compensated</button>
+    </div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The circuit with the valve in its center position</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 840 440" role="img" aria-label="A circuit with a pump, a relief valve, the center box of a directional control valve and a cylinder with a load. The lines inside the box show which ports are connected for the chosen center type. Colors show the pressure in each line. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Red = high pressure. Blue = low pressure. Gold = trapped oil. Moving dashes = flow. Only the center box of the valve symbol is drawn. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>With the lever in the center</caption>
+      <tbody id="out" data-tiles="1,3,4"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> Oil that passes through an open valve center loses a small pressure, taken here as <span id="dropTxt"></span>. A pressure-compensated pump at standby gives only a small leakage flow, taken here as 3% of its full flow. Leakage past the spool is ignored (Lesson 2.3). These are example values.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var HI = "#e06c66", LO = "#7fb0e0", TR = "#e3b341";
+  var S = ' stroke="#24292f" stroke-width="1.5"', K = ' stroke="#24292f" stroke-width="3" fill="none"';
+  var SYS = {
+    us: { Q: 10, relief: 2500, drop: 50, txt: "The pump gives 10 gpm and the relief valve is set at 2,500 psi.", dropTxt: "50 psi", power: function (p, q) { return p * (q * 231 / 60) / 6600; }, fp: function (p) { return fmt(p) + " psi"; }, fq: function (q) { return q.toFixed(q < 1 ? 1 : 0) + " gpm"; }, fw: function (w) { return w.toFixed(w < 1 ? 2 : 1) + " hp"; } },
+    si: { Q: 40, relief: 17.5, drop: 0.35, txt: "The pump gives 40 L/min and the relief valve is set at 17.5 MPa.", dropTxt: "0.35 MPa", power: function (p, q) { return p * 1e6 * (q / 60000) / 1000; }, fp: function (p) { return p.toFixed(p < 1 ? 2 : 1) + " MPa"; }, fq: function (q) { return q.toFixed(q < 2 ? 1 : 0) + " L/min"; }, fw: function (w) { return w.toFixed(w < 1 ? 2 : 1) + " kW"; } }
+  };
+  var NAME = { closed: "Closed center", tandem: "Tandem center", open: "Open center", float: "Float center" };
+  var U = SYS.us, st = { center: "closed", pump: "fixed", e: 0.75 }, phase = 0, last = null, lastKey = "";
+  function calc() {
+    var c = st.center, pOpen = c === "tandem" || c === "open", free = c === "open" || c === "float", pc = st.pump === "pc";
+    var p = pOpen ? U.drop : U.relief, q = pOpen ? U.Q : pc ? 0.03 * U.Q : U.Q;
+    return { pOpen: pOpen, free: free, pc: pc, p: p, q: q, relief: !pOpen && !pc, heat: U.power(p, q),
+      where: pOpen ? "Through the valve to the reservoir" : pc ? "Almost no flow: the pump is at standby" : "Through the relief valve" };
+  }
+  function tank(x) { return '<path d="M' + (x - 16) + ',396 v12 h32 v-12" stroke="#24292f" stroke-width="2" fill="none"/>'; }
+  function draw(c) {
+    var FS = H.fit("pic", 840, 440, 15, 17), g = "", ce = st.center, moving = c.free && st.e > 0.02;
+    var cP = c.pOpen ? LO : HI, cAB = c.free ? LO : TR;
+    // lines: P from the pump, relief valve branch, T to the reservoir, A and B to the cylinder
+    g += H.pipe([[390, 330], [390, 270]], cP, c.pOpen ? 1 : 0, phase, 8) + H.pipe([[390, 398], [390, 370]], LO, c.q > 0.5 * U.Q ? 1 : 0, phase, 8);
+    g += H.pipe([[390, 282], [240, 282], [240, 300]], cP, c.relief ? 1 : 0, phase, 7) + H.pipe([[240, 338], [240, 398]], LO, c.relief ? 1 : 0, phase, 7);
+    g += H.pipe([[450, 270], [450, 296], [720, 296], [720, 398]], LO, c.pOpen || moving ? 1 : 0, phase, 8);
+    g += H.pipe(moving ? [[345, 92], [345, 122], [390, 122], [390, 150]] : [[390, 150], [390, 122], [345, 122], [345, 92]], cAB, moving ? 1 : 0, phase, 7);
+    g += H.pipe([[450, 150], [450, 122], [545, 122], [545, 92]], cAB, moving ? 1 : 0, phase, 7);
+    g += tank(240) + tank(390) + tank(720);
+    // cylinder with load
+    var px = 340 + 180 * st.e;
+    g += '<rect x="330" y="38" width="230" height="56" fill="#8b949e"' + S + '/><rect x="337" y="45" width="' + (px - 337) + '" height="42" fill="' + cAB + '"/><rect x="' + (px + 18) + '" y="45" width="' + (553 - px - 18) + '" height="42" fill="' + cAB + '"/>';
+    g += '<rect x="' + (px + 18) + '" y="58" width="190" height="16" fill="#d8dee4"' + S + '/><rect x="' + px + '" y="45" width="18" height="42" fill="#57606a"' + S + '/>';
+    var end = px + 208;
+    g += '<line x1="' + (end + 80) + '" y1="66" x2="' + (end + 22) + '" y2="66" stroke="#24292f" stroke-width="4"/><path d="M' + (end + 8) + ',66 l16,-9 v18 z" fill="#24292f"/>' + T(end + 46, 50, "Load", "middle");
+    // relief valve and pump
+    g += H.relief(240, 320, c.relief);
+    g += '<circle cx="390" cy="350" r="20" fill="#ffffff"' + S + '/><path d="M390,330 l-9,14 h18 z" fill="#24292f"/>';
+    if (c.pc) g += '<path d="M362,376 L416,326" stroke="#24292f" stroke-width="2"/><path d="M420,322 l-11,3 l7,7 z" fill="#24292f"/>';
+    // center box of the valve symbol
+    g += '<rect x="360" y="150" width="120" height="120" fill="#fff3c4" stroke="#24292f" stroke-width="2"/>';
+    var blk = function (x, y, d) { return 'M' + x + ',' + y + ' v' + (16 * d) + ' m-9,0 h18 '; }, d = "";
+    if (ce === "closed") d = blk(390, 150, 1) + blk(450, 150, 1) + blk(390, 270, -1) + blk(450, 270, -1);
+    if (ce === "tandem") d = blk(390, 150, 1) + blk(450, 150, 1) + "M390,270 V236 H450 V270";
+    if (ce === "open") d = "M390,150 V270 M450,150 V270 M390,210 H450";
+    if (ce === "float") d = "M390,150 V196 H450 M450,150 V270 " + blk(390, 270, -1);
+    g += '<path d="' + d + '"' + K + '/>';
+    g += T(400, 142, "A", "start", ' font-weight="700"') + T(440, 142, "B", "end", ' font-weight="700"') + T(400, 290, "P", "start", ' font-weight="700"') + T(436, 290, "T", "end", ' font-weight="700"');
+    g += T(494, 200, NAME[ce], "start", ' font-weight="700"') + T(494, 200 + 1.25 * FS, "center box of the valve");
+    g += T(434, 346, (c.pc ? "Pressure-compensated pump" : "Fixed displacement pump")) + T(434, 346 + 1.25 * FS, "Pressure " + U.fp(c.p), "start", ' font-weight="700"');
+    g += T(196, 318, "Relief valve", "end") + T(196, 318 + 1.25 * FS, c.relief ? "OPEN" : "closed", "end", c.relief ? ' font-weight="700" fill="#b42318"' : "");
+    g += T(40, 60, "Cylinder") + T(40, 60 + 1.25 * FS, c.free ? (st.e > 0.02 ? "free: the load moves it" : "pushed fully in") : "held by trapped oil", "start", ' font-weight="700"' + (c.free ? ' fill="#b42318"' : ""));
+    $("sys").innerHTML = g;
+  }
+  function describe(c) {
+    var rows = [["Center type", NAME[st.center]], ["Pump pressure", U.fp(c.p)], ["Pump flow goes", c.where], ["Cylinder", c.free ? "Free to move" : "Held"], ["Heat made while the lever is in the center", U.fw(c.heat)]];
+    $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+    var msg = { closed: "All four ports are blocked. The cylinder is held. ", tandem: "Ports A and B are blocked, so the cylinder is held. P is connected to T, so the pump flow returns to the reservoir at low pressure. ",
+      open: "All four ports are connected. The pump flow returns to the reservoir at low pressure, but the cylinder is not held: the load can move it. ", float: "Ports A and B are connected to the reservoir, so the load can move the cylinder freely. P is blocked. " }[st.center];
+    if (!c.pOpen) msg += c.pc ? "The pressure-compensated pump holds the pressure and lowers its flow to almost zero, so little heat is made." : "The fixed pump must send its full flow through the relief valve. All of its power becomes heat. This combination is not used for a system that waits in the center position.";
+    var el = $("status"); el.className = "status" + (c.relief ? " stall" : ""); el.textContent = msg;
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.1, (ts - last) / 1000); last = ts;
+    var c = calc();
+    if (c.free) st.e = Math.max(0, st.e - (H.still ? 1 : 0.12) * dt);
+    if (!H.still) phase += dt * 45;
+    draw(c);
+    var key = [st.center, st.pump, U === SYS.us, st.e > 0.02].join("|");
+    if (key !== lastKey) { lastKey = key; describe(c); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  function press(attr, v) { document.querySelectorAll("[" + attr + "]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === v)); }); }
+  function setCenter(v) { st.center = v; st.e = 0.75; press("data-center", v); }
+  function setPump(v) { st.pump = v; press("data-pump", v); }
+  document.querySelectorAll("[data-center]").forEach(function (b) { b.addEventListener("click", function () { setCenter(b.getAttribute("data-center")); }); });
+  document.querySelectorAll("[data-pump]").forEach(function (b) { b.addEventListener("click", function () { setPump(b.getAttribute("data-pump")); }); });
+  function reset() { setCenter("closed"); setPump("fixed"); H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; $("sysTxt").textContent = U.txt; $("dropTxt").textContent = U.dropTxt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("relief", "Correct.", "Not quite. It goes through the relief valve.",
+    "A closed center blocks port P. A fixed pump cannot stop its flow, so the pressure rises until the relief valve opens. The full flow then passes the relief valve and all its power becomes heat. Try it, then choose Tandem and compare the heat.");
+  window.__center = { get: calc, set: function (v) { if (v.center !== undefined) setCenter(v.center); if (v.pump !== undefined) setPump(v.pump); if (v.e !== undefined) st.e = v.e; } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+</body>
+</html>

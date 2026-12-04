@@ -75,7 +75,7 @@ if os.path.isdir("site"):
         for f in files:
             p = os.path.join(d, f)
             rel = os.path.relpath(p, "site")
-            if f == "lab.html" or rel.startswith("class" + os.sep):
+            if (f.startswith("lab-") and f.endswith(".html")) or rel.startswith("class" + os.sep):
                 errors.append(f"self-paced site contains a class-only page: {rel}")
             if f.endswith((".html", ".xml", ".json", ".txt")):
                 if COURSE.search(open(p, encoding="utf-8", errors="ignore").read()):
@@ -84,7 +84,7 @@ if os.path.isdir("site"):
 for d, _, files in os.walk("docs"):
     for f in files:
         p = os.path.join(d, f)
-        if f == "lab.md" or p.startswith(os.path.join("docs", "class")):
+        if (f.startswith("lab-") and f.endswith(".md")) or p.startswith(os.path.join("docs", "class")):
             continue
         if f.endswith((".md", ".html", ".js")) and COURSE.search(open(p, encoding="utf-8").read()):
             errors.append(f"public page names the course (AGM): {p}")

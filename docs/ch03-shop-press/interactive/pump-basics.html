@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A one-piston pump</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>A one-piston pump</h1>
+    <p class="muted">A shaft moves one piston in and out. Two check valves let the oil move in one direction only. Change the shaft speed and the size of the chamber.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The piston diameter doubles. The stroke and the shaft speed stay the same. What happens to the flow?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="same"> It stays the same</label>
+    <label><input type="radio" name="pred" value="double"> It doubles</label>
+    <label><input type="radio" name="pred" value="four"> It is four times larger</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset class="grow">
+    <legend>Shaft speed</legend>
+    <div class="row"><input type="range" id="Nr" aria-label="Shaft speed slider"><input type="number" id="Nn" aria-label="Shaft speed"><span class="unit" id="Nu">rpm</span></div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Piston diameter</legend>
+    <div class="row"><input type="range" id="dr" aria-label="Piston diameter slider"><input type="number" id="dn" aria-label="Piston diameter"><span class="unit" id="du">in</span></div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Stroke</legend>
+    <div class="row"><input type="range" id="sr" aria-label="Stroke slider"><input type="number" id="sn" aria-label="Stroke"><span class="unit" id="su">in</span></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The pump (simplified drawing, slowed down)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 840 400" role="img" aria-label="A piston moves in a cylinder. A crank on a shaft drives it. Below the chamber, an inlet check valve connects to a reservoir. Above the chamber, an outlet check valve connects to the line to the system. A small chart shows the flow from the outlet as a series of pulses. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Red = high pressure. Blue = low pressure. Moving dashes = flow. The drawing turns much slower than the real shaft. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>What is happening</caption>
+      <tbody id="out" data-tiles="1,2,3"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p>The flow is the theoretical flow: no oil leaks past the piston or the valves. Real pumps have several chambers, so their flow is smoother. These are example values, not data for a specific pump.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var HI = "#e06c66", LO = "#7fb0e0";
+  // US: in, in^3/rev, gpm. SI: mm, cm^3/rev, L/min. Each system has its own round numbers.
+  var SYS = {
+    us: { N: [500, 2500, 100, 1500, "rpm"], d: [0.5, 1.5, 0.125, 1, "in"], s: [0.5, 2, 0.25, 1, "in"],
+          area: function (d) { return Math.PI * d * d / 4; },                 // in^2
+          disp: function (d, s) { return Math.PI * d * d / 4 * s; },          // in^3 in each turn
+          flow: function (D, N) { return D * N / 231; },                      // in^3/min to gpm: 231 in^3 = 1 gal
+          fa: function (a) { return a.toFixed(3) + " in&#178;"; }, fD: function (D) { return D.toFixed(3) + " in&#179;/rev"; }, fq: function (q) { return q.toFixed(1) + " gpm"; } },
+    si: { N: [500, 2500, 100, 1500, "rpm"], d: [10, 40, 5, 25, "mm"], s: [10, 50, 5, 25, "mm"],
+          area: function (d) { return Math.PI * d * d / 4; },                 // mm^2
+          disp: function (d, s) { return Math.PI * d * d / 4 * s / 1000; },   // mm^3 to cm^3
+          flow: function (D, N) { return D * N / 1000; },                     // cm^3/min to L/min
+          fa: function (a) { return fmt(a) + " mm&#178;"; }, fD: function (D) { return D.toFixed(1) + " cm&#179;/rev"; }, fq: function (q) { return q.toFixed(1) + " L/min"; } }
+  };
+  var U = SYS.us, st = { N: 0, d: 0, s: 0 }, th = 0.6, phIn = 0, phOut = 0, last = null, lastKey = "";
+  var S = ' stroke="#24292f" stroke-width="1.5"';
+  function calc() {
+    var D = U.disp(st.d, st.s), Dmax = U.disp(U.d[1], U.s[1]);
+    return { a: U.area(st.d), D: D, q: U.flow(D, st.N), qmax: U.flow(Dmax, U.N[1]) };
+  }
+  function valve(y, open) {
+    var by = open ? y - 9 : y - 1;
+    return '<rect x="246" y="' + (y - 16) + '" width="32" height="32" fill="#d8dee4"' + S + '/><path d="M252,' + (y - 2) + ' l10,10 l10,-10" fill="none" stroke="#24292f" stroke-width="2"/><circle cx="262" cy="' + by + '" r="6.5" fill="#57606a"' + S + '/>';
+  }
+  function draw(c) {
+    if (!(st.d > 0 && st.s > 0)) return;
+    var FS = H.fit("pic", 840, 400, 15, 17), g = "";
+    var hh = 20 + 25 * (st.d - U.d[0]) / (U.d[1] - U.d[0]), r = 20 + 40 * (st.s - U.s[0]) / (U.s[1] - U.s[0]) / 1;
+    var cx = 700, cy = 190, L = 350 - r, px = cx + r * Math.cos(th), py = cy + r * Math.sin(th);
+    var wrist = px - Math.sqrt(L * L - r * r * Math.sin(th) * Math.sin(th)), face = wrist - 60;
+    var out = Math.sin(th) > 0, col = out ? HI : LO;
+    // reservoir and lines
+    g += '<rect x="190" y="322" width="144" height="64" fill="#ffffff"' + S + '/><rect x="191" y="340" width="142" height="45" fill="' + LO + '" opacity="0.6"/>';
+    g += H.pipe([[262, 374], [262, 296]], LO, out ? 0 : 1, phIn, 7) + H.pipe([[262, 264], [262, 190 + hh]], LO, out ? 0 : 1, phIn, 7);
+    g += H.pipe([[262, 190 - hh], [262, 126]], HI, out ? 1 : 0, phOut, 7) + H.pipe([[262, 94], [262, 50], [812, 50]], HI, out ? 1 : 0, phOut, 7);
+    g += valve(280, !out) + valve(110, out);
+    // cylinder, oil, piston, rod, crank
+    g += '<rect x="243" y="' + (184 - hh) + '" width="237" height="' + (2 * hh + 12) + '" fill="#8b949e"' + S + '/><rect x="250" y="' + (190 - hh) + '" width="231" height="' + (2 * hh) + '" fill="#ffffff"/>';
+    g += '<rect x="250" y="' + (190 - hh) + '" width="' + (face - 250).toFixed(1) + '" height="' + (2 * hh) + '" fill="' + col + '"/>';
+    g += '<circle cx="' + cx + '" cy="' + cy + '" r="70" fill="#eef1f4"' + S + '/><circle cx="' + cx + '" cy="' + cy + '" r="9" fill="#57606a"/>';
+    g += '<line x1="' + (face + 35).toFixed(1) + '" y1="190" x2="' + px.toFixed(1) + '" y2="' + py.toFixed(1) + '" stroke="#24292f" stroke-width="11" stroke-linecap="round"/><line x1="' + (face + 35).toFixed(1) + '" y1="190" x2="' + px.toFixed(1) + '" y2="' + py.toFixed(1) + '" stroke="#aeb6be" stroke-width="7" stroke-linecap="round"/>';
+    g += '<rect x="' + face.toFixed(1) + '" y="' + (190 - hh) + '" width="50" height="' + (2 * hh) + '" fill="#d8dee4"' + S + '/><circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="7" fill="#24292f"/>';
+    // labels
+    g += T(284, 34, "Flow to the system: " + U.fq(c.q) + " (average)", "start", ' font-weight="700"');
+    g += T(238, 104, "Outlet check valve", "end") + T(238, 104 + 1.2 * FS, out ? "OPEN" : "closed", "end", out ? ' font-weight="700" fill="#1a7f37"' : "");
+    g += T(238, 274, "Inlet check valve", "end") + T(238, 274 + 1.2 * FS, out ? "closed" : "OPEN", "end", out ? "" : ' font-weight="700" fill="#1a7f37"');
+    g += T(180, 362, "Reservoir", "end");
+    g += T(288, 172 - hh, out ? "The chamber shrinks: oil goes out" : "The chamber grows: oil comes in", "start", ' font-weight="700"');
+    g += T(face + 25, 203 + hh + FS, "Piston", "middle") + T(cx, 108, "Shaft: " + fmt(st.N) + " rpm", "middle");
+    // flow chart for two turns
+    var x0 = 470, x1 = 810, yb = 380, amp = 62 * (0.45 + 0.55 * c.q / c.qmax), d = "", i, a, ya = yb - amp / Math.PI;
+    g += T(x0, 296, "Flow from the outlet during two turns of the shaft");
+    for (i = 0; i <= 120; i++) { a = 4 * Math.PI * i / 120; d += (i ? " L" : "M") + (x0 + (x1 - x0) * i / 120).toFixed(1) + "," + (yb - amp * Math.max(0, Math.sin(a))).toFixed(1); }
+    g += '<line x1="' + x0 + '" y1="' + yb + '" x2="' + x1 + '" y2="' + yb + '" stroke="#57606a"/><line x1="' + x0 + '" y1="' + yb + '" x2="' + x0 + '" y2="306" stroke="#57606a"/>';
+    g += '<path d="' + d + '" fill="none" stroke="' + HI + '" stroke-width="3"/><line x1="' + x0 + '" y1="' + ya.toFixed(1) + '" x2="' + x1 + '" y2="' + ya.toFixed(1) + '" stroke="#24292f" stroke-dasharray="6 4"/>';
+    g += T(x1 - 2, ya - 5, "average", "end");
+    var tm = th % (4 * Math.PI);
+    g += '<circle cx="' + (x0 + (x1 - x0) * tm / (4 * Math.PI)).toFixed(1) + '" cy="' + (yb - amp * Math.max(0, Math.sin(tm))).toFixed(1) + '" r="6" fill="#24292f"/>';
+    $("sys").innerHTML = g;
+  }
+  function describe(c) {
+    var rows = [["Piston area", U.fa(c.a)], ["Displacement = area &#215; stroke", U.fD(c.D)], ["Shaft speed", fmt(st.N) + " rpm"], ["Flow = displacement &#215; speed", U.fq(c.q)]];
+    $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+    $("status").textContent = "In each turn of the shaft the chamber fills once and empties once. The pump moves one displacement of oil in each turn, so the flow depends on the displacement and the shaft speed. The pressure is not in this calculation.";
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.1, (ts - last) / 1000); last = ts;
+    var c = calc(), vis = 0.18 + 0.5 * (st.N - U.N[0]) / (U.N[1] - U.N[0]);
+    if (!H.still) { th += dt * 2 * Math.PI * vis; if (Math.sin(th) > 0) phOut += dt * 60; else phIn += dt * 60; }
+    draw(c);
+    var key = [st.N, st.d, st.s, U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; describe(c); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  var setN = H.slider("N", function (x) { st.N = x; }), setd = H.slider("d", function (x) { st.d = x; }), sets = H.slider("s", function (x) { st.s = x; });
+  function reset() { setN(U.N[3]); setd(U.d[3]); sets(U.s[3]); H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; setN.range(U.N); setd.range(U.d); sets.range(U.s); reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("four", "Correct.", "Not quite. The flow is four times larger.",
+    "The displacement is the piston area multiplied by the stroke. Twice the diameter gives four times the area, so each turn moves four times the oil. Try it: read the flow, double the diameter and read it again.");
+  window.__pump = { get: calc, set: function (v) { if (v.N !== undefined) setN(v.N); if (v.d !== undefined) setd(v.d); if (v.s !== undefined) sets(v.s); }, angle: function (a) { th = a; } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+</body>
+</html>

@@ -2,10 +2,10 @@
 
 Circuit diagrams in this book use symbols in the style of ISO 1219-1. This page collects the symbols as the lessons introduce them.
 
-## Basic parts (Lesson 1.2)
+## Basic parts (Lesson 3.1)
 
 <figure markdown>
-![Chart of eight symbols: reservoir, pump with engine, relief valve, pressure gauge, directional control valve, cylinder, filter and line types.](../ch01-introduction-and-safety/assets/basic-symbols.svg)
+![Chart of eight symbols: reservoir, pump with engine, relief valve, pressure gauge, directional control valve, cylinder, filter and line types.](../ch03-shop-press/assets/basic-symbols.svg)
 <figcaption>Figure B-1. Symbols for the basic parts of a hydraulic system.</figcaption>
 </figure>
 

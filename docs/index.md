@@ -12,7 +12,7 @@ This book teaches hydraulic power through the machines that use it, on the farm 
 
 You see each idea on a machine first. Then you operate it, read its circuit, and calculate it.
 
-[Start with Chapter 1](ch01-introduction-and-safety/index.md){ .start-button }
+[Start with Chapter 1](ch01-hydraulic-power-and-safety/index.md){ .start-button }
 
 </div>
 
@@ -34,4 +34,4 @@ Formulas are written without unit constants. Convert to consistent units first, 
 
 ## Start here
 
-Go to [Chapter 1](ch01-introduction-and-safety/index.md).
+Go to [Chapter 1](ch01-hydraulic-power-and-safety/index.md).

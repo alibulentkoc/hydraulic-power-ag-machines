@@ -26,7 +26,7 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | \( \nu = 0.220\,t - 135 / t \) | Centistokes from Saybolt seconds \( t \), for \( t \) above 100 s | 3.2 |
 | absolute pressure = air pressure - vacuum | Pressure at a pump inlet from a vacuum gauge reading | 3.3 |
 
-<p class="table-caption">Table A-3. Equations from Chapter 4.</p>
+<p class="table-caption">Table A-3. Equations from Chapter 6.</p>
 
 | Equation | Meaning | Lesson |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | \( d = \sqrt{4A / \pi} \) | Diameter from an area | 4.2 |
 | dash size / 16 = diameter in inches | Inside diameter of a hose, or outside diameter of a tube | 4.1 |
 
-<p class="table-caption">Table A-4. Equations from Chapter 5.</p>
+<p class="table-caption">Table A-4. Equations from Chapter 3.</p>
 
 | Equation | Meaning | Lesson |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | \( P = T \times \omega \), with \( \omega = N \times 2\pi / 60 \) | Shaft power from torque and speed in rpm | 5.3 |
 | \( \eta_o = \eta_v \times \eta_m \) | Overall efficiency: hydraulic power out divided by shaft power in | 5.3 |
 
-<p class="table-caption">Table A-5. Equations from Chapter 6.</p>
+<p class="table-caption">Table A-5. Equations from Chapter 4.</p>
 
 | Equation | Meaning | Lesson |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | \( P = T \times \omega \) | Shaft power of a motor | 7.2 |
 | \( \eta_o = P_\text{shaft} / (\Delta p \times Q) = \eta_v \times \eta_m \) | Overall efficiency of a motor | 7.2 |
 
-<p class="table-caption">Table A-7. Equations from Chapter 8.</p>
+<p class="table-caption">Table A-7. Equations from Chapter 4.</p>
 
 | Equation | Meaning | Lesson |
 | --- | --- | --- |
@@ -76,7 +76,7 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | \( v_\text{sink} = Q_\text{leak} / A \) | Speed at which a held load sinks | 8.3 |
 | \( p_\text{pilot} = p_\text{load} / \text{pilot ratio} \) | Pilot pressure that opens a pilot-operated check valve | 8.3 |
 
-<p class="table-caption">Table A-8. Equations from Chapter 9.</p>
+<p class="table-caption">Table A-8. Equations from Chapter 6.</p>
 
 | Equation | Meaning | Lesson |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | \( P = \Delta p \times Q \) | Heat made in a restriction | 9.1 |
 | \( p_\text{rod} = (p_\text{cap} \times A_\text{cap} - F) / A_\text{ring} \) | Rod-end pressure with a meter-out valve; \( F \) is negative for a load that pulls along | 9.2 |
 
-<p class="table-caption">Table A-9. Rules from Chapter 10.</p>
+<p class="table-caption">Table A-9. Rules from Chapter 9.</p>
 
 | Rule | Lesson |
 |---|---|
@@ -95,7 +95,7 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | Reducing valve: normally open, senses its outlet. Other pressure valves: normally closed, sense their inlet | 10.2 |
 | Counterbalance valve setting: about 1.3 × the pressure that the load makes | 10.2 |
 
-<p class="table-caption">Table A-10. Equations and rules from Chapter 11.</p>
+<p class="table-caption">Table A-10. Equations and rules from Chapter 14.</p>
 
 | Quantity | Equation or rule | Lesson |
 |---|---|---|
@@ -107,7 +107,7 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | Steady temperature rise | \( T_\text{oil} - T_\text{air} = P_\text{heat} / (k \times A) \) | 11.2 |
 | Reservoir volume, stationary | About 3 × the pump flow in one minute | 11.2 |
 
-<p class="table-caption">Table A-11. Equations and rules from Chapter 12.</p>
+<p class="table-caption">Table A-11. Equations and rules from Chapter 13.</p>
 
 | Quantity | Equation or rule | Lesson |
 |---|---|---|
@@ -118,7 +118,7 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | Margin below the relief valve setting | 10 to 20% | 12.2 |
 | Line diameter from its area | \( d = \sqrt{4A/\pi} \) | 12.2 |
 
-<p class="table-caption">Table A-12. Equations from Chapter 13.</p>
+<p class="table-caption">Table A-12. Equations from Chapter 15.</p>
 
 | Quantity | Equation | Lesson |
 |---|---|---|

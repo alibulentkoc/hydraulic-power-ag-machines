@@ -300,3 +300,25 @@ The book is built around the system that the student can make work. Each part ad
 5. Many actuators (skid steer, backhoe, excavator, combine): reading a full circuit, load sensing, electrohydraulic control.
 
 Components are taught when the system first needs them. Solenoid-operated DCVs and sensor applications are introduced inside these parts, where a machine uses them, not only in a last chapter. Safety comes first. Oil, hoses and fittings, contamination and heat are short support chapters where they are first needed.
+
+## Chapters after the reorganization (December 4, 2026)
+
+No "Part" labels. The order of the chapters carries the approach.
+
+1. Hydraulic Power and Safety
+2. The Bottle Jack: Force from Pressure
+3. The Shop Press: A Pump, a Relief Valve and the Oil
+4. The Log Splitter: Direction, Force and Speed
+5. The Liftgate: A Switch Operates the Valve
+6. The Front-End Loader: Control, Holding and Lines
+7. The Auger and the Fan: Hydraulic Motors
+8. The Conveyor and the Mower: Motor Drives
+9. The Clamp and the Grinder: One Pump, Two Actuators
+10. The Spreader Truck: Priority and Supply
+11. The Sprayer Boom: Cylinders Together and Sensors
+12. The Pick-and-Place Arm: A Design Project
+13. Reading a Full Circuit
+14. Keeping the System in Good Condition
+15. Electronic Control on the Tractor and the Combine
+
+Chapters 1 to 6 are one cylinder. 7 and 8 are one motor. 9 and 10 are one cylinder and one motor. 11 and 12 are two cylinders and one motor. 13 to 15 are many actuators.

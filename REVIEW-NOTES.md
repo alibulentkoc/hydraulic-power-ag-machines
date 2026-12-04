@@ -406,3 +406,17 @@ Two lessons: 9.1 How a Flow Control Valve Sets the Speed, 9.2 Meter-In, Meter-Ou
 - The band width in the animation is the spinner speed divided by a constant (13 rpm per ft, 43 rpm per m). This is a teaching model, not a measured pattern.
 - The conveyor and spinner pressures (900 psi and 600 psi, 6 MPa and 4 MPa) and the motor sizes are example values to confirm.
 - The spreader example shows the machine only for now. The instructor removed the circuit on December 2, 2026 because its quality was not good enough, not because he did not want one. Rule: machine and ISO circuit next to each other. To do in the Chapter 7 pass: draw the circuit again at the quality of the cover circuit and the loader (one pump, clear symbols, working positions that agree with the oil flow), and check it by eye before publishing. Model values: pump 16 gpm (60 L/min), conveyor line relief 2,000 psi (14 MPa).
+
+## Reorganization of December 4, 2026
+
+The 34 lessons were moved into 15 chapters that follow the instructor's approach (one cylinder, one motor, one cylinder and one motor, two cylinders and one motor, many actuators). No "Part" labels. The lessons were moved and renumbered only. They are not rewritten yet.
+
+To do in the chapter-by-chapter pass:
+
+- Each lesson still has its old text. Its "before you start" list and its references can now point to a lesson that comes later in the book. Check each reference.
+- References to a whole chapter ("Chapter 9 covers it") were changed with a table of old to new chapters. Old chapters that were split (3, 5, 8, 10, 13) can point to the wrong new chapter. The file `/home/claude/mig/chapter-refs.txt` (not in the repository) lists the 111 lines.
+- Lesson 9.1 (reducing, sequence and counterbalance valves, with the bale squeeze) must be split: the counterbalance valve goes to Chapter 6, and the bale squeeze goes to Chapter 11.
+- New lessons to write: liftgate (5), counterbalance valve (6), braking and overrun (8), hydrostatic drive (8), parallel and series (9), priority valve and spreader circuit (10), sequencing and flow dividers (11), the project (12), load sensing (13), one complex machine (13).
+- The equation card (Appendix A) is still grouped by the old chapters.
+- Class edition: the lab pages keep their old topics and are listed under the new chapter of their first lesson.
+- Each old address has a small page that sends the reader to the new address.

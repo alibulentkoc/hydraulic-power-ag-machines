@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Will the rod buckle?</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>Will the rod buckle?</h1>
+    <p class="muted">A cylinder pushes a load. Change the rod diameter, the extended length, the mounting and the load. Compare the load with the load that buckles the rod.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The extended length of a cylinder doubles. The rod is the same. What happens to the load that buckles the rod?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="same"> It stays the same</label>
+    <label><input type="radio" name="pred" value="half"> It falls to one half</label>
+    <label><input type="radio" name="pred" value="quarter"> It falls to one quarter</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset class="grow">
+    <legend>Rod diameter</legend>
+    <div class="row"><input type="range" id="dr" aria-label="Rod diameter slider"><input type="number" id="dn" aria-label="Rod diameter"><span class="unit" id="du">in</span></div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Extended length</legend>
+    <div class="row"><input type="range" id="Lr" aria-label="Extended length slider"><input type="number" id="Ln" aria-label="Extended length between mounts"><span class="unit" id="Lu">in</span></div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Push load on the rod</legend>
+    <div class="row"><input type="range" id="Fr" aria-label="Load slider"><input type="number" id="Fn" aria-label="Push load on the rod"><span class="unit" id="Fu">lb</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Mounting</legend>
+    <select id="mount" aria-label="Mounting">
+      <option value="0">Pin at both ends</option>
+      <option value="1">Barrel fixed, rod end free</option>
+      <option value="2">Barrel fixed, rod end pinned and guided</option>
+      <option value="3">Both ends fixed and guided</option>
+    </select>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The cylinder and its loads (simplified drawing)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 840 400" role="img" aria-label="A cylinder drawn fully extended between its two mounts, with an arrow for the push load. The rod is drawn bent when the load is above the buckling load. Three bars compare the buckling load, the allowable load and the load on the rod. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <div class="tiles" id="tiles" aria-hidden="true"></div>
+    <p class="cap">The drawing changes with the length and the rod diameter, but it is not to scale. The bend is exaggerated.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>Result</caption>
+      <tbody id="out" data-tiles-hide="2,3,4"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The rod is treated as a solid steel column over the full length between the mounts. This is on the safe side, because the barrel is stiffer than the rod. The load acts along the center line, with no side load. The allowable load is the buckling load divided by a safety factor of 3. For a short, thick rod the simple equation gives too high a value, so the animation uses a second equation (Johnson) there. Use the cylinder manufacturer's chart for a real design.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var SF = 3, KS = [1.0, 2.0, 0.7, 0.5], KN = ["Pin at both ends", "Barrel fixed, rod end free", "Barrel fixed, rod end pinned", "Both ends fixed"];
+  // US: in, lb, psi. SI: mm, N (shown as kN), MPa (= N/mm^2).
+  var SYS = {
+    us: { d: [1, 3, 0.25, 1.5, "in"], L: [20, 120, 5, 60, "in"], F: [1000, 60000, 1000, 6000, "lb"], E: 30e6, Sy: 60000, k: 1,
+          txt: "Steel: modulus of elasticity 30,000,000 psi, yield strength 60,000 psi.", ff: function (f) { return fmt(Math.round(f / 10) * 10) + " lb"; }, fl: function (x) { return x + " in"; } },
+    si: { d: [25, 75, 5, 40, "mm"], L: [500, 3000, 100, 1500, "mm"], F: [5, 250, 5, 30, "kN"], E: 200000, Sy: 400, k: 1000,
+          txt: "Steel: modulus of elasticity 200,000 MPa, yield strength 400 MPa.", ff: function (f) { return (f / 1000).toFixed(1) + " kN"; }, fl: function (x) { return fmt(x) + " mm"; } }
+  };
+  var U = SYS.us, st = { d: 0, L: 0, F: 0, m: 0 }, ready = false;
+  function calc() {
+    var K = KS[st.m], A = Math.PI * st.d * st.d / 4, I = Math.PI * Math.pow(st.d, 4) / 64, Le = K * st.L;
+    var euler = Math.PI * Math.PI * U.E * I / (Le * Le), r = st.d / 4, sl = Le / r, short = euler / A > U.Sy / 2;
+    var crit = short ? A * (U.Sy - U.Sy * U.Sy / (4 * Math.PI * Math.PI * U.E) * sl * sl) : euler;
+    var load = st.F * U.k;
+    return { K: K, I: I, Le: Le, crit: crit, allow: crit / SF, load: load, short: short, sl: sl, state: load > crit ? 2 : load > crit / SF ? 1 : 0 };
+  }
+  function mountL(x, fixed) {
+    return fixed ? '<rect x="' + (x - 22) + '" y="68" width="22" height="84" fill="#57606a"/><path d="M' + (x - 22) + ',76 l-10,10 M' + (x - 22) + ',90 l-10,10 M' + (x - 22) + ',110 l-10,10 M' + (x - 22) + ',130 l-10,10" stroke="#24292f" stroke-width="1.5"/>'
+                 : '<circle cx="' + x + '" cy="110" r="11" fill="#ffffff" stroke="#24292f" stroke-width="3"/><path d="M' + (x - 14) + ',134 h28 l-14,-16 z" fill="#57606a"/>';
+  }
+  function draw(c) {
+    if (!(st.d > 0 && st.L > 0)) return;
+    var FS = H.fit("pic", 840, 400, 15, 17), g = "";
+    var x0 = 70, Lv = 300 + 380 * (st.L - U.L[0]) / (U.L[1] - U.L[0]), x1 = x0 + Lv, xb = x0 + 0.46 * Lv;
+    var rt = 6 + 16 * (st.d - U.d[0]) / (U.d[1] - U.d[0]), bt = rt * 1.7 + 12, bad = c.state === 2, sag = bad ? 46 : 0;
+    var fixedL = st.m > 0, endR = st.m === 1 ? "free" : st.m === 3 ? "fixed" : "pin";
+    // length dimension
+    g += '<path d="M' + x0 + ',176 v20 M' + x1 + ',176 v20 M' + x0 + ',188 H' + x1 + '" stroke="#57606a" fill="none"/><path d="M' + x0 + ',188 l10,-5 v10 z M' + x1 + ',188 l-10,-5 v10 z" fill="#57606a"/>';
+    g += T((x0 + x1) / 2, 188 + 1.3 * FS, "Length between mounts: " + U.fl(st.L) + ". Rod diameter: " + U.fl(st.d), "middle");
+    // rod (bent when buckled), barrel, mounts
+    g += '<path d="M' + (xb - 4) + ',110 Q' + ((xb + x1) / 2).toFixed(1) + ',' + (110 + 2 * sag) + ' ' + x1 + ',110" fill="none" stroke="#24292f" stroke-width="' + (rt + 3).toFixed(1) + '"/>';
+    g += '<path d="M' + (xb - 4) + ',110 Q' + ((xb + x1) / 2).toFixed(1) + ',' + (110 + 2 * sag) + ' ' + x1 + ',110" fill="none" stroke="' + (bad ? "#e06c66" : "#d8dee4") + '" stroke-width="' + rt.toFixed(1) + '"/>';
+    g += '<rect x="' + x0 + '" y="' + (110 - bt / 2).toFixed(1) + '" width="' + (xb - x0).toFixed(1) + '" height="' + bt.toFixed(1) + '" fill="#8b949e" stroke="#24292f" stroke-width="1.5"/>';
+    g += mountL(x0, fixedL);
+    if (endR === "pin") g += '<circle cx="' + x1 + '" cy="110" r="11" fill="#ffffff" stroke="#24292f" stroke-width="3"/>';
+    if (endR === "fixed" || st.m === 2) g += '<path d="M' + (x1 - 26) + ',' + (110 - rt / 2 - 12) + ' h36 M' + (x1 - 26) + ',' + (110 + rt / 2 + 12) + ' h36" stroke="#57606a" stroke-width="6"/>';
+    // load arrow and labels
+    g += '<line x1="' + (x1 + 22) + '" y1="110" x2="' + (x1 + 66) + '" y2="110" stroke="#24292f" stroke-width="5"/><path d="M' + (x1 + 14) + ',110 l16,-10 v20 z" fill="#24292f"/>';
+    g += T(x1 + 66, 74, "Load " + U.ff(c.load), "end", ' font-weight="700"');
+    g += T(x0, 28, KN[st.m] + " (K = " + c.K.toFixed(1) + ")", "start", ' font-weight="700"');
+    if (bad) g += T(x0, 28 + 1.35 * FS, "THE ROD BUCKLES", "start", ' font-weight="700" fill="#b42318"');
+    // bars
+    var bx = 290, bw = 420, top = Math.max(c.crit, c.load) * 1.08;
+    var bars = [["Buckling load", c.crit, "#57606a"], ["Allowable load (buckling load / " + SF + ")", c.allow, "#1a7f37"], ["Load on the rod", c.load, c.state === 0 ? "#163F5C" : c.state === 1 ? "#d97706" : "#b42318"]];
+    g += T(40, 256, "Compare the loads", "start", ' font-weight="700"');
+    bars.forEach(function (b, i) {
+      var y = 272 + 38 * i;
+      g += T(bx - 10, y + 16, b[0], "end") + '<rect x="' + bx + '" y="' + y + '" width="' + bw + '" height="22" fill="#f6f8fa" stroke="#d0d7de"/><rect x="' + bx + '" y="' + y + '" width="' + (bw * b[1] / top).toFixed(1) + '" height="22" fill="' + b[2] + '"/>' + T(bx + bw + 8, y + 16, U.ff(b[1]), "start", ' font-weight="700"');
+    });
+    $("sys").innerHTML = g;
+  }
+  function describe(c) {
+    var rows = [["Mounting factor K", c.K.toFixed(1)], ["Effective length = K &#215; length", U.fl(Math.round(c.Le * 10) / 10)], ["Buckling load", U.ff(c.crit)], ["Allowable load (safety factor " + SF + ")", U.ff(c.allow)], ["Load on the rod", U.ff(c.load)], ["Load as a share of the buckling load", (100 * c.load / c.crit).toFixed(0) + "%"]];
+    $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+    H.tiles("tiles", [["Buckling load", U.ff(c.crit)], ["Allowable load", U.ff(c.allow), "ok"], ["Load on the rod", U.ff(c.load), c.state === 2 ? "bad" : c.state === 1 ? "warn" : ""], ["Result", c.state === 2 ? "Buckles" : c.state === 1 ? "Margin too small" : "Safe", c.state === 2 ? "bad" : c.state === 1 ? "warn" : "ok"]]);
+    var msg = c.state === 2 ? "The load is above the buckling load. The rod bends sideways and the cylinder is destroyed. Use a larger rod, a shorter cylinder or a different mounting."
+            : c.state === 1 ? "The rod does not buckle in this calculation, but the load is above the allowable load. The margin is too small: a side load, a worn mount or a shock can buckle it. Use a larger rod or reduce the load."
+            : "The load is below the allowable load. The rod is safe against buckling in this calculation.";
+    if (c.short) msg += " This rod is short and thick, so the simple (Euler) equation does not apply. The animation uses the Johnson equation here.";
+    var el = $("status"); el.className = "status" + (c.state ? " stall" : ""); el.textContent = msg;
+  }
+  function render() { var c = calc(); draw(c); describe(c); H.report(); }
+  function on(key) { return H.slider(key, function (x) { st[key] = x; if (ready) render(); }); }
+  var setd = on("d"), setL = on("L"), setF = on("F");
+  $("mount").addEventListener("change", function () { st.m = +this.value; render(); });
+  function reset() { ready = false; setd(U.d[3]); setL(U.L[3]); setF(U.F[3]); st.m = 0; $("mount").value = "0"; H.clearPredict(); ready = true; render(); }
+  H.units(function (k) { U = SYS[k]; setd.range(U.d); setL.range(U.L); setF.range(U.F); $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = render;
+  H.predict("quarter", "Correct.", "Not quite. It falls to one quarter.",
+    "The buckling load depends on one divided by the length squared. Twice the length gives one quarter of the buckling load. Try it: read the buckling load, double the length and read it again.");
+  window.__buck = { get: calc, set: function (v) { if (v.d !== undefined) setd(v.d); if (v.L !== undefined) setL(v.L); if (v.F !== undefined) setF(v.F); if (v.m !== undefined) { st.m = v.m; $("mount").value = String(v.m); } render(); } };
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+</body>
+</html>
