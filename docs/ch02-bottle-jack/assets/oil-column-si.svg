@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 510" width="800" height="510" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#24292f">
+<title id="t">Compression of a column of oil under load</title>
+<desc id="d">Three equal columns of oil, each 1,000 mm tall with a bottom area of 100 mm². The first has no load. The second carries 700 N on a piston, and its oil level is 5 mm lower. The third carries 1,400 N, and its oil level is 10 mm lower than in the first column.</desc>
+<text x="20" y="24" font-weight="bold" font-size="16">The same column of oil under three loads</text>
+<line x1="70" y1="120" x2="760" y2="120" stroke="#57606a" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="282" y="112" text-anchor="middle" font-size="13" fill="#57606a">oil level with no load</text>
+<rect x="130" y="120" width="64" height="300" fill="#e3b341"/>
+<path d="M130,86 V420 H194 V86" fill="none" stroke="#24292f" stroke-width="4"/>
+<rect x="116" y="420" width="92" height="10" fill="#57606a"/>
+<text x="162.0" y="62" text-anchor="middle">No load</text>
+<text x="162.0" y="454" text-anchor="middle" font-weight="bold">0 MPa</text>
+<text x="162.0" y="474" text-anchor="middle" font-size="13">bottom area 100 mm²</text>
+<rect x="370" y="138" width="64" height="282" fill="#e3b341"/>
+<path d="M370,86 V420 H434 V86" fill="none" stroke="#24292f" stroke-width="4"/>
+<rect x="356" y="420" width="92" height="10" fill="#57606a"/>
+<rect x="396" y="74" width="12" height="52" fill="#c9d1d9" stroke="#24292f" stroke-width="1.5"/>
+<rect x="372" y="126" width="60" height="12" fill="#c9d1d9" stroke="#24292f" stroke-width="1.5"/>
+<rect x="358" y="40" width="88" height="34" fill="#8b949e" stroke="#24292f" stroke-width="1.5"/>
+<text x="402.0" y="62" text-anchor="middle" font-weight="bold" fill="#ffffff">700 N</text>
+<path d="M448,120 H464 M448,138 H464 M456,120 V138" stroke="#b42318" stroke-width="2" fill="none"/>
+<text x="470" y="134.0" font-weight="bold" fill="#b42318">5 mm</text>
+<text x="402.0" y="454" text-anchor="middle" font-weight="bold">7 MPa</text>
+<text x="402.0" y="474" text-anchor="middle" font-size="13">bottom area 100 mm²</text>
+<rect x="610" y="156" width="64" height="264" fill="#e3b341"/>
+<path d="M610,86 V420 H674 V86" fill="none" stroke="#24292f" stroke-width="4"/>
+<rect x="596" y="420" width="92" height="10" fill="#57606a"/>
+<rect x="636" y="74" width="12" height="70" fill="#c9d1d9" stroke="#24292f" stroke-width="1.5"/>
+<rect x="612" y="144" width="60" height="12" fill="#c9d1d9" stroke="#24292f" stroke-width="1.5"/>
+<rect x="598" y="40" width="88" height="34" fill="#8b949e" stroke="#24292f" stroke-width="1.5"/>
+<text x="642.0" y="62" text-anchor="middle" font-weight="bold" fill="#ffffff">1,400 N</text>
+<path d="M688,120 H704 M688,156 H704 M696,120 V156" stroke="#b42318" stroke-width="2" fill="none"/>
+<text x="710" y="143.0" font-weight="bold" fill="#b42318">10 mm</text>
+<text x="642.0" y="454" text-anchor="middle" font-weight="bold">14 MPa</text>
+<text x="642.0" y="474" text-anchor="middle" font-size="13">bottom area 100 mm²</text>
+<path d="M88,120 H104 M88,420 H104 M96,120 V420" stroke="#24292f" stroke-width="1.5" fill="none"/>
+<text x="86" y="275.0" text-anchor="end" font-weight="bold">1,000 mm</text>
+<text x="400" y="498" text-anchor="middle" font-size="13" fill="#57606a">Not to scale: the fall of the oil level is drawn about 10 times larger than its true size.</text>
+</svg>

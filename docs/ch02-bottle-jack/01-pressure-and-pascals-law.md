@@ -11,6 +11,7 @@ After this lesson, you will be able to:
 - Convert between the common units of pressure: psi, MPa and bar.
 - State Pascal's law and apply it to the reading of a pressure gauge on a machine.
 - Distinguish between gauge pressure and absolute pressure.
+- Calculate the change in volume of oil under pressure from its compressibility, and state where this change matters.
 
 The lesson uses two points from Chapter 1: the load determines the pressure in a hydraulic system, and oil that supports a load stays under pressure after the prime mover stops (Lesson 1.2). It also uses the area of a circle. A piston of diameter \( d \) has the cross-sectional area
 
@@ -123,11 +124,71 @@ Pascal's law applies to oil at rest. When oil flows, friction in the hoses and t
 
 Two secondary effects are small enough to neglect in most calculations. The weight of the oil raises the pressure at the bottom of a column by about 0.4 psi for each foot of height (about 0.009 MPa for each meter), which is negligible at an operating pressure of 2,500 psi (17.5 MPa). It is significant only at the pump inlet, where the pressures are very low.
 
-### Why the fluid is a liquid
+## Compressibility of oil
 
-A liquid is nearly incompressible. The volume of hydraulic oil decreases by only approximately 0.5% for each 1,000 psi (7 MPa) of pressure. The exact value depends on the oil and on its operating temperature, and air in the oil makes it considerably larger. When the pump delivers oil to a cylinder, the piston therefore moves at once and holds its position firmly under load.
+A liquid is nearly incompressible, but not completely. When the pressure on a volume of oil increases, the volume decreases by a small amount. For hydraulic oil, the decrease is approximately 0.5% for each 1,000 psi (7 MPa) of pressure. The exact value depends on the oil and on its operating temperature, and air in the oil makes it considerably larger.
 
-A gas is highly compressible and behaves like a spring. A cylinder that is filled with air moves in a soft, elastic way and cannot hold a heavy load at an exact position. Air that is mixed into hydraulic oil causes the same fault: the cylinder responds slowly and moves irregularly (Chapter 10).
+Figure 2.1-2 shows this with a column of oil in a rigid tube. The first column carries no load. A load on a piston pressurizes the second column, and the oil level falls. Twice the load produces twice the pressure, and the oil level falls by twice the distance.
+
+=== "US customary"
+
+    <figure markdown>
+    ![Three equal columns of oil, each 100 in tall with a bottom area of 1 square inch. The first has no load. The second carries 1,000 lb, and its oil level is 0.5 in lower. The third carries 2,000 lb, and its oil level is 1.0 in lower.](assets/oil-column-us.svg)
+    <figcaption>Figure 2.1-2. A column of oil 100 in tall with an area of 1 in², under no load, 1,000 lb and 2,000 lb. The fall of the oil level is drawn about 10 times larger than its true size.</figcaption>
+    </figure>
+
+    The column is 100 in tall and its cross-sectional area is 1 in². A load of 1,000 lb on the piston produces a pressure of
+
+    \[
+    p = \frac{F}{A} = \frac{1{,}000\ \text{lb}}{1\ \text{in}^2} = 1{,}000\ \text{psi}
+    \]
+
+    The volume decreases by approximately 0.5%. The area of the tube does not change, so the height decreases by the same fraction:
+
+    \[
+    \Delta h = 0.005 \times 100\ \text{in} = 0.5\ \text{in}
+    \]
+
+    A load of 2,000 lb produces 2,000 psi, and the oil level falls by 1.0 in, to 99.0 in.
+
+=== "SI (metric)"
+
+    <figure markdown>
+    ![Three equal columns of oil, each 1,000 mm tall with a bottom area of 100 square millimeters. The first has no load. The second carries 700 N, and its oil level is 5 mm lower. The third carries 1,400 N, and its oil level is 10 mm lower.](assets/oil-column-si.svg)
+    <figcaption>Figure 2.1-2. A column of oil 1,000 mm tall with an area of 100 mm², under no load, 700 N and 1,400 N. The fall of the oil level is drawn about 10 times larger than its true size.</figcaption>
+    </figure>
+
+    The column is 1,000 mm tall and its cross-sectional area is 100 mm². A load of 700 N on the piston produces a pressure of
+
+    \[
+    p = \frac{F}{A} = \frac{700\ \text{N}}{100\ \text{mm}^2} = 7\ \frac{\text{N}}{\text{mm}^2} = 7\ \text{MPa}
+    \]
+
+    The volume decreases by approximately 0.5%. The area of the tube does not change, so the height decreases by the same fraction:
+
+    \[
+    \Delta h = 0.005 \times 1{,}000\ \text{mm} = 5\ \text{mm}
+    \]
+
+    A load of 1,400 N produces 14 MPa, and the oil level falls by 10 mm, to 990 mm.
+
+The property that describes this behavior is the **bulk modulus** \( \beta \) of the oil: the increase in pressure divided by the fractional decrease in volume that it causes.
+
+\[
+\beta = \frac{\Delta p}{\Delta V / V}
+\qquad \text{so} \qquad
+\frac{\Delta V}{V} = \frac{\Delta p}{\beta}
+\]
+
+A decrease of 0.5% for each 1,000 psi corresponds to a bulk modulus of approximately 200,000 psi (1,400 MPa). A higher bulk modulus means a stiffer fluid.
+
+The compressibility of oil has three practical consequences.
+
+- For force and speed, it can be neglected. A change of 1% in volume at 2,000 psi (14 MPa) is small in comparison with the other tolerances of a machine. The calculations in this book treat oil as incompressible unless the text states otherwise.
+- A cylinder under load acts as a very stiff spring, not as a rigid support. A long column of oil, a long hose (which also expands under pressure) or a large cylinder gives a softer response, which matters where a load must hold an exact position.
+- Compressed oil stores energy. When a valve opens suddenly on a large volume of oil at high pressure, the oil expands and causes a pressure shock.
+
+A gas behaves very differently. It is highly compressible and acts as a soft spring, so a cylinder that is filled with air cannot hold a heavy load at an exact position. Air that is mixed into hydraulic oil lowers the bulk modulus of the mixture sharply and causes the same fault: the cylinder responds slowly and moves irregularly (Chapter 10). This is the reason that hydraulic systems use a liquid, and that the liquid must be kept free of air.
 
 ## Test the law: pressure in a closed container
 
@@ -240,7 +301,7 @@ A raised implement keeps its oil under pressure. The weight of the implement act
 - A gauge indicates gauge pressure, which is the pressure above atmospheric pressure.
 - Pascal's law: the pressure in confined oil at rest is the same at every point and acts at a right angle on every surface. It does not act only in the direction of flow.
 - A hose transmits pressure. The piston area converts that pressure into force, so a small hose does not limit the force.
-- Oil is used because a liquid is nearly incompressible.
+- Oil is nearly incompressible: its volume decreases by approximately 0.5% for each 1,000 psi (7 MPa), which corresponds to a bulk modulus of approximately 200,000 psi (1,400 MPa). The value depends on the oil, its temperature and the air in it.
 - Oil that supports a load stays under pressure with the engine off.
 
 ## Quick quiz
