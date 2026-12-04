@@ -1,9 +1,12 @@
 site_name: "Hydraulic Power for Agricultural Machines: An Interactive Guide"
 site_description: Hydraulic power for agricultural machines, taught with browser animations.
-site_author: Ali Bulent Koc
+site_author: Dr. Ali Bulent Koc
+copyright: "Hydraulic Power for Agricultural Machines: An Interactive Guide. Dr. Ali Bulent Koc."
 site_url: https://alibulentkoc.github.io/hydraulic-power-ag-machines/
 use_directory_urls: false
 
+extra:
+  generator: false
 theme:
   name: material
   font: false   # fonts are bundled in docs/vendor/fonts (see extra.css)
