@@ -48,6 +48,8 @@ Figure 2.2-1 repeats the circuit as a still drawing, with a name on each symbol.
 
 A **check valve** permits flow in one direction only. A ball or a cone rests on a seat. Oil from the inlet side lifts the ball and passes, and oil from the other side presses the ball onto the seat and is blocked. In the symbol, the point of the V is at the inlet. Lesson 2.3 examines check valves in detail.
 
+A common jack of this kind is a welded bottle jack with a rated capacity of 2 tons (4,000 lb, about 18 kN). Its published data give a lifting range from 6-7/8 in to 13-1/4 in (about 175 mm to 337 mm), which includes an extension screw at the top of the ram that the operator turns by hand to take up the distance to the load before pumping. The jack has a built-in bypass and overload valve. The overload function limits the pressure, as the overload relief valve in Figure 2.2-1 does. The bypass function returns the oil to the reservoir when the ram reaches the end of its travel, so that more pumping cannot force the ram out of the jack. The load of 4,000 lb in the animation is the rated capacity of such a jack.
+
 The jack therefore contains every function of the path of power in Lesson 1.1. The hand is the prime mover, the plunger with its two check valves is the pump, the passages are the lines, the release valve directs the oil back to the reservoir, and the ram is the actuator. A bottle jack is a complete hydraulic system that one person can carry.
 
 ## Two pistons at one pressure
