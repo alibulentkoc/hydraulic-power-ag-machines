@@ -22,11 +22,11 @@
 
 /* Body text at 18 px on every screen size. */
 .md-typeset {
-  font-size: 18px;
+  font-size: calc(18px * var(--hp-fs, 1));
   line-height: 1.5;
 }
 @media screen and (max-width: 44.9375em) {
-  .md-typeset { font-size: 17px; }
+  .md-typeset { font-size: calc(17px * var(--hp-fs, 1)); }
 }
 
 /* Reading width: prose up to about 90 characters per line (wider than the brief's 75, by request, to cut white space). */
@@ -127,3 +127,14 @@ body, input, .md-typeset {
 .md-typeset .start-button:hover { background: #1E4A66; color: #ffffff; }
 @media (max-width: 700px) { .md-typeset .home-top { grid-template-columns: 1fr; } .md-typeset .home-top img { max-width: 280px; } }
 .md-footer { background: #0F2A3D; }
+
+/* Text size buttons (A-, A, A+) in the header. They also scale the menu, the header and the footer. */
+html { font-size: calc(125% * var(--hp-fs, 1)); }
+@media screen and (min-width: 100em) { html { font-size: calc(137.5% * var(--hp-fs, 1)); } }
+@media screen and (min-width: 125em) { html { font-size: calc(150% * var(--hp-fs, 1)); } }
+.hp-fs { display: flex; gap: 4px; align-items: center; margin: 0 10px; flex: none; }
+.hp-fs button { min-width: 34px; height: 30px; padding: 0 6px; border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 4px; background: transparent; color: #ffffff; font: 700 14px/1 "Atkinson Hyperlegible", Arial, sans-serif; cursor: pointer; }
+.hp-fs button:hover:not(:disabled) { background: #F2A93B; border-color: #F2A93B; color: #0F2A3D; }
+.hp-fs button:focus-visible { outline: 2px solid #F2A93B; outline-offset: 2px; }
+.hp-fs button:disabled { opacity: 0.4; cursor: default; }
+@media screen and (max-width: 30em) { .hp-fs button:nth-child(2) { display: none; } .hp-fs { margin: 0 4px; } }
