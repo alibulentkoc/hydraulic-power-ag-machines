@@ -8,7 +8,7 @@ Cylinders give straight-line motion. Hydraulic motors give turning motion. Machi
 
 Designers choose hydraulic power where a machine needs a large force from a small part, power that goes around corners, simple control and protection from overload. The costs are power lost as heat, the need for clean oil, and the hazards of oil under pressure.
 
-The oil pressure is high enough to push oil through skin. Energy stays in the system after the engine stops, because trapped oil holds a raised load. Before anyone opens a system, the load is lowered or supported, the engine is stopped, the pressure is released and the system is cool.
+The oil pressure is high enough to push oil through skin. Energy stays in the system after the engine stops, because trapped oil holds a raised load. Before anyone loosens a fitting or removes a hose, the load is lowered or supported, the engine is stopped, the pressure is released and the system is cool.
 
 ## Key terms
 
@@ -38,7 +38,7 @@ The oil pressure is high enough to push oil through skin. Energy stays in the sy
 9. Why is it dangerous to use a hand to find a leak?
 10. A loader is raised and the engine is off. What holds the loader up?
 11. What must a person do first after a suspected fluid injection injury?
-12. List the usual steps before anyone opens a hydraulic system.
+12. A hose on a raised front-end loader leaks, and a technician must replace it. List the six steps that the technician does, in order, before the hose comes off.
 
 ## Problems
 

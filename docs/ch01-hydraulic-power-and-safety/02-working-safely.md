@@ -68,7 +68,7 @@ So the worker with the damp hose is in danger two times. A hand on the damp spot
 
     A common wrong answer is "no, because the pump is not running." The pump is not the only source of pressure. A load can put pressure on trapped oil.
 
-## Six steps before anyone opens the system
+## Six steps before anyone loosens a fitting or removes a hose
 
 Follow the procedure of the machine manufacturer. The usual steps are these:
 
