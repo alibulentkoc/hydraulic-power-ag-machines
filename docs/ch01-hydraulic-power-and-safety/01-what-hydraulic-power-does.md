@@ -2,62 +2,62 @@
 
 <p class="lesson-path">Chapter 1. Hydraulic Power and Safety | Lesson 1.1 of 2</p>
 
-An operator moves a lever by hand. A front-end loader lifts a round bale that weighs more than half a ton. No rod or cable connects the lever to the loader arms. How does the lever control such a large force?
+An operator moves a lever by hand, and a front-end loader lifts a round bale that weighs more than half a ton. No rod or cable connects the lever to the loader arms. How can a hand lever control a force of that size?
 
 After this lesson, you will be able to:
 
-- Name the common jobs that hydraulic power does on agricultural machines and on other machines.
-- Follow the path of power from the engine to the load.
-- Find the pump, the directional control valve and the cylinder in a simple circuit diagram.
-- Explain why machine designers choose hydraulic power for some jobs and not for others.
+- Identify the functions that hydraulic power performs on agricultural machines and on other mobile and industrial equipment.
+- Trace the path of power from the prime mover to the load, and state where the energy is converted.
+- Locate the pump, the directional control valve and the cylinder in a simple circuit diagram.
+- Justify the choice of hydraulic power for some functions, and of a mechanical drive for others.
 
-This is the first lesson. You do not need any earlier knowledge of hydraulics.
+This is the first lesson of the book. It assumes no earlier knowledge of hydraulics.
 
 ## Start with a machine: the front-end loader
 
-Operate the loader before you read more. You do not need any equation yet. Move the lever, and watch the oil and the loader. The circuit diagram beside the loader shows the same system with symbols.
+Operate the loader before you read further. No calculation is necessary at this stage. Move the lever and observe both the loader and the oil in its lines. The circuit diagram beside the loader represents the same system with standard symbols.
 
 <iframe class="interactive" src="../ch04-log-splitter/interactive/loader.html" title="Front-end loader: a lever with Raise, Hold and Lower, sliders for engine speed and bucket load, a side view of the tractor and loader with its lift cylinder, a circuit diagram of the lift circuit with ISO symbols, and a table that states the pump flow, cylinder speed, lift time, cylinder force and the state of the relief valve"></iframe>
 
 [Open the loader in a new tab](../ch04-log-splitter/interactive/loader.html){target="_blank" rel="noopener"}
 
-1. Select **Raise**. Follow the red oil from the pump to the cylinders.
-2. Select **Hold**. Find what keeps the bucket up.
-3. Select **Lower**. Find where the oil from the cylinders goes.
-4. Increase the engine speed and select **Raise** again. Find what changes.
-5. Make the load heavier in steps until the loader does not lift. Read what the relief valve does.
+1. Select **Raise**. Follow the high-pressure oil (red) from the pump to the lift cylinders.
+2. Select **Hold**. Determine what keeps the bucket raised.
+3. Select **Lower**. Determine where the oil that leaves the cylinders goes.
+4. Increase the engine speed and select **Raise** again. Identify which quantities change and which do not.
+5. Increase the load in steps until the loader no longer lifts it. Read the state of the relief valve at that point.
 
 ## What you just saw
 
-The loader is a **hydraulic system**: it uses oil under pressure to move power from one place to another. The engine drives a pump. The pump pushes oil through hoses and tubes. The oil pushes on a cylinder, and the cylinder moves the load.
+The loader is a **hydraulic system**: a system that transmits power from one location to another by means of oil under pressure. The engine drives a pump, the pump forces oil through hoses and tubes, and the oil acts on the piston of a cylinder, which moves the load.
 
-The oil does not make power. The engine makes the power. The oil only carries it, in the same way that a drive shaft or a belt carries power. The difference is that oil can go through a flexible hose to almost any place on the machine.
+The oil is not a source of power. The engine supplies all of the power, and the oil transmits it, as a drive shaft or a belt does in a mechanical drive. The practical difference is that oil can be routed through a flexible hose to almost any point on the machine.
 
-This answers the question about the lever. The operator's hand does not lift the bale. It only moves a valve. The valve directs oil that carries the engine's power to the loader cylinders.
+This explains the lever. The operator's hand does not lift the bale. It shifts a valve, and the valve directs the oil that carries the engine's power to the lift cylinders. The force at the lever is therefore small and independent of the load.
 
 ## From the engine to the load
 
-Each hydraulic system has the same basic path. Figure 1.1-1 shows it two times: in words, and with the symbols that you saw in the circuit diagram of the loader.
+Every hydraulic system has the same basic path of power. Figure 1.1-1 shows this path in two forms: in words, and with the symbols that appeared in the circuit diagram of the loader.
 
 <figure markdown>
 ![Six boxes joined by arrows: engine, pump, hoses and tubes, control valve, cylinder, load. Below each box is its circuit symbol: a square with the letter M, a circle with a triangle, a line, three boxes with arrows, a rectangle with a piston and rod, and a weight. Mechanical power from the engine becomes hydraulic power at the pump and becomes mechanical power again at the cylinder.](assets/power-path.svg)
 <figcaption>Figure 1.1-1. The path of power in a hydraulic system, in words and in ISO 1219-1 symbols (simplified). The pump changes the engine's mechanical power into hydraulic power. The cylinder changes it back into mechanical power at the load. <a href="assets/power-path.svg" target="_blank" rel="noopener">Open the drawing larger</a>.</figcaption>
 </figure>
 
-1. The engine turns the pump shaft.
-2. The pump pushes oil into the lines.
-3. Hoses and tubes carry the oil.
-4. The directional control valve (DCV) sends the oil where the operator chooses. This is the part that the lever moves.
-5. A cylinder or a hydraulic motor uses the oil to push, pull or turn. A part that changes hydraulic power back into motion is called an **actuator**.
+1. The prime mover, here the engine, turns the pump shaft and supplies mechanical power.
+2. The pump converts this mechanical power into hydraulic power: a flow of oil that can work against pressure.
+3. Hoses and tubes carry the oil to the point of use.
+4. The directional control valve (DCV) directs the oil to the side of the actuator that the operator selects. This is the component that the lever shifts.
+5. The **actuator**, a cylinder or a hydraulic motor, converts the hydraulic power back into mechanical power: a force with linear motion, or a torque with rotation.
 6. The load moves.
 
-Some power is lost on the way. Friction in the pump, the lines, the valves and the cylinder changes part of the power into heat. This is why hydraulic oil gets warm when a machine works.
+The energy is therefore converted two times, at the pump and at the actuator, and part of it is lost at each step. Friction in the pump, the lines, the valves and the cylinder converts some of the power into heat, which is why the oil temperature rises when a machine works.
 
-You do not need to remember the symbols now. Lesson 3.1 explains each one. From this lesson, keep one habit: when you see a machine, look for this path, and when you see a circuit diagram, look for the same path in it.
+It is not necessary to memorize the symbols at this point, because Lesson 3.1 explains each one. The habit to develop from the first lesson is this: on any machine, look for this path, and in any circuit diagram, look for the same path.
 
 ## Where you find hydraulics: from simple to complex
 
-Hydraulic machines are not all alike. Some have one cylinder and a hand pump. Some have many cylinders and motors that work at the same time. Table 1.1-1 puts common machines in three levels. This book follows the same order: each lesson adds one new part or one new idea to what you know.
+Hydraulic machines differ widely in complexity. The simplest have one cylinder and a hand pump. The most complex have many cylinders and motors that operate at the same time from one or more pumps. Table 1.1-1 arranges common machines in three levels of complexity. This book follows the same sequence, and each lesson adds one component or one concept to those already covered.
 
 <p class="table-caption">Table 1.1-1. Hydraulic machines from simple to complex. Machines differ; these are common examples.</p>
 
@@ -80,60 +80,60 @@ Hydraulic machines are not all alike. Some have one cylinder and a hand pump. So
 | Complex | Bulldozer or truck crane | Raise and tilt the blade; extend and raise the boom | Cylinders; hydraulic motors | Engine |
 | Complex | Combine | Raise the header; drive the reel; steer; drive the wheels on many models | Cylinders; hydraulic motors | Engine |
 
-The simple machines have the same path of power as the complex ones. A bottle jack has a pump, a valve and a cylinder, as an excavator has. The difference is the number of parts and the number of motions at the same time.
+The simple machines have the same path of power as the complex ones. A bottle jack has a pump, valves and a cylinder, as an excavator does. The difference lies in the number of components and in the number of functions that operate simultaneously.
 
-The table also has two kinds of motion. Cylinders give straight-line motion: lift, fold, tilt, steer, press. Hydraulic motors give turning motion: fans, reels, belts, spinners and wheels.
+The table also shows the two classes of actuator. Cylinders are linear actuators: they lift, fold, tilt, steer and press. Hydraulic motors are rotary actuators: they drive fans, reels, belts, spinners and wheels.
 
 ??? question "Check your understanding 1: Cylinder or motor?"
     A grain cart has an unloading auger that turns, and a spout that tilts up and down. Which actuator fits each job?
 
-    A hydraulic motor turns the auger. A cylinder tilts the spout.
+    A hydraulic motor drives the auger, and a cylinder tilts the spout.
 
-    An auger must turn continuously, and a motor gives turning motion. The spout moves through a short straight path and then stops, and a cylinder does that.
+    The auger requires continuous rotation, which a motor provides. The spout moves through a limited stroke and then holds its position, which is the function of a cylinder.
 
 ## Why designers choose hydraulics, and when they do not
 
-Hydraulic power has four main advantages on a mobile machine.
+Hydraulic power has four principal advantages on a mobile machine.
 
-- A small part gives a large force. A cylinder that you can carry in one hand can lift more than a ton. Chapter 2 explains how.
-- Power goes around corners. A hose can bend and move with the machine. A shaft or a chain cannot easily reach the end of a folding boom.
-- Control is smooth and simple. One lever controls direction. The operator can start, stop, reverse and hold a load without a clutch or a gearbox.
-- The system protects itself from overload. A valve called the relief valve limits the pressure. If the load is too heavy, the system stops pushing harder and the parts are not damaged. You saw this in the last step with the loader, and Lesson 3.1 shows the valve.
+- High power density. A small component produces a large force: a cylinder that one person can carry can lift more than a ton. Chapter 2 explains the principle.
+- Flexible power transmission. A hose bends and moves with the machine, so power reaches locations that a shaft or a chain cannot reach easily, such as the end of a folding boom.
+- Simple and smooth control. One lever controls the direction of motion, and the operator can start, stop, reverse and hold a load without a clutch or a gearbox.
+- Built-in overload protection. The relief valve limits the system pressure. When the load exceeds the capacity of the system, the pressure stops rising and the components are not damaged. The last step with the loader demonstrated this, and Lesson 3.1 examines the valve.
 
-It also has three costs.
+It also has three disadvantages.
 
-- Part of the power changes into heat. For a job that runs all day at constant speed, such as driving a gearbox, a mechanical drive usually wastes less power.
-- The system needs clean oil and good seals. Leaks and dirt cause most failures. Chapter 14 covers contamination.
-- Oil under pressure can injure people. Lesson 1.2 covers safety.
+- Lower efficiency. Part of the input power is converted into heat. For a function that runs for long periods at constant speed, a mechanical drive usually has lower losses.
+- Sensitivity to contamination. The system depends on clean oil and on seals in good condition, and most failures begin with contamination or leakage. Chapter 14 covers this subject.
+- Hazards from oil under pressure. Lesson 1.2 covers safe working practice.
 
-So designers use hydraulics where a machine needs large forces, flexible routing and easy control. They use mechanical drives where efficiency at constant speed is more important.
+Designers therefore select hydraulic power where a machine requires large forces, flexible routing and simple control, and they select mechanical drives where efficiency at constant speed is the main requirement.
 
 ??? question "Check your understanding 2: Where does the power come from?"
     A student says: "The hydraulic pump is what gives the loader its power." Is this correct?
 
-    No. The engine gives the power. The pump only changes the engine's mechanical power into oil flow under pressure.
+    No. The engine supplies the power. The pump only converts the mechanical power of the engine into a flow of oil under pressure.
 
-    This matters because a hydraulic system can never deliver more power than the engine gives the pump. If a loader works slowly at low engine speed, the cause is often the pump flow, which goes down with engine speed on many tractors.
+    The distinction has a practical consequence: a hydraulic system cannot deliver more power than the engine supplies to the pump. When a loader works slowly at low engine speed, the usual cause is the pump flow rate, which on many tractors decreases in proportion to the engine speed.
 
 ## Find the path on a real tractor
 
-Look at a tractor with a front-end loader and find the path of power.
+Examine a tractor with a front-end loader and locate each part of the path of power.
 
-- The pump is usually inside the tractor or mounted on the engine. You may not see it.
-- The directional control valve is connected to the loader lever (often a joystick) near the operator's right hand.
-- The hoses run from the valve along the loader arms. Each cylinder has two hoses.
-- Two lift cylinders raise the arms. One or two more cylinders tilt the bucket.
+- The pump is usually inside the tractor housing or mounted on the engine, and it may not be visible.
+- The directional control valve is connected to the loader control (often a joystick) near the operator's right hand.
+- The hoses run from the valve along the loader arms. Each double-acting cylinder has two hoses.
+- Two lift cylinders raise the arms, and one or two more cylinders tilt the bucket.
 
-When the system works normally, the load moves smoothly when the lever moves and stops when the lever returns to the center. Signs of a problem include a load that slowly sinks, jerky motion, oil on the hoses or the ground, and unusual noise from the pump. Later chapters explain the causes.
+In normal operation, the load moves smoothly when the lever moves and stops when the lever returns to the center position. The common signs of a fault are a load that slowly sinks, irregular motion, oil on the hoses or on the ground, and unusual noise from the pump. Later chapters relate each of these signs to its cause.
 
 ## What to remember
 
-- A hydraulic system carries power with oil under pressure. The engine supplies the power, not the pump and not the oil.
-- The path of power is: engine, pump, lines, directional control valve, actuator, load. A circuit diagram shows the same path with symbols.
-- The lever only moves a valve. The oil carries the force.
-- Cylinders give straight-line motion. Hydraulic motors give turning motion. Do not mix them up.
-- Hydraulics give large forces, flexible routing, easy control and overload protection.
-- The costs are power lost as heat, the need for clean oil, and hazards from oil under pressure. Oil under pressure is never harmless.
+- A hydraulic system transmits power by means of oil under pressure. The prime mover supplies the power. The pump and the oil do not.
+- The path of power is: prime mover, pump, lines, directional control valve, actuator, load. Energy is converted at the pump and again at the actuator. A circuit diagram shows the same path with symbols.
+- The lever shifts a valve. The oil transmits the force.
+- A cylinder is a linear actuator, and a hydraulic motor is a rotary actuator.
+- The advantages of hydraulic power are high power density, flexible routing, simple control and overload protection.
+- The disadvantages are lower efficiency (losses appear as heat), sensitivity to contamination, and the hazards of oil under pressure.
 
 ## Quick quiz
 

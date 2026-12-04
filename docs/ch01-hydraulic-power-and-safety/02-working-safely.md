@@ -2,35 +2,35 @@
 
 <p class="lesson-path">Chapter 1. Hydraulic Power and Safety | Lesson 1.2 of 2</p>
 
-A tractor is parked with the engine off. The loader is raised, and a hose near the bucket has a damp spot. A worker wants to wipe the spot with a hand to find the leak, and then loosen the fitting. The engine is off. Is this safe?
+A tractor is parked with the engine off. The loader is raised, and a hose near the bucket has a damp spot. A worker intends to wipe the spot by hand to locate the leak and then to loosen the fitting. Because the engine is off, the worker assumes that the system is safe. Is that assumption correct?
 
-It is not. This lesson explains why.
+It is not, and this lesson explains why.
 
 After this lesson, you will be able to:
 
-- Name the main hazards of hydraulic systems and explain what causes each one.
-- Explain why a hydraulic system can be dangerous with the engine off.
-- List the steps to take before anyone works on a hydraulic system.
-- State what to do after a suspected fluid injection injury.
+- Identify the principal hazards of hydraulic systems and the cause of each one.
+- Explain why a hydraulic system can remain dangerous after the engine stops.
+- Apply the standard sequence of steps that makes a system safe before a repair.
+- State the correct response to a suspected fluid injection injury.
 
-You need two ideas from Lesson 1.1. Oil under pressure carries the power in a hydraulic system. In Hold, the directional control valve (DCV) traps the oil in the cylinder, and the trapped oil holds the load.
+The lesson builds on two points from Lesson 1.1. Oil under pressure transmits the power in a hydraulic system. In the Hold position, the directional control valve (DCV) traps the oil in the cylinders, and this trapped oil supports the load.
 
 ## Look at the damp hose first
 
 ![Two drawings of a hose with a fine jet of oil from a pinhole. In the first, marked Wrong, a hand is close to the hose and the jet reaches it. In the second, marked Right, a piece of cardboard on a long handle is in the jet, and the hand is far away. Below, two bars compare the pressure in a car tire, 35 psi, with the pressure in a loader hose, 2,500 psi.](assets/leak-check.svg)
 <figcaption>Figure 1.2-1. How to look for a leak, and how high the pressure is. Simplified.</figcaption>
 
-The drawing shows the hose of the worker two times. On the left, the hand is in the path of a jet of oil that the worker cannot see. On the right, a piece of cardboard finds the leak, and the hand stays far away.
+The drawing shows the same hose in two situations. On the left, the hand is in the path of a jet of oil that is too fine to see. On the right, a piece of cardboard locates the leak while the hand stays at a safe distance.
 
-The bars under the drawing show the reason. A car tire holds about 35 psi (about 0.24 MPa). The oil in a loader hose is often between about 2,000 and 3,000 psi (about 14 to 21 MPa, or 140 to 210 bar). That is 70 times the tire pressure or more. The exact value depends on the machine, so check the operator's manual.
+The bars below the drawing give the reason. A car tire holds about 35 psi (about 0.24 MPa). The operating pressure in a loader hose is typically between 2,000 and 3,000 psi (about 14 to 21 MPa, or 140 to 210 bar), which is 70 times the tire pressure or more. The exact value depends on the machine and is given in the operator's manual.
 
 ## Three facts behind most injuries
 
-1. The pressure is high enough to push oil through skin.
-2. Energy stays in the system after the engine stops. A raised load, trapped oil and some parts called accumulators all store energy.
-3. The oil is hot during work and after it.
+1. The operating pressure is high enough to drive oil through the skin.
+2. The system stores energy after the engine stops. A raised load, trapped oil and components called accumulators all hold stored energy.
+3. The oil is hot during operation and for some time afterward.
 
-These facts are the same for a tractor loader, a truck liftgate, a shop press and an excavator.
+These three facts apply equally to a tractor loader, a truck liftgate, a shop press and an excavator.
 
 ## The hazards and how to avoid them
 
@@ -48,29 +48,29 @@ These facts are the same for a tractor loader, a truck liftgate, a shop press an
 
 ### Oil that goes through the skin
 
-A pinhole leak in a hose can be almost invisible. The jet of oil can go through a glove and the skin under it. The wound often looks like a small puncture and may not hurt much at first. But the oil spreads inside the tissue and damages it. Without fast surgery, the result can be the loss of a finger, a hand or more.
+A pinhole leak in a hose can be almost invisible. The jet of oil can penetrate a glove and the skin under it. The wound often looks like a small puncture and may cause little pain at first, but the oil spreads through the tissue and destroys it. Without prompt surgical treatment, the result can be the loss of a finger, a hand or more.
 
 !!! danger "Suspected fluid injection is a medical emergency"
     If oil may have gone through the skin, go to an emergency room immediately, even if the wound looks small. Tell the staff that it is a high-pressure fluid injection injury. Do not wait to see if it gets worse.
 
 ### A raised load with the engine off
 
-In Lesson 1.1 you selected Hold on the loader. The oil trapped in the cylinders held the load. Nothing else held it. With the engine off, the trapped oil is still there, and it is still under pressure.
+In Lesson 1.1, the Hold position of the loader trapped the oil in the lift cylinders, and that oil alone supported the load. When the engine stops, the trapped oil remains in the cylinders and remains under pressure, because the weight of the load still acts on it.
 
-If someone loosens a fitting, cuts a hose or moves a lever, that oil escapes and the load comes down. People have been crushed under loader arms, raised implements, dump beds and liftgates in this way. The same rule applies to a jack: a vehicle on a bottle jack is held only by oil, so put stands under it before anyone goes below.
+If a fitting is loosened, a hose is cut or a lever is moved, the oil escapes and the load descends. People have been crushed under loader arms, raised implements, dump beds and liftgates in this way. The same principle applies to a jack: a vehicle on a bottle jack is supported only by oil, so stands must be placed under it before anyone works below.
 
-So the worker with the damp hose is in danger two times. A hand on the damp spot risks a fluid injection, because the hose is still under pressure from the raised loader. A loose fitting can drop the loader.
+The worker with the damp hose is therefore exposed to two hazards. A hand on the damp spot risks a fluid injection injury, because the raised loader keeps the hose under pressure. A loosened fitting can release the oil and drop the loader.
 
 ??? question "Check your understanding 1: Engine off"
     A sprayer boom is raised and the engine is off. Is there pressure in the hoses of the boom lift cylinder?
 
-    Yes. The weight of the boom pushes on the oil trapped in the lift cylinder and its hoses. The pressure stays until the boom is lowered onto its supports or the ground.
+    Yes. The weight of the boom acts on the oil that is trapped in the lift cylinder and its hoses. The pressure remains until the boom is lowered onto its supports or onto the ground.
 
-    A common wrong answer is "no, because the pump is not running." The pump is not the only source of pressure. A load can put pressure on trapped oil.
+    A common incorrect answer is "no, because the pump is not running." The pump is not the only source of pressure: a load also pressurizes the oil that supports it.
 
 ## Six steps before anyone loosens a fitting or removes a hose
 
-Follow the procedure of the machine manufacturer. The usual steps are these:
+The procedure of the machine manufacturer always takes precedence. The standard sequence is as follows:
 
 1. Lower all implements, loaders and booms to the ground, or support them with the mechanical locks or stands that the manufacturer specifies. Do not rely on a jack or on the hydraulic system to hold a load that someone will be under.
 2. Stop the engine and remove the key.
@@ -79,9 +79,9 @@ Follow the procedure of the machine manufacturer. The usual steps are these:
 5. Wear safety glasses and gloves.
 6. Loosen fittings slowly. If oil sprays out or a part starts to move, stop and tighten the fitting. Pressure is still present.
 
-After the repair, keep people away from the machine when you start it and when you operate each function for the first time. Check for leaks with cardboard, not with a hand.
+After the repair, keep all persons clear of the machine when it is started and when each function is operated for the first time. Check for leaks with cardboard, never by hand.
 
-For real service and maintenance, use the manufacturer's procedures and work under the supervision of a trained person. This lesson gives general principles only.
+For actual service and maintenance, follow the manufacturer's procedures and work under the supervision of a trained person. This lesson presents general principles only.
 
 ??? question "Check your understanding 2: The damp hose"
     Go back to the worker and the damp hose. List what the worker must do, in order, before touching the hose.
@@ -92,7 +92,7 @@ For real service and maintenance, use the manufacturer's procedures and work und
 
 ## Habits for each day, on the farm and in the shop
 
-Good habits prevent most hydraulic injuries.
+Most hydraulic injuries are prevented by routine practice, not by special equipment.
 
 - Look at the hoses when you grease the machine. Replace a hose that has a cracked or worn cover, a bulge, a kink or exposed wire.
 - Connect and disconnect couplers with the pressure released. A coupler that does not connect usually has trapped pressure behind it. Release the pressure. Do not force the coupler.

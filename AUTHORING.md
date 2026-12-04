@@ -322,3 +322,10 @@ No "Part" labels. The order of the chapters carries the approach.
 15. Electronic Control on the Tractor and the Combine
 
 Chapters 1 to 6 are one cylinder. 7 and 8 are one motor. 9 and 10 are one cylinder and one motor. 11 and 12 are two cylinders and one motor. 13 to 15 are many actuators.
+
+## Reading level (instructor, December 4, 2026)
+
+- Write for a student of junior or senior standing in agriculture, agricultural engineering, agricultural systems technology, agricultural mechanization or mechanical engineering.
+- Use the correct technical terms (prime mover, actuator, linear and rotary actuator, operating pressure, flow rate, displacement, efficiency, stored energy) and define each one at first use.
+- Write connected, well-formed sentences that give the reason with the fact. Do not write in the short, repeated sentences of a primer. Sentences stay clear and of moderate length.
+- This replaces the earlier rule to write in Simplified Technical English for the lesson text. The other rules stay: plain statements, exact words, no decorative details, ASCII punctuation.
