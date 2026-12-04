@@ -48,7 +48,7 @@ The oil pressure is high enough to push oil through skin. Energy stays in the sy
 4. In the loader animation of Lesson 1.1, set the engine speed to its lowest value and then to its highest value. Record the time for a full lift at each speed. Which part of the system changed, and which part did not?
 5. In the same animation, find the smallest load at which the relief valve opens. Record the load and the cylinder pressure. Explain in two sentences why the loader does not lift a heavier load.
 6. A dump trailer is raised and its hose is cracked. Put these steps in the correct order and add the step that is missing: stop the tractor engine; loosen the fitting slowly; release the pressure; put on safety glasses and gloves.
-7. Place each machine in a level of Table 1.1-1 (simple, medium or complex) and give your reason: (a) a hydraulic floor jack, (b) a round baler, (c) a backhoe loader.
+7. Place each machine in a level of Table 1.1-2 (simple, medium or complex) and give your reason: (a) a hydraulic floor jack, (b) a round baler, (c) a backhoe loader.
 8. A student says: "The pump is off, so the hoses have no pressure." Give one example of a machine and a situation in which this statement is wrong.
 
 ??? question "Answers to the odd-numbered review questions and problems"

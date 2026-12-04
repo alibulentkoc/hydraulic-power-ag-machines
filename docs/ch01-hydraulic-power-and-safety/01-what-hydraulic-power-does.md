@@ -7,7 +7,7 @@ An operator moves a lever by hand, and a front-end loader lifts a round bale tha
 After this lesson, you will be able to:
 
 - Identify the functions that hydraulic power performs on agricultural machines and on other mobile and industrial equipment.
-- Trace the path of power from the prime mover to the load, and state where the energy is converted.
+- Trace the path of power from the prime mover to the load, and state the energy conversion at each component.
 - Locate the pump, the directional control valve and the cylinder in a simple circuit diagram.
 - Justify the choice of hydraulic power for some functions, and of a mechanical drive for others.
 
@@ -44,22 +44,36 @@ Every hydraulic system has the same basic path of power. Figure 1.1-1 shows this
 <figcaption>Figure 1.1-1. The path of power in a hydraulic system, in words and in ISO 1219-1 symbols (simplified). The pump changes the engine's mechanical power into hydraulic power. The cylinder changes it back into mechanical power at the load. <a href="assets/power-path.svg" target="_blank" rel="noopener">Open the drawing larger</a>.</figcaption>
 </figure>
 
-1. The prime mover, here the engine, turns the pump shaft and supplies mechanical power.
-2. The pump converts this mechanical power into hydraulic power: a flow of oil that can work against pressure.
-3. Hoses and tubes carry the oil to the point of use.
+1. The **prime mover** is the machine that supplies mechanical energy to the system. In an internal combustion engine, the combustion of the fuel releases its chemical energy, and the engine converts part of that energy into mechanical energy at the crankshaft. An electric motor converts electrical energy into mechanical energy at its shaft.
+2. The crankshaft of the engine, or the shaft of the electric motor, drives the pump shaft. The pump converts the mechanical energy into hydraulic energy: a flow of oil that can do work against pressure.
+3. Hoses and tubes transmit the hydraulic energy to the point of use.
 4. The directional control valve (DCV) directs the oil to the side of the actuator that the operator selects. This is the component that the lever shifts.
-5. The **actuator**, a cylinder or a hydraulic motor, converts the hydraulic power back into mechanical power: a force with linear motion, or a torque with rotation.
+5. The **actuator** converts the hydraulic energy back into mechanical energy. A cylinder delivers it as a force with linear motion. A hydraulic motor delivers it as a torque with rotation.
 6. The load moves.
 
-The energy is therefore converted two times, at the pump and at the actuator, and part of it is lost at each step. Friction in the pump, the lines, the valves and the cylinder converts some of the power into heat, which is why the oil temperature rises when a machine works.
+Table 1.1-1 summarizes these conversions. In each form, the power is the product of two quantities: one that measures effort and one that measures rate of motion.
+
+<p class="table-caption">Table 1.1-1. Energy conversions in a hydraulic system, and the two quantities whose product is the power in each form.</p>
+
+| Component | Energy that enters | Energy that leaves | Power is the product of |
+| --- | --- | --- | --- |
+| Internal combustion engine | Chemical (fuel), released by combustion | Mechanical, at the crankshaft | Torque and rotational speed |
+| Electric motor | Electrical | Mechanical, at the motor shaft | Torque and rotational speed |
+| Pump | Mechanical, at the pump shaft | Hydraulic | Pressure and flow rate |
+| Cylinder | Hydraulic | Mechanical, at the rod | Force and linear velocity |
+| Hydraulic motor | Hydraulic | Mechanical, at the motor shaft | Torque and rotational speed |
+
+A machine has one of the two prime movers and one or more actuators. A tractor loader has an engine and cylinders. A truck liftgate has an electric motor, supplied by the 12 V battery, and a cylinder.
+
+No conversion is complete. At each step, friction and internal leakage convert part of the energy into heat, so the mechanical power at the actuator is always less than the mechanical power at the pump shaft. This heat is the reason that the oil temperature rises when a machine works. Later chapters express these losses as the efficiency of each component.
 
 It is not necessary to memorize the symbols at this point, because Lesson 3.1 explains each one. The habit to develop from the first lesson is this: on any machine, look for this path, and in any circuit diagram, look for the same path.
 
 ## Where you find hydraulics: from simple to complex
 
-Hydraulic machines differ widely in complexity. The simplest have one cylinder and a hand pump. The most complex have many cylinders and motors that operate at the same time from one or more pumps. Table 1.1-1 arranges common machines in three levels of complexity. This book follows the same sequence, and each lesson adds one component or one concept to those already covered.
+Hydraulic machines differ widely in complexity. The simplest have one cylinder and a hand pump. The most complex have many cylinders and motors that operate at the same time from one or more pumps. Table 1.1-2 arranges common machines in three levels of complexity. This book follows the same sequence, and each lesson adds one component or one concept to those already covered.
 
-<p class="table-caption">Table 1.1-1. Hydraulic machines from simple to complex. Machines differ; these are common examples.</p>
+<p class="table-caption">Table 1.1-2. Hydraulic machines from simple to complex. Machines differ; these are common examples.</p>
 
 | Level | Machine | Hydraulic job | Actuators | Pump driven by |
 | --- | --- | --- | --- | --- |
@@ -129,7 +143,9 @@ In normal operation, the load moves smoothly when the lever moves and stops when
 ## What to remember
 
 - A hydraulic system transmits power by means of oil under pressure. The prime mover supplies the power. The pump and the oil do not.
-- The path of power is: prime mover, pump, lines, directional control valve, actuator, load. Energy is converted at the pump and again at the actuator. A circuit diagram shows the same path with symbols.
+- The path of power is: prime mover, pump, lines, directional control valve, actuator, load. A circuit diagram shows the same path with symbols.
+- The prime mover supplies mechanical energy: an internal combustion engine from the combustion of fuel, at its crankshaft, and an electric motor from electrical energy, at its shaft. The shaft of the prime mover drives the pump shaft. The pump converts mechanical energy into hydraulic energy. The cylinder or the hydraulic motor converts hydraulic energy back into mechanical energy.
+- Mechanical power is torque times rotational speed, or force times linear velocity. Hydraulic power is pressure times flow rate.
 - The lever shifts a valve. The oil transmits the force.
 - A cylinder is a linear actuator, and a hydraulic motor is a rotary actuator.
 - The advantages of hydraulic power are high power density, flexible routing, simple control and overload protection.
