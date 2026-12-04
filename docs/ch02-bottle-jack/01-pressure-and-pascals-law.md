@@ -342,10 +342,10 @@ Force is pressure multiplied by the piston area.
 
     (a) 18 MPa. (b) about \( 180 \times 14.5 = 2{,}610 \) psi.
 
-??? question "Practice 5: Explain"
-    Two neighbors compare tractors. One says, "My tractor has higher pressure, so it must have a bigger pump." Use the ideas of this lesson and of Lesson 3.1 to explain what is wrong with this statement.
+??? question "Practice 5: What the gauge indicates"
+    Two neighbors compare tractors while each one lifts a load. The gauge of the first tractor indicates a higher pressure, and its owner concludes: "My tractor has higher pressure, so it must have a bigger pump." Use \( p = F / A \) to explain why the gauge reading does not indicate the size of the pump.
 
-    The pump makes flow. The load sets the pressure, and the relief valve limits it. A higher pressure reading means a heavier load, a smaller cylinder or a higher relief valve setting. It does not show the size of the pump.
+    The gauge indicates the pressure that the load produces in the lift cylinder, which is the load divided by the cross-sectional area of the piston. A heavier load or a smaller piston gives a higher reading with a pump of any size. The size of the pump determines the volume of oil that it delivers each minute, and therefore the speed of the cylinder, not the pressure.
 
 ??? question "Practice 6: Safety"
     A raised header rests on its lift cylinders with the engine off. Why is it dangerous to loosen a hose fitting on one of those cylinders?

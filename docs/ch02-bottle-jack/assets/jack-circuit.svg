@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#24292f">
+<title id="t">Circuit of a bottle jack with ISO 1219-1 symbols</title>
+<desc id="d">From left to right: the reservoir, the suction check valve, the pump plunger with its handle, the delivery check valve, the ram with the load, the release valve and the overload relief valve. The release valve and the overload relief valve each connect the line under the ram to the reservoir.</desc>
+<text x="20" y="26" font-weight="bold" font-size="16">Circuit of a bottle jack (ISO 1219-1 symbols, simplified)</text>
+<g transform="translate(0,34)">
+<g stroke="#24292f" stroke-width="2" fill="none" stroke-linejoin="round">
+<!-- lines -->
+<path d="M130,330 V280 M130,236 V190 H250 M294,190 H560 M130,190 V150 M390,190 V150 M470,190 V232 M470,268 V330 M560,190 V230 M560,270 V330"/>
+<!-- reservoir symbols -->
+<path d="M112,322 v14 h36 v-14 M452,322 v14 h36 v-14 M542,322 v14 h36 v-14"/>
+<!-- suction check valve: free flow upward, point of the V at the inlet (below) -->
+<path d="M116,246 L130,280 L144,246"/>
+<circle cx="130" cy="258" r="8" fill="#ffffff"/>
+<path d="M130,250 V236"/>
+<!-- delivery check valve: free flow to the right, point of the V at the inlet (left) -->
+<path d="M284,176 L250,190 L284,204"/>
+<circle cx="272" cy="190" r="8" fill="#ffffff"/>
+<path d="M280,190 H294"/>
+<!-- pump plunger: small single-acting cylinder with a hand lever -->
+<rect x="112" y="80" width="36" height="70" fill="#ffffff"/>
+<path d="M112,112 H148 M130,112 V50"/>
+<path d="M70,62 L230,34" stroke-width="3"/>
+<circle cx="70" cy="62" r="5" fill="#24292f"/>
+<circle cx="130" cy="51" r="4" fill="#ffffff"/>
+<path d="M70,62 V80 M58,80 H82"/>
+<!-- ram: large single-acting cylinder with the load -->
+<rect x="350" y="70" width="80" height="80" fill="#ffffff"/>
+<path d="M350,112 H430" stroke-width="5"/>
+<path d="M390,112 V52" stroke-width="8"/>
+<rect x="352" y="22" width="76" height="30" fill="#e7d7a8"/>
+<!-- release valve: manual shut-off valve -->
+<path d="M458,232 h24 l-24,36 h24 z" fill="#ffffff"/>
+<path d="M470,250 H500 M500,240 V260"/>
+<!-- overload relief valve -->
+<rect x="540" y="230" width="40" height="40" fill="#ffffff"/>
+<path d="M550,236 V258"/>
+<path d="M580,250 l4,-8 l7,16 l7,-16 l7,16 l4,-8"/>
+<path d="M560,206 H522 V250 H540" stroke-dasharray="6 4" stroke-width="1.5"/>
+</g>
+<path d="M550,264 l-5,-10 h10 z" fill="#24292f"/>
+<g fill="#24292f">
+<circle cx="130" cy="190" r="4"/><circle cx="390" cy="190" r="4"/><circle cx="470" cy="190" r="4"/><circle cx="560" cy="206" r="3.5"/>
+</g>
+<text x="390" y="42" text-anchor="middle" font-size="13">Load</text>
+<text x="238" y="52">Handle</text>
+<text x="158" y="104">Pump plunger</text>
+<text x="158" y="122" font-size="13" fill="#57606a">(small piston)</text>
+<text x="440" y="104">Ram</text>
+<text x="440" y="122" font-size="13" fill="#57606a">(large piston)</text>
+<text x="152" y="258">Suction</text><text x="152" y="275">check valve</text>
+<text x="272" y="222" text-anchor="middle">Delivery check valve</text>
+<text x="462" y="290" text-anchor="end">Release</text><text x="462" y="307" text-anchor="end">valve</text>
+<text x="600" y="290">Overload</text><text x="600" y="307">relief valve</text>
+<text x="130" y="356" text-anchor="middle">Reservoir</text>
+<text x="515" y="372" text-anchor="middle" font-size="13" fill="#57606a">The three reservoir symbols are the same reservoir.</text>
+</g>
+</svg>
