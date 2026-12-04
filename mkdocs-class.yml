@@ -1,5 +1,5 @@
 INHERIT: mkdocs.yml
-site_name: "Hydraulic Power for Agricultural Machines: An Interactive Guide (Class edition)"
+site_name: "Hydraulic Power: An Interactive Approach (Class edition)"
 site_dir: site-class
 # Class edition builds every page.
 exclude_docs: |

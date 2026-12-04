@@ -1,4 +1,4 @@
-# Hydraulic Power for Agricultural Machines: An Interactive Guide
+# Hydraulic Power: An Interactive Approach
 
 A self-paced e-book that teaches hydraulic power through agricultural machines. Every chapter runs in a web browser, with animations, worked examples and self-check activities.
 

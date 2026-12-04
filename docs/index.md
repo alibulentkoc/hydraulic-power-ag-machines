@@ -1,6 +1,6 @@
-# Hydraulic Power for Agricultural Machines
+# Hydraulic Power
 
-**An Interactive Guide**
+**An Interactive Approach**
 
 This book teaches hydraulic power through the machines that use it on the farm. You do not need a hydraulic trainer or simulation software. Every chapter runs in a web browser.
 
