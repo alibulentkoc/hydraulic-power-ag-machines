@@ -125,7 +125,7 @@ Two secondary effects are small enough to neglect in most calculations. The weig
 
 ### Why the fluid is a liquid
 
-A liquid is nearly incompressible. The volume of hydraulic oil decreases by only about 0.5% for each 1,000 psi (7 MPa) of pressure. When the pump delivers oil to a cylinder, the piston therefore moves at once and holds its position firmly under load.
+A liquid is nearly incompressible. The volume of hydraulic oil decreases by only approximately 0.5% for each 1,000 psi (7 MPa) of pressure. The exact value depends on the oil and on its operating temperature, and air in the oil makes it considerably larger. When the pump delivers oil to a cylinder, the piston therefore moves at once and holds its position firmly under load.
 
 A gas is highly compressible and behaves like a spring. A cylinder that is filled with air moves in a soft, elastic way and cannot hold a heavy load at an exact position. Air that is mixed into hydraulic oil causes the same fault: the cylinder responds slowly and moves irregularly (Chapter 10).
 
