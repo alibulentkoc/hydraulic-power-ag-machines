@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 200" width="950" height="200" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#24292f">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 276" width="950" height="276" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#24292f">
 <title id="t">The path of power in a hydraulic system</title>
 <desc id="d">Six boxes joined by arrows from left to right: engine, pump, hoses and tubes, control valve, cylinder, load. The engine gives mechanical power. The pump changes it to hydraulic power, which the hoses and valve carry and direct. The cylinder changes it back to mechanical power that moves the load.</desc>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#24292f"/></marker></defs>
@@ -13,14 +13,28 @@
 <text x="397" y="76" text-anchor="middle" font-weight="bold">Hoses and tubes</text><text x="397" y="98" text-anchor="middle" font-size="13">carry the oil</text><text x="397" y="116" text-anchor="middle" font-size="13">under pressure</text>
 <line x1="465" y1="92" x2="484" y2="92" stroke="#24292f" stroke-width="2" marker-end="url(#a)"/>
 <rect x="488" y="50" width="130" height="84" rx="6" fill="#dbe7f3" stroke="#24292f"/>
-<text x="553" y="76" text-anchor="middle" font-weight="bold">Control valve</text><text x="553" y="98" text-anchor="middle" font-size="13">sends the oil</text><text x="553" y="116" text-anchor="middle" font-size="13">where you choose</text>
+<text x="553" y="74" text-anchor="middle" font-weight="bold">Control valve</text><text x="553" y="93" text-anchor="middle" font-size="13">(DCV) sends the oil</text><text x="553" y="111" text-anchor="middle" font-size="13">where the operator</text><text x="553" y="127" text-anchor="middle" font-size="13">chooses</text>
 <line x1="621" y1="92" x2="640" y2="92" stroke="#24292f" stroke-width="2" marker-end="url(#a)"/>
 <rect x="644" y="50" width="130" height="84" rx="6" fill="#eef1f4" stroke="#24292f"/>
 <text x="709" y="76" text-anchor="middle" font-weight="bold">Cylinder</text><text x="709" y="98" text-anchor="middle" font-size="13">pushes with</text><text x="709" y="116" text-anchor="middle" font-size="13">force</text>
 <line x1="777" y1="92" x2="796" y2="92" stroke="#24292f" stroke-width="2" marker-end="url(#a)"/>
 <rect x="800" y="50" width="130" height="84" rx="6" fill="#eef1f4" stroke="#24292f"/>
 <text x="865" y="76" text-anchor="middle" font-weight="bold">Load</text><text x="865" y="98" text-anchor="middle" font-size="13">is lifted</text><text x="865" y="116" text-anchor="middle" font-size="13">or moved</text>
-<path d="M20,150 v10 h130 v-10" fill="none" stroke="#57606a"/><text x="85" y="180" text-anchor="middle" font-size="13">Mechanical power</text>
-<path d="M176,150 v10 h442 v-10" fill="none" stroke="#57606a"/><text x="397" y="180" text-anchor="middle" font-size="13">Hydraulic power: oil flow under pressure</text>
-<path d="M644,150 v10 h286 v-10" fill="none" stroke="#57606a"/><text x="787" y="180" text-anchor="middle" font-size="13">Mechanical power again</text>
+<text x="20" y="160" font-size="13" fill="#57606a">The same path in symbols:</text>
+<g stroke="#24292f" stroke-width="2" fill="none">
+<rect x="68" y="176" width="34" height="34" fill="#ffffff"/>
+<path d="M102,190 H223 M102,196 H223"/>
+<circle cx="241" cy="193" r="18" fill="#ffffff"/>
+<path d="M259,193 H514 M592,193 H679"/>
+<rect x="514" y="180" width="26" height="26" fill="#ffffff"/><rect x="540" y="180" width="26" height="26" fill="#ffffff"/><rect x="566" y="180" width="26" height="26" fill="#ffffff"/>
+<path d="M522,202 V186 M532,184 V200 M548,180 v6 m-3,0 h6 M558,180 v6 m-3,0 h6 M548,206 v-6 m-3,0 h6 M558,206 v-6 m-3,0 h6 M572,202 L586,184 M572,184 L586,202" stroke-width="1.5"/>
+<rect x="679" y="181" width="62" height="24" fill="#ffffff"/>
+<path d="M694,181 V205 M694,193 H845"/>
+<rect x="845" y="178" width="40" height="30" fill="#e7d7a8"/>
+</g>
+<path d="M259,193 l-11,-6 v12 z" fill="#24292f"/>
+<text x="85" y="199" text-anchor="middle" font-weight="bold" font-size="15">M</text>
+<path d="M20,226 v10 h130 v-10" fill="none" stroke="#57606a"/><text x="85" y="256" text-anchor="middle" font-size="13">Mechanical power</text>
+<path d="M176,226 v10 h442 v-10" fill="none" stroke="#57606a"/><text x="397" y="256" text-anchor="middle" font-size="13">Hydraulic power: oil flow under pressure</text>
+<path d="M644,226 v10 h286 v-10" fill="none" stroke="#57606a"/><text x="787" y="256" text-anchor="middle" font-size="13">Mechanical power again</text>
 </svg>
