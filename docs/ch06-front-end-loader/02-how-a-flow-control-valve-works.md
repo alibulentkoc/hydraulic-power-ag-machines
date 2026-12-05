@@ -1,6 +1,6 @@
 # Lesson 6.2 How a Flow Control Valve Sets the Speed
 
-<p class="lesson-path">Chapter 6. The Front-End Loader: Control, Holding and Lines | Lesson 6.2 of 6</p>
+<p class="lesson-path">Chapter 6. The Front-End Loader: Control, Holding and Lines | Lesson 6.2 of 7</p>
 
 **A practical question.** The wing of an implement folds too fast and slams into its stop. The owner fits a needle valve in the hose and closes it part of the way. The wing now folds gently when it is empty. With soil stuck on the wing, it folds much slower, and the oil runs hotter than before. Why does the speed change with the load, and where does the heat come from?
 

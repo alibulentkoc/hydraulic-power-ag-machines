@@ -1,6 +1,6 @@
 # Lesson 6.5 Hoses, Tubes, Pipes and Fittings
 
-<p class="lesson-path">Chapter 6. The Front-End Loader: Control, Holding and Lines | Lesson 6.5 of 6</p>
+<p class="lesson-path">Chapter 6. The Front-End Loader: Control, Holding and Lines | Lesson 6.5 of 7</p>
 
 **A practical question.** A hose on a loader bursts next to its fitting. The parts store has a hose of the same length with ends that screw on. Is that enough? What must match before the new hose is safe to use?
 

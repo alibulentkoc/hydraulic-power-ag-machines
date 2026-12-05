@@ -69,7 +69,7 @@ nav:
       - ch02-bottle-jack/index.md
       - "2.1 Pressure and Pascal's Law": ch02-bottle-jack/01-pressure-and-pascals-law.md
       - "2.2 Force Multiplication: The Bottle Jack": ch02-bottle-jack/02-force-multiplication-bottle-jack.md
-      - "2.3 Holding a Load: Check Valves": ch02-bottle-jack/03-holding-a-load.md
+      - "2.3 Holding the Load: The Check Valve": ch02-bottle-jack/03-holding-a-load.md
   - "3. The Shop Press: A Pump, a Relief Valve and the Oil":
       - ch03-shop-press/index.md
       - "3.1 The Parts of a Hydraulic System": ch03-shop-press/01-parts-of-a-system.md
@@ -94,6 +94,7 @@ nav:
       - "6.4 Will the Rod Buckle?": ch06-front-end-loader/04-buckling.md
       - "6.5 Hoses, Tubes, Pipes and Fittings": ch06-front-end-loader/05-hoses-tubes-and-fittings.md
       - "6.6 Sizing a Line: Velocity and Pressure Rating": ch06-front-end-loader/06-sizing-a-line.md
+      - "6.7 Holding a Raised Load: Pilot-Operated Check Valves": ch06-front-end-loader/07-holding-a-raised-load.md
   - "7. The Auger and the Fan: Hydraulic Motors":
       - ch07-auger-and-fan/index.md
       - "7.1 How a Hydraulic Motor Works": ch07-auger-and-fan/01-how-a-motor-works.md

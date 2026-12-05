@@ -49,7 +49,7 @@ Inside the valve body is a round bore with grooves that lead to the ports. A **s
 
 When the spool moves a short distance, different grooves are connected. One movement of the lever changes all the paths at the same time.
 
-The lands do not have seals. The spool fits the bore with a clearance of a few thousandths of a millimeter. This close fit has two results. A little oil always leaks past the lands (Lesson 2.3). And a small particle of dirt can score the spool or make it stick, which is one reason why the oil must be clean (Chapter 14).
+The lands do not have seals. The spool fits the bore with a clearance of a few thousandths of a millimeter. This close fit has two results. A little oil always leaks past the lands. And a small particle of dirt can score the spool or make it stick, which is one reason why the oil must be clean (Chapter 14).
 
 ## Ways and positions
 

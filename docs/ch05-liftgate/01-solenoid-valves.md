@@ -100,7 +100,7 @@ Here \( v \) is the speed of the cylinder and \( t_\text{delay} \) is the time f
 
 ## When the power fails
 
-A good circuit goes to a safe state when the electrical power is lost. With a spring-centered valve, the springs return the spool to the center, and the machine stops. The designer chooses the center type and adds load-holding valves so that "stopped" is also "safe" (Lessons 6.1 and 2.3).
+A good circuit goes to a safe state when the electrical power is lost. With a spring-centered valve, the springs return the spool to the center, and the machine stops. The designer chooses the center type and adds load-holding valves so that "stopped" is also "safe".
 
 Never design a circuit in which a load is held up only because a coil has current.
 

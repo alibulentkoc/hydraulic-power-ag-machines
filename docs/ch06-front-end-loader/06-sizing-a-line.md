@@ -1,6 +1,6 @@
 # Lesson 6.6 Sizing a Line: Velocity and Pressure Rating
 
-<p class="lesson-path">Chapter 6. The Front-End Loader: Control, Holding and Lines | Lesson 6.6 of 6</p>
+<p class="lesson-path">Chapter 6. The Front-End Loader: Control, Holding and Lines | Lesson 6.6 of 7</p>
 
 **A practical question.** A 1/2 in (12.5 mm) pressure hose on an implement must be replaced. The shop has a 3/8 in (10 mm) hose with the same fittings and a higher pressure rating. It is cheaper and easier to bend. Is it a good replacement?
 

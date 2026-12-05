@@ -1,6 +1,6 @@
 # Lesson 6.1 Center Types: Closed, Tandem, Open and Float
 
-<p class="lesson-path">Chapter 6. The Front-End Loader: Control, Holding and Lines | Lesson 6.1 of 6</p>
+<p class="lesson-path">Chapter 6. The Front-End Loader: Control, Holding and Lines | Lesson 6.1 of 7</p>
 
 **A practical question.** A farmer fits a new valve to a wood splitter with a gear pump. The splitter works, but after ten minutes the oil is too hot to touch, even when no log is being split. The old valve never did this. The two valves look the same from outside. What is different inside?
 

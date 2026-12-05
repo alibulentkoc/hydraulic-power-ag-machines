@@ -6,4 +6,4 @@ This chapter has 3 lessons:
 
 1. [2.1 Pressure and Pascal's Law](01-pressure-and-pascals-law.md)
 2. [2.2 Force Multiplication: The Bottle Jack](02-force-multiplication-bottle-jack.md)
-3. [2.3 Holding a Load: Check Valves](03-holding-a-load.md)
+3. [2.3 Holding the Load: The Check Valve](03-holding-a-load.md)

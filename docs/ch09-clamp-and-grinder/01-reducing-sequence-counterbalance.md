@@ -20,7 +20,7 @@ This lesson uses these ideas:
 
 - The relief valve and its ISO symbol: normally closed, senses its inlet (Lesson 3.3).
 - A load that pulls along, and meter-out control (Lesson 6.3).
-- The pilot-operated check valve, which is open or closed (Lesson 2.3).
+- The pilot-operated check valve, which is open or closed (Lesson 6.7).
 - \( F = p \times A \) (Lesson 2.1).
 
 ## One idea, four valves

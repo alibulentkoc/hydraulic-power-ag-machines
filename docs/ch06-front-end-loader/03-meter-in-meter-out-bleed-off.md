@@ -1,6 +1,6 @@
 # Lesson 6.3 Meter-In, Meter-Out and Bleed-Off
 
-<p class="lesson-path">Chapter 6. The Front-End Loader: Control, Holding and Lines | Lesson 6.3 of 6</p>
+<p class="lesson-path">Chapter 6. The Front-End Loader: Control, Holding and Lines | Lesson 6.3 of 7</p>
 
 **A practical question.** A flow control valve in the line to a lift cylinder gives a smooth, slow lift. The owner expects the same valve to give a slow descent. But the heavy load comes down fast and in jerks, as if the valve were not there. Why does the valve control the lift and not the descent?
 

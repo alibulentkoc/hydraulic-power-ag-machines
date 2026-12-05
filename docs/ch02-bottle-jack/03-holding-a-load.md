@@ -1,375 +1,357 @@
-# Lesson 2.3 Holding a Load: Check Valves
+# Lesson 2.3 Holding the Load: The Check Valve
 
 <p class="lesson-path">Chapter 2. The Bottle Jack: Force from Pressure | Lesson 2.3 of 3</p>
 
-**A practical question.** A loader is parked with the bucket raised and the lever in the center. An hour later the bucket is on the ground. There is no oil on the ground and no hose has failed. Where did the oil go? And how do machines such as telehandlers and man lifts hold a load for hours?
-
-## What you will be able to do
+The operator of the bottle jack in Lesson 2.2 stops pumping and releases the handle. The load of 4,000 lb (20 kN) stays where it is, and no hand force is required. The component that makes this possible is a steel ball smaller than a pea, in the passage between the pump plunger and the ram. This lesson examines that component, the check valve, and it shows what happens to the load when the valve does not seal.
 
 After this lesson, you will be able to:
 
-- Explain why a spool valve cannot hold a load without drift.
-- Calculate how fast a load sinks from the leakage and the piston area.
-- Describe how a check valve and a pilot-operated check valve work.
-- Calculate the pilot pressure that opens a pilot-operated check valve.
-- Explain why a load-holding valve is mounted on the cylinder.
+- Describe the construction of a check valve, and draw its ISO symbol in the correct direction.
+- Calculate the cracking pressure of a check valve from the force of its spring and the area of its seat.
+- Calculate the force that presses the ball onto the seat when the valve holds a load.
+- State the function of each of the two check valves of a bottle jack.
+- Calculate the speed at which a load sinks from the leakage and the cross-sectional area of the ram.
 
-## Before you start
+The lesson builds on Lessons 2.1 and 2.2: the oil pressure is the force divided by the area, \( p = F / A \); gauge pressure is measured from atmospheric pressure; oil is nearly incompressible; and trapped oil under the ram supports the load of a bottle jack.
 
-This lesson uses these ideas:
+## Test a check valve
 
-- A spool has no seals. It fits its bore with a very small clearance (Lesson 4.1).
-- A center with A and B blocked holds the cylinder (Lesson 6.1).
-- The speed of a cylinder rod is the flow rate into the cylinder divided by the cross-sectional area of the piston, \( v = Q / A \) (Lesson 4.4).
-- The check valves of the bottle jack (Lesson 2.2).
+The animation shows one check valve two times: as a section view at the left, and as its ISO 1219-1 symbol at the right. The two drawings move together. The valve has two ports, A and B, and you set the pressure at each of them.
 
-## A block is not a seal
+<iframe class="interactive" src="interactive/check-valve.html" title="Check valve: sliders for the pressure at port A, the pressure at port B and the cracking pressure, a button that puts a particle on the seat, a section view of a ball check valve, the ISO symbol of the same valve that moves with it, and a table that states the forces on the ball and the state of the valve"></iframe>
 
-In the center position, the lands of the spool cover the ports. But a land only fits closely in the bore. It does not press against a seat. The pressure of the load pushes a little oil through the clearance, past the land and into the reservoir groove.
-
-Each drop of oil that leaves the cylinder lets the piston sink a little. The sink speed is the leakage divided by the piston area:
-
-\[
-v_\text{sink} = \frac{Q_\text{leak}}{A}
-\]
-
-The leakage is small, so the sink is slow. It grows with the pressure of the load, with hot and thin oil, and with wear of the spool. This answers the first part of the practical question: the oil went past the spool to the reservoir, inside the valve.
-
-Slow sinking of this kind is normal for a spool valve. Manufacturers give a limit for it. Sinking can also come from a leak past the piston seal of the cylinder (Lesson 4.2).
-
-## The check valve
-
-A **check valve** lets oil pass in one direction only. A ball or a cone, called a **poppet**, is pressed against a **seat** by a light spring.
-
-- Oil from the inlet side lifts the poppet off the seat and passes. This is the **free flow** direction.
-- Oil from the other side pushes the poppet onto the seat. The higher the pressure, the harder the poppet is pressed, and the tighter it seals.
-
-A seated poppet is a real seal. It leaks almost nothing.
-
-<figure markdown>
-![Left: a check valve in section, with a ball pressed on a seat by a spring, and its ISO symbol, a ball on a V-shaped seat. Right: a pilot-operated check valve in section, with a small pilot piston that can push the ball off the seat, and its ISO symbol with a dashed pilot line.](assets/check-valves.svg)
-<figcaption>Figure 2.3-1. A check valve and a pilot-operated check valve, with their ISO symbols. In the symbol, the ball sits inside the V of the seat. Oil that comes from the point of the V pushes the ball away and passes. Oil from the other side presses the ball into the V and is blocked. Simplified drawing.</figcaption>
-</figure>
-
-A plain check valve in the line to a cylinder would hold the load, but the load could never come down: the oil cannot return.
-
-## The pilot-operated check valve
-
-A **pilot-operated check valve** is a check valve with a small piston under the poppet. A **pilot line** brings pressure from another part of the circuit to this piston.
-
-- **Raise:** oil flows to the cylinder in the free flow direction.
-- **Hold:** the pressure of the load presses the poppet on its seat. The load does not sink.
-- **Lower:** the control valve sends pressure to the other side of the cylinder. The pilot line takes this pressure to the pilot piston, which pushes the poppet off its seat. The oil under the cylinder piston can now leave.
-
-The pilot piston is larger than the poppet seat. The **pilot ratio** is the area of the pilot piston divided by the area of the seat. With a ratio of 3 to 1, the pilot pressure must be at least one third of the pressure that the load holds on the poppet:
-
-\[
-p_\text{pilot} = \frac{p_\text{load}}{\text{pilot ratio}}
-\]
-
-Two details matter in a real circuit:
-
-- The control valve must connect its work ports to the reservoir in the center position, so that the pilot pressure can fall to zero and the check valve can close. A float-type center does this.
-- A pilot-operated check valve is either open or closed. With a load that pulls the cylinder down, it can open and close in quick steps, and the load comes down in jerks. A **counterbalance valve** lowers such a load smoothly. Chapter 9 covers it.
-
-## Where the valve is mounted
-
-!!! warning "A load-holding valve belongs on the cylinder"
-    A load-holding valve is mounted directly on the cylinder port, or inside the cylinder, with steel between the valve and the cylinder. If a hose bursts, the valve still holds the load. A check valve at the far end of a hose does not protect against a hose failure. Never remove or bypass a load-holding valve, and never loosen a fitting between the valve and a loaded cylinder: the oil there is under the full pressure of the load.
-
-Machines that lift people or carry loads over people, such as man lifts, telehandlers and the stabilizer legs of cranes, have these valves. This answers the second part of the practical question.
-
-## See it work
-
-A cylinder holds a raised load. In Hold, the clock runs fast: one second on the screen is one minute. Predict first, then try each step.
-
-<iframe class="interactive" src="interactive/load-holding.html" title="Holding a load: buttons to hold the load with the spool only or with a pilot-operated check valve, a lever with raise, hold and lower, a slider for the leakage past the spool, a drawing of an upright cylinder with a load, the holding valve and the control valve, and tiles that state the sink speed and the time to sink"></iframe>
-
-[Open the animation in a new tab](interactive/load-holding.html){target="_blank" rel="noopener"}
-
-**Try this:**
+[Open the animation in a new tab](interactive/check-valve.html){target="_blank" rel="noopener"}
 
 1. Answer the prediction question at the top.
-2. With **The spool only**, watch the load in **Hold** for ten minutes of clock time. Read how far it has sunk.
-3. Select **Raise** to bring the load back up, then **Hold**. Double the leakage and watch again.
-4. Choose **A pilot-operated check valve**. Watch the load in **Hold**.
-5. Change the leakage past the spool. Find out if it still matters.
-6. Select **Lower**. Find what opens the check valve.
+2. The animation starts with a pressure at port B and zero pressure at port A. This is the delivery check valve of a jack that holds a load. Increase the pressure at port B and read the force that presses the ball onto the seat.
+3. Increase the pressure at port A slowly until the valve opens. Compare the pressure at A with the pressure at B at that moment.
+4. Set the largest cracking pressure and repeat step 3.
+5. Set the pressure at port A to zero. Select **Put a particle on the seat** and observe both drawings.
 
-The table and the tiles state the same results as text.
+## The parts of a check valve
 
-!!! example "Full simulation"
-    The [pressure control valves site](https://alibulentkoc.github.io/hydraulic-pressure-valves/){target="_blank" rel="noopener"} has a moving cross section of a check valve and a pilot-operated check valve, with a pressure slider, gauges, the farm applications of Table 2.3-1, a calculator and a quiz.
+A **check valve** permits flow in one direction and blocks flow in the opposite direction. Figure 2.3-1 shows the three parts that do this. The **seat** is the sharp circular edge at the end of the passage from port A. A hardened steel **ball** rests on the seat. A light **spring** presses the ball onto the seat. Many check valves have a cone instead of a ball. The cone is called a **poppet**, and the valve works in the same way.
 
-## Worked example: sink speed and pilot pressure
+<figure markdown>
+![Top row: a ball check valve in section, closed. The pressure at port B is higher, and the oil at B and the spring press the ball onto the seat. Bottom row: the same valve open. The pressure at port A is higher by more than the cracking pressure, the ball is off the seat, and oil flows from A to B. Beside each section view is the ISO symbol, a ball in a V-shaped seat with a spring.](assets/check-valve.svg)
+<figcaption>Figure 2.3-1. A ball check valve, closed and open, with its ISO symbol. Simplified drawing.</figcaption>
+</figure>
 
-A cylinder holds a load with the lever in the center.
+The direction from A to B is the **free flow** direction. Oil at port A pushes the ball away from the seat and passes around it. Oil at port B pushes the ball toward the seat and cannot pass.
+
+The ISO symbol shows the same parts. The ball is a circle, and the seat is a V. The point of the V is at the inlet for free flow, port A. The zigzag line behind the ball is the spring. A symbol without the zigzag line represents a check valve without a spring, which the flow alone opens and closes. To read the symbol, imagine the oil as it arrives: oil that comes from the point of the V pushes the ball out of the V, and oil that comes from the open side pushes the ball into the V.
+
+## The force balance on the ball
+
+Three forces act on the ball along the axis of the valve. The oil at port A acts on the area of the seat, \( A_s \), and pushes the ball away from the seat with the force \( p_A \times A_s \). The oil at port B pushes the ball toward the seat with the force \( p_B \times A_s \). The spring pushes the ball toward the seat with the force \( F_s \).
+
+The valve opens when the force of the oil at port A exceeds the sum of the other two forces:
+
+\[
+p_A \times A_s > p_B \times A_s + F_s
+\]
+
+Divide by the area of the seat:
+
+\[
+p_A - p_B > \frac{F_s}{A_s}
+\]
+
+The term on the right is the **cracking pressure**, \( p_c \). It is the pressure difference from port A to port B at which the ball starts to leave the seat:
+
+\[
+p_c = \frac{F_s}{A_s}
+\]
+
+The valve responds to the difference between the two pressures, not to either pressure alone. The cracking pressure of a check valve is small, typically from approximately 5 psi (0.03 MPa) to approximately 65 psi (0.45 MPa), because the only purpose of the spring is to return the ball to the seat. While oil flows through the open valve, the pressure at port A stays higher than the pressure at port B by approximately the cracking pressure. This difference is a loss of energy, which is one reason that the spring is light.
+
+When the pressure at port B is the higher one, the valve is closed, and the force that presses the ball onto the seat is
+
+\[
+F_\text{seat} = (p_B - p_A) \times A_s + F_s
+\]
+
+This result explains the prediction question. A larger load gives a larger pressure at port B and a larger force on the seat, so a check valve seals more tightly as the load increases. The ball touches the seat along a narrow circular line. The force is concentrated on this small contact area, the steel surfaces are pressed together, and almost no oil passes. A check valve in good condition is one of the tightest seals in a hydraulic system.
+
+## The two check valves of the jack
+
+Figure 2.2-1 has two check valves, and they have different functions.
+
+The **delivery check valve** is between the pump plunger and the ram. Its free flow direction is from the plunger to the ram. During a downstroke the plunger raises the pressure at its port A above the pressure under the ram, and the oil passes. At all other times the pressure under the ram is the higher one, and the valve is closed. This valve holds the load. In the jack of Lesson 2.2, it holds 2,264 psi (15.9 MPa) each time the operator raises the handle.
+
+The **suction check valve** is between the reservoir and the pump chamber. Its free flow direction is from the reservoir to the chamber. During an upstroke the plunger increases the volume of the pump chamber, and the pressure in the chamber falls below atmospheric pressure. The air in the reservoir is at atmospheric pressure, approximately 14.7 psi (101 kPa) absolute, and it pushes the oil through the suction check valve into the chamber. During a downstroke the pressure in the chamber is high, and the valve is closed, so the oil cannot return to the reservoir.
+
+The pressure difference that opens the suction check valve can never be larger than atmospheric pressure. Its cracking pressure must therefore be much smaller than 14.7 psi (101 kPa). In many jacks this valve has a very light spring or no spring, and the ball returns to the seat under its own weight. If the cracking pressure is too large, or if the oil is cold and thick, the chamber does not fill completely, and each stroke lifts the load less than the calculation of Lesson 2.2 predicts.
+
+## When the load sinks
+
+Oil is nearly incompressible (Lesson 2.1). The ram can therefore descend only if oil leaves the space under it. The oil has four possible paths:
+
+- Past the ball of the delivery check valve, into the pump chamber. A particle on the seat or a damaged seat causes this leak.
+- Past the release valve, into the reservoir. The release valve also closes on a seat, and it leaks if the operator does not close it fully or if the seat is damaged.
+- Past the overload relief valve, into the reservoir.
+- Past the seal of the ram. Part of this oil appears on the outside of the ram, where the operator can see it.
+
+The first three leaks are inside the jack. No oil appears outside, and the only sign is that the load sinks.
+
+If the oil leaves at the leakage flow rate \( Q_\text{leak} \), the ram descends at the speed
+
+\[
+v_\text{sink} = \frac{Q_\text{leak}}{A_\text{ram}}
+\]
+
+where \( A_\text{ram} \) is the cross-sectional area of the ram. A leakage flow rate is a volume of oil per unit of time, for example in³/min or cm³/min. Chapter 3 uses flow rate for the oil that a pump delivers. Here the same quantity describes a leak.
+
+You saw the cause in step 5 of the animation. A particle of dirt on the seat holds the ball away from one side of the seat, and oil passes through the gap. A larger pressure pushes more oil through the same gap, so a damaged check valve leaks faster under a heavier load. Clean oil is therefore a requirement of every hydraulic system, including a jack. Chapter 14 covers contamination.
+
+## Worked example: a delivery check valve under load
 
 === "US customary"
 
-    **Given:** the bore is 3 in. The load on the cylinder is 5,000 lb. The spool leaks 1.5 in³/min at this load. A pilot-operated check valve with a pilot ratio of 3 to 1 can be fitted.
+    Given: the jack of Lesson 2.2 holds 4,000 lb on a ram with a diameter of 1.5 in. The oil pressure under the ram is 2,264 psi, and the cross-sectional area of the ram is 1.767 in². The seat of the delivery check valve has a diameter of 0.25 in, and the spring pushes the ball with a force of 0.25 lb. The handle is at rest, so the pressure in the pump chamber is zero.
 
-    **Find:** (a) the sink speed with the spool only, (b) the sink in 10 minutes, and (c) the pilot pressure that opens the check valve.
+    Find: (a) the cracking pressure of the valve, (b) the force that presses the ball onto the seat, and (c) the sink speed and the sink in 30 minutes if a particle on the seat causes a leakage of 0.05 in³/min.
 
-    **Step 1. Piston area.**
-
-    \[
-    A = \frac{\pi \times (3\ \text{in})^2}{4} = 7.07\ \text{in}^2
-    \]
-
-    **Step 2. Sink speed.**
+    Step 1: Area of the seat.
 
     \[
-    v_\text{sink} = \frac{Q_\text{leak}}{A} = \frac{1.5\ \text{in}^3/\text{min}}{7.07\ \text{in}^2} = 0.21\ \frac{\text{in}}{\text{min}}
+    A_s = \frac{\pi \times (0.25\ \text{in})^2}{4} = 0.0491\ \text{in}^2
     \]
 
-    **Step 3. Sink in 10 minutes.**
+    Step 2: Cracking pressure. The cracking pressure is the force of the spring divided by the area of the seat.
 
     \[
-    0.21\ \frac{\text{in}}{\text{min}} \times 10\ \text{min} = 2.1\ \text{in}
+    p_c = \frac{F_s}{A_s} = \frac{0.25\ \text{lb}}{0.0491\ \text{in}^2} = 5.1\ \text{psi}
     \]
 
-    **Step 4. Pressure of the load.**
+    Step 3: Force on the seat. Port B is under the ram, and port A is at the pump chamber.
 
     \[
-    p_\text{load} = \frac{F}{A} = \frac{5{,}000\ \text{lb}}{7.07\ \text{in}^2} = 707\ \text{psi}
+    F_\text{seat} = (p_B - p_A) \times A_s + F_s = 2{,}264\ \frac{\text{lb}}{\text{in}^2} \times 0.0491\ \text{in}^2 + 0.25\ \text{lb} = 111\ \text{lb}
     \]
 
-    **Step 5. Pilot pressure.**
+    Step 4: Sink speed. The sink speed of the ram is the leakage flow rate divided by the cross-sectional area of the ram.
 
     \[
-    p_\text{pilot} = \frac{707\ \text{psi}}{3} = 236\ \text{psi}
+    v_\text{sink} = \frac{Q_\text{leak}}{A_\text{ram}} = \frac{0.05\ \text{in}^3/\text{min}}{1.767\ \text{in}^2} = 0.028\ \frac{\text{in}}{\text{min}}
     \]
 
-    **What the answer means:** with the spool only, the load sinks about 2 in every 10 minutes. With the check valve it does not sink, and a pilot pressure of about 240 psi is enough to lower it. On a loader, a sink of 2 in at the cylinder is much more at the bucket, because of the linkage.
+    Step 5: Sink in 30 minutes.
+
+    \[
+    0.028\ \frac{\text{in}}{\text{min}} \times 30\ \text{min} = 0.85\ \text{in}
+    \]
+
+    The spring contributes only 0.25 lb of the 111 lb on the seat. The load itself closes the valve. The leakage of 0.05 in³/min is approximately 16 drops of oil each minute, and it lowers the load by almost 1 in in half an hour.
 
 === "SI (metric)"
 
-    **Given:** the bore is 80 mm. The load on the cylinder is 22 kN. The spool leaks 25 cm³/min at this load. A pilot-operated check valve with a pilot ratio of 3 to 1 can be fitted.
+    Given: the jack of Lesson 2.2 holds 20 kN on a ram with a diameter of 40 mm. The oil pressure under the ram is 15.9 MPa, and the cross-sectional area of the ram is 1,257 mm², which is 12.57 cm². The seat of the delivery check valve has a diameter of 6 mm, and the spring pushes the ball with a force of 1 N. The handle is at rest, so the pressure in the pump chamber is zero.
 
-    **Find:** (a) the sink speed with the spool only, (b) the sink in 10 minutes, and (c) the pilot pressure that opens the check valve.
+    Find: (a) the cracking pressure of the valve, (b) the force that presses the ball onto the seat, and (c) the sink speed and the sink in 30 minutes if a particle on the seat causes a leakage of 0.8 cm³/min.
 
-    **Step 1. Piston area.**
-
-    \[
-    A = \frac{\pi \times (80\ \text{mm})^2}{4} = 5{,}027\ \text{mm}^2 = 50.27\ \text{cm}^2
-    \]
-
-    **Step 2. Sink speed.**
+    Step 1: Area of the seat.
 
     \[
-    v_\text{sink} = \frac{Q_\text{leak}}{A} = \frac{25\ \text{cm}^3/\text{min}}{50.27\ \text{cm}^2} = 0.50\ \frac{\text{cm}}{\text{min}} = 5.0\ \frac{\text{mm}}{\text{min}}
+    A_s = \frac{\pi \times (6\ \text{mm})^2}{4} = 28.3\ \text{mm}^2
     \]
 
-    **Step 3. Sink in 10 minutes.**
+    Step 2: Cracking pressure. The cracking pressure is the force of the spring divided by the area of the seat.
 
     \[
-    5.0\ \frac{\text{mm}}{\text{min}} \times 10\ \text{min} = 50\ \text{mm}
+    p_c = \frac{F_s}{A_s} = \frac{1\ \text{N}}{28.3\ \text{mm}^2} = 0.035\ \text{MPa} = 35\ \text{kPa}
     \]
 
-    **Step 4. Pressure of the load.**
+    Step 3: Force on the seat. Port B is under the ram, and port A is at the pump chamber.
 
     \[
-    p_\text{load} = \frac{F}{A} = \frac{22{,}000\ \text{N}}{5{,}027\ \text{mm}^2} = 4.38\ \text{MPa}
+    F_\text{seat} = (p_B - p_A) \times A_s + F_s = 15.9\ \frac{\text{N}}{\text{mm}^2} \times 28.3\ \text{mm}^2 + 1\ \text{N} = 451\ \text{N}
     \]
 
-    **Step 5. Pilot pressure.**
+    Step 4: Sink speed. The sink speed of the ram is the leakage flow rate divided by the cross-sectional area of the ram.
 
     \[
-    p_\text{pilot} = \frac{4.38\ \text{MPa}}{3} = 1.46\ \text{MPa}
+    v_\text{sink} = \frac{Q_\text{leak}}{A_\text{ram}} = \frac{0.8\ \text{cm}^3/\text{min}}{12.57\ \text{cm}^2} = 0.064\ \frac{\text{cm}}{\text{min}} = 0.64\ \frac{\text{mm}}{\text{min}}
     \]
 
-    **What the answer means:** with the spool only, the load sinks 50 mm every 10 minutes. With the check valve it does not sink, and a pilot pressure of about 1.5 MPa is enough to lower it. On a loader, a sink of 50 mm at the cylinder is much more at the bucket, because of the linkage.
+    Step 5: Sink in 30 minutes.
 
-**Assumptions:** the leakage is steady, and the rod side of the cylinder is at zero pressure. Pressure on the rod side adds to the pressure under the piston, so the real pilot pressure is somewhat higher. The leakage values are examples.
+    \[
+    0.64\ \frac{\text{mm}}{\text{min}} \times 30\ \text{min} = 19\ \text{mm}
+    \]
+
+    The spring contributes only 1 N of the 451 N on the seat. The load itself closes the valve. The leakage of 0.8 cm³/min is approximately 16 drops of oil each minute, and it lowers the load by 19 mm in half an hour.
+
+The seat diameter, the spring force and the leakage are example values. The count of drops assumes approximately 0.05 cm³ (0.003 in³) for each drop.
+
+!!! warning "Safety: a jack that holds now may not hold in ten minutes"
+    The operator cannot see a leak inside the jack, and a load that sinks 1 in (25 mm) can trap a hand or shift a machine off the jack. After the lift, lower the machine onto stands or blocks that are rated for the load before anyone reaches or goes under it.
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Oil that disappears"
-    A raised load sinks slowly with the lever in the center. No oil appears outside. Name two places where the oil can pass.
+??? question "Check your understanding 1: Which pressure opens the valve?"
+    The pressure at port B of a check valve is 1,500 psi (10 MPa). The cracking pressure is 5 psi (0.03 MPa). A student says that a pressure of 5 psi (0.03 MPa) at port A opens the valve. Is this correct?
 
-    **Answer:** past the spool of the control valve to the reservoir, and past the piston seal inside the cylinder.
+    No. The valve opens when the pressure at port A exceeds the pressure at port B by more than the cracking pressure. Port A needs more than 1,505 psi (10.03 MPa).
 
-    **Why:** both are internal leaks, so nothing shows outside.
+    The cracking pressure is a pressure difference across the valve. It is not the pressure at the inlet.
 
-??? question "Check your understanding 2: A plain check valve"
-    Why can a plain check valve not be used alone to hold a loader cylinder?
+??? question "Check your understanding 2: The valve is installed in reverse"
+    A mechanic assembles a jack with the delivery check valve reversed, so that its free flow direction is from the ram to the pump plunger. What does the operator observe?
 
-    **Answer:** it would hold the load, but it would never let the oil return, so the load could not be lowered.
+    The ram does not rise. During the downstroke the oil from the plunger pushes the ball onto the seat, so no oil reaches the ram, and the handle cannot be pushed down.
 
-    **Why:** a check valve passes oil in one direction only. A pilot-operated check valve can be opened when the operator selects Lower.
+    With a load on the ram, the oil under the ram would also pass freely into the pump chamber and push the plunger up.
 
-??? question "Check your understanding 3: Valve at the wrong end"
-    A pilot-operated check valve is mounted at the control valve, with 10 ft (3 m) of hose between it and the cylinder. The hose bursts. Does the valve hold the load?
+??? question "Check your understanding 3: No oil outside"
+    A jack under a load sinks 0.5 in (12 mm) in ten minutes. The outside of the jack is dry. Which leak paths are possible, and which path does the dry surface exclude?
 
-    **Answer:** no.
+    The delivery check valve, the release valve and the overload relief valve are possible, because all three return the oil to the inside of the jack. A dry ram makes a leak at the ram seal less likely.
 
-    **Why:** the oil leaves through the burst hose, between the valve and the cylinder. The valve must be on the cylinder port to protect against a hose failure.
+## Check valves in other machines
 
-## On the farm
+A check valve is the simplest valve in hydraulics, and almost every machine has several. Table 2.3-1 gives three that a student can find and touch.
 
-**The answer to the practical question.** The oil leaked past the spool of the loader valve, inside the valve, and returned to the reservoir. A little may also have passed the piston seals. Machines that must hold a load for hours have a load-holding valve on each cylinder.
+<p class="table-caption">Table 2.3-1. Check valves on common machines. Typical values. Use the service manual for a real machine.</p>
 
-**Park with the load down.** A loader, a header or a three-point implement that is parked raised will sink. Lower it to the ground before you leave the machine, and use the mechanical locks for service work.
-
-**Top links and stabilizers.** A hydraulic top link on a three-point hitch usually has a pilot-operated check valve on the cylinder, often two of them in one block, so that it keeps its length under push and pull. The same block is common on stabilizer legs.
-
-**How much sink is too much?** Service manuals give a test: raise a rated load, stop the engine, and measure the sink in a set time. More than the limit points to a worn valve or worn cylinder seals.
-
-### Check valves on farm machines
-
-These are real uses of check valves on agricultural machines.
-
-<p class="table-caption">Table 2.3-1. Check valves on farm machines. Typical values. Use the service manual for a real machine.</p>
-
-| Machine | Where the valve is | What it does | Typical value |
+| Machine | Location of the check valve | Function | Typical cracking pressure |
 | --- | --- | --- | --- |
-| Sprayers and folding tillage tools | Pilot-operated check valves on the wing-fold cylinders | Trap the oil in the cylinders. The folded wings stay in place on the road, also when the tractor valve leaks or a coupler is disconnected. | Opens at about 30 to 50 psi (0.2 to 0.35 MPa). Pilot ratio about 3:1 to 4:1 |
-| Boom sprayers | Diaphragm check valve in each nozzle body | Closes when the boom pressure falls. The nozzles stop dripping at once when a section is shut off. | Opens at about 5 to 10 psi (35 to 70 kPa) |
-| Tractor remote valves and loaders | Load check valve in each valve section | Stops a raised load from dropping for a moment when the lever is first moved, before the pump pressure is above the load pressure. | Opens at a few psi |
+| Shop press, engine hoist, pallet jack | A suction check valve and a delivery check valve in the hand pump | The same two functions as in the bottle jack | A few psi (approximately 10 to 30 kPa) |
+| Boom sprayer | A diaphragm check valve in each nozzle body | Closes when the pressure in the boom falls, so that the nozzles do not drip after the operator shuts off a boom section | Approximately 5 to 10 psi (35 to 70 kPa) |
+| Tractor and implement | A poppet in each half of a quick coupler | Closes when the hose is disconnected, so that the oil stays in the hose and in the tractor and dirt stays out | Opened mechanically when the two halves are connected |
 
-## Common mistakes
+The quick coupler shows a practical consequence of the force balance. The oil in a disconnected implement hose is trapped behind the poppet. If the hose lies in the sun, the oil expands, the pressure in the hose increases, and this pressure holds the poppet on its seat with a large force. The operator then cannot push the coupler into the tractor by hand until the trapped pressure is released in the way that the operator's manual describes.
 
-- **Expecting a spool valve to hold a load for hours.** It blocks but does not seal. The load sinks slowly.
-- **Using a plain check valve to hold a cylinder.** The load can then never be lowered. Use a pilot-operated check valve.
-- **Mounting the holding valve away from the cylinder.** A hose failure between the valve and the cylinder drops the load.
-- **Loosening a fitting between a holding valve and a loaded cylinder.** That oil is under the full pressure of the load.
-- **Blaming the valve before testing the cylinder.** A worn piston seal also lets a load sink.
+Later chapters add check valves that do more: a check valve that a pressure signal opens, so that a raised loader can be held and then lowered (Chapter 6), and check valves that are combined with other valves so that oil can bypass them in one direction.
 
-## Key points
+## What to remember
 
-- A spool blocks a port with a close fit, not with a seal. A little oil leaks past it, so a held load sinks slowly.
-- Sink speed: \( v_\text{sink} = Q_\text{leak} / A \).
-- A check valve seals with a poppet on a seat and passes oil in one direction only.
-- A pilot-operated check valve holds the load until pilot pressure pushes the poppet open.
-- Pilot pressure: \( p_\text{pilot} = p_\text{load} / \text{pilot ratio} \).
-- A load-holding valve is mounted on the cylinder, so that it still holds if a hose fails.
-- Park machines with the load down.
+- A check valve permits flow in one direction only. A spring and the pressure at the outlet press a ball or a poppet onto a seat.
+- In the ISO symbol, the point of the V is at the inlet for free flow.
+- The valve opens when the pressure at the inlet exceeds the pressure at the outlet by more than the cracking pressure, \( p_c = F_s / A_s \).
+- When the valve is closed, the force on the seat is \( F_\text{seat} = (p_B - p_A) \times A_s + F_s \). A larger load closes the valve more tightly.
+- In a bottle jack, the delivery check valve holds the load, and the suction check valve lets atmospheric pressure fill the pump chamber.
+- A load sinks at the speed \( v_\text{sink} = Q_\text{leak} / A_\text{ram} \). A particle on a seat is a common cause, and the leak is inside the jack.
 
 ## Quick quiz
 
 Select an answer. You can try again as often as you like. Nothing is recorded.
 
-<div class="kq" data-ok="1" markdown>
-**1. Why does a load sink slowly when a spool valve holds it?**
+<div class="kq" data-ok="2" markdown>
+**1. In the ISO symbol of a check valve, where is the point of the V?**
 
-- Oil leaks past the spool
-- The pump turns backward
-- The relief valve opens
+- At the outlet for free flow
+- At the inlet for free flow
+- At the port with the higher pressure
 
-The lands of the spool fit closely but do not seal.
+Oil that arrives at the point of the V pushes the ball out of the V and passes.
 {: .why }
 </div>
 
 <div class="kq" data-ok="3" markdown>
-**2. The leakage doubles and the cylinder is the same. What happens to the sink speed?**
+**2. The spring force of a check valve is doubled and the seat is the same. What happens to the cracking pressure?**
 
 - It is one half
 - It is the same
 - It doubles
 
-Sink speed is leakage divided by piston area.
+The cracking pressure is the force of the spring divided by the area of the seat.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**3. A closed check valve holds a load. The load pressure increases. What happens to the force on the seat?**
+
+- It increases
+- It stays the same
+- It decreases
+
+The oil at the outlet pushes the ball toward the seat with a force equal to the pressure multiplied by the area of the seat.
 {: .why }
 </div>
 
 <div class="kq" data-ok="2" markdown>
-**3. How does a check valve seal?**
+**4. What pushes the oil from the reservoir into the pump chamber of a bottle jack during the upstroke?**
 
-- A land slides over a groove
-- A poppet is pressed onto a seat
-- A spring blocks the oil
+- The spring of the suction check valve
+- Atmospheric pressure on the oil in the reservoir
+- The pressure under the ram
 
-The pressure presses the poppet harder onto its seat, so the seal is tight.
-{: .why }
-</div>
-
-<div class="kq" data-ok="2" markdown>
-**4. What opens a pilot-operated check valve so that the load can come down?**
-
-- The weight of the load
-- Pilot pressure from the other line
-- The centering spring
-
-The pilot piston pushes the poppet off its seat.
+The plunger lowers the pressure in the chamber below atmospheric pressure, and the atmosphere pushes the oil in.
 {: .why }
 </div>
 
 <div class="kq" data-ok="3" markdown>
-**5. Where should a load-holding valve be mounted?**
+**5. The leakage past a check valve stays the same, and the ram is replaced by one with twice the cross-sectional area. What happens to the sink speed?**
 
-- At the pump
-- At the control valve
-- On the cylinder port
+- It doubles
+- It is the same
+- It is one half
 
-On the cylinder, it holds the load even if a hose fails.
+The sink speed is the leakage flow rate divided by the cross-sectional area of the ram.
 {: .why }
 </div>
 
 ## Practice questions
 
-??? question "Practice 1: Sink speed"
+??? question "Practice 1: Cracking pressure"
     === "US customary"
 
-        A cylinder with a bore of 4 in holds a load. The spool leaks 2 in³/min. How fast does the rod sink?
+        The seat of a check valve has a diameter of 0.375 in. The spring pushes the ball with a force of 1.1 lb. Find the cracking pressure.
 
-        **Answer:** \( A = \pi \times 4^2 / 4 = 12.57 \) in². \( v = 2 / 12.57 = 0.16 \) in/min.
+        \( A_s = \pi \times 0.375^2 / 4 = 0.110 \) in². \( p_c = 1.1 / 0.110 = 10 \) psi.
 
     === "SI (metric)"
 
-        A cylinder with a bore of 100 mm holds a load. The spool leaks 30 cm³/min. How fast does the rod sink?
+        The seat of a check valve has a diameter of 10 mm. The spring pushes the ball with a force of 5.5 N. Find the cracking pressure.
 
-        **Answer:** \( A = \pi \times 10^2 / 4 = 78.5 \) cm². \( v = 30 / 78.5 = 0.38 \) cm/min = 3.8 mm/min.
+        \( A_s = \pi \times 10^2 / 4 = 78.5 \) mm². \( p_c = 5.5 / 78.5 = 0.070 \) MPa, which is 70 kPa.
 
-??? question "Practice 2: Pilot pressure"
+??? question "Practice 2: Does the valve open?"
     === "US customary"
 
-        A load holds 1,800 psi on a pilot-operated check valve with a pilot ratio of 4 to 1. What pilot pressure opens it?
+        A check valve has a cracking pressure of 65 psi. The pressure at the outlet is 1,200 psi and the pressure at the inlet is 1,250 psi. (a) Is the valve open? (b) What inlet pressure opens it?
 
-        **Answer:** \( 1{,}800 / 4 = 450 \) psi.
+        (a) No. The difference is 50 psi, which is less than 65 psi. (b) More than \( 1{,}200 + 65 = 1{,}265 \) psi.
 
     === "SI (metric)"
 
-        A load holds 12 MPa on a pilot-operated check valve with a pilot ratio of 4 to 1. What pilot pressure opens it?
+        A check valve has a cracking pressure of 0.45 MPa. The pressure at the outlet is 8 MPa and the pressure at the inlet is 8.3 MPa. (a) Is the valve open? (b) What inlet pressure opens it?
 
-        **Answer:** \( 12 / 4 = 3 \) MPa.
+        (a) No. The difference is 0.3 MPa, which is less than 0.45 MPa. (b) More than \( 8 + 0.45 = 8.45 \) MPa.
 
-??? question "Practice 3: What makes it worse?"
-    Name three things that make a load sink faster with a spool valve.
-
-    **Answer:** a heavier load (higher pressure), hot and thin oil, and wear of the spool or its bore. A worn piston seal adds to the sink.
-
-??? question "Practice 4: Free flow"
-    In which direction does oil pass freely through the check valve of a lift cylinder: toward the cylinder or away from it?
-
-    **Answer:** toward the cylinder, so that the load can be raised. The valve closes against flow away from the cylinder.
-
-??? question "Practice 5: Leakage limit"
+??? question "Practice 3: Leakage from a measured sink"
     === "US customary"
 
-        A cylinder with a bore of 3 in must not sink more than 0.5 in in 10 minutes. What is the largest leakage allowed?
+        A jack with a ram diameter of 2 in holds a load. The load sinks 0.5 in in 10 minutes. Find the leakage flow rate.
 
-        **Answer:** the sink speed limit is 0.05 in/min. \( Q = v \times A = 0.05 \times 7.07 = 0.35 \) in³/min.
+        The sink speed is 0.05 in/min. \( A_\text{ram} = \pi \times 2^2 / 4 = 3.14 \) in². \( Q_\text{leak} = v_\text{sink} \times A_\text{ram} = 0.05 \times 3.14 = 0.16 \) in³/min.
 
     === "SI (metric)"
 
-        A cylinder with a bore of 80 mm must not sink more than 10 mm in 10 minutes. What is the largest leakage allowed?
+        A jack with a ram diameter of 50 mm holds a load. The load sinks 12 mm in 10 minutes. Find the leakage flow rate.
 
-        **Answer:** the sink speed limit is 1 mm/min = 0.1 cm/min. \( Q = v \times A = 0.1 \times 50.27 = 5.0 \) cm³/min.
+        The sink speed is 1.2 mm/min, which is 0.12 cm/min. \( A_\text{ram} = \pi \times 5^2 / 4 = 19.6 \) cm². \( Q_\text{leak} = v_\text{sink} \times A_\text{ram} = 0.12 \times 19.6 = 2.4 \) cm³/min.
 
-??? question "Practice 6: Explain"
-    Explain the answer to the practical question at the start of this lesson in two or three sentences.
+??? question "Practice 4: The direction of the symbol"
+    In the circuit of a bottle jack, toward which component does the point of the V of the delivery check valve face: the pump plunger or the ram? Explain.
 
-    **Answer:** the spool of the loader valve blocks the ports with a close fit, not a seal. Under the pressure of the load, oil leaked slowly past the spool to the reservoir, and the bucket sank. Machines that must hold a load have a pilot-operated check valve or a similar valve on the cylinder, which seals on a seat.
+    Toward the pump plunger. The point of the V is at the inlet for free flow, and the oil must flow freely from the plunger to the ram. Oil that tries to return from the ram pushes the ball into the V and is blocked.
+
+??? question "Practice 5: Good valve, damaged valve"
+    A heavier load makes a check valve in good condition seal more tightly, but it makes a check valve with a particle on the seat leak faster. Explain both statements.
+
+    In a good valve the ball touches the seat on the complete circle, and a larger pressure presses the ball onto the seat with a larger force. With a particle on the seat, the ball cannot reach the seat on one side, and a gap stays open. The larger pressure cannot close the gap, and it pushes more oil through it.
 
 ## Challenge problem
 
-A telehandler boom cylinder has a bore of 5 in (125 mm) and holds 20,000 lb (90 kN). The spool of its control valve leaks 3 in³/min (50 cm³/min) at this load. Find the sink speed with the spool only and the sink in 30 minutes. Then find the pilot pressure for a pilot-operated check valve with a ratio of 3 to 1. Explain in two sentences why this machine needs the valve on the cylinder.
+The long ram of an engine hoist has a diameter of 1.25 in (32 mm) and carries a force of 3,000 lb (13.5 kN). The manufacturer permits a sink of the ram of not more than 0.25 in (6 mm) in 30 minutes. Find the oil pressure under the ram and the largest leakage flow rate that the manufacturer permits. Express the leakage as drops per minute, with approximately 0.003 in³ (0.05 cm³) for each drop. Then name the paths by which the oil can leave the space under the ram, and state which of them leave oil on the outside of the hoist.
 
 ??? question "What a good answer includes"
-    - US customary: A = 19.63 in². Sink speed: 3 / 19.63 = 0.15 in/min, or 4.6 in in 30 minutes. Load pressure: 20,000 / 19.63 = 1,019 psi. Pilot pressure: 340 psi.
-    - SI: A = 122.7 cm². Sink speed: 50 / 122.7 = 0.41 cm/min, or 122 mm in 30 minutes. Load pressure: 90,000 / 12,272 = 7.33 MPa. Pilot pressure: 2.44 MPa.
-    - The boom carries loads over people and far from the machine, and a small sink at the cylinder is a large movement at the end of the boom.
-    - With the valve on the cylinder, the boom stays up even if a hose fails.
+    - US customary: the cross-sectional area of the ram is 1.227 in², so the pressure is 3,000 / 1.227 = 2,445 psi. The permitted sink speed is 0.25 / 30 = 0.0083 in/min. The permitted leakage is 0.0083 × 1.227 = 0.010 in³/min, approximately 3 drops per minute.
+    - SI: the cross-sectional area of the ram is 804 mm², which is 8.04 cm², so the pressure is 13,500 / 804 = 16.8 MPa. The permitted sink speed is 6 / 30 = 0.2 mm/min, which is 0.02 cm/min. The permitted leakage is 0.02 × 8.04 = 0.16 cm³/min, approximately 3 drops per minute.
+    - The paths are the delivery check valve, the release valve, the overload relief valve and the seal of the ram. Only the seal of the ram leaves oil on the outside.
+    - A leak of a few drops per minute past a seat is enough to exceed the limit. This is the reason that the seats and the oil must be clean.
 
 
 *[psi]: pounds per square inch

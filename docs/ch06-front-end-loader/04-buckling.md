@@ -1,6 +1,6 @@
 # Lesson 6.4 Will the Rod Buckle?
 
-<p class="lesson-path">Chapter 6. The Front-End Loader: Control, Holding and Lines | Lesson 6.4 of 6</p>
+<p class="lesson-path">Chapter 6. The Front-End Loader: Control, Holding and Lines | Lesson 6.4 of 7</p>
 
 **A practical question.** A long, thin cylinder unfolds the wing of a toolbar. One day the rod bends sideways and the cylinder is destroyed. The pressure was below the relief valve setting, and the cylinder was pushing less than its rated force. What went wrong?
 

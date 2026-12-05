@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check valve</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>
+  .bar .grow { flex: 1 1 150px; }
+  .bar input[type=range] { min-width: 50px; width: 50px; }
+  .bar input[type=number] { width: 76px; }
+  .stage h2 { font-size: 18px; margin: 0 0 6px; }
+  .drawing svg { max-height: 250px; }
+  .panel tr { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); padding: 3px 0; }
+  .panel th, .panel td { border: 0; padding: 0 2px; }
+  .panel td { text-align: right; white-space: nowrap; }
+  @media (min-width: 900px) {
+    .stage { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; }
+    .stage .panel { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1300px) {
+    .stage { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 300px; }
+    .stage .panel { grid-column: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>A check valve: flow in one direction only</h1>
+    <p class="muted">Section view of a ball check valve and its ISO symbol. Set the pressure at each port.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The valve is closed and holds a load at port B. The pressure at port B doubles. What happens to the force that presses the ball onto the seat?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="less"> It decreases, and the valve starts to leak</label>
+    <label><input type="radio" name="pred" value="same"> It stays the same</label>
+    <label><input type="radio" name="pred" value="more"> It approximately doubles</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset class="grow">
+    <legend>Pressure at port A</legend>
+    <div class="row"><input type="range" id="Ar" aria-label="Pressure at port A slider"><input type="number" id="An" aria-label="Pressure at port A"><span class="unit" id="Au">psi</span></div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Pressure at port B</legend>
+    <div class="row"><input type="range" id="Br" aria-label="Pressure at port B slider"><input type="number" id="Bn" aria-label="Pressure at port B"><span class="unit" id="Bu">psi</span></div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Cracking pressure (spring)</legend>
+    <div class="row"><input type="range" id="Cr" aria-label="Cracking pressure slider"><input type="number" id="Cn" aria-label="Cracking pressure"><span class="unit" id="Cu">psi</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Seat</legend>
+    <div class="lever"><button type="button" id="dirt" aria-pressed="false">Put a particle on the seat</button><button type="button" id="reset">Reset</button></div>
+  </fieldset>
+</form>
+<div class="stage">
+  <section>
+    <h2>The valve (simplified section view)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 560 300" role="img" aria-label="Section view of a ball check valve. Port A is at the left and port B is at the right. A spring presses a ball onto a seat at the end of the passage from port A. When the pressure at port A exceeds the pressure at port B by more than the cracking pressure, the ball moves off the seat and oil flows from A to B.">
+      <defs>
+        <pattern id="hx" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#c9d1d9"/><line x1="0" y1="0" x2="0" y2="7" stroke="#8b949e" stroke-width="1.5"/></pattern>
+      </defs>
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Blue is zero pressure. Red is pressure, and a darker red is a higher pressure. Moving dashes = flow. Hatching = cut metal. Not to scale.</p>
+  </section>
+  <section>
+    <h2>The same valve as an ISO 1219 symbol</h2>
+    <div class="drawing">
+    <svg id="ckt" viewBox="0 0 400 300" role="img" aria-label="ISO symbol of a spring-loaded check valve. A ball rests in a V-shaped seat. The point of the V is toward port A, the inlet for free flow. A spring is drawn behind the ball. The ball moves away from the V when the valve in the section view opens.">
+      <g id="cs"></g>
+    </svg>
+    </div>
+    <p class="cap">The symbol moves with the section view. The point of the V is at the inlet for free flow. A green ball is an open valve.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>What is happening</caption>
+      <tbody id="out" data-tiles="0,4"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> In a real circuit the two pressures are not independent: when the valve opens, the pressure at port A falls to approximately the pressure at port B plus the cracking pressure. Here you set each pressure so that you can test the valve. Flow forces and friction are ignored. This is a teaching model, not a specific valve.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  // US: psi, in^2, lb. SI: MPa (= N/mm^2), mm^2, N.
+  var SYS = {
+    us: { P: [0, 3000, 50, 0, "psi"], B0: 1000, C: [5, 65, 5, 5, "psi"], As: Math.PI * 0.25 * 0.25 / 4, txt: "The seat has a diameter of 0.25 in, so the area of the ball that the oil at port A acts on is 0.049 in\u00b2.",
+          fp: function (p) { return fmt(p) + " psi"; }, ff: function (f) { return (Math.abs(f) < 100 ? f.toFixed(1) : fmt(f)) + " lb"; } },
+    si: { P: [0, 20, 0.5, 0, "MPa"], B0: 7, C: [0.05, 0.45, 0.05, 0.05, "MPa"], As: Math.PI * 6 * 6 / 4, txt: "The seat has a diameter of 6 mm, so the area of the ball that the oil at port A acts on is 28.3 mm\u00b2.",
+          fp: function (p) { return (Math.round(p * 100) / 100) + " MPa"; }, ff: function (f) { return (Math.abs(f) < 100 ? f.toFixed(1) : fmt(f)) + " N"; } }
+  };
+  var U = SYS.us, st = { A: 0, B: 0, C: 0 }, dirt = false, x = 0, phase = 0, last = null, lastKey = "";
+  var S = ' stroke="#24292f" stroke-width="1"';
+  function col(p) {
+    if (p <= 0) return "#7fb0e0";
+    var k = Math.max(0, Math.min(1, p / U.P[1])), a = [246, 190, 184], b = [196, 52, 42];
+    return "rgb(" + a.map(function (v, i) { return Math.round(v + (b[i] - v) * k); }).join(",") + ")";
+  }
+  function calc() {
+    var c = { dp: st.A - st.B, Fa: st.A * U.As, Fb: st.B * U.As, Fs: st.C * U.As };
+    c.open = c.dp > st.C + 1e-9; c.seat = c.Fb + c.Fs - c.Fa; c.leak = dirt && !c.open && st.B > st.A;
+    c.mode = c.open ? "open" : c.leak ? "leak" : c.dp > 0 ? "spring" : dirt ? "dirt" : "closed";
+    return c;
+  }
+  function draw(c) {
+    var FS = H.fit("pic", 560, 300, 14, 20), g = "", cA = col(st.A), cB = col(st.B), off = Math.max(x * 20, dirt ? 4 : 0), bx = 248.4 + off;
+    // lines to the ports
+    g += '<rect x="10" y="124" width="72" height="24" fill="' + cA + '"' + S + '/><rect x="478" y="124" width="72" height="24" fill="' + cB + '"' + S + '/>';
+    // body, passage from port A, chamber toward port B
+    g += '<rect x="80" y="62" width="400" height="148" fill="url(#hx)" stroke="#24292f" stroke-width="1.5"/>';
+    g += '<rect x="80" y="124" width="151" height="24" fill="' + cA + '"/><path d="M80,124 H230 M80,148 H230"' + S + ' fill="none"/>';
+    g += '<path d="M230,124 L246,98 H480 V174 H246 L230,148 z" fill="' + cB + '"' + S + '/>';
+    if (off > 0.5) g += '<path d="M230,124 L246,98 H' + (bx + 4).toFixed(1) + ' V174 H246 L230,148 z" fill="' + (c.open ? cA : cB) + '"/>';
+    // spring retainer with a center hole
+    g += '<rect x="430" y="98" width="9" height="26" fill="#8b949e"' + S + '/><rect x="430" y="148" width="9" height="26" fill="#8b949e"' + S + '/>';
+    // flow
+    if (c.open) g += '<path d="M14,136 H222 L240,108 H300 L330,136 H546 M222,136 L240,164 H300 L330,136" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-dasharray="7 7" stroke-dashoffset="' + (-phase).toFixed(1) + '"/>';
+    if (c.leak) g += '<path d="M300,104 H244 L226,130 H90" stroke="#ffffff" stroke-width="2" fill="none" stroke-dasharray="3 9" stroke-dashoffset="' + (phase * 0.35).toFixed(1) + '"/>';
+    // spring and ball
+    var x0 = bx + 22, n = 7, w = (430 - x0) / n, d = "M" + x0.toFixed(1) + ",136";
+    for (var i = 0; i < n; i++) d += " L" + (x0 + w * (i + 0.5)).toFixed(1) + "," + (i % 2 ? 154 : 118) + (i === n - 1 ? " L430,136" : "");
+    g += '<path d="' + d + '" stroke="#24292f" stroke-width="2.5" fill="none" stroke-linejoin="round"/>';
+    g += '<circle cx="' + bx.toFixed(1) + '" cy="136" r="22" fill="' + (c.open ? "#8fd19e" : "#e6eaee") + '" stroke="#24292f" stroke-width="1.5"/>';
+    if (dirt) g += '<circle cx="234" cy="118" r="4.5" fill="#24292f"/>';
+    // names
+    g += T(46, 112, "A", "middle", ' font-weight="700"') + T(514, 112, "B", "middle", ' font-weight="700"');
+    g += T(46, 172, U.fp(st.A), "middle") + T(514, 172, U.fp(st.B), "middle");
+    g += '<line x1="232" y1="150" x2="214" y2="232" stroke="#57606a"/>' + T(214, 236 + FS * 0.8, "Seat", "middle");
+    g += '<line x1="' + bx.toFixed(1) + '" y1="158" x2="' + (bx + 44).toFixed(1) + '" y2="232" stroke="#57606a"/>' + T(bx + 46, 236 + FS * 0.8, "Ball", "middle");
+    g += '<line x1="370" y1="154" x2="390" y2="232" stroke="#57606a"/>' + T(392, 236 + FS * 0.8, "Spring", "middle");
+    if (dirt) g += '<line x1="234" y1="114" x2="208" y2="50" stroke="#57606a"/>' + T(204, 54, "Particle", "end", ' fill="#b42318" font-weight="700"');
+    g += T(280, 22, c.open ? "OPEN: free flow from A to B" : c.leak ? "CLOSED, BUT IT LEAKS from B to A" : "CLOSED: no flow from B to A", "middle", ' font-weight="700"' + (c.leak ? ' fill="#b42318"' : c.open ? ' fill="#1a7f37"' : ""));
+    $("sys").innerHTML = g;
+  }
+  function drawCkt(c) {
+    var FS = H.fit("ckt", 400, 300, 14, 20), g = "", K = ' stroke="#24292f" stroke-width="2.2" fill="none" stroke-linejoin="round"', k = Math.max(x * 12, dirt ? 3 : 0);
+    function band(x1, x2, colr, flow) {
+      var o = '<path d="M' + x1 + ',136 H' + x2 + '" stroke="' + colr + '" stroke-width="15" stroke-linecap="round"/>';
+      if (flow) o += '<path d="M' + x1 + ',136 H' + x2 + '" stroke="#ffffff" stroke-width="5" stroke-dasharray="7 7" stroke-dashoffset="' + (-phase).toFixed(1) + '"/>';
+      return o;
+    }
+    g += band(40, 150, col(st.A), c.open) + band(196, 360, col(st.B), c.open);
+    g += '<path d="M40,136 H150 M282,136 H360"' + K + '/>';
+    g += '<path d="M206,104 L150,136 L206,168"' + K + '/>';
+    g += '<path d="M' + (198 + k).toFixed(1) + ',136 l6,-10 l10,20 l10,-20 l10,20 l10,-20 l10,20 L282,136"' + K + '/>';
+    g += '<circle cx="' + (184 + k).toFixed(1) + '" cy="136" r="14" fill="' + (c.open ? "#1a7f37" : "#ffffff") + '" stroke="#24292f" stroke-width="2.2"/>';
+    g += T(40, 112, "A", "start", ' font-weight="700"') + T(360, 112, "B", "end", ' font-weight="700"');
+    g += '<path d="M120,206 H250" stroke="#1a7f37" stroke-width="3"/><path d="M262,206 l-14,-7 v14 z" fill="#1a7f37"/>' + T(190, 196, "Free flow", "middle");
+    g += '<path d="M150,246 H280" stroke="#b42318" stroke-width="3"/><path d="M138,246 l14,-7 v14 z" fill="#b42318"/><path d="M196,234 l24,24 M220,234 l-24,24" stroke="#b42318" stroke-width="3"/>' + T(294, 251, "Blocked", "start");
+    g += T(200, 40, c.open ? "OPEN" : c.leak ? "LEAKS" : "CLOSED", "middle", ' font-weight="700"' + (c.leak ? ' fill="#b42318"' : c.open ? ' fill="#1a7f37"' : ""));
+    $("cs").innerHTML = g;
+  }
+  function describe(c) {
+    var msg, bad = c.leak;
+    if (c.mode === "open") msg = "Open. The pressure at port A exceeds the pressure at port B by more than the cracking pressure. The oil at port A lifts the ball off the seat, and the oil flows from A to B.";
+    else if (c.mode === "leak") msg = "The valve leaks. The particle holds the ball off the seat on one side. Oil passes slowly from B to A through the gap. In a jack, the load sinks.";
+    else if (c.mode === "spring") msg = "Closed. The pressure at port A is higher than the pressure at port B, but the difference does not exceed the cracking pressure. The spring keeps the ball on the seat.";
+    else if (c.mode === "dirt") msg = "A particle is on the seat. The pressures do not push oil from B to A, so nothing passes now.";
+    else msg = "Closed. The oil at port B and the spring press the ball onto the seat. A higher pressure at port B gives a larger sealing force. No oil passes from B to A.";
+    var rows = [["Pressure at A minus pressure at B", U.fp(c.dp)], ["Force of the oil at A on the ball", U.ff(c.Fa)], ["Force of the oil at B on the ball", U.ff(c.Fb)], ["Force of the spring", U.ff(c.Fs)],
+      [c.open ? "Force that lifts the ball" : "Force that presses the ball onto the seat", U.ff(Math.abs(c.seat))], ["Valve", c.open ? "Open" : c.leak ? "Closed, but it leaks" : "Closed"]];
+    $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+    var el = $("status"); el.className = "status" + (bad ? " stall" : ""); el.textContent = msg;
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.1, (ts - last) / 1000); last = ts;
+    var c = calc(), target = c.open ? 1 : 0;
+    x += Math.max(-dt * 6, Math.min(dt * 6, target - x));
+    if (!H.still) phase += dt * 30;
+    draw(c); drawCkt(c);
+    var key = c.mode + "|" + st.A + "|" + st.B + "|" + st.C + "|" + dirt + "|" + (U === SYS.us);
+    if (key !== lastKey) { lastKey = key; describe(c); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  function setDirt(v) { dirt = v; $("dirt").setAttribute("aria-pressed", String(v)); $("dirt").textContent = v ? "Remove the particle" : "Put a particle on the seat"; }
+  $("dirt").addEventListener("click", function () { setDirt(!dirt); });
+  var setA = H.slider("A", function (v) { st.A = v; }), setB = H.slider("B", function (v) { st.B = v; }), setC = H.slider("C", function (v) { st.C = v; });
+  function reset() { setA(U.P[3]); setB(U.B0); setC(U.C[3]); setDirt(false); H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; setA.range(U.P); setB.range(U.P); setC.range(U.C); $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("more", "Correct.", "Not quite. The force approximately doubles.",
+    "The oil at port B pushes the ball toward the seat with a force equal to the pressure at port B multiplied by the area of the seat. Twice the pressure gives twice this force. The spring adds a small constant force. A check valve therefore seals more tightly as the load pressure increases. Test it with the slider for port B.");
+  window.__cv = { get: calc, set: function (v) { if (v.A !== undefined) setA(v.A); if (v.B !== undefined) setB(v.B); if (v.C !== undefined) setC(v.C); if (v.dirt !== undefined) setDirt(v.dirt); } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>
