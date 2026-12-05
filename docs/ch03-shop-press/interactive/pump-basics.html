@@ -5,19 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A one-piston pump</title>
 <link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>
+  .stage h2 { font-size: 18px; margin: 0 0 6px; }
+  @media (min-width: 900px) {
+    .stage { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: start; }
+    .stage .panel { grid-column: 1 / -1; }
+    .panel tr { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); padding: 3px 0; }
+    .panel th, .panel td { border: 0; padding: 0 2px; }
+    .panel td { text-align: right; white-space: nowrap; }
+  }
+</style>
 </head>
 <body>
 <div class="top">
   <div>
     <h1>A one-piston pump</h1>
-    <p class="muted">A shaft moves one piston in and out. Two check valves let the oil move in one direction only. Change the shaft speed and the size of the chamber.</p>
+    <p class="muted">A shaft moves one piston in and out. Two check valves permit flow in one direction only. Change the shaft speed and the size of the chamber.</p>
   </div>
   <fieldset class="units"><legend>Units</legend>
     <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
   </fieldset>
 </div>
 <details class="predict" id="predBox" open>
-  <summary><strong>Predict first.</strong> The piston diameter doubles. The stroke and the shaft speed stay the same. What happens to the flow?</summary>
+  <summary><strong>Predict first.</strong> The piston diameter doubles. The stroke and the shaft speed stay the same. What happens to the flow rate?</summary>
   <div class="radios" role="group" aria-label="Prediction">
     <label><input type="radio" name="pred" value="same"> It stays the same</label>
     <label><input type="radio" name="pred" value="double"> It doubles</label>
@@ -45,11 +55,20 @@
   <section>
     <h2 class="vh">The pump (simplified drawing, slowed down)</h2>
     <div class="drawing">
-    <svg id="pic" viewBox="0 0 840 400" role="img" aria-label="A piston moves in a cylinder. A crank on a shaft drives it. Below the chamber, an inlet check valve connects to a reservoir. Above the chamber, an outlet check valve connects to the line to the system. A small chart shows the flow from the outlet as a series of pulses. The results table gives the same information as text.">
+    <svg id="pic" viewBox="0 0 840 400" role="img" aria-label="A piston moves in a cylinder. A crank on a shaft drives it. Below the chamber, a suction check valve connects to a reservoir. Above the chamber, a delivery check valve connects to the line to the system. A small chart shows the flow from the outlet as a series of pulses. The results table gives the same information as text.">
       <g id="sys"></g>
     </svg>
     </div>
     <p class="cap">Red = high pressure. Blue = low pressure. Moving dashes = flow. The drawing turns much slower than the real shaft. Not to scale.</p>
+  </section>
+  <section>
+    <h2 class="vh">The same pump as a circuit (ISO 1219 symbols)</h2>
+    <div class="drawing">
+    <svg id="ckt" viewBox="0 0 480 400" role="img" aria-label="Left: the one-piston pump as a circuit with ISO symbols. A suction check valve connects the reservoir to the chamber of a small cylinder, and a delivery check valve connects the chamber to the line to the system. The piston and the check valves move with the drawing. Right: the single ISO symbol that represents a complete fixed displacement pump, a circle with a solid triangle that points to the outlet, driven by an electric motor.">
+      <g id="cs"></g>
+    </svg>
+    </div>
+    <p class="cap">Left: the parts of this pump. A green ball is an open check valve. Right: in a circuit diagram, one symbol represents the complete pump.</p>
   </section>
   <section class="panel">
     <table>
@@ -58,7 +77,7 @@
     </table>
     <div class="status" id="status" aria-live="polite"></div>
     <details class="note"><summary><strong>Assumptions</strong></summary>
-    <p>The flow is the theoretical flow: no oil leaks past the piston or the valves. Real pumps have several chambers, so their flow is smoother. These are example values, not data for a specific pump.</p>
+    <p>The flow rate is the theoretical flow rate: no oil leaks past the piston or the check valves. Real pumps have several chambers, so their flow rate is more uniform. These are example values, not data for a specific pump.</p>
     </details>
   </section>
 </div>
@@ -110,15 +129,15 @@
     g += '<line x1="' + (face + 35).toFixed(1) + '" y1="190" x2="' + px.toFixed(1) + '" y2="' + py.toFixed(1) + '" stroke="#24292f" stroke-width="11" stroke-linecap="round"/><line x1="' + (face + 35).toFixed(1) + '" y1="190" x2="' + px.toFixed(1) + '" y2="' + py.toFixed(1) + '" stroke="#aeb6be" stroke-width="7" stroke-linecap="round"/>';
     g += '<rect x="' + face.toFixed(1) + '" y="' + (190 - hh) + '" width="50" height="' + (2 * hh) + '" fill="#d8dee4"' + S + '/><circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="7" fill="#24292f"/>';
     // labels
-    g += T(284, 34, "Flow to the system: " + U.fq(c.q) + " (average)", "start", ' font-weight="700"');
-    g += T(238, 104, "Outlet check valve", "end") + T(238, 104 + 1.2 * FS, out ? "OPEN" : "closed", "end", out ? ' font-weight="700" fill="#1a7f37"' : "");
-    g += T(238, 274, "Inlet check valve", "end") + T(238, 274 + 1.2 * FS, out ? "closed" : "OPEN", "end", out ? "" : ' font-weight="700" fill="#1a7f37"');
+    g += T(284, 34, "Flow rate to the system: " + U.fq(c.q) + " (average)", "start", ' font-weight="700"');
+    g += T(238, 104, "Delivery check valve", "end") + T(238, 104 + 1.2 * FS, out ? "OPEN" : "closed", "end", out ? ' font-weight="700" fill="#1a7f37"' : "");
+    g += T(238, 274, "Suction check valve", "end") + T(238, 274 + 1.2 * FS, out ? "closed" : "OPEN", "end", out ? "" : ' font-weight="700" fill="#1a7f37"');
     g += T(180, 362, "Reservoir", "end");
     g += T(288, 172 - hh, out ? "The chamber shrinks: oil goes out" : "The chamber grows: oil comes in", "start", ' font-weight="700"');
     g += T(face + 25, 203 + hh + FS, "Piston", "middle") + T(cx, 108, "Shaft: " + fmt(st.N) + " rpm", "middle");
     // flow chart for two turns
     var x0 = 470, x1 = 810, yb = 380, amp = 62 * (0.45 + 0.55 * c.q / c.qmax), d = "", i, a, ya = yb - amp / Math.PI;
-    g += T(x0, 296, "Flow from the outlet during two turns of the shaft");
+    g += T(x0, 296, "Flow rate at the outlet during two revolutions of the shaft");
     for (i = 0; i <= 120; i++) { a = 4 * Math.PI * i / 120; d += (i ? " L" : "M") + (x0 + (x1 - x0) * i / 120).toFixed(1) + "," + (yb - amp * Math.max(0, Math.sin(a))).toFixed(1); }
     g += '<line x1="' + x0 + '" y1="' + yb + '" x2="' + x1 + '" y2="' + yb + '" stroke="#57606a"/><line x1="' + x0 + '" y1="' + yb + '" x2="' + x0 + '" y2="306" stroke="#57606a"/>';
     g += '<path d="' + d + '" fill="none" stroke="' + HI + '" stroke-width="3"/><line x1="' + x0 + '" y1="' + ya.toFixed(1) + '" x2="' + x1 + '" y2="' + ya.toFixed(1) + '" stroke="#24292f" stroke-dasharray="6 4"/>';
@@ -127,17 +146,47 @@
     g += '<circle cx="' + (x0 + (x1 - x0) * tm / (4 * Math.PI)).toFixed(1) + '" cy="' + (yb - amp * Math.max(0, Math.sin(tm))).toFixed(1) + '" r="6" fill="#24292f"/>';
     $("sys").innerHTML = g;
   }
+  // ---------- circuit with ISO 1219-1 symbols, in step with the drawing ----------
+  function drawCkt(c) {
+    var FS = H.fit("ckt", 480, 400, 14, 19), g = "", K = ' stroke="#24292f" stroke-width="2" fill="none" stroke-linejoin="round"';
+    var out = Math.sin(th) > 0, frac = (1 + Math.cos(th)) / 2, xp = 150 + 60 * frac, col = out ? HI : LO;
+    function band(d, colr, flow, ph) {
+      var o = '<path d="' + d + '" stroke="' + colr + '" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+      if (flow) o += '<path d="' + d + '" stroke="#ffffff" stroke-width="5" fill="none" stroke-dasharray="7 7" stroke-dashoffset="' + (-ph).toFixed(1) + '"/>';
+      return o;
+    }
+    // the parts of the one-piston pump
+    g += band("M100,356 V300", LO, !out, phIn) + band("M100,262 V210", col, !out, phIn) + band("M100,210 V160", col, out, phOut) + band("M100,210 H130", col, 0, 0) + band("M100,122 V60", HI, out, phOut);
+    g += '<rect x="131" y="186" width="' + (xp - 131).toFixed(1) + '" height="48" fill="' + col + '"/>';
+    g += '<path d="M100,356 V300 M100,266 V160 M100,126 V52 M100,210 H130"' + K + '/><path d="M84,348 v14 h32 v-14"' + K + '/>';
+    g += '<path d="M100,40 l-7,14 h14 z" fill="#24292f"/>';
+    var ks = out ? 0 : 7, kd = out ? 7 : 0;
+    g += '<path d="M86,266 L100,300 L114,266"' + K + '/><circle cx="100" cy="' + (278 - ks) + '" r="8" fill="' + (ks ? "#1a7f37" : "#ffffff") + '" stroke="#24292f" stroke-width="2"/>';
+    g += '<path d="M86,126 L100,160 L114,126"' + K + '/><circle cx="100" cy="' + (138 - kd) + '" r="8" fill="' + (kd ? "#1a7f37" : "#ffffff") + '" stroke="#24292f" stroke-width="2"/>';
+    g += '<rect x="130" y="185" width="90" height="50"' + K + '/><path d="M' + xp.toFixed(1) + ',185 V235" stroke="#24292f" stroke-width="5"/><path d="M' + xp.toFixed(1) + ',210 H' + (xp + 60).toFixed(1) + '" stroke="#24292f" stroke-width="6"/>';
+    g += '<circle cx="100" cy="210" r="4" fill="#24292f"/>';
+    g += T(124, 144, "Delivery") + T(124, 144 + 1.15 * FS, "check valve") + T(124, 284, "Suction") + T(124, 284 + 1.15 * FS, "check valve");
+    g += T(175, 256, "Piston", "middle") + T(100, 384, "Reservoir", "middle") + T(100, 28, "To the system", "middle");
+    // the single symbol of a complete pump
+    g += '<line x1="290" y1="20" x2="290" y2="390" stroke="#d0d7de" stroke-width="1.5"/>';
+    g += band("M390,356 V232", LO, 1, (phIn + phOut) / 2) + band("M390,188 V60", HI, 1, (phIn + phOut) / 2);
+    g += '<path d="M390,356 V232 M390,188 V52"' + K + '/><path d="M374,348 v14 h32 v-14"' + K + '/><path d="M390,40 l-7,14 h14 z" fill="#24292f"/>';
+    g += '<circle cx="390" cy="210" r="22" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M390,188 l-8,13 h16 z" fill="#24292f"/>';
+    g += '<circle cx="325" cy="210" r="16" fill="#ffffff" stroke="#24292f" stroke-width="2"/>' + T(325, 215, "M", "middle", ' font-weight="700"') + '<path d="M341,207 H368 M341,213 H368"' + K + '/>';
+    g += T(390, 28, U.fq(c.q), "middle", ' font-weight="700"') + T(420, 206, "Pump") + T(325, 248, "Electric", "middle") + T(325, 248 + 1.1 * FS, "motor", "middle") + T(390, 384, "Reservoir", "middle");
+    $("cs").innerHTML = g;
+  }
   function describe(c) {
-    var rows = [["Piston area", U.fa(c.a)], ["Displacement = area &#215; stroke", U.fD(c.D)], ["Shaft speed", fmt(st.N) + " rpm"], ["Flow = displacement &#215; speed", U.fq(c.q)]];
+    var rows = [["Piston area", U.fa(c.a)], ["Displacement = area &#215; stroke", U.fD(c.D)], ["Shaft speed", fmt(st.N) + " rpm"], ["Flow rate = displacement &#215; shaft speed", U.fq(c.q)]];
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
-    $("status").textContent = "In each turn of the shaft the chamber fills once and empties once. The pump moves one displacement of oil in each turn, so the flow depends on the displacement and the shaft speed. The pressure is not in this calculation.";
+    $("status").textContent = "In each revolution of the shaft the chamber fills once and empties once. The pump delivers one displacement of oil in each revolution, so the flow rate is the displacement multiplied by the shaft speed. The pressure does not appear in this calculation.";
   }
   function tick(ts) {
     if (last === null) last = ts;
     var dt = Math.min(0.1, (ts - last) / 1000); last = ts;
     var c = calc(), vis = 0.18 + 0.5 * (st.N - U.N[0]) / (U.N[1] - U.N[0]);
     if (!H.still) { th += dt * 2 * Math.PI * vis; if (Math.sin(th) > 0) phOut += dt * 60; else phIn += dt * 60; }
-    draw(c);
+    draw(c); drawCkt(c);
     var key = [st.N, st.d, st.s, U === SYS.us].join("|");
     if (key !== lastKey) { lastKey = key; describe(c); H.report(); }
     requestAnimationFrame(tick);
@@ -147,8 +196,8 @@
   H.units(function (k) { U = SYS[k]; setN.range(U.N); setd.range(U.d); sets.range(U.s); reset(); });
   $("reset").addEventListener("click", reset);
   H.onResize = function () { lastKey = ""; };
-  H.predict("four", "Correct.", "Not quite. The flow is four times larger.",
-    "The displacement is the piston area multiplied by the stroke. Twice the diameter gives four times the area, so each turn moves four times the oil. Try it: read the flow, double the diameter and read it again.");
+  H.predict("four", "Correct.", "Not quite. The flow rate is four times larger.",
+    "The displacement is the piston area multiplied by the stroke. Twice the diameter gives four times the area, so each revolution delivers four times the volume of oil. Test it: read the flow rate, double the diameter and read it again.");
   window.__pump = { get: calc, set: function (v) { if (v.N !== undefined) setN(v.N); if (v.d !== undefined) setd(v.d); if (v.s !== undefined) sets(v.s); }, angle: function (a) { th = a; } };
   requestAnimationFrame(tick);
 })();
