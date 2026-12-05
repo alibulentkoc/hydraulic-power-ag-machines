@@ -2,10 +2,7 @@
 
 A loader valve sticks a few days after a hose was replaced in the field. This chapter starts with that failure and covers contamination and the filter in full: the strainer between the reservoir and the pump, the filter types and their locations.
 
-This chapter has 1 lesson:
+This chapter has 2 lessons:
 
-1. [6.1 Contamination and Filters](01-contamination-and-filters.md)
-
-Lessons to come in this chapter:
-
-- A sticking loader valve after a field repair: where the particles came from
+1. [6.1 The Loader Valve That Sticks: Contamination](01-the-sticking-loader-valve.md)
+2. [6.2 Filters](02-filters.md)

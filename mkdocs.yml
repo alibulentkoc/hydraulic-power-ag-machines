@@ -92,7 +92,8 @@ nav:
       - "Review, problems and assignment": ch05-log-splitter-pumps/review.md
   - "6. The Tractor Hydraulic System: Filters":
       - ch06-tractor-filters/index.md
-      - "6.1 Contamination and Filters": ch06-tractor-filters/01-contamination-and-filters.md
+      - "6.1 The Loader Valve That Sticks: Contamination": ch06-tractor-filters/01-the-sticking-loader-valve.md
+      - "6.2 Filters": ch06-tractor-filters/02-filters.md
   - "7. Testing a Tractor: Gauges and Flow Meters":
       - ch07-tractor-test-gauges/index.md
   - "8. The Clamp and the Grinder: Pressure Control Valves":
