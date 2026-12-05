@@ -15,7 +15,7 @@ The lesson builds on Lesson 2.1: the oil pressure is the force divided by the ar
 
 ## The jack and its circuit
 
-Operate the jack first, with one question in mind: what must each component do so that the load rises a little with each stroke and does not sink between strokes? The animation shows the jack two times: as a section view at the left, and as a circuit with ISO 1219-1 symbols at the right. The two drawings move together.
+Operate the jack first, with one question in mind: what must each component do so that the load rises a little with each stroke and does not descend between strokes? The animation shows the jack two times: as a section view at the left, and as a circuit with ISO 1219-1 symbols at the right. The two drawings move together.
 
 <iframe class="interactive" src="interactive/bottle-jack.html" title="Bottle jack: buttons to pump once, pump automatically and open the release valve, sliders for the load, the ram diameter, the handle length, the pump plunger diameter, the pump plunger stroke and the distance from the handle pivot to the plunger pin, a section view of the jack, the circuit of the same jack with ISO symbols that moves with it, and a table that states the pressure, the hand force, the ram rise for each stroke and the number of strokes"></iframe>
 
@@ -111,7 +111,7 @@ The force on the plunger is the hand force times the lever ratio, and the hand t
 
 ## One pump cycle
 
-A single stroke of the plunger raises the load only a short distance, so the jack must repeat the stroke many times, and the load must not sink between strokes. The two check valves and the reservoir make this possible. Follow each phase in the animation and in Figure 2.2-1.
+A single stroke of the plunger raises the load only a short distance, so the jack must repeat the stroke many times, and the load must not descend between strokes. The two check valves and the reservoir make this possible. Follow each phase in the animation and in Figure 2.2-1.
 
 1. Upstroke. The plunger rises and the volume of the pump chamber increases, so the pressure in the chamber falls below the pressure in the reservoir. Oil from the reservoir opens the suction check valve and fills the chamber. The delivery check valve remains closed, because the pressure under the ram is higher than the pressure in the chamber, and the oil under the ram cannot return.
 2. Downstroke. The plunger pressurizes the oil in the chamber, and the suction check valve closes. When the chamber pressure reaches the pressure under the ram, the delivery check valve opens and the oil flows under the ram. The ram rises a short distance.
@@ -255,7 +255,7 @@ The calculation assumes no friction and no leakage, and it neglects the weight o
 
     Trapped oil. The delivery check valve and the release valve are closed, so the oil under the ram cannot leave.
 
-    If a check valve or the release valve leaks, the load sinks slowly. This is one reason that a jack must never be the only support under a load.
+    If a check valve or the release valve leaks, the load drifts down slowly. This is one reason that a jack must never be the only support under a load.
 
 ??? question "Check your understanding 3: A larger ram"
     A jack with a larger ram requires a smaller hand force for the same load. State one disadvantage.
@@ -267,7 +267,7 @@ The calculation assumes no friction and no leakage, and it neglects the weight o
 A bottle jack is a lifting tool. It is not a support.
 
 !!! warning "Safety: do not work under a load that only a jack supports"
-    A jack can sink if a valve leaks, and it can tip on soft or sloping ground. Lift on firm, level ground, and place the jack under a lifting point that the manual specifies. Then lower the machine onto stands or blocks that are rated for the load before anyone goes under it. Do not exceed the rated load of the jack.
+    The load on a jack can drift down if a valve leaks, and it can tip on soft or sloping ground. Lift on firm, level ground, and place the jack under a lifting point that the manual specifies. Then lower the machine onto stands or blocks that are rated for the load before anyone goes under it. Do not exceed the rated load of the jack.
 
 The two-piston principle appears in many other systems. Hydraulic brakes have a small master cylinder at the pedal and larger cylinders at the wheels. A shop press and the cab tilt system of a truck have a hand pump that works as the plunger of a jack does. In a system with an engine or an electric motor, the prime mover and the pump replace the hand and the plunger: a small flow of oil at high pressure enters a large cylinder and produces a large force. Chapter 3 makes this step with the shop press.
 
@@ -277,7 +277,7 @@ The two-piston principle appears in many other systems. Hydraulic brakes have a 
 - The larger piston travels a shorter distance, by the same ratio: \( s_2 = s_1 \times A_1 / A_2 \).
 - Without losses, the work at the output equals the work at the input. Force is gained and distance is given up in the same ratio.
 - The handle is a lever. Its ratio is the distance from the pivot to the hand divided by the distance from the pivot to the plunger, and it multiplies the force before the pistons do.
-- The suction check valve lets the pump chamber refill. The delivery check valve prevents the load from sinking between strokes.
+- The suction check valve lets the pump chamber refill. The delivery check valve prevents the load from descending between strokes.
 - Trapped oil supports the load. Place stands or blocks under any load before anyone works under it.
 
 ## Quick quiz
@@ -307,7 +307,7 @@ The oil volume is the same, so the larger area moves a shorter distance.
 </div>
 
 <div class="kq" data-ok="2" markdown>
-**3. What keeps the load from sinking between strokes of the handle?**
+**3. What keeps the load from descending between strokes of the handle?**
 
 - The release valve
 - A check valve
@@ -399,7 +399,7 @@ Only a mechanical support is safe.
     Upstroke: reservoir, suction check valve, pump chamber. Downstroke: pump chamber, delivery check valve, chamber under the ram.
 
 ??? question "Practice 6: Find the fault"
-    A jack lifts a load on each downstroke, but the load sinks again during each upstroke. The release valve is fully closed. Which part is the most likely cause?
+    A jack lifts a load on each downstroke, but the load descends again during each upstroke. The release valve is fully closed. Which part is the most likely cause?
 
     The delivery check valve. It does not seal, so oil returns from under the ram to the pump chamber when the plunger rises. Dirt on the seat is a common cause.
 

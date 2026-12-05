@@ -36,7 +36,7 @@ The oil is a working part of the system, like the pump or a valve. It has six fu
 | --- | --- | --- |
 | Carry power | Oil compresses very little, so it passes pressure from the pump to the actuator at once | Spongy, slow or jerky motion when the oil contains air |
 | Lubricate | A thin film of oil keeps moving metal surfaces apart | Fast wear of the pump; metal specks in the oil |
-| Seal | Oil fills the very small gaps between a spool and its bore, or between pump parts | The machine gets slow and weak when the oil is too thin; loads sink |
+| Seal | Oil fills the very small gaps between a spool and its bore, or between pump parts | The machine gets slow and weak when the oil is too thin; loads drift down |
 | Carry heat away | Oil takes heat from the pump and the valves to the reservoir and the cooler | Oil that is too hot to touch; a burnt smell |
 | Carry dirt | The moving oil takes particles to the filter | A blocked filter; scratched parts |
 | Protect from rust | Chemicals in the oil coat the metal and keep water from it | Rust inside the reservoir; sticking valves |
@@ -258,7 +258,7 @@ The oil is the only lubricant of the pumps, valves and motors.
 ## Practice questions
 
 ??? question "Practice 1: Match the function"
-    Which function of the oil fails first in each case? (a) The oil is so hot and thin that the loader sinks. (b) The filter was removed and not replaced. (c) Water stands in the reservoir all winter.
+    Which function of the oil fails first in each case? (a) The oil is so hot and thin that the loader drifts down. (b) The filter was removed and not replaced. (c) Water stands in the reservoir all winter.
 
     **Answer:** (a) seal. (b) carry dirt: the particles stay in the oil. (c) protect from rust.
 

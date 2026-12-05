@@ -2,7 +2,7 @@
 
 <p class="lesson-path">Chapter 8. The Conveyor and the Mower: Motor Drives | Lesson 8.2 of 2</p>
 
-**A practical question.** On a cold winter morning a loader is slow, and the pump makes a whining noise. After an hour of work it behaves normally. On a hot afternoon of hard work, the same loader feels weak and a raised load sinks faster. The oil is the same all day. What changes?
+**A practical question.** On a cold winter morning a loader is slow, and the pump makes a whining noise. After an hour of work it behaves normally. On a hot afternoon of hard work, the same loader feels weak and a raised load drifts down faster. The oil is the same all day. What changes?
 
 ## What you will be able to do
 
@@ -60,7 +60,7 @@ The oil must be thin enough to flow and thick enough to seal and lubricate. Both
 | --- | --- |
 | The oil cannot fill the pump fast enough. The pump is noisy and can be damaged | The oil film between moving parts is too thin. Parts wear faster |
 | The actuators are slow, because the oil loses much pressure in the lines and valves | Oil leaks through the small gaps inside the pump, the valves and the cylinders |
-| The engine uses more power to move the oil | The actuators get slow and weak under load, and a held load sinks faster |
+| The engine uses more power to move the oil | The actuators get slow and weak under load, and a held load drifts down faster |
 | Filters can go into bypass, so the oil is not filtered | The leakage makes more heat, so the oil gets even thinner |
 
 <figure markdown>
@@ -72,7 +72,7 @@ The oil must be thin enough to flow and thick enough to seal and lubricate. Both
 
 The viscosity of oil is not one number. It falls quickly as the oil warms. An oil can be 20 or more times thicker at a cold start than at its working temperature.
 
-This answers the practical question. On the cold morning the oil is thick: the pump cannot fill easily, so it whines, and the loader is slow. On the hot afternoon the oil is thin: it leaks inside the pump and the valves, so the loader is weak and the load sinks.
+This answers the practical question. On the cold morning the oil is thick: the pump cannot fill easily, so it whines, and the loader is slow. On the hot afternoon the oil is thin: it leaks inside the pump and the valves, so the loader is weak and the load drifts down.
 
 The **viscosity index** (VI) tells how much an oil changes with temperature. An oil with a higher viscosity index changes less. Oils for machines that work outdoors in all seasons usually have a high viscosity index.
 
@@ -304,7 +304,7 @@ An oil with a high viscosity index stays closer to its grade from cold to hot.
 ## Practice questions
 
 ??? question "Practice 1: Thick or thin?"
-    State if each symptom points to oil that is too thick or too thin: (a) the pump whines at a cold start, (b) a raised load sinks faster when the oil is hot, (c) the cylinders are slow for the first minutes of the day, (d) the pump wears out early on a machine that always runs hot.
+    State if each symptom points to oil that is too thick or too thin: (a) the pump whines at a cold start, (b) a raised load drifts down faster when the oil is hot, (c) the cylinders are slow for the first minutes of the day, (d) the pump wears out early on a machine that always runs hot.
 
     **Answer:** (a) too thick, (b) too thin, (c) too thick, (d) too thin.
 

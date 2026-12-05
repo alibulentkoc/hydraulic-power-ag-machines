@@ -10,7 +10,7 @@ After this lesson, you will be able to:
 - Calculate the cracking pressure of a check valve from the force of its spring and the area of its seat.
 - Calculate the force that presses the ball onto the seat when the valve holds a load.
 - State the function of each of the two check valves of a bottle jack.
-- Calculate the speed at which a load sinks from the leakage and the cross-sectional area of the ram.
+- Calculate the drift speed of a load from the leakage and the cross-sectional area of the ram.
 
 The lesson builds on Lessons 2.1 and 2.2: the oil pressure is the force divided by the area, \( p = F / A \); gauge pressure is measured from atmospheric pressure; oil is nearly incompressible; and trapped oil under the ram supports the load of a bottle jack.
 
@@ -83,7 +83,7 @@ The **suction check valve** is between the reservoir and the pump chamber. Its f
 
 The pressure difference that opens the suction check valve can never be larger than atmospheric pressure. Its cracking pressure must therefore be much smaller than 14.7 psi (101 kPa). In many jacks this valve has a very light spring or no spring, and the ball returns to the seat under its own weight. If the cracking pressure is too large, or if the oil is cold and thick, the chamber does not fill completely, and each stroke lifts the load less than the calculation of Lesson 2.2 predicts.
 
-## When the load sinks
+## Load drift
 
 Oil is nearly incompressible (Lesson 2.1). The ram can therefore descend only if oil leaves the space under it. The oil has four possible paths:
 
@@ -92,12 +92,12 @@ Oil is nearly incompressible (Lesson 2.1). The ram can therefore descend only if
 - Past the overload relief valve, into the reservoir.
 - Past the seal of the ram. Part of this oil appears on the outside of the ram, where the operator can see it.
 
-The first three leaks are inside the jack. No oil appears outside, and the only sign is that the load sinks.
+The first three leaks are inside the jack. No oil appears outside, and the only sign is that the load moves down slowly. This slow movement of a loaded cylinder that internal leakage causes is called **drift**. Service manuals also call it cylinder drift or leak-down.
 
-If the oil leaves at the leakage flow rate \( Q_\text{leak} \), the ram descends at the speed
+If the oil leaves at the leakage flow rate \( Q_\text{leak} \), the ram drifts down at the **drift speed**
 
 \[
-v_\text{sink} = \frac{Q_\text{leak}}{A_\text{ram}}
+v_\text{drift} = \frac{Q_\text{leak}}{A_\text{ram}}
 \]
 
 where \( A_\text{ram} \) is the cross-sectional area of the ram. A leakage flow rate is a volume of oil per unit of time, for example in³/min or cm³/min. Chapter 3 uses flow rate for the oil that a pump delivers. Here the same quantity describes a leak.
@@ -110,7 +110,7 @@ You saw the cause in step 5 of the animation. A particle of dirt on the seat hol
 
     Given: the jack of Lesson 2.2 holds 4,000 lb on a ram with a diameter of 1.5 in. The oil pressure under the ram is 2,264 psi, and the cross-sectional area of the ram is 1.767 in². The seat of the delivery check valve has a diameter of 0.25 in, and the spring pushes the ball with a force of 0.25 lb. The handle is at rest, so the pressure in the pump chamber is zero.
 
-    Find: (a) the cracking pressure of the valve, (b) the force that presses the ball onto the seat, and (c) the sink speed and the sink in 30 minutes if a particle on the seat causes a leakage of 0.05 in³/min.
+    Find: (a) the cracking pressure of the valve, (b) the force that presses the ball onto the seat, and (c) the drift speed and the drift in 30 minutes if a particle on the seat causes a leakage of 0.05 in³/min.
 
     Step 1: Area of the seat.
 
@@ -130,13 +130,13 @@ You saw the cause in step 5 of the animation. A particle of dirt on the seat hol
     F_\text{seat} = (p_B - p_A) \times A_s + F_s = 2{,}264\ \frac{\text{lb}}{\text{in}^2} \times 0.0491\ \text{in}^2 + 0.25\ \text{lb} = 111\ \text{lb}
     \]
 
-    Step 4: Sink speed. The sink speed of the ram is the leakage flow rate divided by the cross-sectional area of the ram.
+    Step 4: Drift speed. The drift speed of the ram is the leakage flow rate divided by the cross-sectional area of the ram.
 
     \[
-    v_\text{sink} = \frac{Q_\text{leak}}{A_\text{ram}} = \frac{0.05\ \text{in}^3/\text{min}}{1.767\ \text{in}^2} = 0.028\ \frac{\text{in}}{\text{min}}
+    v_\text{drift} = \frac{Q_\text{leak}}{A_\text{ram}} = \frac{0.05\ \text{in}^3/\text{min}}{1.767\ \text{in}^2} = 0.028\ \frac{\text{in}}{\text{min}}
     \]
 
-    Step 5: Sink in 30 minutes.
+    Step 5: Drift in 30 minutes.
 
     \[
     0.028\ \frac{\text{in}}{\text{min}} \times 30\ \text{min} = 0.85\ \text{in}
@@ -148,7 +148,7 @@ You saw the cause in step 5 of the animation. A particle of dirt on the seat hol
 
     Given: the jack of Lesson 2.2 holds 20 kN on a ram with a diameter of 40 mm. The oil pressure under the ram is 15.9 MPa, and the cross-sectional area of the ram is 1,257 mm², which is 12.57 cm². The seat of the delivery check valve has a diameter of 6 mm, and the spring pushes the ball with a force of 1 N. The handle is at rest, so the pressure in the pump chamber is zero.
 
-    Find: (a) the cracking pressure of the valve, (b) the force that presses the ball onto the seat, and (c) the sink speed and the sink in 30 minutes if a particle on the seat causes a leakage of 0.8 cm³/min.
+    Find: (a) the cracking pressure of the valve, (b) the force that presses the ball onto the seat, and (c) the drift speed and the drift in 30 minutes if a particle on the seat causes a leakage of 0.8 cm³/min.
 
     Step 1: Area of the seat.
 
@@ -168,13 +168,13 @@ You saw the cause in step 5 of the animation. A particle of dirt on the seat hol
     F_\text{seat} = (p_B - p_A) \times A_s + F_s = 15.9\ \frac{\text{N}}{\text{mm}^2} \times 28.3\ \text{mm}^2 + 1\ \text{N} = 451\ \text{N}
     \]
 
-    Step 4: Sink speed. The sink speed of the ram is the leakage flow rate divided by the cross-sectional area of the ram.
+    Step 4: Drift speed. The drift speed of the ram is the leakage flow rate divided by the cross-sectional area of the ram.
 
     \[
-    v_\text{sink} = \frac{Q_\text{leak}}{A_\text{ram}} = \frac{0.8\ \text{cm}^3/\text{min}}{12.57\ \text{cm}^2} = 0.064\ \frac{\text{cm}}{\text{min}} = 0.64\ \frac{\text{mm}}{\text{min}}
+    v_\text{drift} = \frac{Q_\text{leak}}{A_\text{ram}} = \frac{0.8\ \text{cm}^3/\text{min}}{12.57\ \text{cm}^2} = 0.064\ \frac{\text{cm}}{\text{min}} = 0.64\ \frac{\text{mm}}{\text{min}}
     \]
 
-    Step 5: Sink in 30 minutes.
+    Step 5: Drift in 30 minutes.
 
     \[
     0.64\ \frac{\text{mm}}{\text{min}} \times 30\ \text{min} = 19\ \text{mm}
@@ -185,7 +185,7 @@ You saw the cause in step 5 of the animation. A particle of dirt on the seat hol
 The seat diameter, the spring force and the leakage are example values. The count of drops assumes approximately 0.05 cm³ (0.003 in³) for each drop.
 
 !!! warning "Safety: a jack that holds now may not hold in ten minutes"
-    The operator cannot see a leak inside the jack, and a load that sinks 1 in (25 mm) can trap a hand or shift a machine off the jack. After the lift, lower the machine onto stands or blocks that are rated for the load before anyone reaches or goes under it.
+    The operator cannot see a leak inside the jack, and a load that drifts down 1 in (25 mm) can trap a hand or shift a machine off the jack. After the lift, lower the machine onto stands or blocks that are rated for the load before anyone reaches or goes under it.
 
 ## Check your understanding
 
@@ -204,7 +204,7 @@ The seat diameter, the spring force and the leakage are example values. The coun
     With a load on the ram, the oil under the ram would also pass freely into the pump chamber and push the plunger up.
 
 ??? question "Check your understanding 3: No oil outside"
-    A jack under a load sinks 0.5 in (12 mm) in ten minutes. The outside of the jack is dry. Which leak paths are possible, and which path does the dry surface exclude?
+    A jack under a load drifts down 0.5 in (12 mm) in ten minutes. The outside of the jack is dry. Which leak paths are possible, and which path does the dry surface exclude?
 
     The delivery check valve, the release valve and the overload relief valve are possible, because all three return the oil to the inside of the jack. A dry ram makes a leak at the ram seal less likely.
 
@@ -231,7 +231,7 @@ Later chapters add check valves that do more: a check valve that a pressure sign
 - The valve opens when the pressure at the inlet exceeds the pressure at the outlet by more than the cracking pressure, \( p_c = F_s / A_s \).
 - When the valve is closed, the force on the seat is \( F_\text{seat} = (p_B - p_A) \times A_s + F_s \). A larger load closes the valve more tightly.
 - In a bottle jack, the delivery check valve holds the load, and the suction check valve lets atmospheric pressure fill the pump chamber.
-- A load sinks at the speed \( v_\text{sink} = Q_\text{leak} / A_\text{ram} \). A particle on a seat is a common cause, and the leak is inside the jack.
+- A load drifts down at the speed \( v_\text{drift} = Q_\text{leak} / A_\text{ram} \). A particle on a seat is a common cause, and the leak is inside the jack.
 
 ## Quick quiz
 
@@ -282,13 +282,13 @@ The plunger lowers the pressure in the chamber below atmospheric pressure, and t
 </div>
 
 <div class="kq" data-ok="3" markdown>
-**5. The leakage past a check valve stays the same, and the ram is replaced by one with twice the cross-sectional area. What happens to the sink speed?**
+**5. The leakage past a check valve stays the same, and the ram is replaced by one with twice the cross-sectional area. What happens to the drift speed?**
 
 - It doubles
 - It is the same
 - It is one half
 
-The sink speed is the leakage flow rate divided by the cross-sectional area of the ram.
+The drift speed is the leakage flow rate divided by the cross-sectional area of the ram.
 {: .why }
 </div>
 
@@ -320,18 +320,18 @@ The sink speed is the leakage flow rate divided by the cross-sectional area of t
 
         (a) No. The difference is 0.3 MPa, which is less than 0.45 MPa. (b) More than \( 8 + 0.45 = 8.45 \) MPa.
 
-??? question "Practice 3: Leakage from a measured sink"
+??? question "Practice 3: Leakage from a measured drift"
     === "US customary"
 
-        A jack with a ram diameter of 2 in holds a load. The load sinks 0.5 in in 10 minutes. Find the leakage flow rate.
+        A jack with a ram diameter of 2 in holds a load. The load drifts down 0.5 in in 10 minutes. Find the leakage flow rate.
 
-        The sink speed is 0.05 in/min. \( A_\text{ram} = \pi \times 2^2 / 4 = 3.14 \) in². \( Q_\text{leak} = v_\text{sink} \times A_\text{ram} = 0.05 \times 3.14 = 0.16 \) in³/min.
+        The drift speed is 0.05 in/min. \( A_\text{ram} = \pi \times 2^2 / 4 = 3.14 \) in². \( Q_\text{leak} = v_\text{drift} \times A_\text{ram} = 0.05 \times 3.14 = 0.16 \) in³/min.
 
     === "SI (metric)"
 
-        A jack with a ram diameter of 50 mm holds a load. The load sinks 12 mm in 10 minutes. Find the leakage flow rate.
+        A jack with a ram diameter of 50 mm holds a load. The load drifts down 12 mm in 10 minutes. Find the leakage flow rate.
 
-        The sink speed is 1.2 mm/min, which is 0.12 cm/min. \( A_\text{ram} = \pi \times 5^2 / 4 = 19.6 \) cm². \( Q_\text{leak} = v_\text{sink} \times A_\text{ram} = 0.12 \times 19.6 = 2.4 \) cm³/min.
+        The drift speed is 1.2 mm/min, which is 0.12 cm/min. \( A_\text{ram} = \pi \times 5^2 / 4 = 19.6 \) cm². \( Q_\text{leak} = v_\text{drift} \times A_\text{ram} = 0.12 \times 19.6 = 2.4 \) cm³/min.
 
 ??? question "Practice 4: The direction of the symbol"
     In the circuit of a bottle jack, toward which component does the point of the V of the delivery check valve face: the pump plunger or the ram? Explain.
@@ -345,11 +345,11 @@ The sink speed is the leakage flow rate divided by the cross-sectional area of t
 
 ## Challenge problem
 
-The long ram of an engine hoist has a diameter of 1.25 in (32 mm) and carries a force of 3,000 lb (13.5 kN). The manufacturer permits a sink of the ram of not more than 0.25 in (6 mm) in 30 minutes. Find the oil pressure under the ram and the largest leakage flow rate that the manufacturer permits. Express the leakage as drops per minute, with approximately 0.003 in³ (0.05 cm³) for each drop. Then name the paths by which the oil can leave the space under the ram, and state which of them leave oil on the outside of the hoist.
+The long ram of an engine hoist has a diameter of 1.25 in (32 mm) and carries a force of 3,000 lb (13.5 kN). The manufacturer permits a drift of the ram of not more than 0.25 in (6 mm) in 30 minutes. Find the oil pressure under the ram and the largest leakage flow rate that the manufacturer permits. Express the leakage as drops per minute, with approximately 0.003 in³ (0.05 cm³) for each drop. Then name the paths by which the oil can leave the space under the ram, and state which of them leave oil on the outside of the hoist.
 
 ??? question "What a good answer includes"
-    - US customary: the cross-sectional area of the ram is 1.227 in², so the pressure is 3,000 / 1.227 = 2,445 psi. The permitted sink speed is 0.25 / 30 = 0.0083 in/min. The permitted leakage is 0.0083 × 1.227 = 0.010 in³/min, approximately 3 drops per minute.
-    - SI: the cross-sectional area of the ram is 804 mm², which is 8.04 cm², so the pressure is 13,500 / 804 = 16.8 MPa. The permitted sink speed is 6 / 30 = 0.2 mm/min, which is 0.02 cm/min. The permitted leakage is 0.02 × 8.04 = 0.16 cm³/min, approximately 3 drops per minute.
+    - US customary: the cross-sectional area of the ram is 1.227 in², so the pressure is 3,000 / 1.227 = 2,445 psi. The permitted drift speed is 0.25 / 30 = 0.0083 in/min. The permitted leakage is 0.0083 × 1.227 = 0.010 in³/min, approximately 3 drops per minute.
+    - SI: the cross-sectional area of the ram is 804 mm², which is 8.04 cm², so the pressure is 13,500 / 804 = 16.8 MPa. The permitted drift speed is 6 / 30 = 0.2 mm/min, which is 0.02 cm/min. The permitted leakage is 0.02 × 8.04 = 0.16 cm³/min, approximately 3 drops per minute.
     - The paths are the delivery check valve, the release valve, the overload relief valve and the seal of the ram. Only the seal of the ram leaves oil on the outside.
     - A leak of a few drops per minute past a seat is enough to exceed the limit. This is the reason that the seats and the oil must be clean.
 

@@ -288,7 +288,7 @@
 
   function describe(c, m) {
     var msg, bad = false;
-    if (m === "suction") msg = "Upstroke. The plunger rises and makes room in the pump chamber. Oil from the reservoir pushes the suction check valve open and fills the chamber. The delivery check valve stays closed, so the load does not sink.";
+    if (m === "suction") msg = "Upstroke. The plunger rises and makes room in the pump chamber. Oil from the reservoir pushes the suction check valve open and fills the chamber. The delivery check valve stays closed, so the load does not drift down.";
     else if (m === "deliver") msg = "Downstroke. The plunger pushes the oil. The suction check valve closes, the delivery check valve opens, and the oil goes under the ram. The ram rises by a small distance.";
     else if (m === "over") { bad = true; msg = "Too heavy for this ram. The load needs " + U.fp(c.p) + ", but the overload relief valve opens at " + U.fp(U.pOver) + " and sends the oil back to the reservoir. The ram does not rise. Use a larger ram diameter or a smaller load."; }
     else if (m === "top") { bad = true; msg = "The ram is at the end of its travel. More pumping does not lift the load higher. The oil returns to the reservoir."; }

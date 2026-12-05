@@ -36,8 +36,8 @@ Almost every hydraulic system has these seven parts. Large machines have many mo
 | Reservoir (tank) | Stores the oil. Lets air and heat leave the oil | Low oil level; foamy oil |
 | Pump | Pushes oil into the system. It makes flow | Slow functions; whining noise |
 | Relief valve | Limits the pressure. Protects all the other parts | Low force (set too low or stuck open); very high pressure (stuck closed) |
-| Directional control valve (DCV) | Sends oil to one side of the actuator or the other, or stops it | A load that sinks; a function that does not respond |
-| Actuator (cylinder or motor) | Changes hydraulic power into force and motion | Leaks at the rod; a load that sinks |
+| Directional control valve (DCV) | Sends oil to one side of the actuator or the other, or stops it | A load that drifts down; a function that does not respond |
+| Actuator (cylinder or motor) | Changes hydraulic power into force and motion | Leaks at the rod; a load that drifts down |
 | Lines (hoses, tubes, fittings) | Carry the oil between the parts | Leaks; worn or cracked hose covers |
 | Filter | Removes dirt from the oil | Slow or noisy operation when it is blocked |
 
@@ -187,7 +187,7 @@ On a tractor, the reservoir is often the transmission and rear axle housing, and
 
 You can hear a relief valve. When an operator holds the three-point hitch or loader lever after the cylinder has stopped, the engine sound changes and there is often a hiss or squeal. That sound means power is turning into heat. Release the lever.
 
-A cylinder that slowly sinks in Hold points to oil that is leaking past a seal in the cylinder or past the DCV. Chapter 9 shows the valves that hold a load securely.
+A cylinder that slowly drifts down in Hold points to oil that is leaking past a seal in the cylinder or past the DCV. Chapter 9 shows the valves that hold a load securely.
 
 ## Common mistakes
 

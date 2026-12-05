@@ -195,8 +195,8 @@ The table and the tiles state the same results as text.
 
     **Why:** the valve opens as soon as its inlet reaches the setting. If the first cylinder needs that pressure only to move, the valve is open from the start.
 
-??? question "Check your understanding 3: A boom that sinks"
-    After a heavier attachment is fitted, a boom with a counterbalance valve sinks slowly in Hold. What should be checked first?
+??? question "Check your understanding 3: A boom that drifts down"
+    After a heavier attachment is fitted, a boom with a counterbalance valve drifts down slowly in Hold. What should be checked first?
 
     **Answer:** the pressure that the new load makes, against the setting of the valve.
 

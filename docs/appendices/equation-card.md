@@ -73,7 +73,7 @@ All the formulas in the book on one page, without unit constants. Use consistent
 | Equation | Meaning | Lesson |
 | --- | --- | --- |
 | \( P = p \times Q \) | Heat made while the pump flow passes a valve center or a relief valve at pressure \( p \) | 8.2 |
-| \( v_\text{sink} = Q_\text{leak} / A \) | Speed at which a held load sinks | 8.3 |
+| \( v_\text{drift} = Q_\text{leak} / A \) | Speed at which a held load drifts down | 8.3 |
 | \( p_\text{pilot} = p_\text{load} / \text{pilot ratio} \) | Pilot pressure that opens a pilot-operated check valve | 8.3 |
 
 <p class="table-caption">Table A-8. Equations from Chapter 6.</p>

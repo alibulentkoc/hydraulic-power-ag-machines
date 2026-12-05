@@ -332,7 +332,7 @@ The cap end has the larger area, so it pushes out more oil than the pump sends t
     **Why:** the rod has half the diameter of the bore, so it takes one quarter of the area. The rod-end area is three quarters of the cap-end area. The return flow is 12 / 0.75 = 16 gpm, or 45 / 0.75 = 60 L/min.
 
 ??? question "Practice 4: Which part?"
-    A lift raises its load at normal speed, but the load sinks slowly when the lever is in the center. Use Table 13.1-2 to name the parts that can be the cause.
+    A lift raises its load at normal speed, but the load drifts down slowly when the lever is in the center. Use Table 13.1-2 to name the parts that can be the cause.
 
     **Answer:** the counterbalance valve, the check valve beside it, or the piston seal of the cylinder.
 

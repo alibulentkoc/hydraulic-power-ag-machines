@@ -53,7 +53,7 @@
   <section>
     <h2 class="vh">The cylinder, the holding valve and the control valve (simplified)</h2>
     <div class="drawing">
-    <svg id="pic" viewBox="0 0 840 400" role="img" aria-label="An upright cylinder holds a load. A line from the bottom of the cylinder goes through a holding valve to a directional control valve. A second line goes from the top of the cylinder to the control valve. A scale beside the load shows how far it has sunk. The results table gives the same information as text.">
+    <svg id="pic" viewBox="0 0 840 400" role="img" aria-label="An upright cylinder holds a load. A line from the bottom of the cylinder goes through a holding valve to a directional control valve. A second line goes from the top of the cylinder to the control valve. A scale beside the load shows how far it has drifted down. The results table gives the same information as text.">
       <g id="sys"></g>
     </svg>
     </div>
@@ -83,7 +83,7 @@
     si: { L: [5, 50, 5, 15, "cm³/min"], A: Math.PI * 64 / 4, lim: 25, txt: "The cylinder has a bore of 80 mm.", rate: function (l) { return l / (Math.PI * 64 / 4) * 10; }, fr: function (r) { return r.toFixed(1) + " mm/min"; }, fd: function (d) { return d.toFixed(1) + " mm"; }, limTxt: "25 mm" }
   };
   var U = SYS.us, st = { hold: "spool", lever: "hold", L: 0, y: 0, drop: 0, min: 0 }, phase = 0, last = null, lastKey = "";
-  // y: piston height, 0 (down) to 1 (up). Start raised at 0.8. drop: sink since the last Hold, in display units.
+  // y: piston height, 0 (down) to 1 (up). Start raised at 0.8. drop: drift since the last Hold, in display units.
   function rate() { return st.hold === "spool" ? U.rate(st.L) : 0; }
   function draw() {
     if (!(st.L > 0)) return;
@@ -122,19 +122,19 @@
     // labels
     g += T(450, 360, pocv ? "Pilot-operated check valve" : "No holding valve", "middle") + T(450, 360 + 1.2 * FS, pocv ? (lv === "hold" ? "seated: no leak" : lv === "lower" ? "opened by pilot pressure" : "free flow to the cylinder") : (leak ? "oil leaks past the spool" : ""), "middle", ' font-weight="700"' + (leak ? ' fill="#b42318"' : ""));
     if (pocv) g += T(460, 236, "Pilot line", "end", ' font-weight="700"') + T(460, 236 + 1.2 * FS, "its pressure pushes", "end") + T(460, 236 + 2.4 * FS, "the ball off the seat", "end");
-    g += T(826, 40, "Time in Hold: " + st.min.toFixed(1) + " min", "end", ' font-weight="700"') + T(826, 40 + 1.3 * FS, "Load has sunk", "end");
+    g += T(826, 40, "Time in Hold: " + st.min.toFixed(1) + " min", "end", ' font-weight="700"') + T(826, 40 + 1.3 * FS, "Load has drifted down", "end");
     g += T(826, 40 + 2.5 * FS, U.fd(st.drop), "end", ' font-weight="700"' + (st.drop >= U.lim ? ' fill="#b42318"' : ""));
     $("sys").innerHTML = g;
   }
   function describe() {
     var r = rate(), t = r > 0 ? U.lim / r : Infinity, lv = st.lever, pocv = st.hold === "pocv";
-    var rows = [["Held by", pocv ? "A pilot-operated check valve at the cylinder" : "The spool of the control valve"], ["Sink speed in Hold", U.fr(r)], ["Time to sink " + U.limTxt, r > 0 ? t.toFixed(1) + " min" : "Does not sink"], ["Leakage out of the cylinder", pocv ? "None" : st.L + " " + U.L[4]]];
+    var rows = [["Held by", pocv ? "A pilot-operated check valve at the cylinder" : "The spool of the control valve"], ["Drift speed in Hold", U.fr(r)], ["Time to drift down " + U.limTxt, r > 0 ? t.toFixed(1) + " min" : "Does not drift down"], ["Leakage out of the cylinder", pocv ? "None" : st.L + " " + U.L[4]]];
     $("out").innerHTML = rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; }).join("");
     var el = $("status"); el.className = "status" + (lv === "hold" && !pocv ? " stall" : "");
     el.textContent = lv === "raise" ? "Oil from the pump flows to the bottom of the cylinder and raises the load." + (pocv ? " The check valve lets this flow pass freely." : "")
       : lv === "lower" ? (pocv ? "Pressure in the other line reaches the check valve through the pilot line and pushes it open. The oil under the piston can now leave, and the load comes down under control." : "The spool connects the bottom of the cylinder to the reservoir, and the load comes down.")
       : pocv ? "The check valve is pressed onto its seat by the pressure of the load. A seated valve does not leak, so the load stays where it is. The leakage past the spool does not matter."
-      : "The spool blocks the port, but it is a sliding fit, not a seal. A little oil leaks past it, so the load sinks slowly. More leakage gives a faster sink.";
+      : "The spool blocks the port, but it is a sliding fit, not a seal. A little oil leaks past it, so the load drifts down slowly. More leakage gives a faster drift.";
   }
   function tick(ts) {
     if (last === null) last = ts;
@@ -165,7 +165,7 @@
   $("reset").addEventListener("click", reset);
   H.onResize = function () { lastKey = ""; };
   H.predict("low", "Correct.", "Not quite. It is a little lower.",
-    "A spool slides in its bore with a very small clearance. Under the pressure of the load, a little oil leaks through this clearance to the reservoir, so the piston sinks. Watch the load in Hold, then choose the check valve and watch again.");
+    "A spool slides in its bore with a very small clearance. Under the pressure of the load, a little oil leaks through this clearance to the reservoir, so the piston drifts down. Watch the load in Hold, then choose the check valve and watch again.");
   window.__hold = { set: function (v) { if (v.hold !== undefined) setHold(v.hold); if (v.lever !== undefined) setLever(v.lever); if (v.L !== undefined) setL(v.L); if (v.y !== undefined) { st.y = v.y; st.y0 = v.y; } if (v.min !== undefined) { st.min = v.min; st.drop = rate() * v.min; } } };
   restart();
   requestAnimationFrame(tick);

@@ -42,7 +42,7 @@ A **hydraulic cylinder** changes the pressure and flow of the oil into a push or
 | Cap (end cap) | Closes the end with no rod. This end is called the **cap end** | Oil leak at the weld or the seal |
 | Head (gland) | Closes the end where the rod comes out, and guides the rod. This end is called the **rod end** | Oil leak around the rod |
 | Piston | Separates the two sides of the cylinder. The oil pushes on it | |
-| Piston seal | Stops oil from passing between the two sides | An internal leak: no oil outside, but the cylinder is weak or slow, or the load sinks |
+| Piston seal | Stops oil from passing between the two sides | An internal leak: no oil outside, but the cylinder is weak or slow, or the load drifts down |
 | Rod | Carries the force from the piston to the machine. It is hard and smooth, usually chrome plated | A bent, scored or rusted rod destroys the rod seal |
 | Rod seal | Keeps the oil in where the rod leaves the head | An external leak: oil on the rod and on the ground |
 | Wiper | Scrapes dirt off the rod as it retracts | Dirt enters, and the rod seal and the oil are damaged |
@@ -126,7 +126,7 @@ A cylinder can leak in two ways:
 - **An external leak** passes the rod seal. You see oil on the rod, on the head and on the ground. A thin film of oil on the rod is normal. Drops are not.
 - **An internal leak** passes the piston seal, from one side of the piston to the other. No oil appears outside. The cylinder gives less force and moves slowly under load, because part of the flow passes the piston.
 
-A load that slowly sinks with the lever in Hold can come from a piston seal that leaks or from a control valve that leaks. A test is needed to tell them apart.
+A load that slowly drifts down with the lever in Hold can come from a piston seal that leaks or from a control valve that leaks. A test is needed to tell them apart.
 
 !!! warning "Never work under a load that only a cylinder holds"
     Trapped oil holds a raised loader, implement or trailer box. If a hose fails, a fitting is loosened or a valve leaks, the load comes down. Before you work under a raised part, lower it to the ground or fit the mechanical lock or support that the manufacturer supplies. Lower all implements before you disconnect a hose, and move the levers with the engine off to release trapped pressure.
@@ -250,7 +250,7 @@ A cylinder takes oil from the reservoir when it extends. The volume is the pisto
 - **Calling the two ends by the wrong names.** The cap end is the closed end. The rod end is the end where the rod comes out.
 - **Expecting oil pressure to retract a single-acting cylinder.** Only the load or a spring pushes it in.
 - **Looking for oil on the ground to find every leak.** An internal leak past the piston seal leaves no oil outside.
-- **Blaming the cylinder at once when a load sinks.** A leaking control valve gives the same sign. Test first.
+- **Blaming the cylinder at once when a load drifts down.** A leaking control valve gives the same sign. Test first.
 - **Trusting trapped oil to hold a load while you work under it.** Lower the load or fit the mechanical lock.
 
 ## Key points

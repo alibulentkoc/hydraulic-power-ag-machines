@@ -171,7 +171,7 @@
   function describe(c) {
     var msg, bad = c.leak;
     if (c.mode === "open") msg = "Open. The pressure at port A exceeds the pressure at port B by more than the cracking pressure. The oil at port A lifts the ball off the seat, and the oil flows from A to B.";
-    else if (c.mode === "leak") msg = "The valve leaks. The particle holds the ball off the seat on one side. Oil passes slowly from B to A through the gap. In a jack, the load sinks.";
+    else if (c.mode === "leak") msg = "The valve leaks. The particle holds the ball off the seat on one side. Oil passes slowly from B to A through the gap. In a jack, the load drifts down.";
     else if (c.mode === "spring") msg = "Closed. The pressure at port A is higher than the pressure at port B, but the difference does not exceed the cracking pressure. The spring keeps the ball on the seat.";
     else if (c.mode === "dirt") msg = "A particle is on the seat. The pressures do not push oil from B to A, so nothing passes now.";
     else msg = "Closed. The oil at port B and the spring press the ball onto the seat. A higher pressure at port B gives a larger sealing force. No oil passes from B to A.";

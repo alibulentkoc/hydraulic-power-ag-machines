@@ -138,7 +138,7 @@ Examine a tractor with a front-end loader and locate each part of the path of po
 - The hoses run from the valve along the loader arms. Each double-acting cylinder has two hoses.
 - Two lift cylinders raise the arms, and one or two more cylinders tilt the bucket.
 
-In normal operation, the load moves smoothly when the lever moves and stops when the lever returns to the center position. The common signs of a fault are a load that slowly sinks, irregular motion, oil on the hoses or on the ground, and unusual noise from the pump. Later chapters relate each of these signs to its cause.
+In normal operation, the load moves smoothly when the lever moves and stops when the lever returns to the center position. The common signs of a fault are a load that slowly drifts down, irregular motion, oil on the hoses or on the ground, and unusual noise from the pump. Later chapters relate each of these signs to its cause.
 
 ## What to remember
 

@@ -2,7 +2,7 @@
 
 <p class="lesson-path">Chapter 14. Keeping the System in Good Condition | Lesson 14.1 of 2</p>
 
-**A practical question.** A tractor is used with many implements, and the hoses are connected and disconnected every week. After two seasons the remote valve sticks, and the loader sinks slowly. The oil on the dipstick looks clean. What is wrong with oil that looks clean?
+**A practical question.** A tractor is used with many implements, and the hoses are connected and disconnected every week. After two seasons the remote valve sticks, and the loader drifts down slowly. The oil on the dipstick looks clean. What is wrong with oil that looks clean?
 
 ## What you will be able to do
 
@@ -277,7 +277,7 @@ The table and the tiles state the same results as text.
 
 ## On the farm
 
-**The answer to the practical question.** Each time a hose is connected, dust on the coupler goes into the oil. The particles are too small to see, but they are as large as the clearance of the spool in the remote valve. They scratch the spool and the bore. The spool starts to stick, and the larger clearance lets oil leak past, so the loader sinks. Wipe the couplers, change the filter on schedule, and have the oil tested.
+**The answer to the practical question.** Each time a hose is connected, dust on the coupler goes into the oil. The particles are too small to see, but they are as large as the clearance of the spool in the remote valve. They scratch the spool and the bore. The spool starts to stick, and the larger clearance lets oil leak past, so the loader drifts down. Wipe the couplers, change the filter on schedule, and have the oil tested.
 
 **Shared oil.** On many tractors, the hydraulic system uses the oil of the transmission and the rear axle. Wear particles from gears and wet brakes are in the same oil. The filter interval of the manufacturer takes this into account. Keep to it.
 
