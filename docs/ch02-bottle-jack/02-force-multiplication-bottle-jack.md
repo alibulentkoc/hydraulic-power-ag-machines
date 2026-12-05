@@ -359,7 +359,7 @@ The pump chamber fills from the reservoir through the suction check valve. The p
 
         In Practice 1, the small piston moves down 4 in. Calculate (a) the rise of the large piston, (b) the work at the input and (c) the work at the output.
 
-        (a) \( s_2 = 4 / 16 = 0.25 \) in. (b) \( 60 \times 4 = 240 \) in-lb. (c) \( 960 \times 0.25 = 240 \) in-lb. The two values are equal, because losses are neglected.
+        (a) \( s_2 = 4 / 16 = 0.25 \) in. (b) \( 60 \times 4 = 240\ \text{in} \cdot \text{lb} \). (c) \( 960 \times 0.25 = 240\ \text{in} \cdot \text{lb} \). The two values are equal, because losses are neglected.
 
     === "SI (metric)"
 
