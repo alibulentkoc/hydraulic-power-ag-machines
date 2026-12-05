@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#24292f">
+<title id="t">Two flow meters in section</title><desc id="d">Left: a turbine flow meter. A rotor with oblique blades is on a shaft in the center of the bore, between two supports that also straighten the flow. A magnetic pickup in the housing above the rotor gives one electrical pulse each time a blade passes. Right: a variable-area flow meter. A piston with a sharp-edged opening surrounds a tapered cone and is held by a spring. The flow pushes the piston along the cone to a position where the opening is larger, and an indicator outside the housing follows the piston along a scale.</desc>
+<defs><pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#D3D8DD"/><line x1="0" y1="0" x2="0" y2="7" stroke="#7D8893" stroke-width="1"/></pattern></defs>
+<rect width="900" height="330" fill="#ffffff"/>
+<text x="230" y="24" text-anchor="middle" font-weight="700">Turbine flow meter</text>
+<rect x="50" y="120" width="360" height="90" fill="#f0c98a"/><rect x="50" y="98" width="360" height="22" fill="url(#h)" stroke="#24292f" stroke-width="1.5"/><rect x="50" y="210" width="360" height="22" fill="url(#h)" stroke="#24292f" stroke-width="1.5"/>
+<rect x="100" y="120" width="8" height="90" fill="#8c959f" stroke="#24292f" stroke-width="1.5"/><rect x="94" y="155" width="34" height="20" rx="4" fill="#c9d1d9" stroke="#24292f" stroke-width="1.5"/>
+<line x1="108" y1="132" x2="126" y2="132" stroke="#57606a" stroke-width="2"/>
+<line x1="108" y1="144" x2="126" y2="144" stroke="#57606a" stroke-width="2"/>
+<line x1="108" y1="186" x2="126" y2="186" stroke="#57606a" stroke-width="2"/>
+<line x1="108" y1="198" x2="126" y2="198" stroke="#57606a" stroke-width="2"/>
+<rect x="330" y="120" width="8" height="90" fill="#8c959f" stroke="#24292f" stroke-width="1.5"/><rect x="324" y="155" width="34" height="20" rx="4" fill="#c9d1d9" stroke="#24292f" stroke-width="1.5"/>
+<line x1="338" y1="132" x2="356" y2="132" stroke="#57606a" stroke-width="2"/>
+<line x1="338" y1="144" x2="356" y2="144" stroke="#57606a" stroke-width="2"/>
+<line x1="338" y1="186" x2="356" y2="186" stroke="#57606a" stroke-width="2"/>
+<line x1="338" y1="198" x2="356" y2="198" stroke="#57606a" stroke-width="2"/>
+<rect x="128" y="162" width="202" height="6" fill="#57606a"/><rect x="208" y="150" width="44" height="30" rx="5" fill="#c9d1d9" stroke="#24292f" stroke-width="1.5"/>
+<path d="M214,150 l14,-27 h12 l-14,27 z M232,150 l14,-27 h8 l-10,27 z M214,180 l14,27 h12 l-14,-27 z M232,180 l14,27 h8 l-10,-27 z" fill="#3d6b9c" stroke="#24292f" stroke-width="1.5"/>
+<rect x="218" y="52" width="26" height="60" fill="#3a4047" stroke="#24292f" stroke-width="1.5"/><path d="M231,52 V36 H270" stroke="#24292f" stroke-width="2" fill="none"/>
+<text x="276" y="41">Magnetic pickup: one pulse</text><text x="276" y="59">for each blade</text>
+<path d="M14,165 H44" stroke="#24292f" stroke-width="2.5"/><path d="M44,165 l-11,-6 v12 z"/><text x="8" y="150">Flow</text>
+<line x1="262" y1="262" x2="244" y2="200" stroke="#24292f"/><text x="232" y="280">Rotor with oblique blades</text>
+<line x1="120" y1="262" x2="112" y2="204" stroke="#24292f"/><text x="30" y="280">Support and</text><text x="30" y="298">flow straightener</text>
+<text x="680" y="24" text-anchor="middle" font-weight="700">Variable-area flow meter</text>
+<rect x="510" y="120" width="340" height="90" fill="#f0c98a"/><rect x="510" y="98" width="340" height="22" fill="url(#h)" stroke="#24292f" stroke-width="1.5"/><rect x="510" y="210" width="340" height="22" fill="url(#h)" stroke="#24292f" stroke-width="1.5"/>
+<path d="M560,140 L760,160 V170 L560,190 z" fill="#8c959f" stroke="#24292f" stroke-width="1.5"/><rect x="552" y="120" width="8" height="90" fill="#8c959f" stroke="#24292f" stroke-width="1.5"/>
+<rect x="650" y="120" width="16" height="24" fill="#3d6b9c" stroke="#24292f" stroke-width="1.5"/><rect x="650" y="186" width="16" height="24" fill="#3d6b9c" stroke="#24292f" stroke-width="1.5"/>
+<path d="M666,131 l4.8,-7 l9.6,14 l4.8,-7 l4.8,-7 l9.6,14 l4.8,-7 l4.8,-7 l9.6,14 l4.8,-7 l4.8,-7 l9.6,14 l4.8,-7 l4.8,-7 l9.6,14 l4.8,-7 l4.8,-7 l9.6,14 l4.8,-7 l4.8,-7 l9.6,14 l4.8,-7 l4.8,-7 l9.6,14 l4.8,-7 l4.8,-7 l9.6,14 l4.8,-7" stroke="#7A5AA6" stroke-width="2" fill="none"/><path d="M666,199 l4.8,-7 l9.6,14 l4.8,-7 l4.8,-7 l9.6,14 l4.8,-7 l4.8,-7 l9.6,14 l4.8,-7 l4.8,-7 l9.6,14 l4.8,-7 l4.8,-7 l9.6,14 l4.8,-7 l4.8,-7 l9.6,14 l4.8,-7 l4.8,-7 l9.6,14 l4.8,-7 l4.8,-7 l9.6,14 l4.8,-7 l4.8,-7 l9.6,14 l4.8,-7" stroke="#7A5AA6" stroke-width="2" fill="none"/>
+<rect x="838" y="120" width="8" height="90" fill="#8c959f" stroke="#24292f" stroke-width="1.5"/><rect x="838" y="150" width="8" height="30" fill="#f0c98a"/>
+<rect x="560" y="66" width="270" height="22" fill="#ffffff" stroke="#24292f"/>
+<line x1="575" y1="66" x2="575" y2="84" stroke="#24292f"/>
+<line x1="602" y1="66" x2="602" y2="78" stroke="#24292f"/>
+<line x1="629" y1="66" x2="629" y2="78" stroke="#24292f"/>
+<line x1="656" y1="66" x2="656" y2="84" stroke="#24292f"/>
+<line x1="683" y1="66" x2="683" y2="78" stroke="#24292f"/>
+<line x1="710" y1="66" x2="710" y2="78" stroke="#24292f"/>
+<line x1="737" y1="66" x2="737" y2="84" stroke="#24292f"/>
+<line x1="764" y1="66" x2="764" y2="78" stroke="#24292f"/>
+<line x1="791" y1="66" x2="791" y2="78" stroke="#24292f"/>
+<line x1="818" y1="66" x2="818" y2="84" stroke="#24292f"/>
+<path d="M658,96 l-8,-10 h16 z" fill="#b42318"/>
+<text x="695" y="58" text-anchor="middle">Scale with indicator</text>
+<path d="M474,165 H504" stroke="#24292f" stroke-width="2.5"/><path d="M504,165 l-11,-6 v12 z"/><text x="468" y="150">Flow</text>
+<line x1="600" y1="262" x2="610" y2="170" stroke="#24292f"/><text x="540" y="280">Tapered cone</text>
+<line x1="690" y1="262" x2="660" y2="205" stroke="#24292f"/><text x="660" y="280">Piston with</text><text x="660" y="298">magnet</text>
+<line x1="800" y1="262" x2="790" y2="204" stroke="#24292f"/><text x="780" y="280">Spring</text>
+</svg>

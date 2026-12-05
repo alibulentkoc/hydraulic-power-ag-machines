@@ -50,6 +50,8 @@ nav:
       - ch07-tractor-test-gauges/index.md
       - "7.1 Testing a Tractor at the Remote Couplers": ch07-tractor-test-gauges/01-testing-a-tractor.md
       - "7.2 Pressure Gauges, Digital Pressure Gauges and Indicators": ch07-tractor-test-gauges/02-pressure-gauges.md
+      - "7.3 Flow Meters": ch07-tractor-test-gauges/03-flow-meters.md
+      - "Review, problems and assignment": ch07-tractor-test-gauges/review.md
   - "8. The Clamp and the Grinder: Pressure Control Valves":
       - ch08-clamp-and-grinder-pressure-control/index.md
       - "8.1 The Relief Valve": ch08-clamp-and-grinder-pressure-control/01-the-relief-valve.md
