@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gear, vane and piston pumps</title>
 <link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>
+  .stage h2 { font-size: 18px; margin: 0 0 6px; }
+  @media (min-width: 900px) {
+    .stage { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); align-items: start; }
+    .stage .panel { grid-column: 1 / -1; }
+    .panel tr { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); padding: 3px 0; }
+    .panel th, .panel td { border: 0; padding: 0 2px; }
+    .panel td { text-align: right; }
+  }
+</style>
 <style>.bar .lever button { padding: 6px 12px; }</style>
 </head>
 <body>
@@ -59,6 +69,15 @@
     </svg>
     </div>
     <p class="cap" id="cap"></p>
+  </section>
+  <section>
+    <h2 class="vh">The ISO symbol of this pump</h2>
+    <div class="drawing">
+    <svg id="ckt" viewBox="0 0 300 400" role="img" aria-label="ISO symbol of the chosen pump with its prime mover and the reservoir. A fixed displacement pump is a circle with a solid triangle that points to the outlet. A variable displacement pump has an oblique arrow across the circle. Moving dashes show the flow rate.">
+      <g id="cs"></g>
+    </svg>
+    </div>
+    <p class="cap">The symbol does not show the construction of the pump. It shows only whether the displacement is fixed or variable. An oblique arrow across the circle means variable.</p>
   </section>
   <section class="panel">
     <table>
@@ -154,9 +173,25 @@
     var FS = H.fit("pic", 840, 400, 15, 17);
     $("sys").innerHTML = st.type === "gear" ? drawGear(c, FS) : st.type === "vane" ? drawVane(c, FS) : drawPiston(c, FS);
   }
+  function drawCkt(c) {
+    var FS = H.fit("ckt", 300, 400, 14, 19), g = "", K = ' stroke="#24292f" stroke-width="2" fill="none" stroke-linejoin="round"', vr = st.type !== "gear", fl = c.q > 0.001;
+    function band(d, colr) {
+      var o = '<path d="' + d + '" stroke="' + colr + '" stroke-width="13" fill="none" stroke-linecap="round"/>';
+      if (fl) o += '<path d="' + d + '" stroke="#ffffff" stroke-width="5" fill="none" stroke-dasharray="7 7" stroke-dashoffset="' + (-phase).toFixed(1) + '"/>';
+      return o;
+    }
+    g += band("M190,346 V232", LO) + band("M190,188 V70", HI);
+    g += '<path d="M190,346 V232 M190,188 V62"' + K + '/><path d="M174,338 v14 h32 v-14"' + K + '/><path d="M190,50 l-7,14 h14 z" fill="#24292f"/>';
+    g += '<circle cx="190" cy="210" r="22" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M190,188 l-8,13 h16 z" fill="#24292f"/>';
+    if (vr) g += '<path d="M160,240 L218,182" stroke="#24292f" stroke-width="2"/><path d="M224,176 l-12,3 l9,9 z" fill="#24292f"/>';
+    g += '<rect x="96" y="194" width="32" height="32" fill="#ffffff" stroke="#24292f" stroke-width="2"/>' + T(112, 215, "M", "middle", ' font-weight="700"') + '<path d="M128,207 H168 M128,213 H168"' + K + '/>';
+    g += T(190, 34, U.fq(c.q), "middle", ' font-weight="700"') + T(112, 248, "Engine", "middle") + T(190, 376, "Reservoir", "middle");
+    g += T(150, 130, vr ? "Variable" : "Fixed", "end", ' font-weight="700"') + T(150, 130 + 1.15 * FS, "displacement", "end") + T(150, 130 + 2.3 * FS, "pump", "end");
+    $("cs").innerHTML = g;
+  }
   function describe(c) {
     var I = INFO[st.type], setting = st.type === "gear" ? "Cannot be changed" : st.type === "vane" ? fmt(st.k) + "% offset" : (AMAX * kk()).toFixed(0) + "&#176; swashplate angle";
-    var rows = [["Pump type", I.name], ["Displacement type", I.kind], ["Setting", setting], ["Displacement now", U.fD(c.D)], ["Shaft speed", fmt(st.N) + " rpm"], ["Flow = displacement &#215; speed", U.fq(c.q)]];
+    var rows = [["Pump type", I.name], ["Displacement type", I.kind], ["Setting", setting], ["Displacement now", U.fD(c.D)], ["Shaft speed", fmt(st.N) + " rpm"], ["Flow rate = displacement &#215; shaft speed", U.fq(c.q)]];
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
     var el = $("status"), zero = c.q <= 0;
     el.className = "status";
@@ -168,7 +203,7 @@
     var dt = Math.min(0.1, (ts - last) / 1000); last = ts;
     var c = calc();
     if (!H.still) { ang += dt * 2 * Math.PI * (0.12 + 0.3 * (st.N - U.N[0]) / (U.N[1] - U.N[0])); phase += dt * (10 + 70 * c.q / c.qmax); }
-    if (st.N > 0) draw(c);
+    if (st.N > 0) { draw(c); drawCkt(c); }
     var key = [st.type, st.N, st.k, U === SYS.us].join("|");
     if (key !== lastKey) { lastKey = key; describe(c); H.report(); }
     requestAnimationFrame(tick);
