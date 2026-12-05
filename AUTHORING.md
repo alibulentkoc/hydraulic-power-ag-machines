@@ -330,3 +330,5 @@ Chapters 1 to 6 are one cylinder. 7 and 8 are one motor. 9 and 10 are one cylind
 - Write connected, well-formed sentences that give the reason with the fact. Do not write in the short, repeated sentences of a primer. Sentences stay clear and of moderate length.
 - This replaces the earlier rule to write in Simplified Technical English for the lesson text. The other rules stay: plain statements, exact words, no decorative details, ASCII punctuation.
 - The level can go higher than the first sample of Lesson 1.1. State the physics in full, for example the chain of energy conversions: electrical energy to mechanical energy at the electric motor (or chemical to mechanical at the engine), the motor shaft drives the pump shaft, the pump converts mechanical energy to hydraulic energy, and the cylinder or the hydraulic motor converts hydraulic energy back to mechanical energy. Name the two quantities whose product is the power in each form.
+
+- Technical terms, not plain-English substitutes: a loaded cylinder that moves slowly because of internal leakage "drifts" (drift, cylinder drift, drift speed). Do not write "sink".
