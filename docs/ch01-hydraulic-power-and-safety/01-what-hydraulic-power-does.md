@@ -17,9 +17,9 @@ This is the first lesson of the book. It assumes no earlier knowledge of hydraul
 
 Operate the loader before you read further. No calculation is necessary at this stage. Move the lever and observe both the loader and the oil in its lines. The circuit diagram beside the loader represents the same system with standard symbols.
 
-<iframe class="interactive" src="../ch10-log-splitter/interactive/loader.html" title="Front-end loader: a lever with Raise, Hold and Lower, sliders for engine speed and bucket load, a side view of the tractor and loader with its lift cylinder, a circuit diagram of the lift circuit with ISO symbols, and a table that states the pump flow, cylinder speed, lift time, cylinder force and the state of the relief valve"></iframe>
+<iframe class="interactive" src="../ch10-loader-cylinders/interactive/loader.html" title="Front-end loader: a lever with Raise, Hold and Lower, sliders for engine speed and bucket load, a side view of the tractor and loader with its lift cylinder, a circuit diagram of the lift circuit with ISO symbols, and a table that states the pump flow, cylinder speed, lift time, cylinder force and the state of the relief valve"></iframe>
 
-[Open the loader in a new tab](../ch10-log-splitter/interactive/loader.html){target="_blank" rel="noopener"}
+[Open the loader in a new tab](../ch10-loader-cylinders/interactive/loader.html){target="_blank" rel="noopener"}
 
 1. Select **Raise**. Follow the high-pressure oil (red) from the pump to the lift cylinders.
 2. Select **Hold**. Determine what keeps the bucket raised.
@@ -67,7 +67,7 @@ A machine has one of the two prime movers and one or more actuators. A tractor l
 
 No conversion is complete. At each step, friction and internal leakage convert part of the energy into heat, so the mechanical power at the actuator is always less than the mechanical power at the pump shaft. This heat is the reason that the oil temperature rises when a machine works. Later chapters express these losses as the efficiency of each component.
 
-It is not necessary to memorize the symbols at this point, because Lesson 3.1 explains each one. The habit to develop from the first lesson is this: on any machine, look for this path, and in any circuit diagram, look for the same path.
+It is not necessary to memorize the symbols at this point, because Lesson 4.1 explains each one. The habit to develop from the first lesson is this: on any machine, look for this path, and in any circuit diagram, look for the same path.
 
 ## Where you find hydraulics: from simple to complex
 
@@ -109,15 +109,15 @@ The table also shows the two classes of actuator. Cylinders are linear actuators
 
 Hydraulic power has four principal advantages on a mobile machine.
 
-- High power density. A small component produces a large force: a cylinder that one person can carry can lift more than a ton. Chapter 2 explains the principle.
+- High power density. A small component produces a large force: a cylinder that one person can carry can lift more than a ton. Chapter 3 explains the principle.
 - Flexible power transmission. A hose bends and moves with the machine, so power reaches locations that a shaft or a chain cannot reach easily, such as the end of a folding boom.
 - Simple and smooth control. One lever controls the direction of motion, and the operator can start, stop, reverse and hold a load without a clutch or a gearbox.
-- Built-in overload protection. The relief valve limits the system pressure. When the load exceeds the capacity of the system, the pressure stops rising and the components are not damaged. The last step with the loader demonstrated this, and Lesson 3.1 examines the valve.
+- Built-in overload protection. The relief valve limits the system pressure. When the load exceeds the capacity of the system, the pressure stops rising and the components are not damaged. The last step with the loader demonstrated this, and Lesson 4.1 examines the valve.
 
 It also has three disadvantages.
 
 - Lower efficiency. Part of the input power is converted into heat. For a function that runs for long periods at constant speed, a mechanical drive usually has lower losses.
-- Sensitivity to contamination. The system depends on clean oil and on seals in good condition, and most failures begin with contamination or leakage. Chapter 7 covers this subject.
+- Sensitivity to contamination. The system depends on clean oil and on seals in good condition, and most failures begin with contamination or leakage. Chapter 6 covers this subject.
 - Hazards from oil under pressure. Lesson 1.2 covers safe working practice.
 
 Designers therefore select hydraulic power where a machine requires large forces, flexible routing and simple control, and they select mechanical drives where efficiency at constant speed is the main requirement.
@@ -237,7 +237,7 @@ Each energy conversion in a hydraulic system has a loss that appears as heat. A 
 ??? question "Practice 5: One statement, two errors"
     A classmate writes: "The pump creates the pressure, and the pressure lifts the load." Identify what is imprecise in each half of the sentence.
 
-    The pump delivers a flow of oil. The pressure rises only as far as the load requires, so the load determines the pressure (Chapter 2 develops this point). Pressure alone lifts nothing: the pressure acts on the area of the piston and produces a force, and the flow of oil into the cylinder produces the motion.
+    The pump delivers a flow of oil. The pressure rises only as far as the load requires, so the load determines the pressure (Chapter 3 develops this point). Pressure alone lifts nothing: the pressure acts on the area of the piston and produces a force, and the flow of oil into the cylinder produces the motion.
 
 ## Challenge problem
 

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A flow control valve sets the speed</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.bar .lever button { padding: 6px 12px; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>A flow control valve sets the speed</h1>
+    <p class="muted">A fixed pump supplies a cylinder through a flow control valve. Turn the needle, change the load and choose the valve type. Find where the pump flow goes.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> A needle valve is partly closed, and the cylinder moves slower. The pump still gives its full flow. Where does the rest of the flow go?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="pump"> It stays in the pump</label>
+    <label><input type="radio" name="pred" value="relief"> Through the relief valve</label>
+    <label><input type="radio" name="pred" value="cyl"> Into the cylinder at a higher pressure</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset class="grow">
+    <legend>Valve opening</legend>
+    <div class="row"><input type="range" id="or" aria-label="Valve opening slider"><input type="number" id="on" aria-label="Valve opening"><span class="unit" id="ou">%</span></div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Pressure that the load needs</legend>
+    <div class="row"><input type="range" id="Lr" aria-label="Load pressure slider"><input type="number" id="Ln" aria-label="Pressure that the load needs"><span class="unit" id="Lu">psi</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Valve type</legend>
+    <div class="lever">
+      <button type="button" data-type="needle" aria-pressed="true">Needle valve</button>
+      <button type="button" data-type="comp" aria-pressed="false">Pressure-compensated</button>
+    </div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">Cross section of the valve (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 840 420" role="img" aria-label="A cross section of the flow control valve. Oil from the pump enters at the left, passes the gap between a tapered needle and its seat, and leaves at the right to the cylinder. A knob turns the needle up and down. The pressure-compensated valve also has a spool with a spring before the needle. The results table gives the flows, the pressures, the speed and the heat as text.">
+      <defs>
+        <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#D3D8DD"/><line x1="0" y1="0" x2="0" y2="7" stroke="#7D8893" stroke-width="1"/></pattern>
+        <linearGradient id="steelV" x1="0" x2="1"><stop offset="0" stop-color="#66717C"/><stop offset=".3" stop-color="#C9D0D6"/><stop offset=".5" stop-color="#F1F4F6"/><stop offset=".75" stop-color="#A5AEB7"/><stop offset="1" stop-color="#66717C"/></linearGradient>
+        <linearGradient id="steelH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#66717C"/><stop offset=".3" stop-color="#C9D0D6"/><stop offset=".5" stop-color="#F1F4F6"/><stop offset=".75" stop-color="#A5AEB7"/><stop offset="1" stop-color="#66717C"/></linearGradient>
+        <linearGradient id="knobG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f45"/><stop offset=".4" stop-color="#1c1f22"/><stop offset="1" stop-color="#08090a"/></linearGradient>
+      </defs>
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Red = pressure before the valve. Gold = pressure after the needle. In the pressure-compensated valve, orange = pressure between the spool and the needle, and the thin passages carry the two pressures to the ends of the spool. Hatching = cut metal. The dashes move faster when more oil flows. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>At this setting</caption>
+      <tbody id="out" data-tiles="0,3,4,6"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The flow through the needle valve follows the square root of the pressure difference across it. The pressure-compensated valve holds its flow as long as the pressure difference is above a small value. These are example values, not data for a specific valve.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var HI = "#e06c66", LO = "#7fb0e0", MID = "#f0a35e";
+  var S = ' stroke="#24292f" stroke-width="1.5"';
+  // US: gpm, psi, in/s, hp. SI: L/min, MPa, mm/s, kW. k = flow at full opening for one unit of sqrt(pressure difference).
+  var SYS = {
+    us: { Q: 10, relief: 2500, L: [0, 2400, 100, 1000, "psi"], k: 1.0, dmin: 100, A: Math.PI * 2.5 * 2.5 / 4, txt: "The pump gives 10 gpm. The relief valve is set at 2,500 psi. The cylinder has a bore of 2.5 in.",
+          speed: function (q) { return q * 231 / 60 / (Math.PI * 6.25 / 4); }, power: function (p, q) { return p * (q * 231 / 60) / 6600; },
+          fq: function (q) { return q.toFixed(1) + " gpm"; }, fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; }, fv: function (v) { return v.toFixed(1) + " in/s"; }, fw: function (w) { return w.toFixed(1) + " hp"; } },
+    si: { Q: 40, relief: 17.5, L: [0, 17, 0.5, 7, "MPa"], k: 47.8, dmin: 0.7, A: Math.PI * 63 * 63 / 4, txt: "The pump gives 40 L/min. The relief valve is set at 17.5 MPa. The cylinder has a bore of 63 mm.",
+          speed: function (q) { return q * 1e6 / 60 / (Math.PI * 63 * 63 / 4); }, power: function (p, q) { return p * 1e6 * (q / 60000) / 1000; },
+          fq: function (q) { return q.toFixed(1) + " L/min"; }, fp: function (p) { return p.toFixed(1) + " MPa"; }, fv: function (v) { return fmt(v) + " mm/s"; }, fw: function (w) { return w.toFixed(1) + " kW"; } }
+  };
+  var U = SYS.us, st = { o: 0, L: 0, type: "needle" }, e = 0, phase = 0, phR = 0, last = null, lastKey = "";
+  function calc() {
+    var o = st.o / 100, room = U.relief - st.L, q, p1;
+    if (st.type === "needle") {
+      var cap = U.k * o * Math.sqrt(Math.max(0, room));           // flow that passes with the relief valve pressure before the valve
+      if (cap >= U.Q) { q = U.Q; p1 = st.L + Math.pow(U.Q / (U.k * o), 2); } else { q = cap; p1 = U.relief; }
+    } else {
+      var set = o * U.Q;
+      if (room < U.dmin) set = set * Math.max(0, room) / U.dmin;
+      if (set >= U.Q) { q = U.Q; p1 = st.L + U.dmin; } else { q = set; p1 = U.relief; }
+    }
+    var qr = U.Q - q;
+    return { q: q, qr: qr, p1: p1, p2: st.L, v: U.speed(q), heat: U.power(p1, qr) + U.power(p1 - st.L, q), use: U.power(st.L, q), relief: qr > 0.005 * U.Q };
+  }
+  // Coil spring between y1 and y2 (drawn as a back half and a front half).
+  function coil(x, y1, y2, r, n) {
+    var b = "", f = "", i, h = (y2 - y1) / n;
+    for (i = 0; i < n; i++) {
+      b += '<path d="M' + (x - r) + ',' + (y1 + i * h).toFixed(1) + ' A' + r + ',4 0 0 1 ' + (x + r) + ',' + (y1 + (i + 0.5) * h).toFixed(1) + '" fill="none" stroke="#7A5AA6" stroke-width="3" opacity="0.45"/>';
+      f += '<path d="M' + (x + r) + ',' + (y1 + (i + 0.5) * h).toFixed(1) + ' A' + r + ',4 0 0 1 ' + (x - r) + ',' + (y1 + (i + 1) * h).toFixed(1) + '" fill="none" stroke="#7A5AA6" stroke-width="3.5"/>';
+    }
+    return b + f;
+  }
+  function lead(x1, y1, x2, y2, t, anchor) {
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#24292f" stroke-width="1"/>' + T(anchor === "end" ? x1 - 4 : x1 + 4, y1 + 5, t, anchor, ' font-weight="700"');
+  }
+  var GOLD = "#e3c04e", E = ' stroke="#66717C" stroke-width="1.5"';
+  function draw(c) {
+    if (!(st.o > 0)) return;
+    var FS = H.fit("pic", 840, 420, 15, 17), g = "", o = st.o / 100, comp = st.type === "comp";
+    var reg = comp && c.relief, pmid = comp ? Math.min(c.p1, c.p2 + U.dmin) : c.p1;
+    var cIn = HI, cMid = comp ? (reg ? MID : HI) : HI, cOut = GOLD, lift = 2 + 24 * o;
+    // pipes outside the body
+    g += '<rect x="30" y="266" width="150" height="38" fill="#A5AEB7"' + E + '/><rect x="30" y="270" width="150" height="30" fill="' + cIn + '"/>';
+    g += '<rect x="590" y="186" width="220" height="40" fill="#A5AEB7"' + E + '/><rect x="590" y="190" width="220" height="32" fill="' + cOut + '"/>';
+    // body (hatched metal), bonnet
+    g += '<rect x="170" y="140" width="430" height="240" rx="12" fill="url(#hatch)"' + E + '/><rect x="394" y="118" width="52" height="24" fill="url(#steelH)"' + E + '/>';
+    // oil spaces: inlet passage, orifice bore, chamber around the needle, outlet passage
+    g += '<rect x="170" y="270" width="' + (comp ? 115 : 266) + '" height="30" fill="' + cIn + '"/>';
+    if (comp) g += '<rect x="315" y="270" width="121" height="30" fill="' + cMid + '"/>';
+    g += '<rect x="405" y="222" width="30" height="48" fill="' + cMid + '"/><rect x="384" y="190" width="216" height="32" fill="' + cOut + '"/><rect x="405" y="150" width="30" height="40" fill="#ffffff"/>';
+    if (comp) {
+      // compensator: spool in a bore. Top end senses the pressure before the needle (closes).
+      // Bottom end senses the pressure after the needle and holds the spring (opens).
+      var z = reg ? 8 + 14 * Math.min(1, (c.p1 - pmid) / (0.9 * U.relief)) : 0;
+      g += '<rect x="285" y="158" width="30" height="212" fill="#ffffff"/>';
+      g += '<path d="M352,270 V150 H300 V160" fill="none" stroke="' + cMid + '" stroke-width="7"/><path d="M572,222 V366 H315" fill="none" stroke="' + cOut + '" stroke-width="7"/>';
+      g += '<rect x="285" y="158" width="30" height="' + (38 + z).toFixed(1) + '" fill="' + cMid + '"/><rect x="285" y="' + (320 + z).toFixed(1) + '" width="30" height="' + (50 - z).toFixed(1) + '" fill="' + cOut + '"/>';
+      g += '<rect x="285" y="' + (262 + z).toFixed(1) + '" width="30" height="40" fill="' + (z > 0 ? cMid : cIn) + '"/>';
+      g += '<rect x="285" y="' + (196 + z).toFixed(1) + '" width="30" height="66" fill="url(#steelV)"' + E + '/><rect x="294" y="' + (262 + z).toFixed(1) + '" width="12" height="40" fill="url(#steelV)"' + E + '/><rect x="285" y="' + (302 + z).toFixed(1) + '" width="30" height="18" fill="url(#steelV)"' + E + '/>';
+      g += coil(300, 320 + z, 370, 11, 4);
+    }
+    // needle: tapered tip in the seat, stem, threaded stem and knob
+    var ny = 262 - lift;
+    g += '<path d="M420,' + ny + ' L405,' + (ny - 40) + ' V' + (ny - 150) + ' H435 V' + (ny - 40) + ' Z" fill="url(#steelV)"' + E + '/>';
+    g += '<rect x="394" y="118" width="52" height="24" fill="url(#steelH)"' + E + '/>';
+    g += '<rect x="412" y="' + (ny - 200) + '" width="16" height="' + (118 - (ny - 200)) + '" fill="url(#steelV)"' + E + '/>';
+    for (var k = ny - 196; k < 116; k += 6) g += '<line x1="412" y1="' + k + '" x2="428" y2="' + (k + 3) + '" stroke="#66717C" stroke-width="1"/>';
+    g += '<rect x="376" y="' + (ny - 222) + '" width="88" height="24" rx="8" fill="url(#knobG)"/>';
+    // moving dashes along the oil path
+    if (c.q > 0) {
+      var sp = (-phase * (0.3 + 0.7 * c.q / U.Q)).toFixed(1);
+      g += '<path d="M36,285 H420 V206 H806" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="9 8" stroke-dashoffset="' + sp + '" opacity="0.9"/>';
+    }
+    // labels
+    g += T(30, 244, "Inlet, from the pump") + T(30, 244 - 1.3 * FS, U.fp(c.p1), "start", ' font-weight="700"');
+    g += T(810, 176, "Outlet, to the cylinder", "end") + T(810, 246, U.fq(c.q) + " at " + U.fp(c.p2), "end", ' font-weight="700"');
+    g += T(30, 46, "Pump: " + U.fq(U.Q)) + T(30, 46 + 1.3 * FS, c.relief ? "Relief valve OPEN: " + U.fq(c.qr) : "Relief valve closed", "start", c.relief ? ' font-weight="700" fill="#b42318"' : ' font-weight="700"');
+    g += lead(500, 50, 466, 50, "Adjustment knob") + lead(640, 128, 437, 200, "Needle") + lead(640, 290, 437, 226, "Seat (the orifice)") + lead(640, 350, 596, 340, "Valve body");
+    if (comp) {
+      g += lead(150, 150, 290, 228, "Compensator spool", "end") + lead(150, 330, 286, 268 + (reg ? 12 : 0), "Throttling edge", "end") + lead(150, 400, 292, 356, "Spring", "end");
+      g += T(30, 128, "Top end: pressure before the needle (closes)") + T(330, 404, "Bottom end: pressure after the needle and the spring (open)");
+    }
+    $("sys").innerHTML = g;
+  }
+  function describe(c) {
+    var rows = [["Flow to the cylinder", U.fq(c.q)], ["Flow through the relief valve", U.fq(c.qr)], ["Pressure before the valve", U.fp(c.p1)], ["Cylinder speed", U.fv(c.v)], ["Heat from the valve and the relief valve", U.fw(c.heat)], ["Power that moves the load", U.fw(c.use)], ["Pressure after the valve", U.fp(c.p2)]];
+    $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+    var msg;
+    if (!c.relief) msg = "The valve is open far enough to pass the full pump flow. The cylinder moves at full speed, and the relief valve stays closed. The valve does not control the speed at this opening.";
+    else if (st.type === "needle") msg = "The valve passes only part of the pump flow. The pressure before the valve rises to the relief valve setting, and the rest of the flow goes through the relief valve as heat. Change the load: the flow through a needle valve changes with it.";
+    else msg = "The spool has moved and partly closes the inlet. It holds the pressure between the spool and the needle a fixed amount above the outlet pressure. The pressure difference across the needle is then constant, so the flow, and the speed, do not change with the load.";
+    var el = $("status"); el.className = "status"; el.textContent = msg;
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.1, (ts - last) / 1000); last = ts;
+    var c = calc();
+    if (!H.still) { e += dt * 0.45 * c.q / U.Q; if (e >= 1) e = 0; phase += dt * 55; phR += dt * 55; } else e = 0.5;
+    draw(c);
+    var key = [st.o, st.L, st.type, U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; describe(c); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  var seto = H.slider("o", function (x) { st.o = x; }), setL = H.slider("L", function (x) { st.L = x; });
+  seto.range([5, 100, 5, 20, "%"]);
+  function setType(v) { st.type = v; document.querySelectorAll("[data-type]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-type") === v)); }); }
+  document.querySelectorAll("[data-type]").forEach(function (b) { b.addEventListener("click", function () { setType(b.getAttribute("data-type")); }); });
+  function reset() { seto(20); setL(U.L[3]); setType("needle"); H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; setL.range(U.L); $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("relief", "Correct.", "Not quite. It goes through the relief valve.",
+    "A fixed pump cannot reduce its flow. The oil that cannot pass the needle valve raises the pressure until the relief valve opens. That flow becomes heat. Read the flow through the relief valve and the heat in the table.");
+  window.__fc = { get: calc, set: function (v) { if (v.o !== undefined) seto(v.o); if (v.L !== undefined) setL(v.L); if (v.type !== undefined) setType(v.type); if (v.e !== undefined) e = v.e; } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>

@@ -351,8 +351,32 @@ Each family gets its complete coverage in the chapter where an application first
 - Hydraulic motors (Chapter 7): all motor types.
 - Accumulators (to write, with the first application that uses one).
 
-## Chapter structure (decision of Dec 4, late): one chapter per component family
+## Chapter structure (decision of Dec 5): one application and one component per chapter
 
-An application is a short chapter (the machine and its circuit). Each component family that the application introduces follows as its own chapter. Do not pack the families into the application chapter.
+Each chapter introduces and discusses one application, and explains one hydraulic component on that application with all the details of that component: types, symbols, sizing, selection. Do not pack several component families into one chapter, and do not separate a component from its application.
 
-1 Hydraulic Power and Safety; 2 The Bottle Jack; 3 The Shop Press; 4 Reservoirs; 5 Pumps; 6 Pressure Control Valves; 7 Filters; 8 Gauges and Flow Meters; 9 Hydraulic Oil; 10 The Log Splitter; 11 Directional Control Valves; 12 Cylinders; 13 The Liftgate; 14 The Front-End Loader; 15 Flow Control Valves; 16 Hoses, Tubes and Fittings; 17 Hydraulic Motors; 18 The Conveyor and the Mower; 19 The Clamp and the Grinder; 20 The Spreader Truck; 21 The Sprayer Boom; 22 The Pick-and-Place Arm; 23 Reading a Full Circuit; 24 Heat and Coolers; 25 Electronic Control. An Accumulators chapter is still to place.
+| Chapter | Application | Component covered in full |
+| --- | --- | --- |
+| 1 | (introduction) | Hydraulic power and safety |
+| 2 | (the oil) | Hydraulic fluids: functions, properties, viscosity, air in the oil |
+| 3 | Bottle jack | Pressure, force multiplication, check valves |
+| 4 | Shop press | Reservoirs |
+| 5 | Log splitter | Pumps |
+| 6 | Tractor hydraulic system | Filters |
+| 7 | Testing a tractor at the remote couplers | Gauges, digital pressure gauges, indicators, flow meters |
+| 8 | Clamp and grinder | Pressure control valves (relief valve first) |
+| 9 | Truck liftgate | Directional control valves |
+| 10 | Front-end loader | Cylinders |
+| 11 | Scissor lift table | Flow control valves |
+| 12 | Connecting an implement | Hoses, tubes and fittings |
+| 13 | Auger and fan | Hydraulic motors |
+| 14 | Loader ride control | Accumulators |
+| 15 | Zero-turn mower | Hydrostatic drives |
+| 16 | Spreader truck | Priority valves and flow dividers |
+| 17 | Sprayer boom | Proportional valves and sensors |
+| 18 | Pick-and-place arm | Design project |
+| 19 | Combine | Reading a full circuit |
+| 20 | (system) | Heat and coolers |
+| 21 | Tractor and combine | Electronic control |
+
+The relief valve is introduced briefly where it first appears (shop press, log splitter) and treated in full in Chapter 8.

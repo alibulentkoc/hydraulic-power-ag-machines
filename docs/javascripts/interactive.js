@@ -1,4 +1,4 @@
-// Shared helpers for the stand-alone animation pages (Chapter 2 onward).
+// Shared helpers for the stand-alone animation pages (Chapter 3 onward).
 // Units choice, sliders, the prediction box, drawing text size and the frame height report.
 window.HPAM = (function () {
   "use strict";

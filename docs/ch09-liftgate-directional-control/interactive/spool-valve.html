@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside a spool valve</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.bar .lever button { padding: 6px 12px; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>Inside a spool valve</h1>
+    <p class="muted">A directional control valve with four ports and three positions controls a cylinder. Move the lever. Follow the spool, the oil and the ISO symbol.</p>
+  </div>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The cylinder is extending. The operator lets go of the lever, and springs return the spool to the center. What does the cylinder do with this valve?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="go"> It keeps extending</label>
+    <label><input type="radio" name="pred" value="hold"> It stops and holds its position</label>
+    <label><input type="radio" name="pred" value="back"> It returns to the start</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Valve lever</legend>
+    <div class="lever">
+      <button type="button" data-lever="ext" aria-pressed="false">Extend</button>
+      <button type="button" data-lever="mid" aria-pressed="true">Center</button>
+      <button type="button" data-lever="ret" aria-pressed="false">Retract</button>
+    </div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">Section view and ISO symbol (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 840 410" role="img" aria-label="On the left, a section view of a spool valve under a cylinder. The valve body has five grooves: reservoir, port A, pump, port B and reservoir. One passage inside the body joins the two reservoir grooves to a single T port. A spool with three lands slides in the bore and connects the grooves. On the right, the ISO symbol of the same valve with three boxes. The box for the present position is marked. The results table gives the same information as text.">
+      <defs><marker id="ia" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#24292f"/></marker></defs>
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Red = high pressure. Blue = low pressure. Gold = trapped oil. Moving dashes = flow. The valve has one T port: a passage inside the body joins the two reservoir grooves. The clearances and the spool travel are enlarged. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>What is happening</caption>
+      <tbody id="out" data-tiles="1,2,3"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p>This valve has a closed center: all four ports are blocked when the spool is in the center. A real spool moves only a few millimeters, and a little oil always leaks past its lands. Lessons 9.2 and 3.3 cover other center types and leakage.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, T = H.T;
+  var HI = "#e06c66", LO = "#7fb0e0", TR = "#e3b341", MET = "#aeb6be";
+  var S = ' stroke="#24292f" stroke-width="1.5"', K = ' stroke="#24292f" stroke-width="2" fill="none"';
+  var st = { lever: "mid", s: 0, e: 0.3 }, phase = 0, last = null, lastKey = "";
+  var GX = { T1: 220, A: 300, P: 380, B: 460, T2: 540 };
+  function target() { return st.lever === "ext" ? 25 : st.lever === "ret" ? -25 : 0; }
+  function mode() { return st.s > 12 ? "ext" : st.s < -12 ? "ret" : "mid"; }
+  function atEnd(m) { return (m === "ext" && st.e >= 1) || (m === "ret" && st.e <= 0); }
+  function draw() {
+    var FS = H.fit("pic", 840, 410, 15, 17), g = "", m = mode(), mv = m !== "mid" && !atEnd(m), s = st.s;
+    var cA = m === "ext" ? HI : m === "ret" ? LO : TR, cB = m === "ret" ? HI : m === "ext" ? LO : TR;
+    // cylinder
+    var px = 262 + 150 * st.e;
+    g += H.pipe(m === "ret" ? [[272, 92], [272, 126], [300, 126], [300, 176]] : [[300, 176], [300, 126], [272, 126], [272, 92]], cA, mv ? 1 : 0, phase, 7);
+    g += H.pipe(m === "ext" ? [[488, 92], [488, 126], [460, 126], [460, 176]] : [[460, 176], [460, 126], [488, 126], [488, 92]], cB, mv ? 1 : 0, phase, 7);
+    g += '<rect x="250" y="38" width="260" height="56" fill="#8b949e"' + S + '/><rect x="257" y="45" width="' + (px - 257) + '" height="42" fill="' + cA + '"/><rect x="' + (px + 18) + '" y="45" width="' + (503 - px - 18) + '" height="42" fill="' + cB + '"/>';
+    g += '<rect x="' + (px + 18) + '" y="58" width="250" height="16" fill="#d8dee4"' + S + '/><rect x="' + px + '" y="45" width="18" height="42" fill="#57606a"' + S + '/>';
+    // supply and return lines
+    g += H.pipe([[380, 334], [380, 224]], HI, (m === "ext" || m === "ret") && mv ? 1 : 0, phase, 7);
+    g += H.pipe([[540, 284], [540, 334]], LO, mv ? 1 : 0, phase, 7);
+    // valve body, grooves, bore
+    g += '<rect x="150" y="150" width="460" height="140" fill="#57606a"' + S + '/>';
+    // one passage inside the body joins the two reservoir grooves; the pump passage crosses in front of it
+    g += '<rect x="205" y="228" width="30" height="46" fill="' + LO + '"/><rect x="525" y="228" width="30" height="62" fill="' + LO + '"/><rect x="205" y="258" width="350" height="16" fill="' + LO + '"/>';
+    g += '<rect x="366" y="228" width="28" height="62" fill="#57606a"/><rect x="373" y="228" width="14" height="62" fill="' + HI + '"/>';
+    var gc = { T1: LO, A: cA, P: HI, B: cB, T2: LO }, k;
+    g += '<rect x="170" y="185" width="420" height="30" fill="#ffffff"/>';
+    // oil in the two waists
+    g += '<rect x="' + (240 + s) + '" y="185" width="120" height="30" fill="' + cA + '"/><rect x="' + (400 + s) + '" y="185" width="120" height="30" fill="' + cB + '"/>';
+    for (k in GX) g += '<rect x="' + (GX[k] - 15) + '" y="172" width="30" height="56" fill="' + gc[k] + '"/>';
+    // spool: stem, three lands, lever end and spring end
+    g += '<rect x="' + (120 + s) + '" y="195" width="500" height="10" fill="#d8dee4"' + S + '/>';
+    [220, 380, 540].forEach(function (c) { g += '<rect x="' + (c - 20 + s) + '" y="185" width="40" height="30" fill="' + MET + '"' + S + '/>'; });
+    g += '<path d="M' + (620 + s) + ',200 l3,-8 l6,16 l6,-16 l6,16 l6,-16 l3,8 H672"' + K + '/><line x1="672" y1="184" x2="672" y2="216" stroke="#24292f" stroke-width="3"/>';
+    g += '<line x1="' + (120 + s) + '" y1="200" x2="' + (104 + 1.6 * s) + '" y2="150" stroke="#24292f" stroke-width="5" stroke-linecap="round"/><circle cx="' + (104 + 1.6 * s) + '" cy="146" r="7" fill="#b42318"/>';
+    // labels on the section
+    g += T(314, 140, "A", "start", ' font-weight="700"') + T(446, 140, "B", "end", ' font-weight="700"');
+    g += T(380, 356, "P", "middle", ' font-weight="700"') + T(540, 356, "T", "middle", ' font-weight="700"');
+    g += T(380, 356 + 1.25 * FS, "from the pump", "middle") + T(540, 356 + 1.25 * FS, "to the reservoir", "middle") + T(150, 312, "One passage inside the body") + T(150, 312 + 1.2 * FS, "joins both ends to T");
+    g += T(60, 130, "Lever") + T(168, 142, "Valve body") + T(616, 176, "Spring");
+    g += T(250, 26, "Cylinder") + T(520, 26, atEnd(m) ? "end of stroke" : m === "ext" ? "extends" : m === "ret" ? "retracts" : "held", "start", ' font-weight="700"');
+    // ISO symbol at the right: three boxes, active box marked
+    var bx = 668, by = 262, w = 48, act = m === "ext" ? 0 : m === "mid" ? 1 : 2, i;
+    g += T(bx + 72, 232, "ISO symbol", "middle", ' font-weight="700"');
+    g += '<rect x="' + (bx + act * w) + '" y="' + by + '" width="' + w + '" height="' + w + '" fill="#fff3c4"/>';
+    for (i = 0; i < 3; i++) g += '<rect x="' + (bx + i * w) + '" y="' + by + '" width="' + w + '" height="' + w + '"' + K + '/>';
+    g += '<line x1="' + (bx + 14) + '" y1="' + (by + w - 3) + '" x2="' + (bx + 14) + '" y2="' + (by + 6) + '" stroke="#24292f" stroke-width="2" marker-end="url(#ia)"/><line x1="' + (bx + 34) + '" y1="' + (by + 3) + '" x2="' + (bx + 34) + '" y2="' + (by + w - 6) + '" stroke="#24292f" stroke-width="2" marker-end="url(#ia)"/>';
+    var c = bx + w;
+    g += '<path d="M' + (c + 14) + ',' + by + ' v12 m-6,0 h12 M' + (c + 34) + ',' + by + ' v12 m-6,0 h12 M' + (c + 14) + ',' + (by + w) + ' v-12 m-6,0 h12 M' + (c + 34) + ',' + (by + w) + ' v-12 m-6,0 h12"' + K + '/>';
+    var r = bx + 2 * w;
+    g += '<line x1="' + (r + 14) + '" y1="' + (by + w - 3) + '" x2="' + (r + 33) + '" y2="' + (by + 6) + '" stroke="#24292f" stroke-width="2" marker-end="url(#ia)"/><line x1="' + (r + 14) + '" y1="' + (by + 3) + '" x2="' + (r + 33) + '" y2="' + (by + w - 6) + '" stroke="#24292f" stroke-width="2" marker-end="url(#ia)"/>';
+    g += T(bx + 72, by + w + 8 + FS, "4 ports, 3 positions", "middle") + T(bx + 72, by + w + 8 + 2.25 * FS, "The marked box is active", "middle");
+    $("sys").innerHTML = g;
+  }
+  function describe() {
+    var m = mode(), end = atEnd(m);
+    var rows = [["Spool position", m === "ext" ? "Moved to the right" : m === "ret" ? "Moved to the left" : "Center"], ["Pump port P connects to", m === "ext" ? "A" : m === "ret" ? "B" : "Nothing: blocked"], ["Reservoir port T connects to", m === "ext" ? "B" : m === "ret" ? "A" : "Nothing: blocked"], ["Cylinder", end ? "At the end of its stroke" : m === "ext" ? "Extends" : m === "ret" ? "Retracts" : "Held by trapped oil"]];
+    $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+    var el = $("status"); el.className = "status" + (end ? " stall" : "");
+    el.textContent = end ? "The cylinder is at the end of its stroke. The oil has nowhere to go, so the pressure rises to the relief valve setting. Return the lever to the center."
+      : m === "ext" ? "The center land has moved off the pump groove. Oil from P flows around the narrow part of the spool to port A and extends the cylinder. Oil from the rod end returns through port B to the reservoir."
+      : m === "ret" ? "The spool has moved the other way. Oil from P flows to port B and retracts the cylinder. Oil from the cap end returns through port A to the reservoir."
+      : "The lands of the spool cover the pump groove and both reservoir grooves. Ports A and B are blocked, so the oil in the cylinder is trapped and the cylinder holds its position.";
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.1, (ts - last) / 1000); last = ts;
+    var tg = target(), sp = H.still ? 1000 : 120;
+    if (st.s < tg) st.s = Math.min(tg, st.s + sp * dt); else if (st.s > tg) st.s = Math.max(tg, st.s - sp * dt);
+    var m = mode(), k = H.still ? 5 : 1;
+    if (m === "ext") st.e = Math.min(1, st.e + 0.16 * dt * k); else if (m === "ret") st.e = Math.max(0, st.e - 0.22 * dt * k);
+    if (!H.still) phase += dt * 50;
+    draw();
+    var key = [m, atEnd(m)].join("|");
+    if (key !== lastKey) { lastKey = key; describe(); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  function setLever(v) { st.lever = v; document.querySelectorAll("[data-lever]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lever") === v)); }); }
+  document.querySelectorAll("[data-lever]").forEach(function (b) { b.addEventListener("click", function () { setLever(b.getAttribute("data-lever")); }); });
+  $("reset").addEventListener("click", function () { setLever("mid"); st.e = 0.3; H.clearPredict(); });
+  H.onResize = function () { lastKey = ""; };
+  H.predict("hold", "Correct.", "Not quite. It stops and holds its position.",
+    "In the center position of this valve the spool blocks ports A and B. The oil in the cylinder cannot leave, so the cylinder stops and holds. Try it: select Extend, then select Center before the end of the stroke.");
+  window.__spool = { set: function (v) { if (v.lever !== undefined) { setLever(v.lever); st.s = target(); } if (v.e !== undefined) st.e = v.e; } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>

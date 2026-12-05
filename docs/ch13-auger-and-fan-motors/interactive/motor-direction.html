@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside an external gear motor</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.bar .lever button { padding: 6px 12px; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>Inside an external gear motor</h1>
+    <p class="muted">A control valve sends oil to an external gear motor. Move the lever and change the flow. Find which way the shaft turns and how fast.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> A motor turns an auger. The two hoses of the motor are swapped. What happens?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="same"> Nothing changes</label>
+    <label><input type="radio" name="pred" value="rev"> The auger turns the other way</label>
+    <label><input type="radio" name="pred" value="stop"> The auger does not turn</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Valve lever</legend>
+    <div class="lever">
+      <button type="button" data-lever="fwd" aria-pressed="true">Forward</button>
+      <button type="button" data-lever="stop" aria-pressed="false">Stop</button>
+      <button type="button" data-lever="rev" aria-pressed="false">Reverse</button>
+    </div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Flow to the motor</legend>
+    <div class="row"><input type="range" id="Qr" aria-label="Flow slider"><input type="number" id="Qn" aria-label="Flow to the motor"><span class="unit" id="Qu">gpm</span></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The motor (simplified section view, slowed down)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 840 400" role="img" aria-label="A section view of an external gear motor with two meshed gears in a housing and a port on each side. Red oil at high pressure enters at one port and pushes the gear teeth around the outside. Blue oil at low pressure leaves at the other port. The results table gives the same information as text.">
+      <defs><clipPath id="cav"><circle cx="360" cy="138" r="74"/><circle cx="360" cy="262" r="74"/><rect x="286" y="170" width="148" height="60"/></clipPath></defs>
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <div class="tiles" id="tiles" aria-hidden="true"></div>
+    <p class="cap">Red = high pressure. Blue = low pressure. Gold = trapped oil. The drawing turns much slower than the real shaft. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>What is happening</caption>
+      <tbody id="out" data-tiles-hide="1,3,4"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The speed is the theoretical speed, with no leakage inside the motor. The drawing does not show the real number of teeth or the real port shapes.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var HI = "#e06c66", LO = "#7fb0e0", TR = "#e3b341";
+  var SYS = {
+    us: { Q: [2, 20, 1, 10, "gpm"], D: 6, txt: "The motor has a displacement of 6 in³/rev.", speed: function (q) { return q * 231 / 6; }, fq: function (q) { return fmt(q) + " gpm"; } },
+    si: { Q: [10, 80, 5, 40, "L/min"], D: 100, txt: "The motor has a displacement of 100 cm³/rev.", speed: function (q) { return q * 1000 / 100; }, fq: function (q) { return fmt(q) + " L/min"; } }
+  };
+  var U = SYS.us, st = { lever: "fwd", Q: 0 }, ang = 0, phase = 0, last = null, lastKey = "";
+  var S = ' stroke="#24292f" stroke-width="1.5"';
+  function gear(cx, cy, a, n, rr, ro) {
+    var p = 2 * Math.PI / n, d = "", k, c, pt = function (r, t) { return (cx + r * Math.cos(t)).toFixed(1) + "," + (cy + r * Math.sin(t)).toFixed(1); };
+    for (k = 0; k < n; k++) { c = a + k * p; d += (k ? " L" : "M") + pt(rr, c - 0.30 * p) + " L" + pt(ro, c - 0.13 * p) + " L" + pt(ro, c + 0.13 * p) + " L" + pt(rr, c + 0.30 * p); }
+    return '<path d="' + d + ' Z" fill="#aeb6be"' + S + ' stroke-linejoin="round"/><circle cx="' + cx + '" cy="' + cy + '" r="14" fill="#57606a"' + S + '/><line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + 12 * Math.cos(a)).toFixed(1) + '" y2="' + (cy + 12 * Math.sin(a)).toFixed(1) + '" stroke="#ffffff" stroke-width="3"/>';
+  }
+  function dir() { return st.lever === "fwd" ? 1 : st.lever === "rev" ? -1 : 0; }
+  function draw() {
+    if (!(st.Q > 0)) return;
+    var FS = H.fit("pic", 840, 400, 15, 17), d = dir(), g = "";
+    var ca = d > 0 ? HI : d < 0 ? LO : TR, cb = d > 0 ? LO : d < 0 ? HI : TR;
+    g += '<rect x="268" y="44" width="184" height="312" rx="46" fill="#57606a"' + S + '/>';
+    g += '<rect x="250" y="40" width="110" height="320" fill="' + ca + '" clip-path="url(#cav)"/><rect x="360" y="40" width="110" height="320" fill="' + cb + '" clip-path="url(#cav)"/>';
+    g += H.pipe(d >= 0 ? [[60, 200], [292, 200]] : [[292, 200], [60, 200]], ca, d ? 1 : 0, phase, 12);
+    g += H.pipe(d >= 0 ? [[428, 200], [660, 200]] : [[660, 200], [428, 200]], cb, d ? 1 : 0, phase, 12);
+    g += gear(360, 138, ang, 10, 50, 72) + gear(360, 262, -ang + Math.PI / 10, 10, 50, 72);
+    g += T(60, 160, "Port A", "start", ' font-weight="700"') + T(60, 160 + 1.2 * FS, d > 0 ? "oil in, from the valve" : d < 0 ? "oil out, to the reservoir" : "blocked by the valve");
+    g += T(470, 160, "Port B", "start", ' font-weight="700"') + T(470, 160 + 1.2 * FS, d > 0 ? "oil out, to the reservoir" : d < 0 ? "oil in, from the valve" : "blocked by the valve");
+    g += T(470, 92, "Gear on the output shaft") + T(470, 92 + 1.2 * FS, d ? (d > 0 ? "turns clockwise" : "turns counterclockwise") : "does not turn", "start", ' font-weight="700"');
+    g += T(470, 310, "Second gear");
+    g += T(360, 384, d ? "The oil pushes the teeth around the outside, from the red side to the blue side." : "Both ports are blocked. The trapped oil holds the gears.", "middle");
+    $("sys").innerHTML = g;
+  }
+  function describe() {
+    var d = dir(), n = d ? U.speed(st.Q) : 0;
+    var rows = [["Lever", st.lever === "fwd" ? "Forward" : st.lever === "rev" ? "Reverse" : "Stop"], ["High-pressure port", d > 0 ? "A" : d < 0 ? "B" : "None: both blocked"], ["Flow to the motor", d ? U.fq(st.Q) : "0"], ["Shaft speed = flow / displacement", fmt(n) + " rpm"], ["Direction of the output shaft", d > 0 ? "Clockwise" : d < 0 ? "Counterclockwise" : "Stopped"]];
+    $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+    H.tiles("tiles", [["Shaft speed", fmt(n) + " rpm"], ["Direction", d > 0 ? "Clockwise" : d < 0 ? "Counterclockwise" : "Stopped"], ["High-pressure port", d > 0 ? "A" : d < 0 ? "B" : "None"]]);
+    $("status").className = "status";
+    $("status").textContent = d ? "Oil at high pressure enters at port " + (d > 0 ? "A" : "B") + ". It cannot pass between the meshed gears, so it pushes the teeth around the outside and leaves at low pressure at the other port. More flow turns the shaft faster. Reversing the flow reverses the shaft."
+      : "The valve blocks both ports, so no oil can pass and the motor stops. A little oil always leaks past the gears, so a heavy load can still turn the shaft slowly. A motor is not a brake.";
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.1, (ts - last) / 1000); last = ts;
+    var d = dir(), k = (st.Q - U.Q[0]) / (U.Q[1] - U.Q[0]);
+    if (!H.still && d) { ang += d * dt * 2 * Math.PI * (0.1 + 0.4 * k); phase += dt * (20 + 60 * k); }
+    draw();
+    var key = [st.lever, st.Q, U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; describe(); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  var setQ = H.slider("Q", function (x) { st.Q = x; });
+  function setLever(v) { st.lever = v; document.querySelectorAll("[data-lever]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lever") === v)); }); }
+  document.querySelectorAll("[data-lever]").forEach(function (b) { b.addEventListener("click", function () { setLever(b.getAttribute("data-lever")); }); });
+  function reset() { setQ(U.Q[3]); setLever("fwd"); H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; setQ.range(U.Q); $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("rev", "Correct.", "Not quite. The auger turns the other way.",
+    "The oil now enters at the other port, so it pushes the gears in the opposite direction. Try it: select Reverse and watch the red side and the gears.");
+  window.__motor = { set: function (v) { if (v.lever !== undefined) setLever(v.lever); if (v.Q !== undefined) setQ(v.Q); }, angle: function (a) { ang = a; } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop press</title>
+<style>
+  @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; src: url("../../vendor/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; src: url("../../vendor/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Bitter"; font-weight: 700; src: url("../../vendor/fonts/bitter-latin-700-normal.woff2") format("woff2"); }
+</style>
+<style>
+  :root { --ink:#24292f; --mut:#57606a; --line:#d0d7de; --acc:#163F5C; --ok:#1a7f37; --bad:#b42318; --bg:#ffffff; --card:#f6f8fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; font: 17px/1.5 "Atkinson Hyperlegible", Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  h1 { font-family: "Bitter", Georgia, serif; font-size: 20px; font-weight: 700; color: #163F5C; margin: 0 0 4px; }
+  p { margin: 0 0 10px; }
+  .muted { color: var(--mut); font-size: 15px; }
+  .grid { display: grid; grid-template-columns: minmax(230px, 320px) 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  .drawing { margin-bottom: 14px; }
+  fieldset { border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; margin: 0 0 12px; }
+  legend { font-weight: 700; padding: 0 4px; }
+  .ctl { margin-bottom: 10px; }
+  .ctl label { display: block; font-weight: 700; font-size: 15px; }
+  .ctl .row { display: flex; gap: 8px; align-items: center; }
+  .ctl input[type=range] { flex: 1; accent-color: var(--acc); }
+  .ctl input[type=number] { width: 90px; font: inherit; padding: 2px 4px; }
+  .unit { color: var(--mut); font-size: 15px; min-width: 30px; }
+  .radios label { font-weight: 400; display: inline-block; margin-right: 14px; }
+  button { font: inherit; font-weight: 700; padding: 6px 14px; border: 1px solid var(--acc); background: #fff; color: var(--acc); border-radius: 4px; cursor: pointer; }
+  button.primary { background: var(--acc); color: #fff; }
+  button:focus-visible, input:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+  .predict { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; margin-bottom: 14px; }
+  .feedback { margin-top: 8px; font-size: 16px; }
+  svg { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+  table { border-collapse: collapse; width: 100%; margin-top: 10px; font-size: 16px; }
+  caption { text-align: left; font-weight: 700; padding-bottom: 4px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; }
+  td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .status { margin-top: 10px; padding: 8px 10px; border-left: 5px solid var(--ok); background: #eef7f0; }
+  .status.stall { border-left-color: var(--bad); background: #fdf0ef; }
+  .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .note { font-size: 15px; color: var(--mut); margin-top: 12px; }
+  /* Page width and drawing size: readable in a new tab on a wide screen, and on a phone. */
+  body { max-width: 1120px; margin-left: auto; margin-right: auto; }
+  .drawing { overflow-x: auto; }
+  .drawing svg { min-width: 640px; max-width: 980px; margin: 0 auto; }
+</style>
+<style>
+  .lever { display: flex; gap: 8px; flex-wrap: wrap; }
+  .units { display: inline-block; padding: 4px 10px 8px; }
+  .units button { padding: 3px 12px; }
+  h2.vh { font-family: "Bitter", Georgia, serif; font-size: 18px; color: #163F5C; margin: 6px 0 2px; }
+  .lever button[aria-pressed=true] { background: var(--acc); color: #fff; }
+</style>
+<style>
+  h2.vh { font-family: "Bitter", Georgia, serif; font-size: 18px; color: #163F5C; margin: 0 0 4px; }
+</style>
+<style>
+  /* Layout that adapts to the screen. Narrow: everything in one column. Wide: loader, circuit and results side by side. */
+  body { max-width: 1700px; }
+  .top { display: flex; gap: 12px 24px; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; }
+  .top .units { margin: 0; }
+  details.predict > summary { cursor: pointer; }
+  details.predict .radios { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+  details.predict .radios label { margin-right: 0; }
+  details.predict button { padding: 3px 12px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: stretch; margin-bottom: 12px; }
+  .bar fieldset { margin: 0; padding: 4px 10px 8px; }
+  .bar .grow { flex: 1 1 240px; }
+  .bar .row { display: flex; gap: 8px; align-items: center; }
+  .bar input[type=range] { flex: 1; accent-color: var(--acc); min-width: 80px; }
+  .bar input[type=number] { width: 84px; font: inherit; padding: 2px 4px; }
+  .bar > button { align-self: center; }
+  .stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .stage section { min-width: 0; }
+  .stage .drawing { margin-bottom: 4px; }
+  .stage .drawing svg { max-width: none; }
+  .cap { font-size: 14px; color: var(--mut); margin: 0; }
+  .panel table { margin-top: 0; }
+  details.note > summary { cursor: pointer; }
+  @media (min-width: 701px) { .stage .drawing svg { min-width: 0; } }
+  @media (min-width: 1000px) {
+    .stage { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: start; }
+    .panel { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1200px) {
+    .stage { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr) 270px; }
+    .panel { grid-column: auto; }
+    .standalone .stage .drawing svg { max-height: calc(100vh - 350px); min-height: 200px; }
+    .panel caption { font-size: 15px; }
+    .panel th, .panel td { display: block; border: 0; padding: 0 2px; }
+    .panel th { font-size: 13px; color: var(--mut); font-weight: 400; }
+    .panel td { font-size: 15px; font-weight: 700; padding-bottom: 3px; border-bottom: 1px solid var(--line); }
+    .panel .status { font-size: 14px; line-height: 1.35; padding: 6px 10px; margin-top: 8px; }
+    .panel details.note { font-size: 14px; margin-top: 6px; }
+  }
+</style>
+<style>@media (min-width: 1100px) { .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 270px; } }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>A powered shop press: the basic hydraulic system</h1>
+    <p class="muted">Simplified model of a shop press that presses a bushing into a housing. The electric motor and the pump run all the time. Move the lever and follow the oil.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> You select Press. The ram moves down toward the part, but it does not touch the part yet. What does the pressure gauge at the pump indicate?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="relief"> The relief valve setting</label>
+    <label><input type="radio" name="pred" value="zero"> Close to zero</label>
+    <label><input type="radio" name="pred" value="load"> The pressure that the part requires</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Lever of the DCV</legend>
+    <div class="lever">
+      <button type="button" data-lever="raise" aria-pressed="false">Press</button>
+      <button type="button" data-lever="hold" aria-pressed="true">Hold</button>
+      <button type="button" data-lever="lower" aria-pressed="false">Retract</button>
+    </div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Force that the part requires</legend>
+    <div class="row"><input type="range" id="Fr" min="0" max="15000" step="500" aria-label="Force that the part requires, slider"><input type="number" id="Fn" min="0" max="15000" step="500"><span class="unit" id="Fu">lb</span></div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Relief valve setting</legend>
+    <div class="row"><input type="range" id="Pr" min="1000" max="3000" step="100" aria-label="Relief valve setting slider"><input type="number" id="Pn" min="1000" max="3000" step="100"><span class="unit" id="Pu">psi</span></div>
+  </fieldset>
+  <button type="button" id="newPart">New part</button>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The press (simplified drawing)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="-20 0 920 510" role="img" aria-label="Drawing of a shop press: reservoir, pump, relief valve, pressure gauge, directional control valve and filter at the left, and a press frame at the right with a cylinder that pushes a bushing down into a housing. The table gives the same information as text.">
+  <defs>
+    <pattern id="mh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#c3cad1"/><line x1="0" y1="0" x2="0" y2="7" stroke="#6e7781" stroke-width="1.2"/></pattern>
+    <linearGradient id="rg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8f99a3"/><stop offset="0.3" stop-color="#f6f8fa"/><stop offset="0.65" stop-color="#c2cad2"/><stop offset="1" stop-color="#7b8792"/></linearGradient>
+  </defs>
+  <g id="sys"></g>
+</svg>
+    </div>
+    <p class="cap">Red = high pressure. Blue = low pressure. Gold = trapped oil. Moving dashes = flow. Not to scale.</p>
+  </section>
+  <section>
+    <h2 class="vh">The same press as a circuit diagram (ISO 1219 symbols)</h2>
+    <div class="drawing">
+    <svg id="iso" viewBox="100 60 690 450" role="img" aria-label="Circuit diagram of the same system with ISO 1219 symbols: reservoir, electric motor, pump, pressure gauge, relief valve, directional control valve, filter and cylinder. The table under the controls gives the same information as text.">
+  <defs>
+    <marker id="ia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#24292f"/></marker>
+  </defs>
+  <g id="isog"></g>
+</svg>
+    </div>
+    <p class="cap">A circuit diagram shows what each part does and how the parts connect. It does not show shape or position. The valve boxes move when you move the lever.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>What is happening</caption>
+      <tbody id="out"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt">fixed pump flow of 2 gpm, a cylinder with a 2.5 in bore, a 1.5 in rod and a 12 in stroke</span>, no friction, no leakage and no pressure loss in the lines or the valve. The weight of the ram is neglected. The part resists with a constant force until the bushing is seated. The valve sends the pump flow back to the reservoir in Hold (an open-center valve). Other machines use other valve and pump types. The relief valve opens fully at its setting. Real pressures and speeds differ from these theoretical values.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/iso-symbols.js"></script>
+<script>
+(function () {
+  "use strict";
+  // Two unit systems, each with its own round numbers (values are not converted between them).
+  // US: in, lb, psi, gpm. SI: mm, N (entered in kN), MPa (= N/mm^2), L/min.
+  var SYS = {
+    us: { D: 2.5, d: 1.5, L: 12, qv: 2 * 231 / 60, F: [0, 15000, 500, 6000, "lb"], P: [1000, 3000, 100, 2500, "psi"], fK: 1, hi: 100, pMax: 3000,
+          txt: "fixed pump flow of 2 gpm, a cylinder with a 2.5 in bore, a 1.5 in rod and a 12 in stroke",
+          fp: function (x) { return fmt(x) + " psi"; }, fpl: function (x) { return fmt(x) + " psi"; }, fv: function (v) { return v.toFixed(1) + " in/s"; }, ff: function (f) { return fmt(f) + " lb"; } },
+    si: { D: 63, d: 36, L: 300, qv: 8 * 1e6 / 60, F: [0, 70, 1, 27, "kN"], P: [7, 21, 0.5, 17.5, "MPa"], fK: 1000, hi: 0.7, pMax: 21,
+          txt: "fixed pump flow of 8 L/min, a cylinder with a 63 mm bore, a 36 mm rod and a 300 mm stroke",
+          fp: function (x) { return x.toFixed(1) + " MPa"; }, fpl: function (x) { return x.toFixed(1) + " MPa (" + fmt(x * 10) + " bar)"; }, fv: function (v) { return fmt(v) + " mm/s"; }, ff: function (f) { return (f / 1000).toFixed(1) + " kN"; } }
+  };
+  var unitKey = "us", U = SYS.us, L, Acap, Aring, q;
+  var DEF = { lever: "hold" };
+  var st = {}, pos = 0.1, pr = 0, phase = 0, last = null, lastKey = "";
+  var HI = "#e06c66", LO = "#7fb0e0", TR = "#e3b341";
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function $(id) { return document.getElementById(id); }
+  function fmt(x) { return Math.round(x).toLocaleString("en-US"); }
+
+  // pos: extension of the ram, 0 (retracted) to 1. pr: how far the bushing is pressed in, 0 to 1.
+  // The ram touches the bushing at pos = C0 + CS * pr. The bushing is seated at pr = 1.
+  var C0 = 0.4, CS = 0.45;
+  function state() {
+    var pLoad = st.F * U.fK / Acap, c = C0 + CS * pr, touch = pos >= c - 1e-6, s = { pLoad: pLoad, relief: false, moving: 0, pPump: 0, touch: touch };
+    if (st.lever === "hold") { s.mode = "hold"; }
+    else if (st.lever === "raise") {
+      if (!touch) { s.mode = "approach"; s.moving = 1; s.v = q / Acap; }
+      else if (pr >= 1) { s.mode = "seated"; s.relief = true; s.pPump = st.P; }
+      else if (pLoad > st.P) { s.mode = "stall"; s.relief = true; s.pPump = st.P; }
+      else { s.mode = "press"; s.moving = 1; s.pPump = pLoad; s.v = q / Acap; }
+    } else {
+      if (pos <= 0) { s.mode = "top"; s.relief = true; s.pPump = st.P; }
+      else { s.mode = "retract"; s.moving = -1; s.pPump = 0; s.v = q / Aring; }
+    }
+    return s;
+  }
+
+  function pipe(pts, color, flow) {
+    var dd = "M" + pts.map(function (p) { return p[0] + "," + p[1]; }).join(" L");
+    var o = '<path d="' + dd + '" stroke="#24292f" stroke-width="13" fill="none" stroke-linejoin="round"/>';
+    o += '<path d="' + dd + '" stroke="' + color + '" stroke-width="8" fill="none" stroke-linejoin="round"/>';
+    if (flow) o += '<path d="' + dd + '" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-dasharray="7 7" stroke-dashoffset="' + (-flow * phase).toFixed(1) + '"/>';
+    return o;
+  }
+  var FS = 15;
+  function T(x, y, t, a, extra) { return '<text x="' + x + '" y="' + y + '" font-size="' + FS + '" text-anchor="' + (a || "start") + '"' + (extra || "") + '>' + t + '</text>'; }
+  var S = ' stroke="#24292f" stroke-width="1"';
+
+  function fit(id, vbW, vbH, base, cap) { var e = $(id), k = Math.min((e.clientWidth || vbW) / vbW, (e.clientHeight || vbH) / vbH); return Math.round(Math.max(base, Math.min(cap, 12.5 / k))); }
+  function draw(s) {
+    FS = fit("pic", 920, 510, 15, 18);
+    var col = s.pPump > U.hi ? HI : LO, g = "";
+    var aCol, bCol, aFlow = 0, bFlow = 0;
+    if (s.mode === "hold") { aCol = s.touch && st.F > 0 && pr > 0 && pr < 1 ? TR : LO; bCol = LO; }
+    else if (st.lever === "raise") { aCol = col; bCol = LO; aFlow = s.moving ? 1 : 0; bFlow = s.moving ? -1 : 0; }
+    else { aCol = LO; bCol = col; aFlow = s.moving ? -1 : 0; bFlow = s.moving ? 1 : 0; }
+    // reservoir
+    g += '<rect x="60" y="410" width="240" height="84" fill="#ffffff"' + S + '/>';
+    g += '<rect x="61" y="432" width="238" height="61" fill="' + LO + '" opacity="0.55"/>';
+    g += T(180, 486, "Reservoir (tank)", "middle");
+    // lines
+    g += pipe([[140, 472], [140, 358]], LO, 1);
+    g += pipe([[140, 302], [140, 280], [250, 280]], col, 1);
+    g += pipe([[250, 280], [400, 280]], col, s.relief ? 0 : 1);
+    g += pipe([[250, 280], [250, 312]], col, s.relief ? 1 : 0);
+    g += pipe([[250, 358], [250, 446]], LO, s.relief ? 1 : 0);
+    g += pipe([[460, 320], [460, 452], [300, 452]], LO, (s.mode === "hold" || s.moving) ? 1 : 0);
+    // press frame (behind the lines)
+    g += '<rect x="606" y="70" width="14" height="420" fill="#8c959f"' + S + '/><rect x="790" y="70" width="14" height="420" fill="#8c959f"' + S + '/>';
+    g += '<rect x="600" y="70" width="210" height="26" fill="#6e7781"' + S + '/><rect x="600" y="400" width="210" height="20" fill="#6e7781"' + S + '/>';
+    g += '<rect x="592" y="490" width="42" height="10" fill="#57606a"/><rect x="776" y="490" width="42" height="10" fill="#57606a"/>';
+    g += pipe([[520, 260], [572, 260], [572, 110], [672, 110]], aCol, aFlow);
+    g += pipe([[520, 300], [590, 300], [590, 212], [672, 212]], bCol, bFlow);
+    g += T(325, 268, "Pressure line", "middle") + T(380, 474, "Return line", "middle");
+    // pump
+    g += '<circle cx="140" cy="330" r="28" fill="#ffffff"' + S + '/><path d="M140,302 l-10,16 h20 z" fill="#24292f"/>';
+    g += T(104, 322, "Pump,", "end") + T(104, 338, "driven by", "end") + T(104, 354, "electric motor", "end");
+    // gauge
+    g += '<line x1="200" y1="280" x2="200" y2="256" stroke="#24292f" stroke-width="5"/><circle cx="200" cy="236" r="20" fill="#ffffff"' + S + '/>';
+    var ang = Math.PI * (1.25 - 1.5 * Math.min(1, s.pPump / U.pMax));
+    g += '<line x1="200" y1="236" x2="' + (200 + 15 * Math.cos(ang)).toFixed(1) + '" y2="' + (236 - 15 * Math.sin(ang)).toFixed(1) + '" stroke="#b42318" stroke-width="2.5"/>';
+    g += T(200, 206, "Gauge: " + U.fp(s.pPump), "middle", ' font-weight="700"');
+    // relief valve: cone poppet held on its seat by a spring
+    var by = s.relief ? 330 : 322;
+    g += '<rect x="228" y="310" width="44" height="50" fill="#d8dee4"' + S + '/>';
+    g += '<path d="M238,310 L246,320 M262,310 L254,320" stroke="#24292f" stroke-width="2"/>';
+    g += '<path d="M250,' + (by - 9) + ' l-8,15 h16 z" fill="#aeb6be"' + S + '/>';
+    g += '<path d="M250,' + (by + 6) + ' l-6,4 l12,5 l-12,5 l12,5 l-6,4" stroke="#24292f" stroke-width="1.5" fill="none" transform="translate(0,0) scale(1,' + ((356 - by - 6) / 23).toFixed(2) + ')" transform-origin="250 ' + (by + 6) + '"/>';
+    g += T(282, 330, "Relief valve:") + T(282, 349, s.relief ? "OPEN" : "closed", "start", s.relief ? ' font-weight="700" fill="#b42318"' : "");
+    // filter
+    g += '<rect x="444" y="366" width="32" height="38" fill="#ffffff"' + S + '/><path d="M448,372 l24,6 l-24,6 l24,6 l-24,6" stroke="#57606a" fill="none"/>' + T(484, 390, "Filter");
+    // directional control valve with lever
+    g += '<rect x="400" y="240" width="120" height="80" fill="#d8dee4"' + S + '/>';
+    g += T(393, 267, "P", "end") + T(472, 338, "T") + T(528, 250, "A") + T(528, 291, "B");
+    var txt = st.lever === "raise" ? ["P to A", "B to T"] : st.lever === "lower" ? ["P to B", "A to T"] : ["P to T", "A, B blocked"];
+    g += T(458, 270, txt[0], "middle", ' font-weight="700"') + T(458, 288, txt[1], "middle", ' font-weight="700"');
+    var lx = st.lever === "raise" ? -30 : st.lever === "lower" ? 30 : 0;
+    g += '<line x1="460" y1="240" x2="' + (460 + lx) + '" y2="192" stroke="#24292f" stroke-width="6" stroke-linecap="round"/><circle cx="' + (460 + lx) + '" cy="188" r="8" fill="#b42318"' + S + '/>';
+    g += T(556, 150, "Directional control", "end") + T(556, 150 + 1.15 * FS, "valve (DCV)", "end");
+    g += T(398, 212, "Press", "middle", ' fill="#57606a"') + T(528, 212, "Retract", "middle", ' fill="#57606a"');
+    // cylinder under the top beam: the cap end is at the top and the rod points down
+    var pY = 108 + 90 * pos, rE = pY + 14 + 130, bT = 300 + 40.5 * pr;
+    g += '<rect x="684" y="96" width="56" height="' + (pY - 96).toFixed(1) + '" fill="' + aCol + '"/>';
+    g += '<rect x="684" y="' + (pY + 14).toFixed(1) + '" width="56" height="' + (224 - pY - 14).toFixed(1) + '" fill="' + bCol + '"/>';
+    g += '<rect x="672" y="96" width="12" height="128" fill="url(#mh)"' + S + '/><rect x="740" y="96" width="12" height="128" fill="url(#mh)"' + S + '/>';
+    g += '<rect x="672" y="224" width="29" height="12" fill="#8c959f"' + S + '/><rect x="723" y="224" width="29" height="12" fill="#8c959f"' + S + '/>';
+    g += '<rect x="701" y="' + (pY + 14).toFixed(1) + '" width="22" height="130" fill="url(#rg)"' + S + '/>';
+    g += '<rect x="684" y="' + pY.toFixed(1) + '" width="56" height="14" fill="#57606a"' + S + '/>';
+    // part: a housing on the bed and a bushing that the ram presses into it
+    g += '<rect x="662" y="340" width="34" height="60" fill="#b7c0c8"' + S + '/><rect x="728" y="340" width="34" height="60" fill="#b7c0c8"' + S + '/><rect x="696" y="392" width="32" height="8" fill="#b7c0c8"' + S + '/>';
+    g += '<rect x="697" y="' + bT.toFixed(1) + '" width="30" height="40" fill="#d9a441" stroke="#7a5c12"/>';
+    g += T(814, 300, "Bushing") + '<line x1="812" y1="296" x2="729" y2="' + (bT + 14).toFixed(1) + '" stroke="#57606a"/>';
+    g += T(814, 376, "Housing") + '<line x1="812" y1="372" x2="764" y2="372" stroke="#57606a"/>' + T(705, 440, "Bed", "middle") + T(705, 62, "Press frame", "middle");
+    g += T(814, 150, "Cylinder") + T(814, 150 + 1.15 * FS, "(ram)") + '<line x1="812" y1="146" x2="754" y2="146" stroke="#57606a"/>';
+    g += T(705, 462, "Force on the part:", "middle") + T(705, 462 + 1.15 * FS, U.ff(s.touch && st.lever === "raise" ? s.pPump * Acap : 0), "middle", ' font-weight="700"');
+    $("sys").innerHTML = g;
+  }
+
+
+  // ---------- circuit diagram with ISO 1219-1 style symbols ----------
+  var SYM = window.HPAM_SYM, K = SYM.K;
+  function wire(pts, color, flow) {
+    var dd = "M" + pts.map(function (p) { return p[0] + "," + p[1]; }).join(" L");
+    var o = '<path d="' + dd + '" stroke="' + color + '" stroke-width="5" fill="none" stroke-linejoin="round"/>';
+    if (flow) o += '<path d="' + dd + '" stroke="#ffffff" stroke-width="1.8" fill="none" stroke-dasharray="7 7" stroke-dashoffset="' + (-flow * phase).toFixed(1) + '"/>';
+    return o;
+  }
+  function drawIso(s) {
+    FS = fit("iso", 690, 450, 13, 17);
+    var col = s.pPump > U.hi ? HI : LO, g = "", aCol, bCol, aFlow = 0, bFlow = 0;
+    if (s.mode === "hold") { aCol = s.touch && st.F > 0 && pr > 0 && pr < 1 ? TR : LO; bCol = LO; }
+    else if (st.lever === "raise") { aCol = col; bCol = LO; aFlow = s.moving ? 1 : 0; bFlow = s.moving ? -1 : 0; }
+    else { aCol = LO; bCol = col; aFlow = s.moving ? -1 : 0; bFlow = s.moving ? 1 : 0; }
+    g += wire([[200, 480], [200, 442]], LO, 1);
+    g += wire([[200, 398], [200, 380], [360, 380]], col, 1);
+    g += wire([[360, 380], [515, 380], [515, 340]], col, s.relief ? 0 : 1);
+    g += wire([[360, 380], [360, 410]], col, s.relief ? 1 : 0);
+    g += wire([[360, 450], [360, 480]], LO, s.relief ? 1 : 0);
+    var rf = (s.mode === "hold" || s.moving) ? 1 : 0;
+    g += wire([[545, 340], [545, 410]], LO, rf) + wire([[545, 440], [545, 480]], LO, rf);
+    g += wire([[515, 280], [515, 200], [485, 200], [485, 140]], aCol, aFlow);
+    g += wire([[545, 280], [545, 200], [595, 200], [595, 140]], bCol, bFlow);
+    g += '<line x1="260" y1="380" x2="260" y2="354" stroke="#24292f" stroke-width="2"/><circle cx="260" cy="380" r="4" fill="#24292f"/><circle cx="360" cy="380" r="4" fill="#24292f"/>';
+    g += SYM.tank(200) + SYM.tank(360) + SYM.tank(545) + SYM.motor() + SYM.pump() + SYM.gauge() + SYM.relief(s.relief) + SYM.filter();
+    g += SYM.dcv(st.lever === "raise" ? 60 : st.lever === "lower" ? -60 : 0);
+    g += SYM.cyl(pos, aCol, bCol, false);
+    var bx = 490 + 80 * (C0 + CS * pr) + 150;
+    g += '<rect x="' + bx.toFixed(1) + '" y="97" width="40" height="36" fill="#d9a441" stroke="#7a5c12"/>' + T((bx + 20).toFixed(1), 120, "Part", "middle") + '<path d="M778,84 V146" stroke="#24292f" stroke-width="3"/><path d="M778,90 l8,-6 M778,104 l8,-6 M778,118 l8,-6 M778,132 l8,-6 M778,146 l8,-6" stroke="#24292f" stroke-width="1.2"/>';
+    g += T(505, 272, "A", "end") + T(556, 272, "B") + T(505, 358, "P", "end") + T(556, 358, "T");
+    g += T(134, 458, "Electric", "middle") + T(134, 458 + 1.1 * FS, "motor", "middle") + T(232, 438, "Pump") + T(260, 302, "Gauge", "middle") + T(260, 319, U.fp(s.pPump), "middle", ' font-weight="700"');
+    g += T(416, 428, "Relief valve") + T(420, 445, s.relief ? "OPEN" : "closed", "start", s.relief ? ' font-weight="700" fill="#b42318"' : "");
+    g += T(568, 430, "Filter") + T(786, 372, "Directional control", "end") + T(786, 388, "valve (DCV)", "end") + T(540, 80, "Cylinder", "middle");
+    g += T(280, 498, "The three reservoir symbols are the same reservoir.", "start", ' fill="#57606a" font-size="12"');
+    $("isog").innerHTML = g;
+  }
+  window.__legend = function () {
+    function cell(i, name, body, dx, dy, k) {
+      var cx = 20 + (i % 4) * 215, cy = 20 + Math.floor(i / 4) * 150;
+      return '<rect x="' + cx + '" y="' + cy + '" width="205" height="140" fill="#ffffff" stroke="#d0d7de"/>' +
+        '<g transform="translate(' + (cx + dx) + ',' + (cy + dy) + ') scale(' + (k || 1) + ')">' + body + '</g>' +
+        '<text x="' + (cx + 102) + '" y="' + (cy + 128) + '" text-anchor="middle" font-size="13">' + name + '</text>';
+    }
+    var o = "";
+    o += cell(0, "Reservoir (tank)", '<line x1="200" y1="440" x2="200" y2="480" stroke="#24292f" stroke-width="2"/>' + SYM.tank(200), -98, -400);
+    o += cell(1, "Pump (fixed flow), with electric motor", SYM.motor() + SYM.pump() + '<path d="M200,398 V385 M200,442 V455"' + K + '/>', -62, -360);
+    o += cell(2, "Relief valve (adjustable)", '<path d="M360,396 V410 M360,450 V462"' + K + '/>' + SYM.relief(false), -262, -372);
+    o += cell(3, "Pressure gauge", '<line x1="260" y1="354" x2="260" y2="372" stroke="#24292f" stroke-width="2"/>' + SYM.gauge(), -158, -296);
+    o += cell(4, "DCV: 4 ports, 3 positions, lever", SYM.dcv(0) + '<path d="M515,280 V268 M545,280 V268 M515,340 V352 M545,340 V352"' + K + '/>', -276, -163, 0.72);
+    o += cell(5, "Cylinder (double-acting)", SYM.cyl(0.3, null, null, false) + '<path d="M485,140 V152 M595,140 V152"' + K + '/>', -352, -34, 0.8);
+    o += cell(6, "Filter", '<path d="M545,395 V410 M545,440 V455"' + K + '/>' + SYM.filter(), -443, -372);
+    o += cell(7, "Lines and joints", '<path d="M0,0 H100"' + K + '/><text x="110" y="4" font-size="12">working line</text><path d="M0,22 H100" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/><text x="110" y="26" font-size="12">pilot line</text><path d="M10,56 H70 M40,42 V70"' + K + '/><circle cx="40" cy="56" r="4" fill="#24292f"/><text x="40" y="86" font-size="12" text-anchor="middle">joined</text><path d="M110,56 H170 M140,42 V70"' + K + '/><text x="140" y="86" font-size="12" text-anchor="middle">not joined</text>', 12, 16);
+    return o;
+  };
+
+  function describe(s) {
+    var where, cyl, msg, bad = false;
+    if (s.mode === "hold") { where = "Through the DCV and back to the reservoir, at low pressure"; cyl = "Stopped. Both cylinder ports are blocked"; msg = "Hold. The DCV blocks ports A and B, so the ram stays where it is. The pump flow has a free path to the reservoir, so the gauge indicates approximately zero."; }
+    else if (s.mode === "approach") { where = "To the cap end of the cylinder"; cyl = "Extends at " + U.fv(s.v) + ". It does not touch the part yet"; msg = "Press, before contact. The pump delivers flow and the ram moves, but nothing resists the ram, so the pressure is approximately zero. A pump produces flow. Pressure appears only when something resists that flow."; }
+    else if (s.mode === "press") { where = "To the cap end of the cylinder"; cyl = "Presses the bushing in at " + U.fv(s.v); msg = "Press, in contact. The bushing resists, and the pressure increases only to the value that the part requires: " + U.fpl(s.pPump) + ". This is less than the relief valve setting, so the relief valve stays closed."; }
+    else if (s.mode === "stall") { where = "Through the relief valve, back to the reservoir"; cyl = "Stalled. The part requires more force than the press can give"; bad = true; msg = "The part requires " + U.fpl(s.pLoad) + ", but the relief valve opens at " + U.fpl(st.P) + ". The force of the press is limited to the relief valve setting multiplied by the piston area. All of the pump power is converted into heat in the oil."; }
+    else if (s.mode === "seated") { where = "Through the relief valve, back to the reservoir"; cyl = "Stopped. The bushing is seated"; bad = true; msg = "The bushing is seated and cannot move farther. The oil has no other path, so the pressure increases to the relief valve setting and the relief valve opens. Move the lever to Hold or Retract."; }
+    else if (s.mode === "top") { where = "Through the relief valve, back to the reservoir"; cyl = "Fully retracted, at the end of its stroke"; bad = true; msg = "The piston is at the end of its stroke, so the oil has no other path. The pressure increases to the relief valve setting and the relief valve opens. Move the lever to Hold."; }
+    else { where = "To the rod end of the cylinder"; cyl = "Retracts at " + U.fv(s.v); msg = "Retract. Nothing resists the ram, so the pressure is approximately zero. The ram retracts faster than it extends, because the rod takes part of the piston area on this side."; }
+    var rows = [["Pressure at the pump", U.fpl(s.pPump)], ["Where the pump flow goes", where], ["Force on the part", U.ff(s.touch && st.lever === "raise" ? s.pPump * Acap : 0)], ["Cylinder", cyl], ["Relief valve", s.relief ? "OPEN" : "Closed (set at " + U.fpl(st.P) + ")"]];
+    $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+    var el = $("status"); el.className = "status" + (bad ? " stall" : ""); el.textContent = msg;
+  }
+
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.1, (ts - last) / 1000); last = ts;
+    var s = state();
+    if (s.moving) {
+      var dp = s.moving * dt * s.v / L;
+      if (s.mode === "approach") { pos = Math.min(pos + dp, C0 + CS * pr); }
+      else if (s.mode === "press") { var np = Math.min(1, pr + dp / CS); pos += (np - pr) * CS; pr = np; }
+      else { pos = Math.max(0, pos + dp); }
+      s = state();
+    }
+    if (!still) phase += dt * 28;
+    draw(s);
+    drawIso(s);
+    var key = s.mode + "|" + (pr >= 1) + "|" + st.F + "|" + st.P + "|" + unitKey;
+    if (key !== lastKey) { lastKey = key; describe(s); report(); }
+    requestAnimationFrame(tick);
+  }
+
+  function setLever(v) {
+    st.lever = v;
+    document.querySelectorAll("[data-lever]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lever") === v)); });
+  }
+  document.querySelectorAll("[data-lever]").forEach(function (b) { b.addEventListener("click", function () { setLever(b.getAttribute("data-lever")); }); });
+  function bind(k) {
+    function set(x) { var n = $(k + "n"); x = Math.min(+n.max, Math.max(+n.min, isNaN(x) ? st[k] : x)); st[k] = x; $(k + "r").value = x; n.value = x; }
+    $(k + "r").addEventListener("input", function () { set(parseFloat(this.value)); });
+    $(k + "n").addEventListener("change", function () { set(parseFloat(this.value)); });
+    return set;
+  }
+  var setF = bind("F"), setP = bind("P");
+  function setUnits(k, keep) {
+    unitKey = SYS[k] ? k : "us"; U = SYS[unitKey];
+    L = U.L; Acap = Math.PI * U.D * U.D / 4; Aring = Acap - Math.PI * U.d * U.d / 4; q = U.qv;
+    ["F", "P"].forEach(function (n) {
+      var c = U[n]; DEF[n] = c[3]; st[n] = c[3];
+      ["r", "n"].forEach(function (e) { var el = $(n + e); el.min = c[0]; el.max = c[1]; el.step = c[2]; });
+      $(n + "u").textContent = c[4];
+    });
+    $("sysTxt").textContent = U.txt;
+    document.querySelectorAll("[data-units]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-units") === unitKey)); });
+    if (!keep) { try { localStorage.setItem("hpam-units", unitKey); } catch (e) {} }
+  }
+  function switchUnits(k, keep) { setUnits(k, keep); reset(); }
+  document.querySelectorAll("[data-units]").forEach(function (b) { b.addEventListener("click", function () { switchUnits(b.getAttribute("data-units")); }); });
+  window.addEventListener("storage", function (e) { if (e.key === "hpam-units" && e.newValue && e.newValue !== unitKey) switchUnits(e.newValue, true); });
+  function reset() { setF(DEF.F); setP(DEF.P); setLever(DEF.lever); pos = 0.1; pr = 0; document.querySelectorAll("input[name=pred]").forEach(function (r) { r.checked = false; }); $("predFb").textContent = ""; }
+  $("reset").addEventListener("click", reset);
+  $("newPart").addEventListener("click", function () { if (pos > C0) pos = C0; pr = 0; });
+  $("checkPred").addEventListener("click", function () {
+    var sel = document.querySelector("input[name=pred]:checked"), fb = $("predFb");
+    if (!sel) { fb.textContent = "Choose one answer first."; return; }
+    var base = " Before contact, nothing resists the ram. A pump produces flow, and pressure appears only when something resists that flow. The pressure increases when the ram touches the part, and only to the value that the part requires.";
+    fb.textContent = (sel.value === "zero" ? "Correct." : sel.value === "relief" ? "Not quite. The relief valve opens only when the pressure reaches its setting." : "Not quite. The part does not resist the ram until the ram touches it.") + base;
+  });
+  var lastH = 0;
+  function report() {
+    var h = Math.ceil(document.body.getBoundingClientRect().height);
+    if (window.parent !== window && Math.abs(h - lastH) > 2) { lastH = h; window.parent.postMessage({ type: "explorer-height", h: h }, "*"); }
+  }
+  window.addEventListener("load", report); window.addEventListener("resize", report);
+  document.addEventListener("click", function () { setTimeout(report, 50); });
+  window.__sys = { set: function (v) { if (v.F !== undefined) setF(v.F); if (v.P !== undefined) setP(v.P); if (v.lever) setLever(v.lever); if (v.pos !== undefined) pos = v.pos; if (v.pr !== undefined) pr = v.pr; }, get: function () { var s = state(); s.pos = pos; s.pr = pr; return s; }, units: function (k) { switchUnits(k); } };
+  var saved = null; try { saved = localStorage.getItem("hpam-units"); } catch (e) {}
+  setUnits(saved || "us", true);
+  reset();
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>
