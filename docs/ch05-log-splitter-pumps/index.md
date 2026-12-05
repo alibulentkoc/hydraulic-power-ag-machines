@@ -7,5 +7,5 @@ This chapter has 5 lessons:
 1. [5.1 The Log Splitter: What the Pump Must Do](01-the-log-splitter.md)
 2. [5.2 How a Pump Makes Flow](02-how-a-pump-makes-flow.md)
 3. [5.3 Gear, Vane and Piston Pumps](03-gear-vane-and-piston-pumps.md)
-4. [5.4 Flow, Pressure and Power](04-flow-pressure-and-power.md)
-5. [5.5 Pump Flow, Power and Efficiency](05-pump-flow-power-and-efficiency.md)
+4. [5.4 Flow Rate, Oil Velocity and Power](04-flow-pressure-and-power.md)
+5. [5.5 Pump Efficiency: Leakage, Torque and a Pump Test](05-pump-flow-power-and-efficiency.md)

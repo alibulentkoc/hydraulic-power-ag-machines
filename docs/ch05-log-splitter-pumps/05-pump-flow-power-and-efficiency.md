@@ -1,90 +1,84 @@
-# Lesson 5.5 Pump Flow, Power and Efficiency
+# Lesson 5.5 Pump Efficiency: Leakage, Torque and a Pump Test
 
 <p class="lesson-path">Chapter 5. The Log Splitter: Pumps | Lesson 5.5 of 5</p>
 
-**A practical question.** A loader works well in the morning. After an hour of work the oil is hot, and the loader raises a full bucket slowly. It still raises an empty bucket quickly. The engine speed is the same. What is wrong?
+After six seasons, the owner of the log splitter notices a change. The wedge still approaches the log and returns at its normal speed. In a hard log, and most of all after an hour of work when the oil is hot, the wedge now moves much more slowly than it did when the machine was new. The engine speed is the same, and the machine still splits every log that it split before.
 
-## What you will be able to do
+The question for this lesson: what has changed inside the pump, and how can a technician prove it with a measurement?
 
 After this lesson, you will be able to:
 
-- Explain why the actual flow of a pump is lower than its theoretical flow.
-- Name three things that increase the leakage inside a pump.
-- Calculate the volumetric efficiency of a pump from a flow measurement.
-- Calculate the torque and the power that a pump takes from the engine.
-- Explain mechanical efficiency and overall efficiency.
-- Read a chart of pump flow against pressure and use it to judge the condition of a pump.
+- Explain why the actual flow rate of a pump is less than its theoretical flow rate.
+- Calculate the volumetric efficiency of a pump from a measured flow rate.
+- Calculate the torque that the shaft of a pump requires.
+- Calculate the shaft power, the hydraulic power and the overall efficiency of a pump.
+- Read a chart of flow rate against pressure, and recognize a worn pump on it.
+- Describe a pump test with a flow tester.
 
-## Before you start
+The lesson builds on earlier lessons: the theoretical flow rate is \( Q = V_d \times N \) (Lesson 5.2); pumps have small internal clearances (Lesson 5.3); the hydraulic power is \( P = p \times Q \) (Lessons 5.1 and 5.4); and oil of low viscosity leaks through clearances more readily (Lesson 2.2).
 
-This lesson uses these ideas:
+## Load a pump and measure it
 
-- Theoretical flow: \( Q = V_d \times N \) (Lesson 5.2).
-- Hydraulic power: \( P = p \times Q \), and efficiency as power out divided by power in (Lesson 5.4).
-- Thin oil leaks more easily through small clearances (Lessons 2.1 and 2.2).
+The animation shows a fixed displacement pump that works against a pressure that you set. The chart shows its flow rate, and the bars show where the shaft power goes. The table states the same values.
 
-One new term is needed. **Torque** is a turning effort. It is a force multiplied by its distance from the center of the shaft. A force of 10 lb at the end of a wrench that is 1 ft long gives a torque of 10 lb-ft. In SI units, a force of 10 N at 1 m gives 10 N-m.
+<iframe class="interactive" src="interactive/pump-performance.html" title="Pump flow rate, power and efficiency: sliders for the shaft speed and the pressure, buttons for the condition of the pump, a checkbox for hot oil, a chart of flow rate against pressure with a point for the present pressure, four power bars, and a table that states the flow rate, the torque, the power and the efficiencies"></iframe>
 
-## Theoretical flow and actual flow
+[Open the animation in a new tab](interactive/pump-performance.html){target="_blank" rel="noopener"}
 
-The moving parts of a pump need small clearances, or they would not turn. At the outlet the oil is at high pressure, and at the inlet it is at low pressure. So a little oil always leaks back through the clearances, from the outlet side to the inlet side. This oil never reaches the system.
+1. Answer the prediction question at the top.
+2. With a **New** pump, increase the pressure from zero to its largest value. Read the actual flow rate at both ends.
+3. Select **Worn** and repeat. Then select **Badly worn**. This is the pump of the old log splitter.
+4. With the worn pump at a high pressure, select **Hot, thin oil**. Read the flow rate and the heat from leakage.
+5. Return to a new pump with oil at its normal temperature. Double the pressure and read the shaft torque. Then change the shaft speed and read the torque again.
+6. With a worn pump at high pressure, reduce the shaft speed to its smallest value. Compare the volumetric efficiency with its value at high speed.
+
+## Theoretical and actual flow rate
+
+The moving parts of a pump require small clearances, or they could not move. The oil at the outlet is at high pressure, and the oil at the inlet is at low pressure, so a small quantity of oil always returns through the clearances from the outlet side to the inlet side. This internal leakage never reaches the system.
 
 \[
 Q_\text{actual} = Q_\text{theoretical} - Q_\text{leakage}
 \]
 
-Three things increase the leakage:
-
-- **Pressure.** A higher pressure pushes more oil through the same clearances.
-- **Wear.** Wear makes the clearances larger.
-- **Thin oil.** Hot oil, or oil of too low a viscosity grade, passes through the clearances more easily.
-
-The shaft speed changes the leakage very little. At a low speed the theoretical flow is small, so the same leakage is a larger share of it.
+Three conditions increase the internal leakage. A higher pressure forces more oil through the same clearances. Wear enlarges the clearances. And oil of low viscosity, which is hot oil or oil of an unsuitable grade, passes through the clearances more readily. The shaft speed has little effect on the leakage. At a low shaft speed the theoretical flow rate is small, so the same leakage is a larger part of it.
 
 ## Volumetric efficiency
 
-The **volumetric efficiency** states how much of the theoretical flow reaches the outlet:
+The **volumetric efficiency** is the actual flow rate of a pump divided by its theoretical flow rate:
 
 \[
 \eta_v = \frac{Q_\text{actual}}{Q_\text{theoretical}}
 \]
 
-The symbol \( \eta \) is the Greek letter eta. A new pump in good condition has a volumetric efficiency of about 90% or more at its working pressure. The value falls as the pump wears.
+A new pump in good condition has a volumetric efficiency of approximately 90% or more at its operating pressure. The value decreases as the pump wears. The volumetric efficiency is the best single indication of the condition of a pump, and it is simple to measure: the measurement requires the flow rate, the shaft speed and the displacement.
 
-Volumetric efficiency is the best single measure of the condition of a pump. It is also easy to measure: you need the flow, the shaft speed and the displacement.
+## The torque at the pump shaft
 
-## Torque to turn the pump
-
-The engine must turn the pump shaft against the pressure. Think about one turn of the shaft:
-
-- The pump moves one displacement of oil, \( V_d \), against the pressure \( p \). The work on the oil is \( p \times V_d \).
-- The shaft turns through one full circle, which is an angle of \( 2\pi \) radians. The work that a torque \( T \) does in one turn is \( T \times 2\pi \).
-
-With no friction these are equal, so the **theoretical torque** is
+The engine must rotate the pump shaft against the pressure. Consider one revolution of the shaft. The pump delivers one displacement of oil, \( V_d \), against the pressure \( p \), so the work on the oil is \( p \times V_d \). The shaft rotates through an angle of \( 2\pi \) radians, so the work of a torque \( T \) is \( T \times 2\pi \). Without friction the two are equal, and the **theoretical torque** is
 
 \[
 T_\text{theoretical} = \frac{p \times V_d}{2\pi}
 \]
 
-More pressure needs more torque. A larger pump needs more torque at the same pressure. The speed is not in this equation.
+A higher pressure requires a larger torque, and a pump with a larger displacement requires a larger torque at the same pressure. The shaft speed does not appear in this equation.
 
-A real pump also has friction in its bearings, its seals and its sliding parts. The engine must supply the theoretical torque and the friction torque. The **mechanical efficiency** compares the two:
+A real pump also has friction in its bearings, its seals and its sliding parts. The engine must supply the theoretical torque and the friction torque. The **mechanical efficiency** is the theoretical torque divided by the actual torque:
 
 \[
 \eta_m = \frac{T_\text{theoretical}}{T_\text{actual}}
 \]
 
-## Power in, power out and overall efficiency
+## Shaft power, hydraulic power and overall efficiency
 
-The power that the engine gives to the pump shaft is the torque multiplied by the angular speed:
+The mechanical power at the pump shaft is the torque multiplied by the angular speed of the shaft:
 
 \[
 P_\text{shaft} = T \times \omega
 \]
 
-The angular speed \( \omega \) (omega) is in radians per second. One turn is \( 2\pi \) radians and one minute is 60 seconds, so \( \omega = N \times 2\pi / 60 \) with \( N \) in rpm.
+The angular speed \( \omega \) is in radians per second. One revolution is \( 2\pi \) radians, and one minute is 60 seconds, so \( \omega = N \times 2\pi / 60 \) with the shaft speed \( N \) in rpm.
 
-The power that the pump gives to the oil is the hydraulic power, \( p \times Q_\text{actual} \). The **overall efficiency** is the power out divided by the power in:
+The power that the pump gives to the oil is the hydraulic power, \( p \times Q_\text{actual} \). The **overall efficiency** is the hydraulic power at the outlet divided by the mechanical power at the shaft, and it is the product of the two other efficiencies:
 
 \[
 \eta_o = \frac{P_\text{hydraulic}}{P_\text{shaft}} = \eta_v \times \eta_m
@@ -92,374 +86,295 @@ The power that the pump gives to the oil is the hydraulic power, \( p \times Q_\
 
 <figure markdown>
 ![A diagram of the power in a pump. Shaft power from the engine enters at the left. Most of it leaves at the right as hydraulic power. Two smaller arrows leave downward: heat from friction, which is the mechanical loss, and heat from leakage, which is the volumetric loss.](assets/pump-losses.svg)
-<figcaption>Figure 5.5-1. Where the power goes in a pump. Both losses become heat in the oil.</figcaption>
+<figcaption>Figure 5.5-1. The power in a pump. Both losses are converted into heat in the oil.</figcaption>
 </figure>
 
 <p class="table-caption">Table 5.5-1. The three efficiencies of a pump.</p>
 
 | Efficiency | Compares | Loss that it describes |
 | --- | --- | --- |
-| Volumetric, \( \eta_v \) | Actual flow with theoretical flow | Oil that leaks back inside the pump |
-| Mechanical, \( \eta_m \) | Theoretical torque with actual torque | Friction |
-| Overall, \( \eta_o = \eta_v \times \eta_m \) | Hydraulic power out with shaft power in | Both |
+| Volumetric, \( \eta_v \) | The actual flow rate with the theoretical flow rate | Oil that returns through the clearances inside the pump |
+| Mechanical, \( \eta_m \) | The theoretical torque with the actual torque | Friction |
+| Overall, \( \eta_o = \eta_v \times \eta_m \) | The hydraulic power at the outlet with the mechanical power at the shaft | Both |
 
-Lesson 5.4 used one "pump efficiency" of 85%. That was the overall efficiency.
+Lesson 5.4 used one "efficiency of the pump" of 85%. That value was the overall efficiency.
 
-## The flow and pressure chart
+## The chart of flow rate against pressure
 
-A manufacturer tests a pump at a constant speed and plots its flow against the pressure. For a positive displacement pump the line is almost level, and it falls a little to the right. The fall is the leakage.
+A manufacturer tests a pump at a constant shaft speed and plots its flow rate against the pressure. For a positive displacement pump the line is almost horizontal, and it descends slightly toward higher pressure. The descent is the internal leakage.
 
-The same chart shows the condition of a pump in service:
+The same chart shows the condition of a pump in service. A pump in good condition loses little flow rate between low pressure and its operating pressure. A worn pump delivers almost its full flow rate at low pressure, but its line descends steeply as the pressure increases. For this reason a worn pump can appear to be in good condition without load.
 
-- A pump in good condition loses little flow between low pressure and its working pressure.
-- A worn pump gives almost its full flow at low pressure, but its line falls steeply as the pressure rises.
+To test a pump, a technician connects a **flow tester**: a flow meter, a pressure gauge and a valve that loads the pump. The technician reads the flow rate at low pressure and at the operating pressure, at the same shaft speed and with the oil at its operating temperature. Chapter 7 covers these instruments.
 
-This is why a worn pump can seem healthy with no load. To test a pump, a technician connects a **flow tester**: a flow meter, a pressure gauge and a valve that loads the pump. The technician reads the flow at low pressure and at the working pressure, at the same speed and with the oil at its working temperature.
+!!! warning "Safety: a pump test is a task for trained persons"
+    A flow test loads the pump to its full operating pressure. The tester must be connected in such a way that a relief valve still protects the pump, and the load valve must be open before the engine starts. Follow the procedure of the machine manufacturer. The injection hazard of Lesson 1.2 applies at every connection.
 
-!!! warning "Pump tests are for trained people"
-    A flow test loads the pump to its full working pressure. The tester must be connected so that a relief valve still protects the pump, and the load valve must be opened before the engine starts. Follow the procedure of the machine manufacturer. The injection hazard of Lesson 1.2 applies to every connection.
+The [hydraulic dynamometer activity](https://alibulentkoc.github.io/hydraulic-dynamometer/){target="_blank" rel="noopener"} is a separate simulation that follows the power through a pump, a hose, a hydraulic motor and a brake. The torque of the pump and the torque of the motor are both measured, so the losses of each component can be determined at many operating points.
 
-## See it work
+## Worked example: a test of the log splitter pump
 
-A fixed displacement pump works against a pressure that you set. The chart shows its flow, and the bars show where the shaft power goes. Predict first, then try each step.
-
-<iframe class="interactive" src="interactive/pump-performance.html" title="Pump flow, power and efficiency: sliders for the shaft speed and the pressure, buttons for the pump condition, a checkbox for hot oil, a chart of flow against pressure with a point for the present pressure, four power bars, and a table that states the flow, the torque, the power and the efficiencies"></iframe>
-
-[Open the animation in a new tab](interactive/pump-performance.html){target="_blank" rel="noopener"}
-
-**Try this:**
-
-1. Answer the prediction question at the top.
-2. With a **New** pump, move the pressure from zero to its largest value. Read the actual flow at both ends.
-3. Choose **Worn** and repeat. Then choose **Badly worn**.
-4. With the worn pump at a high pressure, select **Hot, thin oil**. Read the flow and the heat from leakage.
-5. Return to a new pump with oil at its normal temperature. Double the pressure and read the shaft torque. Then change the speed and read the torque again.
-6. Lower the shaft speed to its smallest value with a worn pump at high pressure. Compare the volumetric efficiency with the value at high speed.
-
-The table beside the drawing states the same results as text.
-
-!!! example "Full simulation"
-    The [hydraulic dynamometer activity](https://alibulentkoc.github.io/hydraulic-dynamometer/){target="_blank" rel="noopener"} follows the power through a pump, a hose, a hydraulic motor and a brake. The torque of the pump and of the motor are both measured, so you can find the losses of each part at many operating points.
-
-## Worked example: a pump test
-
-A technician tests the pump of a tractor with a flow tester.
+A technician tests the pump of the old log splitter with a flow tester, with the oil at operating temperature.
 
 === "US customary"
 
-    **Given:** the displacement is 1.5 in³/rev. The shaft speed is 2,000 rpm. At 2,500 psi the flow meter reads 12.0 gpm. The mechanical efficiency is 92%.
+    Given: the displacement is 0.71 in³/rev, and the shaft speed is 3,600 rpm. At 2,000 psi the flow meter indicates 9.4 gpm. The mechanical efficiency is 90%.
 
-    **Find:** (a) the volumetric efficiency, (b) the hydraulic power, (c) the shaft torque, (d) the shaft power and (e) the overall efficiency.
+    Find: (a) the volumetric efficiency, (b) the hydraulic power, (c) the shaft torque, (d) the shaft power and (e) the overall efficiency.
 
-    **Step 1. Theoretical flow.**
-
-    \[
-    Q_\text{theoretical} = 1.5\ \frac{\text{in}^3}{\text{rev}} \times 2{,}000\ \frac{\text{rev}}{\text{min}} \times \frac{1\ \text{gal}}{231\ \text{in}^3} = 13.0\ \text{gpm}
-    \]
-
-    **Step 2. Volumetric efficiency.**
+    Step 1: Theoretical flow rate. It is the displacement of the pump multiplied by the rotational speed of the pump shaft.
 
     \[
-    \eta_v = \frac{12.0\ \text{gpm}}{13.0\ \text{gpm}} = 0.924 = 92.4\%
+    Q_\text{theoretical} = 0.71\ \frac{\text{in}^3}{\text{rev}} \times 3{,}600\ \frac{\text{rev}}{\text{min}} \times \frac{1\ \text{gal}}{231\ \text{in}^3} = 11.1\ \text{gpm}
     \]
 
-    **Step 3. Hydraulic power.** Change the actual flow to in³/s, multiply by the pressure, and change to horsepower.
+    Step 2: Volumetric efficiency.
 
     \[
-    Q = 12.0\ \frac{\text{gal}}{\text{min}} \times \frac{231\ \text{in}^3}{1\ \text{gal}} \times \frac{1\ \text{min}}{60\ \text{s}} = 46.2\ \frac{\text{in}^3}{\text{s}}
+    \eta_v = \frac{9.4\ \text{gpm}}{11.1\ \text{gpm}} = 0.85 = 85\%
     \]
+
+    Step 3: Hydraulic power. The actual flow rate is \( 9.4 \times 231 / 60 = 36.2 \) in³/s.
 
     \[
-    P_\text{hydraulic} = 2{,}500\ \frac{\text{lb}}{\text{in}^2} \times 46.2\ \frac{\text{in}^3}{\text{s}} = 115{,}500\ \frac{\text{in} \cdot \text{lb}}{\text{s}} \times \frac{1\ \text{hp}}{6{,}600\ \text{in} \cdot \text{lb/s}} = 17.5\ \text{hp}
+    P_\text{hydraulic} = 2{,}000\ \frac{\text{lb}}{\text{in}^2} \times 36.2\ \frac{\text{in}^3}{\text{s}} = 72{,}400\ \frac{\text{in} \cdot \text{lb}}{\text{s}} \qquad \frac{72{,}400}{6{,}600} = 11.0\ \text{hp}
     \]
 
-    **Step 4. Theoretical torque.**
+    Step 4: Theoretical torque.
 
     \[
-    T_\text{theoretical} = \frac{p \times V_d}{2\pi} = \frac{2{,}500\ \text{lb/in}^2 \times 1.5\ \text{in}^3}{2\pi} = 597\ \text{in} \cdot \text{lb}
+    T_\text{theoretical} = \frac{p \times V_d}{2\pi} = \frac{2{,}000\ \text{lb/in}^2 \times 0.71\ \text{in}^3}{2\pi} = 226\ \text{in} \cdot \text{lb}
     \]
 
-    **Step 5. Actual torque.**
+    Step 5: Actual torque.
 
     \[
-    T_\text{actual} = \frac{597\ \text{in} \cdot \text{lb}}{0.92} = 649\ \text{in} \cdot \text{lb} = 54.1\ \text{lb} \cdot \text{ft}
+    T_\text{actual} = \frac{226\ \text{in} \cdot \text{lb}}{0.90} = 251\ \text{in} \cdot \text{lb} = 20.9\ \text{lb} \cdot \text{ft}
     \]
 
-    **Step 6. Shaft power.** First the angular speed:
+    Step 6: Shaft power. The angular speed is \( \omega = 3{,}600 \times 2\pi / 60 = 377 \) rad/s.
 
     \[
-    \omega = 2{,}000\ \frac{\text{rev}}{\text{min}} \times \frac{2\pi\ \text{rad}}{1\ \text{rev}} \times \frac{1\ \text{min}}{60\ \text{s}} = 209.4\ \frac{\text{rad}}{\text{s}}
+    P_\text{shaft} = 251\ \text{in} \cdot \text{lb} \times 377\ \frac{\text{rad}}{\text{s}} = 94{,}600\ \frac{\text{in} \cdot \text{lb}}{\text{s}} \qquad \frac{94{,}600}{6{,}600} = 14.3\ \text{hp}
     \]
+
+    Step 7: Overall efficiency.
 
     \[
-    P_\text{shaft} = 649\ \text{in} \cdot \text{lb} \times 209.4\ \frac{\text{rad}}{\text{s}} = 135{,}900\ \frac{\text{in} \cdot \text{lb}}{\text{s}} = 20.6\ \text{hp}
+    \eta_o = \frac{11.0\ \text{hp}}{14.3\ \text{hp}} = 0.77 = 77\% \qquad \text{check: } 0.85 \times 0.90 = 0.77
     \]
 
-    **Step 7. Overall efficiency.**
-
-    \[
-    \eta_o = \frac{17.5\ \text{hp}}{20.6\ \text{hp}} = 0.85 = 85\%
-    \]
-
-    **Check:** \( \eta_v \times \eta_m = 0.924 \times 0.92 = 0.85 \). The two results agree.
-
-    **What the answer means:** the pump takes 20.6 hp from the engine and gives 17.5 hp to the oil. About 3 hp becomes heat. One gallon per minute of the theoretical flow leaks back inside the pump at this pressure.
+    The pump delivers only 85% of its theoretical flow rate at 2,000 psi, so the wedge moves 15% more slowly in a hard log than the calculation of Lesson 5.1 predicts. Of the 14.3 hp at the shaft, 3.3 hp is converted into heat in the oil.
 
 === "SI (metric)"
 
-    **Given:** the displacement is 25 cm³/rev. The shaft speed is 2,000 rpm. At 17.5 MPa (175 bar) the flow meter reads 46 L/min. The mechanical efficiency is 92%.
+    Given: the displacement is 11 cm³/rev, and the shaft speed is 3,600 rpm. At 14 MPa the flow meter indicates 33.7 L/min. The mechanical efficiency is 90%.
 
-    **Find:** (a) the volumetric efficiency, (b) the hydraulic power, (c) the shaft torque, (d) the shaft power and (e) the overall efficiency.
+    Find: (a) the volumetric efficiency, (b) the hydraulic power, (c) the shaft torque, (d) the shaft power and (e) the overall efficiency.
 
-    **Step 1. Theoretical flow.**
-
-    \[
-    Q_\text{theoretical} = 25\ \frac{\text{cm}^3}{\text{rev}} \times 2{,}000\ \frac{\text{rev}}{\text{min}} \times \frac{1\ \text{L}}{1{,}000\ \text{cm}^3} = 50\ \text{L/min}
-    \]
-
-    **Step 2. Volumetric efficiency.**
+    Step 1: Theoretical flow rate. It is the displacement of the pump multiplied by the rotational speed of the pump shaft.
 
     \[
-    \eta_v = \frac{46\ \text{L/min}}{50\ \text{L/min}} = 0.92 = 92\%
+    Q_\text{theoretical} = 11\ \frac{\text{cm}^3}{\text{rev}} \times 3{,}600\ \frac{\text{rev}}{\text{min}} \times \frac{1\ \text{L}}{1{,}000\ \text{cm}^3} = 39.6\ \text{L/min}
     \]
 
-    **Step 3. Hydraulic power.** Change the actual flow to m³/s and multiply by the pressure in pascals.
+    Step 2: Volumetric efficiency.
 
     \[
-    Q = 46\ \frac{\text{L}}{\text{min}} \times \frac{1\ \text{m}^3}{1{,}000\ \text{L}} \times \frac{1\ \text{min}}{60\ \text{s}} = 0.000767\ \frac{\text{m}^3}{\text{s}}
+    \eta_v = \frac{33.7\ \text{L/min}}{39.6\ \text{L/min}} = 0.85 = 85\%
     \]
+
+    Step 3: Hydraulic power. The actual flow rate is \( 33.7 / 60{,}000 = 0.000562 \) m³/s.
 
     \[
-    P_\text{hydraulic} = 17{,}500{,}000\ \frac{\text{N}}{\text{m}^2} \times 0.000767\ \frac{\text{m}^3}{\text{s}} = 13{,}420\ \text{W} = 13.4\ \text{kW}
+    P_\text{hydraulic} = 14{,}000{,}000\ \frac{\text{N}}{\text{m}^2} \times 0.000562\ \frac{\text{m}^3}{\text{s}} = 7{,}860\ \text{W} = 7.86\ \text{kW}
     \]
 
-    **Step 4. Theoretical torque.** The displacement is 25 cm³ = 0.000025 m³.
+    Step 4: Theoretical torque. The displacement is 0.000011 m³/rev.
 
     \[
-    T_\text{theoretical} = \frac{p \times V_d}{2\pi} = \frac{17{,}500{,}000\ \text{N/m}^2 \times 0.000025\ \text{m}^3}{2\pi} = 69.6\ \text{N} \cdot \text{m}
+    T_\text{theoretical} = \frac{p \times V_d}{2\pi} = \frac{14{,}000{,}000\ \text{N/m}^2 \times 0.000011\ \text{m}^3}{2\pi} = 24.5\ \text{N} \cdot \text{m}
     \]
 
-    **Step 5. Actual torque.**
+    Step 5: Actual torque.
 
     \[
-    T_\text{actual} = \frac{69.6\ \text{N} \cdot \text{m}}{0.92} = 75.7\ \text{N} \cdot \text{m}
+    T_\text{actual} = \frac{24.5\ \text{N} \cdot \text{m}}{0.90} = 27.2\ \text{N} \cdot \text{m}
     \]
 
-    **Step 6. Shaft power.** First the angular speed:
+    Step 6: Shaft power. The angular speed is \( \omega = 3{,}600 \times 2\pi / 60 = 377 \) rad/s.
 
     \[
-    \omega = 2{,}000\ \frac{\text{rev}}{\text{min}} \times \frac{2\pi\ \text{rad}}{1\ \text{rev}} \times \frac{1\ \text{min}}{60\ \text{s}} = 209.4\ \frac{\text{rad}}{\text{s}}
+    P_\text{shaft} = 27.2\ \text{N} \cdot \text{m} \times 377\ \frac{\text{rad}}{\text{s}} = 10{,}260\ \text{W} = 10.3\ \text{kW}
     \]
+
+    Step 7: Overall efficiency.
 
     \[
-    P_\text{shaft} = 75.7\ \text{N} \cdot \text{m} \times 209.4\ \frac{\text{rad}}{\text{s}} = 15{,}850\ \text{W} = 15.9\ \text{kW}
+    \eta_o = \frac{7.86\ \text{kW}}{10.3\ \text{kW}} = 0.77 = 77\% \qquad \text{check: } 0.85 \times 0.90 = 0.77
     \]
 
-    **Step 7. Overall efficiency.**
+    The pump delivers only 85% of its theoretical flow rate at 14 MPa, so the wedge moves 15% more slowly in a hard log than the calculation of Lesson 5.1 predicts. Of the 10.3 kW at the shaft, 2.4 kW is converted into heat in the oil.
 
-    \[
-    \eta_o = \frac{13.4\ \text{kW}}{15.9\ \text{kW}} = 0.85 = 85\%
-    \]
+The mechanical efficiency of 90% is an example value. A real test also measures the flow rate at low pressure, at the same shaft speed and oil temperature, for comparison.
 
-    **Check:** \( \eta_v \times \eta_m = 0.92 \times 0.92 = 0.85 \). The two results agree.
+## Back to the old log splitter
 
-    **What the answer means:** the pump takes 15.9 kW from the engine and gives 13.4 kW to the oil. About 2.4 kW becomes heat. Four liters per minute of the theoretical flow leak back inside the pump at this pressure.
+The question was what has changed inside the pump, and how a technician can prove it.
 
-**Assumptions:** the speed, the pressure and the oil temperature are steady during the test. The mechanical efficiency of 92% is an example value. A radian has no unit of its own, so a torque multiplied by rad/s gives a power directly: in-lb/s or N-m/s.
+Six seasons of wear have enlarged the clearances inside the gear pump. At low pressure almost no oil returns through them, so the wedge approaches and returns at its normal speed. At high pressure, and with hot oil of low viscosity, a considerable part of the oil returns from the outlet side to the inlet side, so less oil reaches the cylinder and the wedge is slow in a hard log. The largest force is unchanged, because the relief valve setting and the cylinder are unchanged, so the machine still splits the same logs.
+
+The proof is a flow test at the operating temperature: the flow rate at low pressure, and the flow rate at the operating pressure, at the same shaft speed. A large difference between the two shows that the pump is worn, and the ratio of the measured flow rate to the theoretical flow rate is the volumetric efficiency. The same slow motion under load can also come from internal leakage in the cylinder or the DCV, so the test must be made at the pump.
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Full flow with no load"
-    A pump is tested with the outlet open to the reservoir, at almost zero pressure. It gives its full theoretical flow. Does this show that the pump is in good condition?
+??? question "Check your understanding 1: Fast without load, slow with load"
+    A loader raises an empty bucket quickly and a full bucket slowly, and the effect is stronger when the oil is hot. Explain, and name the efficiency that has decreased.
 
-    **Answer:** no.
+    The internal leakage of the pump, or of another component, increases with the pressure and with the temperature of the oil. With an empty bucket the pressure is low and almost the full flow rate reaches the cylinders. With a full bucket the pressure is high and part of the oil returns through the clearances. The volumetric efficiency has decreased.
 
-    **Why:** leakage inside the pump needs pressure to push it. At zero pressure even a badly worn pump gives almost its full flow. The pump must be tested at its working pressure.
+??? question "Check your understanding 2: Torque and speed"
+    The pressure at the outlet of a fixed displacement pump is constant, and the shaft speed doubles. What happens to (a) the shaft torque and (b) the shaft power?
 
-??? question "Check your understanding 2: Speed and torque"
-    The pressure stays the same and the shaft speed doubles. What happens to (a) the torque and (b) the shaft power?
+    (a) The torque does not change, because \( T = p \times V_d / 2\pi \) contains no speed. (b) The power doubles, because \( P = T \times \omega \).
 
-    **Answer:** (a) the torque stays the same. (b) The power doubles.
+??? question "Check your understanding 3: A test at low pressure"
+    A technician measures the flow rate of a pump with the load valve open, finds almost the theoretical value and concludes that the pump is in good condition. Is this conclusion justified?
 
-    **Why:** the torque depends on the pressure and the displacement, not on the speed. Power is torque multiplied by speed.
+    No. At low pressure even a badly worn pump delivers almost its full flow rate. The pump must also be measured at its operating pressure, with the oil at operating temperature.
 
-    **A common wrong answer** is "the torque doubles." The pressure sets the torque. The speed sets the flow.
+## What to remember
 
-??? question "Check your understanding 3: Where the lost power goes"
-    A pump has an overall efficiency of 85%. Where does the other 15% of the shaft power go?
-
-    **Answer:** it becomes heat in the oil and in the pump.
-
-    **Why:** oil that leaks from high pressure to low pressure does no work, and friction does no useful work. Both turn power into heat.
-
-## On the farm
-
-**The answer to the practical question.** The pump is worn. In the morning the oil is cool and thick, and little of it leaks through the worn clearances. When the oil is hot and thin, much more leaks back. The leakage also needs pressure: a full bucket means high pressure and much leakage, and an empty bucket means low pressure and little leakage. So the loader is slow only when the oil is hot and the load is heavy. A flow test at working pressure and temperature confirms it. A leak inside a cylinder or a valve can give similar signs, so test before you replace the pump.
-
-**Wear makes heat, and heat makes wear.** The leakage inside a worn pump becomes heat. Hotter oil is thinner and leaks more. A badly worn pump can overheat a system that was cool when it was new.
-
-**Pump size and engine power.** A larger pump gives more flow, but it also needs more torque at the same pressure. A pump that is too large for the engine can slow or stall the engine when a function reaches high pressure.
-
-## Common mistakes
-
-- **Testing a pump with no load.** A worn pump gives almost its full flow at low pressure.
-- **Expecting the speed to change the torque.** Pressure and displacement set the torque. Speed sets the flow.
-- **Using rpm in the power equation.** Change the speed to radians per second first.
-- **Multiplying where you should divide.** The shaft power is the hydraulic power divided by the overall efficiency.
-- **Replacing the pump before testing.** A leak in a cylinder or a valve gives similar signs.
-
-## Key points
-
-- Oil leaks back through the clearances inside a pump. The actual flow is lower than the theoretical flow.
-- Leakage grows with pressure, with wear and with thin oil.
-- Volumetric efficiency: \( \eta_v = Q_\text{actual} / Q_\text{theoretical} \). It shows the condition of the pump.
-- Theoretical torque: \( T = p \times V_d / (2\pi) \). Pressure sets the torque. Speed sets the flow.
-- Shaft power: \( P = T \times \omega \), with \( \omega = N \times 2\pi / 60 \).
-- Overall efficiency: \( \eta_o = \eta_v \times \eta_m \) = hydraulic power out divided by shaft power in.
-- A worn pump looks healthy at low pressure. Test it at working pressure and temperature.
+- The actual flow rate of a pump is its theoretical flow rate minus the internal leakage. The leakage increases with pressure, with wear and with oil of low viscosity.
+- The volumetric efficiency is \( \eta_v = Q_\text{actual} / Q_\text{theoretical} \). It is the best indication of the condition of a pump.
+- The theoretical torque at the shaft is \( T = p \times V_d / 2\pi \). The mechanical efficiency accounts for friction.
+- The shaft power is \( P = T \times \omega \), and the hydraulic power is \( P = p \times Q_\text{actual} \).
+- The overall efficiency is \( \eta_o = \eta_v \times \eta_m \). The losses are converted into heat in the oil.
+- A worn pump delivers almost its full flow rate at low pressure and much less at high pressure. A flow test at the operating pressure and temperature shows this.
 
 ## Quick quiz
 
 Select an answer. You can try again as often as you like. Nothing is recorded.
 
-<div class="kq" data-ok="1" markdown>
-**1. Why is the actual flow of a pump lower than its theoretical flow?**
+<div class="kq" data-ok="2" markdown>
+**1. A pump has a theoretical flow rate of 20 gpm (80 L/min) and delivers 17 gpm (68 L/min) at its operating pressure. What is its volumetric efficiency?**
 
-- Oil leaks back inside the pump
-- The oil is compressed to half its volume
-- The relief valve is always open
+- 118%
+- 85%
+- 15%
 
-A little oil passes through the clearances from the outlet side to the inlet side.
+The volumetric efficiency is the actual flow rate divided by the theoretical flow rate.
 {: .why }
 </div>
 
 <div class="kq" data-ok="3" markdown>
-**2. Which of these increases the leakage inside a pump?**
+**2. Which change does not increase the internal leakage of a pump noticeably?**
 
-- A lower pressure
-- Cold, thick oil
-- Wear
+- A higher outlet pressure
+- Hotter, thinner oil
+- A higher shaft speed
 
-Leakage grows with pressure, with wear and with thin oil.
+The leakage depends on the pressure, the clearances and the viscosity. The shaft speed has little effect on it.
 {: .why }
 </div>
 
 <div class="kq" data-ok="1" markdown>
-**3. How do you calculate the volumetric efficiency?**
+**3. The outlet pressure of a fixed displacement pump doubles. What happens to the theoretical shaft torque?**
 
-- Actual flow divided by theoretical flow
-- Theoretical flow divided by actual flow
-- Pressure multiplied by flow
+- It doubles
+- It stays the same
+- It is four times as large
 
-It is the share of the theoretical flow that reaches the outlet.
+The theoretical torque is the pressure multiplied by the displacement, divided by \( 2\pi \).
 {: .why }
 </div>
 
 <div class="kq" data-ok="2" markdown>
-**4. What sets the torque that turns a pump?**
-
-- The shaft speed
-- The pressure and the displacement
-- The oil level
-
-T = p x V_d / (2 pi). The speed is not in this equation.
-{: .why }
-</div>
-
-<div class="kq" data-ok="2" markdown>
-**5. A pump has a volumetric efficiency of 90% and a mechanical efficiency of 90%. What is its overall efficiency?**
+**4. A pump has a volumetric efficiency of 90% and a mechanical efficiency of 90%. What is its overall efficiency?**
 
 - 90%
 - 81%
 - 180%
 
-Multiply the two: 0.90 x 0.90 = 0.81.
+The overall efficiency is the product of the two: 0.90 × 0.90 = 0.81.
+{: .why }
+</div>
+
+<div class="kq" data-ok="3" markdown>
+**5. How does a worn pump appear on a chart of flow rate against pressure?**
+
+- Its line is lower by the same amount at every pressure
+- Its line rises as the pressure increases
+- Its line starts near the theoretical flow rate and descends steeply as the pressure increases
+
+The internal leakage of a worn pump is small at low pressure and large at high pressure.
 {: .why }
 </div>
 
 ## Practice questions
 
-??? question "Practice 1: Volumetric efficiency"
+??? question "Practice 1: Volumetric efficiency from a test"
     === "US customary"
 
-        A pump of 2.0 in³/rev turns at 1,800 rpm. At its working pressure it gives 14.2 gpm. What is its volumetric efficiency?
+        A pump has a displacement of 1.5 in³/rev and rotates at 2,000 rpm. At 2,500 psi a flow meter indicates 12.0 gpm. Calculate (a) the theoretical flow rate and (b) the volumetric efficiency.
 
-        **Answer:** \( Q_\text{theoretical} = 2.0 \times 1{,}800 / 231 = 15.6 \) gpm. \( \eta_v = 14.2 / 15.6 = 0.91 = 91\% \).
+        (a) \( 1.5 \times 2{,}000 / 231 = 13.0 \) gpm. (b) \( 12.0 / 13.0 = 0.92 \), which is 92%.
 
     === "SI (metric)"
 
-        A pump of 32 cm³/rev turns at 1,800 rpm. At its working pressure it gives 52 L/min. What is its volumetric efficiency?
+        A pump has a displacement of 25 cm³/rev and rotates at 2,000 rpm. At 17.5 MPa a flow meter indicates 46 L/min. Calculate (a) the theoretical flow rate and (b) the volumetric efficiency.
 
-        **Answer:** \( Q_\text{theoretical} = 32 \times 1{,}800 / 1{,}000 = 57.6 \) L/min. \( \eta_v = 52 / 57.6 = 0.90 = 90\% \).
+        (a) \( 25 \times 2{,}000 / 1{,}000 = 50 \) L/min. (b) \( 46 / 50 = 0.92 \), which is 92%.
 
-??? question "Practice 2: Theoretical torque"
+??? question "Practice 2: Shaft torque"
     === "US customary"
 
-        A pump of 1.0 in³/rev works against 2,000 psi. What is the theoretical torque in in-lb and in lb-ft?
+        A pump of 2.0 in³/rev works against 3,000 psi. Its mechanical efficiency is 92%. Calculate (a) the theoretical torque and (b) the actual torque, in lb·ft.
 
-        **Answer:** \( T = 2{,}000 \times 1.0 / (2\pi) = 318 \) in-lb. \( 318 / 12 = 26.5 \) lb-ft.
+        (a) \( 3{,}000 \times 2.0 / 2\pi = 955\ \text{in} \cdot \text{lb} \). (b) \( 955 / 0.92 = 1{,}038\ \text{in} \cdot \text{lb} \), which is \( 86.5\ \text{lb} \cdot \text{ft} \).
 
     === "SI (metric)"
 
-        A pump of 16 cm³/rev works against 14 MPa. What is the theoretical torque in N-m?
+        A pump of 32 cm³/rev works against 20 MPa. Its mechanical efficiency is 92%. Calculate (a) the theoretical torque and (b) the actual torque.
 
-        **Answer:** \( V_d = 0.000016 \) m³. \( T = 14{,}000{,}000 \times 0.000016 / (2\pi) = 35.7 \) N-m.
+        (a) \( 20{,}000{,}000 \times 0.000032 / 2\pi = 102\ \text{N} \cdot \text{m} \). (b) \( 102 / 0.92 = 111\ \text{N} \cdot \text{m} \).
 
-??? question "Practice 3: Engine power"
+??? question "Practice 3: Shaft power"
     === "US customary"
 
-        A pump gives 10 gpm at 2,000 psi. Its overall efficiency is 82%. What power does it take from the engine?
+        The pump of Practice 2 rotates at 1,800 rpm. Calculate the shaft power in horsepower.
 
-        **Answer:** \( Q = 10 \times 231 / 60 = 38.5 \) in³/s. \( P_\text{hydraulic} = 2{,}000 \times 38.5 / 6{,}600 = 11.7 \) hp. \( P_\text{shaft} = 11.7 / 0.82 = 14.2 \) hp.
+        \( \omega = 1{,}800 \times 2\pi / 60 = 188.5 \) rad/s. \( P = 1{,}038 \times 188.5 = 195{,}700\ \text{in} \cdot \text{lb/s} \), which is \( 195{,}700 / 6{,}600 = 29.6 \) hp.
 
     === "SI (metric)"
 
-        A pump gives 40 L/min at 14 MPa. Its overall efficiency is 82%. What power does it take from the engine?
+        The pump of Practice 2 rotates at 1,800 rpm. Calculate the shaft power in kilowatts.
 
-        **Answer:** \( Q = 40 / 60{,}000 = 0.000667 \) m³/s. \( P_\text{hydraulic} = 14{,}000{,}000 \times 0.000667 = 9{,}330 \) W = 9.3 kW. \( P_\text{shaft} = 9.3 / 0.82 = 11.4 \) kW.
+        \( \omega = 1{,}800 \times 2\pi / 60 = 188.5 \) rad/s. \( P = 111 \times 188.5 = 20{,}900 \) W, which is 20.9 kW.
 
-??? question "Practice 4: Read a pump test"
-    === "US customary"
+??? question "Practice 4: Overall efficiency"
+    A pump receives 30 hp (22 kW) at its shaft and delivers 25 hp (18.3 kW) of hydraulic power. (a) Calculate the overall efficiency. (b) State what becomes of the difference.
 
-        A pump is tested at a constant speed with hot oil. It gives 11.5 gpm at 200 psi and 8.6 gpm at 2,500 psi. (a) What share of the low-pressure flow remains at 2,500 psi? (b) What does this show?
+    (a) \( 25 / 30 = 0.83 \) (\( 18.3 / 22 = 0.83 \)), which is 83%. (b) The difference of 5 hp (3.7 kW) is converted into heat in the oil, by friction and by internal leakage.
 
-        **Answer:** (a) \( 8.6 / 11.5 = 0.75 = 75\% \). (b) One quarter of the flow leaks back inside the pump at working pressure. The pump is badly worn.
+??? question "Practice 5: Two tests"
+    A technician measures a pump at the same shaft speed and oil temperature. At 200 psi (1.4 MPa) the flow rate is 15.8 gpm (60 L/min). At 2,500 psi (17.5 MPa) it is 11.5 gpm (43.5 L/min). The theoretical flow rate is 16 gpm (60.5 L/min). Evaluate the condition of the pump.
 
-    === "SI (metric)"
-
-        A pump is tested at a constant speed with hot oil. It gives 44 L/min at 1.5 MPa and 33 L/min at 17.5 MPa. (a) What share of the low-pressure flow remains at 17.5 MPa? (b) What does this show?
-
-        **Answer:** (a) \( 33 / 44 = 0.75 = 75\% \). (b) One quarter of the flow leaks back inside the pump at working pressure. The pump is badly worn.
-
-??? question "Practice 5: Overall efficiency"
-    A pump has a volumetric efficiency of 90% and a mechanical efficiency of 93%. What is its overall efficiency?
-
-    **Answer:** \( 0.90 \times 0.93 = 0.837 \), about 84%.
-
-??? question "Practice 6: Three causes"
-    Name three things that increase the leakage inside a pump, and state which of them an operator can change during a working day.
-
-    **Answer:** higher pressure, wear and thin oil. The operator can lower the pressure by carrying a lighter load, and can keep the oil from overheating: keep the oil cooler clean and do not hold a lever against the relief valve. Wear can only be repaired.
-
-??? question "Practice 7: Explain"
-    Explain the answer to the practical question at the start of this lesson in two or three sentences.
-
-    **Answer:** the pump is worn, so oil leaks back through its clearances. The leakage is largest when the oil is hot and thin and the pressure is high, which is the case with a full bucket after an hour of work. With cool oil or a light load the leakage is small, and the loader seems normal.
+    At low pressure the pump delivers almost its theoretical flow rate. At the operating pressure the volumetric efficiency is \( 11.5 / 16 = 0.72 \), which is 72%. The large decrease with pressure shows large internal clearances. The pump is worn.
 
 ## Challenge problem
 
-A pump has a displacement of 2.0 in³/rev (32 cm³/rev) and turns at 2,200 rpm. A flow test with hot oil gives 18.1 gpm at 300 psi and 15.2 gpm at 2,500 psi (68 L/min at 2 MPa and 57 L/min at 17.5 MPa). The shop repairs a pump when its volumetric efficiency at working pressure is below 85%. Find the volumetric efficiency at each pressure and decide.
+The owner of the old log splitter considers two repairs: a new pump of the same size, or an oil of a higher viscosity grade in the worn pump. The worn pump has a displacement of 0.71 in³/rev (11 cm³/rev) at 3,600 rpm, and at 2,000 psi (14 MPa) with hot oil its volumetric efficiency is 70%. (a) Calculate the actual flow rate of the worn pump at this pressure. (b) Calculate the hydraulic power that is lost through internal leakage at this pressure. (c) Explain why the thicker oil improves the flow rate under load, and name one disadvantage of this choice with reference to Chapter 2. (d) State which repair you recommend, and why.
 
 ??? question "What a good answer includes"
-    - US customary: the theoretical flow is 2.0 x 2,200 / 231 = 19.0 gpm. At 300 psi: 18.1 / 19.0 = 95%. At 2,500 psi: 15.2 / 19.0 = 80%.
-    - SI: the theoretical flow is 32 x 2,200 / 1,000 = 70.4 L/min. At 2 MPa: 68 / 70.4 = 97%. At 17.5 MPa: 57 / 70.4 = 81%.
-    - The pump looks healthy at low pressure but is below 85% at working pressure, so it needs repair.
-    - A note that the test must be at working temperature, and that a cylinder or valve leak should be ruled out.
+    - US customary: (a) the theoretical flow rate is 11.1 gpm, so the actual flow rate is 0.70 × 11.1 = 7.7 gpm. (b) The leakage is 3.3 gpm, which is 12.8 in³/s. The lost power is 2,000 × 12.8 = \( 25{,}600\ \text{in} \cdot \text{lb/s} \), which is 3.9 hp.
+    - SI: (a) the theoretical flow rate is 39.6 L/min, so the actual flow rate is 0.70 × 39.6 = 27.7 L/min. (b) The leakage is 11.9 L/min, which is 0.000198 m³/s. The lost power is 14,000,000 × 0.000198 = 2,770 W, which is 2.8 kW.
+    - (c) Oil of higher viscosity passes through the enlarged clearances less readily, so the internal leakage decreases. The disadvantage is at a cold start: the thicker oil may exceed the viscosity limit of the pump, so the pump does not fill and cavitates.
+    - (d) A new pump. The thicker oil reduces the symptom, but the clearances continue to increase, the lost power continues to heat the oil, and the cold start becomes more difficult.
 
 
 *[psi]: pounds per square inch
 *[MPa]: megapascals
 *[gpm]: gallons per minute
 *[rpm]: revolutions per minute
-*[hp]: horsepower
-*[kW]: kilowatts
+*[DCV]: directional control valve
