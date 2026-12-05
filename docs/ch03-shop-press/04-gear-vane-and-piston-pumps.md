@@ -1,6 +1,6 @@
-# Lesson 3.3 Gear, Vane and Piston Pumps
+# Lesson 3.4 Gear, Vane and Piston Pumps
 
-<p class="lesson-path">Chapter 3. The Shop Press: Pumps, Pressure Control Valves and the Oil | Lesson 3.3 of 7</p>
+<p class="lesson-path">Chapter 3. The Shop Press: Pumps, Pressure Control Valves and the Oil | Lesson 3.4 of 11</p>
 
 **A practical question.** Two tractors have engines of similar power. On the older tractor, the pump sends its full flow through the valves all the time, even when no lever is moved. On the newer tractor, the pump gives almost no flow until a lever is moved. What kind of pump does each tractor have?
 
@@ -16,7 +16,7 @@ After this lesson, you will be able to:
 
 ## Before you start
 
-This lesson uses these ideas from Lesson 3.2:
+This lesson uses these ideas from Lesson 3.3:
 
 - A pump moves oil in chambers that grow at the inlet and shrink at the outlet.
 - Displacement is the volume moved in one turn. Flow is displacement multiplied by speed.
@@ -30,7 +30,7 @@ An **external gear pump** has two gears that mesh inside a close-fitting housing
 
 <figure markdown>
 ![A gear pump cut open. Two meshed gears sit in a housing. Blue oil enters at the left. Arrows show the oil carried around the outside of each gear, between the teeth and the housing. Red oil leaves at the right. Numbers 1, 2 and 3 mark the inlet, the path around the outside and the outlet.](assets/gear-pump.svg)
-<figcaption>Figure 3.3-1. The path of the oil in an external gear pump. Simplified drawing.</figcaption>
+<figcaption>Figure 3.4-1. The path of the oil in an external gear pump. Simplified drawing.</figcaption>
 </figure>
 
 1. At the inlet, the teeth come out of mesh. The space between them opens and fills with oil.
@@ -41,7 +41,7 @@ The oil does not pass through the middle. The meshed teeth form the seal between
 
 A gear pump has few parts. It costs little, it tolerates oil that is not perfectly clean, and it works over a wide range of speeds. Its displacement is fixed. It is the most common pump on small and older tractors, on loaders and on implements.
 
-Its weak point is wear. Oil leaks back through the small clearances at the tips and the sides of the gears. As the pump wears, the clearances grow and more oil leaks back (Lesson 3.4).
+Its weak point is wear. Oil leaks back through the small clearances at the tips and the sides of the gears. As the pump wears, the clearances grow and more oil leaks back (Lesson 3.5).
 
 An **internal gear pump** puts a small gear inside a larger ring gear. One common form is called a gerotor. These pumps are compact and quiet. They are used as small supply pumps, for example the charge pump of a hydrostatic drive.
 
@@ -59,7 +59,7 @@ Vane pumps need cleaner oil than gear pumps, and their largest pressure is lower
 
 An **axial piston pump** has a **cylinder block** with several pistons, usually 7 or 9, arranged in a circle around the shaft. The pistons lie parallel to the shaft. The cylinder block and its pistons turn with the shaft.
 
-The end of each piston slides on a tilted plate, the **swashplate**. The swashplate does not turn. As a piston goes around, the tilt of the plate lets it move out of the block during half of the turn and pushes it back in during the other half. Each piston is a small copy of the one-piston pump in Lesson 3.2. A plate with two curved ports replaces the check valves: each chamber is open to the inlet while it grows and to the outlet while it shrinks.
+The end of each piston slides on a tilted plate, the **swashplate**. The swashplate does not turn. As a piston goes around, the tilt of the plate lets it move out of the block during half of the turn and pushes it back in during the other half. Each piston is a small copy of the one-piston pump in Lesson 3.3. A plate with two curved ports replaces the check valves: each chamber is open to the inlet while it grows and to the outlet while it shrinks.
 
 **The swashplate angle sets the stroke.** A larger angle gives a longer stroke and a larger displacement. At an angle of zero, the plate is square to the shaft. The pistons turn with the block but do not move in and out, and the pump gives no flow. A control that changes the angle makes this a variable displacement pump.
 
@@ -80,7 +80,7 @@ A **load-sensing** pump goes one step further. It also lowers its pressure to a 
 
 ## The three types compared
 
-<p class="table-caption">Table 3.3-1. Gear, vane and piston pumps compared. The numbers are typical values. They differ by design and manufacturer.</p>
+<p class="table-caption">Table 3.4-1. Gear, vane and piston pumps compared. The numbers are typical values. They differ by design and manufacturer.</p>
 
 | | External gear | Vane | Axial piston |
 | --- | --- | --- | --- |

@@ -20,7 +20,7 @@ This lesson uses these ideas:
 
 - The speed of oil in a line is the flow divided by the inside area: \( v = Q / A \) (Lesson 4.4).
 - Power that is lost in a line becomes heat (Lesson 4.4).
-- Only air pressure fills a pump, so the inlet line must lose very little pressure (Lesson 10.1).
+- Only air pressure fills a pump, so the inlet line must lose very little pressure (Lesson 3.11).
 - Hose sizes and laylines (Lesson 6.5).
 
 ## The size of a line sets the oil speed
@@ -243,7 +243,7 @@ The 3/8 in (10 mm) hose is not a good replacement, although its pressure rating 
 
 **Long implements.** The hoses to a fan motor at the rear of a wide planter or an air seeder can be 30 ft (10 m) long or more. If the motor does not reach its speed, check the hose size and the couplers before you blame the motor or the tractor.
 
-**Cold oil.** Thick oil loses far more pressure in the same line (Lesson 8.1). A line that is correct in summer can starve an implement on a cold morning until the oil warms.
+**Cold oil.** Thick oil loses far more pressure in the same line (Lesson 3.10). A line that is correct in summer can starve an implement on a cold morning until the oil warms.
 
 **Return lines of hydraulic motors.** Some motors need a return line with very low pressure, or a separate small line for leakage oil, called a case drain. A return line that is too small can damage the shaft seal of the motor. Chapter 7 covers this.
 

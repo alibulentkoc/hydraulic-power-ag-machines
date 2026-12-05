@@ -22,12 +22,16 @@ nav:
   - "3. The Shop Press: Pumps, Pressure Control Valves and the Oil":
       - ch03-shop-press/index.md
       - "3.1 The Parts of a Hydraulic System": ch03-shop-press/01-parts-of-a-system.md
-      - "3.2 How a Pump Makes Flow": ch03-shop-press/02-how-a-pump-makes-flow.md
-      - "3.3 Gear, Vane and Piston Pumps": ch03-shop-press/03-gear-vane-and-piston-pumps.md
-      - "3.4 Pump Flow, Power and Efficiency": ch03-shop-press/04-pump-flow-power-and-efficiency.md
-      - "3.5 The Relief Valve": ch03-shop-press/05-the-relief-valve.md
-      - "3.6 Reducing, Sequence and Counterbalance Valves": ch03-shop-press/06-reducing-sequence-counterbalance.md
-      - "3.7 What the Oil Does": ch03-shop-press/07-what-the-oil-does.md
+      - "3.2 The Reservoir": ch03-shop-press/02-the-reservoir.md
+      - "3.3 How a Pump Makes Flow": ch03-shop-press/03-how-a-pump-makes-flow.md
+      - "3.4 Gear, Vane and Piston Pumps": ch03-shop-press/04-gear-vane-and-piston-pumps.md
+      - "3.5 Pump Flow, Power and Efficiency": ch03-shop-press/05-pump-flow-power-and-efficiency.md
+      - "3.6 The Relief Valve": ch03-shop-press/06-the-relief-valve.md
+      - "3.7 Reducing, Sequence and Counterbalance Valves": ch03-shop-press/07-reducing-sequence-counterbalance.md
+      - "3.8 Contamination and Filters": ch03-shop-press/08-contamination-and-filters.md
+      - "3.9 What the Oil Does": ch03-shop-press/09-what-the-oil-does.md
+      - "3.10 Viscosity and Temperature": ch03-shop-press/10-viscosity-and-temperature.md
+      - "3.11 Air in the Oil: Aeration and Cavitation": ch03-shop-press/11-air-in-the-oil.md
       - "In the lab: fluids": ch03-shop-press/lab-fluids.md
       - "In the lab: pumps": ch03-shop-press/lab-pumps.md
       - "In the lab: pressure control": ch03-shop-press/lab-pressure-control.md
@@ -62,12 +66,10 @@ nav:
       - "In the lab: motors": ch07-auger-and-fan/lab-motors.md
   - "8. The Conveyor and the Mower: Motor Drives":
       - ch08-conveyor-and-mower/index.md
-      - "8.1 Viscosity and Temperature": ch08-conveyor-and-mower/01-viscosity-and-temperature.md
   - "9. The Clamp and the Grinder: One Pump, Two Actuators":
       - ch09-clamp-and-grinder/index.md
   - "10. The Spreader Truck: Priority and Supply":
       - ch10-spreader-truck/index.md
-      - "10.1 Air in the Oil: Aeration and Cavitation": ch10-spreader-truck/01-air-in-the-oil.md
   - "11. The Sprayer Boom: Cylinders Together and Sensors":
       - ch11-squeeze-and-boom/index.md
       - "11.1 Proportional Valves, Sensors and Closed-Loop Control": ch11-squeeze-and-boom/01-proportional-valves-and-closed-loop.md
@@ -81,8 +83,7 @@ nav:
       - "In the lab: circuits": ch13-reading-a-full-circuit/lab-circuits.md
   - "14. Keeping the System in Good Condition":
       - ch14-system-condition/index.md
-      - "14.1 Contamination and Filters": ch14-system-condition/01-contamination-and-filters.md
-      - "14.2 Heat, the Reservoir and Coolers": ch14-system-condition/02-heat-reservoir-and-coolers.md
+      - "14.1 Heat, the Reservoir and Coolers": ch14-system-condition/01-heat-reservoir-and-coolers.md
       - "In the lab: contamination": ch14-system-condition/lab-contamination.md
   - "15. Electronic Control on the Tractor and the Combine":
       - ch15-electronic-control/index.md

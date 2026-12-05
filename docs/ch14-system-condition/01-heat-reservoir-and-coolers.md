@@ -1,6 +1,6 @@
-# Lesson 14.2 Heat, the Reservoir and Coolers
+# Lesson 14.1 Heat, the Reservoir and Coolers
 
-<p class="lesson-path">Chapter 14. Keeping the System in Good Condition | Lesson 14.2 of 2</p>
+<p class="lesson-path">Chapter 14. Keeping the System in Good Condition | Lesson 14.1 of 1</p>
 
 **A practical question.** A combine works in a dusty field on a hot afternoon. After two hours a warning shows that the hydraulic oil is too hot. In the morning, with the same work, the temperature was normal. What sets the temperature of the oil, and what has changed?
 
@@ -20,10 +20,10 @@ After this lesson, you will be able to:
 This lesson uses these ideas:
 
 - Power that does no work becomes heat: \( P = p \times Q \) (Lesson 4.4).
-- Hot oil is thin. Thin oil leaks more and lubricates less (Lesson 8.1).
-- Air bubbles in the oil damage the pump (Lesson 10.1).
-- Overall efficiency of a pump and of a motor (Lessons 3.4 and 7.2).
-- An open relief valve turns all the power of its flow into heat (Lesson 3.5).
+- Hot oil is thin. Thin oil leaks more and lubricates less (Lesson 3.10).
+- Air bubbles in the oil damage the pump (Lesson 3.11).
+- Overall efficiency of a pump and of a motor (Lessons 3.5 and 7.2).
+- An open relief valve turns all the power of its flow into heat (Lesson 3.6).
 
 ## Where the heat comes from
 
@@ -37,7 +37,7 @@ Here \( P_\text{in} \) is the power into the pump, \( P_\text{out} \) is the pow
 
 The main sources of heat are:
 
-- Flow through a relief valve (Lesson 3.5).
+- Flow through a relief valve (Lesson 3.6).
 - Flow control valves that throttle the oil (Lesson 6.3).
 - Pressure losses in hoses, fittings and valves (Lesson 6.6).
 - Leakage inside pumps, motors and valves.
@@ -47,7 +47,7 @@ A system with a fixed pump and throttling valves can have an efficiency of 60 to
 
 ## How hot is too hot?
 
-<p class="table-caption">Table 14.2-1. Oil temperature in the reservoir. Typical values for mineral oil. Use the limits of the manufacturer.</p>
+<p class="table-caption">Table 14.1-1. Oil temperature in the reservoir. Typical values for mineral oil. Use the limits of the manufacturer.</p>
 
 | Oil temperature | What it means |
 | --- | --- |
@@ -66,42 +66,7 @@ Too much heat does three things:
 
 ## The reservoir
 
-The reservoir, or tank, is more than a container. It has five tasks:
-
-1. **Store** the oil, and take up the changes of volume when cylinders extend and retract.
-2. **Cool** the oil. Its walls give heat to the air.
-3. **Let air out.** The oil rests for a short time, and the bubbles rise to the surface.
-4. **Let dirt and water settle** on the bottom.
-5. **Feed the pump** with a steady supply of oil, free of bubbles.
-
-![A cross section of a reservoir. The return line enters at the left and ends below the oil level. A baffle in the middle separates the return side from the suction side. The suction line with a coarse strainer is at the right. A thin drain line ends above the oil level. On top are a breather with a filter and a filler cap. A sight gauge with a thermometer is on the side, and a drain plug is at the lowest point. Air bubbles rise on the return side, and dirt settles on the bottom.](assets/reservoir.svg)
-<figcaption>Figure 14.2-1. The parts of a reservoir. Simplified.</figcaption>
-
-<p class="table-caption">Table 14.2-2. Parts of a reservoir.</p>
-
-| Part | What it does |
-| --- | --- |
-| Return line | Brings the oil back. It ends below the oil level, so that the oil does not splash and take in air. |
-| Baffle | A plate between the return side and the suction side. The oil must take the long way, so it has time to cool, to lose its air and to drop its dirt. |
-| Drain line | Brings back the small leakage flow from pump and motor cases and from the spring chambers of valves. It ends above the oil level. |
-| Suction line and strainer | Feed the pump. The inlet is below the oil level and above the bottom, away from the air at the top and the dirt at the bottom. |
-| Breather with filter | Lets air in and out when the oil level changes, and keeps dust out. |
-| Sight gauge with thermometer | Shows the oil level and the oil temperature. Read both before work and during work. Some machines have a dipstick and a separate temperature gauge. |
-| Drain plug | At the lowest point, to drain water, sludge and old oil. |
-
-### Why the drain line ends above the oil
-
-A drain line must have no back pressure. It carries the small leakage flow from the case of a pump or a motor, and from the spring chambers of valves (Lesson 3.6). Any pressure in this line pushes on the shaft seal of the pump or the motor, and it adds to the setting of the valve.
-
-The return line carries a large flow that comes in surges, and it ends under the oil. A drain line that is joined to it, or that ends deep in the oil, gets a part of that pressure. So the drain line goes to the reservoir alone and ends in the air space, at the pressure of the air. Its flow is small, so it does not foam the oil.
-
-Some pump manufacturers ask for a case drain that ends below the oil level, so that the case cannot run empty. Follow the installation instructions of the part.
-
-### How large?
-
-A common rule for a stationary system is a reservoir volume of about 3 times the flow of the pump in one minute. For a pump of 10 gpm (40 L/min), that is 30 gal (120 L). The oil then rests for about 3 minutes on each pass.
-
-Mobile machines have no room for this. Their reservoirs are often 1 to 2 times the pump flow per minute, or less. The oil has less time to cool and to lose its air. For this reason, most mobile machines need an oil cooler.
+Lesson 3.2 covers the reservoir: its functions, its components, its size and its types. For the heat balance, two of its properties matter. The walls of the reservoir transfer heat to the air, and the time that the oil stays in the reservoir limits how much heat it can give up. A stationary system holds a volume of oil of approximately 3 times the volume that the pump delivers in one minute. A mobile machine holds 1 to 2 times this volume, or less, and for this reason most mobile machines need an oil cooler.
 
 ## The heat balance
 
@@ -135,7 +100,7 @@ The cooler is normally in the return line, where the pressure is low. Many coole
 In cold climates, some machines have a **heater** in the reservoir to warm the oil before the start.
 
 ![Three ISO symbols. A reservoir: an open rectangle with a line that ends below the oil level. A cooler: a diamond on the flow line with two arrows that point out. A heater: a diamond with two arrows that point in.](assets/thermal-symbols.svg)
-<figcaption>Figure 14.2-2. ISO symbols of the reservoir, the cooler and the heater. Simplified.</figcaption>
+<figcaption>Figure 14.1-1. ISO symbols of the reservoir, the cooler and the heater. Simplified.</figcaption>
 
 ## See it work
 
@@ -262,7 +227,7 @@ The table and the tiles state the same results as text.
 
 **Feel for the source, with care.** A part that is much hotter than the rest of the system shows where power is lost: a valve that is partly open, a relief valve that is passing oil, or a worn pump. Use an infrared thermometer. Do not use your hand.
 
-**Cold starts.** Below freezing, the oil is too thick for the pump and the filters (Lessons 8.1 and 14.1). Run the engine at low speed with no load until the oil is warm.
+**Cold starts.** Below freezing, the oil is too thick for the pump and the filters (Lessons 3.10 and 3.8). Run the engine at low speed with no load until the oil is warm.
 
 ## Common mistakes
 
@@ -373,7 +338,7 @@ The heat that leaves is in proportion to the temperature difference, so twice th
 
     **Answer:** so that the returning oil does not splash and mix air into the oil.
 
-    **Why:** oil that falls onto the surface takes air with it and makes foam. Air in the oil makes the system spongy and damages the pump (Lesson 10.1).
+    **Why:** oil that falls onto the surface takes air with it and makes foam. Air in the oil makes the system spongy and damages the pump (Lesson 3.11).
 
 ??? question "Practice 5: Oil life"
     An oil lasts 4,000 hours at 140 °F (60 °C). Use the rule in this lesson to estimate its life at 176 °F (80 °C).

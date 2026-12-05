@@ -334,3 +334,19 @@ Chapters 1 to 6 are one cylinder. 7 and 8 are one motor. 9 and 10 are one cylind
 - Technical terms, not plain-English substitutes: a loaded cylinder that moves slowly because of internal leakage "drifts" (drift, cylinder drift, drift speed). Do not write "sink".
 
 - Component families are covered in full where they first appear in an application. When an application introduces a pump, that chapter has the complete coverage of pumps (types, displacement, flow rate, power, efficiency). When it introduces a pressure control valve, that chapter covers all pressure control valves. The same applies to directional control valves, flow control valves, cylinders, hydraulic motors, lines and the oil. Later chapters apply the components and refer back.
+
+## Component families: full coverage at first use (decision of Dec 4)
+
+Each family gets its complete coverage in the chapter where an application first uses it. Later chapters apply it and refer back.
+
+- Reservoir (Lesson 3.2): functions, components (suction, pressure, return and drain lines, strainer, baffle plate, breather cap, sight gauge, temperature gauge, drain plug), size, types (conventional, L-shaped, overhead; vented, pressurized).
+- Pumps (Lessons 3.3 to 3.5): principle, displacement, gear, vane and piston pumps, flow rate, power, efficiency.
+- Pressure control valves (Lessons 3.6 and 3.7): the relief valve first, then all pressure control valves.
+- Filters (Lesson 3.8): contamination, all filter types and locations.
+- Gauges and instruments (to write, Chapter 3): pressure gauges, digital pressure gauges, indicators, flow meters.
+- The oil (Lessons 3.9 to 3.11).
+- Directional control valves (Chapter 4): all DCV types and center types.
+- Cylinders (Chapter 4): all cylinder types.
+- Flow control valves (Chapter 6).
+- Hydraulic motors (Chapter 7): all motor types.
+- Accumulators (to write, with the first application that uses one).

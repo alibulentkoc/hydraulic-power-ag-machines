@@ -1,6 +1,6 @@
-# Lesson 3.6 Reducing, Sequence and Counterbalance Valves
+# Lesson 3.7 Reducing, Sequence and Counterbalance Valves
 
-<p class="lesson-path">Chapter 3. The Shop Press: Pumps, Pressure Control Valves and the Oil | Lesson 3.6 of 7</p>
+<p class="lesson-path">Chapter 3. The Shop Press: Pumps, Pressure Control Valves and the Oil | Lesson 3.7 of 11</p>
 
 **A practical question.** A machine has one pump and three needs. A clamp must hold a part gently, with much less pressure than the rest of the system. A second cylinder must wait until the clamp is closed. And a heavy boom must come down smoothly, not fall. Each need is met by a pressure control valve. Which valve does which job?
 
@@ -18,7 +18,7 @@ After this lesson, you will be able to:
 
 This lesson uses these ideas:
 
-- The relief valve and its ISO symbol: normally closed, senses its inlet (Lesson 3.5).
+- The relief valve and its ISO symbol: normally closed, senses its inlet (Lesson 3.6).
 - A load that pulls along, and meter-out control (Lesson 6.3).
 - The pilot-operated check valve, which is open or closed (Lesson 6.7).
 - \( F = p \times A \) (Lesson 2.1).
@@ -29,10 +29,10 @@ All pressure control valves use the same idea: a pressure pushes against a sprin
 
 <figure markdown>
 ![Four ISO symbols. Relief valve: normally closed, pilot line from the inlet, outlet to the reservoir. Pressure-reducing valve: normally open, pilot line from the outlet, with a drain line. Sequence valve: normally closed, pilot line from the inlet, outlet to a second actuator, with a drain line. Counterbalance valve: normally closed, pilot line from the inlet and a second pilot line from the other side of the actuator, with a check valve beside it.](assets/pressure-valve-symbols.svg)
-<figcaption>Figure 3.6-1. ISO symbols of four pressure control valves. Simplified.</figcaption>
+<figcaption>Figure 3.7-1. ISO symbols of four pressure control valves. Simplified.</figcaption>
 </figure>
 
-<p class="table-caption">Table 3.6-1. Four pressure control valves.</p>
+<p class="table-caption">Table 3.7-1. Four pressure control valves.</p>
 
 | Valve | At rest | Senses | What it does | Outlet goes to |
 | --- | --- | --- | --- | --- |
@@ -109,7 +109,7 @@ Choose a valve, change its setting and operate the circuit. Predict first, then 
 The table and the tiles state the same results as text.
 
 !!! example "Full simulation"
-    The [pressure control valves site](https://alibulentkoc.github.io/hydraulic-pressure-valves/){target="_blank" rel="noopener"} has moving cross sections of the pressure-reducing, sequence, counterbalance and unloading valves. Each valve has a pressure slider, gauges, a pressure trace, the farm applications of Table 3.6-2, a calculator and a quiz.
+    The [pressure control valves site](https://alibulentkoc.github.io/hydraulic-pressure-valves/){target="_blank" rel="noopener"} has moving cross sections of the pressure-reducing, sequence, counterbalance and unloading valves. Each valve has a pressure slider, gauges, a pressure trace, the farm applications of Table 3.7-2, a calculator and a quiz.
 
 ## Worked example: two settings
 
@@ -233,7 +233,7 @@ A bale squeeze on a loader grips a round bale between two arms and then lifts it
 
 These are real uses of the three valves on agricultural and forestry machines.
 
-<p class="table-caption">Table 3.6-2. Pressure control valves on farm machines. Typical values. Use the service manual for a real machine.</p>
+<p class="table-caption">Table 3.7-2. Pressure control valves on farm machines. Typical values. Use the service manual for a real machine.</p>
 
 | Valve | Machine | What it does | Typical value |
 | --- | --- | --- | --- |

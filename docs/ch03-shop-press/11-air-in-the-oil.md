@@ -1,6 +1,6 @@
-# Lesson 10.1 Air in the Oil: Aeration and Cavitation
+# Lesson 3.11 Air in the Oil: Aeration and Cavitation
 
-<p class="lesson-path">Chapter 10. The Spreader Truck: Priority and Supply | Lesson 10.1 of 1</p>
+<p class="lesson-path">Chapter 3. The Shop Press: Pumps, Pressure Control Valves and the Oil | Lesson 3.11 of 11</p>
 
 **A practical question.** A pump that was quiet now makes a loud noise. One mechanic says, "It is sucking air. Find the leak." Another says, "It is cavitating. Check the strainer." Both problems put bubbles in the oil and both can destroy a pump, but their causes and their repairs are different. How can you tell them apart?
 
@@ -18,8 +18,8 @@ After this lesson, you will be able to:
 This lesson uses these ideas:
 
 - Gauge pressure and absolute pressure (Lesson 2.1, Deeper look). The air around us pushes with about 14.7 psi (about 101 kPa).
-- Air compresses far more than oil (Lessons 2.1 and 3.7).
-- Cold oil is thick and flows with difficulty (Lesson 8.1).
+- Air compresses far more than oil (Lessons 2.1 and 3.9).
+- Cold oil is thick and flows with difficulty (Lesson 3.10).
 
 Two new terms are needed. The **inlet** of a pump is the port where oil enters. The line from the reservoir to that port is the **inlet line**, also called the suction line. A **vacuum** is a pressure below the pressure of the air outside.
 
@@ -60,7 +60,7 @@ Common causes are all things that use up the push of the air pressure:
 
 Inside the pump, the oil goes from the low-pressure inlet side to the high-pressure outlet side. The bubbles collapse there. Each collapse is a very small, very hard blow on the metal. Thousands of blows each second remove metal from the pump and make heat. Bubbles also mean that the pump is partly filled with gas, not oil, so it delivers less flow and the lubrication fails.
 
-<p class="table-caption">Table 10.1-1. Aeration and cavitation compared.</p>
+<p class="table-caption">Table 3.11-1. Aeration and cavitation compared.</p>
 
 | | Aeration | Cavitation |
 | --- | --- | --- |

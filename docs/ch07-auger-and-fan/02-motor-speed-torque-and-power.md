@@ -19,7 +19,7 @@ After this lesson, you will be able to:
 This lesson uses these ideas:
 
 - Flow sets the speed of a motor. Pressure sets its torque (Lesson 7.1).
-- The torque and the power of a pump, and the three efficiencies (Lesson 3.4).
+- The torque and the power of a pump, and the three efficiencies (Lesson 3.5).
 - Hydraulic power: \( P = p \times Q \) (Lesson 4.4).
 
 One point about pressure. The torque of a motor comes from the **pressure difference** between its two ports: the pressure at the inlet minus the pressure at the outlet. Its symbol is \( \Delta p \) (say "delta p"). When the outlet goes straight to the reservoir, the outlet pressure is close to zero, and \( \Delta p \) is close to the inlet pressure.
@@ -46,7 +46,7 @@ In one turn, the oil does the work \( \Delta p \times V_d \), and the shaft does
 T_\text{theoretical} = \frac{\Delta p \times V_d}{2\pi}
 \]
 
-This is the pump equation of Lesson 3.4. Friction inside the motor takes part of the torque. The **mechanical efficiency** \( \eta_m \) is the share that reaches the shaft:
+This is the pump equation of Lesson 3.5. Friction inside the motor takes part of the torque. The **mechanical efficiency** \( \eta_m \) is the share that reaches the shaft:
 
 \[
 T_\text{actual} = \eta_m \times \frac{\Delta p \times V_d}{2\pi}
@@ -357,7 +357,7 @@ An internal gear motor turns the auger of a grain cart.
 
 **Read the motor plate against the tractor.** A motor has a largest continuous pressure and a largest speed. Compare them with the tractor's relief valve setting and with the speed at the tractor's full flow. A small motor on a tractor with a large flow can turn too fast and fail early.
 
-**A hydrostatic drive is a pump and a motor.** In the drive of a combine, a variable pump supplies a motor. The motor speed is the pump flow divided by the motor displacement, so the swashplate of the pump sets the ground speed with no gear change (Lesson 3.3).
+**A hydrostatic drive is a pump and a motor.** In the drive of a combine, a variable pump supplies a motor. The motor speed is the pump flow divided by the motor displacement, so the swashplate of the pump sets the ground speed with no gear change (Lesson 3.4).
 
 ### Hydraulic motors on farm machines
 

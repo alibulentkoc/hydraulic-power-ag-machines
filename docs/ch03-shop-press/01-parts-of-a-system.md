@@ -1,6 +1,6 @@
 # Lesson 3.1 The Parts of a Hydraulic System
 
-<p class="lesson-path">Chapter 3. The Shop Press: Pumps, Pressure Control Valves and the Oil | Lesson 3.1 of 7</p>
+<p class="lesson-path">Chapter 3. The Shop Press: Pumps, Pressure Control Valves and the Oil | Lesson 3.1 of 11</p>
 
 In the bottle jack of Chapter 2, the hand supplied the power, and the oil moved only during a stroke of the handle. A powered shop press replaces the hand and the pump plunger with an electric motor and a pump that run continuously. This change has three consequences. The oil from the pump needs a path at every moment, also when the cylinder does not move. The pressure needs a limit, because the electric motor does not stop when the load becomes too large. And the oil circulates continuously, so it must be stored, cooled and cleaned.
 
@@ -84,7 +84,7 @@ The pressure in a hydraulic system is therefore a result of the resistance to th
 
 ## The relief valve limits the pressure
 
-Without protection, the pressure at the end of the pressing stroke would increase until a hose bursts, a seal fails, the pump breaks or the electric motor stalls. The **relief valve** prevents this. It is connected between the pressure line and the reservoir. A spring holds a poppet on a seat, as in the overload relief valve of the jack. When the pressure reaches the **relief valve setting**, the oil lifts the poppet, the pump flow passes through the relief valve to the reservoir, and the pressure stops increasing. Lesson 3.5 examines this valve in detail.
+Without protection, the pressure at the end of the pressing stroke would increase until a hose bursts, a seal fails, the pump breaks or the electric motor stalls. The **relief valve** prevents this. It is connected between the pressure line and the reservoir. A spring holds a poppet on a seat, as in the overload relief valve of the jack. When the pressure reaches the **relief valve setting**, the oil lifts the poppet, the pump flow passes through the relief valve to the reservoir, and the pressure stops increasing. Lesson 3.6 examines this valve in detail.
 
 The relief valve setting determines the largest force of the press. It is the relief valve setting multiplied by the cross-sectional area of the piston:
 

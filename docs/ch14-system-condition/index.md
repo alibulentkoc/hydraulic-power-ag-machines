@@ -1,8 +1,7 @@
 # Chapter 14. Keeping the System in Good Condition
 
-Dirt and heat cause most hydraulic failures. This chapter covers contamination, filters, heat, the reservoir and coolers.
+Heat and contamination cause most hydraulic failures. This chapter covers the heat balance of a system and the oil cooler. The reservoir is in Lesson 3.2, and contamination and filters are in Lesson 3.8.
 
-This chapter has 2 lessons:
+This chapter has 1 lesson:
 
-1. [14.1 Contamination and Filters](01-contamination-and-filters.md)
-2. [14.2 Heat, the Reservoir and Coolers](02-heat-reservoir-and-coolers.md)
+1. [14.1 Heat, the Reservoir and Coolers](01-heat-reservoir-and-coolers.md)

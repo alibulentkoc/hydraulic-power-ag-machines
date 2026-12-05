@@ -21,7 +21,7 @@ This lesson uses the equations of the earlier chapters. All of them are on the [
 - Force and speed of a cylinder: \( F = p \times A \), \( v = Q / A \) (Lesson 4.3).
 - Hydraulic power: \( P = p \times Q \) (Lesson 4.4).
 - Line size from flow and oil speed (Lesson 6.6).
-- Pump power and efficiency (Lesson 3.4).
+- Pump power and efficiency (Lesson 3.5).
 - Return flow and the area ratio (Lesson 13.1).
 
 ## Start from the load
@@ -39,7 +39,7 @@ A design starts at the end: with the work that the machine must do. Each step us
 | 5. Power | What power does the pump need? | \( P = p \times Q \), divided by the efficiency |
 | 6. Lines | What flows are in each line, and what sizes follow? | Area ratio, then the speed limits of Lesson 6.6 |
 | 7. Relief valve | What setting protects the system and still lets it work? | Above the working pressure plus the losses |
-| 8. Heat | Where does power become heat, and is it too much? | Lesson 14.2 |
+| 8. Heat | Where does power become heat, and is it too much? | Lesson 14.1 |
 
 After Step 3, choose a standard cylinder with the next larger bore. Then calculate the pressure again with the real area. Do the same for the pump.
 
@@ -51,7 +51,7 @@ The pump must overcome more than the load. Each part on the pressure path and on
 p_\text{pump} = p_\text{load} + \text{losses in the valves} + \text{losses in the lines and the filter}
 \]
 
-List these pressures like a budget. The total must be below the relief valve setting, with a margin. A relief valve starts to open below its setting (Lesson 3.5), so a common margin is 10 to 20%.
+List these pressures like a budget. The total must be below the relief valve setting, with a margin. A relief valve starts to open below its setting (Lesson 3.6), so a common margin is 10 to 20%.
 
 <p class="table-caption">Table 12.1-2. A pressure budget for the lift circuit of Lesson 13.1. Example values.</p>
 

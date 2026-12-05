@@ -20,9 +20,9 @@ After this lesson, you will be able to:
 
 This lesson uses these ideas:
 
-- A pump moves oil in closed chambers. Its displacement is the volume in one turn (Lesson 3.2).
-- Gear, vane and piston pumps (Lesson 3.3).
-- Torque is a turning effort: a force multiplied by its distance from the center of the shaft (Lesson 3.4).
+- A pump moves oil in closed chambers. Its displacement is the volume in one turn (Lesson 3.3).
+- Gear, vane and piston pumps (Lesson 3.4).
+- Torque is a turning effort: a force multiplied by its distance from the center of the shaft (Lesson 3.5).
 - A cylinder changes pressure into force (Lesson 4.3).
 
 ## A pump in reverse
@@ -140,7 +140,7 @@ Each turn of the shaft takes one displacement of oil. So the theoretical speed i
 N = \frac{Q}{V_d}
 \]
 
-This is the pump equation of Lesson 3.2, \( Q = V_d \times N \), solved for the speed.
+This is the pump equation of Lesson 3.3, \( Q = V_d \times N \), solved for the speed.
 
 === "US customary"
 

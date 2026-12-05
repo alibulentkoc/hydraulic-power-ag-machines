@@ -1,6 +1,6 @@
-# Lesson 14.1 Contamination and Filters
+# Lesson 3.8 Contamination and Filters
 
-<p class="lesson-path">Chapter 14. Keeping the System in Good Condition | Lesson 14.1 of 2</p>
+<p class="lesson-path">Chapter 3. The Shop Press: Pumps, Pressure Control Valves and the Oil | Lesson 3.8 of 11</p>
 
 **A practical question.** A tractor is used with many implements, and the hoses are connected and disconnected every week. After two seasons the remote valve sticks, and the loader drifts down slowly. The oil on the dipstick looks clean. What is wrong with oil that looks clean?
 
@@ -19,8 +19,8 @@ After this lesson, you will be able to:
 
 This lesson uses these ideas:
 
-- The oil lubricates, seals and carries dirt away (Lesson 3.7).
-- Cold oil is thick, and thick oil needs more pressure to flow (Lesson 8.1).
+- The oil lubricates, seals and carries dirt away (Lesson 3.9).
+- Cold oil is thick, and thick oil needs more pressure to flow (Lesson 3.10).
 - A spool valve has a very small clearance between the spool and the body (Lesson 4.1).
 - A check valve opens when the pressure before it overcomes its spring (Lesson 2.3).
 
@@ -30,8 +30,8 @@ This lesson uses these ideas:
 
 - **Particles:** dust, sand, metal from wear, pieces of seals and hoses, paint, rust.
 - **Water:** from condensation in the reservoir, from rain and from pressure washers.
-- **Air:** bubbles in the oil (Lesson 10.1).
-- **Heat:** too much heat changes the oil itself (Lesson 14.2).
+- **Air:** bubbles in the oil (Lesson 3.11).
+- **Heat:** too much heat changes the oil itself (Lesson 14.1).
 
 Manufacturers of hydraulic parts report that contaminated oil is the cause of most failures. This lesson is about particles and water.
 
@@ -40,9 +40,9 @@ Manufacturers of hydraulic parts report that contaminated oil is the cause of mo
 The eye can see a particle of about 40 µm (micrometres). One micrometre is one thousandth of a millimetre. The clearances in pumps and valves are much smaller than that.
 
 ![Circles drawn to the same scale: a human hair of 70 micrometres, the smallest visible particle of 40 micrometres, and particles of 14, 6 and 4 micrometres. At the right, a clearance of 10 micrometres between two metal parts. A 14 micrometre particle cannot enter, but smaller particles enter the clearance.](assets/particle-sizes.svg)
-<figcaption>Figure 14.1-1. The particles that do the damage are too small to see. Drawn to the same scale.</figcaption>
+<figcaption>Figure 3.8-1. The particles that do the damage are too small to see. Drawn to the same scale.</figcaption>
 
-<p class="table-caption">Table 14.1-1. Typical clearances in hydraulic parts. Typical values.</p>
+<p class="table-caption">Table 3.8-1. Typical clearances in hydraulic parts. Typical values.</p>
 
 | Part | Clearance |
 | --- | --- |
@@ -77,7 +77,7 @@ A laboratory or a portable counter counts the particles in 1 mL of oil. The **IS
 
 Each number is a code for a range of counts. One step up means about twice as many particles.
 
-<p class="table-caption">Table 14.1-2. Part of the ISO 4406 code table.</p>
+<p class="table-caption">Table 3.8-2. Part of the ISO 4406 code table.</p>
 
 | Code number | Particles in 1 mL, up to |
 | --- | --- |
@@ -94,7 +94,7 @@ Each number is a code for a range of counts. One step up means about twice as ma
 
 So oil at 18/16/13 has up to 2,500 particles of 4 µm and larger, up to 640 of 6 µm and larger, and up to 80 of 14 µm and larger, in each millilitre. A lower code means cleaner oil.
 
-<p class="table-caption">Table 14.1-3. Typical cleanliness targets. Use the value of the manufacturer for a real machine.</p>
+<p class="table-caption">Table 3.8-3. Typical cleanliness targets. Use the value of the manufacturer for a real machine.</p>
 
 | System | Typical target |
 | --- | --- |
@@ -107,17 +107,17 @@ So oil at 18/16/13 has up to 2,500 particles of 4 µm and larger, up to 640 of 6
 
 A filter holds particles in a porous **element**. A machine has filters in several places, and each one has a different task.
 
-<p class="table-caption">Table 14.1-4. Filter locations.</p>
+<p class="table-caption">Table 3.8-4. Filter locations.</p>
 
 | Location | What it protects | Notes |
 | --- | --- | --- |
-| Suction strainer, in the reservoir before the pump | The pump, from large pieces | Coarse, about 100 µm or more. A fine filter here would starve the pump and cause cavitation (Lesson 10.1). |
+| Suction strainer, in the reservoir before the pump | The pump, from large pieces | Coarse, about 100 µm or more. A fine filter here would starve the pump and cause cavitation (Lesson 3.11). |
 | Pressure filter, after the pump | Sensitive valves | Must hold the full system pressure. Costly. |
 | Return filter, before the reservoir | The reservoir and so the whole system | The most common filter. It catches the wear particles before they go around again. |
 | Breather, on the reservoir | The oil, from dust in the air | Air goes in and out each time the oil level changes. |
 
 ![Three ISO symbols. A filter or strainer: a diamond with a dashed line across the flow line. A filter with a bypass valve: the diamond with a spring-loaded check valve in a parallel line. A filter with a clogging indicator: the diamond with a small indicator connected to it.](assets/filter-symbols.svg)
-<figcaption>Figure 14.1-2. ISO symbols of filters. Simplified.</figcaption>
+<figcaption>Figure 3.8-2. ISO symbols of filters. Simplified.</figcaption>
 
 ## How good is a filter? The beta ratio
 
@@ -133,7 +133,7 @@ The share of these particles that the filter holds is its efficiency:
 \text{efficiency} = \frac{\beta_x - 1}{\beta_x}
 \]
 
-<p class="table-caption">Table 14.1-5. Beta ratio and efficiency.</p>
+<p class="table-caption">Table 3.8-5. Beta ratio and efficiency.</p>
 
 | Beta ratio | Efficiency | Of 1,000 particles, this many pass |
 | --- | --- | --- |
@@ -192,7 +192,7 @@ The table and the tiles state the same results as text.
 
 **Part A. Read an oil report.** A particle counter gives these counts for 1 mL of oil: 8,000 particles of 4 µm and larger, 1,900 of 6 µm and larger, and 150 of 14 µm and larger. The target of the machine is 18/16/13.
 
-**Step 1. Find the three code numbers in Table 14.1-2.** 8,000 is above 5,000 and not above 10,000, so the first number is 20. 1,900 is above 1,300 and not above 2,500, so the second number is 18. 150 is above 80 and not above 160, so the third number is 14.
+**Step 1. Find the three code numbers in Table 3.8-2.** 8,000 is above 5,000 and not above 10,000, so the first number is 20. 1,900 is above 1,300 and not above 2,500, so the second number is 18. 150 is above 80 and not above 160, so the third number is 14.
 
 **Step 2. Compare.** The oil is at **20/18/14**. The target is 18/16/13. The first two numbers are two steps too high. Each step is about a factor of 2, so the oil has about 4 times as many small particles as the target allows.
 
@@ -266,7 +266,7 @@ The table and the tiles state the same results as text.
 
     **Answer:** a fine filter in the suction line has a high pressure drop, and the pump inlet has very little pressure to spare.
 
-    **Why:** only about one atmosphere pushes the oil into the pump (Lesson 10.1). A fine element, cold oil or some dirt would starve the pump and cause cavitation. The suction line gets a coarse strainer. The fine filter goes in the return line or the pressure line.
+    **Why:** only about one atmosphere pushes the oil into the pump (Lesson 3.11). A fine element, cold oil or some dirt would starve the pump and cause cavitation. The suction line gets a coarse strainer. The fine filter goes in the return line or the pressure line.
 
 ??? question "Check your understanding 3: Code numbers"
     Oil A is at 17/15/12. Oil B is at 20/18/15. About how many times more particles does oil B have?

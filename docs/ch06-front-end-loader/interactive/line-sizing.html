@@ -135,7 +135,7 @@
   }
   function describe(c) {
     var msg, bad = c.over, bestTxt = c.best < 0 ? "larger than the sizes in this list" : U.sizes[c.best][1];
-    if (c.over) msg = "The oil is too fast for a " + NAMES[st.line] + ". " + (st.line === "i" ? "The loss in an inlet line comes out of the small pressure that fills the pump, so the pump can cavitate (Lesson 10.1). " : "Fast oil loses pressure and makes heat. ") + "Choose a larger inside diameter. The smallest suitable size in the list is " + bestTxt + ".";
+    if (c.over) msg = "The oil is too fast for a " + NAMES[st.line] + ". " + (st.line === "i" ? "The loss in an inlet line comes out of the small pressure that fills the pump, so the pump can cavitate (Lesson 3.11). " : "Fast oil loses pressure and makes heat. ") + "Choose a larger inside diameter. The smallest suitable size in the list is " + bestTxt + ".";
     else if (c.best >= 0 && st.size > c.best + 1) msg = "The oil speed is well below the limit. The line works, but it is larger, heavier and more expensive than it needs to be. The smallest suitable size in the list is " + bestTxt + ".";
     else msg = "The oil speed is within the guideline for a " + NAMES[st.line] + ". " + (st.line === "i" ? "Inlet lines are large and short, because only air pressure pushes the oil to the pump." : st.line === "r" ? "Return lines are larger than pressure lines for the same flow, to keep the back pressure low." : "Pressure lines can be the smallest of the three, because a small loss matters least where the pressure is high.");
     var rows = [["Oil speed", U.fv(c.v)], ["Guideline for a " + NAMES[st.line], "At most " + U.flim(c.lim)], ["Smallest diameter for this flow", U.fd(c.dNeed)],

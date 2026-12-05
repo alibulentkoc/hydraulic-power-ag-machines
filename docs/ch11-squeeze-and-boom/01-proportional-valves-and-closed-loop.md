@@ -236,7 +236,7 @@ The table and the tiles state the same results as text.
 
 **Warm oil first.** Cold, thick oil makes every valve slow. The delay is longer, and a gain that is good with warm oil can hunt with cold oil. Warm the machine up before you judge the control.
 
-**Clean oil counts more.** The spool of a proportional valve moves by very small amounts, and its clearance is small. Dirt makes it stick, and the control gets rough (Lesson 14.1).
+**Clean oil counts more.** The spool of a proportional valve moves by very small amounts, and its clearance is small. Dirt makes it stick, and the control gets rough (Lesson 3.8).
 
 ## Common mistakes
 

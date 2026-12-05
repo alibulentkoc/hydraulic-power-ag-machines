@@ -1,6 +1,6 @@
-# Lesson 3.7 What the Oil Does
+# Lesson 3.9 What the Oil Does
 
-<p class="lesson-path">Chapter 3. The Shop Press: Pumps, Pressure Control Valves and the Oil | Lesson 3.7 of 7</p>
+<p class="lesson-path">Chapter 3. The Shop Press: Pumps, Pressure Control Valves and the Oil | Lesson 3.9 of 11</p>
 
 **A practical question.** A tractor manual names one type of oil for the hydraulic system and warns against others. A neighbor says, "Oil is oil. Use what is on the shelf." Who is right, and why does the type of oil matter?
 
@@ -27,10 +27,10 @@ The oil is a working part of the system, like the pump or a valve. It has six fu
 
 <figure markdown>
 ![A center box named hydraulic oil joined to six boxes: carry power, lubricate, seal, carry heat away, carry dirt to the filter, protect from rust.](assets/functions-of-the-oil.svg)
-<figcaption>Figure 3.7-1. The six functions of hydraulic oil.</figcaption>
+<figcaption>Figure 3.9-1. The six functions of hydraulic oil.</figcaption>
 </figure>
 
-<p class="table-caption">Table 3.7-1. The functions of the oil and what happens when the oil cannot do them.</p>
+<p class="table-caption">Table 3.9-1. The functions of the oil and what happens when the oil cannot do them.</p>
 
 | Function | How the oil does it | What you may notice when it fails |
 | --- | --- | --- |
@@ -50,7 +50,7 @@ A hydraulic oil is a base oil with chemicals mixed in. These chemicals are calle
 - **Anti-wear additives** protect the pump when the oil film gets thin.
 - **Rust and oxidation inhibitors** protect the metal and slow the aging of the oil.
 - **Anti-foam additives** help air bubbles leave the oil.
-- **Viscosity improvers** reduce how much the oil thins when it gets hot. Lesson 8.1 explains viscosity.
+- **Viscosity improvers** reduce how much the oil thins when it gets hot. Lesson 3.10 explains viscosity.
 
 Additives are used up with time and heat. Old oil can look acceptable and still protect poorly. This is why the manual gives a time to change the oil.
 
@@ -58,7 +58,7 @@ Additives are used up with time and heat. Old oil can look acceptable and still 
 
 Different machines need different fluids. Three types are common.
 
-<p class="table-caption">Table 3.7-2. Common hydraulic fluids on agricultural machines.</p>
+<p class="table-caption">Table 3.9-2. Common hydraulic fluids on agricultural machines.</p>
 
 | Fluid | Where it is used | Why it is special |
 | --- | --- | --- |
@@ -80,7 +80,7 @@ Earlier lessons said that oil compresses very little. It does compress a small a
 For most work on machines this is small enough to ignore. It matters in two cases:
 
 - **Long hoses and large cylinders** hold much oil, so a 1% change is a noticeable volume. A long cylinder under a changing load can move a little, like a very stiff spring.
-- **Air in the oil** compresses far more than the oil does. A small amount of air makes the whole system spongy. Lesson 10.1 covers this.
+- **Air in the oil** compresses far more than the oil does. A small amount of air makes the whole system spongy. Lesson 3.11 covers this.
 
 ## See it work
 

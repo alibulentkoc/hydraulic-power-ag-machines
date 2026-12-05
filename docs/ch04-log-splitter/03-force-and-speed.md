@@ -22,7 +22,7 @@ After this lesson, you will be able to:
 This lesson uses these ideas from earlier lessons:
 
 - **Pressure** is force divided by area, \( p = F / A \). Its unit is pounds per square inch (psi) in US customary units and megapascals (MPa) in SI units. (Lesson 2.1)
-- **Flow rate** is the volume of oil the pump delivers each minute, in gallons per minute (gpm) or liters per minute (L/min). The pump makes flow. The load sets the pressure. (Lessons 3.1 and 3.2)
+- **Flow rate** is the volume of oil the pump delivers each minute, in gallons per minute (gpm) or liters per minute (L/min). The pump makes flow. The load sets the pressure. (Lessons 3.1 and 3.3)
 - **The relief valve** limits the pressure and protects the system. (Lesson 3.1)
 - **Cylinder parts:** barrel, piston, rod, cap end, rod end and stroke. (Lesson 4.2)
 - **Area of a circle:** \( A = \pi D^2 / 4 \), where \( D \) is the diameter.
