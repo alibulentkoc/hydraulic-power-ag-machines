@@ -67,7 +67,7 @@ nav:
       - "Review, problems and assignment": ch01-hydraulic-power-and-safety/review.md
   - "2. Hydraulic Fluids":
       - ch02-hydraulic-fluids/index.md
-      - "2.1 What the Oil Does": ch02-hydraulic-fluids/01-what-the-oil-does.md
+      - "2.1 The Tractor on a Cold Morning: What the Oil Must Do": ch02-hydraulic-fluids/01-what-the-oil-does.md
       - "2.2 Viscosity and Temperature": ch02-hydraulic-fluids/02-viscosity-and-temperature.md
       - "2.3 Air in the Oil: Aeration and Cavitation": ch02-hydraulic-fluids/03-air-in-the-oil.md
   - "3. The Bottle Jack: Pressure, Force and Check Valves":

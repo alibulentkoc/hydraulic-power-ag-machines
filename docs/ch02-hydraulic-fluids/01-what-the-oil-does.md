@@ -1,310 +1,328 @@
-# Lesson 2.1 What the Oil Does
+# Lesson 2.1 The Tractor on a Cold Morning: What the Oil Must Do
 
 <p class="lesson-path">Chapter 2. Hydraulic Fluids | Lesson 2.1 of 3</p>
 
-**A practical question.** A tractor manual names one type of oil for the hydraulic system and warns against others. A neighbor says, "Oil is oil. Use what is on the shelf." Who is right, and why does the type of oil matter?
+An operator starts a tractor at 10 °F (-12 °C) and raises the front-end loader at once. The pump whines, and the loader rises at approximately one half of its normal speed. Twenty minutes later the same loader, with the same load and the same engine speed, rises normally and the pump is quiet. Nothing in the machine was adjusted or repaired. Only the oil changed.
 
-## What you will be able to do
+The question for this lesson: what does the oil do in a hydraulic system, and which of its properties changed in those twenty minutes?
 
 After this lesson, you will be able to:
 
-- List the six functions of hydraulic oil and explain why each one matters.
-- Name the common types of hydraulic fluid on agricultural machines.
-- Explain why the oil named in the operator's manual must be used.
-- Recognize four oil problems from the appearance of a sample.
+- State the six functions of the oil in a hydraulic system.
+- Name the important properties of a hydraulic fluid and state why each one matters.
+- Calculate the change in the volume of oil when its temperature changes.
+- Distinguish the common types of hydraulic fluid and state where each one is used.
+- State the purpose of the additives in a hydraulic oil.
+- Read the condition of an oil sample by its appearance.
 
-## Before you start
+The lesson builds on Lesson 1.1: the path of power from the engine through the pump, the oil and the cylinder to the load, and the components of the loader circuit.
 
-This lesson uses these ideas:
+## Start the cold tractor
 
-- The oil carries pressure from the pump to the actuators (Lessons 3.1 and 5.4).
-- Power that does not reach the load becomes heat in the oil (Lesson 5.4).
-- Oil under pressure and hot oil are dangerous (Lesson 1.2).
+The animation shows the loader of Lesson 1.1 and its circuit. The engine speed is constant. The new control is the temperature of the oil.
+
+<iframe class="interactive" src="interactive/cold-start.html" title="A tractor loader on a cold morning, as a drawing and as a circuit diagram: a lever with Raise, Hold and Lower, sliders for the oil temperature and the load in the bucket, a label that states the viscosity of the oil and its condition, and a table that states the time for a full lift, the oil that reaches the cylinders, and the pressure that the lines use"></iframe>
+
+[Open the animation in a new tab](interactive/cold-start.html){target="_blank" rel="noopener"}
+
+1. Answer the prediction question at the top.
+2. Keep the oil temperature at its first, cold value. Select **Raise**, and read the time for a full lift and the condition of the oil.
+3. Select **Lower**. Set the oil temperature to 120 °F (50 °C), and raise the loader again. Compare the time for a full lift.
+4. Set the highest oil temperature. Read the condition of the oil and the quantity of oil that reaches the cylinders.
+5. Return to the cold oil and increase the load. Find the load at which the loader stalls, and compare it with the same test at 120 °F (50 °C).
+
+The animation represents one oil and one simplified machine. The limits in it are typical values. The manual of a real machine states its own limits.
 
 ## Six functions of the oil
 
-The oil is a working part of the system, like the pump or a valve. It has six functions at the same time.
+The oil is a working component of the system, as the pump and the valves are. It has six functions at the same time.
 
 <figure markdown>
-![A center box named hydraulic oil joined to six boxes: carry power, lubricate, seal, carry heat away, carry dirt to the filter, protect from rust.](assets/functions-of-the-oil.svg)
+![A center box named hydraulic oil joined to six boxes: transmit power, lubricate, seal, remove heat, carry particles to the filter, protect from corrosion.](assets/functions-of-the-oil.svg)
 <figcaption>Figure 2.1-1. The six functions of hydraulic oil.</figcaption>
 </figure>
 
-<p class="table-caption">Table 2.1-1. The functions of the oil and what happens when the oil cannot do them.</p>
+<p class="table-caption">Table 2.1-1. The functions of the oil, and the sign of a failure of each one.</p>
 
-| Function | How the oil does it | What you may notice when it fails |
+| Function | How the oil performs it | Sign of a failure |
 | --- | --- | --- |
-| Carry power | Oil compresses very little, so it passes pressure from the pump to the actuator at once | Spongy, slow or jerky motion when the oil contains air |
-| Lubricate | A thin film of oil keeps moving metal surfaces apart | Fast wear of the pump; metal specks in the oil |
-| Seal | Oil fills the very small gaps between a spool and its bore, or between pump parts | The machine gets slow and weak when the oil is too thin; loads drift down |
-| Carry heat away | Oil takes heat from the pump and the valves to the reservoir and the cooler | Oil that is too hot to touch; a burnt smell |
-| Carry dirt | The moving oil takes particles to the filter | A blocked filter; scratched parts |
-| Protect from rust | Chemicals in the oil coat the metal and keep water from it | Rust inside the reservoir; sticking valves |
+| Transmit power | Oil is nearly incompressible, so it transmits the pressure from the pump to the actuator without delay | Slow, irregular motion when the oil contains air |
+| Lubricate | A thin film of oil separates the moving metal surfaces | Rapid wear of the pump; metal particles in the oil |
+| Seal | Oil fills the very small clearances between a valve spool and its bore, and between the parts of a pump | A slow and weak machine when the oil is too thin; loads that drift |
+| Remove heat | Oil carries heat from the pump and the valves to the reservoir and the cooler | Oil that is too hot to touch; a burnt odor |
+| Carry particles | The moving oil carries particles to the filter | A blocked filter; scratched surfaces |
+| Protect from corrosion | Additives in the oil coat the metal and keep water from it | Rust inside the reservoir; valves that stick |
 
-Pumps, valves and motors have no separate lubrication system. The hydraulic oil is their only lubricant. This is the main reason why the type and the condition of the oil decide how long these parts last.
+Pumps, valves and hydraulic motors have no separate lubrication system. The hydraulic oil is their only lubricant. For this reason the type and the condition of the oil determine the service life of these components.
 
-### Additives
+## The properties of a hydraulic fluid
 
-A hydraulic oil is a base oil with chemicals mixed in. These chemicals are called **additives**. Each one helps with a function:
+Each function depends on one or more measurable properties of the fluid. Table 2.1-2 lists them. The values are typical for a mineral hydraulic oil of medium grade, and they depend on the product and on the temperature.
 
-- **Anti-wear additives** protect the pump when the oil film gets thin.
-- **Rust and oxidation inhibitors** protect the metal and slow the aging of the oil.
-- **Anti-foam additives** help air bubbles leave the oil.
-- **Viscosity improvers** reduce how much the oil thins when it gets hot. Lesson 2.2 explains viscosity.
+<p class="table-caption">Table 2.1-2. The important properties of a hydraulic fluid. Typical values for a mineral hydraulic oil of grade ISO VG 46.</p>
 
-Additives are used up with time and heat. Old oil can look acceptable and still protect poorly. This is why the manual gives a time to change the oil.
+| Property | Meaning | Typical value | Why it matters |
+| --- | --- | --- | --- |
+| Viscosity | The resistance of the fluid to flow | 46 cSt at 104 °F (40 °C) | The most important property. It determines the lubricating film, the internal leakage, the pressure losses and the filling of the pump (Lesson 2.2) |
+| Viscosity index (VI) | How much the viscosity changes with temperature. A higher value means a smaller change | Approximately 100 | A machine that works from a cold morning to a hot afternoon needs a fluid with a high viscosity index |
+| Density | The mass of a unit of volume | Approximately 7.3 lb/gal (0.87 kg/L). The specific gravity is approximately 0.87 | Oil is lighter than water, so water collects at the bottom of the reservoir |
+| Bulk modulus | The resistance of the fluid to compression | Approximately 200,000 psi (1,400 MPa) | A stiff fluid transmits power without delay and holds a load in position (Lesson 3.1) |
+| Thermal expansion | The increase in volume when the temperature increases | Approximately 0.04% for each °F (0.07% for each °C) | Warm oil needs more space in the reservoir, and trapped oil that warms increases its pressure |
+| Pour point | The lowest temperature at which the fluid still flows | Approximately -20 °F (-30 °C) | The lowest starting temperature must be well above the pour point |
+| Flash point | The lowest temperature at which the vapor above the fluid ignites at a flame | Approximately 400 °F (200 °C) | A measure of the fire hazard of a leak near a hot surface |
+| Lubricity | The ability of the fluid to protect surfaces when the film is thin | Rated by standard wear tests | Determines the wear of pumps at high pressure |
+| Oxidation stability | The resistance of the fluid to chemical change with oxygen and heat | Rated by standard tests | Determines the service life of the oil. Oxidized oil forms acids, varnish and sludge |
+| Demulsibility | The ability of the fluid to separate from water | Rated by standard tests | Water that separates can be drained. Water that stays mixed damages the lubricating film |
+| Foam resistance and air release | The ability of the fluid to release air | Rated by standard tests | Air in the oil makes the system slow and irregular, and it damages the pump (Lesson 2.3) |
 
-## Fluids on agricultural machines
+The cold tractor showed the first two properties. The viscosity of the oil in the animation is approximately 1,900 cSt at 10 °F (-12 °C) and approximately 30 cSt at 120 °F (50 °C). The oil is the same, and its viscosity differs by a factor of more than 60.
 
-Different machines need different fluids. Three types are common.
+## Types of hydraulic fluid
 
-<p class="table-caption">Table 2.1-2. Common hydraulic fluids on agricultural machines.</p>
+Most hydraulic fluids are mineral oils with additives. Other fluids are used where a mineral oil would burn or would harm the environment.
 
-| Fluid | Where it is used | Why it is special |
+<p class="table-caption">Table 2.1-3. Common types of hydraulic fluid.</p>
+
+| Fluid | Typical application | Distinguishing property |
 | --- | --- | --- |
-| Tractor hydraulic and transmission fluid (often sold as universal tractor fluid) | Tractors with one oil supply for the transmission, the rear axle, the wet brakes and the hydraulics | It must lubricate gears, give the wet brakes and clutches the correct friction, and work as hydraulic oil |
-| Anti-wear hydraulic oil | Machines with a separate hydraulic reservoir: many skid steer loaders, combines, sprayers and log splitters | Made for pumps and valves. Sold by ISO viscosity grade, for example ISO VG 46 |
-| Biodegradable hydraulic fluid | Machines that work near water or where a spill must do less harm | Breaks down faster in the environment. It may not mix with other oils |
+| Anti-wear hydraulic oil (mineral) | Machines with a separate hydraulic reservoir: shop presses, log splitters, many skid steer loaders, combines and sprayers | Formulated for pumps and valves. Sold by ISO viscosity grade, for example ISO VG 46 |
+| Tractor hydraulic and transmission fluid (universal tractor fluid) | Tractors in which one oil supplies the transmission, the rear axle, the wet brakes and the hydraulic system | It must lubricate gears, give the wet brakes and clutches the correct friction, and function as a hydraulic oil |
+| Automatic transmission fluid and engine oil | Some compact tractors, mowers and truck systems, where the manufacturer specifies them | Not formulated as hydraulic oils. Used only where the manual specifies them |
+| Biodegradable fluid (vegetable oil or synthetic ester) | Machines that work near water, in forests or where a spill must cause less harm | Degrades more rapidly in the environment. It may not be compatible with mineral oil or with some seals |
+| Fire-resistant fluid (water-glycol, phosphate ester) | Machines near flames or hot metal: foundries, steel mills, mines, aircraft | Does not burn readily. It requires compatible seals and often lower operating limits |
 
-Some machines use engine oil or automatic transmission fluid in the hydraulic system. The operator's manual states which fluid to use.
+!!! warning "Use the fluid that the manual specifies"
+    The manufacturer selects the fluid for the pump, the seals, the brakes and the temperature range of the machine. A different fluid can cause wet brakes to chatter or slip, damage seals or wear the pump. Do not mix types of fluid. Two fluids that are satisfactory separately can form sludge or foam when they are mixed.
 
-!!! warning "Use the fluid that the manual names"
-    The manufacturer chooses the fluid for the pump, the seals, the brakes and the temperatures of that machine. A wrong fluid can make wet brakes chatter or slip, damage seals, or wear the pump. Do not mix fluid types. Fluids that are safe alone can form sludge or foam when they are mixed.
+## Additives
 
-This answers the practical question. The manual is right. "Oil is oil" ignores five of the six functions.
+A hydraulic oil is a base oil with chemical compounds mixed into it. These compounds are **additives**, and each one supports a function.
 
-## How much does oil compress?
+- Anti-wear additives protect the pump when the oil film becomes thin.
+- Rust and oxidation inhibitors protect the metal and slow the aging of the oil.
+- Anti-foam additives help air bubbles to leave the oil.
+- Viscosity index improvers reduce the change of viscosity with temperature.
+- Pour point depressants let the oil flow at a lower temperature.
 
-Earlier lessons said that oil compresses very little. It does compress a small amount: about 0.5% of its volume for each 1,000 psi (about 0.7% for each 10 MPa). At a working pressure of 2,500 psi (17.5 MPa) the oil is about 1% smaller than at zero pressure.
+Additives are consumed with time and heat. Old oil can look acceptable and still protect poorly. For this reason the manual states an interval for the oil change in hours of operation.
 
-For most work on machines this is small enough to ignore. It matters in two cases:
+## Reading an oil sample
 
-- **Long hoses and large cylinders** hold much oil, so a 1% change is a noticeable volume. A long cylinder under a changing load can move a little, like a very stiff spring.
-- **Air in the oil** compresses far more than the oil does. A small amount of air makes the whole system spongy. Lesson 2.3 covers this.
-
-## See it work
-
-An oil sample in a clear jar gives a first view of the condition of the oil. Take the sample from the reservoir as the manual describes, with the machine stopped and the pressure released. Hot oil burns: let the oil cool until it is safe to handle.
+A sample of oil in a clear jar gives a first indication of the condition of the oil. Take the sample from the reservoir in the way that the manual describes, with the machine stopped and the pressure released. Hot oil burns the skin: let the oil cool before the sample is taken.
 
 <iframe class="interactive" src="interactive/oil-samples.html" title="Read an oil sample: five jars of oil that are clear, milky, foamy, dark and with particles. Select a sample to read what you see, the likely cause, the effect on the machine and what to do"></iframe>
 
 [Open the animation in a new tab](interactive/oil-samples.html){target="_blank" rel="noopener"}
 
-**Try this:**
-
-1. Before you select a sample, look at the five jars. Decide which one shows water in the oil.
+1. Before you select a sample, examine the five jars. Decide which one contains water.
 2. Select each sample and read the four parts of the panel.
-3. Find the two samples that point to a problem at the pump inlet or to a low oil level.
-4. Find the sample that points to a part that is wearing.
+3. Find the two samples that indicate a problem at the pump inlet or a low oil level.
+4. Find the sample that indicates a component that is wearing.
 
-## Worked example: oil in a long cylinder
-
-A long cylinder holds a load. The pressure in the cylinder changes when the load changes. How far does the piston move because the oil compresses?
-
-**Equation.** The change in volume, as a fraction of the volume, is the change in pressure divided by a property of the oil called the **bulk modulus**, \( \beta \):
-
-\[
-\frac{\Delta V}{V} = \frac{\Delta p}{\beta}
-\]
-
-A large bulk modulus means a stiff fluid. For hydraulic oil, \( \beta \) is about 250,000 psi (about 1,700 MPa). The column of oil in a cylinder has a constant area, so its length changes by the same fraction as its volume.
+## Worked example: oil expands when it warms
 
 === "US customary"
 
-    **Given:** the column of oil under the piston is 20 in long. The pressure rises from 0 to 2,500 psi. \( \beta \) = 250,000 psi.
+    Given: the hydraulic system of a tractor holds 20 gal of oil. The oil warms from 40 °F at the start of work to 160 °F at operating temperature. The oil expands by approximately 0.04% of its volume for each °F.
 
-    **Find:** how much shorter the oil column becomes.
+    Find: (a) the increase in the volume of the oil, and (b) the weight of the oil, with a density of 7.3 lb/gal.
 
-    **Step 1. Fraction of the volume.**
-
-    \[
-    \frac{\Delta V}{V} = \frac{2{,}500\ \text{psi}}{250{,}000\ \text{psi}} = 0.01 = 1\%
-    \]
-
-    **Step 2. Change in length.**
+    Step 1: Temperature change.
 
     \[
-    0.01 \times 20\ \text{in} = 0.2\ \text{in}
+    \Delta T = 160\ ^\circ\text{F} - 40\ ^\circ\text{F} = 120\ ^\circ\text{F}
     \]
 
-    **What the answer means:** the piston moves about 0.2 in when the full load comes onto the cylinder. That is small, but an operator who places a load exactly can see it.
+    Step 2: Increase in volume. The increase is the volume multiplied by the expansion for each degree and by the temperature change. As a decimal, 0.04% is 0.0004.
+
+    \[
+    \Delta V = 20\ \text{gal} \times 0.0004\ \frac{1}{^\circ\text{F}} \times 120\ ^\circ\text{F} = 0.96\ \text{gal}
+    \]
+
+    Step 3: Weight of the oil.
+
+    \[
+    W = 20\ \text{gal} \times 7.3\ \frac{\text{lb}}{\text{gal}} = 146\ \text{lb}
+    \]
+
+    The oil occupies almost 1 gal more at operating temperature than at the cold start. The reservoir must have this space above the cold oil level. An operator who fills a cold system to the top of the reservoir finds oil at the breather cap one hour later.
 
 === "SI (metric)"
 
-    **Given:** the column of oil under the piston is 500 mm long. The pressure rises from 0 to 17.5 MPa. \( \beta \) = 1,700 MPa.
+    Given: the hydraulic system of a tractor holds 75 L of oil. The oil warms from 5 °C at the start of work to 70 °C at operating temperature. The oil expands by approximately 0.07% of its volume for each °C.
 
-    **Find:** how much shorter the oil column becomes.
+    Find: (a) the increase in the volume of the oil, and (b) the mass of the oil, with a density of 0.87 kg/L.
 
-    **Step 1. Fraction of the volume.**
-
-    \[
-    \frac{\Delta V}{V} = \frac{17.5\ \text{MPa}}{1{,}700\ \text{MPa}} = 0.0103 = 1.03\%
-    \]
-
-    **Step 2. Change in length.**
+    Step 1: Temperature change.
 
     \[
-    0.0103 \times 500\ \text{mm} = 5.1\ \text{mm}
+    \Delta T = 70\ ^\circ\text{C} - 5\ ^\circ\text{C} = 65\ ^\circ\text{C}
     \]
 
-    **What the answer means:** the piston moves about 5 mm when the full load comes onto the cylinder. That is small, but an operator who places a load exactly can see it.
+    Step 2: Increase in volume. The increase is the volume multiplied by the expansion for each degree and by the temperature change. As a decimal, 0.07% is 0.0007.
 
-**Assumptions:** the oil contains no air, and the cylinder and the hoses do not stretch. Real hoses stretch under pressure, so the real motion is larger. The bulk modulus is a typical value. It changes with the oil, the temperature and the pressure.
+    \[
+    \Delta V = 75\ \text{L} \times 0.0007\ \frac{1}{^\circ\text{C}} \times 65\ ^\circ\text{C} = 3.4\ \text{L}
+    \]
+
+    Step 3: Mass of the oil.
+
+    \[
+    m = 75\ \text{L} \times 0.87\ \frac{\text{kg}}{\text{L}} = 65\ \text{kg}
+    \]
+
+    The oil occupies 3.4 L more at operating temperature than at the cold start. The reservoir must have this space above the cold oil level. An operator who fills a cold system to the top of the reservoir finds oil at the breather cap one hour later.
+
+The expansion value is approximate. It depends on the oil.
+
+## Back to the cold tractor
+
+The question was what the oil does, and which property changed in twenty minutes.
+
+The oil transmits the power, lubricates, seals, removes heat, carries particles and protects from corrosion. The property that changed was the viscosity. At 10 °F (-12 °C) the oil was too thick. Atmospheric pressure could not push it into the pump fast enough, so the pump chambers did not fill completely. The pump was noisy and delivered less oil, and the loader was slow. The thick oil also used more pressure in the lines. When the oil warmed, its viscosity decreased into the operating range, the pump filled, and the loader returned to its normal speed.
+
+The correct response to a cold start is patience. The operator lets the engine run at a low speed and moves the cylinders slowly without load until the oil is warm. Lesson 2.2 examines viscosity and its change with temperature. Lesson 2.3 examines what happens at the pump inlet.
 
 ## Check your understanding
 
-??? question "Check your understanding 1: The only lubricant"
-    A pump has no grease fittings and no separate oil supply. What lubricates it?
+??? question "Check your understanding 1: \"Oil is oil\""
+    A neighbor states that any clean oil can be used in the hydraulic system of a tractor, because "oil is oil". Give two functions of the fluid that this statement ignores.
 
-    **Answer:** the hydraulic oil that it pumps.
+    On most tractors the same fluid lubricates the gears and gives the wet brakes and clutches the correct friction. It also contains the additives that protect the pump from wear and the metal from corrosion. A fluid with the wrong viscosity or the wrong additives can perform one function and fail in the others.
 
-    **Why it matters:** oil that is too thin, dirty or worn out lubricates the pump poorly, and the pump wears fast.
+??? question "Check your understanding 2: Two properties"
+    Two oils have the same viscosity at 104 °F (40 °C). Oil A has a viscosity index of 95, and oil B has a viscosity index of 150. Which oil is thicker on a cold morning, and which oil is thicker when the system is hot?
 
-??? question "Check your understanding 2: Universal tractor fluid"
-    Why can a plain anti-wear hydraulic oil be a poor choice for a tractor that has one oil supply for the transmission, the brakes and the hydraulics?
+    Oil A is thicker on the cold morning and thinner when the system is hot. A higher viscosity index means a smaller change of viscosity with temperature, so oil B stays closer to its value at 104 °F (40 °C) in both directions.
 
-    **Answer:** on that tractor the oil must also lubricate the gears and give the wet brakes and clutches the correct friction. A plain hydraulic oil is not made for those functions. The brakes can chatter or slip, and the gears can wear.
+??? question "Check your understanding 3: The lowest point"
+    Water enters a reservoir through a damaged breather cap. Where does it collect, and which property explains this?
 
-??? question "Check your understanding 3: Milky oil"
-    The oil in the sight glass looks milky. What does this show, and what are two possible sources?
+    At the bottom, at the drain plug. Water has a higher density than oil, and an oil with good demulsibility separates from the water.
 
-    **Answer:** water in the oil. Possible sources are condensation in the reservoir, a damaged breather or seal, pressure washing, or a leaking oil cooler.
+## What to remember
 
-## On the farm
-
-**One oil, many functions.** On many tractors the transmission housing is the hydraulic reservoir. The same oil goes through the gears, the wet brakes, the steering and the remote valves. Oil from the tractor also fills the cylinders and hoses of every implement that is connected to it. An implement that was last used on a tractor with a different or dirty fluid brings that fluid with it. Keep couplers clean and capped.
-
-**Check the level the way the manual states.** The manual gives the position of the cylinders and the engine state for the level check, for example "all cylinders retracted, engine off." Extended cylinders hold oil that is missing from the reservoir, so the level reads low.
-
-**Handle oil with care.** Used oil must be collected and recycled, not poured on the ground. Wear gloves: long contact with oil harms the skin.
-
-## Common mistakes
-
-- **Saying "oil is oil".** Fluid types differ in viscosity and additives. Use the one that the manual names.
-- **Mixing fluid types.** Additives of different fluids can work against each other.
-- **Ignoring how the oil looks.** Milky, foamy or dark oil is a sign of a problem.
-- **Topping up with any oil on the shelf.** The wrong oil can damage wet brakes, clutches and pumps.
-- **Thinking that oil cannot be compressed at all.** It compresses about 1% at working pressure, and air in it compresses far more.
-
-## Key points
-
-- Hydraulic oil carries power, lubricates, seals, carries heat away, carries dirt to the filter and protects from rust.
-- The oil is the only lubricant of the pumps, valves and motors.
-- Additives do much of the protection, and they are used up with time and heat.
-- Many tractors use one fluid for the transmission, the wet brakes and the hydraulics. Machines with a separate reservoir often use anti-wear hydraulic oil.
-- Use the fluid that the operator's manual names, and do not mix types.
-- Oil compresses about 1% at working pressure. Air in the oil compresses far more.
-- Milky oil shows water. Foamy oil shows air. Dark oil with a burnt smell shows heat or age. Particles show dirt or wear.
+- The oil transmits power, lubricates, seals, removes heat, carries particles to the filter and protects from corrosion. It is the only lubricant of the pumps, the valves and the hydraulic motors.
+- Viscosity is the most important property of a hydraulic fluid, and it changes strongly with temperature. The viscosity index states how strongly.
+- Oil expands by approximately 0.04% for each °F (0.07% for each °C), so the reservoir needs space for warm oil.
+- The common fluids are anti-wear hydraulic oil, tractor hydraulic and transmission fluid, biodegradable fluid and fire-resistant fluid. The manual specifies the fluid, and types are not mixed.
+- Additives perform specific functions, and they are consumed in service.
+- The appearance of an oil sample indicates water, air, oxidation or wear.
 
 ## Quick quiz
 
 Select an answer. You can try again as often as you like. Nothing is recorded.
 
-<div class="kq" data-ok="3" markdown>
-**1. Which of these is not a function of the oil?**
+<div class="kq" data-ok="2" markdown>
+**1. A loader is slow and its pump is noisy for the first minutes on a very cold morning. Which property of the oil is the cause?**
 
-- To carry power
-- To lubricate
-- To make the flow
+- Its density is too low
+- Its viscosity is too high
+- Its flash point is too low
 
-The pump makes the flow. The oil carries power, lubricates, seals, cools, carries dirt to the filter and protects from rust.
+Cold oil is thick. It does not fill the pump completely, so the pump is noisy and delivers less oil.
 {: .why }
 </div>
 
 <div class="kq" data-ok="1" markdown>
-**2. The oil on the dipstick looks milky. What does this show?**
+**2. What lubricates the pump of a hydraulic system?**
 
-- Water in the oil
-- Air in the oil
-- Normal oil
-
-Water mixed into oil makes it milky.
-{: .why }
-</div>
-
-<div class="kq" data-ok="2" markdown>
-**3. The oil in the reservoir is foamy. What does this show?**
-
-- Water in the oil
-- Air in the oil
-- Worn additives
-
-Foam is air that is mixed into the oil.
-{: .why }
-</div>
-
-<div class="kq" data-ok="2" markdown>
-**4. Which fluid do you put into a hydraulic system?**
-
-- The cheapest hydraulic oil
-- The fluid that the operator's manual names
-- Engine oil of the same thickness
-
-The manufacturer chose the fluid for the pumps, the seals and, on many tractors, the wet brakes and the transmission.
-{: .why }
-</div>
-
-<div class="kq" data-ok="2" markdown>
-**5. What lubricates a hydraulic pump?**
-
-- A separate grease supply
 - The hydraulic oil itself
-- Nothing. It runs dry
+- A separate supply of grease
+- The engine oil
 
-The oil is the only lubricant of the pumps, valves and motors.
+Pumps, valves and hydraulic motors have no separate lubrication system.
+{: .why }
+</div>
+
+<div class="kq" data-ok="3" markdown>
+**3. What does a high viscosity index mean?**
+
+- The oil is thick
+- The oil is thin
+- The viscosity of the oil changes little with temperature
+
+The viscosity index describes the change of viscosity with temperature, not the viscosity itself.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**4. A system holds 50 gal (190 L) of oil, and the oil warms by 100 °F (55 °C). By approximately how much does its volume increase?**
+
+- 0.2 gal (0.7 L)
+- 2 gal (7 L)
+- 20 gal (70 L)
+
+The oil expands by approximately 0.04% for each °F (0.07% for each °C): approximately 4% for this temperature change.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**5. Which fluid is specified for a tractor in which one oil supplies the transmission, the wet brakes and the hydraulic system?**
+
+- Tractor hydraulic and transmission fluid
+- Anti-wear hydraulic oil of grade ISO VG 46
+- A fire-resistant water-glycol fluid
+
+This fluid lubricates the gears, gives the brakes and clutches the correct friction, and functions as a hydraulic oil.
 {: .why }
 </div>
 
 ## Practice questions
 
-??? question "Practice 1: Match the function"
-    Which function of the oil fails first in each case? (a) The oil is so hot and thin that the loader drifts down. (b) The filter was removed and not replaced. (c) Water stands in the reservoir all winter.
+??? question "Practice 1: Function and failure"
+    For each observation, name the function of the oil that has failed: (a) the oil in the reservoir is too hot to touch, (b) metal particles are in the oil of a nearly new pump, (c) rust is on the inside of the reservoir cover.
 
-    **Answer:** (a) seal. (b) carry dirt: the particles stay in the oil. (c) protect from rust.
+    (a) Remove heat. (b) Lubricate. (c) Protect from corrosion.
 
-??? question "Practice 2: Which fluid?"
-    A skid steer loader has a separate hydraulic reservoir. Its manual names an anti-wear hydraulic oil of ISO VG 46. The shop has a drum of universal tractor fluid. Should you fill the loader with it?
-
-    **Answer:** no, unless the manual lists that fluid as approved. Use the fluid that the manual names.
-
-??? question "Practice 3: Read the sample"
-    An oil sample is dark and smells burnt. The operator says that the loader has been used all week to push into a pile with the lever held. Explain the link.
-
-    **Answer:** holding the lever with the cylinder stopped keeps the relief valve open. All the pump power then becomes heat in the oil (Lesson 5.4). The heat has aged the oil. Change the oil and the filters, and change the way the loader is used.
-
-??? question "Practice 4: Compression"
+??? question "Practice 2: Expansion"
     === "US customary"
 
-        A column of oil 30 in long goes from 0 to 2,000 psi. Use \( \beta \) = 250,000 psi. How much shorter does it become?
+        A log splitter holds 6 gal of oil. The oil warms from 30 °F to 150 °F. Calculate the increase in volume, with an expansion of 0.04% for each °F.
 
-        **Answer:** \( 2{,}000 / 250{,}000 = 0.008 \). \( 0.008 \times 30 = 0.24 \) in.
+        \( \Delta V = 6 \times 0.0004 \times 120 = 0.29 \) gal, which is approximately 2.3 pints.
 
     === "SI (metric)"
 
-        A column of oil 800 mm long goes from 0 to 14 MPa. Use \( \beta \) = 1,700 MPa. How much shorter does it become?
+        A log splitter holds 24 L of oil. The oil warms from 0 °C to 65 °C. Calculate the increase in volume, with an expansion of 0.07% for each °C.
 
-        **Answer:** \( 14 / 1{,}700 = 0.0082 \). \( 0.0082 \times 800 = 6.6 \) mm.
+        \( \Delta V = 24 \times 0.0007 \times 65 = 1.1 \) L.
 
-??? question "Practice 5: The level check"
-    A front loader is raised and the oil level in the sight glass is below the mark. Should you add oil at once?
+??? question "Practice 3: Weight of the oil"
+    === "US customary"
 
-    **Answer:** no. Lower the loader and put the machine in the state that the manual gives for the level check. The raised cylinders hold oil. If you fill to the mark with the loader raised, the reservoir can overflow when the loader comes down.
+        A drum contains 55 gal of hydraulic oil with a density of 7.3 lb/gal. Calculate the weight of the oil. Water has a density of 8.34 lb/gal. Calculate the specific gravity of the oil.
 
-??? question "Practice 6: Explain"
-    Explain to the neighbor in the practical question why "oil is oil" is wrong. Use two functions of the oil in your answer.
+        \( 55 \times 7.3 = 402 \) lb. The specific gravity is \( 7.3 / 8.34 = 0.88 \).
 
-    **Answer (example):** the oil is the only lubricant of the pump, so it needs the correct anti-wear additives and thickness. On a tractor the same oil runs the wet brakes, so it must give the correct friction. An oil that is good at one function can be poor at another.
+    === "SI (metric)"
+
+        A drum contains 208 L of hydraulic oil with a density of 0.87 kg/L. Calculate the mass of the oil. Water has a density of 1.00 kg/L. State the specific gravity of the oil.
+
+        \( 208 \times 0.87 = 181 \) kg. The specific gravity is 0.87.
+
+??? question "Practice 4: Select the fluid"
+    Name a suitable type of fluid for each machine: (a) a log splitter with its own reservoir, (b) a tractor with one oil for the transmission and the hydraulic system, (c) a harvester that works in a stream bed, (d) a press beside a furnace.
+
+    (a) Anti-wear hydraulic oil. (b) Tractor hydraulic and transmission fluid. (c) Biodegradable fluid. (d) Fire-resistant fluid. In each case the manual of the machine has the final word.
+
+??? question "Practice 5: Old oil"
+    The oil of a machine looks clear after 3,000 hours of operation, and the owner decides not to change it. Give one reason for the change that the appearance does not show.
+
+    The additives are consumed in service. Oil with exhausted anti-wear and anti-oxidation additives can look clear and still protect the pump poorly.
 
 ## Challenge problem
 
-After a winter of storage outside, the oil on the dipstick of a tractor looks milky. Explain the most likely cause, name two functions of the oil that are harmed, and state what the owner should do before the tractor works again.
+A contractor moves a skid steer loader from a region with summer temperatures of 100 °F (38 °C) to a region with winter temperatures of -20 °F (-29 °C). The manual permits two fluids: an oil with a viscosity index of 100 and a pour point of -10 °F (-23 °C), and an oil of the same grade with a viscosity index of 160 and a pour point of -40 °F (-40 °C). (a) Which fluid is suitable for the winter region, and which two properties decide this? (b) The machine holds 12 gal (45 L). Calculate the change in the volume of the oil between a cold start at -20 °F (-29 °C) and an operating temperature of 160 °F (71 °C). (c) State what the operator should do in the first minutes after a cold start, and why.
 
 ??? question "What a good answer includes"
-    - Water entered the oil: condensation in a reservoir that warms and cools, or rain through a bad cap, breather or seal.
-    - Functions harmed: lubrication and protection from rust. The additives are also damaged.
-    - Do not work the machine with this oil. Find and repair the place where the water entered.
-    - Drain and replace the oil and the filters as the manual states. A badly contaminated system may need a second change.
+    - (a) The second fluid. Its pour point is below the lowest starting temperature, so it still flows, and its higher viscosity index means that it is less thick when cold and less thin when hot. The first fluid does not flow at -20 °F (-29 °C).
+    - (b) US customary: \( 12 \times 0.0004 \times 180 = 0.86 \) gal. SI: \( 45 \times 0.0007 \times 100 = 3.2 \) L.
+    - (c) Let the engine run at a low speed and move the cylinders slowly without load until the oil is warm. Cold oil is too thick to fill the pump completely, and a pump that does not fill is damaged by cavitation.
 
 
 *[psi]: pounds per square inch
 *[MPa]: megapascals
+*[cSt]: centistokes, which are square millimeters per second
+*[VI]: viscosity index
+*[ISO VG]: ISO viscosity grade
