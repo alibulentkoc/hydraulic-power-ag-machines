@@ -17,9 +17,9 @@ This is the first lesson of the book. It assumes no earlier knowledge of hydraul
 
 Operate the loader before you read further. No calculation is necessary at this stage. Move the lever and observe both the loader and the oil in its lines. The circuit diagram beside the loader represents the same system with standard symbols.
 
-<iframe class="interactive" src="../ch04-log-splitter/interactive/loader.html" title="Front-end loader: a lever with Raise, Hold and Lower, sliders for engine speed and bucket load, a side view of the tractor and loader with its lift cylinder, a circuit diagram of the lift circuit with ISO symbols, and a table that states the pump flow, cylinder speed, lift time, cylinder force and the state of the relief valve"></iframe>
+<iframe class="interactive" src="../ch10-log-splitter/interactive/loader.html" title="Front-end loader: a lever with Raise, Hold and Lower, sliders for engine speed and bucket load, a side view of the tractor and loader with its lift cylinder, a circuit diagram of the lift circuit with ISO symbols, and a table that states the pump flow, cylinder speed, lift time, cylinder force and the state of the relief valve"></iframe>
 
-[Open the loader in a new tab](../ch04-log-splitter/interactive/loader.html){target="_blank" rel="noopener"}
+[Open the loader in a new tab](../ch10-log-splitter/interactive/loader.html){target="_blank" rel="noopener"}
 
 1. Select **Raise**. Follow the high-pressure oil (red) from the pump to the lift cylinders.
 2. Select **Hold**. Determine what keeps the bucket raised.
@@ -117,7 +117,7 @@ Hydraulic power has four principal advantages on a mobile machine.
 It also has three disadvantages.
 
 - Lower efficiency. Part of the input power is converted into heat. For a function that runs for long periods at constant speed, a mechanical drive usually has lower losses.
-- Sensitivity to contamination. The system depends on clean oil and on seals in good condition, and most failures begin with contamination or leakage. Chapter 14 covers this subject.
+- Sensitivity to contamination. The system depends on clean oil and on seals in good condition, and most failures begin with contamination or leakage. Chapter 7 covers this subject.
 - Hazards from oil under pressure. Lesson 1.2 covers safe working practice.
 
 Designers therefore select hydraulic power where a machine requires large forces, flexible routing and simple control, and they select mechanical drives where efficiency at constant speed is the main requirement.

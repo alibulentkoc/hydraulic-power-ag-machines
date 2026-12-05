@@ -71,63 +71,83 @@ nav:
       - "2.2 Force Multiplication: The Bottle Jack": ch02-bottle-jack/02-force-multiplication-bottle-jack.md
       - "2.3 Holding the Load: The Check Valve": ch02-bottle-jack/03-holding-a-load.md
       - "Review, problems and assignment": ch02-bottle-jack/review.md
-  - "3. The Shop Press: Pumps, Pressure Control Valves and the Oil":
+  - "3. The Shop Press":
       - ch03-shop-press/index.md
       - "3.1 The Parts of a Hydraulic System": ch03-shop-press/01-parts-of-a-system.md
-      - "3.2 The Reservoir": ch03-shop-press/02-the-reservoir.md
-      - "3.3 How a Pump Makes Flow": ch03-shop-press/03-how-a-pump-makes-flow.md
-      - "3.4 Gear, Vane and Piston Pumps": ch03-shop-press/04-gear-vane-and-piston-pumps.md
-      - "3.5 Pump Flow, Power and Efficiency": ch03-shop-press/05-pump-flow-power-and-efficiency.md
-      - "3.6 The Relief Valve": ch03-shop-press/06-the-relief-valve.md
-      - "3.7 Reducing, Sequence and Counterbalance Valves": ch03-shop-press/07-reducing-sequence-counterbalance.md
-      - "3.8 Contamination and Filters": ch03-shop-press/08-contamination-and-filters.md
-      - "3.9 What the Oil Does": ch03-shop-press/09-what-the-oil-does.md
-      - "3.10 Viscosity and Temperature": ch03-shop-press/10-viscosity-and-temperature.md
-      - "3.11 Air in the Oil: Aeration and Cavitation": ch03-shop-press/11-air-in-the-oil.md
-  - "4. The Log Splitter: Direction, Force and Speed":
-      - ch04-log-splitter/index.md
-      - "4.1 How a Directional Control Valve Works": ch04-log-splitter/01-how-a-dcv-works.md
-      - "4.2 Cylinder Types and Parts": ch04-log-splitter/02-cylinder-types.md
-      - "4.3 Cylinder Force and Speed": ch04-log-splitter/03-force-and-speed.md
-      - "4.4 Flow, Pressure and Power": ch04-log-splitter/04-flow-pressure-and-power.md
-  - "5. The Liftgate: A Switch Operates the Valve":
-      - ch05-liftgate/index.md
-      - "5.1 Solenoid Valves: Control with a Switch": ch05-liftgate/01-solenoid-valves.md
-      - "5.2 Wiring a Valve and Finding Electrical Faults": ch05-liftgate/02-wiring-a-valve.md
-  - "6. The Front-End Loader: Control, Holding and Lines":
-      - ch06-front-end-loader/index.md
-      - "6.1 Center Types: Closed, Tandem, Open and Float": ch06-front-end-loader/01-center-types.md
-      - "6.2 How a Flow Control Valve Sets the Speed": ch06-front-end-loader/02-how-a-flow-control-valve-works.md
-      - "6.3 Meter-In, Meter-Out and Bleed-Off": ch06-front-end-loader/03-meter-in-meter-out-bleed-off.md
-      - "6.4 Will the Rod Buckle?": ch06-front-end-loader/04-buckling.md
-      - "6.5 Hoses, Tubes, Pipes and Fittings": ch06-front-end-loader/05-hoses-tubes-and-fittings.md
-      - "6.6 Sizing a Line: Velocity and Pressure Rating": ch06-front-end-loader/06-sizing-a-line.md
-      - "6.7 Holding a Raised Load: Pilot-Operated Check Valves": ch06-front-end-loader/07-holding-a-raised-load.md
-  - "7. The Auger and the Fan: Hydraulic Motors":
-      - ch07-auger-and-fan/index.md
-      - "7.1 How a Hydraulic Motor Works": ch07-auger-and-fan/01-how-a-motor-works.md
-      - "7.2 Motor Speed, Torque and Power": ch07-auger-and-fan/02-motor-speed-torque-and-power.md
-  - "8. The Conveyor and the Mower: Motor Drives":
-      - ch08-conveyor-and-mower/index.md
-  - "9. The Clamp and the Grinder: One Pump, Two Actuators":
-      - ch09-clamp-and-grinder/index.md
-  - "10. The Spreader Truck: Priority and Supply":
-      - ch10-spreader-truck/index.md
-  - "11. The Sprayer Boom: Cylinders Together and Sensors":
-      - ch11-squeeze-and-boom/index.md
-      - "11.1 Proportional Valves, Sensors and Closed-Loop Control": ch11-squeeze-and-boom/01-proportional-valves-and-closed-loop.md
-  - "12. The Pick-and-Place Arm: A Design Project":
-      - ch12-pick-and-place-arm/index.md
-      - "12.1 Sizing a System from the Load": ch12-pick-and-place-arm/01-sizing-a-system.md
-  - "13. Reading a Full Circuit":
-      - ch13-reading-a-full-circuit/index.md
-      - "13.1 Reading a Circuit: States and Paths": ch13-reading-a-full-circuit/01-reading-a-circuit.md
-  - "14. Keeping the System in Good Condition":
-      - ch14-system-condition/index.md
-      - "14.1 Heat, the Reservoir and Coolers": ch14-system-condition/01-heat-reservoir-and-coolers.md
-  - "15. Electronic Control on the Tractor and the Combine":
-      - ch15-electronic-control/index.md
-      - "15.1 CAN Bus, ISOBUS and PID Control": ch15-electronic-control/01-can-bus-isobus-and-pid.md
+  - "4. Reservoirs":
+      - ch04-reservoirs/index.md
+      - "4.1 The Reservoir": ch04-reservoirs/01-the-reservoir.md
+  - "5. Pumps":
+      - ch05-pumps/index.md
+      - "5.1 How a Pump Makes Flow": ch05-pumps/01-how-a-pump-makes-flow.md
+      - "5.2 Gear, Vane and Piston Pumps": ch05-pumps/02-gear-vane-and-piston-pumps.md
+      - "5.3 Pump Flow, Power and Efficiency": ch05-pumps/03-pump-flow-power-and-efficiency.md
+  - "6. Pressure Control Valves":
+      - ch06-pressure-control-valves/index.md
+      - "6.1 The Relief Valve": ch06-pressure-control-valves/01-the-relief-valve.md
+      - "6.2 Reducing, Sequence and Counterbalance Valves": ch06-pressure-control-valves/02-reducing-sequence-counterbalance.md
+  - "7. Filters":
+      - ch07-filters/index.md
+      - "7.1 Contamination and Filters": ch07-filters/01-contamination-and-filters.md
+  - "8. Gauges and Flow Meters":
+      - ch08-gauges-and-flow-meters/index.md
+  - "9. Hydraulic Oil":
+      - ch09-hydraulic-oil/index.md
+      - "9.1 What the Oil Does": ch09-hydraulic-oil/01-what-the-oil-does.md
+      - "9.2 Viscosity and Temperature": ch09-hydraulic-oil/02-viscosity-and-temperature.md
+      - "9.3 Air in the Oil: Aeration and Cavitation": ch09-hydraulic-oil/03-air-in-the-oil.md
+  - "10. The Log Splitter":
+      - ch10-log-splitter/index.md
+      - "10.1 Cylinder Force and Speed": ch10-log-splitter/01-force-and-speed.md
+      - "10.2 Flow, Pressure and Power": ch10-log-splitter/02-flow-pressure-and-power.md
+  - "11. Directional Control Valves":
+      - ch11-directional-control-valves/index.md
+      - "11.1 How a Directional Control Valve Works": ch11-directional-control-valves/01-how-a-dcv-works.md
+      - "11.2 Center Types: Closed, Tandem, Open and Float": ch11-directional-control-valves/02-center-types.md
+      - "11.3 Solenoid Valves: Control with a Switch": ch11-directional-control-valves/03-solenoid-valves.md
+  - "12. Cylinders":
+      - ch12-cylinders/index.md
+      - "12.1 Cylinder Types and Parts": ch12-cylinders/01-cylinder-types.md
+      - "12.2 Will the Rod Buckle?": ch12-cylinders/02-buckling.md
+  - "13. The Liftgate":
+      - ch13-liftgate/index.md
+      - "13.1 Wiring a Valve and Finding Electrical Faults": ch13-liftgate/01-wiring-a-valve.md
+  - "14. The Front-End Loader":
+      - ch14-front-end-loader/index.md
+      - "14.1 Holding a Raised Load: Pilot-Operated Check Valves": ch14-front-end-loader/01-holding-a-raised-load.md
+  - "15. Flow Control Valves":
+      - ch15-flow-control-valves/index.md
+      - "15.1 How a Flow Control Valve Sets the Speed": ch15-flow-control-valves/01-how-a-flow-control-valve-works.md
+      - "15.2 Meter-In, Meter-Out and Bleed-Off": ch15-flow-control-valves/02-meter-in-meter-out-bleed-off.md
+  - "16. Hoses, Tubes and Fittings":
+      - ch16-hoses-tubes-and-fittings/index.md
+      - "16.1 Hoses, Tubes, Pipes and Fittings": ch16-hoses-tubes-and-fittings/01-hoses-tubes-and-fittings.md
+      - "16.2 Sizing a Line: Velocity and Pressure Rating": ch16-hoses-tubes-and-fittings/02-sizing-a-line.md
+  - "17. Hydraulic Motors":
+      - ch17-hydraulic-motors/index.md
+      - "17.1 How a Hydraulic Motor Works": ch17-hydraulic-motors/01-how-a-motor-works.md
+      - "17.2 Motor Speed, Torque and Power": ch17-hydraulic-motors/02-motor-speed-torque-and-power.md
+  - "18. The Conveyor and the Mower":
+      - ch18-conveyor-and-mower/index.md
+  - "19. The Clamp and the Grinder":
+      - ch19-clamp-and-grinder/index.md
+  - "20. The Spreader Truck":
+      - ch20-spreader-truck/index.md
+  - "21. The Sprayer Boom":
+      - ch21-sprayer-boom/index.md
+      - "21.1 Proportional Valves, Sensors and Closed-Loop Control": ch21-sprayer-boom/01-proportional-valves-and-closed-loop.md
+  - "22. The Pick-and-Place Arm: A Design Project":
+      - ch22-pick-and-place-arm/index.md
+      - "22.1 Sizing a System from the Load": ch22-pick-and-place-arm/01-sizing-a-system.md
+  - "23. Reading a Full Circuit":
+      - ch23-reading-a-full-circuit/index.md
+      - "23.1 Reading a Circuit: States and Paths": ch23-reading-a-full-circuit/01-reading-a-circuit.md
+  - "24. Heat and Coolers":
+      - ch24-heat-and-coolers/index.md
+      - "24.1 Heat, the Reservoir and Coolers": ch24-heat-and-coolers/01-heat-reservoir-and-coolers.md
+  - "25. Electronic Control on the Tractor and the Combine":
+      - ch25-electronic-control/index.md
+      - "25.1 CAN Bus, ISOBUS and PID Control": ch25-electronic-control/01-can-bus-isobus-and-pid.md
   - Appendices:
       - "A. Equation card": appendices/equation-card.md
       - "B. Symbols": appendices/symbols.md

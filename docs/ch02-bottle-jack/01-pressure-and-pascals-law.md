@@ -104,7 +104,7 @@ The operating pressure depends on the machine. Use the value in the operator's m
 
 ### Gauge pressure and absolute pressure
 
-The atmosphere acts on every surface with about 14.7 psi (0.1 MPa). A hydraulic gauge reads zero in open air, so it indicates the pressure above atmospheric pressure. This is the **gauge pressure**. The **absolute pressure** is the gauge pressure plus the atmospheric pressure. All pressures in this book are gauge pressures unless the text states otherwise. Absolute pressure becomes important at the pump inlet, where the pressure is below atmospheric (Chapter 3).
+The atmosphere acts on every surface with about 14.7 psi (0.1 MPa). A hydraulic gauge reads zero in open air, so it indicates the pressure above atmospheric pressure. This is the **gauge pressure**. The **absolute pressure** is the gauge pressure plus the atmospheric pressure. All pressures in this book are gauge pressures unless the text states otherwise. Absolute pressure becomes important at the pump inlet, where the pressure is below atmospheric (Chapter 5).
 
 ## Pascal's law
 
@@ -120,7 +120,7 @@ Three consequences follow for a machine.
 
 A hose therefore does not transmit force as a rod does. It transmits pressure, and at the cylinder that pressure acts on the piston area and produces the force. A hose of small diameter can supply a cylinder that lifts several tons.
 
-Pascal's law applies to oil at rest. When oil flows, friction in the hoses and the valves causes a pressure loss, so a gauge near the pump indicates a higher pressure than a gauge farther downstream. Chapter 6 covers this pressure loss.
+Pascal's law applies to oil at rest. When oil flows, friction in the hoses and the valves causes a pressure loss, so a gauge near the pump indicates a higher pressure than a gauge farther downstream. Chapter 16 covers this pressure loss.
 
 Two secondary effects are small enough to neglect in most calculations. The weight of the oil raises the pressure at the bottom of a column by about 0.4 psi for each foot of height (about 0.009 MPa for each meter), which is negligible at an operating pressure of 2,500 psi (17.5 MPa). It is significant only at the pump inlet, where the pressures are very low.
 
@@ -188,7 +188,7 @@ The compressibility of oil has three practical consequences.
 - A cylinder under load acts as a very stiff spring, not as a rigid support. A long column of oil, a long hose (which also expands under pressure) or a large cylinder gives a softer response, which matters where a load must hold an exact position.
 - Compressed oil stores energy. When a valve opens suddenly on a large volume of oil at high pressure, the oil expands and causes a pressure shock.
 
-A gas behaves very differently. It is highly compressible and acts as a soft spring, so a cylinder that is filled with air cannot hold a heavy load at an exact position. Air that is mixed into hydraulic oil lowers the bulk modulus of the mixture sharply and causes the same fault: the cylinder responds slowly and moves irregularly (Chapter 10). This is the reason that hydraulic systems use a liquid, and that the liquid must be kept free of air.
+A gas behaves very differently. It is highly compressible and acts as a soft spring, so a cylinder that is filled with air cannot hold a heavy load at an exact position. Air that is mixed into hydraulic oil lowers the bulk modulus of the mixture sharply and causes the same fault: the cylinder responds slowly and moves irregularly (Chapter 9). This is the reason that hydraulic systems use a liquid, and that the liquid must be kept free of air.
 
 ## Test the law: pressure in a closed container
 

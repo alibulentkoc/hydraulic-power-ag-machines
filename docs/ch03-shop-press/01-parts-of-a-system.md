@@ -1,6 +1,6 @@
 # Lesson 3.1 The Parts of a Hydraulic System
 
-<p class="lesson-path">Chapter 3. The Shop Press: Pumps, Pressure Control Valves and the Oil | Lesson 3.1 of 11</p>
+<p class="lesson-path">Chapter 3. The Shop Press | Lesson 3.1 of 1</p>
 
 In the bottle jack of Chapter 2, the hand supplied the power, and the oil moved only during a stroke of the handle. A powered shop press replaces the hand and the pump plunger with an electric motor and a pump that run continuously. This change has three consequences. The oil from the pump needs a path at every moment, also when the cylinder does not move. The pressure needs a limit, because the electric motor does not stop when the load becomes too large. And the oil circulates continuously, so it must be stored, cooled and cleaned.
 
@@ -84,7 +84,7 @@ The pressure in a hydraulic system is therefore a result of the resistance to th
 
 ## The relief valve limits the pressure
 
-Without protection, the pressure at the end of the pressing stroke would increase until a hose bursts, a seal fails, the pump breaks or the electric motor stalls. The **relief valve** prevents this. It is connected between the pressure line and the reservoir. A spring holds a poppet on a seat, as in the overload relief valve of the jack. When the pressure reaches the **relief valve setting**, the oil lifts the poppet, the pump flow passes through the relief valve to the reservoir, and the pressure stops increasing. Lesson 3.6 examines this valve in detail.
+Without protection, the pressure at the end of the pressing stroke would increase until a hose bursts, a seal fails, the pump breaks or the electric motor stalls. The **relief valve** prevents this. It is connected between the pressure line and the reservoir. A spring holds a poppet on a seat, as in the overload relief valve of the jack. When the pressure reaches the **relief valve setting**, the oil lifts the poppet, the pump flow passes through the relief valve to the reservoir, and the pressure stops increasing. Lesson 6.1 examines this valve in detail.
 
 The relief valve setting determines the largest force of the press. It is the relief valve setting multiplied by the cross-sectional area of the piston:
 
@@ -124,7 +124,7 @@ The DCV has four ports. P is connected to the pump, T to the reservoir, and A an
 - Hold: the DCV blocks A and B, so the oil in the cylinder cannot leave and the ram stays in its position. The DCV connects P to T, so the pump flow returns to the reservoir at low pressure.
 - Retract: the DCV connects P to B, the rod end of the cylinder, and connects A to T. The ram moves away from the part.
 
-Other valves connect the ports in the center position in other ways. Chapter 6 compares them.
+Other valves connect the ports in the center position in other ways. Chapter 11 compares them.
 
 The relief valve symbol can be read with the same rules. The arrow in the box is beside the flow line, which shows that the valve is normally closed. The dashed pilot line brings the pressure of the inlet to one side of the box, and the spring acts on the other side. When the pressure overcomes the spring, the arrow moves in line with the ports and the oil passes. The oblique arrow through the spring shows that the setting is adjustable.
 
@@ -190,7 +190,7 @@ The relief valve symbol can be read with the same rules. The arrow in the box is
 
     A part that requires more does not move, and the relief valve opens. The gauge in the animation indicates the same pressures.
 
-The calculation neglects friction in the cylinder and pressure losses in the lines and the DCV. A real press produces a slightly smaller force. Lesson 4.3 treats the force and the speed of a cylinder in full.
+The calculation neglects friction in the cylinder and pressure losses in the lines and the DCV. A real press produces a slightly smaller force. Lesson 10.1 treats the force and the speed of a cylinder in full.
 
 ## Check your understanding
 
@@ -219,7 +219,7 @@ The basic set of this lesson is easy to find on other machines, although the com
 
 On a tractor, the reservoir is often the housing of the transmission and the rear axle, and the same oil lubricates the gears. The pump and the main relief valve are inside the tractor. The visible components are the levers, the rear couplers, the hoses and the cylinders of the implement.
 
-On a log splitter, the engine, the pump, the reservoir, the DCV with its lever and the cylinder are all in view, and the relief valve is usually built into the body of the DCV. Chapter 4 uses this machine.
+On a log splitter, the engine, the pump, the reservoir, the DCV with its lever and the cylinder are all in view, and the relief valve is usually built into the body of the DCV. Chapter 10 uses this machine.
 
 An open relief valve can be heard. When an operator keeps the lever of a loader or a three-point hitch in position after the cylinder has stopped, the sound of the engine changes, and a hiss or a squeal comes from the valve. This sound indicates that the power of the pump is converted into heat. The correct response is to release the lever.
 

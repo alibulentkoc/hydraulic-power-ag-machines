@@ -350,3 +350,9 @@ Each family gets its complete coverage in the chapter where an application first
 - Flow control valves (Chapter 6).
 - Hydraulic motors (Chapter 7): all motor types.
 - Accumulators (to write, with the first application that uses one).
+
+## Chapter structure (decision of Dec 4, late): one chapter per component family
+
+An application is a short chapter (the machine and its circuit). Each component family that the application introduces follows as its own chapter. Do not pack the families into the application chapter.
+
+1 Hydraulic Power and Safety; 2 The Bottle Jack; 3 The Shop Press; 4 Reservoirs; 5 Pumps; 6 Pressure Control Valves; 7 Filters; 8 Gauges and Flow Meters; 9 Hydraulic Oil; 10 The Log Splitter; 11 Directional Control Valves; 12 Cylinders; 13 The Liftgate; 14 The Front-End Loader; 15 Flow Control Valves; 16 Hoses, Tubes and Fittings; 17 Hydraulic Motors; 18 The Conveyor and the Mower; 19 The Clamp and the Grinder; 20 The Spreader Truck; 21 The Sprayer Boom; 22 The Pick-and-Place Arm; 23 Reading a Full Circuit; 24 Heat and Coolers; 25 Electronic Control. An Accumulators chapter is still to place.

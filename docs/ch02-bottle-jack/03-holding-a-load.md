@@ -100,9 +100,9 @@ If the oil leaves at the leakage flow rate \( Q_\text{leak} \), the ram drifts d
 v_\text{drift} = \frac{Q_\text{leak}}{A_\text{ram}}
 \]
 
-where \( A_\text{ram} \) is the cross-sectional area of the ram. A leakage flow rate is a volume of oil per unit of time, for example in³/min or cm³/min. Chapter 3 uses flow rate for the oil that a pump delivers. Here the same quantity describes a leak.
+where \( A_\text{ram} \) is the cross-sectional area of the ram. A leakage flow rate is a volume of oil per unit of time, for example in³/min or cm³/min. Chapters 3 and 5 use flow rate for the oil that a pump delivers. Here the same quantity describes a leak.
 
-You saw the cause in step 5 of the animation. A particle of dirt on the seat holds the ball away from one side of the seat, and oil passes through the gap. A larger pressure pushes more oil through the same gap, so a damaged check valve leaks faster under a heavier load. Clean oil is therefore a requirement of every hydraulic system, including a jack. Chapter 14 covers contamination.
+You saw the cause in step 5 of the animation. A particle of dirt on the seat holds the ball away from one side of the seat, and oil passes through the gap. A larger pressure pushes more oil through the same gap, so a damaged check valve leaks faster under a heavier load. Clean oil is therefore a requirement of every hydraulic system, including a jack. Chapter 7 covers contamination.
 
 ## Worked example: a delivery check valve under load
 
@@ -222,7 +222,7 @@ A check valve is the simplest valve in hydraulics, and almost every machine has 
 
 The quick coupler shows a practical consequence of the force balance. The oil in a disconnected implement hose is trapped behind the poppet. If the hose lies in the sun, the oil expands, the pressure in the hose increases, and this pressure holds the poppet on its seat with a large force. The operator then cannot push the coupler into the tractor by hand until the trapped pressure is released in the way that the operator's manual describes.
 
-Later chapters add check valves that do more: a check valve that a pressure signal opens, so that a raised loader can be held and then lowered (Chapter 6), and check valves that are combined with other valves so that oil can bypass them in one direction.
+Later chapters add check valves that do more: a check valve that a pressure signal opens, so that a raised loader can be held and then lowered (Chapter 14), and check valves that are combined with other valves so that oil can bypass them in one direction.
 
 ## What to remember
 
