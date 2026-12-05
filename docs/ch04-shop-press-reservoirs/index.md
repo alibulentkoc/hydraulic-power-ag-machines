@@ -6,3 +6,5 @@ This chapter has 2 lessons:
 
 1. [4.1 The Parts of a Hydraulic System](01-parts-of-a-system.md)
 2. [4.2 The Reservoir](02-the-reservoir.md)
+
+The chapter ends with a [review page](review.md): a summary, key terms, review questions, problems and an assignment.

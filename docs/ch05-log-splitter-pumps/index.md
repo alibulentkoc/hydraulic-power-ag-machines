@@ -9,3 +9,5 @@ This chapter has 5 lessons:
 3. [5.3 Gear, Vane and Piston Pumps](03-gear-vane-and-piston-pumps.md)
 4. [5.4 Flow Rate, Oil Velocity and Power](04-flow-pressure-and-power.md)
 5. [5.5 Pump Efficiency: Leakage, Torque and a Pump Test](05-pump-flow-power-and-efficiency.md)
+
+The chapter ends with a [review page](review.md): a summary, key terms, review questions, problems and an assignment.
