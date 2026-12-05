@@ -9,6 +9,8 @@
     tank: function (x) { return '<path d="M' + (x - 16) + ',468 v12 h32 v-12"' + K + '/>'; },
     pump: function () { return '<circle cx="200" cy="420" r="22" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M200,398 l-8,13 h16 z" fill="#24292f"/>'; },
     engine: function () { return '<rect x="118" y="404" width="32" height="32" fill="#ffffff" stroke="#24292f" stroke-width="2"/><text x="134" y="425" font-size="15" text-anchor="middle" font-weight="700">M</text><path d="M150,417 H178 M150,423 H178"' + K + '/>'; },
+    // Electric motor: a circle with the letter M, joined to the pump by a shaft (two parallel lines).
+    motor: function () { return '<circle cx="134" cy="420" r="17" fill="#ffffff" stroke="#24292f" stroke-width="2"/><text x="134" y="425" font-size="15" text-anchor="middle" font-weight="700">M</text><path d="M151,417 H178 M151,423 H178"' + K + '/>'; },
     gauge: function () { return '<circle cx="260" cy="340" r="14" fill="#ffffff" stroke="#24292f" stroke-width="2"/><line x1="252" y1="348" x2="268" y2="332" stroke="#24292f" stroke-width="2" marker-end="url(#ia)"/>'; },
     relief: function (open) {
       // Normally closed: the arrow sits off the flow line, on the pilot side. Pilot pressure (dashed line,

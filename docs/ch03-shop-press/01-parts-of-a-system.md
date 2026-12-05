@@ -2,337 +2,367 @@
 
 <p class="lesson-path">Chapter 3. The Shop Press: A Pump, a Relief Valve and the Oil | Lesson 3.1 of 4</p>
 
-**A practical question.** A loader raises a bale and the operator lets the lever return to the center. The bale stays in the air, but the engine and the pump keep running. Where does the oil from the pump go now? And what happens if the operator tries to lift a load that is too heavy?
-
-## What you will be able to do
+In the bottle jack of Chapter 2, the hand supplied the power, and the oil moved only during a stroke of the handle. A powered shop press replaces the hand and the pump plunger with an electric motor and a pump that run continuously. This change has three consequences. The oil from the pump needs a path at every moment, also when the cylinder does not move. The pressure needs a limit, because the electric motor does not stop when the load becomes too large. And the oil circulates continuously, so it must be stored, cooled and cleaned.
 
 After this lesson, you will be able to:
 
-- Name the seven basic parts of a hydraulic system and state what each one does.
-- Trace the path of the oil when a cylinder raises a load, holds it and lowers it.
-- Explain what the relief valve does and name two conditions that make it open.
-- Recognize the standard symbol for each basic part in a circuit diagram.
+- Name the basic components of a powered hydraulic system, and state the function of each one.
+- Trace the path of the oil when the cylinder of a press extends, stops and retracts.
+- Explain why the pump produces flow and the resistance to that flow produces the pressure.
+- Calculate the pressure that a pressing force requires, and the largest force that a press can produce.
+- Identify the ISO 1219-1 symbol of each component, and read the three positions of a directional control valve (DCV).
 
-## Before you start
+The lesson builds on earlier lessons: the path of power from the prime mover to the load (Lesson 1.1); the oil pressure is the force divided by the area, \( p = F / A \) (Lesson 2.1); and the components of the bottle jack, which include a reservoir, a release valve and an overload relief valve (Lesson 2.2).
 
-This lesson uses these ideas from Lesson 1.1:
+## Operate the press first
 
-- The path of power: engine, pump, lines, control valve, actuator, load.
-- An **actuator** is a cylinder or a hydraulic motor.
+The animation shows a small shop press two times: as a drawing at the left, and as a circuit diagram with ISO 1219-1 symbols at the right. The two drawings move together. The press pushes a bushing into a housing. The electric motor and the pump run all the time.
 
-One new term is needed. **Pressure** is how hard the oil pushes on each square inch of a surface. Its unit is pounds per square inch (psi) in US customary units and megapascals (MPa) in SI units. One megapascal is 10 bar. Lesson 2.1 explains pressure in detail.
+<iframe class="interactive" src="interactive/basic-system.html" title="Powered shop press, as a simplified drawing and as an ISO circuit diagram: a lever with Press, Hold and Retract, sliders for the force that the part requires and for the relief valve setting, a button for a new part, and a table that states the pressure at the pump, the path of the pump flow, the force on the part, and the state of the cylinder and the relief valve"></iframe>
 
-!!! note "Units"
-    This book gives examples in US customary units and in SI units. Select a tab to choose. The animations follow your choice. The two versions use different round numbers; one is not a conversion of the other.
-
-## Seven basic parts
-
-Almost every hydraulic system has these seven parts. Large machines have many more parts, but they are additions to this basic set.
-
-<p class="table-caption">Table 3.1-1. The basic parts of a hydraulic system.</p>
-
-| Part | What it does | What you may notice when it has a problem |
-| --- | --- | --- |
-| Reservoir (tank) | Stores the oil. Lets air and heat leave the oil | Low oil level; foamy oil |
-| Pump | Pushes oil into the system. It makes flow | Slow functions; whining noise |
-| Relief valve | Limits the pressure. Protects all the other parts | Low force (set too low or stuck open); very high pressure (stuck closed) |
-| Directional control valve (DCV) | Sends oil to one side of the actuator or the other, or stops it | A load that drifts down; a function that does not respond |
-| Actuator (cylinder or motor) | Changes hydraulic power into force and motion | Leaks at the rod; a load that drifts down |
-| Lines (hoses, tubes, fittings) | Carry the oil between the parts | Leaks; worn or cracked hose covers |
-| Filter | Removes dirt from the oil | Slow or noisy operation when it is blocked |
-
-On a tractor, the valves that feed the rear couplers are directional control valves. Many manuals call them selective control valves (SCV). This book writes "tractor DCV (SCV)".
-
-### The pump makes flow, not pressure
-
-This is the most important idea in the lesson. The pump moves a volume of oil each minute. That is **flow**. The pump does not decide the pressure.
-
-Pressure appears only when something resists the flow. A heavy load resists strongly, so the pressure rises until it is high enough to move the load. A light load needs only a low pressure. If nothing resists the flow, the pressure stays close to zero even with the pump running.
-
-### The relief valve protects the system
-
-Think about what happens if the oil has nowhere to go. The cylinder reaches the end of its stroke, or the load is too heavy to move. The pump still pushes oil into the line. The pressure rises very fast. Without protection, a hose bursts, a seal fails or the pump breaks.
-
-The **relief valve** prevents this. Inside it, a spring holds a ball or a cone against a seat. When the pressure reaches the valve's **setting**, the oil pushes the ball off the seat. The pump flow then goes through the relief valve and back to the reservoir, and the pressure stops rising.
-
-The relief valve is a safety part, not a working part. When it is open, all the pump's power turns into heat in the oil. An operator who holds a lever after the cylinder has reached the end of its stroke heats the oil and wastes fuel.
-
-!!! warning "Safety: do not change a relief valve setting"
-    The manufacturer chooses the relief valve setting to protect the hoses, the pump and the structure of the machine. Turning it up to get more force can burst a hose or break a part. Only trained people adjust relief valves, with a pressure gauge and the manufacturer's procedure.
-
-## Symbols for the parts
-
-Hydraulic circuits are drawn with standard symbols, so that a technician anywhere can read them. The international standard is ISO 1219-1. This book uses its symbols in all circuit diagrams.
-
-<figure markdown>
-![Chart of eight symbols: reservoir, pump with engine, relief valve, pressure gauge, directional control valve, cylinder, filter and line types.](assets/basic-symbols.svg)
-<figcaption>Figure 3.1-1. Symbols for the basic parts, in the style of ISO 1219-1. <a href="assets/basic-symbols.svg" target="_blank" rel="noopener">Open the chart larger</a>.</figcaption>
-</figure>
-
-Four rules help you read any symbol:
-
-- **A symbol shows what a part does, not what it looks like.** It also does not show the size of the part or where it is on the machine.
-- **A valve is drawn with one box for each position.** The directional control valve here has three positions, so it has three boxes. The lines of the circuit connect to the box for the position the valve is in when nobody touches it. To read another position, imagine that the boxes slide until that box is at the lines.
-- **Arrows inside a box show the flow paths. A short T shows a blocked port.**
-- **Solid lines carry the working flow. Dashed lines are pilot lines:** they carry only a pressure signal. A dot shows that two lines are joined.
-
-Look at the relief valve symbol. The arrow is set to one side of the flow line, which means the valve is normally closed. The dashed pilot line brings the inlet pressure to one side of the valve. The spring pushes on the other side. When the pressure overcomes the spring, the arrow lines up with the flow line and oil passes. The slanted arrow through the spring means the setting is adjustable.
-
-## See it work
-
-The first drawing shows the seven parts connected as a working system. The second drawing shows the same system as a circuit diagram with ISO symbols. Both move together. The pump runs all the time, as it does on a machine with a simple gear pump. Predict first, then try each step.
-
-<iframe class="interactive" src="interactive/basic-system.html" title="Basic hydraulic system, as a simplified drawing and as an ISO circuit diagram: a lever with Raise, Hold and Lower, sliders for the load and the relief valve setting, and a table that states the pressure, the oil path, and the state of the cylinder and the relief valve"></iframe>
-
-[Open the system in a new tab](interactive/basic-system.html){target="_blank" rel="noopener"}
-
-**Try this:**
+[Open the animation in a new tab](interactive/basic-system.html){target="_blank" rel="noopener"}
 
 1. Answer the prediction question at the top.
-2. With the lever in **Hold**, find where the pump flow goes. Read the gauge.
-3. Select **Raise**. Follow the red line in both drawings. In the circuit diagram, see which box of the DCV is now at the lines. Read the gauge while the load rises.
-4. Keep **Raise** selected until the piston reaches the top. Watch the gauge and the relief valve. In the circuit diagram, the arrow in the relief valve symbol moves onto the flow line.
-5. Select **Lower**, then **Hold**.
-6. Increase the load in steps and select **Raise** each time. Find the load at which the cylinder no longer moves.
+2. With the lever in **Hold**, find the path of the pump flow in both drawings. Read the gauge.
+3. Select **Press**. Read the gauge while the ram moves toward the bushing, and read it again after the ram touches the bushing.
+4. Keep **Press** selected until the bushing is seated. Observe the gauge and the relief valve. In the circuit diagram, the arrow in the relief valve symbol moves onto the flow line.
+5. Select **Retract**, then **Hold**. In the circuit diagram, observe which box of the DCV is at the lines in each position.
+6. Select **New part**. Increase the force that the part requires in steps, and select **Press** each time. Find the force at which the ram stalls.
 
-The table under the drawings states the same results as text.
+## From the jack to the press
 
-In the circuit diagram the cylinder lies on its side, and the reservoir appears three times. This is normal. A circuit diagram shows connections, not positions, and each line that returns to the reservoir gets its own reservoir symbol.
+Every component of the jack has a counterpart in the press. Table 3.1-1 compares the two machines.
 
-### What the three lever positions do
+<p class="table-caption">Table 3.1-1. The components of the bottle jack and their counterparts in a powered shop press.</p>
 
-- **Raise:** the DCV connects the pump to the bottom of the cylinder (port A). The oil pushes the piston up. Oil above the piston leaves through port B and returns to the reservoir through the filter.
-- **Hold:** the DCV blocks both cylinder ports. The oil under the piston cannot leave, so the load stays up. In this valve, the pump flow passes straight through the valve to the reservoir at low pressure.
-- **Lower:** the DCV connects the pump to the top of the cylinder (port B). The oil under the piston returns to the reservoir.
+| Function | Bottle jack | Powered shop press |
+| --- | --- | --- |
+| Supply mechanical power | The hand, through the handle | An electric motor |
+| Convert mechanical power into hydraulic power | The pump plunger with two check valves, one stroke at a time | A pump that delivers oil continuously |
+| Direct the oil | The release valve, opened by hand to lower the load | A directional control valve (DCV) with three positions |
+| Limit the pressure | The overload relief valve | The relief valve |
+| Convert hydraulic power into force and motion | The ram, which the load pushes back | A double-acting cylinder, which the oil moves in both directions |
+| Store the oil | The reservoir around the ram | A reservoir |
+| Clean the oil | None | A filter in the return line |
+| Indicate the pressure | None | A pressure gauge |
 
-The valve in this drawing is one common type. Other valve and pump types behave differently in Hold. Chapters 4 and 13 compare them.
+The same components appear in almost every hydraulic system. A loader, a log splitter and a combine add more valves and more actuators, but they are additions to this basic set.
 
-## Worked example: will the relief valve open?
+## The basic components
 
-You do not need a calculation to use this system, but one simple comparison explains the result of step 6.
+<p class="table-caption">Table 3.1-2. The basic components of a powered hydraulic system.</p>
 
-**Equation:** pressure is force divided by area.
+| Component | Function | Sign of a fault |
+| --- | --- | --- |
+| Reservoir | Stores the oil, and lets air and heat leave it | Low oil level; foam in the oil |
+| Pump | Receives oil from the reservoir and delivers it to the system at a flow rate | Slow actuators; a whining noise |
+| Relief valve | Limits the system pressure and protects all other components | Low force, if the setting is too low or the valve does not close; excessive pressure, if the valve does not open |
+| Directional control valve (DCV) | Connects the pump to one side of the actuator or the other, or blocks the actuator | An actuator that does not respond; a loaded cylinder that drifts |
+| Actuator (cylinder or hydraulic motor) | Converts hydraulic power into force and motion | Oil at the rod seal; a loaded cylinder that drifts |
+| Lines (hoses, tubes and fittings) | Carry the oil between the components | Leaks; a worn or cracked hose cover |
+| Filter | Removes particles from the oil | Slow or noisy operation, if the filter is blocked |
+
+On a tractor, the valves that supply the rear couplers are directional control valves. Many manuals call them selective control valves (SCV). This book writes "tractor DCV (SCV)".
+
+## The pump produces flow, and the resistance produces pressure
+
+The pump of the press delivers a fixed volume of oil in each minute. This quantity is the **flow rate**. Its units are gallons per minute (gpm) and liters per minute (L/min). The pump does not determine the pressure.
+
+The pressing stroke that you observed in step 3 has three phases, and the gauge indicates a different pressure in each one, although the pump delivers the same flow rate in all three.
+
+During the approach, the ram moves toward the bushing and nothing resists it. The oil enters the cap end of the cylinder and moves the piston. The pressure is approximately zero.
+
+During pressing, the bushing resists the ram with a force. The pressure in the cap end of the cylinder increases until the force of the oil on the piston equals this force, and no further. The pressure is the force that the part requires divided by the cross-sectional area of the piston:
 
 \[
-p = \frac{F}{A}
+p = \frac{F_\text{part}}{A_\text{piston}}
 \]
 
-where \( p \) is the pressure, \( F \) is the force and \( A \) is the area the oil pushes on. Use lb, in² and psi together, or N, mm² and MPa together.
+When the bushing is seated, the ram cannot move. The pump still delivers oil, and the oil has no place to go. The pressure increases rapidly until another component gives the oil a path.
+
+The pressure in a hydraulic system is therefore a result of the resistance to the flow of the pump. A gauge that indicates a low pressure does not show that the pump is weak. It shows that the load is small.
+
+## The relief valve limits the pressure
+
+Without protection, the pressure at the end of the pressing stroke would increase until a hose bursts, a seal fails, the pump breaks or the electric motor stalls. The **relief valve** prevents this. It is connected between the pressure line and the reservoir. A spring holds a poppet on a seat, as in the overload relief valve of the jack. When the pressure reaches the **relief valve setting**, the oil lifts the poppet, the pump flow passes through the relief valve to the reservoir, and the pressure stops increasing. Lesson 3.3 examines this valve in detail.
+
+The relief valve setting determines the largest force of the press. It is the relief valve setting multiplied by the cross-sectional area of the piston:
+
+\[
+F_\text{max} = p_\text{relief} \times A_\text{piston}
+\]
+
+A part that requires more force than this stalls the ram, as you found in step 6.
+
+When the relief valve is open, the oil does no work on the part. All of the hydraulic power of the pump is converted into heat in the oil. An operator who keeps the lever in Press after the part is seated heats the oil and wastes energy. The relief valve is a protective component, and a well-designed circuit opens it as seldom as possible.
+
+!!! warning "Safety: do not increase a relief valve setting to obtain more force"
+    The manufacturer selects the relief valve setting to protect the hoses, the pump, the cylinder and the frame of the machine. A higher setting can burst a hose or break a component. Only trained persons adjust a relief valve, with a pressure gauge and the procedure of the manufacturer.
+
+## The circuit diagram of the press
+
+A circuit diagram represents each component with a standard symbol, so that a technician in any country can read it. The international standard is ISO 1219-1, and all circuit diagrams in this book use it. Figure 3.1-1 shows the symbols of the press.
+
+<figure markdown>
+![Chart of eight symbols: reservoir, pump with electric motor, relief valve, pressure gauge, directional control valve, cylinder, filter and line types.](assets/basic-symbols.svg)
+<figcaption>Figure 3.1-1. The symbols of the basic components, in the style of ISO 1219-1. <a href="assets/basic-symbols.svg" target="_blank" rel="noopener">Open the chart larger</a>.</figcaption>
+</figure>
+
+Four rules apply to every symbol.
+
+A symbol represents the function of a component. It does not represent its shape, its size or its location on the machine. For this reason the cylinder of the press lies on its side in the circuit diagram, and the reservoir appears three times: each line that returns to the reservoir receives its own reservoir symbol.
+
+A valve is drawn with one box for each of its positions. The DCV of the press has three positions and therefore three boxes. The lines of the circuit are drawn at the box of the position that the valve takes when nobody operates it. To read another position, imagine that the boxes slide until that box is at the lines. The animation does this when you move the lever.
+
+Arrows in a box represent the flow paths in that position, and a short T represents a blocked port.
+
+A solid line carries the working flow. A dashed line is a pilot line, which transmits only a pressure signal. A dot represents a connection between two lines.
+
+The DCV has four ports. P is connected to the pump, T to the reservoir, and A and B to the two ends of the cylinder. In the press, its three positions do the following.
+
+- Press: the DCV connects P to A, the cap end of the cylinder, and the oil pushes the piston and the ram toward the part. The oil in the rod end leaves through B and returns through T and the filter to the reservoir.
+- Hold: the DCV blocks A and B, so the oil in the cylinder cannot leave and the ram stays in its position. The DCV connects P to T, so the pump flow returns to the reservoir at low pressure.
+- Retract: the DCV connects P to B, the rod end of the cylinder, and connects A to T. The ram moves away from the part.
+
+Other valves connect the ports in the center position in other ways. Chapter 6 compares them.
+
+The relief valve symbol can be read with the same rules. The arrow in the box is beside the flow line, which shows that the valve is normally closed. The dashed pilot line brings the pressure of the inlet to one side of the box, and the spring acts on the other side. When the pressure overcomes the spring, the arrow moves in line with the ports and the oil passes. The oblique arrow through the spring shows that the setting is adjustable.
+
+## Worked example: the pressure and the force of the press
 
 === "US customary"
 
-    **Given:** the oil pushes on a piston with an area of 4.91 in². The load is 6,000 lb. The relief valve is set at 2,500 psi.
+    Given: the cylinder of the press has a bore of 2.5 in. The bushing requires a force of 6,000 lb. The relief valve setting is 2,500 psi.
 
-    **Find:** the pressure needed to raise the load, and whether the relief valve opens.
+    Find: (a) the pressure during the approach, (b) the pressure while the ram presses the bushing, and (c) the largest force of the press.
 
-    **Calculation:**
+    Step 1: Pressure during the approach. Nothing resists the ram, so the pressure is approximately zero.
 
-    \[
-    p = \frac{6{,}000\ \text{lb}}{4.91\ \text{in}^2} = 1{,}222\ \text{psi}
-    \]
-
-    **What the answer means:** the load needs about 1,220 psi. This is below the 2,500 psi setting, so the relief valve stays closed and the load rises. The gauge in the drawing shows the same value.
-
-    The largest load this cylinder can raise is the one that needs 2,500 psi:
+    Step 2: Cross-sectional area of the piston.
 
     \[
-    F = p \times A = 2{,}500\ \frac{\text{lb}}{\text{in}^2} \times 4.91\ \text{in}^2 = 12{,}275\ \text{lb}
+    A_\text{piston} = \frac{\pi \times (2.5\ \text{in})^2}{4} = 4.91\ \text{in}^2
     \]
 
-    A heavier load does not move. The relief valve opens instead.
+    Step 3: Pressure during pressing. The pressure in the cap end of the cylinder is the force that the bushing requires divided by the cross-sectional area of the piston.
+
+    \[
+    p = \frac{F_\text{part}}{A_\text{piston}} = \frac{6{,}000\ \text{lb}}{4.91\ \text{in}^2} = 1{,}222\ \text{psi}
+    \]
+
+    This is less than the relief valve setting of 2,500 psi, so the relief valve stays closed and the ram presses the bushing.
+
+    Step 4: Largest force. The largest force of the press is the relief valve setting multiplied by the cross-sectional area of the piston.
+
+    \[
+    F_\text{max} = p_\text{relief} \times A_\text{piston} = 2{,}500\ \frac{\text{lb}}{\text{in}^2} \times 4.91\ \text{in}^2 = 12{,}270\ \text{lb}
+    \]
+
+    The press produces approximately 6 tons. A part that requires more does not move, and the relief valve opens. The gauge in the animation indicates the same pressures.
 
 === "SI (metric)"
 
-    **Given:** the oil pushes on a piston with an area of 3,117 mm². The load is 27 kN, which is 27,000 N. The relief valve is set at 17.5 MPa (175 bar).
+    Given: the cylinder of the press has a bore of 63 mm. The bushing requires a force of 27 kN, which is 27,000 N. The relief valve setting is 17.5 MPa (175 bar).
 
-    **Find:** the pressure needed to raise the load, and whether the relief valve opens.
+    Find: (a) the pressure during the approach, (b) the pressure while the ram presses the bushing, and (c) the largest force of the press.
 
-    **Calculation:**
+    Step 1: Pressure during the approach. Nothing resists the ram, so the pressure is approximately zero.
 
-    \[
-    p = \frac{27{,}000\ \text{N}}{3{,}117\ \text{mm}^2} = 8.66\ \frac{\text{N}}{\text{mm}^2} = 8.66\ \text{MPa}
-    \]
-
-    **What the answer means:** the load needs about 8.7 MPa (87 bar). This is below the 17.5 MPa setting, so the relief valve stays closed and the load rises. The gauge in the drawing shows the same value.
-
-    The largest load this cylinder can raise is the one that needs 17.5 MPa:
+    Step 2: Cross-sectional area of the piston.
 
     \[
-    F = p \times A = 17.5\ \frac{\text{N}}{\text{mm}^2} \times 3{,}117\ \text{mm}^2 = 54{,}550\ \text{N} = 54.6\ \text{kN}
+    A_\text{piston} = \frac{\pi \times (63\ \text{mm})^2}{4} = 3{,}117\ \text{mm}^2
     \]
 
-    A heavier load does not move. The relief valve opens instead.
+    Step 3: Pressure during pressing. The pressure in the cap end of the cylinder is the force that the bushing requires divided by the cross-sectional area of the piston.
 
-**Assumptions:** no friction and no pressure loss in the lines. A real system lifts a little less. Lesson 4.3 covers cylinder force and speed in full.
+    \[
+    p = \frac{F_\text{part}}{A_\text{piston}} = \frac{27{,}000\ \text{N}}{3{,}117\ \text{mm}^2} = 8.66\ \text{MPa}
+    \]
 
-??? question "Check your understanding 1: Lever in Hold"
-    The lever is in Hold and the load stays up. A student says the pump must be working hard to hold the load. Is this correct for the system in the drawing?
+    This is less than the relief valve setting of 17.5 MPa, so the relief valve stays closed and the ram presses the bushing.
 
-    **Answer:** no. The pump is doing almost no work. Its flow returns to the reservoir at low pressure.
+    Step 4: Largest force. The largest force of the press is the relief valve setting multiplied by the cross-sectional area of the piston.
 
-    **Why:** the load is held by oil trapped in the cylinder, behind the blocked ports of the DCV. The trapped oil is at high pressure, but the pump does not supply it.
+    \[
+    F_\text{max} = p_\text{relief} \times A_\text{piston} = 17.5\ \frac{\text{N}}{\text{mm}^2} \times 3{,}117\ \text{mm}^2 = 54{,}550\ \text{N} = 54.6\ \text{kN}
+    \]
 
-??? question "Check your understanding 2: When does the relief valve open?"
-    Name two conditions in which the relief valve opens.
+    A part that requires more does not move, and the relief valve opens. The gauge in the animation indicates the same pressures.
 
-    **Answer:** (1) the load needs more pressure than the relief valve setting, so the cylinder cannot move. (2) The piston reaches the end of its stroke while the lever is still in Raise or Lower.
+The calculation neglects friction in the cylinder and pressure losses in the lines and the DCV. A real press produces a slightly smaller force. Lesson 4.3 treats the force and the speed of a cylinder in full.
 
-    **Why:** in both cases the pump flow has no other path. The pressure rises to the setting and the valve opens.
+## Check your understanding
 
-    **A common wrong answer** is "whenever the pressure is high." The valve stays closed at any pressure below its setting.
+??? question "Check your understanding 1: The lever is in Hold"
+    The lever is in Hold after the ram has pressed the bushing halfway. The electric motor runs. A student states that the pump works hard to keep the ram on the part. Is this correct for the press of this lesson?
 
-## On the farm
+    No. The pump flow returns through the DCV to the reservoir at a pressure of approximately zero, so the pump transmits almost no power.
 
-On a tractor, the reservoir is often the transmission and rear axle housing, and the same oil lubricates the gears. The pump and the main relief valve are inside the tractor. The parts you can see are the levers, the rear couplers, the hoses and the cylinders on the implement.
+    The DCV blocks ports A and B. The oil that is trapped in the cap end of the cylinder keeps the ram in its position. The pump does not supply this oil.
 
-You can hear a relief valve. When an operator holds the three-point hitch or loader lever after the cylinder has stopped, the engine sound changes and there is often a hiss or squeal. That sound means power is turning into heat. Release the lever.
+??? question "Check your understanding 2: Two conditions"
+    State two conditions under which the relief valve of the press opens.
 
-A cylinder that slowly drifts down in Hold points to oil that is leaking past a seal in the cylinder or past the DCV. Chapter 9 shows the valves that hold a load securely.
+    The part requires a pressure above the relief valve setting, so the ram stalls. Or the ram cannot move farther, because the part is seated or the piston is at the end of its stroke, while the lever stays in Press or Retract.
 
-## Common mistakes
+    In both cases the pump flow has no other path. A common incorrect answer is "whenever the pressure is high". The relief valve stays closed at every pressure below its setting.
 
-- **Saying that the pump makes pressure.** The pump makes flow. The load sets the pressure.
-- **Thinking that the pump holds a raised load.** Trapped oil behind the valve holds it.
-- **Raising the relief valve setting to lift more.** The setting protects the hoses, the pump and the structure.
-- **Holding the lever after the cylinder has stopped.** The relief valve opens and the power becomes heat.
-- **Reading a symbol as a picture of the part.** A symbol shows what a part does, not what it looks like.
+??? question "Check your understanding 3: The same gauge, two readings"
+    The gauge indicates approximately zero during the approach and 1,222 psi (8.66 MPa) during pressing. The pump and its speed did not change. What changed?
 
-## Key points
+    The resistance to the flow. During the approach nothing resists the ram. During pressing the bushing resists with a force, and the pressure is this force divided by the cross-sectional area of the piston.
 
-- The seven basic parts are the reservoir, pump, relief valve, directional control valve, actuator, lines and filter.
-- The pump makes flow. The load sets the pressure.
-- The DCV sends oil to raise, hold or lower the load.
-- The relief valve limits the pressure. It opens when the load is too heavy or when the actuator reaches the end of its stroke.
-- When the relief valve is open, the pump's power turns into heat.
-- Circuit diagrams use ISO 1219-1 symbols. A symbol shows what a part does. A valve has one box for each position.
-- Do not change a relief valve setting to get more force.
+## The same system on other machines
+
+The basic set of this lesson is easy to find on other machines, although the components have different locations.
+
+On a tractor, the reservoir is often the housing of the transmission and the rear axle, and the same oil lubricates the gears. The pump and the main relief valve are inside the tractor. The visible components are the levers, the rear couplers, the hoses and the cylinders of the implement.
+
+On a log splitter, the engine, the pump, the reservoir, the DCV with its lever and the cylinder are all in view, and the relief valve is usually built into the body of the DCV. Chapter 4 uses this machine.
+
+An open relief valve can be heard. When an operator keeps the lever of a loader or a three-point hitch in position after the cylinder has stopped, the sound of the engine changes, and a hiss or a squeal comes from the valve. This sound indicates that the power of the pump is converted into heat. The correct response is to release the lever.
+
+## What to remember
+
+- The basic components of a powered hydraulic system are the reservoir, the pump, the relief valve, the directional control valve (DCV), the actuator, the lines and the filter.
+- The pump delivers a flow rate. The resistance to this flow produces the pressure: \( p = F_\text{part} / A_\text{piston} \) in a press.
+- The DCV connects the pump to one end of the cylinder or the other, or blocks the cylinder.
+- The relief valve limits the pressure. It opens when the load requires more than the relief valve setting, or when the actuator cannot move.
+- The largest force of a cylinder is \( F_\text{max} = p_\text{relief} \times A_\text{piston} \).
+- When the relief valve is open, the power of the pump is converted into heat.
+- A circuit diagram uses ISO 1219-1 symbols. A symbol represents a function. A valve has one box for each position.
 
 ## Quick quiz
 
 Select an answer. You can try again as often as you like. Nothing is recorded.
 
 <div class="kq" data-ok="2" markdown>
-**1. What does the pump make?**
+**1. The ram of the press moves toward the part and does not touch it yet. What does the gauge at the pump indicate?**
 
-- Pressure
-- Flow
-- Force
+- The relief valve setting
+- Approximately zero
+- The pressure that the part requires
 
-The pump moves a volume of oil each minute. Pressure appears only when something resists the flow.
+Nothing resists the ram, so the flow of the pump meets no resistance.
 {: .why }
 </div>
 
 <div class="kq" data-ok="3" markdown>
-**2. What sets the pressure in the system?**
+**2. The ram presses a part. The part is replaced by one that requires twice the force. The pump is the same. What happens to the pressure during pressing?**
 
-- The pump
-- The engine speed
-- The load
+- It stays the same, because the pump is the same
+- It is one half
+- It doubles, up to the relief valve setting
 
-The pressure rises until it is high enough to move the load, up to the relief valve setting.
-{: .why }
-</div>
-
-<div class="kq" data-ok="2" markdown>
-**3. In the system of this lesson, the lever is in Hold. Where does the pump flow go?**
-
-- Into the cylinder
-- Through the valve to the reservoir at low pressure
-- Through the relief valve
-
-This valve lets the pump flow pass straight to the reservoir in its center position.
+The pressure is the force that the part requires divided by the cross-sectional area of the piston.
 {: .why }
 </div>
 
 <div class="kq" data-ok="1" markdown>
-**4. When does the relief valve open?**
+**3. The lever of the press is in Hold. Where does the pump flow go?**
 
-- When the load is too heavy or the cylinder reaches the end of its stroke
-- Each time the lever is moved
-- When the oil is cold
+- Through the DCV to the reservoir, at low pressure
+- Into the cap end of the cylinder
+- Through the relief valve to the reservoir
 
-In both cases the oil has nowhere to go and the pressure rises to the relief valve setting.
+In its center position, this DCV connects port P to port T and blocks ports A and B.
 {: .why }
 </div>
 
 <div class="kq" data-ok="2" markdown>
-**5. The relief valve is open. What happens to the pump's power?**
+**4. The relief valve setting is increased by 20%, within the rating of the components. What happens to the largest force of the press?**
 
-- It lifts the load faster
-- It becomes heat in the oil
-- It returns to the engine
+- It stays the same
+- It increases by 20%
+- It increases by 44%
 
-Oil that passes the relief valve does no work, so all its power becomes heat.
+The largest force is the relief valve setting multiplied by the cross-sectional area of the piston, so it changes in proportion to the setting.
+{: .why }
+</div>
+
+<div class="kq" data-ok="3" markdown>
+**5. In a circuit diagram, a DCV is drawn with three boxes. What does each box represent?**
+
+- One port of the valve
+- One spool of the valve
+- One position of the valve
+
+A valve has one box for each position, and the lines are drawn at the box of the position that the valve takes when nobody operates it.
 {: .why }
 </div>
 
 ## Practice questions
 
-??? question "Practice 1: Match the part to its job"
-    Which part (a) stores the oil, (b) limits the pressure, (c) chooses the direction of the cylinder, (d) removes dirt?
+??? question "Practice 1: Trace the oil"
+    The lever is in Press and the ram presses the bushing. List, in order, the components that the oil passes from the reservoir to the cylinder. Then list the path of the oil that leaves the cylinder.
 
-    **Answer:** (a) reservoir, (b) relief valve, (c) directional control valve, (d) filter.
+    Reservoir, pump, pressure line, DCV (P to A), cap end of the cylinder. The oil in the rod end leaves through port B, passes through the DCV (B to T), the return line and the filter, and returns to the reservoir.
 
-??? question "Practice 2: Trace the oil"
-    The lever is in Raise and the load is rising. List, in order, the parts the oil passes through from the reservoir until it returns to the reservoir.
-
-    **Answer:** reservoir, pump, pressure line, DCV (P to A), bottom of the cylinder. At the same time, the oil above the piston leaves through port B, passes through the DCV (B to T), the return line and the filter, and returns to the reservoir.
-
-??? question "Practice 3: Predict"
+??? question "Practice 2: Three gauge readings"
     === "US customary"
 
-        The relief valve is set at 2,500 psi. A load needs 1,800 psi to rise. The operator selects Raise. (a) What does the gauge show while the load rises? (b) What does it show after the piston reaches the top, if the lever stays in Raise?
+        The relief valve setting of a press is 2,500 psi. A part requires 1,800 psi. State the gauge reading (a) during the approach, (b) during pressing and (c) after the part is seated, with the lever still in Press.
 
-        **Answer:** (a) about 1,800 psi. (b) 2,500 psi.
+        (a) Approximately zero. (b) 1,800 psi. (c) 2,500 psi.
 
     === "SI (metric)"
 
-        The relief valve is set at 17.5 MPa. A load needs 12 MPa to rise. The operator selects Raise. (a) What does the gauge show while the load rises? (b) What does it show after the piston reaches the top, if the lever stays in Raise?
+        The relief valve setting of a press is 17.5 MPa. A part requires 12 MPa. State the gauge reading (a) during the approach, (b) during pressing and (c) after the part is seated, with the lever still in Press.
 
-        **Answer:** (a) about 12 MPa. (b) 17.5 MPa.
+        (a) Approximately zero. (b) 12 MPa. (c) 17.5 MPa.
 
-    **Why:** while the load moves, the pressure is only what the load needs. At the end of the stroke the oil has nowhere to go, so the pressure rises to the relief valve setting.
+    While the ram moves, the pressure is only the value that the resistance requires. When the ram cannot move, the pressure increases to the relief valve setting.
 
-??? question "Practice 4: Calculate"
+??? question "Practice 3: Will the press do the job?"
     === "US customary"
 
-        A cylinder has a piston area of 7 in². The relief valve is set at 2,000 psi. Can the cylinder raise a load of 16,000 lb?
+        A press has a cylinder with a bore of 3 in and a relief valve setting of 2,000 psi. A bearing requires 16,000 lb. (a) Calculate the pressure that the bearing requires. (b) Does the press move the bearing? (c) Calculate the largest force of the press.
 
-        **Answer:** no.
-
-        \( p = 16{,}000 / 7 = 2{,}286 \) psi. This is above 2,000 psi, so the relief valve opens and the load does not move. The largest load is \( 2{,}000 \times 7 = 14{,}000 \) lb, without friction.
+        (a) \( A = \pi \times 3^2 / 4 = 7.07 \) in², and \( p = 16{,}000 / 7.07 = 2{,}263 \) psi. (b) No. This exceeds 2,000 psi, so the relief valve opens and the ram stalls. (c) \( 2{,}000 \times 7.07 = 14{,}140 \) lb.
 
     === "SI (metric)"
 
-        A cylinder has a piston area of 4,500 mm². The relief valve is set at 14 MPa. Can the cylinder raise a load of 70 kN?
+        A press has a cylinder with a bore of 80 mm and a relief valve setting of 14 MPa. A bearing requires 75 kN. (a) Calculate the pressure that the bearing requires. (b) Does the press move the bearing? (c) Calculate the largest force of the press.
 
-        **Answer:** no.
+        (a) \( A = \pi \times 80^2 / 4 = 5{,}027 \) mm², and \( p = 75{,}000 / 5{,}027 = 14.9 \) MPa. (b) No. This exceeds 14 MPa, so the relief valve opens and the ram stalls. (c) \( 14 \times 5{,}027 = 70{,}400 \) N, which is 70.4 kN.
 
-        \( p = 70{,}000 / 4{,}500 = 15.6 \) MPa. This is above 14 MPa, so the relief valve opens and the load does not move. The largest load is \( 14 \times 4{,}500 = 63{,}000 \) N = 63 kN, without friction.
+??? question "Practice 4: Select a bore"
+    === "US customary"
+
+        A press must produce 20,000 lb at a relief valve setting of 2,500 psi. Calculate the smallest cross-sectional area of the piston and the smallest bore.
+
+        \( A = F / p = 20{,}000 / 2{,}500 = 8.0 \) in². \( d = \sqrt{4 \times 8.0 / \pi} = 3.19 \) in. The next standard bore, 3.5 in, is selected.
+
+    === "SI (metric)"
+
+        A press must produce 90 kN at a relief valve setting of 17.5 MPa. Calculate the smallest cross-sectional area of the piston and the smallest bore.
+
+        \( A = F / p = 90{,}000 / 17.5 = 5{,}143 \) mm². \( d = \sqrt{4 \times 5{,}143 / \pi} = 80.9 \) mm. The next standard bore, 100 mm, is selected.
 
 ??? question "Practice 5: Read the symbol"
-    In the circuit diagram, the center box of the DCV shows a line that joins P and T, and a short T at A and at B. What does this box tell you?
+    In the circuit diagram of the press, the center box of the DCV has a line that connects P and T, and a short T at A and at B. State what this box means for the pump and for the cylinder.
 
-    **Answer:** with the valve in its center position (Hold), the pump flow at P passes to the reservoir at T. Ports A and B are blocked, so the oil in the cylinder is trapped and the load is held.
+    With the DCV in its center position, the pump flow at P passes to the reservoir at T, at low pressure. Ports A and B are blocked, so the oil in the cylinder cannot leave, and the ram stays in its position.
 
-??? question "Practice 6: Explain"
-    A neighbor wants more lifting force from an old loader and plans to tighten the relief valve adjusting screw. Give two reasons not to do this.
+??? question "Practice 6: A proposal to refuse"
+    The owner of an old press wants more force and intends to tighten the adjusting screw of the relief valve. Give two reasons against this.
 
-    **Answer:** (1) the hoses, pump and cylinders are rated for the original pressure, and a higher pressure can burst a hose or break a part. (2) The loader frame and the tractor's front axle are designed for the original force. Without a pressure gauge, nobody knows what pressure the new setting gives.
+    The hoses, the pump and the cylinder are rated for the original pressure, and a higher pressure can burst a hose or break a component. The frame of the press is designed for the original force. Without a pressure gauge, nobody knows the pressure that the new setting gives.
 
 ## Challenge problem
 
-An operator reports: "The loader lifts an empty bucket, but it does not lift a full bucket of wet soil. I hear a hiss when I try." Explain what happens in the system, part by part. Then state what should be checked, and explain why turning up the relief valve is the wrong repair.
+An operator reports: "The press pushes out small bearings, but it does not move this large one. The ram touches the bearing and stops, I hear a hiss, and the reservoir becomes hot." The cylinder has a bore of 3 in (80 mm), and the relief valve setting is 2,500 psi (17.5 MPa). (a) Explain what happens in the system, component by component. (b) Calculate the largest force of the press. (c) State what becomes of the hydraulic power of the pump while the operator keeps the lever in Press, and relate this to the hot reservoir. (d) State what the operator should do.
 
 ??? question "What a good answer includes"
-    - The full bucket needs more pressure than the relief valve setting allows.
-    - The pressure reaches the setting, the relief valve opens, and the pump flow returns to the reservoir. The hiss is the oil in the relief valve.
-    - All the pump's power becomes heat while the lever is held.
-    - Check the load against the rated capacity of the loader. A trained person can check the relief valve setting with a gauge.
-    - A higher setting can burst a hose or break a part, because the machine was designed for the original pressure.
+    - (a) The bearing requires a pressure above the relief valve setting. The pressure reaches the setting, the relief valve opens, and the complete pump flow returns through it to the reservoir. The hiss is the oil in the relief valve. The ram does not move, so no work is done on the bearing.
+    - (b) US customary: 2,500 × 7.07 = 17,700 lb. SI: 17.5 × 5,027 = 88,000 N, which is 88 kN.
+    - (c) The oil that passes through the open relief valve does no work on the bearing. All of the hydraulic power of the pump is converted into heat in the oil, and the oil carries this heat to the reservoir.
+    - (d) Release the lever. Compare the force that the bearing requires with the capacity of the press, and use a larger press. The relief valve setting must not be increased, because the components and the frame are designed for the original pressure.
 
 
 *[psi]: pounds per square inch
 *[MPa]: megapascals
 *[DCV]: directional control valve
 *[SCV]: selective control valve
+*[gpm]: gallons per minute
