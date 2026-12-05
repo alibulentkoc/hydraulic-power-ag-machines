@@ -1,6 +1,6 @@
 # Lesson 3.2 How a Pump Makes Flow
 
-<p class="lesson-path">Chapter 3. The Shop Press: A Pump, a Relief Valve and the Oil | Lesson 3.2 of 4</p>
+<p class="lesson-path">Chapter 3. The Shop Press: Pumps, Pressure Control Valves and the Oil | Lesson 3.2 of 7</p>
 
 The pump of the shop press in Lesson 3.1 is a small unit that is bolted to the electric motor. Its nameplate states "0.26 in³/rev" (5.5 cm³/rev in a metric catalog). It does not state a flow rate in gallons per minute or liters per minute, and it does not state a pressure. This lesson explains what the number means, why it is the correct way to specify a pump, and how the flow rate of 2 gpm (8 L/min) in Lesson 3.1 follows from it.
 
@@ -38,7 +38,7 @@ Every hydraulic pump has one or more **chambers**, which are spaces that change 
 2. The chamber is closed to the inlet and opened to the outlet.
 3. The volume of the chamber decreases. The oil is nearly incompressible and cannot return to the inlet, so the chamber forces it into the outlet line.
 
-In the pump of the animation, the two check valves perform step 2. Most pumps on machines have no check valves. Their rotating parts carry each chamber from the inlet to the outlet. Chapter 7 shows how gear pumps, vane pumps and piston pumps do this.
+In the pump of the animation, the two check valves perform step 2. Most pumps on machines have no check valves. Their rotating parts carry each chamber from the inlet to the outlet. Lesson 3.3 shows how gear pumps, vane pumps and piston pumps do this.
 
 A pump of this kind is a **positive displacement pump**. The term means that each volume of oil that enters at the inlet must leave at the outlet. The oil has no path back.
 
@@ -82,7 +82,7 @@ where \( Q \) is the flow rate, \( V_d \) is the displacement and \( N \) is the
 
     With \( V_d \) in cm³/rev and \( N \) in rpm, the flow rate is in cubic centimeters per minute. One liter is 1,000 cm³, so the flow rate in liters per minute (L/min) is this value divided by 1,000.
 
-This value is the **theoretical flow rate**. A real pump delivers slightly less, because a small quantity of oil leaks from the outlet side to the inlet side inside the pump. Chapter 8 treats this internal leakage and the efficiency of a pump.
+This value is the **theoretical flow rate**. A real pump delivers slightly less, because a small quantity of oil leaks from the outlet side to the inlet side inside the pump. Lesson 3.4 treats this internal leakage and the efficiency of a pump.
 
 The equation contains no pressure. This is the quantitative form of the principle of Lesson 3.1: the pump determines the flow rate, and the resistance determines the pressure.
 
@@ -99,7 +99,7 @@ The equation contains no pressure. This is the quantitative form of the principl
 
 A **fixed displacement pump** delivers the same volume in every revolution. Only the shaft speed changes its flow rate. The pump of the shop press is of this type, and so are most gear pumps.
 
-A **variable displacement pump** has a mechanism that changes the volume of its chambers while the pump operates. Its flow rate can be set to any value from zero to the maximum at a constant shaft speed. Chapter 7 shows the mechanism.
+A **variable displacement pump** has a mechanism that changes the volume of its chambers while the pump operates. Its flow rate can be set to any value from zero to the maximum at a constant shaft speed. Lesson 3.3 shows the mechanism.
 
 In a circuit diagram, one arrow distinguishes the two types.
 

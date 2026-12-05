@@ -19,7 +19,7 @@ After this lesson, you will be able to:
 This lesson uses these ideas:
 
 - The center box of a 4/3 valve symbol, and a bar for a blocked port (Lesson 4.1).
-- A fixed pump always gives its flow. A pressure-compensated pump lowers its flow when the system does not use it (Lesson 7.3).
+- A fixed pump always gives its flow. A pressure-compensated pump lowers its flow when the system does not use it (Lesson 3.3).
 - Hydraulic power is \( P = p \times Q \). Flow through an open relief valve becomes heat (Lesson 4.4).
 
 ## Why the center position matters

@@ -1,6 +1,6 @@
 # Lesson 7.1 How a Hydraulic Motor Works
 
-<p class="lesson-path">Chapter 7. The Auger and the Fan: Hydraulic Motors | Lesson 7.1 of 3</p>
+<p class="lesson-path">Chapter 7. The Auger and the Fan: Hydraulic Motors | Lesson 7.1 of 2</p>
 
 **A practical question.** A hydraulic motor turns the unloading auger of a grain cart. After the cart is connected to another tractor, the auger turns backward. Nothing is broken. What happened? And why do some motors have a third, smaller hose?
 
@@ -21,8 +21,8 @@ After this lesson, you will be able to:
 This lesson uses these ideas:
 
 - A pump moves oil in closed chambers. Its displacement is the volume in one turn (Lesson 3.2).
-- Gear, vane and piston pumps (Lesson 7.3).
-- Torque is a turning effort: a force multiplied by its distance from the center of the shaft (Lesson 8.1).
+- Gear, vane and piston pumps (Lesson 3.3).
+- Torque is a turning effort: a force multiplied by its distance from the center of the shaft (Lesson 3.4).
 - A cylinder changes pressure into force (Lesson 4.3).
 
 ## A pump in reverse

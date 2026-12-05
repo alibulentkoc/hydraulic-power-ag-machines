@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pump flow, power and efficiency</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.bar .lever button { padding: 6px 12px; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>Pump flow, power and efficiency</h1>
+    <p class="muted">A fixed displacement pump works against a pressure. Change the speed, the pressure, the condition of the pump and the oil temperature.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> A worn pump gives its full flow at low pressure. The shaft speed stays the same and the pressure rises. What happens to the flow?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="same"> It stays the same</label>
+    <label><input type="radio" name="pred" value="falls"> It falls</label>
+    <label><input type="radio" name="pred" value="rises"> It rises</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset class="grow">
+    <legend>Shaft speed</legend>
+    <div class="row"><input type="range" id="Nr" aria-label="Shaft speed slider"><input type="number" id="Nn" aria-label="Shaft speed"><span class="unit" id="Nu">rpm</span></div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Pressure at the pump outlet</legend>
+    <div class="row"><input type="range" id="Pr" aria-label="Pressure slider"><input type="number" id="Pn" aria-label="Pressure at the pump outlet"><span class="unit" id="Pu">psi</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Pump condition</legend>
+    <div class="lever">
+      <button type="button" data-wear="0" aria-pressed="true">New</button>
+      <button type="button" data-wear="1" aria-pressed="false">Worn</button>
+      <button type="button" data-wear="2" aria-pressed="false">Badly worn</button>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Oil</legend>
+    <label class="chk"><input type="checkbox" id="hot"> Hot, thin oil</label>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">Flow against pressure, and where the power goes</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 840 400" role="img" aria-label="On the left, a chart of pump flow against pressure. A dashed level line shows the theoretical flow. A solid line that falls as the pressure rises shows the actual flow. A point marks the present pressure. On the right, four bars show the shaft power, the hydraulic power, the heat from leakage and the heat from friction. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">The gap between the two lines is the oil that leaks back inside the pump. A teaching model, not data for a specific pump.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>At this point</caption>
+      <tbody id="out" data-tiles="1,2,4,6"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The internal leakage is proportional to the pressure. It is larger for a worn pump and 1.8 times larger with hot, thin oil. The mechanical efficiency is 92% at every point. Real pumps follow these trends, but their numbers come from the manufacturer's test data.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var HI = "#e06c66", EM = 0.92, HOT = 1.8;
+  // US: in^3/rev, psi, gpm, hp, lb-ft. SI: cm^3/rev, MPa, L/min, kW, N-m.
+  var SYS = {
+    us: { N: [600, 2600, 100, 2000, "rpm"], P: [0, 3000, 50, 2500, "psi"], D: 1.5, leak: [0.35, 1.0, 2.2], per: 1000, qTop: 20, qStep: 5, pTicks: [0, 1000, 2000, 3000], wMax: 35,
+          txt: "The pump has a displacement of 1.5 in³/rev.",
+          qth: function (N) { return 1.5 * N / 231; },
+          power: function (p, q) { return p * (q * 231 / 60) / 6600; },                     // psi x in^3/s = in-lb/s; 6,600 in-lb/s = 1 hp
+          torque: function (p) { return p * 1.5 / (2 * Math.PI) / 12; },                    // in-lb to lb-ft
+          fq: function (q) { return q.toFixed(1) + " gpm"; }, fp: function (p) { return fmt(p) + " psi"; }, fw: function (w) { return w.toFixed(1) + " hp"; }, ft: function (t) { return t.toFixed(1) + " lb-ft"; }, qu: "gpm", pu: "psi" },
+    si: { N: [600, 2600, 100, 2000, "rpm"], P: [0, 21, 0.5, 17.5, "MPa"], D: 25, leak: [0.2, 0.55, 1.2], per: 1, qTop: 80, qStep: 20, pTicks: [0, 7, 14, 21], wMax: 26,
+          txt: "The pump has a displacement of 25 cm³/rev.",
+          qth: function (N) { return 25 * N / 1000; },
+          power: function (p, q) { return (p * 1e6) * (q / 60000) / 1000; },                // Pa x m^3/s = W
+          torque: function (p) { return (p * 1e6) * 25e-6 / (2 * Math.PI); },               // N-m
+          fq: function (q) { return q.toFixed(1) + " L/min"; }, fp: function (p) { return p.toFixed(1) + " MPa"; }, fw: function (w) { return w.toFixed(1) + " kW"; }, ft: function (t) { return t.toFixed(1) + " N-m"; }, qu: "L/min", pu: "MPa" }
+  };
+  var U = SYS.us, st = { N: 0, P: 0, wear: 0, hot: false }, lastKey = "";
+  function kL() { return U.leak[st.wear] * (st.hot ? HOT : 1) / U.per; }
+  function calc() {
+    var qth = U.qth(st.N), leak = Math.min(qth, kL() * st.P), q = qth - leak;
+    var hyd = U.power(st.P, q), ideal = U.power(st.P, qth), shaft = ideal / EM, ev = qth > 0 ? q / qth : 0;
+    return { qth: qth, leak: leak, q: q, ev: ev, hyd: hyd, shaft: shaft, heatL: ideal - hyd, heatF: shaft - ideal, torque: U.torque(st.P) / EM, eo: shaft > 0 ? hyd / shaft : 0 };
+  }
+  function draw(c) {
+    if (!(st.N > 0)) return;
+    var FS = H.fit("pic", 840, 400, 15, 17), g = "", x0 = 70, x1 = 470, yb = 300, yt = 50, pMax = U.P[1];
+    var X = function (p) { return x0 + (x1 - x0) * p / pMax; }, Y = function (q) { return yb - (yb - yt) * q / U.qTop; }, q, i;
+    for (q = 0; q <= U.qTop; q += U.qStep) g += '<line x1="' + x0 + '" y1="' + Y(q) + '" x2="' + x1 + '" y2="' + Y(q) + '" stroke="#e6e9ed"/>' + T(x0 - 8, Y(q) + 5, fmt(q), "end");
+    U.pTicks.forEach(function (p) { g += '<line x1="' + X(p) + '" y1="' + yb + '" x2="' + X(p) + '" y2="' + (yb + 5) + '" stroke="#24292f"/>' + T(X(p), yb + 8 + FS, fmt(p), "middle"); });
+    g += '<path d="M' + x0 + ',' + yt + ' V' + yb + ' H' + x1 + '" fill="none" stroke="#24292f" stroke-width="1.5"/>';
+    g += T(x0 - 40, 30, "Flow (" + U.qu + ")", "start", ' font-weight="700"') + T((x0 + x1) / 2, yb + 14 + 2.2 * FS, "Pressure (" + U.pu + ")", "middle", ' font-weight="700"');
+    // theoretical and actual lines
+    var pZero = kL() > 0 ? c.qth / kL() : 1e9, pe = Math.min(pMax, pZero), qe = Math.max(0, c.qth - kL() * pe);
+    g += '<polygon points="' + X(0) + ',' + Y(c.qth) + ' ' + X(pe) + ',' + Y(c.qth) + ' ' + X(pe) + ',' + Y(qe) + '" fill="#fbe3c8"/>';
+    g += '<line x1="' + X(0) + '" y1="' + Y(c.qth) + '" x2="' + x1 + '" y2="' + Y(c.qth) + '" stroke="#24292f" stroke-width="2" stroke-dasharray="7 5"/>';
+    g += '<line x1="' + X(0) + '" y1="' + Y(c.qth) + '" x2="' + X(pe) + '" y2="' + Y(qe) + '" stroke="' + HI + '" stroke-width="4"/>';
+    g += T(x1 - 4, Y(c.qth) - 8, "Theoretical flow", "end");
+    // operating point with axis markers
+    var px = X(st.P), py = Y(c.q);
+    g += '<line x1="' + px + '" y1="' + Y(c.qth) + '" x2="' + px + '" y2="' + py + '" stroke="#b45309" stroke-width="3"/>';
+    g += '<circle cx="' + px + '" cy="' + py + '" r="7" fill="#24292f"/>';
+    g += '<path d="M' + px + ',' + yb + ' l-6,-10 h12 z" fill="#24292f"/><path d="M' + x0 + ',' + py + ' l10,-6 v12 z" fill="#24292f"/>';
+    g += T(x0, 362 + 0.4 * FS, "Solid line: actual flow. Point: " + U.fq(c.q) + " at " + U.fp(st.P) + ".") + T(x0, 362 + 1.6 * FS, "Leakage inside the pump: " + U.fq(c.leak) + ".", "start", ' font-weight="700"');
+    // power bars
+    var bx = 530, bw = 290, bars = [["Shaft power in", c.shaft, "#57606a"], ["Hydraulic power out", c.hyd, HI], ["Heat from leakage", c.heatL, "#d97706"], ["Heat from friction", c.heatF, "#92400e"]];
+    g += T(bx, 30, "Where the power goes", "start", ' font-weight="700"');
+    bars.forEach(function (b, k) {
+      var y = 58 + 62 * k;
+      g += T(bx, y, b[0]) + T(bx + bw, y, U.fw(b[1]), "end", ' font-weight="700"') + '<rect x="' + bx + '" y="' + (y + 8) + '" width="' + bw + '" height="20" fill="#f6f8fa" stroke="#d0d7de"/>' +
+        '<rect x="' + bx + '" y="' + (y + 8) + '" width="' + (Math.max(0, Math.min(1, b[1] / U.wMax)) * bw).toFixed(1) + '" height="20" fill="' + b[2] + '"/>';
+    });
+    g += T(bx, 316, "Volumetric efficiency: " + (100 * c.ev).toFixed(0) + "%") + T(bx, 316 + 1.3 * FS, "Mechanical efficiency: " + (100 * EM).toFixed(0) + "%");
+    g += T(bx, 316 + 2.6 * FS, "Overall efficiency: " + (st.P > 0 ? (100 * c.eo).toFixed(0) + "%" : "not defined"), "start", ' font-weight="700"');
+    $("sys").innerHTML = g;
+  }
+  function describe(c) {
+    var rows = [["Theoretical flow = displacement &#215; speed", U.fq(c.qth)], ["Actual flow", U.fq(c.q)], ["Volumetric efficiency", (100 * c.ev).toFixed(1) + "%"], ["Shaft torque", U.ft(c.torque)],
+      ["Shaft power in", U.fw(c.shaft)], ["Hydraulic power out", U.fw(c.hyd)], ["Overall efficiency", st.P > 0 ? (100 * c.eo).toFixed(1) + "%" : "not defined at zero pressure"]];
+    $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+    var msg, bad = false;
+    if (st.P <= 0) msg = "At zero pressure there is almost no leakage, so the pump gives its theoretical flow. A worn pump looks healthy here. Raise the pressure to see the difference.";
+    else if (c.ev < 0.8) { bad = true; msg = "A large part of the flow leaks back inside the pump at this pressure. Functions are slow under load and the leakage heats the oil. A pump in this condition needs repair or replacement."; }
+    else if (st.hot) msg = "Hot oil is thin, so more of it leaks through the clearances inside the pump. The flow under pressure is lower than with oil at its normal temperature.";
+    else msg = "The pressure pushes a little oil back through the clearances inside the pump. The leakage grows with the pressure, so the actual flow line falls to the right.";
+    var el = $("status"); el.className = "status" + (bad ? " stall" : ""); el.textContent = msg;
+  }
+  function render() { var c = calc(); draw(c); describe(c); H.report(); }
+  var ready = false;
+  var setN = H.slider("N", function (x) { st.N = x; if (ready) render(); }), setP = H.slider("P", function (x) { st.P = x; if (ready) render(); });
+  function setWear(v) { st.wear = +v; document.querySelectorAll("[data-wear]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-wear") === st.wear)); }); }
+  function setHot(v) { st.hot = v; $("hot").checked = v; }
+  document.querySelectorAll("[data-wear]").forEach(function (b) { b.addEventListener("click", function () { setWear(b.getAttribute("data-wear")); render(); }); });
+  $("hot").addEventListener("change", function () { st.hot = this.checked; render(); });
+  function reset() { ready = false; setN(U.N[3]); setP(U.P[3]); setWear(0); setHot(false); H.clearPredict(); ready = true; render(); }
+  H.units(function (k) { U = SYS[k]; setN.range(U.N); setP.range(U.P); $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = render;
+  H.predict("falls", "Correct.", "Not quite. The flow falls.",
+    "A higher pressure pushes more oil back through the worn clearances inside the pump. This oil does not reach the system. Try it: choose Worn, set the pressure to zero, then raise it and watch the point.");
+  window.__perf = { get: calc, set: function (v) { if (v.N !== undefined) setN(v.N); if (v.P !== undefined) setP(v.P); if (v.wear !== undefined) setWear(v.wear); if (v.hot !== undefined) setHot(v.hot); render(); } };
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>

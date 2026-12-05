@@ -21,7 +21,7 @@ This lesson puts earlier lessons together:
 - The parts of a system and the basic symbols (Lesson 3.1).
 - Force, pressure and speed of a cylinder (Lesson 4.3).
 - The directional control valve and its center types (Lessons 4.1 and 6.1).
-- Check valves (Lesson 2.3), the relief valve (Lesson 3.3) and the counterbalance valve (Lesson 9.1).
+- Check valves (Lesson 2.3), the relief valve (Lesson 3.5) and the counterbalance valve (Lesson 3.6).
 - Filters (Lesson 14.1).
 
 ## Five rules for reading a diagram

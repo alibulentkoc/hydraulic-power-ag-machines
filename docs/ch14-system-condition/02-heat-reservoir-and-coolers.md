@@ -20,10 +20,10 @@ After this lesson, you will be able to:
 This lesson uses these ideas:
 
 - Power that does no work becomes heat: \( P = p \times Q \) (Lesson 4.4).
-- Hot oil is thin. Thin oil leaks more and lubricates less (Lesson 8.2).
+- Hot oil is thin. Thin oil leaks more and lubricates less (Lesson 8.1).
 - Air bubbles in the oil damage the pump (Lesson 10.1).
-- Overall efficiency of a pump and of a motor (Lessons 8.1 and 7.2).
-- An open relief valve turns all the power of its flow into heat (Lesson 3.3).
+- Overall efficiency of a pump and of a motor (Lessons 3.4 and 7.2).
+- An open relief valve turns all the power of its flow into heat (Lesson 3.5).
 
 ## Where the heat comes from
 
@@ -37,7 +37,7 @@ Here \( P_\text{in} \) is the power into the pump, \( P_\text{out} \) is the pow
 
 The main sources of heat are:
 
-- Flow through a relief valve (Lesson 3.3).
+- Flow through a relief valve (Lesson 3.5).
 - Flow control valves that throttle the oil (Lesson 6.3).
 - Pressure losses in hoses, fittings and valves (Lesson 6.6).
 - Leakage inside pumps, motors and valves.
@@ -91,7 +91,7 @@ The reservoir, or tank, is more than a container. It has five tasks:
 
 ### Why the drain line ends above the oil
 
-A drain line must have no back pressure. It carries the small leakage flow from the case of a pump or a motor, and from the spring chambers of valves (Lesson 9.1). Any pressure in this line pushes on the shaft seal of the pump or the motor, and it adds to the setting of the valve.
+A drain line must have no back pressure. It carries the small leakage flow from the case of a pump or a motor, and from the spring chambers of valves (Lesson 3.6). Any pressure in this line pushes on the shaft seal of the pump or the motor, and it adds to the setting of the valve.
 
 The return line carries a large flow that comes in surges, and it ends under the oil. A drain line that is joined to it, or that ends deep in the oil, gets a part of that pressure. So the drain line goes to the reservoir alone and ends in the air space, at the pressure of the air. Its flow is small, so it does not foam the oil.
 
@@ -262,7 +262,7 @@ The table and the tiles state the same results as text.
 
 **Feel for the source, with care.** A part that is much hotter than the rest of the system shows where power is lost: a valve that is partly open, a relief valve that is passing oil, or a worn pump. Use an infrared thermometer. Do not use your hand.
 
-**Cold starts.** Below freezing, the oil is too thick for the pump and the filters (Lessons 8.2 and 14.1). Run the engine at low speed with no load until the oil is warm.
+**Cold starts.** Below freezing, the oil is too thick for the pump and the filters (Lessons 8.1 and 14.1). Run the engine at low speed with no load until the oil is warm.
 
 ## Common mistakes
 

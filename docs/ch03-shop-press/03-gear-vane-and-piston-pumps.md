@@ -1,6 +1,6 @@
-# Lesson 7.3 Gear, Vane and Piston Pumps
+# Lesson 3.3 Gear, Vane and Piston Pumps
 
-<p class="lesson-path">Chapter 7. The Auger and the Fan: Hydraulic Motors | Lesson 7.3 of 3</p>
+<p class="lesson-path">Chapter 3. The Shop Press: Pumps, Pressure Control Valves and the Oil | Lesson 3.3 of 7</p>
 
 **A practical question.** Two tractors have engines of similar power. On the older tractor, the pump sends its full flow through the valves all the time, even when no lever is moved. On the newer tractor, the pump gives almost no flow until a lever is moved. What kind of pump does each tractor have?
 
@@ -30,7 +30,7 @@ An **external gear pump** has two gears that mesh inside a close-fitting housing
 
 <figure markdown>
 ![A gear pump cut open. Two meshed gears sit in a housing. Blue oil enters at the left. Arrows show the oil carried around the outside of each gear, between the teeth and the housing. Red oil leaves at the right. Numbers 1, 2 and 3 mark the inlet, the path around the outside and the outlet.](assets/gear-pump.svg)
-<figcaption>Figure 7.3-1. The path of the oil in an external gear pump. Simplified drawing.</figcaption>
+<figcaption>Figure 3.3-1. The path of the oil in an external gear pump. Simplified drawing.</figcaption>
 </figure>
 
 1. At the inlet, the teeth come out of mesh. The space between them opens and fills with oil.
@@ -41,7 +41,7 @@ The oil does not pass through the middle. The meshed teeth form the seal between
 
 A gear pump has few parts. It costs little, it tolerates oil that is not perfectly clean, and it works over a wide range of speeds. Its displacement is fixed. It is the most common pump on small and older tractors, on loaders and on implements.
 
-Its weak point is wear. Oil leaks back through the small clearances at the tips and the sides of the gears. As the pump wears, the clearances grow and more oil leaks back (Lesson 8.1).
+Its weak point is wear. Oil leaks back through the small clearances at the tips and the sides of the gears. As the pump wears, the clearances grow and more oil leaks back (Lesson 3.4).
 
 An **internal gear pump** puts a small gear inside a larger ring gear. One common form is called a gerotor. These pumps are compact and quiet. They are used as small supply pumps, for example the charge pump of a hydrostatic drive.
 
@@ -80,7 +80,7 @@ A **load-sensing** pump goes one step further. It also lowers its pressure to a 
 
 ## The three types compared
 
-<p class="table-caption">Table 7.3-1. Gear, vane and piston pumps compared. The numbers are typical values. They differ by design and manufacturer.</p>
+<p class="table-caption">Table 3.3-1. Gear, vane and piston pumps compared. The numbers are typical values. They differ by design and manufacturer.</p>
 
 | | External gear | Vane | Axial piston |
 | --- | --- | --- | --- |

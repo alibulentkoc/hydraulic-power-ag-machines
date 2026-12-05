@@ -18,8 +18,8 @@ After this lesson, you will be able to:
 This lesson uses these ideas:
 
 - Gauge pressure and absolute pressure (Lesson 2.1, Deeper look). The air around us pushes with about 14.7 psi (about 101 kPa).
-- Air compresses far more than oil (Lessons 2.1 and 3.4).
-- Cold oil is thick and flows with difficulty (Lesson 8.2).
+- Air compresses far more than oil (Lessons 2.1 and 3.7).
+- Cold oil is thick and flows with difficulty (Lesson 8.1).
 
 Two new terms are needed. The **inlet** of a pump is the port where oil enters. The line from the reservoir to that port is the **inlet line**, also called the suction line. A **vacuum** is a pressure below the pressure of the air outside.
 

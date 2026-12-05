@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bale squeeze: clamp, then lift</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.bar .lever button { padding: 6px 10px; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>Bale squeeze: clamp, then lift</h1>
+    <p class="muted">A loader with a bale squeeze. One lever position grips the bale and then lifts it. A sequence valve sets the order. Simplified model.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The sequence valve is set too low. What happens when the operator selects Grip and lift?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="ok"> The bale is lifted as usual</label>
+    <label><input type="radio" name="pred" value="slip"> The lift starts before the grip is strong enough, and the bale slips</label>
+    <label><input type="radio" name="pred" value="none"> Nothing moves</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Lever</legend>
+    <div class="lever">
+      <button type="button" data-lever="a" aria-pressed="false">Grip and lift</button>
+      <button type="button" data-lever="hold" aria-pressed="true">Hold</button>
+      <button type="button" data-lever="b" aria-pressed="false">Lower and release</button>
+    </div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Setting of the sequence valve</legend>
+    <div class="row"><input type="range" id="Sr" aria-label="Sequence valve setting slider"><input type="number" id="Sn" aria-label="Setting of the sequence valve"><span class="unit" id="Su">psi</span></div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend id="Wl">Weight of the bale</legend>
+    <div class="row"><input type="range" id="Wr" aria-label="Bale slider"><input type="number" id="Wn" aria-label="Bale"><span class="unit" id="Wu">lb</span></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The bale squeeze from the front, and its circuit with ISO 1219 symbols (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 840 420" role="img" aria-label="On the left, a front view of a bale squeeze on a loader: two arms close on a round bale, and the carriage then rises. On the right, the circuit with ISO symbols: a pump, a relief valve, a directional control valve, a clamp cylinder that is connected directly, and lift cylinders behind a sequence valve with a check valve beside it. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Red = high pressure. Orange = medium pressure. Blue = low pressure. Gold = trapped oil. The two parts of the drawing move together. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>What is happening</caption>
+      <tbody id="out" data-tiles="1,3,4,5"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The friction factor between the arms and the bale is 0.5, so the clamp force must be at least equal to the weight of the bale. The arms need a small pressure to close. Friction in the cylinders and losses in the lines are ignored. These are example values.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var HI = "#e06c66", LO = "#7fb0e0", MID = "#f0a35e", GOLD = "#e3b341";
+  var S = ' stroke="#24292f" stroke-width="1.5"', K = ' stroke="#24292f" stroke-width="2" fill="none"';
+  var SYS = {
+    us: { S: [200, 2000, 50, 900, "psi"], W: [800, 2000, 100, 1200, "lb"], wl: "Weight of the bale", Ac: 1.77, Al: 6.28, pA: 300, relief: 2500, wt: function (w) { return w; },
+          txt: "Clamp cylinder: bore 1.5 in. Two lift cylinders: bore 2 in each. Relief valve: 2,500 psi. The arms close at 300 psi.",
+          fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; }, ff: function (f) { return fmt(Math.round(f / 10) * 10) + " lb"; }, fw: function (w) { return fmt(w) + " lb"; }, force: function (p, a) { return p * a; } },
+    si: { S: [1.5, 14, 0.5, 6, "MPa"], W: [350, 900, 50, 550, "kg"], wl: "Mass of the bale", Ac: 1257, Al: 3927, pA: 2, relief: 17.5, wt: function (m) { return m * 9.81; },
+          txt: "Clamp cylinder: bore 40 mm. Two lift cylinders: bore 50 mm each. Relief valve: 17.5 MPa. The arms close at 2 MPa.",
+          fp: function (p) { return p.toFixed(1) + " MPa"; }, ff: function (f) { return (f / 1000).toFixed(1) + " kN"; }, fw: function (w) { return fmt(w) + " kg"; }, force: function (p, a) { return p * a; } }
+  };
+  var U = SYS.us, st = { S: 0, W: 0, lever: "hold" }, c = 0, l = 0, held = false, tried = false, pNow = 0, phase = 0, last = null, lastKey = "";
+  function col(p) { return p > 0.75 * U.relief ? HI : p > 0.03 * U.relief ? MID : LO; }
+  function calc() {
+    var need = U.wt(st.W), pLift = need / U.Al, early = st.S <= U.pA, pClamp = Math.max(st.S, pLift), gripOK = !early && U.force(pClamp, U.Ac) >= need;
+    return { need: need, pLift: pLift, early: early, pClamp: pClamp, gripOK: gripOK, pGrip: need / U.Ac };
+  }
+  function step(dt, k) {
+    var seqOpen = false, relief = false, moving = "";
+    if (st.lever === "a") {
+      if (c < 1) { c = Math.min(1, c + 0.5 * dt); pNow = U.pA; moving = "clamp"; if (k.early && l < 1) { if (!tried) { tried = true; held = false; } l = Math.min(1, l + 0.25 * dt); seqOpen = true; moving = "both"; } }
+      else if (l < 1) { if (!tried) { tried = true; held = k.gripOK; } l = Math.min(1, l + 0.3 * dt); pNow = k.pClamp; seqOpen = true; moving = "lift"; }
+      else { pNow = U.relief; seqOpen = true; relief = true; }
+    } else if (st.lever === "b") {
+      pNow = 0.04 * U.relief;
+      if (l > 0) { l = Math.max(0, l - 0.4 * dt); moving = "lower"; } else { held = false; tried = false; if (c > 0) { c = Math.max(0, c - 0.5 * dt); moving = "open"; } }
+    }
+    return { seqOpen: seqOpen, relief: relief, moving: moving };
+  }
+  function tank(x, y) { return '<path d="M' + (x - 12) + ',' + y + ' v8 h24 v-8"' + K + '/>'; }
+  function dcv(x, y, pos) {   // three boxes of 40 by 40; the active box is at x
+    var g = "", i, bx, sh = pos * 40;
+    for (i = -1; i <= 1; i++) {
+      bx = x + i * 40 + sh;
+      g += '<rect x="' + bx + '" y="' + y + '" width="40" height="40" fill="#ffffff" stroke="#24292f" stroke-width="2"/>';
+      if (i === -1) g += '<path d="M' + (bx + 12) + ',' + (y + 36) + ' V' + (y + 10) + ' M' + (bx + 28) + ',' + (y + 4) + ' V' + (y + 30) + '"' + K + '/><path d="M' + (bx + 12) + ',' + (y + 3) + ' l-4,9 h8 z M' + (bx + 28) + ',' + (y + 37) + ' l-4,-9 h8 z" fill="#24292f"/>';
+      if (i === 0) g += '<path d="M' + (bx + 12) + ',' + y + ' v10 m-5,0 h10 M' + (bx + 28) + ',' + y + ' v10 m-5,0 h10 M' + (bx + 12) + ',' + (y + 40) + ' v-10 m-5,0 h10 M' + (bx + 28) + ',' + (y + 40) + ' v-10 m-5,0 h10"' + K + '/>';
+      if (i === 1) g += '<path d="M' + (bx + 12) + ',' + (y + 36) + ' L' + (bx + 27) + ',' + (y + 8) + ' M' + (bx + 12) + ',' + (y + 4) + ' L' + (bx + 27) + ',' + (y + 32) + '"' + K + '/><path d="M' + (bx + 29) + ',' + (y + 3) + ' l-8,5 l7,4 z M' + (bx + 29) + ',' + (y + 37) + ' l-8,-5 l7,-4 z" fill="#24292f"/>';
+    }
+    var xl = x - 40 + sh, xr = x + 80 + sh;
+    g += '<path d="M' + xl + ',' + (y + 20) + ' l-3,-6 l-5,12 l-5,-12 l-5,12 l-3,-6 M' + xr + ',' + (y + 20) + ' l3,-6 l5,12 l5,-12 l5,12 l3,-6" stroke="#24292f" stroke-width="1.6" fill="none"/>';
+    g += '<path d="M' + xl + ',' + (y + 8) + ' h-14 l-8,-12" stroke="#24292f" stroke-width="2" fill="none"/><circle cx="' + (xl - 22) + '" cy="' + (y - 6) + '" r="4" fill="#ffffff" stroke="#24292f" stroke-width="1.5"/>';
+    return g;
+  }
+  function cyl(x, y, e, cc, cr) {   // ISO cylinder, cap end at the left, 90 by 26
+    var px = x + 6 + 46 * e;
+    return '<rect x="' + x + '" y="' + y + '" width="90" height="26" fill="#ffffff" stroke="#24292f" stroke-width="2"/><rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="' + (px - x - 1).toFixed(1) + '" height="24" fill="' + cc + '"/><rect x="' + (px + 6).toFixed(1) + '" y="' + (y + 1) + '" width="' + (x + 89 - px - 6).toFixed(1) + '" height="24" fill="' + cr + '"/>' +
+      '<rect x="' + px.toFixed(1) + '" y="' + y + '" width="6" height="26" fill="#24292f"/><rect x="' + (px + 6).toFixed(1) + '" y="' + (y + 10) + '" width="' + (x + 100 - px + 14).toFixed(1) + '" height="6" fill="#ffffff" stroke="#24292f" stroke-width="1.5"/>';
+  }
+  function draw(k, r) {
+    if (!(st.S > 0)) return;
+    var FS = H.fit("pic", 840, 420, 15, 17), g = "", a = st.lever === "a", b = st.lever === "b", hold = st.lever === "hold";
+    // ---------- machine, front view ----------
+    var L = 120 * l, by = 318 - (held ? L : 0), beam = 228 - L, gap = 62 + 40 * (1 - c), slipped = tried && !held && l > 0.05;
+    g += '<line x1="10" y1="380" x2="390" y2="380" stroke="#57606a" stroke-width="2"/>';
+    g += '<rect x="60" y="60" width="14" height="320" fill="#c9d0d6"' + S + '/><rect x="326" y="60" width="14" height="320" fill="#c9d0d6"' + S + '/>';
+    g += '<circle cx="200" cy="' + by.toFixed(1) + '" r="62" fill="#e3c77a" stroke="#7a5c12" stroke-width="2"/><circle cx="200" cy="' + by.toFixed(1) + '" r="40" fill="none" stroke="#b8985a"/><circle cx="200" cy="' + by.toFixed(1) + '" r="18" fill="none" stroke="#b8985a"/>';
+    g += '<rect x="54" y="' + beam.toFixed(1) + '" width="292" height="14" fill="#2f6b3a"' + S + '/>';
+    g += '<rect x="' + (200 - gap - 12).toFixed(1) + '" y="' + (beam + 14).toFixed(1) + '" width="12" height="140" fill="#2f6b3a"' + S + '/><rect x="' + (200 + gap).toFixed(1) + '" y="' + (beam + 14).toFixed(1) + '" width="12" height="140" fill="#2f6b3a"' + S + '/>';
+    g += '<rect x="' + (200 - gap - 12).toFixed(1) + '" y="' + (beam - 20).toFixed(1) + '" width="70" height="12" fill="#8b949e"' + S + '/><rect x="' + (200 - gap + 58).toFixed(1) + '" y="' + (beam - 17).toFixed(1) + '" width="' + (2 * gap - 58).toFixed(1) + '" height="6" fill="#d8dee4"' + S + '/>';
+    if (c >= 1 && !b) {   // clamp force arrows
+      var ay = beam + 90;
+      g += '<path d="M' + (200 - gap - 44) + ',' + ay + ' h26" stroke="#b42318" stroke-width="3"/><path d="M' + (200 - gap - 12) + ',' + ay + ' l-10,-6 v12 z" fill="#b42318"/><path d="M' + (200 + gap + 44) + ',' + ay + ' h-26" stroke="#b42318" stroke-width="3"/><path d="M' + (200 + gap + 12) + ',' + ay + ' l10,-6 v12 z" fill="#b42318"/>';
+    }
+    g += T(20, 24, "Bale squeeze, front view", "start", ' font-weight="700"') + T(20, 24 + 1.25 * FS, "Clamp force: " + (c >= 1 && !b ? U.ff(U.force(hold && l === 0 && !tried ? U.pA : Math.max(pNow, 0), U.Ac)) : "0"));
+    g += T(200, by + 5, "Bale", "middle", ' font-weight="700"') + T(200, 400, "Bale: " + U.fw(st.W), "middle");
+    g += T(350, beam - 8, "Carriage", "start") + T(98, beam - 32, "Clamp cylinder", "start");
+    if (slipped) g += T(200, 60, "The bale slips out", "middle", ' font-weight="700" fill="#b42318"');
+    // ---------- circuit ----------
+    var pos = a ? 1 : b ? -1 : 0, pA = a ? pNow : hold ? null : 0, cA = hold ? GOLD : a ? col(pNow) : LO, cB = hold ? GOLD : b ? col(pNow) : LO;
+    var cLift = hold ? GOLD : a ? (r.seqOpen ? col(c < 1 ? U.pA : Math.min(pNow, l < 1 ? k.pLift : pNow)) : LO) : LO;
+    var fA = a && r.moving ? 1 : 0, fLift = a && (r.moving === "lift" || r.moving === "both") ? 1 : b && r.moving === "lower" ? -1 : 0, fCl = a && (r.moving === "clamp" || r.moving === "both") ? 1 : b && r.moving === "open" ? -1 : 0;
+    // pump, relief, P and T lines
+    g += H.pipe([[446, 344], [446, 320], [552, 320], [552, 290]], a ? col(pNow) : b ? col(pNow) : col(U.relief), a || b ? 1 : 0, phase, 6);
+    g += H.pipe([[498, 320], [498, 340]], a && r.relief || hold ? HI : col(pNow), (a && r.relief) || hold ? 1 : 0, phase, 6) + H.pipe([[498, 380], [498, 396]], LO, (a && r.relief) || hold ? 1 : 0, phase, 6);
+    g += H.pipe([[568, 290], [568, 396]], LO, (a || b) && r.moving ? 1 : 0, phase, 6) + H.pipe([[446, 376], [446, 396]], LO, 1, -phase, 6);
+    // A line: to the clamp cylinder, and through the sequence valve to the lift cylinders
+    g += H.pipe([[552, 250], [552, 110], [448, 110], [448, 56]], cA, fCl, phase, 6);
+    g += H.pipe([[552, 110], [680, 110], [680, 140]], cA, fLift > 0 ? 1 : 0, phase, 6) + H.pipe([[680, 180], [680, 215]], cLift, fLift, phase, 6);
+    // B line: rod ends
+    g += H.pipe([[568, 250], [568, 80], [522, 80], [522, 56]], cB, -fCl, phase, 6) + H.pipe([[568, 80], [828, 80], [828, 228], [776, 228]], cB, -fLift, phase, 6);
+    // bypass check valve: free flow from the lift cylinders back to the DCV
+    g += '<path d="M630,110 V200 H680"' + K + '/><path d="M621,152 l9,10 l9,-10" stroke="#24292f" stroke-width="2.5" fill="none"/><circle cx="630" cy="' + (b && r.moving === "lower" ? 142 : 151) + '" r="5.5" fill="#ffffff" stroke="#24292f" stroke-width="2"/>';
+    g += H.pvalve(680, 160, { open: a && r.seqOpen, pilot: "in" });
+    g += H.relief(498, 360, (a && r.relief) || hold);
+    g += '<circle cx="552" cy="110" r="3.5" fill="#24292f"/><circle cx="568" cy="80" r="3.5" fill="#24292f"/><circle cx="498" cy="320" r="3.5" fill="#24292f"/><circle cx="630" cy="110" r="3.5" fill="#24292f"/><circle cx="680" cy="200" r="3.5" fill="#24292f"/>';
+    g += dcv(540, 250, pos) + T(596 + pos * 40 + 44, 310, "DCV");
+    g += cyl(440, 30, c, cA, cB) + cyl(672, 215, l, cLift, cB);
+    g += '<circle cx="446" cy="360" r="16" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M446,344 l-7,11 h14 z" fill="#24292f"/><rect x="402" y="350" width="20" height="20" fill="#ffffff" stroke="#24292f" stroke-width="2"/>' + T(412, 365, "M", "middle", ' font-weight="700" font-size="12"') + '<line x1="422" y1="360" x2="430" y2="360" stroke="#24292f" stroke-width="3"/>';
+    g += tank(446, 396) + tank(498, 396) + tank(568, 396);
+    g += T(440, 22, "Clamp cylinder") + T(672, 262, "Lift cylinders (2)") + T(738, 144, "Sequence") + T(738, 144 + 1.1 * FS, "valve:") + T(738, 144 + 2.2 * FS, a && r.seqOpen ? "open" : "closed", "start", ' font-weight="700"');
+    g += T(620, 184, "Check", "end") + T(620, 184 + 1.1 * FS, "valve", "end");
+    g += T(580, 336, "Pump: " + (hold ? U.fp(U.relief) : U.fp(pNow)), "start", ' font-weight="700"') + T(600, 378, "Relief valve", "start") + T(600, 378 + 1.1 * FS, (a && r.relief) || hold ? "open" : "closed", "start", (a && r.relief) || hold ? ' font-weight="700" fill="#b42318"' : "");
+    $("sys").innerHTML = g;
+  }
+  function describe(k, r) {
+    var a = st.lever === "a", b = st.lever === "b", slipped = tried && !held;
+    var stepTxt = a ? (r.moving === "both" ? "Arms close and carriage rises together" : r.moving === "clamp" ? "Step 1: the arms close" : r.moving === "lift" ? "Step 2: the carriage rises" : "At the top: relief valve open") : b ? (r.moving === "lower" ? "The carriage lowers" : r.moving === "open" ? "The arms open" : "Open and down") : "Hold";
+    var rows = [["Step", stepTxt], ["Pressure that grips the bale", U.fp(k.pClamp)], ["Sequence valve", a && r.seqOpen ? "Open" : "Closed"], ["Clamp force at this setting", k.early ? "Arms not closed" : U.ff(U.force(k.pClamp, U.Ac))], ["Force needed to hold the bale", U.ff(k.need)], ["Bale", slipped && l > 0 ? "SLIPS" : held && l > 0 ? "Lifted" : "On the ground"]];
+    $("out").innerHTML = rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; }).join("");
+    var msg = k.early ? "The setting is not above the pressure that closes the arms. The sequence valve opens at once. The carriage rises before the arms hold the bale."
+      : !k.gripOK ? "The clamp force at this setting is below the force that holds the bale. The lift starts too early, and the bale slips out. Raise the setting to at least " + U.fp(k.pGrip) + "."
+      : a && r.relief ? "The carriage is at the top. The pump flow passes the relief valve and makes heat. Return the lever to Hold."
+      : a ? "The arms close first, with all the pump flow. When they touch the bale, the pressure rises. At the setting of the sequence valve, the valve opens and the carriage rises. The clamp keeps at least this pressure during the lift."
+      : b ? "The lift cylinders return their oil through the check valve, around the sequence valve. Then the arms open."
+      : "Hold. The valve is in the center position and traps the oil. With this fixed pump and closed-center valve, the pump flow passes the relief valve. Chapter 4 shows better center types.";
+    var el = $("status"); el.className = "status" + ((k.early || !k.gripOK) ? " stall" : ""); el.textContent = msg;
+  }
+  var lastR = { seqOpen: false, relief: false, moving: "" };
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.1, (ts - last) / 1000) * (H.still ? 4 : 1); last = ts;
+    var k = calc(); lastR = step(dt, k);
+    if (!H.still) phase += dt * 50;
+    draw(k, lastR);
+    var key = [st.S, st.W, st.lever, U === SYS.us, lastR.moving, lastR.relief, held, tried].join("|");
+    if (key !== lastKey) { lastKey = key; describe(k, lastR); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  var setS = H.slider("S", function (x) { st.S = x; }), setW = H.slider("W", function (x) { st.W = x; });
+  function setLever(v) { st.lever = v; document.querySelectorAll("[data-lever]").forEach(function (bn) { bn.setAttribute("aria-pressed", String(bn.getAttribute("data-lever") === v)); }); }
+  document.querySelectorAll("[data-lever]").forEach(function (bn) { bn.addEventListener("click", function () { setLever(bn.getAttribute("data-lever")); }); });
+  function reset() { setS(U.S[3]); setW(U.W[3]); setLever("hold"); c = 0; l = 0; held = false; tried = false; pNow = 0; H.clearPredict(); }
+  H.units(function (kk) { U = SYS[kk]; setS.range(U.S); setW.range(U.W); $("sysTxt").textContent = U.txt; $("Wl").textContent = U.wl; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("slip", "Correct.", "Not quite. The bale slips.",
+    "The sequence valve opens when the pressure reaches its setting. With a low setting, the lift starts while the clamp force is still small, and the bale slips out of the arms. Try it: lower the setting and select Grip and lift.");
+  window.__squeeze = { get: calc, set: function (v) { if (v.S !== undefined) setS(v.S); if (v.W !== undefined) setW(v.W); if (v.lever) setLever(v.lever); if (v.c !== undefined) c = v.c; if (v.l !== undefined) l = v.l; } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>

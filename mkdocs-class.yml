@@ -19,12 +19,15 @@ nav:
       - "2.3 Holding the Load: The Check Valve": ch02-bottle-jack/03-holding-a-load.md
       - "Review, problems and assignment": ch02-bottle-jack/review.md
       - "In the lab: principles": ch02-bottle-jack/lab-principles.md
-  - "3. The Shop Press: A Pump, a Relief Valve and the Oil":
+  - "3. The Shop Press: Pumps, Pressure Control Valves and the Oil":
       - ch03-shop-press/index.md
       - "3.1 The Parts of a Hydraulic System": ch03-shop-press/01-parts-of-a-system.md
       - "3.2 How a Pump Makes Flow": ch03-shop-press/02-how-a-pump-makes-flow.md
-      - "3.3 The Relief Valve": ch03-shop-press/03-the-relief-valve.md
-      - "3.4 What the Oil Does": ch03-shop-press/04-what-the-oil-does.md
+      - "3.3 Gear, Vane and Piston Pumps": ch03-shop-press/03-gear-vane-and-piston-pumps.md
+      - "3.4 Pump Flow, Power and Efficiency": ch03-shop-press/04-pump-flow-power-and-efficiency.md
+      - "3.5 The Relief Valve": ch03-shop-press/05-the-relief-valve.md
+      - "3.6 Reducing, Sequence and Counterbalance Valves": ch03-shop-press/06-reducing-sequence-counterbalance.md
+      - "3.7 What the Oil Does": ch03-shop-press/07-what-the-oil-does.md
       - "In the lab: fluids": ch03-shop-press/lab-fluids.md
       - "In the lab: pumps": ch03-shop-press/lab-pumps.md
       - "In the lab: pressure control": ch03-shop-press/lab-pressure-control.md
@@ -56,15 +59,12 @@ nav:
       - ch07-auger-and-fan/index.md
       - "7.1 How a Hydraulic Motor Works": ch07-auger-and-fan/01-how-a-motor-works.md
       - "7.2 Motor Speed, Torque and Power": ch07-auger-and-fan/02-motor-speed-torque-and-power.md
-      - "7.3 Gear, Vane and Piston Pumps": ch07-auger-and-fan/03-gear-vane-and-piston-pumps.md
       - "In the lab: motors": ch07-auger-and-fan/lab-motors.md
   - "8. The Conveyor and the Mower: Motor Drives":
       - ch08-conveyor-and-mower/index.md
-      - "8.1 Pump Flow, Power and Efficiency": ch08-conveyor-and-mower/01-pump-flow-power-and-efficiency.md
-      - "8.2 Viscosity and Temperature": ch08-conveyor-and-mower/02-viscosity-and-temperature.md
+      - "8.1 Viscosity and Temperature": ch08-conveyor-and-mower/01-viscosity-and-temperature.md
   - "9. The Clamp and the Grinder: One Pump, Two Actuators":
       - ch09-clamp-and-grinder/index.md
-      - "9.1 Reducing, Sequence and Counterbalance Valves": ch09-clamp-and-grinder/01-reducing-sequence-counterbalance.md
   - "10. The Spreader Truck: Priority and Supply":
       - ch10-spreader-truck/index.md
       - "10.1 Air in the Oil: Aeration and Cavitation": ch10-spreader-truck/01-air-in-the-oil.md

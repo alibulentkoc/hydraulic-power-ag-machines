@@ -1,6 +1,6 @@
-# Lesson 8.2 Viscosity and Temperature
+# Lesson 8.1 Viscosity and Temperature
 
-<p class="lesson-path">Chapter 8. The Conveyor and the Mower: Motor Drives | Lesson 8.2 of 2</p>
+<p class="lesson-path">Chapter 8. The Conveyor and the Mower: Motor Drives | Lesson 8.1 of 1</p>
 
 **A practical question.** On a cold winter morning a loader is slow, and the pump makes a whining noise. After an hour of work it behaves normally. On a hot afternoon of hard work, the same loader feels weak and a raised load drifts down faster. The oil is the same all day. What changes?
 
@@ -18,7 +18,7 @@ After this lesson, you will be able to:
 
 This lesson uses these ideas:
 
-- The oil must lubricate and seal (Lesson 3.4).
+- The oil must lubricate and seal (Lesson 3.7).
 - Fast or restricted flow loses pressure and makes heat (Lesson 4.4).
 
 === "US customary"
@@ -54,7 +54,7 @@ Oil grades and pump data use **kinematic** viscosity in centistokes. This lesson
 
 The oil must be thin enough to flow and thick enough to seal and lubricate. Both limits matter.
 
-<p class="table-caption">Table 8.2-1. What happens when the viscosity is wrong.</p>
+<p class="table-caption">Table 8.1-1. What happens when the viscosity is wrong.</p>
 
 | Oil too thick (too cold, or the wrong grade) | Oil too thin (too hot, or the wrong grade) |
 | --- | --- |
@@ -65,7 +65,7 @@ The oil must be thin enough to flow and thick enough to seal and lubricate. Both
 
 <figure markdown>
 ![Two section views of a piston in a cylinder. With oil of the correct viscosity, little oil leaks through the gap around the piston. With oil that is too thin, much oil leaks through the gap.](assets/clearance-leakage.svg)
-<figcaption>Figure 8.2-1. Oil that is too thin leaks through the small gaps inside components. Simplified drawing: the gap is drawn much larger than it is.</figcaption>
+<figcaption>Figure 8.1-1. Oil that is too thin leaks through the small gaps inside components. Simplified drawing: the gap is drawn much larger than it is.</figcaption>
 </figure>
 
 ## Temperature changes viscosity
@@ -86,7 +86,7 @@ Engine oils and many tractor fluids use SAE grades, such as SAE 10W-30. The two 
 
 No instrument reads viscosity directly. Each one measures a time or a force, and a formula changes that reading into a viscosity. Three instruments are common.
 
-<p class="table-caption">Table 8.2-2. Three ways to measure viscosity.</p>
+<p class="table-caption">Table 8.1-2. Three ways to measure viscosity.</p>
 
 | Instrument | What you do | What it gives first |
 | --- | --- | --- |

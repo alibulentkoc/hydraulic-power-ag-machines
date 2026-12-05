@@ -1,11 +1,10 @@
 # Chapter 8. The Conveyor and the Mower: Motor Drives
 
-A drive must hold its speed, stop safely and stay cool. This chapter covers the power and the efficiency of the pump, and the effect of the oil viscosity and temperature.
+A drive must keep its speed, stop safely and stay cool. This chapter covers the effect of the viscosity and the temperature of the oil on a drive.
 
-This chapter has 2 lessons:
+This chapter has 1 lesson:
 
-1. [8.1 Pump Flow, Power and Efficiency](01-pump-flow-power-and-efficiency.md)
-2. [8.2 Viscosity and Temperature](02-viscosity-and-temperature.md)
+1. [8.1 Viscosity and Temperature](01-viscosity-and-temperature.md)
 
 Lessons to come in this chapter:
 

@@ -18,7 +18,7 @@ Materials:
 
 ## Predict
 
-Before the bench work, read Lesson 8.2. Use the simulator to predict the Saybolt drain time and the rotary reading for each oil at the test temperature.
+Before the bench work, read Lesson 8.1. Use the simulator to predict the Saybolt drain time and the rotary reading for each oil at the test temperature.
 
 ## Measure
 
@@ -30,4 +30,4 @@ Fill in the comparison table in the handout. State which result you trust for ea
 
 ## Connect to the machine
 
-Answer the cold-start question in the handout. Relate your answer to the viscosity chart in Lesson 8.2 and to cavitation in Lesson 10.1.
+Answer the cold-start question in the handout. Relate your answer to the viscosity chart in Lesson 8.1 and to cavitation in Lesson 10.1.

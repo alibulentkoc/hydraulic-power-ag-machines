@@ -19,8 +19,8 @@ After this lesson, you will be able to:
 
 This lesson uses these ideas:
 
-- The oil lubricates, seals and carries dirt away (Lesson 3.4).
-- Cold oil is thick, and thick oil needs more pressure to flow (Lesson 8.2).
+- The oil lubricates, seals and carries dirt away (Lesson 3.7).
+- Cold oil is thick, and thick oil needs more pressure to flow (Lesson 8.1).
 - A spool valve has a very small clearance between the spool and the body (Lesson 4.1).
 - A check valve opens when the pressure before it overcomes its spring (Lesson 2.3).
 

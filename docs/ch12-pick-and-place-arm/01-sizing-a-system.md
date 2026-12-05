@@ -21,7 +21,7 @@ This lesson uses the equations of the earlier chapters. All of them are on the [
 - Force and speed of a cylinder: \( F = p \times A \), \( v = Q / A \) (Lesson 4.3).
 - Hydraulic power: \( P = p \times Q \) (Lesson 4.4).
 - Line size from flow and oil speed (Lesson 6.6).
-- Pump power and efficiency (Lesson 8.1).
+- Pump power and efficiency (Lesson 3.4).
 - Return flow and the area ratio (Lesson 13.1).
 
 ## Start from the load
@@ -51,7 +51,7 @@ The pump must overcome more than the load. Each part on the pressure path and on
 p_\text{pump} = p_\text{load} + \text{losses in the valves} + \text{losses in the lines and the filter}
 \]
 
-List these pressures like a budget. The total must be below the relief valve setting, with a margin. A relief valve starts to open below its setting (Lesson 3.3), so a common margin is 10 to 20%.
+List these pressures like a budget. The total must be below the relief valve setting, with a margin. A relief valve starts to open below its setting (Lesson 3.5), so a common margin is 10 to 20%.
 
 <p class="table-caption">Table 12.1-2. A pressure budget for the lift circuit of Lesson 13.1. Example values.</p>
 

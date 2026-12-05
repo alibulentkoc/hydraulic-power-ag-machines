@@ -1,6 +1,6 @@
-# Lesson 3.3 The Relief Valve
+# Lesson 3.5 The Relief Valve
 
-<p class="lesson-path">Chapter 3. The Shop Press: A Pump, a Relief Valve and the Oil | Lesson 3.3 of 4</p>
+<p class="lesson-path">Chapter 3. The Shop Press: Pumps, Pressure Control Valves and the Oil | Lesson 3.5 of 7</p>
 
 **A practical question.** A loader has a relief valve set at 2,500 psi (17.5 MPa). With a heavy bucket the gauge reads 2,300 psi (16 MPa), which is below the setting. The loader still lifts, but much slower than with a light bucket, and the oil gets hot. If the relief valve opens only at its setting, why is the loader slow?
 
@@ -39,7 +39,7 @@ The valve is **normally closed**: it is closed until pressure opens it. It sense
 
 <figure markdown>
 ![The ISO symbol of a pressure relief valve, with notes. A square is the valve. An arrow inside it is beside the flow line, which shows that the valve is normally closed. A zigzag line at one side is the spring, and an arrow across it means adjustable. A dashed line from the inlet to the other side is the pilot line: the inlet pressure pushes against the spring.](assets/relief-valve-symbol.svg)
-<figcaption>Figure 3.3-1. How to read the ISO symbol of a relief valve.</figcaption>
+<figcaption>Figure 3.5-1. How to read the ISO symbol of a relief valve.</figcaption>
 </figure>
 
 Read the symbol like a balance. The spring pushes the arrow away from the flow line. The pressure in the dashed pilot line pushes it toward the flow line. When the pressure wins, the arrow lines up with the ports and the oil passes.
@@ -61,7 +61,7 @@ This answers the practical question. At 2,300 psi (16 MPa) the relief valve of t
 
 A **pilot-operated relief valve** has two stages. A small direct-acting valve, the pilot stage, senses the pressure. When it opens, it lets the system pressure open a large main poppet. The main poppet does not have to compress a strong spring, so the valve goes from closed to fully open within a small rise of pressure.
 
-<p class="table-caption">Table 3.3-1. Direct-acting and pilot-operated relief valves. The percentages are typical values.</p>
+<p class="table-caption">Table 3.5-1. Direct-acting and pilot-operated relief valves. The percentages are typical values.</p>
 
 | | Direct-acting | Pilot-operated |
 | --- | --- | --- |
@@ -104,7 +104,7 @@ A fixed pump works against a load. Predict first, then try each step.
 The table and the tiles state the same results as text.
 
 !!! example "Full simulation"
-    The [pressure control valves site](https://alibulentkoc.github.io/hydraulic-pressure-valves/){target="_blank" rel="noopener"} has moving cross sections of the direct-acting relief valve and the pilot-operated relief valve, with the pilot stage that this lesson does not draw. Each valve has a pressure slider, gauges, a pressure trace, the farm applications of Table 3.3-2, a calculator and a quiz.
+    The [pressure control valves site](https://alibulentkoc.github.io/hydraulic-pressure-valves/){target="_blank" rel="noopener"} has moving cross sections of the direct-acting relief valve and the pilot-operated relief valve, with the pilot stage that this lesson does not draw. Each valve has a pressure slider, gauges, a pressure trace, the farm applications of Table 3.5-2, a calculator and a quiz.
 
 ## Worked example: a relief valve that is partly open
 
@@ -211,7 +211,7 @@ A fixed pump lifts a heavy load.
 
 These are real uses of relief valves on agricultural machines.
 
-<p class="table-caption">Table 3.3-2. Relief valves on farm machines. Typical values. Use the service manual for a real machine.</p>
+<p class="table-caption">Table 3.5-2. Relief valves on farm machines. Typical values. Use the service manual for a real machine.</p>
 
 | Machine | Where the valve is | What it does | Typical value |
 | --- | --- | --- | --- |
