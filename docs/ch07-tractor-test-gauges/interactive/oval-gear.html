@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An oval gear flow meter with a digital register</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>An oval gear flow meter with a digital register</h1>
+    <p class="muted">Set the flow rate. Observe the rotors, the magnets, the pulses and the reading of the register.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The flow rate through an oval gear flow meter doubles. What happens to the pulse frequency of its sensor?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="same"> It stays the same</label>
+    <label><input type="radio" name="pred" value="double"> It doubles</label>
+    <label><input type="radio" name="pred" value="four"> It is four times as large</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset class="grow">
+    <legend>Flow rate through the meter</legend>
+    <div class="row"><input type="range" id="Qr" aria-label="Flow rate slider"><input type="number" id="Qn" aria-label="Flow rate through the meter"><span class="unit" id="Qu">gpm</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>K-factor entered in the register</legend>
+    <div class="lever">
+      <button type="button" data-kf="ok" aria-pressed="true">36.0 (pulses per liter)</button>
+      <button type="button" data-kf="bad" aria-pressed="false">136.3 (pulses per gallon)</button>
+    </div>
+  </fieldset>
+  <button type="button" id="zero">Reset total</button>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">Section of the meter, the digital register and the pulse signal (simplified), with the ISO symbol</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 1100 400" role="img" aria-label="Left: a section of an oval gear flow meter. Two oval rotors mesh in a chamber, one above the other, and turn in opposite directions as the oil passes from the left port to the right port. Each rotor carries a pocket of oil between itself and the wall of the chamber. The upper rotor has two magnets, and a sensor in the housing gives a pulse each time a magnet passes. Middle: the digital register with the flow rate and the total volume, and under it the pulse signal against time. Right: the ISO symbol of a flow meter in a line. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Orange = oil. Red dots = magnets. The rotors are drawn in slow motion, and their teeth are not drawn. The labels and the table state the conditions in words. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>At this point</caption>
+      <tbody id="out" data-tiles="0,1,2,3"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p>The meter is an example of a 3/4 in size: K-factor 36 pulses for each liter (136.3 pulses for each gallon), range 0.8 to 21 gpm (3 to 80 L/min) for oil, accuracy 0.5% of the reading within this range. The active rotor has two magnets, so one revolution gives two pulses. The register requires the K-factor in pulses for each liter. These values follow the instruction manual of one commercial meter. The data plate of a meter states its own K-factor and range.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var OIL = "#f0c98a", K = ' stroke="#24292f" stroke-width="2" fill="none"', S = ' stroke="#24292f" stroke-width="1.5"';
+  var KF = 36, GAL = 3.7854;
+  var SYS = {
+    us: { Q: [0, 25, 0.5, 10, "gpm"], lo: 0.8, hi: 21, toL: GAL, fq: function (q) { return q.toFixed(1) + " gpm"; }, fv: function (v) { return (v / GAL).toFixed(2) + " gal"; }, qu: "gpm", vu: "gal", fromL: 1 / GAL },
+    si: { Q: [0, 90, 1, 40, "L/min"], lo: 3, hi: 80, toL: 1, fq: function (q) { return q.toFixed(1) + " L/min"; }, fv: function (v) { return v.toFixed(2) + " L"; }, qu: "L/min", vu: "L", fromL: 1 }
+  };
+  var U = SYS.us, st = { Q: 0, kf: "ok" }, th = 0.4, tot = 0, last = null, lastKey = "";
+  function calc() {
+    var qL = st.Q * U.toL, f = qL * KF / 60, kset = st.kf === "ok" ? KF : KF * GAL, qRead = f * 60 / kset;   // L/min as the register calculates it
+    return { qL: qL, f: f, rpm: f / 2 * 60, kset: kset, qRead: qRead * U.fromL, low: st.Q > 0 && st.Q < U.lo, high: st.Q > U.hi };
+  }
+  function oval(cx, cy, a, mag) {
+    var d = a * 180 / Math.PI, g = '<g transform="rotate(' + d.toFixed(1) + ' ' + cx + ' ' + cy + ')"><ellipse cx="' + cx + '" cy="' + cy + '" rx="64" ry="36" fill="#8c959f" stroke="#24292f" stroke-width="2"/><ellipse cx="' + cx + '" cy="' + cy + '" rx="57" ry="29" fill="none" stroke="#24292f" stroke-width="1" stroke-dasharray="3 3"/>';
+    if (mag) g += '<circle cx="' + (cx + 46) + '" cy="' + cy + '" r="6" fill="#d1242f" stroke="#24292f"/><circle cx="' + (cx - 46) + '" cy="' + cy + '" r="6" fill="#d1242f" stroke="#24292f"/>';
+    return g + '</g><circle cx="' + cx + '" cy="' + cy + '" r="7" fill="#ffffff" stroke="#24292f" stroke-width="2"/>';
+  }
+  function hi(a) { var x = ((a % Math.PI) + Math.PI) % Math.PI; return Math.abs(x - Math.PI / 2) < 0.30; }   // a magnet is under the sensor
+  function draw(c) {
+    var FS = H.fit("pic", 1100, 400, 14, 16), g = "", i, on = hi(th), fl = st.Q > 0 ? 0.3 + st.Q / U.Q[1] : 0;
+    // ----- meter -----
+    g += H.pipe([[20, 200], [112, 200]], OIL, fl, th * 14, 30) + H.pipe([[288, 200], [380, 200]], OIL, fl, th * 14, 30);
+    g += '<rect x="104" y="64" width="192" height="272" rx="14" fill="#c9d1d9" stroke="#24292f" stroke-width="2"/>';
+    g += '<circle cx="200" cy="150" r="67" fill="' + OIL + '"/><circle cx="200" cy="250" r="67" fill="' + OIL + '"/><rect x="104" y="185" width="192" height="30" fill="' + OIL + '"/>';
+    g += '<circle cx="200" cy="150" r="67"' + K + ' stroke-dasharray="0"/><circle cx="200" cy="250" r="67"' + K + '/><rect x="134" y="186" width="132" height="28" fill="' + OIL + '"/>';
+    g += oval(200, 150, th, true) + oval(200, 250, Math.PI / 2 - th, false);
+    g += '<rect x="186" y="40" width="28" height="36" fill="' + (on ? "#d1242f" : "#3a4047") + '"' + S + '/><path d="M200,40 V24 H250"' + K + '/>';
+    g += T(256, 29, "Sensor" + (on ? ": PULSE" : ""), "start", on ? ' font-weight="700" fill="#b42318"' : "");
+    g += T(20, 172, "Inlet") + T(380, 172, "Outlet", "end") + T(200, 362, "Active rotor above (with magnets),", "middle") + T(200, 362 + 1.2 * FS, "neutral rotor below", "middle");
+    // ----- register -----
+    g += '<rect x="436" y="50" width="290" height="196" rx="16" fill="#3a4047" stroke="#24292f" stroke-width="2"/><rect x="454" y="70" width="254" height="124" rx="4" fill="#dfe8d8" stroke="#24292f"/>';
+    g += T(466, 92, "FLOW RATE") + T(696, 124, c.qRead.toFixed(1) + " " + U.qu, "end", ' font-weight="700" style="font-size:' + (FS + 10) + 'px"');
+    g += '<line x1="462" y1="138" x2="700" y2="138" stroke="#57606a"/>' + T(466, 160, "TOTAL") + T(696, 182, U.fv(tot * KF / c.kset), "end", ' font-weight="700" style="font-size:' + (FS + 4) + 'px"');
+    g += T(581, 224, "K-factor: " + (st.kf === "ok" ? "36.0" : "136.3"), "middle", ' fill="#ffffff"') + T(581, 38, "Digital register", "middle", ' font-weight="700"');
+    g += '<path d="M380,60 H410 V150 H436" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>';
+    // ----- pulse signal -----
+    var x0 = 436, w = 290, yb = 330, yt = 290, d = "M" + x0 + "," + (hi(th - 0) ? yt : yb), prev = null, n = 145, span = st.Q > 0 ? 6.5 : 0;
+    for (i = 0; i <= n; i++) { var s = hi(th - span * (1 - i / n)), y = s ? yt : yb; if (prev !== null && s !== prev) d += " V" + y; d += (i === 0 ? " M" + x0 + "," + y : " H" + (x0 + w * i / n).toFixed(1)); prev = s; }
+    g += '<rect x="' + x0 + '" y="272" width="' + w + '" height="72" fill="#ffffff" stroke="#24292f"/><path d="' + d + '" fill="none" stroke="#163F5C" stroke-width="2.5"/>';
+    g += T(x0, 364, "Pulse signal of the sensor against time") + T(x0, 364 + 1.2 * FS, "Frequency: " + c.f.toFixed(1) + " pulses in each second");
+    // ----- ISO symbol -----
+    g += '<line x1="760" y1="30" x2="760" y2="380" stroke="#d0d7de"/>' + T(930, 46, "ISO symbol", "middle", ' font-weight="700"');
+    g += H.pipe([[790, 210], [896, 210]], OIL, fl, th * 14, 6) + H.pipe([[964, 210], [1070, 210]], OIL, fl, th * 14, 6);
+    g += '<circle cx="930" cy="210" r="34" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M910,188 Q930,210 950,188 M910,232 Q930,210 950,232"' + K + '/>';
+    g += T(930, 150, "Flow meter", "middle") + T(930, 276, "The symbol is the same for", "middle") + T(930, 276 + 1.2 * FS, "every type of flow meter.", "middle");
+    $("sys").innerHTML = g;
+  }
+  function describe(c) {
+    var wrong = st.kf !== "ok";
+    var rows = [["Flow rate through the meter", U.fq(st.Q)], ["Pulse frequency", c.f.toFixed(1) + " pulses/s"], ["Reading of the register", c.qRead.toFixed(1) + " " + U.qu], ["Rotational speed of the rotors", fmt(Math.round(c.rpm)) + " rpm"], ["Volume for each pulse", (1000 / KF).toFixed(1) + " cm\u00b3"], ["Possible error within the range", "+/- " + (0.005 * st.Q).toFixed(2) + " " + U.qu]];
+    $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+    var msg, bad = false;
+    if (wrong) { bad = true; msg = "The K-factor in the register is in pulses for each gallon, but this register requires pulses for each liter. The reading is too low by the factor 3.7854. Divide the value in pulses for each gallon by 3.7854 and enter 36.0."; }
+    else if (c.high) { bad = true; msg = "The flow rate is above the range of this meter. The rotors turn too fast, they wear, and the pressure drop is large. Select a larger meter."; }
+    else if (c.low) { bad = true; msg = "The flow rate is below the range of this meter. A larger part of the oil passes through the clearances without turning the rotors, so the stated accuracy does not apply. Select a smaller meter."; }
+    else if (st.Q > 0) msg = "Each rotor carries a pocket of oil of fixed volume from the inlet to the outlet, four pockets in each revolution. Each time a magnet passes the sensor, the register counts one pulse, which stands for " + (1000 / KF).toFixed(1) + " cm\u00b3 of oil. The register divides the pulse frequency by the K-factor.";
+    else msg = "No flow. The rotors are at rest, and the sensor gives no pulses.";
+    var el = $("status"); el.className = "status" + (bad ? " stall" : ""); el.textContent = msg;
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.1, (ts - last) / 1000); last = ts;
+    var c = calc();
+    if (!H.still) { th += dt * 3.2 * st.Q / U.Q[1]; tot += c.qL / 60 * dt; }
+    draw(c);
+    var key = [st.Q, st.kf, U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; describe(c); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  var setQ = H.slider("Q", function (x) { st.Q = x; });
+  function setKf(v) { st.kf = v; document.querySelectorAll("[data-kf]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-kf") === v)); }); }
+  document.querySelectorAll("[data-kf]").forEach(function (b) { b.addEventListener("click", function () { setKf(b.getAttribute("data-kf")); }); });
+  $("zero").addEventListener("click", function () { tot = 0; });
+  function reset() { setQ(U.Q[3]); setKf("ok"); tot = 0; H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; setQ.range(U.Q); reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("double", "Correct.", "Not quite. The pulse frequency doubles.",
+    "Each revolution of the rotors carries a fixed volume of oil through the meter and gives a fixed number of pulses. Twice the flow rate turns the rotors twice as fast, so the pulse frequency doubles. Try it: change the flow rate and read the frequency.");
+  window.__oval = { get: calc, set: function (v) { if (v.Q !== undefined) setQ(v.Q); if (v.kf) setKf(v.kf); if (v.th !== undefined) th = v.th; } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>

@@ -8,7 +8,7 @@ A flow tester has a flow meter, a pressure gauge and a load valve in one line. A
 
 In a Bourdon tube gauge, the pressure straightens a curved, flat tube slightly, and a link, a sector gear and a pinion move the pointer. The accuracy of a gauge is a percentage of its range, so the possible error is the same at every point of the scale. The range is approximately twice the working pressure. A pressure above the range damages the gauge permanently. A liquid filling, a snubber and a gauge shutoff valve protect a gauge. A digital pressure gauge contains a pressure transducer. It is more exact, and it stores the peak value. An indicator and a pressure switch report a condition and do not state a value.
 
-A turbine flow meter counts the blades of a rotor that the oil turns, and the flow rate is the pulse frequency divided by the K-factor. A gear flow meter carries known volumes between its teeth. A variable-area flow meter indicates the flow rate by the position of a piston on a tapered cone. A container and a watch measure the flow rate of a line that is open to the atmosphere. A flow meter is installed in series and measures only the oil that passes through it. The drain flow rate of a pump or a hydraulic motor increases with wear.
+A turbine flow meter counts the blades of a rotor that the oil turns, and the flow rate is the pulse frequency divided by the K-factor. An oval gear flow meter carries known volumes with two oval rotors, and a digital register calculates the flow rate and the total volume from the pulses of its sensor. A variable-area flow meter indicates the flow rate by the position of a piston on a tapered cone. A container and a watch measure the flow rate of a line that is open to the atmosphere. A flow meter is installed in series and measures only the oil that passes through it. The drain flow rate of a pump or a hydraulic motor increases with wear.
 
 ## Key terms
 
@@ -31,7 +31,8 @@ A turbine flow meter counts the blades of a rotor that the oil turns, and the fl
 | Pressure switch | A switch that opens or closes an electrical contact at a set pressure |
 | Turbine flow meter | A flow meter with a rotor that the oil turns. A pickup counts its blades |
 | K-factor | The number of pulses of a flow meter for a unit of volume |
-| Gear flow meter | A positive displacement flow meter with two meshed gears that the oil turns |
+| Oval gear flow meter | A positive displacement flow meter with two oval rotors that the oil turns. A sensor counts the magnets of one rotor |
+| Digital register | A display on a flow meter that counts pulses and calculates the flow rate and the total volume with the K-factor |
 | Variable-area flow meter | A flow meter in which a piston moves along a tapered cone against a spring |
 | Drain flow rate | The internal leakage of a pump or a hydraulic motor that leaves through its drain line |
 

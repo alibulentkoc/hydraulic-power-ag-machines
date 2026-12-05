@@ -8,7 +8,8 @@ The question for this lesson: how does a flow meter measure the flow rate of oil
 
 After this lesson, you will be able to:
 
-- Explain how a turbine flow meter, a gear flow meter and a variable-area flow meter work.
+- Explain how a turbine flow meter, an oval gear flow meter with a digital register and a variable-area flow meter work.
+- Enter the K-factor of a meter in a digital register in the correct unit.
 - Calculate a flow rate from the pulse frequency of a turbine flow meter.
 - Calculate a flow rate from a measured volume and a time.
 - Select a type of flow meter for a measurement.
@@ -17,18 +18,20 @@ After this lesson, you will be able to:
 
 The lesson builds on earlier lessons: the flow rate is a volume in a unit of time, and \( Q = A \times v \) (Lessons 5.1 and 5.4); the internal leakage of a pump, and the drain line that carries it to the reservoir (Lessons 5.5 and 4.2); the viscosity of oil changes with temperature (Lesson 2.2); and the flow tester (Lesson 7.1).
 
-## What the flow meter of the tester measures
+## Operate a digital flow meter
 
-This lesson uses the animation of Lesson 7.1 again, with attention to the flow meter and its place in the circuit.
+The animation shows a flow meter of a common kind on test benches and service equipment: an oval gear flow meter with a digital register. The section of the meter is at the left, the register and the pulse signal of its sensor are in the middle, and the ISO symbol is at the right.
 
-<iframe class="interactive" src="interactive/flow-test.html" title="A flow test at the remote couplers of a tractor: buttons for the condition of the tractor and for warm and cold oil, a slider for the load valve of the flow tester, a drawing of the tester with its flow rate display, pressure gauge and load valve, a chart of flow rate against pressure, the circuit diagram of the test with the flow meter in the line, and a table that states the flow rate, the pressure and the condition of the relief valve"></iframe>
+<iframe class="interactive" src="interactive/oval-gear.html" title="An oval gear flow meter with a digital register: a slider for the flow rate, buttons for the K-factor that is entered in the register, a section of the meter with two oval rotors, two magnets and a sensor, the register with the flow rate and the total volume, the pulse signal against time, the ISO symbol of a flow meter, and a table that states the pulse frequency, the reading and the rotational speed of the rotors"></iframe>
 
-[Open the animation in a new tab](interactive/flow-test.html){target="_blank" rel="noopener"}
+[Open the animation in a new tab](interactive/oval-gear.html){target="_blank" rel="noopener"}
 
-1. In the circuit diagram, find the symbol of the flow meter and the symbol of the gauge. State the difference in the way that the two are connected to the line.
-2. With the tractor in **Good** condition, close the load valve until the relief valve opens. Read the flow rate at the tester.
-3. Close the load valve completely. Read the flow rate at the tester, and state where the oil of the pump goes.
-4. Decide from steps 2 and 3: does the flow meter indicate the flow rate of the pump in every condition?
+1. Answer the prediction question at the top.
+2. Set a small flow rate. Follow one pocket of oil between a rotor and the wall of the chamber, from the inlet to the outlet.
+3. Observe the sensor. Count the pulses in one revolution of the upper rotor.
+4. Double the flow rate. Read the pulse frequency and the reading of the register.
+5. Select the K-factor of 136.3. Compare the reading of the register with the flow rate through the meter, and read the message.
+6. Set the smallest and the largest flow rate of the slider, and read the messages.
 
 ## Three ways to measure a flow rate
 
@@ -51,11 +54,37 @@ Q = \frac{f}{K}
 
 A turbine flow meter is small, it withstands the full system pressure, and it responds rapidly. Its accuracy is typically 1% of the reading within its range. Flow testers use it for these reasons. It has two limits. At a small flow rate the rotor turns too slowly and the reading is not reliable, so the meter is used only within the range that the manufacturer states. And the friction of the oil on the rotor depends on the viscosity, so the meter is calibrated for a range of viscosity, and a test with cold oil reads wrong. The rotor and its bearings also require clean oil.
 
-### The gear flow meter
+### The oval gear flow meter with a digital register
 
-A **gear flow meter** is a positive displacement meter. It contains two meshed gears in a close housing, as an external gear pump does (Lesson 5.3), but no shaft drives them. The oil turns the gears, and each space between two teeth carries a known volume from the inlet to the outlet. A sensor counts the teeth that pass.
+An **oval gear flow meter** is a positive displacement meter. Two oval rotors with fine teeth mesh in a close chamber, at 90 degrees to each other, and no shaft drives them. The oil turns the rotors. In each revolution, each rotor carries two pockets of oil of a fixed volume between itself and the wall of the chamber, from the inlet to the outlet. The meter therefore passes a fixed volume in each revolution, as a gear pump does (Lesson 5.3), and it counts volumes directly.
 
-Because it counts volumes, a gear flow meter is exact over a wide range of flow rate and of viscosity, typically 0.5% of the reading or better. It measures very small flow rates, which a turbine flow meter cannot. It is larger, heavier and more expensive, and it produces a larger pressure drop. It is used on test benches, and for leakage and drain flow rates.
+One rotor, the active rotor, contains magnets. A sensor in the cap of the meter, a reed switch or a Hall effect switch, gives one electrical pulse each time a magnet passes. No shaft passes through the housing, so the meter has no shaft seal. You counted two pulses in one revolution in step 3.
+
+The **digital register** is a small battery-powered computer with a display on the meter. It counts the pulses, and it uses the K-factor of the meter in two ways.
+
+- The total volume is the number of pulses divided by the K-factor.
+- The flow rate is the pulse frequency divided by the K-factor, \( Q = f / K \), as for the turbine flow meter. The register measures the time for a set number of pulses, so its reading follows a change of the flow rate with a short delay.
+
+The K-factor is engraved on the body of the meter or stated in its test report, and it must be entered in the register in the unit that the register requires. The register of the animation requires pulses for each liter. A K-factor in pulses for each gallon is divided by 3.7854 first. You saw the result of a wrong entry in step 5: the meter was in good condition, and every reading was wrong by the same factor. Many registers also provide an electrical output for a controller or a data recorder, as a current of 4 to 20 mA in proportion to the flow rate, or as pulses.
+
+Because it counts volumes, an oval gear flow meter is exact over a wide range of flow rate and of viscosity. A typical accuracy is 0.5% of the reading. It measures small flow rates that a turbine flow meter cannot, and it requires no straight line before its inlet. It has limits as well.
+
+- Its range has a lower and an upper limit, which you saw in step 6. Below the range, a larger part of the oil passes through the clearances without turning the rotors. Above it, the rotors wear.
+- Its pressure rating is often below the pressure of a hydraulic system. The meter of the animation is rated for 2,000 psi (13.8 MPa), so its place is a return line, a drain line or a test bench, unless its rating covers the system pressure.
+- Its clearances are small, so a strainer is installed before its inlet, and the oil must be clean (Lesson 6.1).
+- The line is filled slowly after the installation, because air at high speed can damage the rotors. Air in the oil also gives a wrong reading, because the meter counts the volume of the bubbles.
+
+<p class="table-caption">Table 7.3-1. Data of one commercial oval gear flow meter of the 3/4 in size, from its instruction manual.</p>
+
+| Property | Value |
+| --- | --- |
+| Range for oil | 0.8 to 21 gpm (3 to 80 L/min) |
+| Accuracy | 0.5% of the reading |
+| K-factor (example) | 36 pulses for each liter, which is 136.3 pulses for each gallon |
+| Largest operating pressure | 2,000 psi (13.8 MPa) |
+| Strainer before the inlet | 250 µm |
+| Direction of flow | Either direction |
+| Sensors | A reed switch and a Hall effect switch |
 
 ### The variable-area flow meter
 
@@ -75,21 +104,30 @@ This method is exact for small flow rates at no pressure. It is not possible in 
 
 A flow rate can also be calculated from the motion of an actuator: the speed of a cylinder multiplied by the cross-sectional area of its piston (Lesson 5.1). This method uses only a ruler and a watch, but the result includes the internal leakage of the valve and the cylinder.
 
-<p class="table-caption">Table 7.3-1. Methods for the measurement of a flow rate. The accuracy values are typical.</p>
+<p class="table-caption">Table 7.3-2. Methods for the measurement of a flow rate. The accuracy values are typical.</p>
 
 | Method | Principle | Typical accuracy | Typical use |
 | --- | --- | --- | --- |
 | Turbine flow meter | A rotor turns in proportion to the velocity of the oil. Pulses are counted | 1% of the reading | Flow testers, tests in pressure lines |
-| Gear flow meter | Meshed gears carry known volumes. Teeth are counted | 0.5% of the reading | Test benches, small flow rates, leakage |
+| Oval gear flow meter with a digital register | Two oval rotors carry known volumes. Magnets in one rotor are counted | 0.5% of the reading | Test benches, return lines, small flow rates, leakage |
 | Variable-area flow meter | A piston moves along a cone against a spring to a position for each flow rate | 2% to 5% of the range | Continuous indication on a machine or a power unit |
 | Container and watch | A volume is collected in a measured time | Depends on the reading of the volume and the time | Drain lines and other lines that are open to the atmosphere |
 | Cylinder speed | \( Q = A \times v \) | Approximate | A first estimate without instruments |
 
 ## Where a flow meter is connected
 
+The animation of Lesson 7.1 shows the place of a flow meter in a circuit. Its flow meter is a turbine flow meter inside the flow tester.
+
+<iframe class="interactive" src="interactive/flow-test.html" title="A flow test at the remote couplers of a tractor: buttons for the condition of the tractor and for warm and cold oil, a slider for the load valve of the flow tester, a drawing of the tester with its flow rate display, pressure gauge and load valve, a chart of flow rate against pressure, the circuit diagram of the test with the flow meter in the line, and a table that states the flow rate, the pressure and the condition of the relief valve"></iframe>
+
+[Open the animation in a new tab](interactive/flow-test.html){target="_blank" rel="noopener"}
+
+1. In the circuit diagram, find the symbol of the flow meter and the symbol of the gauge. State the difference in the way that the two are connected to the line.
+2. Close the load valve completely. Read the flow rate at the tester, and state where the oil of the pump goes.
+
 A pressure gauge is connected to a line with a branch, and no flow passes through it. A flow meter is different. All of the oil that it measures must pass through it, so the line is opened and the meter is installed in series. Three consequences follow.
 
-- The meter measures only the oil that passes through it. In step 3 the flow meter of the tester indicated zero, and the pump still delivered its flow rate: the oil returned through the relief valve inside the tractor, before the meter. A flow meter after a branch does not measure what leaves through the branch.
+- The meter measures only the oil that passes through it. With the load valve closed, the flow meter of the tester indicated zero, and the pump still delivered its flow rate: the oil returned through the relief valve inside the tractor, before the meter. A flow meter after a branch does not measure what leaves through the branch.
 - A meter in a pressure line must be rated for the system pressure. A meter in a return line can be lighter, but it measures the return flow rate, which differs from the pump flow rate when a cylinder with one rod moves (Lesson 6.2).
 - The line is opened for the installation, so the rules of clean work in Lesson 6.1 apply. The direction of flow is marked on the meter, and a meter in the wrong direction reads wrong or is damaged.
 
@@ -189,7 +227,7 @@ The permitted value of 5% is an example. Each manufacturer states its own value.
 
 The question was how a flow meter measures the flow rate in a closed line under pressure, which type fits which measurement, and where it must be connected.
 
-The tester contains a turbine flow meter. The oil turned its rotor, a pickup counted the blades, and the display divided the pulse frequency by the K-factor. The reading of 11.3 gpm (42.6 L/min) is exact to approximately 1%, provided that the oil was warm, as the procedure requires. The turbine flow meter fits a test in a pressure line. A gear flow meter fits small flow rates and test benches, a variable-area flow meter fits a continuous indication, and a container with a watch fits a drain line.
+The tester contains a turbine flow meter. The oil turned its rotor, a pickup counted the blades, and the display divided the pulse frequency by the K-factor. The reading of 11.3 gpm (42.6 L/min) is exact to approximately 1%, provided that the oil was warm, as the procedure requires. The turbine flow meter fits a test in a pressure line. An oval gear flow meter with a digital register fits small flow rates, return lines and test benches, a variable-area flow meter fits a continuous indication, and a container with a watch fits a drain line.
 
 The meter was in series with the line after the couplers, so it measured the oil that left the tractor. This is the flow rate of the pump only while the relief valve is closed and no other branch takes oil. The technician of Lesson 7.1 therefore read the flow rate at the test pressure, which is below the relief valve setting.
 
@@ -203,7 +241,7 @@ The meter was in series with the line after the couplers, so it measured the oil
 ??? question "Check your understanding 2: Select a flow meter"
     Select a method for each measurement: (a) the flow rate of a pump at 2,500 psi (17.5 MPa) on a tractor, (b) the drain flow rate of a hydraulic motor, approximately 0.3 gpm (1 L/min), (c) a continuous indication of the flow rate in the return line of a power unit.
 
-    (a) A turbine flow meter in a flow tester. (b) A measuring container and a watch, or a gear flow meter. (c) A variable-area flow meter.
+    (a) A turbine flow meter in a flow tester. (b) A measuring container and a watch, or an oval gear flow meter. (c) A variable-area flow meter.
 
 ??? question "Check your understanding 3: Cold oil"
     A variable-area flow meter is calibrated for oil of 32 cSt. On a cold morning the oil has 300 cSt. Is the reading too high or too low, and why?
@@ -213,7 +251,8 @@ The meter was in series with the line after the couplers, so it measured the oil
 ## What to remember
 
 - A turbine flow meter counts the blades of a rotor that the oil turns. The flow rate is the pulse frequency divided by the K-factor.
-- A gear flow meter carries known volumes between its teeth. It is exact for small flow rates and for a wide range of viscosity.
+- An oval gear flow meter carries known volumes with two oval rotors, and a sensor counts the magnets of one rotor. It is exact for small flow rates and for a wide range of viscosity.
+- A digital register divides the pulse count and the pulse frequency by the K-factor. The K-factor must be entered in the unit that the register requires.
 - A variable-area flow meter indicates the flow rate by the position of a piston on a tapered cone. It requires no electrical power, and it is less exact.
 - A container and a watch measure the flow rate of a line that is open to the atmosphere: \( Q = V / t \).
 - A flow meter is installed in series, in the marked direction. It measures only the oil that passes through it.
@@ -294,7 +333,12 @@ The drain line carries the internal leakage from the housing to the reservoir.
 
         (a) \( 288 / 240 = 1.2 \) L/s, which is 72 L/min. (b) \( 90 / 60 = 1.5 \) L/s, and \( 1.5 \times 240 = 360 \) pulses in each second.
 
-??? question "Practice 2: Container and watch"
+??? question "Practice 2: The K-factor of a register"
+    The data plate of an oval gear flow meter states a K-factor of 136.7 pulses for each gallon. The register requires pulses for each liter. (a) Calculate the value to enter. (b) A technician enters 136.7 by mistake. The flow rate is 10 gpm (38 L/min). What does the register indicate?
+
+    (a) \( 136.7 / 3.7854 = 36.11 \) pulses for each liter. (b) The register divides by a K-factor that is 3.7854 times too large, so it indicates \( 10 / 3.7854 = 2.6 \) gpm (\( 38 / 3.7854 = 10 \) L/min).
+
+??? question "Practice 3: Container and watch"
     === "US customary"
 
         The drain line of a hydraulic motor fills 1 quart in 36 s. Calculate the drain flow rate in gpm. One gallon is 4 quarts.
@@ -307,7 +351,7 @@ The drain line carries the internal leakage from the housing to the reservoir.
 
         \( 1\ \text{L} / 36\ \text{s} \times 60 = 1.7 \) L/min.
 
-??? question "Practice 3: Flow rate from a cylinder"
+??? question "Practice 4: Flow rate from a cylinder"
     === "US customary"
 
         A cylinder with a bore of 3 in extends 12 in in 4.0 s. Estimate the flow rate into the cap end, in gpm.
@@ -320,12 +364,12 @@ The drain line carries the internal leakage from the housing to the reservoir.
 
         \( A = 5{,}027 \) mm², and \( v = 75 \) mm/s. \( Q = 5{,}027 \times 75 = 377{,}000 \) mm³/s, which is 0.377 L/s or 22.6 L/min.
 
-??? question "Practice 4: The place of the meter"
+??? question "Practice 5: The place of the meter"
     A flow meter is installed in the return line of a system, directly before the return filter. A cylinder with a bore of 4 in and a rod diameter of 2 in (100 mm and 50 mm) retracts, and the meter indicates 20 gpm (75 L/min). What is the pump flow rate?
 
     The meter measures the oil that leaves the cap end. The pump flow rate enters the rod end, where the area is smaller by the factor \( (4^2 - 2^2) / 4^2 = 0.75 \). The pump flow rate is \( 20 \times 0.75 = 15 \) gpm (\( 75 \times 0.75 = 56 \) L/min).
 
-??? question "Practice 5: Accuracy of the reading and of the range"
+??? question "Practice 6: Accuracy of the reading and of the range"
     Meter A has an accuracy of 1% of the reading. Meter B has an accuracy of 3% of its range of 30 gpm (120 L/min). Compare the possible errors at a flow rate of 6 gpm (24 L/min).
 
     Meter A: \( 0.01 \times 6 = 0.06 \) gpm (0.24 L/min). Meter B: \( 0.03 \times 30 = 0.9 \) gpm (3.6 L/min), which is 15% of the reading. An accuracy that is stated as a part of the range gives a large error at the low end of the scale, as for a pressure gauge.
