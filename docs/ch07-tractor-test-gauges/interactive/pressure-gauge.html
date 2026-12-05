@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside a pressure gauge</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>Inside a pressure gauge with a Bourdon tube</h1>
+    <p class="muted">Set the pressure of the system, select the range of the gauge, and add the pulsation of a pump and a snubber.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> A system works at <span id="predP"></span>. Two gauges of the same accuracy class are available. Which one gives the more exact reading?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="small"> The gauge with the range of <span id="predA"></span></label>
+    <label><input type="radio" name="pred" value="large"> The gauge with the range of <span id="predB"></span></label>
+    <label><input type="radio" name="pred" value="same"> Both are equally exact</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset class="grow">
+    <legend>Pressure of the system</legend>
+    <div class="row"><input type="range" id="Pr" aria-label="Pressure slider"><input type="number" id="Pn" aria-label="Pressure of the system"><span class="unit" id="Pu">psi</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Range of the gauge</legend>
+    <div class="lever" id="rng"></div>
+  </fieldset>
+  <fieldset>
+    <legend>Pulsation of the pump</legend>
+    <div class="lever"><button type="button" data-pul="0" aria-pressed="true">Off</button><button type="button" data-pul="1" aria-pressed="false">On</button></div>
+  </fieldset>
+  <fieldset>
+    <legend>Snubber</legend>
+    <div class="lever"><button type="button" data-snub="0" aria-pressed="true">Not installed</button><button type="button" data-snub="1" aria-pressed="false">Installed</button></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The mechanism, the dial and a digital pressure gauge (simplified), with the ISO symbol</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 1100 400" role="img" aria-label="Left: the mechanism of a pressure gauge seen from the back. A curved, flat, hollow tube, the Bourdon tube, is fixed at the socket and filled with oil. Under pressure the tube straightens slightly, and its free end moves a link, a sector gear and a pinion. Middle: the dial with the pointer. Beside it, a digital pressure gauge with its reading and its peak value. Right: the ISO symbol of a pressure gauge, with a snubber in its line when one is installed. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Orange = oil under pressure. The movement of the tube is drawn larger than it is. The labels and the table state the conditions in words. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>At this point</caption>
+      <tbody id="out" data-tiles="0,1,2,3"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p>The accuracy of the dial gauge is 1.6% of its range at every point of the scale, which is a common accuracy class. The digital pressure gauge has an accuracy of 0.25% of its range, and it stores the largest value. The pulsation is 5% of the pressure. These are example values for teaching. The data sheet of a gauge states its accuracy.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var OIL = "#f0a35e", K = ' stroke="#24292f" stroke-width="2" fill="none"';
+  var SYS = {
+    us: { P: [0, 6000, 50, 2000, "psi"], R: [1500, 3000, 6000], dig: 6000, f: function (p) { return fmt(Math.round(p)) + " psi"; }, n: function (v) { return fmt(v); }, predP: "1,000 psi", predA: "1,500 psi", predB: "6,000 psi" },
+    si: { P: [0, 40, 0.5, 14, "MPa"], R: [10, 20, 40], dig: 40, f: function (p) { return p.toFixed(p < 10 ? 2 : 1) + " MPa"; }, n: function (v) { return String(v); }, predP: "7 MPa", predA: "10 MPa", predB: "40 MPa" }
+  };
+  var U = SYS.us, st = { P: 0, R: 0, pul: 0, snub: 0 }, t = 0, last = null, lastKey = "", peak = 0, shown = 0;
+  function calc() {
+    var amp = st.pul ? 0.05 * st.P * (st.snub ? 0.06 : 1) : 0;
+    var pg = st.P + amp * Math.sin(t * 38), over = st.P > st.R;
+    return { amp: amp, pg: pg, over: over, f: Math.max(0, Math.min(1.04, pg / st.R)), err: 0.016 * st.R, third: st.P >= st.R / 4 && st.P <= 0.75 * st.R };
+  }
+  function draw(c) {
+    var FS = H.fit("pic", 1100, 400, 14, 16), g = "", i, a;
+    // ----- mechanism (back view) -----
+    g += '<circle cx="190" cy="190" r="150" fill="#f6f8fa" stroke="#24292f" stroke-width="3"/>';
+    var r0 = 108, a0 = 78 * Math.PI / 180, r = r0 * (1 + 0.10 * c.f), sw = 250 * Math.PI / 180 / (1 + 0.10 * c.f);
+    var Sx = 190 + r0 * Math.cos(a0), Sy = 190 + r0 * Math.sin(a0), Cx = Sx - r * Math.cos(a0), Cy = Sy - r * Math.sin(a0), d = "", tx, ty;
+    for (i = 0; i <= 40; i++) { a = a0 + sw * i / 40; tx = Cx + r * Math.cos(a); ty = Cy + r * Math.sin(a); d += (i ? " L" : "M") + tx.toFixed(1) + "," + ty.toFixed(1); }
+    g += '<rect x="' + (Sx - 14) + '" y="' + (Sy - 6) + '" width="28" height="92" fill="#b08d57" stroke="#24292f" stroke-width="1.5"/><rect x="' + (Sx - 5) + '" y="' + (Sy - 2) + '" width="10" height="88" fill="' + OIL + '"/>';
+    g += '<path d="' + d + '" fill="none" stroke="#24292f" stroke-width="17" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="#b08d57" stroke-width="14" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="' + OIL + '" stroke-width="6" stroke-linecap="round"/>';
+    // sector, link and pinion
+    var Px = 236, Py = 236, th = (-150 + 26 * c.f) * Math.PI / 180, Ex = Px + 52 * Math.cos(th + Math.PI), Ey = Py + 52 * Math.sin(th + Math.PI);
+    var sa = th - 0.5, sb = th + 0.5, R2 = 50;
+    g += '<path d="M' + Px + ',' + Py + ' L' + (Px + R2 * Math.cos(sa)).toFixed(1) + ',' + (Py + R2 * Math.sin(sa)).toFixed(1) + ' A' + R2 + ',' + R2 + ' 0 0 1 ' + (Px + R2 * Math.cos(sb)).toFixed(1) + ',' + (Py + R2 * Math.sin(sb)).toFixed(1) + ' z" fill="#c9d1d9" stroke="#24292f" stroke-width="1.5"/>';
+    g += '<line x1="' + Px + '" y1="' + Py + '" x2="' + Ex.toFixed(1) + '" y2="' + Ey.toFixed(1) + '" stroke="#57606a" stroke-width="5" stroke-linecap="round"/>';
+    g += '<line x1="' + tx.toFixed(1) + '" y1="' + ty.toFixed(1) + '" x2="' + Ex.toFixed(1) + '" y2="' + Ey.toFixed(1) + '" stroke="#24292f" stroke-width="3"/><circle cx="' + tx.toFixed(1) + '" cy="' + ty.toFixed(1) + '" r="4" fill="#ffffff" stroke="#24292f"/><circle cx="' + Ex.toFixed(1) + '" cy="' + Ey.toFixed(1) + '" r="4" fill="#ffffff" stroke="#24292f"/>';
+    g += '<circle cx="' + Px + '" cy="' + Py + '" r="5" fill="#ffffff" stroke="#24292f"/><circle cx="190" cy="190" r="11" fill="#8c959f" stroke="#24292f" stroke-width="1.5"/><circle cx="190" cy="190" r="3" fill="#24292f"/>';
+    g += T(190, 26, "Mechanism (seen from the back)", "middle", ' font-weight="700"');
+    g += '<line x1="50" y1="62" x2="106" y2="114" stroke="#24292f"/>' + T(4, 54, "Bourdon tube") + '<line x1="318" y1="70" x2="' + (tx + 4).toFixed(1) + '" y2="' + (ty - 4).toFixed(1) + '" stroke="#24292f"/>' + T(300, 60, "Free end");
+    g += '<line x1="300" y1="300" x2="262" y2="262" stroke="#24292f"/>' + T(296, 316, "Sector gear") + '<line x1="150" y1="160" x2="182" y2="184" stroke="#24292f"/>' + T(112, 154, "Pinion");
+    g += T(Sx + 22, 372, "Socket: from the system");
+    // ----- dial -----
+    var cx = 545, cy = 190, R = 130;
+    g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 10) + '" fill="#57606a" stroke="#24292f" stroke-width="2"/><circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#ffffff" stroke="#24292f"/>';
+    function ang(f) { return (135 + 270 * f) * Math.PI / 180; }
+    g += '<path d="M' + (cx + (R - 5) * Math.cos(ang(0.25))).toFixed(1) + ',' + (cy + (R - 5) * Math.sin(ang(0.25))).toFixed(1) + ' A' + (R - 5) + ',' + (R - 5) + ' 0 0 1 ' + (cx + (R - 5) * Math.cos(ang(0.75))).toFixed(1) + ',' + (cy + (R - 5) * Math.sin(ang(0.75))).toFixed(1) + '" fill="none" stroke="#2da44e" stroke-width="6"/>';
+    for (i = 0; i <= 30; i++) { a = ang(i / 30); var l = i % 5 ? 10 : 18; g += '<line x1="' + (cx + (R - l) * Math.cos(a)).toFixed(1) + '" y1="' + (cy + (R - l) * Math.sin(a)).toFixed(1) + '" x2="' + (cx + (R - 1) * Math.cos(a)).toFixed(1) + '" y2="' + (cy + (R - 1) * Math.sin(a)).toFixed(1) + '" stroke="#24292f" stroke-width="' + (i % 5 ? 1.2 : 2.5) + '"/>'; }
+    for (i = 0; i <= 6; i++) { a = ang(i / 6); g += T((cx + (R - 34) * Math.cos(a)).toFixed(1), (cy + (R - 34) * Math.sin(a) + 5).toFixed(1), U.n(Math.round(st.R * i / 6 * 10) / 10), "middle"); }
+    g += T(cx, cy + 62, U.P[4], "middle", ' font-weight="700"');
+    a = ang(c.f);
+    g += '<line x1="' + (cx - 18 * Math.cos(a)).toFixed(1) + '" y1="' + (cy - 18 * Math.sin(a)).toFixed(1) + '" x2="' + (cx + (R - 22) * Math.cos(a)).toFixed(1) + '" y2="' + (cy + (R - 22) * Math.sin(a)).toFixed(1) + '" stroke="#b42318" stroke-width="4" stroke-linecap="round"/><circle cx="' + cx + '" cy="' + cy + '" r="7" fill="#24292f"/>';
+    g += T(cx, 26, "Dial, range 0 to " + U.f(st.R), "middle", ' font-weight="700"');
+    if (c.over) g += T(cx, 372, "OVER RANGE: the tube can be damaged", "middle", ' font-weight="700" fill="#b42318"');
+    else g += T(cx, 372, c.third ? "In the middle of the scale (green band)" : st.P < st.R / 4 ? "In the lowest quarter of the scale" : "In the highest quarter of the scale", "middle", c.third ? ' fill="#1a7f37" font-weight="700"' : ' font-weight="700"');
+    // ----- digital gauge -----
+    g += '<rect x="722" y="96" width="170" height="170" rx="16" fill="#3a4047" stroke="#24292f" stroke-width="2"/><rect x="736" y="118" width="142" height="92" rx="4" fill="#dfe8d8" stroke="#24292f"/>';
+    g += T(807, 150, U.f(shown), "middle", ' font-weight="700" style="font-size:' + (FS + 6) + 'px"') + T(807, 150 + 1.6 * FS, "Peak: " + U.f(peak), "middle") + T(807, 150 + 2.8 * FS, "Range " + U.f(U.dig), "middle");
+    g += '<rect x="797" y="266" width="20" height="50" fill="#b08d57" stroke="#24292f" stroke-width="1.5"/>' + T(807, 80, "Digital pressure gauge", "middle", ' font-weight="700"') + T(807, 340, "Pressure transducer", "middle") + T(807, 340 + 1.2 * FS, "inside", "middle");
+    // ----- ISO symbol -----
+    g += '<line x1="916" y1="30" x2="916" y2="380" stroke="#d0d7de"/>' + T(1006, 46, "ISO symbol", "middle", ' font-weight="700"');
+    g += H.pipe([[940, 330], [1072, 330]], OIL, 0, 0, 6) + '<circle cx="1006" cy="330" r="4" fill="#24292f"/><line x1="1006" y1="330" x2="1006" y2="146" stroke="#24292f" stroke-width="2"/>';
+    if (st.snub) g += '<rect x="992" y="222" width="28" height="36" fill="#ffffff"/><path d="M994,224 q12,16 0,32 M1018,224 q-12,16 0,32"' + K + '/>' + T(1026, 245, "Snubber");
+    g += '<circle cx="1006" cy="120" r="28" fill="#ffffff" stroke="#24292f" stroke-width="2"/><line x1="990" y1="136" x2="1022" y2="104" stroke="#24292f" stroke-width="2"/><path d="M1022,104 l-11,3 l8,8 z" fill="#24292f"/>';
+    g += T(1006, 78, "Pressure gauge", "middle") + T(1006, 356, "Line of the system", "middle");
+    $("sys").innerHTML = g;
+  }
+  function describe(c) {
+    var rows = [["Pressure of the system", U.f(st.P)], ["Position on the scale", c.over ? "Over range" : Math.round(100 * st.P / st.R) + "% of the range"], ["Possible error of the dial gauge", "+/- " + U.f(c.err)], ["Error as a part of the reading", st.P > 0 ? "+/- " + (100 * c.err / st.P).toFixed(1) + "%" : "No reading"], ["Movement of the pointer by pulsation", c.amp > 0 ? "+/- " + U.f(c.amp) : "None"], ["Possible error of the digital gauge", "+/- " + U.f(0.0025 * U.dig)]];
+    $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+    var msg, bad = false;
+    if (c.over) { bad = true; msg = "The pressure exceeds the range of this gauge. The Bourdon tube is stretched beyond its limit and does not return to its form: the gauge is damaged and indicates wrong values afterward. Select a gauge with a larger range."; }
+    else if (st.pul && !st.snub) { bad = true; msg = "The pulsation of the pump moves the tube and the pointer back and forth. The reading is difficult, and the link and the gear teeth wear rapidly. Install a snubber, or use a gauge that is filled with liquid."; }
+    else if (st.P > 0 && st.P < st.R / 4) msg = "The pointer is in the lowest quarter of the scale. The possible error of " + U.f(c.err) + " is a large part of the reading. A gauge with a smaller range gives a more exact reading at this pressure.";
+    else if (st.P > 0.75 * st.R) msg = "The pointer is in the highest quarter of the scale. A pressure peak can exceed the range. Select a range of approximately twice the working pressure.";
+    else if (st.P > 0) msg = "The pressure is in the middle of the scale, where a gauge is used. The tube straightens slightly, and the link, the sector gear and the pinion multiply this small movement." + (st.snub && st.pul ? " The snubber is a small orifice. It lets the pressure pass slowly, so the pointer is steady." : "");
+    else msg = "No pressure. The tube has its original form, and the pointer is at zero.";
+    var el = $("status"); el.className = "status" + (bad ? " stall" : ""); el.textContent = msg;
+  }
+  var tacc = 0;
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.1, (ts - last) / 1000); last = ts;
+    if (!H.still) t += dt;
+    var c = calc();
+    peak = Math.max(peak, Math.min(c.pg, U.dig)); tacc += dt; if (tacc > 0.25) { tacc = 0; shown = Math.min(c.pg, U.dig); }
+    draw(c);
+    var key = [st.P, st.R, st.pul, st.snub, U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; peak = Math.min(c.pg, U.dig); shown = peak; describe(c); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  var setP = H.slider("P", function (x) { st.P = x; });
+  function press(attr, v) { document.querySelectorAll("[" + attr + "]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === String(v))); }); }
+  function setR(v) { st.R = v; press("data-rng", v); }
+  function setPul(v) { st.pul = +v; press("data-pul", v); }
+  function setSnub(v) { st.snub = +v; press("data-snub", v); }
+  document.querySelectorAll("[data-pul]").forEach(function (b) { b.addEventListener("click", function () { setPul(b.getAttribute("data-pul")); }); });
+  document.querySelectorAll("[data-snub]").forEach(function (b) { b.addEventListener("click", function () { setSnub(b.getAttribute("data-snub")); }); });
+  function reset() { setP(U.P[3]); setR(U.R[1]); setPul(0); setSnub(0); H.clearPredict(); }
+  H.units(function (k) {
+    U = SYS[k]; setP.range(U.P);
+    $("rng").innerHTML = U.R.map(function (v) { return '<button type="button" data-rng="' + v + '" aria-pressed="false">' + U.f(v) + '</button>'; }).join("");
+    document.querySelectorAll("[data-rng]").forEach(function (b) { b.addEventListener("click", function () { setR(+b.getAttribute("data-rng")); }); });
+    $("predP").textContent = U.predP; $("predA").textContent = U.predA; $("predB").textContent = U.predB;
+    reset();
+  });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("small", "Correct.", "Not quite. The gauge with the smaller range is more exact at this pressure.",
+    "The accuracy of a gauge is a percentage of its range, not of the reading. The gauge with the large range has a possible error that is four times as large, and the pointer moves through only a small part of its scale. Try it: set this pressure and compare the possible error for the two ranges.");
+  window.__gauge = { get: calc, set: function (v) { if (v.P !== undefined) setP(v.P); if (v.R !== undefined) setR(v.R); if (v.pul !== undefined) setPul(v.pul); if (v.snub !== undefined) setSnub(v.snub); } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>
