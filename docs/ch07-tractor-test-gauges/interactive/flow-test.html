@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A flow test at the remote couplers</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>A flow test at the remote couplers of a tractor</h1>
+    <p class="muted">Close the load valve in steps, and record the flow rate and the pressure. Then test another tractor.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The technician closes the load valve of the flow tester in steps. The pump of the tractor is in good condition. What do the instruments indicate?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="both"> The pressure and the flow rate both increase</label>
+    <label><input type="radio" name="pred" value="flat"> The pressure increases, and the flow rate stays almost the same</label>
+    <label><input type="radio" name="pred" value="drop"> The pressure stays the same, and the flow rate decreases</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Tractor</legend>
+    <div class="lever">
+      <button type="button" data-cond="good" aria-pressed="true">Good</button>
+      <button type="button" data-cond="worn" aria-pressed="false">Worn pump</button>
+      <button type="button" data-cond="relief" aria-pressed="false">Relief valve opens early</button>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Oil</legend>
+    <div class="lever">
+      <button type="button" data-oil="hot" aria-pressed="true">Warm</button>
+      <button type="button" data-oil="cold" aria-pressed="false">Cold</button>
+    </div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Load valve of the tester</legend>
+    <div class="row"><input type="range" id="Xr" aria-label="Load valve slider, percent closed"><input type="number" id="Xn" aria-label="Load valve, percent closed"><span class="unit" id="Xu">% closed</span></div>
+  </fieldset>
+  <button type="button" id="rec" class="primary">Record point</button>
+  <button type="button" id="clr">Clear chart</button>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The flow tester on the tractor (simplified drawing) and the test circuit</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 24 1100 424" role="img" aria-label="Left: a flow tester that is connected with two hoses to the remote couplers at the rear of a tractor. The tester has a display for the flow rate, a pressure gauge with a pointer, a display for the oil temperature and a load valve. Below it is a chart of flow rate against pressure with the recorded points. Right: the circuit diagram of the test with ISO symbols: engine, pump, relief valve, tractor directional control valve, two couplers, and in the tester a flow meter, a pressure gauge and an adjustable load valve, with the return line to the reservoir. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Red = high pressure. Blue = low pressure. The labels and the table state the same conditions in words. Filled dots = recorded points. Ring = the present point. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>At this point</caption>
+      <tbody id="out" data-tiles="0,1,2,3"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The engine runs at its rated speed, and the lever of the tractor DCV (SCV) is held. The internal leakage of the pump is in proportion to the pressure, and cold oil leaks less. The relief valve opens fully at its setting. The line losses are ignored. These are example values for teaching, not the data of a specific tractor. A real test follows the procedure and the specifications of the manufacturer.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var HI = "#e06c66", LO = "#7fb0e0", K = ' stroke="#24292f" stroke-width="2" fill="none"';
+  var SYS = {
+    us: { Q0: 16, P: 2500, Plow: 1700, pk: 800, pmax: 3000, qmax: 20, pstep: 500, qstep: 5, pu: "psi", qu: "gpm", hot: "150 \u00b0F", cold: "50 \u00b0F", pw: function (p, q) { return (p * q * 231 / 60 / 6600).toFixed(1) + " hp"; },
+          fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; }, fq: function (q) { return q.toFixed(1) + " gpm"; },
+          txt: "The pump has a theoretical flow rate of 16 gpm at the rated engine speed. The specified relief valve setting is 2,500 psi." },
+    si: { Q0: 60, P: 17.5, Plow: 12, pk: 5.5, pmax: 21, qmax: 75, pstep: 3.5, qstep: 15, pu: "MPa", qu: "L/min", hot: "65 \u00b0C", cold: "10 \u00b0C", pw: function (p, q) { return (p * q / 60).toFixed(1) + " kW"; },
+          fp: function (p) { return p.toFixed(1) + " MPa"; }, fq: function (q) { return q.toFixed(1) + " L/min"; },
+          txt: "The pump has a theoretical flow rate of 60 L/min at the rated engine speed. The specified relief valve setting is 17.5 MPa." }
+  };
+  var U = SYS.us, st = { X: 0, cond: "good", oil: "hot" }, pts = [], phase = 0, last = null, lastKey = "";
+  function calc() {
+    var x = Math.min(99.9, st.X) / 100, pd = st.X >= 100 ? 1e9 : U.pk * x / (1 - x);
+    var ps = st.cond === "relief" ? U.Plow : U.P;
+    var k = (st.cond === "worn" ? 0.40 : 0.06) * (st.oil === "cold" ? 0.4 : 1);
+    var p = Math.min(pd, ps), qp = U.Q0 * (1 - k * p / U.P), open = pd >= ps;
+    var q = open ? (st.X >= 100 ? 0 : qp * Math.sqrt(ps / pd)) : qp;
+    return { p: p, q: q, qp: qp, open: open, ps: ps, ev: qp / U.Q0, k: k };
+  }
+  function dial(cx, cy, r, frac) {
+    var g = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#ffffff" stroke="#24292f" stroke-width="3"/>', i, a;
+    for (i = 0; i <= 6; i++) { a = (135 + 270 * i / 6) * Math.PI / 180; g += '<line x1="' + (cx + (r - 9) * Math.cos(a)).toFixed(1) + '" y1="' + (cy + (r - 9) * Math.sin(a)).toFixed(1) + '" x2="' + (cx + (r - 2) * Math.cos(a)).toFixed(1) + '" y2="' + (cy + (r - 2) * Math.sin(a)).toFixed(1) + '" stroke="#24292f" stroke-width="2"/>'; }
+    a = (135 + 270 * Math.max(0, Math.min(1, frac))) * Math.PI / 180;
+    g += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + (r - 12) * Math.cos(a)).toFixed(1) + '" y2="' + (cy + (r - 12) * Math.sin(a)).toFixed(1) + '" stroke="#b42318" stroke-width="3" stroke-linecap="round"/><circle cx="' + cx + '" cy="' + cy + '" r="4" fill="#24292f"/>';
+    return g;
+  }
+  function tank(x, y) { return '<path d="M' + (x - 13) + ',' + y + ' v11 h26 v-11"' + K + '/>'; }
+  function draw(c) {
+    var FS = H.fit("pic", 1100, 424, 14, 16), g = "", i, col = c.p > U.P * 0.04 ? HI : LO, fl = c.q > 0.01 ? 0.3 + c.q / U.Q0 : 0;
+    // ----- left: tractor, hoses and tester -----
+    g += '<rect x="14" y="52" width="92" height="170" rx="8" fill="#3d6b35" stroke="#24292f" stroke-width="1.5"/>' + T(60, 84, "Tractor", "middle", ' fill="#ffffff" font-weight="700"') + T(60, 84 + 1.2 * FS, "(rear)", "middle", ' fill="#ffffff"');
+    g += H.pipe([[106, 130], [200, 130]], col, fl, phase, 8) + H.pipe([[200, 190], [106, 190]], LO, fl, phase, 8);
+    g += '<rect x="98" y="121" width="16" height="18" fill="#c9d1d9" stroke="#24292f" stroke-width="1.5"/><rect x="98" y="181" width="16" height="18" fill="#c9d1d9" stroke="#24292f" stroke-width="1.5"/>';
+    g += T(152, 116, "Couplers", "middle");
+    g += '<rect x="200" y="40" width="340" height="180" rx="10" fill="#eef1f4" stroke="#24292f" stroke-width="2"/>' + T(214, 60, "Flow tester", "start", ' font-weight="700"');
+    g += '<rect x="214" y="72" width="128" height="58" rx="4" fill="#10261a" stroke="#24292f"/>' + T(278, 90, "Flow rate", "middle", ' fill="#c8f7d4"') + T(278, 90 + 1.5 * FS, U.fq(c.q), "middle", ' fill="#c8f7d4" font-weight="700" style="font-size:' + (FS + 4) + 'px"');
+    g += '<rect x="214" y="142" width="128" height="58" rx="4" fill="#10261a" stroke="#24292f"/>' + T(278, 160, "Oil temperature", "middle", ' fill="#c8f7d4"') + T(278, 160 + 1.5 * FS, st.oil === "hot" ? U.hot : U.cold, "middle", ' fill="#c8f7d4" font-weight="700" style="font-size:' + (FS + 4) + 'px"');
+    g += dial(420, 116, 46, c.p / U.pmax) + T(432, 186, "Pressure: " + U.fp(c.p), "middle", ' font-weight="700"');
+    var ka = (-135 + 270 * st.X / 100) * Math.PI / 180;
+    g += '<circle cx="506" cy="112" r="22" fill="#57606a" stroke="#24292f" stroke-width="2"/><line x1="506" y1="112" x2="' + (506 + 18 * Math.sin(ka)).toFixed(1) + '" y2="' + (112 - 18 * Math.cos(ka)).toFixed(1) + '" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>';
+    g += T(500, 70, "Load valve", "middle") + T(506, 156, Math.round(st.X) + "% closed", "middle");
+    // ----- left: chart -----
+    var cx0 = 78, cy0 = 398, cw = 440, ch = 140;
+    function px(p) { return cx0 + cw * p / U.pmax; } function py(q) { return cy0 - ch * q / U.qmax; }
+    g += '<rect x="' + cx0 + '" y="' + (cy0 - ch) + '" width="' + cw + '" height="' + ch + '" fill="#ffffff" stroke="#24292f"/>';
+    for (i = 1; i * U.pstep < U.pmax; i++) g += '<line x1="' + px(i * U.pstep) + '" y1="' + cy0 + '" x2="' + px(i * U.pstep) + '" y2="' + (cy0 - ch) + '" stroke="#e1e6eb"/>';
+    for (i = 0; i * U.pstep <= U.pmax; i += 2) g += T(px(i * U.pstep), cy0 + FS + 2, U === SYS.us ? fmt(i * U.pstep) : (i * U.pstep).toFixed(0), "middle");
+    for (i = 0; i * U.qstep <= U.qmax; i++) { g += '<line x1="' + cx0 + '" y1="' + py(i * U.qstep) + '" x2="' + (cx0 + cw) + '" y2="' + py(i * U.qstep) + '" stroke="#e1e6eb"/>' + T(cx0 - 6, py(i * U.qstep) + 5, String(i * U.qstep), "end"); }
+    g += '<line x1="' + cx0 + '" y1="' + py(U.Q0) + '" x2="' + (cx0 + cw) + '" y2="' + py(U.Q0) + '" stroke="#57606a" stroke-dasharray="6 4"/>' + T(cx0 + cw - 4, py(U.Q0) - 5, "Theoretical flow rate", "end");
+    g += '<line x1="' + px(U.P) + '" y1="' + cy0 + '" x2="' + px(U.P) + '" y2="' + (cy0 - ch) + '" stroke="#57606a" stroke-dasharray="2 4"/>';
+    pts.forEach(function (p) { g += '<circle cx="' + px(p[0]).toFixed(1) + '" cy="' + py(p[1]).toFixed(1) + '" r="5" fill="#163F5C"/>'; });
+    if (pts.length > 1) g += '<path d="M' + pts.slice().sort(function (a, b) { return a[0] - b[0] || b[1] - a[1]; }).map(function (p) { return px(p[0]).toFixed(1) + "," + py(p[1]).toFixed(1); }).join(" L") + '" fill="none" stroke="#163F5C" stroke-width="2"/>';
+    g += '<circle cx="' + px(c.p).toFixed(1) + '" cy="' + py(c.q).toFixed(1) + '" r="7" fill="none" stroke="#b42318" stroke-width="2.5"/>';
+    g += T(cx0 + cw / 2, cy0 + 2 * FS + 6, "Pressure (" + U.pu + ")", "middle") + T(cx0, cy0 - ch - 8, "Flow rate (" + U.qu + ")", "start");
+    // ----- right: circuit -----
+    g += '<line x1="566" y1="30" x2="566" y2="440" stroke="#d0d7de"/>' + T(590, 36, "Test circuit (ISO symbols)", "start", ' font-weight="700"');
+    g += H.pipe([[680, 410], [680, 368]], LO, fl || c.open, phase, 5);
+    g += H.pipe([[680, 328], [680, 130], [800, 130]], col, 1, phase, 5) + H.pipe([[800, 130], [1000, 130]], col, fl, phase, 5) + H.pipe([[1000, 130], [1070, 130], [1070, 395], [740, 395], [740, 410]], LO, fl, phase, 5);
+    g += H.pipe([[680, 270], [770, 270], [770, 285]], col, c.open ? 1 : 0, phase, 5) + H.pipe([[770, 321], [770, 345]], LO, c.open ? 1 : 0, phase, 5);
+    g += tank(680, 410) + tank(740, 410) + tank(770, 345) + '<circle cx="680" cy="270" r="4" fill="#24292f"/>';
+    // engine and pump
+    g += '<rect x="596" y="330" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/>' + T(614, 354, "M", "middle", ' font-weight="700"') + '<line x1="632" y1="348" x2="660" y2="348" stroke="#24292f" stroke-width="3"/>';
+    g += '<circle cx="680" cy="348" r="20" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M680,328 l-7,11 h14 z" fill="#24292f"/>' + T(614, 384, "Engine", "middle") + T(706, 366, "Pump");
+    // relief valve
+    var ro = c.open ? 8 : 0;
+    g += '<rect x="752" y="285" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M' + (762 + ro) + ',291 V315" stroke="#24292f" stroke-width="2"/><path d="M' + (762 + ro) + ',315 l-4,-8 h8 z" fill="#24292f"/>';
+    g += '<path d="M788,303 l4,-7 l6,14 l6,-14 l6,14 l4,-7" stroke="#24292f" stroke-width="1.6" fill="none"/><path d="M770,270 H736 V303 H752" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>';
+    g += T(822, 300, "Relief valve") + T(822, 300 + 1.2 * FS, c.open ? "OPEN" : "closed", "start", c.open ? ' font-weight="700" fill="#b42318"' : "");
+    // tractor DCV (SCV), lever held
+    g += '<rect x="650" y="170" width="60" height="44" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M680,212 V176" stroke="#24292f" stroke-width="2"/><path d="M680,172 l-5,10 h10 z" fill="#24292f"/>' + T(720, 188, "Tractor DCV (SCV),") + T(720, 188 + 1.2 * FS, "lever held");
+    // couplers
+    function coup(x, y) { return '<rect x="' + (x - 10) + '" y="' + (y - 12) + '" width="20" height="24" fill="#ffffff"/><path d="M' + (x - 10) + ',' + (y - 10) + ' l8,10 l-8,10 M' + (x + 10) + ',' + (y - 10) + ' l-8,10 l8,10"' + K + '/>'; }
+    g += coup(800, 130) + coup(800, 395) + T(800, 112, "Coupler", "middle") + T(800, 395 + FS + 12, "Coupler", "middle");
+    // tester: outline, flow meter, gauge, load valve
+    g += '<rect x="836" y="52" width="216" height="126" fill="none" stroke="#57606a" stroke-dasharray="8 5"/>' + T(844, 70, "Flow tester");
+    g += '<circle cx="880" cy="130" r="17" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M871,134 q9,-16 18,0" stroke="#24292f" stroke-width="2" fill="none"/>' + T(880, 166, "Flow meter", "middle");
+    g += '<circle cx="940" cy="130" r="4" fill="#24292f"/><line x1="940" y1="130" x2="940" y2="106" stroke="#24292f" stroke-width="2"/><circle cx="940" cy="90" r="16" fill="#ffffff" stroke="#24292f" stroke-width="2"/><line x1="931" y1="99" x2="949" y2="81" stroke="#24292f" stroke-width="2"/><path d="M949,81 l-9,3 l6,6 z" fill="#24292f"/>' + T(962, 86, "Gauge") ;
+    g += '<rect x="984" y="114" width="32" height="32" fill="#ffffff"/><path d="M986,116 q14,14 28,0 M986,144 q14,-14 28,0"' + K + '/><line x1="986" y1="150" x2="1016" y2="110" stroke="#24292f" stroke-width="2"/><path d="M1016,110 l-10,4 l7,5 z" fill="#24292f"/>' + T(1000, 166, "Load valve", "middle");
+    g += T(666, 244, "Gauge of the tester:", "end") + T(666, 244 + 1.25 * FS, U.fp(c.p), "end", ' font-weight="700"');
+    g += T(1060, 420 + FS, "Return to the reservoir", "end");
+    $("sys").innerHTML = g;
+  }
+  function describe(c) {
+    var rows = [["Flow rate through the tester", U.fq(c.q)], ["Pressure at the tester", U.fp(c.p)], ["Relief valve", c.open ? "OPEN" : "Closed"], ["Flow rate as a part of the theoretical flow rate", Math.round(100 * c.q / U.Q0) + "%"], ["Hydraulic power at the tester", U.pw(c.p, c.q)], ["Recorded points", String(pts.length)]];
+    $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+    var msg, bad = false;
+    if (c.open) { bad = true; msg = "The relief valve of the tractor is open at " + U.fp(c.ps) + ". Part of the pump flow rate returns to the reservoir inside the tractor, so the flow meter indicates less. " + (c.ps < U.P ? "This is below the specified setting of " + U.fp(U.P) + ". Up to this pressure the flow rate was normal, so the pump is in good condition and the relief valve is the fault." : "This is the specified setting. Do not hold this condition: the oil heats rapidly."); }
+    else if (c.p < U.P * 0.1) msg = "The load valve is open, and the pressure is low. Almost the full flow rate of the pump passes the tester. A worn pump also delivers almost its full flow rate at this pressure.";
+    else if (c.ev < 0.8) { bad = true; msg = "The flow rate has decreased to " + Math.round(100 * c.ev) + "% of the theoretical flow rate, and the relief valve is still closed. The oil returns through the clearances inside the pump. The pump is worn."; }
+    else msg = "The pressure increases as the load valve closes, and the flow rate decreases only slightly: " + Math.round(100 * c.ev) + "% of the theoretical flow rate." + (st.oil === "cold" ? " The oil is cold. Cold oil leaks less, so this test can hide a worn pump." : "");
+    var el = $("status"); el.className = "status" + (bad ? " stall" : ""); el.textContent = msg;
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.1, (ts - last) / 1000); last = ts;
+    var c = calc();
+    if (!H.still) phase += dt * 40;
+    draw(c);
+    var key = [st.X, st.cond, st.oil, pts.length, U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; describe(c); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  var setX = H.slider("X", function (x) { st.X = x; });
+  function press(attr, v) { document.querySelectorAll("[" + attr + "]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === v)); }); }
+  function setCond(v) { st.cond = v; press("data-cond", v); }
+  function setOil(v) { st.oil = v; press("data-oil", v); }
+  document.querySelectorAll("[data-cond]").forEach(function (b) { b.addEventListener("click", function () { setCond(b.getAttribute("data-cond")); pts = []; setX(0); }); });
+  document.querySelectorAll("[data-oil]").forEach(function (b) { b.addEventListener("click", function () { setOil(b.getAttribute("data-oil")); pts = []; }); });
+  $("rec").addEventListener("click", function () { var c = calc(); pts.push([c.p, c.q]); });
+  $("clr").addEventListener("click", function () { pts = []; });
+  function reset() { setCond("good"); setOil("hot"); pts = []; setX(0); H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; setX.range([0, 100, 5, 0, "% closed"]); $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("flat", "Correct.", "Not quite. The pressure increases, and the flow rate stays almost the same.",
+    "A positive displacement pump delivers almost the same flow rate against any pressure. The load valve is a resistance, and the pressure is the result of this resistance. The flow rate of a pump in good condition decreases only slightly, until the relief valve opens. Try it: close the load valve in steps and record each point.");
+  window.__ftest = { get: calc, set: function (v) { if (v.cond) setCond(v.cond); if (v.oil) setOil(v.oil); if (v.X !== undefined) setX(v.X); if (v.rec) { var c = calc(); pts.push([c.p, c.q]); } }, pts: function () { return pts; } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>
