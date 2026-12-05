@@ -16,7 +16,7 @@
     .panel tr { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); padding: 3px 0; }
     .panel th, .panel td { border: 0; padding: 0 2px; }
     .panel td { text-align: right; white-space: nowrap; }
-    .standalone .drawing svg { max-height: calc(100vh - 345px); }
+    .standalone .drawing svg { max-height: calc(100vh - 420px); }
   }
 </style>
 <style>
@@ -74,6 +74,20 @@
     <div class="row"><input type="range" id="Lr" aria-label="Handle length slider"><input type="number" id="Ln" aria-label="Handle length"><span class="unit" id="Lu">in</span></div>
   </fieldset>
 </form>
+<form class="bar" onsubmit="return false">
+  <fieldset class="grow">
+    <legend>Pump plunger diameter</legend>
+    <div class="row"><input type="range" id="Pr" aria-label="Pump plunger diameter slider"><input type="number" id="Pn" aria-label="Pump plunger diameter"><span class="unit" id="Pu">in</span></div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Pump plunger stroke</legend>
+    <div class="row"><input type="range" id="Sr" aria-label="Pump plunger stroke slider"><input type="number" id="Sn" aria-label="Pump plunger stroke"><span class="unit" id="Su">in</span></div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>Pivot to plunger pin</legend>
+    <div class="row"><input type="range" id="Ar" aria-label="Distance from the handle pivot to the plunger pin, slider"><input type="number" id="An" aria-label="Distance from the handle pivot to the plunger pin"><span class="unit" id="Au">in</span></div>
+  </fieldset>
+</form>
 <div class="stage">
   <section>
     <h2>The jack (simplified section view)</h2>
@@ -117,24 +131,24 @@
   var HI = "#e06c66", LO = "#7fb0e0", TR = "#e3b341";
   // US: lb, in, psi. SI: N (load entered in kN), mm, MPa (= N/mm^2).
   var SYS = {
-    us: { F: [0, 8000, 250, 4000, "lb"], D: [1, 2.5, 0.25, 1.5, "in"], L: [9, 22.5, 1.5, 15, "in"], a: 1.5, fK: 1, dP: 0.5, sP: 1, lift: 4, liftTxt: "4 in", pOver: 6000,
-          txt: "The pump plunger has a 0.5 in diameter and a 1 in stroke. The plunger pin is 1.5 in from the handle pivot. The ram can rise 4 in. The overload relief valve opens at 6,000 psi.",
+    us: { F: [0, 8000, 250, 4000, "lb"], D: [1, 2.5, 0.25, 1.5, "in"], L: [9, 22.5, 1.5, 15, "in"], P: [0.375, 1, 0.125, 0.5, "in"], S: [0.5, 1.5, 0.25, 1, "in"], A: [1.5, 3, 0.25, 1.5, "in"], fK: 1, lift: 4, liftTxt: "4 in", pOver: 6000,
+          txt: "You set the load and the five dimensions. The ram can rise 4 in. The overload relief valve opens at 6,000 psi.",
           ff: function (f) { return f < 100 ? f.toFixed(1) + " lb" : fmt(f) + " lb"; }, fp: function (p) { return fmt(p) + " psi"; },
           fl: function (x) { return x.toFixed(2) + " in"; }, fl3: function (x) { return x.toFixed(3) + " in"; } },
-    si: { F: [0, 40, 1, 20, "kN"], D: [25, 65, 5, 40, "mm"], L: [240, 600, 40, 400, "mm"], a: 40, fK: 1000, dP: 12, sP: 25, lift: 100, liftTxt: "100 mm", pOver: 40,
-          txt: "The pump plunger has a 12 mm diameter and a 25 mm stroke. The plunger pin is 40 mm from the handle pivot. The ram can rise 100 mm. The overload relief valve opens at 40 MPa.",
+    si: { F: [0, 40, 1, 20, "kN"], D: [25, 65, 5, 40, "mm"], L: [240, 600, 40, 400, "mm"], P: [10, 25, 1, 12, "mm"], S: [15, 40, 5, 25, "mm"], A: [40, 75, 5, 40, "mm"], fK: 1000, lift: 100, liftTxt: "100 mm", pOver: 40,
+          txt: "You set the load and the five dimensions. The ram can rise 100 mm. The overload relief valve opens at 40 MPa.",
           ff: function (f) { return f < 1000 ? fmt(f) + " N" : (f / 1000).toFixed(2) + " kN"; }, fp: function (p) { return p.toFixed(1) + " MPa"; },
           fl: function (x) { return x.toFixed(1) + " mm"; }, fl3: function (x) { return x.toFixed(2) + " mm"; } }
   };
-  var U = SYS.us, st = { F: 0, D: 0, L: 0 };
+  var U = SYS.us, st = { F: 0, D: 0, L: 0, P: 0, S: 0, A: 1 };
   var u = 0, h = 0, dir = 0, auto = false, relOpen = false, strokes = 0, phase = 0, last = null, lastKey = "", lifted = false;
   var S = ' stroke="#24292f" stroke-width="1"';
   var XR = 230, XP = 520;
 
   function calc() {
-    var Ar = Math.PI * st.D * st.D / 4, Ap = Math.PI * U.dP * U.dP / 4, F = st.F * U.fK, p = F / Ar;
-    var c = { Ar: Ar, Ap: Ap, F: F, p: p, over: p > U.pOver, rise: U.sP * Ap / Ar };
-    c.ratio = st.L / U.a; c.pWork = c.over ? U.pOver : p; c.Fpl = c.pWork * Ap; c.hand = c.Fpl / c.ratio; c.travel = U.sP * c.ratio; c.n = U.lift / c.rise;
+    var Ar = Math.PI * st.D * st.D / 4, Ap = Math.PI * st.P * st.P / 4, F = st.F * U.fK, p = F / Ar;
+    var c = { Ar: Ar, Ap: Ap, F: F, p: p, over: p > U.pOver, rise: st.S * Ap / Ar };
+    c.ratio = st.L / st.A; c.pWork = c.over ? U.pOver : p; c.Fpl = c.pWork * Ap; c.hand = c.Fpl / c.ratio; c.travel = st.S * c.ratio; c.n = U.lift / c.rise;
     return c;
   }
   function ratioTxt(r) { return (Math.round(r * 10) / 10) + " to 1"; }
@@ -196,7 +210,7 @@
     g += '<rect x="503" y="230" width="8" height="110" fill="url(#hx)"' + S + '/><rect x="529" y="230" width="8" height="110" fill="url(#hx)"' + S + '/>';
     g += '<rect x="512" y="' + yPt.toFixed(1) + '" width="16" height="110" fill="url(#rg)"' + S + '/>';
     // handle: pivot post, lever through the plunger pin, grip
-    var y0 = 217, arm = 21 * c.ratio, xH = 499 + arm, slope = (yPt - y0) / 21, yH = y0 + slope * arm;
+    var y0 = 217, arm = 21 * Math.min(c.ratio, 15), xH = 499 + arm, slope = (yPt - y0) / 21, yH = y0 + slope * arm;
     g += '<rect x="495" y="' + y0 + '" width="8" height="123" fill="#8b949e"' + S + '/>';
     g += '<line x1="499" y1="' + y0 + '" x2="' + xH + '" y2="' + yH.toFixed(1) + '" stroke="#24292f" stroke-width="10" stroke-linecap="round"/><line x1="499" y1="' + y0 + '" x2="' + xH + '" y2="' + yH.toFixed(1) + '" stroke="#aeb6be" stroke-width="7" stroke-linecap="round"/>';
     g += '<line x1="' + (xH - 60) + '" y1="' + (y0 + slope * (arm - 60)).toFixed(1) + '" x2="' + xH + '" y2="' + yH.toFixed(1) + '" stroke="#24292f" stroke-width="12" stroke-linecap="round"/>';
@@ -283,7 +297,7 @@
     else if (m === "open") msg = c.F > 0 ? "Release valve open and the ram is fully down." : "Release valve open. With no load, nothing pushes the ram down. A real ram must be pushed down by hand.";
     else msg = h > 0 && c.F > 0 ? "Hold. Both paths out of the lifting chamber are closed: the delivery check valve and the release valve. The trapped oil holds the load. No hand force is needed." : "Ready. Select Pump once or Auto pump.";
     var rows = [["Pressure the load needs", U.fp(c.p)], ["Force on the plunger", U.ff(c.Fpl)],
-      ["Lever ratio", st.L + " / " + U.a + " = " + ratioTxt(c.ratio)], ["Hand force", U.ff(c.hand)], ["Hand travel, one stroke", (Math.round(c.travel * 100) / 100) + " " + U.L[4]], ["Ram rise, one stroke", U.fl3(c.rise)],
+      ["Lever ratio", st.L + " / " + st.A + " = " + ratioTxt(c.ratio)], ["Hand force", U.ff(c.hand)], ["Hand travel, one stroke", (Math.round(c.travel * 100) / 100) + " " + U.L[4]], ["Ram rise, one stroke", U.fl3(c.rise)],
       ["Strokes for a " + U.liftTxt + " lift", String(Math.ceil(c.n - 1e-9))],
       ["Strokes made", String(strokes)], ["Ram height", U.fl(h * U.lift)]];
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
@@ -305,7 +319,7 @@
     if (!H.still) phase += dt * 30;
     var m = mode(c);
     draw(c, m); drawCkt(c, m);
-    var key = m + "|" + st.F + "|" + st.D + "|" + st.L + "|" + strokes + "|" + Math.round(h * 200) + "|" + (U === SYS.us);
+    var key = m + "|" + st.F + "|" + st.D + "|" + st.L + "|" + st.P + "|" + st.S + "|" + st.A + "|" + strokes + "|" + Math.round(h * 200) + "|" + (U === SYS.us);
     if (key !== lastKey) { lastKey = key; describe(c, m); H.report(); }
     requestAnimationFrame(tick);
   }
@@ -314,14 +328,14 @@
   $("pump1").addEventListener("click", function () { if (dir === 0) dir = 1; });
   $("auto").addEventListener("click", function () { setAuto(!auto); });
   $("rel").addEventListener("click", function () { setRel(!relOpen); });
-  var setF = H.slider("F", function (x) { st.F = x; }), setD = H.slider("D", function (x) { st.D = x; }), setL = H.slider("L", function (x) { st.L = x; });
-  function reset() { setF(U.F[3]); setD(U.D[3]); setL(U.L[3]); u = 0; h = 0; dir = 0; strokes = 0; setAuto(false); setRel(false); H.clearPredict(); }
-  H.units(function (k) { U = SYS[k]; setF.range(U.F); setD.range(U.D); setL.range(U.L); $("sysTxt").textContent = U.txt; reset(); });
+  var setF = H.slider("F", function (x) { st.F = x; }), setD = H.slider("D", function (x) { st.D = x; }), setL = H.slider("L", function (x) { st.L = x; }), setP = H.slider("P", function (x) { st.P = x; }), setS = H.slider("S", function (x) { st.S = x; }), setA = H.slider("A", function (x) { st.A = x; });
+  function reset() { setF(U.F[3]); setD(U.D[3]); setL(U.L[3]); setP(U.P[3]); setS(U.S[3]); setA(U.A[3]); u = 0; h = 0; dir = 0; strokes = 0; setAuto(false); setRel(false); H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; setF.range(U.F); setD.range(U.D); setL.range(U.L); setP.range(U.P); setS.range(U.S); setA.range(U.A); $("sysTxt").textContent = U.txt; reset(); });
   $("reset").addEventListener("click", reset);
   H.onResize = function () { lastKey = ""; };
   H.predict("quarter", "Correct.", "Not quite. The hand force falls to one quarter.",
     "Twice the diameter gives four times the area. The same load then needs one quarter of the pressure, so the plunger and the hand push with one quarter of the force. The cost: each stroke lifts the ram one quarter as far, so you need four times as many strokes. Try it with two ram diameters.");
-  window.__jack = { get: function () { var c = calc(); c.h = h; c.u = u; c.strokes = strokes; c.mode = mode(c); return c; }, set: function (v) { if (v.F !== undefined) setF(v.F); if (v.D !== undefined) setD(v.D); if (v.L !== undefined) setL(v.L); if (v.h !== undefined) h = v.h; if (v.rel !== undefined) setRel(v.rel); if (v.auto !== undefined) setAuto(v.auto); } };
+  window.__jack = { get: function () { var c = calc(); c.h = h; c.u = u; c.strokes = strokes; c.mode = mode(c); return c; }, set: function (v) { if (v.F !== undefined) setF(v.F); if (v.D !== undefined) setD(v.D); if (v.L !== undefined) setL(v.L); if (v.P !== undefined) setP(v.P); if (v.S !== undefined) setS(v.S); if (v.A !== undefined) setA(v.A); if (v.h !== undefined) h = v.h; if (v.rel !== undefined) setRel(v.rel); if (v.auto !== undefined) setAuto(v.auto); } };
   requestAnimationFrame(tick);
 })();
 </script>

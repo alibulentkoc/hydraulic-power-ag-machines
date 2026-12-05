@@ -17,7 +17,7 @@ The lesson builds on Lesson 2.1: the oil pressure is the force divided by the ar
 
 Operate the jack first, with one question in mind: what must each component do so that the load rises a little with each stroke and does not sink between strokes? The animation shows the jack two times: as a section view at the left, and as a circuit with ISO 1219-1 symbols at the right. The two drawings move together.
 
-<iframe class="interactive" src="interactive/bottle-jack.html" title="Bottle jack: buttons to pump once, pump automatically and open the release valve, sliders for the load, the ram diameter and the handle length, a section view of the jack, the circuit of the same jack with ISO symbols that moves with it, and a table that states the pressure, the hand force, the ram rise for each stroke and the number of strokes"></iframe>
+<iframe class="interactive" src="interactive/bottle-jack.html" title="Bottle jack: buttons to pump once, pump automatically and open the release valve, sliders for the load, the ram diameter, the handle length, the pump plunger diameter, the pump plunger stroke and the distance from the handle pivot to the plunger pin, a section view of the jack, the circuit of the same jack with ISO symbols that moves with it, and a table that states the pressure, the hand force, the ram rise for each stroke and the number of strokes"></iframe>
 
 [Open the animation in a new tab](interactive/bottle-jack.html){target="_blank" rel="noopener"}
 
