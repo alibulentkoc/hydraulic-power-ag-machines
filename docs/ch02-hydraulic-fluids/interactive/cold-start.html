@@ -169,7 +169,7 @@
     </table>
     <div class="status" id="status" aria-live="polite"></div>
     <details class="note"><summary><strong>Assumptions</strong></summary>
-    <p><span id="sysTxt"></span>. The engine runs at 2,000 rpm. The oil is a mineral hydraulic oil of grade ISO VG 46, and its viscosity is calculated from the temperature. Three effects of viscosity are modeled with simple relations: the pump does not fill completely above approximately 860 cSt, the lines use more pressure with thicker oil, and more oil leaks inside the pump with thinner oil. The limits and the sizes of these effects are typical values for teaching. A real machine differs, and the manual of the machine gives its limits.</p>
+    <p><span id="sysTxt"></span>. The engine runs at 2,000 rpm. The oil is a mineral hydraulic oil of grade ISO VG 46, and its viscosity is calculated from the temperature. Three effects of viscosity are modeled with simple relations: the pump does not fill completely above approximately 1,000 cSt, the lines use more pressure with thicker oil, and more oil leaks inside the pump with thinner oil. The limits and the sizes of these effects are typical values for teaching. A real machine differs, and the manual of the machine gives its limits.</p>
     </details>
   </section>
 </div>
@@ -208,10 +208,10 @@
     // Viscosity of an ISO VG 46 mineral oil from the temperature (Walther relation through 46 cSt at 40 C and 6.8 cSt at 100 C).
     var tK = U.toC(st.N) + 273.15, nu = Math.pow(10, Math.pow(10, 9.4169 - 3.684 * Math.log(tK) / Math.LN10)) - 0.7;
     var th = theta(ext), q0 = U.qRated * 2000 / 2400, Fc = st.F * U.fK * ratio(th), pL = Fc / (2 * Acap);
-    var fill = Math.max(0.2, Math.min(1, Math.pow(860 / nu, 0.6))), dpLine = Math.min(U.P, U.dp46 * nu / 46 * fill);
+    var fill = Math.max(0.2, Math.min(1, Math.pow(1000 / nu, 0.6))), dpLine = Math.min(U.P, U.dp46 * nu / 46 * fill);
     var pLoad = pL + dpLine, leak = Math.min(0.5, 1.2 / nu * Math.min(1, pLoad / U.P)), q = q0 * fill * (1 - leak);
     var s = { nu: nu, fill: fill, leak: leak, dpLine: dpLine, q0: q0, th: th, q: q, Fc: Fc, pLoad: pLoad, relief: false, moving: 0, pPump: 0, vUp: q / (2 * Acap), vDown: q / (2 * Aring) };
-    s.zone = nu > 860 ? "thick" : nu < 10 ? "thin" : "ok";
+    s.zone = nu > 1000 ? "thick" : nu < 13 ? "thin" : "ok";
     if (st.lever === "hold") s.mode = "hold";
     else if (st.lever === "raise") {
       if (pLoad > U.P) { s.mode = "stall"; s.relief = true; s.pPump = U.P; }
