@@ -329,7 +329,7 @@ The internal leakage of a worn pump is small at low pressure and large at high p
 ??? question "Practice 2: Shaft torque"
     === "US customary"
 
-        A pump of 2.0 in³/rev works against 3,000 psi. Its mechanical efficiency is 92%. Calculate (a) the theoretical torque and (b) the actual torque, in lb·ft.
+        A pump of 2.0 in³/rev works against 3,000 psi. Its mechanical efficiency is 92%. Calculate (a) the theoretical torque and (b) the actual torque, in \( \text{lb} \cdot \text{ft} \).
 
         (a) \( 3{,}000 \times 2.0 / 2\pi = 955\ \text{in} \cdot \text{lb} \). (b) \( 955 / 0.92 = 1{,}038\ \text{in} \cdot \text{lb} \), which is \( 86.5\ \text{lb} \cdot \text{ft} \).
 
