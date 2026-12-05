@@ -19,9 +19,9 @@ The lesson builds on Lesson 5.1: a pump moves oil in chambers that increase in v
 
 The animation shows a section of each pump type at the left and its ISO symbol at the right. All three pumps have the same maximum displacement, so their flow rates can be compared.
 
-<iframe class="interactive" src="../ch05-pumps/interactive/pump-types.html" title="Gear, vane and piston pumps: buttons to choose the pump type, sliders for the shaft speed and the displacement setting, a moving section of the chosen pump, the ISO symbol of the pump with its prime mover and the reservoir, and a table that states the displacement and the flow rate"></iframe>
+<iframe class="interactive" src="interactive/pump-types.html" title="Gear, vane and piston pumps: buttons to choose the pump type, sliders for the shaft speed and the displacement setting, a moving section of the chosen pump, the ISO symbol of the pump with its prime mover and the reservoir, and a table that states the displacement and the flow rate"></iframe>
 
-[Open the animation in a new tab](../ch05-pumps/interactive/pump-types.html){target="_blank" rel="noopener"}
+[Open the animation in a new tab](interactive/pump-types.html){target="_blank" rel="noopener"}
 
 1. Answer the prediction question at the top.
 2. Select **Gear**. Follow one space between two teeth from the inlet to the outlet. Find the place where the two gears seal the outlet from the inlet.

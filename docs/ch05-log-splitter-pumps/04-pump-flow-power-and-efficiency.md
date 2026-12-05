@@ -123,9 +123,9 @@ This is why a worn pump can seem healthy with no load. To test a pump, a technic
 
 A fixed displacement pump works against a pressure that you set. The chart shows its flow, and the bars show where the shaft power goes. Predict first, then try each step.
 
-<iframe class="interactive" src="../ch05-pumps/interactive/pump-performance.html" title="Pump flow, power and efficiency: sliders for the shaft speed and the pressure, buttons for the pump condition, a checkbox for hot oil, a chart of flow against pressure with a point for the present pressure, four power bars, and a table that states the flow, the torque, the power and the efficiencies"></iframe>
+<iframe class="interactive" src="interactive/pump-performance.html" title="Pump flow, power and efficiency: sliders for the shaft speed and the pressure, buttons for the pump condition, a checkbox for hot oil, a chart of flow against pressure with a point for the present pressure, four power bars, and a table that states the flow, the torque, the power and the efficiencies"></iframe>
 
-[Open the animation in a new tab](../ch05-pumps/interactive/pump-performance.html){target="_blank" rel="noopener"}
+[Open the animation in a new tab](interactive/pump-performance.html){target="_blank" rel="noopener"}
 
 **Try this:**
 

@@ -19,9 +19,9 @@ The lesson builds on earlier lessons: the pump plunger and the two check valves 
 
 The animation shows the simplest pump that a shaft can drive. A crank on the shaft moves one piston in and out of a chamber, and two check valves permit flow in one direction only. This is the pump plunger of the bottle jack, with a rotating shaft in place of the handle. The drawing is at the left. At the right, the same pump is drawn with ISO 1219-1 symbols, and beside it is the single symbol that represents a complete pump in a circuit diagram.
 
-<iframe class="interactive" src="../ch05-pumps/interactive/pump-basics.html" title="A pump with one piston: sliders for the shaft speed, the piston diameter and the stroke, a drawing of the piston, the crank, two check valves and a reservoir, a chart of the flow rate at the outlet, the circuit of the same pump with ISO symbols that moves with the drawing, the ISO symbol of a complete pump, and a table that states the displacement and the flow rate"></iframe>
+<iframe class="interactive" src="interactive/pump-basics.html" title="A pump with one piston: sliders for the shaft speed, the piston diameter and the stroke, a drawing of the piston, the crank, two check valves and a reservoir, a chart of the flow rate at the outlet, the circuit of the same pump with ISO symbols that moves with the drawing, the ISO symbol of a complete pump, and a table that states the displacement and the flow rate"></iframe>
 
-[Open the animation in a new tab](../ch05-pumps/interactive/pump-basics.html){target="_blank" rel="noopener"}
+[Open the animation in a new tab](interactive/pump-basics.html){target="_blank" rel="noopener"}
 
 1. Answer the prediction question at the top.
 2. Observe one revolution of the shaft. Find the moment at which each check valve opens, in the drawing and in the circuit.

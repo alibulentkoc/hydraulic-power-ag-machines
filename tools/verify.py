@@ -89,6 +89,16 @@ for d, _, files in os.walk("docs"):
         if f.endswith((".md", ".html", ".js")) and COURSE.search(open(p, encoding="utf-8").read()):
             errors.append(f"public page names the course (AGM): {p}")
 
+# An animation that a lesson shows must be the real page, not a redirect page left at an old address.
+import glob, posixpath
+for p in glob.glob("docs/ch*/*.md"):
+    for m in re.finditer(r'<iframe[^>]*src="([^"]+\.html)"', open(p, encoding="utf-8").read()):
+        t = posixpath.normpath(posixpath.join(posixpath.dirname(p), m.group(1)))
+        if not os.path.exists(t):
+            errors.append(f"animation is missing: {p} -> {m.group(1)}")
+        elif "This page has moved" in open(t, encoding="utf-8").read(400):
+            errors.append(f"animation is a redirect page, not the animation: {p} -> {m.group(1)}")
+
 if errors:
     print("FAILED")
     print("\n".join(errors))
