@@ -1,141 +1,109 @@
-# Lesson 6.2 Filters
+# Lesson 6.2 Filters: Types, Locations and Ratings
 
 <p class="lesson-path">Chapter 6. The Tractor Hydraulic System: Filters | Lesson 6.2 of 2</p>
 
-**A practical question.** A tractor is used with many implements, and the hoses are connected and disconnected every week. After two seasons the remote valve sticks, and the loader drifts down slowly. The oil on the dipstick looks clean. What is wrong with oil that looks clean?
+The loader tractor of Lesson 6.1 is in the shop. The mechanic drains the oil, flushes the system and installs new filter elements. The owner asks three questions. Where are the filters of this tractor? Would a finer filter have saved the valve? The third question comes on the next cold morning: the warning light of the filter is on, although the element is new.
 
-## What you will be able to do
+The question for this lesson: which filters does a hydraulic system have, what does each one protect, and why can a new filter element let particles pass on a cold morning?
 
 After this lesson, you will be able to:
 
-- Name the kinds of contamination and where they come from.
-- Compare the size of harmful particles with the clearances in pumps and valves.
-- Read an ISO 4406 cleanliness code.
-- Explain where filters are placed and what each one protects.
-- Use the beta ratio to find how many particles pass a filter.
-- Explain what the bypass valve and the clogging indicator of a filter do.
+- Distinguish a strainer from a filter, and surface filtration from depth filtration.
+- Name the locations of filters in a system, and state what each location protects.
+- Explain why the suction line has a coarse strainer and not a fine filter.
+- Calculate the efficiency of a filter from its beta ratio, and the number of particles that pass.
+- Explain the functions of the bypass valve and the clogging indicator.
+- Estimate the pressure drop of a filter element with cold oil and at another flow rate.
+- Identify the ISO symbols of filters.
 
-## Before you start
+The lesson builds on earlier lessons: the size of harmful particles and the ISO 4406 code (Lesson 6.1); the viscosity of oil increases steeply at low temperature (Lesson 2.2); atmospheric pressure fills the pump, so the suction line can lose very little pressure (Lessons 2.3 and 5.2); the suction strainer, the return line and the breather cap of the reservoir (Lesson 4.2); and a check valve opens at its cracking pressure (Lesson 3.3).
 
-This lesson uses these ideas:
+## Load a filter element
 
-- The oil lubricates, seals and carries dirt away (Lesson 2.1).
-- Cold oil is thick, and thick oil needs more pressure to flow (Lesson 2.2).
-- A spool valve has a very small clearance between the spool and the body (Lesson 9.1).
-- A check valve opens when the pressure before it overcomes its spring (Lesson 3.3).
+The animation shows a return filter as a section view. Its ISO symbol is at the right, and both show the condition of the bypass valve.
 
-## What contamination is
+<iframe class="interactive" src="interactive/filter.html" title="Inside a return filter: sliders for the particles held in the element, the oil temperature and the flow rate, a section view of the filter with its element, bypass valve and clogging indicator, moving particles, the ISO symbol of a filter with a bypass valve, and tiles that state the pressure drop, the condition of the bypass valve, the part of the oil that is filtered and the indication of the clogging indicator"></iframe>
 
-**Contamination** is anything in the oil that does not belong there. There are four kinds:
+[Open the animation in a new tab](interactive/filter.html){target="_blank" rel="noopener"}
 
-- **Particles:** dust, sand, metal from wear, pieces of seals and hoses, paint, rust.
-- **Water:** from condensation in the reservoir, from rain and from pressure washers.
-- **Air:** bubbles in the oil (Lesson 2.3).
-- **Heat:** too much heat changes the oil itself (Lesson 20.1).
+1. Answer the prediction question at the top.
+2. Start with the values after **Reset**. Follow the particles, and find the place where they stop.
+3. Increase the particles held in the element in steps. Read the pressure drop and the clogging indicator.
+4. Find the value at which the bypass valve opens. Observe the particles, and observe the bypass line in the ISO symbol.
+5. Select **Reset**. Decrease the oil temperature, and find the temperature at which the bypass valve opens with an element that is almost clean.
+6. With cold oil, decrease the flow rate. Find a flow rate at which the bypass valve closes again.
 
-Manufacturers of hydraulic parts report that contaminated oil is the cause of most failures. This lesson is about particles and water.
+## How a filter holds particles
 
-## Particles that you cannot see
+A filter passes the oil through a porous **element**. The oil passes through the pores, and particles that are larger than the pores stay in the element. There are two kinds of element.
 
-The eye can see a particle of about 40 µm (micrometres). One micrometre is one thousandth of a millimetre. The clearances in pumps and valves are much smaller than that.
+A **strainer** is a screen of woven wire. Its openings are all of approximately the same size, and it holds particles on its surface. This is surface filtration. A strainer is coarse, typically 75 to 150 µm, it has a low pressure drop, and it can be cleaned and used again.
 
-![Circles drawn to the same scale: a human hair of 70 micrometres, the smallest visible particle of 40 micrometres, and particles of 14, 6 and 4 micrometres. At the right, a clearance of 10 micrometres between two metal parts. A 14 micrometre particle cannot enter, but smaller particles enter the clearance.](assets/particle-sizes.svg)
-<figcaption>Figure 6.2-1. The particles that do the damage are too small to see. Drawn to the same scale.</figcaption>
+A **filter** in the narrower sense has an element of fibers, which are cellulose (paper), glass fiber or a mixture. The oil follows a long, irregular path between the fibers, and particles are held throughout the thickness of the material. This is depth filtration. Such an element holds much smaller particles, down to a few micrometers, and it holds a larger mass of them. It cannot be cleaned. It is replaced.
 
-<p class="table-caption">Table 6.2-1. Typical clearances in hydraulic parts. Typical values.</p>
-
-| Part | Clearance |
-| --- | --- |
-| Gear pump, gear to side plate | 0.5 to 5 µm |
-| Vane pump, vane tip to ring | 0.5 to 1 µm |
-| Piston pump, piston to bore | 5 to 40 µm |
-| Spool valve, spool to body | 1 to 25 µm |
-| For comparison: human hair | about 70 µm |
-| For comparison: smallest visible particle | about 40 µm |
-
-The most harmful particles are about as large as the clearance. They enter the gap and scratch both surfaces. This answers the first part of the practical question: oil that looks clean can carry millions of particles that are too small to see.
-
-### Wear makes more wear
-
-Each scratch makes new metal particles. These particles go around the system and scratch other parts. The clearances grow, the leakage rises, and the parts wear faster. A pump that fails sends its particles to every valve and cylinder in the circuit.
-
-### Where the particles come from
-
-- **Built in:** dirt from manufacture and repair, such as weld scale, sand and thread sealant.
-- **From outside:** through quick couplers, the breather of the reservoir, cylinder rod seals, the filler opening and new oil.
-- **Made inside:** wear of pumps, valves, cylinders and hoses.
-
-New oil is not clean oil. Oil from a drum is often dirtier than the level that a modern system needs.
-
-## The ISO 4406 cleanliness code
-
-A laboratory or a portable counter counts the particles in 1 mL of oil. The **ISO 4406** code reports the result as three numbers, for example **18/16/13**:
-
-- The first number is for particles of 4 µm and larger.
-- The second number is for particles of 6 µm and larger.
-- The third number is for particles of 14 µm and larger.
-
-Each number is a code for a range of counts. One step up means about twice as many particles.
-
-<p class="table-caption">Table 6.2-2. Part of the ISO 4406 code table.</p>
-
-| Code number | Particles in 1 mL, up to |
-| --- | --- |
-| 13 | 80 |
-| 14 | 160 |
-| 15 | 320 |
-| 16 | 640 |
-| 17 | 1,300 |
-| 18 | 2,500 |
-| 19 | 5,000 |
-| 20 | 10,000 |
-| 21 | 20,000 |
-| 22 | 40,000 |
-
-So oil at 18/16/13 has up to 2,500 particles of 4 µm and larger, up to 640 of 6 µm and larger, and up to 80 of 14 µm and larger, in each millilitre. A lower code means cleaner oil.
-
-<p class="table-caption">Table 6.2-3. Typical cleanliness targets. Use the value of the manufacturer for a real machine.</p>
-
-| System | Typical target |
-| --- | --- |
-| Gear pumps, cylinders, simple valves | 19/17/14 |
-| Piston pumps and motors, proportional valves | 18/16/13 |
-| Servo valves | 16/14/11 |
-| New oil from a drum, as delivered | often 21/19/16 or dirtier |
+The material of an element is folded into pleats around a perforated core. The pleats give a large area in a small housing, so the velocity of the oil through the material is low and the pressure drop is small.
 
 ## Where the filters are
 
-A filter holds particles in a porous **element**. A machine has filters in several places, and each one has a different task.
+A system has filters at several locations, and each location has a different task. Figure 6.2-1 shows them in one circuit. A real machine has some of them, seldom all.
 
-<p class="table-caption">Table 6.2-4. Filter locations.</p>
+<figure markdown>
+![A circuit diagram with five numbered filter locations. 1: a suction strainer in the line from the reservoir to the pump. 2: a pressure filter in the pressure line after the pump. 3: a return filter with a bypass valve in the line from the directional control valve to the reservoir. 4: an off-line filter with its own small pump, which takes oil from the reservoir and returns it. 5: a breather cap with an air filter on the reservoir.](assets/filter-locations.svg)
+<figcaption>Figure 6.2-1. The locations of filters in a hydraulic system. Simplified.</figcaption>
+</figure>
 
-| Location | What it protects | Notes |
+<p class="table-caption">Table 6.2-1. The locations of filters.</p>
+
+| Location | Protects | Typical element | Remarks |
+| --- | --- | --- | --- |
+| 1. Suction strainer, in the reservoir at the end of the suction line | The pump, from large particles | Wire screen, 75 to 150 µm | It must cause almost no pressure drop. It is inside the reservoir, so its condition is not visible |
+| 2. Pressure filter, in the pressure line after the pump | The components after it: proportional valves, servo valves and other components with very small clearances | Glass fiber, 3 to 10 µm | Its housing must withstand the full system pressure and pressure peaks, so it is heavy and expensive |
+| 3. Return filter, in the return line before the reservoir | The reservoir, and through it the pump and the whole system | Cellulose or glass fiber, 10 to 25 µm | The most common location. It holds the particles from wear and from the cylinder rods before they reach the reservoir. Low pressure, so the housing is light |
+| 4. Off-line filter, in a separate loop with its own small pump | The oil in the reservoir | Glass fiber, 3 to 10 µm, often with an element that absorbs water | The flow rate through it is constant and independent of the work of the machine, so it filters well. It can also carry the oil cooler |
+| 5. Breather cap, on top of the reservoir | The oil, from dust in the air | Air filter, 3 to 10 µm | Air enters each time the oil level falls (Lesson 4.2). On a dusty field, this is a main path of particles into the oil |
+
+### Why the suction line has only a coarse strainer
+
+A fine filter before the pump appears to be the best protection for the pump. It is not used, for the reason that Lessons 2.3 and 5.2 gave: only atmospheric pressure pushes the oil into the pump, so the suction line can lose only a few psi (tens of kPa) before the pump chambers do not fill completely. A fine element has a higher pressure drop than this, most of all with cold oil or with particles in it. The pump would cavitate, and cavitation destroys a pump faster than particles do.
+
+The suction line therefore receives a coarse strainer, or no element. Some manufacturers omit the strainer and rely on a clean reservoir and a good return filter, because a blocked strainer that nobody can see is a hazard to the pump. The fine filtration is in the return line, in the pressure line or in an off-line loop.
+
+### Filters on a tractor
+
+On many tractors the hydraulic system uses the oil of the transmission and the rear axle (Lesson 4.2). Particles from the wear of gears and wet brakes are in the same oil. A tractor typically has a suction screen in the transmission housing and one or two filters in spin-on or cartridge form, in the supply line to the hydraulic pump or in the return line. The operator's manual states their locations and the interval for the change.
+
+An implement that worked on another tractor carries the oil of that tractor in its cylinders and hoses. When it is connected, this oil enters the return line of the tractor. This is one more reason for the location of the return filter.
+
+## Forms of construction
+
+<p class="table-caption">Table 6.2-2. Forms of construction of filters.</p>
+
+| Form | Description | Typical use |
 | --- | --- | --- |
-| Suction strainer, in the reservoir before the pump | The pump, from large pieces | Coarse, about 100 µm or more. A fine filter here would starve the pump and cause cavitation (Lesson 2.3). |
-| Pressure filter, after the pump | Sensitive valves | Must hold the full system pressure. Costly. |
-| Return filter, before the reservoir | The reservoir and so the whole system | The most common filter. It catches the wear particles before they go around again. |
-| Breather, on the reservoir | The oil, from dust in the air | Air goes in and out each time the oil level changes. |
-
-![Three ISO symbols. A filter or strainer: a diamond with a dashed line across the flow line. A filter with a bypass valve: the diamond with a spring-loaded check valve in a parallel line. A filter with a clogging indicator: the diamond with a small indicator connected to it.](assets/filter-symbols.svg)
-<figcaption>Figure 6.2-2. ISO symbols of filters. Simplified.</figcaption>
+| Spin-on | The element and its thin steel can are one part, which is screwed onto a filter head, as the oil filter of an engine | Return lines and low-pressure lines, up to a few hundred psi (approximately 1 to 3 MPa) |
+| Cartridge in a bowl | A replaceable element in a bowl that is screwed into a filter head. Only the element is replaced | Pressure filters and return filters. The animation shows this form |
+| In-tank return filter | The filter housing is mounted in the top plate of the reservoir, and the element hangs inside the reservoir. The return line is connected to its head | Power units and mobile machines. No return hose after the filter, and little space is required |
+| In-line | A housing with two ports in a line | All locations |
 
 ## How good is a filter? The beta ratio
 
-A filter has a size rating in micrometres. The rating alone does not say how many particles of that size the filter stops. The **beta ratio** does:
+A filter has a rating in micrometers. A rating alone is not sufficient, because no element holds all particles above one size and none below it. Two older terms are still in use. A **nominal rating** states a size of which the element holds a large part, often not defined exactly. An **absolute rating** states the largest hard particle that can pass. Neither states how many particles of a given size pass.
+
+The **beta ratio** does. In a standardized test, particles are counted before and after the filter. For particles of the size \( x \) µm and larger,
 
 \[
-\beta_x = \frac{\text{particles of size } x \text{ and larger before the filter}}{\text{particles of size } x \text{ and larger after the filter}}
+\beta_x = \frac{\text{number of particles before the filter}}{\text{number of particles after the filter}}
 \]
 
-The share of these particles that the filter holds is its efficiency:
+The part of these particles that the element holds is its efficiency:
 
 \[
 \text{efficiency} = \frac{\beta_x - 1}{\beta_x}
 \]
 
-<p class="table-caption">Table 6.2-5. Beta ratio and efficiency.</p>
+<p class="table-caption">Table 6.2-3. Beta ratio and efficiency.</p>
 
-| Beta ratio | Efficiency | Of 1,000 particles, this many pass |
+| Beta ratio | Efficiency | Of 1,000 particles, this number passes |
 | --- | --- | --- |
 | 2 | 50% | 500 |
 | 10 | 90% | 100 |
@@ -143,283 +111,273 @@ The share of these particles that the filter holds is its efficiency:
 | 200 | 99.5% | 5 |
 | 1,000 | 99.9% | 1 |
 
-A filter marked \( \beta_{10} = 200 \) stops 199 of each 200 particles of 10 µm and larger.
+An element with \( \beta_{10} = 200 \) holds 199 of each 200 particles of 10 µm and larger. The beta ratio applies to one pass through the element. The oil circulates, so the element removes particles again on each pass, and the cleanliness of the oil in service is a balance between the particles that enter and the particles that the filters remove.
 
-## The bypass valve and the clogging indicator
+A finer element is not better in every case. It reaches a lower ISO 4406 code, but it has a higher pressure drop, it fills with particles sooner, and it costs more. The element is selected for the cleanliness target of the most sensitive component of the system (Table 6.1-3).
 
-As the element fills with dirt, the oil needs more pressure to pass it. This **pressure drop** also rises when the oil is cold and thick, and when the flow is high.
+## The pressure drop, the bypass valve and the clogging indicator
 
-A very high pressure drop can crush the element. Most filters have a **bypass valve** to prevent this. It is a check valve with a spring, in parallel with the element. When the pressure drop reaches its setting, it opens.
+The oil requires a pressure difference to pass an element. This **pressure drop** increases in three cases, which you observed in the animation.
 
-!!! warning "An open bypass valve means no filtering"
-    With the bypass valve open, oil goes around the element with all its dirt. The filter still looks normal from outside. Change the element on schedule, or when the indicator says so.
+- The element fills with particles, so fewer pores are open.
+- The oil is cold. The pressure drop of an element is approximately in proportion to the viscosity of the oil.
+- The flow rate is high. The pressure drop is approximately in proportion to the flow rate.
 
-A **clogging indicator** shows the pressure drop: a colored pointer, a pop-up pin or a warning light. Read it with warm oil. With cold oil it can show red for a clean element.
+A very large pressure drop can collapse the element, and a collapsed element releases all the particles that it held. Most return filters and many pressure filters therefore have a **bypass valve**. It is a check valve with a spring, in parallel with the element. It opens when the pressure drop reaches its cracking pressure, which is typically 15 to 50 psi (100 to 350 kPa) for a return filter.
 
-## Water in the oil
+!!! warning "An open bypass valve means no filtration"
+    When the bypass valve is open, a part of the oil passes around the element with all of its particles. The filter gives no sign of this on its outside. Change the element at the interval of the manufacturer, or earlier when the clogging indicator shows that it is full.
 
-Oil with free water looks milky or cloudy. Water comes from condensation in a reservoir that is partly empty, from rain through a bad breather or filler cap, and from a pressure washer aimed at seals and breathers.
+A **clogging indicator** shows the pressure drop: a pointer on a colored scale, a pin that rises, or an electrical switch with a warning light. It responds before the bypass valve opens. It must be read with the oil at operating temperature, because cold oil gives a large pressure drop with a clean element.
 
-Water reduces the lubrication, causes rust, uses up additives and can freeze in a line. Standard filters do not remove it. If the oil is milky, find the entry point, then change the oil and the filters.
+A pressure filter before a servo valve often has no bypass valve, so that no unfiltered oil can reach the valve. Its element is then built to withstand the full pressure difference.
 
-!!! tip "Clean work habits"
-    - Wipe both halves of a quick coupler before you connect them. Use dust caps.
-    - Cap or plug hoses and ports at once when you open a system.
-    - Add oil through a filter, or from a clean, closed container.
-    - Change filter elements on schedule. Do not clean and reuse a paper element.
-    - After a pump failure, flush the system and change all filters. The particles of the old pump are in the whole circuit.
+## Filters in a circuit diagram
 
-## See it work
+<figure markdown>
+![Three ISO symbols. A filter or strainer: a diamond with a dashed line across the flow line. A filter with a bypass valve: the diamond with a spring-loaded check valve in a parallel line. A filter with a clogging indicator: the diamond with a small indicator connected to it.](assets/filter-symbols.svg)
+<figcaption>Figure 6.2-2. ISO symbols of filters. Simplified.</figcaption>
+</figure>
 
-Return oil passes a filter on its way to the reservoir. Predict first, then try each step.
+The symbol of a filter is a square that stands on one corner, with a dashed line across the flow line. The dashed line represents the element. The same symbol represents a strainer. A bypass valve is drawn as a check valve with a spring in a line around the symbol. The symbol does not state the location or the rating. The location follows from the line in which the symbol is drawn.
 
-<iframe class="interactive" src="interactive/filter.html" title="Inside a return filter: sliders for the dirt in the element, the oil temperature and the flow, a cross section of the filter with its element, bypass valve and clogging indicator, moving dirt particles, and tiles that state the pressure drop, the state of the bypass valve, the share of oil that is filtered and the indicator"></iframe>
+## Selecting and servicing a filter
 
-[Open the animation in a new tab](interactive/filter.html){target="_blank" rel="noopener"}
+Four values describe a filter for a given location.
 
-**Try this:**
+- The flow rate. A return filter must pass the largest flow rate of the return line, and this can exceed the pump flow rate. When a cylinder with one rod retracts, the oil that leaves the cap end is the pump flow rate multiplied by the ratio of the area of the piston to the area around the rod.
+- The pressure rating of the housing: the full system pressure for a pressure filter, a low pressure for a return filter.
+- The beta ratio at the particle size that the cleanliness target requires.
+- The capacity: the mass of particles that the element holds before its pressure drop reaches the limit.
 
-1. Answer the prediction question at the top.
-2. Start with the values after **Reset**. Follow the dirt particles. Find where they stop.
-3. Raise the dirt in the element in steps. Watch the pressure drop and the indicator.
-4. Find the amount of dirt at which the bypass valve opens. Watch the particles now.
-5. Select **Reset**. Lower the oil temperature. Find the temperature at which a nearly clean element goes into bypass.
-6. With cold oil, lower the flow. Find a flow at which the bypass valve closes again.
+For service, the element is changed at the interval of the manufacturer or when the indicator requires it. A fiber element is not cleaned and used again. The new element is kept in its package until the moment of installation, the seal is oiled, and the area around the filter head is cleaned first. After a pump failure, all elements are changed after the system is flushed.
 
-The table and the tiles state the same results as text.
+## Worked example: a filter rating and a cold morning
 
-## Worked example: an oil report and a cold morning
-
-**Part A. Read an oil report.** A particle counter gives these counts for 1 mL of oil: 8,000 particles of 4 µm and larger, 1,900 of 6 µm and larger, and 150 of 14 µm and larger. The target of the machine is 18/16/13.
-
-**Step 1. Find the three code numbers in Table 6.2-2.** 8,000 is above 5,000 and not above 10,000, so the first number is 20. 1,900 is above 1,300 and not above 2,500, so the second number is 18. 150 is above 80 and not above 160, so the third number is 14.
-
-**Step 2. Compare.** The oil is at **20/18/14**. The target is 18/16/13. The first two numbers are two steps too high. Each step is about a factor of 2, so the oil has about 4 times as many small particles as the target allows.
-
-**Part B. Use a beta ratio.** Before a filter the oil has 2,000 particles of 10 µm and larger in 1 mL. The filter is rated \( \beta_{10} = 200 \).
+Part 1. A filter is rated \( \beta_{10} = 200 \). The oil before it contains 2,000 particles of 10 µm and larger in 1 mL.
 
 \[
-\text{particles after the filter} = \frac{2{,}000}{200} = 10 \text{ in 1 mL} \qquad \text{efficiency} = \frac{200 - 1}{200} = 0.995 = 99.5\%
+\text{particles after the filter} = \frac{2{,}000}{200} = 10\ \text{in 1 mL} \qquad \text{efficiency} = \frac{200 - 1}{200} = 0.995 = 99.5\%
 \]
 
-**Part C. Does the filter bypass on a cold morning?**
+Part 2. The pressure drop with cold oil, and the flow rate in the return line.
 
 === "US customary"
 
-    **Given:** a clean element has a pressure drop of 3 psi at 20 gpm with warm oil (120 °F, about 29 cSt). The bypass valve opens at 25 psi. On a cold morning the oil is at 40 °F and has about 270 cSt.
+    Given: a clean element has a pressure drop of 3 psi at 20 gpm with oil at 120 °F, which has approximately 31 cSt. The bypass valve opens at 25 psi. On a cold morning the oil is at 40 °F and has approximately 400 cSt. The pump delivers 20 gpm at full engine speed. The largest cylinder has a bore of 4 in and a rod diameter of 2 in.
 
-    **Find:** the pressure drop at full flow and at half flow.
+    Find: (a) the pressure drop with cold oil at full flow rate and at one half of it, and (b) the flow rate in the return line when the cylinder retracts at full pump flow rate.
 
-    **Step 1. Full flow.** The pressure drop rises in proportion to the viscosity.
-
-    \[
-    \Delta p = 3\ \text{psi} \times \frac{270\ \text{cSt}}{29\ \text{cSt}} = 28\ \text{psi}
-    \]
-
-    This is above 25 psi. The bypass valve opens.
-
-    **Step 2. Half flow.** The pressure drop also rises in proportion to the flow. At 10 gpm:
+    Step 1: Cold oil at 20 gpm. The pressure drop increases in proportion to the viscosity.
 
     \[
-    \Delta p = 28\ \text{psi} \times \frac{10\ \text{gpm}}{20\ \text{gpm}} = 14\ \text{psi}
+    \Delta p = 3\ \text{psi} \times \frac{400\ \text{cSt}}{31\ \text{cSt}} = 39\ \text{psi}
     \]
 
-    This is below 25 psi. The bypass valve stays closed.
+    This exceeds 25 psi, so the bypass valve opens.
+
+    Step 2: Cold oil at 10 gpm. The pressure drop is also in proportion to the flow rate.
+
+    \[
+    \Delta p = 39\ \text{psi} \times \frac{10\ \text{gpm}}{20\ \text{gpm}} = 19\ \text{psi}
+    \]
+
+    This is below 25 psi, so the bypass valve stays closed.
+
+    Step 3: Return flow rate. The area of the piston is 12.57 in², and the area around the rod is \( 12.57 - 3.14 = 9.43 \) in².
+
+    \[
+    Q_\text{return} = 20\ \text{gpm} \times \frac{12.57\ \text{in}^2}{9.43\ \text{in}^2} = 26.7\ \text{gpm}
+    \]
+
+    The return filter is selected for at least 26.7 gpm, not for 20 gpm.
 
 === "SI (metric)"
 
-    **Given:** a clean element has a pressure drop of 20 kPa at 75 L/min with warm oil (50 °C, about 28 cSt). The bypass valve opens at 175 kPa. On a cold morning the oil is at 5 °C and has about 265 cSt.
+    Given: a clean element has a pressure drop of 20 kPa at 75 L/min with oil at 50 °C, which has approximately 30 cSt. The bypass valve opens at 175 kPa. On a cold morning the oil is at 5 °C and has approximately 380 cSt. The pump delivers 75 L/min at full engine speed. The largest cylinder has a bore of 100 mm and a rod diameter of 50 mm.
 
-    **Find:** the pressure drop at full flow and at half flow.
+    Find: (a) the pressure drop with cold oil at full flow rate and at one half of it, and (b) the flow rate in the return line when the cylinder retracts at full pump flow rate.
 
-    **Step 1. Full flow.** The pressure drop rises in proportion to the viscosity.
-
-    \[
-    \Delta p = 20\ \text{kPa} \times \frac{265\ \text{cSt}}{28\ \text{cSt}} = 189\ \text{kPa}
-    \]
-
-    This is above 175 kPa. The bypass valve opens.
-
-    **Step 2. Half flow.** The pressure drop also rises in proportion to the flow. At 37.5 L/min:
+    Step 1: Cold oil at 75 L/min. The pressure drop increases in proportion to the viscosity.
 
     \[
-    \Delta p = 189\ \text{kPa} \times \frac{37.5\ \text{L/min}}{75\ \text{L/min}} = 95\ \text{kPa}
+    \Delta p = 20\ \text{kPa} \times \frac{380\ \text{cSt}}{30\ \text{cSt}} = 253\ \text{kPa}
     \]
 
-    This is below 175 kPa. The bypass valve stays closed.
+    This exceeds 175 kPa, so the bypass valve opens.
 
-**What the answer means:** at full engine speed on a cold morning, even a clean filter lets unfiltered oil pass. Warm the machine up at low engine speed. The flow is lower, the filter works, and the pump is not starved.
+    Step 2: Cold oil at 37.5 L/min. The pressure drop is also in proportion to the flow rate.
 
-**Assumptions:** the flow in the element is laminar, so the pressure drop is in proportion to viscosity and flow. The values are examples.
+    \[
+    \Delta p = 253\ \text{kPa} \times \frac{37.5\ \text{L/min}}{75\ \text{L/min}} = 127\ \text{kPa}
+    \]
+
+    This is below 175 kPa, so the bypass valve stays closed.
+
+    Step 3: Return flow rate. The area of the piston is 7,854 mm², and the area around the rod is \( 7{,}854 - 1{,}963 = 5{,}891 \) mm².
+
+    \[
+    Q_\text{return} = 75\ \text{L/min} \times \frac{7{,}854\ \text{mm}^2}{5{,}891\ \text{mm}^2} = 100\ \text{L/min}
+    \]
+
+    The return filter is selected for at least 100 L/min, not for 75 L/min.
+
+The proportion to viscosity and to flow rate applies to laminar flow in the element, which is the usual condition. The values are examples.
+
+## Back to the tractor in the shop
+
+The owner had three questions.
+
+Where are the filters? A tractor of this kind has a suction screen in the transmission housing, one or two filters in the supply line to the hydraulic pump or in the return line, and a breather on the housing. Each protects the components that are after it in the direction of flow.
+
+Would a finer filter have saved the valve? No. The particles entered between the DCV and the cylinders, and they passed the spool before they reached any filter (Lesson 6.1). No filter at any of the usual locations is between a cylinder hose and the DCV. A finer return element would have removed the particles from the oil sooner and limited the wear afterward, but the first damage was done on the first strokes. A fine filter in the suction line would have caused cavitation.
+
+Why is the warning light on with a new element on a cold morning? The oil has more than ten times its normal viscosity, so the pressure drop of the clean element exceeds the setting of the indicator, and at full engine speed the bypass valve opens. The element is not full. The remedy is to warm the oil at low engine speed and light load, as Lesson 2.1 described for the pump. The light must go out when the oil is warm. If it stays on, the element is full.
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Clean to the eye"
-    A sample of oil in a glass jar looks clear and bright. Can you conclude that it is clean enough for a piston pump?
+??? question "Check your understanding 1: Which location?"
+    A student wants to protect the pump well and proposes a 10 µm filter in the suction line. Explain why designers do not do this.
 
-    **Answer:** no.
+    A fine element has a pressure drop of several psi (tens of kPa), and more with cold oil or with particles in it. Only atmospheric pressure pushes the oil into the pump, so the pump would not fill and would cavitate. The suction line receives a coarse strainer, and the fine filter is in the return line or the pressure line.
 
-    **Why:** the eye sees particles of about 40 µm and larger. The particles that wear a pump are about 5 to 15 µm. Only a particle count shows them.
+??? question "Check your understanding 2: Two filters with the same rating"
+    Two filters are both sold as "10 micron". One has \( \beta_{10} = 2 \), and the other has \( \beta_{10} = 200 \). Compare the number of particles of 10 µm and larger that pass each one.
 
-??? question "Check your understanding 2: Which filter?"
-    A student wants to protect the pump well and proposes a fine 10 µm filter in the suction line. Why is this a bad idea?
+    The first passes one half of them, and the second passes 1 of 200. Of 1,000 particles, 500 pass the first filter and 5 pass the second. The rating in micrometers alone does not describe a filter.
 
-    **Answer:** a fine filter in the suction line has a high pressure drop, and the pump inlet has very little pressure to spare.
+??? question "Check your understanding 3: The indicator in the morning"
+    The clogging indicator of a return filter is in the red range at the first start on a cold morning, and in the green range one half hour later. Is the element full?
 
-    **Why:** only about one atmosphere pushes the oil into the pump (Lesson 2.3). A fine element, cold oil or some dirt would starve the pump and cause cavitation. The suction line gets a coarse strainer. The fine filter goes in the return line or the pressure line.
+    No. The cold oil has a high viscosity and gives a large pressure drop with a clean element. The indicator is read with the oil at operating temperature.
 
-??? question "Check your understanding 3: Code numbers"
-    Oil A is at 17/15/12. Oil B is at 20/18/15. About how many times more particles does oil B have?
+## What to remember
 
-    **Answer:** about 8 times.
-
-    **Why:** each number of B is three steps higher. Each step is a factor of about 2, and 2 × 2 × 2 = 8.
-
-## On the farm
-
-**The answer to the practical question.** Each time a hose is connected, dust on the coupler goes into the oil. The particles are too small to see, but they are as large as the clearance of the spool in the remote valve. They scratch the spool and the bore. The spool starts to stick, and the larger clearance lets oil leak past, so the loader drifts down. Wipe the couplers, change the filter on schedule, and have the oil tested.
-
-**Shared oil.** On many tractors, the hydraulic system uses the oil of the transmission and the rear axle. Wear particles from gears and wet brakes are in the same oil. The filter interval of the manufacturer takes this into account. Keep to it.
-
-**Implements bring their oil.** An implement that worked on another tractor carries that tractor's oil, with its dirt and water, in its cylinders and hoses. When you connect it, the oils mix. A dirty implement can contaminate a clean tractor.
-
-**Oil analysis.** A laboratory report for a small sample gives the ISO code, the water content and the wear metals. For a costly machine, one sample at each service shows a problem long before a failure.
-
-## Common mistakes
-
-- **Judging the oil by eye.** The harmful particles are too small to see. Use the service interval and a particle count.
-- **Thinking that new oil is clean.** Oil from a drum is often dirtier than the target of the system. Add it through a filter.
-- **Putting a fine filter in the suction line.** The pump inlet has very little pressure. A fine element there causes cavitation.
-- **Reading the clogging indicator with cold oil.** Thick oil gives a high pressure drop with a clean element. Read the indicator when the oil is warm.
-- **Changing only the pump after a pump failure.** The particles of the old pump are in the whole circuit. Flush the system and change the filters, or the new pump fails too.
-
-## Key points
-
-- Contamination is particles, water, air and too much heat. It is the cause of most hydraulic failures.
-- The harmful particles are about 5 to 15 µm. The eye sees 40 µm and larger.
-- The ISO 4406 code gives three numbers, for particles of 4, 6 and 14 µm and larger in 1 mL. One step up is about twice as many particles.
-- The suction strainer is coarse. The fine filtering is in the return line or the pressure line.
-- A beta ratio of 200 means that 1 of 200 particles passes: an efficiency of 99.5%.
-- The pressure drop of a filter rises with dirt, with cold oil and with flow. When the bypass valve opens, oil passes unfiltered.
-- New oil is not clean oil. Clean couplers and closed containers are the cheapest protection.
+- A strainer is a coarse wire screen that holds particles on its surface. A filter element of fibers holds fine particles throughout its thickness and is replaced, not cleaned.
+- The suction line has only a coarse strainer, because the pump inlet can lose very little pressure.
+- The return filter is the most common filter. A pressure filter protects sensitive valves, an off-line filter cleans the oil of the reservoir at a constant flow rate, and the breather cap filters the air.
+- A filter protects the components that are after it in the direction of flow.
+- The beta ratio is the number of particles before the filter divided by the number after it. The efficiency is \( (\beta - 1) / \beta \).
+- The pressure drop of an element increases with the particles that it holds, with the viscosity of the oil and with the flow rate.
+- When the bypass valve is open, oil passes without filtration. The clogging indicator is read with warm oil.
+- A return filter is selected for the largest flow rate of the return line, which can exceed the pump flow rate.
 
 ## Quick quiz
 
 Select an answer. You can try again as often as you like. Nothing is recorded.
 
-<div class="kq" data-ok="3" markdown>
-**1. What is the smallest particle that the eye can see?**
+<div class="kq" data-ok="1" markdown>
+**1. Why is a fine filter not installed in the suction line?**
 
-- About 1 µm
-- About 5 µm
-- About 40 µm
-- About 500 µm
+- Its pressure drop would prevent the pump from filling, and the pump would cavitate
+- The oil in the suction line is already clean
+- A fine element cannot withstand the high pressure of the suction line
 
-The eye sees about 40 µm. The particles that wear pumps and valves are smaller.
+Only atmospheric pressure pushes the oil into the pump, so the suction line can lose very little pressure.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**2. A filter has a beta ratio of 75 for particles of 6 µm and larger. What is its efficiency for these particles?**
+
+- 75%
+- 98.7%
+- 25%
+
+The efficiency is (75 - 1) / 75 = 0.987.
 {: .why }
 </div>
 
 <div class="kq" data-ok="3" markdown>
-**2. In the code 18/16/13, what does the last number describe?**
+**3. Which location holds the particles from the wear of cylinders before they reach the reservoir?**
 
-- Particles of 4 µm and larger
-- Particles of 6 µm and larger
-- Particles of 14 µm and larger
-- The water content
+- The suction strainer
+- The breather cap
+- The return filter
 
-The three numbers are for 4, 6 and 14 µm and larger, in this order.
+The return filter is in the line from the DCV to the reservoir.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**4. The bypass valve of a filter is open. What is the condition of the oil after the filter?**
+
+- All of it is filtered, at a higher pressure
+- A part of it has passed around the element without filtration
+- No oil passes
+
+The bypass valve opens a path around the element. It protects the element from collapse.
 {: .why }
 </div>
 
 <div class="kq" data-ok="1" markdown>
-**3. The code of an oil goes up by one step. What does this mean?**
+**5. The oil temperature falls, and the viscosity of the oil becomes four times as large. What happens to the pressure drop of a filter element at the same flow rate?**
 
-- About twice as many particles
-- About half as many particles
-- 10 more particles
-- The oil is cleaner
+- It becomes approximately four times as large
+- It stays the same
+- It becomes approximately one quarter
 
-Each step of the ISO 4406 code is a factor of about 2. A higher number is dirtier.
-{: .why }
-</div>
-
-<div class="kq" data-ok="2" markdown>
-**4. A filter has a beta ratio of 200 for 10 µm. How many of 200 such particles pass?**
-
-- 0
-- 1
-- 20
-- 100
-
-Beta is the count before divided by the count after: 200 / 200 = 1.
-{: .why }
-</div>
-
-<div class="kq" data-ok="2" markdown>
-**5. What happens when the bypass valve of a filter opens?**
-
-- The flow stops
-- The oil goes around the element, unfiltered
-- The filter cleans itself
-- The pump stops
-
-The bypass valve protects the element from collapse. The oil then carries its dirt to the reservoir.
+The pressure drop of an element is approximately in proportion to the viscosity of the oil.
 {: .why }
 </div>
 
 ## Practice questions
 
-??? question "Practice 1: Read a code"
-    A report gives 4,100 particles of 4 µm and larger, 600 of 6 µm and larger, and 70 of 14 µm and larger, in 1 mL. Write the ISO 4406 code.
+??? question "Practice 1: Particles after a filter"
+    The oil before a filter contains 5,000 particles of 6 µm and larger in 1 mL. The filter has \( \beta_6 = 75 \). Calculate (a) the number of these particles after the filter and (b) the efficiency.
 
-    **Answer:** 19/16/13.
+    (a) \( 5{,}000 / 75 = 67 \) particles in 1 mL. (b) \( (75 - 1) / 75 = 0.987 \), which is 98.7%.
 
-    **Why:** 4,100 is above 2,500 and not above 5,000: code 19. 600 is above 320 and not above 640: code 16. 70 is above 40 and not above 80: code 13.
+??? question "Practice 2: A beta ratio from a test"
+    In a test, the oil contains 12,000 particles of 10 µm and larger in 1 mL before a filter and 60 after it. Calculate the beta ratio and the efficiency.
 
-??? question "Practice 2: Beta ratio"
-    A filter is rated \( \beta_{6} = 75 \). The oil before it has 3,000 particles of 6 µm and larger in 1 mL. How many pass, and what is the efficiency?
+    \( \beta_{10} = 12{,}000 / 60 = 200 \). The efficiency is \( 199 / 200 = 0.995 \), which is 99.5%.
 
-    **Answer:** 40 particles in 1 mL pass. The efficiency is 98.7%.
+??? question "Practice 3: Cold oil"
+    === "US customary"
 
-    **Why:** 3,000 / 75 = 40. Efficiency = (75 - 1) / 75 = 0.987.
+        A clean return element has a pressure drop of 4 psi at 15 gpm with oil of 30 cSt. Its bypass valve opens at 25 psi. Calculate the viscosity at which the bypass valve opens at 15 gpm.
 
-??? question "Practice 3: Pressure drop"
-    A clean element has a pressure drop of 4 psi (28 kPa) with oil of 30 cSt. What is the pressure drop at the same flow with cold oil of 300 cSt? The bypass valve opens at 25 psi (170 kPa). Does it open?
+        The pressure drop is in proportion to the viscosity: \( 30 \times 25 / 4 = 188 \) cSt. Above approximately 190 cSt the bypass valve opens.
 
-    **Answer:** 40 psi (280 kPa). The bypass valve opens.
+    === "SI (metric)"
 
-    **Why:** the viscosity is 10 times higher, so the pressure drop is 10 times higher. This is above the setting of the bypass valve.
+        A clean return element has a pressure drop of 30 kPa at 60 L/min with oil of 30 cSt. Its bypass valve opens at 175 kPa. Calculate the viscosity at which the bypass valve opens at 60 L/min.
 
-??? question "Practice 4: Filter location"
-    Which filter catches the wear particles of a cylinder before they reach the reservoir?
+        The pressure drop is in proportion to the viscosity: \( 30 \times 175 / 30 = 175 \) cSt. Above approximately 175 cSt the bypass valve opens.
 
-    **Answer:** the return filter.
+??? question "Practice 4: The flow rate in the return line"
+    === "US customary"
 
-    **Why:** the oil from the cylinder goes through the directional control valve and the return line to the reservoir. The return filter is in this line.
+        A pump delivers 12 gpm. A cylinder has a bore of 3 in and a rod diameter of 1.5 in. Calculate the flow rate through the return filter when the cylinder retracts.
 
-??? question "Practice 5: Milky oil"
-    The oil in the sight glass of a sprayer is milky. What is the contaminant, and what do you do?
+        The area of the piston is 7.07 in², and the area around the rod is \( 7.07 - 1.77 = 5.30 \) in². \( Q = 12 \times 7.07 / 5.30 = 16.0 \) gpm.
 
-    **Answer:** water. Find where it enters, then change the oil and the filters.
+    === "SI (metric)"
 
-    **Why:** free water mixes with the oil in small drops and makes it cloudy. Standard filters do not remove water, and the cause must be repaired or the new oil becomes milky too.
+        A pump delivers 45 L/min. A cylinder has a bore of 80 mm and a rod diameter of 40 mm. Calculate the flow rate through the return filter when the cylinder retracts.
+
+        The area of the piston is 5,027 mm², and the area around the rod is \( 5{,}027 - 1{,}257 = 3{,}770 \) mm². \( Q = 45 \times 5{,}027 / 3{,}770 = 60 \) L/min.
+
+??? question "Practice 5: Name the location"
+    State the filter location that fits each description: (a) its housing must withstand the full system pressure, (b) it has its own pump, (c) it filters air, (d) it is a coarse wire screen inside the reservoir.
+
+    (a) The pressure filter. (b) The off-line filter. (c) The breather cap. (d) The suction strainer.
 
 ## Challenge problem
 
-A used baler is connected to a tractor that has a variable displacement piston pump. The baler stood outside for a year with its couplers uncovered. List the contaminants that the baler can bring, how each one enters the tractor, and what you would do before and after you connect it.
+A manufacturer adds a proportional valve to a machine that had only manually operated DCVs. The cleanliness target changes from 19/17/14 to 18/16/13. The machine has a suction strainer of 125 µm, a return filter with \( \beta_{25} = 75 \) and a breather cap without an air filter, and it works in dusty fields. (a) Name two changes to the filtration, and state the location of each one. (b) The designer considers a pressure filter without a bypass valve directly before the proportional valve. State one advantage and one requirement on its element. (c) Explain why a finer suction strainer is not one of the changes.
 
 ??? question "What a good answer includes"
-    - Particles: dust and rust on and in the couplers, and wear particles in the old oil of the baler.
-    - Water: rain and condensation in the hoses and cylinders.
-    - Old or different oil in the baler mixes with the tractor oil when the cylinders move.
-    - Before: clean the couplers, and if possible drain or flush the baler circuit.
-    - After: watch the clogging indicator, change the tractor filter early, and take an oil sample.
-    - The piston pump has a tight cleanliness target, so the risk is higher than with a gear pump.
+    - (a) A finer return element, for example with a beta ratio of 200 at 10 µm, and a breather cap with an air filter, because dust enters with the air at each change of the oil level. An off-line filter is a further possibility.
+    - (b) Advantage: no unfiltered oil can reach the proportional valve, also with cold oil or a full element. Requirement: the element must withstand the full pressure difference without collapse, and it needs a clogging indicator, because a full element reduces the flow rate to the valve.
+    - (c) The suction line can lose only a few psi (tens of kPa). A finer element there causes cavitation, most of all with cold oil.
 
 
-*[ISO]: International Organization for Standardization
-*[µm]: micrometres
-*[cSt]: centistokes
+*[DCV]: directional control valve
 *[psi]: pounds per square inch
 *[kPa]: kilopascals
+*[MPa]: megapascals
 *[gpm]: gallons per minute
+*[cSt]: centistokes
+*[µm]: micrometers

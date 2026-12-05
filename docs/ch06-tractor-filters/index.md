@@ -5,4 +5,4 @@ A loader valve sticks a few days after a hose was replaced in the field. This ch
 This chapter has 2 lessons:
 
 1. [6.1 The Loader Valve That Sticks: Contamination](01-the-sticking-loader-valve.md)
-2. [6.2 Filters](02-filters.md)
+2. [6.2 Filters: Types, Locations and Ratings](02-filters.md)

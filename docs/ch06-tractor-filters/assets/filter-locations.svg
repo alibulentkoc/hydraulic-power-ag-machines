@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" width="940" height="430" role="img" aria-labelledby="t d" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#24292f">
+<title id="t">Locations of filters in a hydraulic system</title><desc id="d">A circuit diagram with five numbered filter locations. 1: a suction strainer in the line from the reservoir to the pump. 2: a pressure filter in the line after the pump and the relief valve connection. 3: a return filter with a bypass valve in the line from the directional control valve to the reservoir. 4: an off-line filter with its own small pump, which takes oil from the reservoir and returns it. 5: a breather cap with an air filter on the reservoir.</desc>
+<rect width="940" height="430" fill="#ffffff"/>
+<path d="M50,345 V410 H860 V345" stroke="#24292f" stroke-width="2.5" fill="#eaf2fb"/>
+<text x="760" y="400">Reservoir</text>
+<path d="M160,395 V250 M160,200 V110 H338 M382,110 H470" stroke="#24292f" stroke-width="2" fill="none"/>
+<path d="M138,310 l22,-22 l22,22 l-22,22 z" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M138,310 H182" stroke="#24292f" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="160" cy="225" r="25" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M160,200 l-8,13 h16 z" fill="#24292f"/>
+<rect x="78" y="207" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/><text x="96" y="231" text-anchor="middle" font-weight="700">M</text><path d="M114,225 H135" stroke="#24292f" stroke-width="3"/>
+<text x="194" y="256">Pump</text>
+<circle cx="240" cy="110" r="4" fill="#24292f"/><path d="M240,110 V150 M240,186 V212" stroke="#24292f" stroke-width="2" fill="none"/>
+<rect x="222" y="150" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M230,156 V180" stroke="#24292f" stroke-width="2"/><path d="M230,180 l-4,-8 h8 z" fill="#24292f"/>
+<path d="M258,168 l4,-7 l6,14 l6,-14 l6,14 l4,-7" stroke="#24292f" stroke-width="1.6" fill="none"/><path d="M240,130 H210 V168 H222" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>
+<path d="M226,212 v12 h28 v-12" stroke="#24292f" stroke-width="2" fill="none"/>
+<text x="296" y="173">Relief valve</text>
+<path d="M338,110 l22,-22 l22,22 l-22,22 z" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M360,88 V132" stroke="#24292f" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="470" y="80" width="150" height="60" fill="#f6f8fa" stroke="#24292f" stroke-width="2"/><text x="545" y="106" text-anchor="middle">DCV and</text><text x="545" y="125" text-anchor="middle">actuators</text>
+<path d="M620,110 H720 V208 M720,252 V395" stroke="#24292f" stroke-width="2" fill="none"/>
+<path d="M698,230 l22,-22 l22,22 l-22,22 z" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M698,230 H742" stroke="#24292f" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M720,180 H775 V280 H720" stroke="#24292f" stroke-width="2" fill="none"/><circle cx="720" cy="180" r="4" fill="#24292f"/><circle cx="720" cy="280" r="4" fill="#24292f"/>
+<rect x="765" y="208" width="20" height="46" fill="#ffffff"/><path d="M762,229 L775,209 L788,229" stroke="#24292f" stroke-width="2.5" fill="none"/><circle cx="775" cy="224" r="5.5" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M775,230 l-6,3 l12,5 l-12,5 l12,5 l-6,3 V256" stroke="#24292f" stroke-width="1.6" fill="none"/>
+<path d="M430,395 V298 M430,262 V240 H463 M507,240 H540 V395" stroke="#24292f" stroke-width="2" fill="none"/>
+<circle cx="430" cy="280" r="18" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M430,262 l-6,10 h12 z" fill="#24292f"/>
+<path d="M463,240 l22,-22 l22,22 l-22,22 z" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M485,218 V262" stroke="#24292f" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M630,333 V355" stroke="#24292f" stroke-width="2" fill="none"/>
+<path d="M618,321 l12,-12 l12,12 l-12,12 z" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M618,321 H642" stroke="#24292f" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M300,110 l-10,-5 v10 z M440,110 l-10,-5 v10 z M680,110 l-10,-5 v10 z M720,330 l-5,-10 h10 z M540,330 l-5,-10 h10 z" fill="#24292f"/>
+<circle cx="200" cy="310" r="11" fill="#163F5C"/><text x="200" y="315" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="14">1</text><text x="216" y="315" font-weight="700">Suction strainer</text>
+<circle cx="300" cy="68" r="11" fill="#163F5C"/><text x="300" y="73" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="14">2</text><text x="316" y="73" font-weight="700">Pressure filter</text>
+<circle cx="806" cy="225" r="11" fill="#163F5C"/><text x="806" y="230" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="14">3</text><text x="822" y="222" font-weight="700">Return filter</text><text x="822" y="240">with bypass</text><text x="822" y="258">valve</text>
+<circle cx="408" cy="208" r="11" fill="#163F5C"/><text x="408" y="213" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="14">4</text><text x="424" y="213" font-weight="700">Off-line filter</text>
+<circle cx="588" cy="296" r="11" fill="#163F5C"/><text x="588" y="301" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="14">5</text><text x="604" y="301" font-weight="700">Breather cap</text>
+</svg>

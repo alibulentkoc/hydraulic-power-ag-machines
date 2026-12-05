@@ -10,14 +10,14 @@
 <div class="top">
   <div>
     <h1>Inside a return filter</h1>
-    <p class="muted">Load the element with dirt, and change the oil temperature and the flow. Watch the pressure drop and the bypass valve.</p>
+    <p class="muted">Load the element with particles, and change the oil temperature and the flow rate. Observe the pressure drop and the bypass valve.</p>
   </div>
   <fieldset class="units"><legend>Units</legend>
     <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
   </fieldset>
 </div>
 <details class="predict" id="predBox" open>
-  <summary><strong>Predict first.</strong> The element is clean, but the oil is cold and thick at the start of the day. What does the filter do?</summary>
+  <summary><strong>Predict first.</strong> The element is clean, but the oil is cold at the start of the day and has a high viscosity. What does the filter do?</summary>
   <div class="radios" role="group" aria-label="Prediction">
     <label><input type="radio" name="pred" value="better"> It filters better than with warm oil</label>
     <label><input type="radio" name="pred" value="bypass"> The bypass valve can open, and oil passes unfiltered</label>
@@ -28,24 +28,24 @@
 </details>
 <form class="bar" onsubmit="return false">
   <fieldset class="grow">
-    <legend>Dirt in the element</legend>
-    <div class="row"><input type="range" id="Dr" aria-label="Dirt slider"><input type="number" id="Dn" aria-label="Dirt in the element"><span class="unit" id="Du">%</span></div>
+    <legend>Particles held in the element</legend>
+    <div class="row"><input type="range" id="Dr" aria-label="Particles in the element slider"><input type="number" id="Dn" aria-label="Particles held in the element"><span class="unit" id="Du">%</span></div>
   </fieldset>
   <fieldset class="grow">
     <legend>Oil temperature</legend>
     <div class="row"><input type="range" id="Tr" aria-label="Oil temperature slider"><input type="number" id="Tn" aria-label="Oil temperature"><span class="unit" id="Tu">°F</span></div>
   </fieldset>
   <fieldset class="grow">
-    <legend>Flow through the filter</legend>
-    <div class="row"><input type="range" id="Qr" aria-label="Flow slider"><input type="number" id="Qn" aria-label="Flow through the filter"><span class="unit" id="Qu">gpm</span></div>
+    <legend>Flow rate through the filter</legend>
+    <div class="row"><input type="range" id="Qr" aria-label="Flow rate slider"><input type="number" id="Qn" aria-label="Flow rate through the filter"><span class="unit" id="Qu">gpm</span></div>
   </fieldset>
   <button type="button" id="reset">Reset</button>
 </form>
 <div class="stage">
   <section>
-    <h2 class="vh">Cross section of a return filter (simplified)</h2>
+    <h2 class="vh">Cross section of a return filter (simplified) and its ISO symbol</h2>
     <div class="drawing">
-    <svg id="pic" viewBox="0 0 840 420" role="img" aria-label="A cross section of a return filter. Oil enters the head at the left, goes down around a pleated filter element, passes through the element to the core, and leaves at the right. A bypass valve in the head connects the inlet to the outlet. Dots show dirt particles: the element stops them, but they pass when the bypass valve is open. The results table gives the same information as text.">
+    <svg id="pic" viewBox="0 0 1090 420" role="img" aria-label="A cross section of a return filter. Oil enters the head at the left, goes down around a pleated filter element, passes through the element to the core, and leaves at the right. A bypass valve in the head connects the inlet to the outlet. Dots show dirt particles: the element stops them, but they pass when the bypass valve is open. At the right is the ISO symbol of a filter with a bypass valve, and its bypass line is marked when the valve is open. The results table gives the same information as text.">
       <defs>
         <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#D3D8DD"/><line x1="0" y1="0" x2="0" y2="7" stroke="#7D8893" stroke-width="1"/></pattern>
         <linearGradient id="steelH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#66717C"/><stop offset=".3" stop-color="#C9D0D6"/><stop offset=".5" stop-color="#F1F4F6"/><stop offset=".75" stop-color="#A5AEB7"/><stop offset="1" stop-color="#66717C"/></linearGradient>
@@ -53,7 +53,7 @@
       <g id="sys"></g>
     </svg>
     </div>
-    <p class="cap">Orange = oil before the element. Blue = oil after the element. Brown dots = dirt particles, drawn much larger than they are. Hatching = cut metal. Not to scale.</p>
+    <p class="cap">Orange = oil before the element. Blue = oil after the element. Brown dots = particles, drawn much larger than they are. The labels state the condition of the bypass valve in words. Hatching = cut metal. Not to scale.</p>
   </section>
   <section class="panel">
     <table>
@@ -62,7 +62,7 @@
     </table>
     <div class="status" id="status" aria-live="polite"></div>
     <details class="note"><summary><strong>Assumptions</strong></summary>
-    <p><span id="sysTxt"></span> The pressure drop rises in proportion to the flow and to the viscosity of the oil, and rises steeply as the element fills with dirt. The oil is ISO VG 46. These are example values, not data for a specific filter.</p>
+    <p><span id="sysTxt"></span> The pressure drop increases in proportion to the flow rate and to the viscosity of the oil, and it increases steeply as the element fills with particles. The oil is ISO VG 46. These are example values, not data for a specific filter.</p>
     </details>
   </section>
 </div>
@@ -83,7 +83,7 @@
   function calc() {
     var d = st.D / 100, nu = visc(U.tc(st.T)), dpe = U.dp0 * (st.Q / U.Q0) * (nu / visc(50)) * (1 + 9 * d * d);
     var open = dpe > U.pb, frac = open ? U.pb / dpe : 1;
-    return { d: d, nu: nu, dpe: dpe, dp: Math.min(dpe, U.pb), open: open, frac: frac, dirtOnly: U.dp0 * (st.Q / U.Q0) * (1 + 9 * d * d) > U.pb, ratio: dpe / U.pb };
+    return { d: d, nu: nu, dpe: dpe, dp: Math.min(dpe, U.pb), open: open, frac: frac, dirtOnly: (1 + 9 * d * d) >= nu / visc(50), ratio: dpe / U.pb };
   }
   function lead(x1, y1, x2, y2, t, anchor, extra) {
     return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#24292f" stroke-width="1"/>' + T(anchor === "end" ? x1 - 4 : x1 + 4, y1 + 5, t, anchor, extra || ' font-weight="700"');
@@ -98,7 +98,7 @@
   function mix(a, b, t) { var o = "#", i, x, y; for (i = 1; i < 6; i += 2) { x = parseInt(a.substr(i, 2), 16); y = parseInt(b.substr(i, 2), 16); o += ("0" + Math.round(x + (y - x) * t).toString(16)).slice(-2); } return o; }
   function draw(c) {
     if (!(st.Q > 0)) return;
-    var FS = H.fit("pic", 840, 420, 15, 17), g = "", i, y, sp = st.Q / U.Q[1];
+    var FS = H.fit("pic", 1090, 420, 15, 17), g = "", i, y, sp = st.Q / U.Q[1];
     zb += ((c.open ? 10 : 0) - zb) * (H.still ? 1 : 0.2);
     g += H.pipe([[60, 100], [250, 100]], IN, sp, phase, 10) + H.pipe([[590, 100], [780, 100]], OUT, sp, phase, 10);
     // bowl and head
@@ -140,14 +140,24 @@
     g += lead(470, 40, 372, 94, "Bypass valve: " + (c.open ? "OPEN" : "closed"), "start", c.open ? ' font-weight="700" fill="#b42318"' : ' font-weight="700"');
     g += lead(620, 200, 492, 220, "Filter element (pleated)") + lead(620, 260, 420, 280, "Clean oil in the core") + lead(620, 320, 538, 330, "Bowl");
     g += lead(240, 230, 322, 240, "Oil before", "end") + T(236, 235 + 1.2 * FS, "the element", "end", ' font-weight="700"');
-    if (c.open) g += T(780, 132, "Dirt passes with the oil", "end", ' font-weight="700" fill="#b42318"');
+    if (c.open) g += T(780, 132, "Particles pass with the oil", "end", ' font-weight="700" fill="#b42318"');
+    // ISO symbol of a filter with a bypass valve, beside the cross section
+    var K = ' stroke="#24292f" stroke-width="2" fill="none"', sx = 960;
+    g += '<line x1="852" y1="30" x2="852" y2="400" stroke="#d0d7de"/>' + T(sx, 60, "ISO symbol", "middle", ' font-weight="700"');
+    g += H.pipe([[870, 250], [sx - 26, 250]], IN, sp, phase, 6) + H.pipe([[sx + 26, 250], [1050, 250]], c.open ? IN : OUT, sp, phase, 6);
+    g += '<path d="M890,250 V170 H1030 V250"' + (c.open ? ' stroke="#b42318" stroke-width="4" fill="none"' : K) + '/><circle cx="890" cy="250" r="4" fill="#24292f"/><circle cx="1030" cy="250" r="4" fill="#24292f"/>';
+    g += '<rect x="936" y="158" width="54" height="24" fill="#ffffff"/><path d="M962,158 L942,170 L962,182"' + K + ' stroke-width="2.5"/><circle cx="' + (955 + zb * 0.6).toFixed(1) + '" cy="170" r="6" fill="#ffffff" stroke="#24292f" stroke-width="2"/>';
+    g += '<path d="M' + (961 + zb * 0.6).toFixed(1) + ',170 l3,-6 l5,12 l5,-12 l5,12 l3,-6 H990" stroke="#24292f" stroke-width="1.6" fill="none"/>';
+    g += '<path d="M' + (sx - 26) + ',250 l26,-26 l26,26 l-26,26 z" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M' + sx + ',224 V276" stroke="#24292f" stroke-width="2" stroke-dasharray="6 4"/>';
+    g += T(sx, 140, "Bypass valve", "middle") + T(sx, 140 - 1.2 * FS, "", "middle") + T(sx, 300, "Filter element", "middle");
+    g += T(sx, 330, c.open ? "Bypass OPEN:" : "Bypass closed:", "middle", c.open ? ' font-weight="700" fill="#b42318"' : ' font-weight="700"') + T(sx, 330 + 1.25 * FS, c.open ? "oil passes unfiltered" : "all oil is filtered", "middle", c.open ? ' fill="#b42318"' : "");
     $("sys").innerHTML = g;
   }
   function describe(c) {
     var ind = c.ratio >= 1 ? "Red: bypass open" : c.ratio >= 0.5 ? "Yellow: change the element soon" : "Green: OK";
     var rows = [["Pressure drop across the filter", U.fp(c.dp)], ["Bypass valve", c.open ? "OPEN" : "Closed"], ["Oil that is filtered", Math.round(100 * c.frac) + "%"], ["Indicator", ind], ["Viscosity of the oil", fmt(Math.round(c.nu)) + " cSt"]];
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
-    var msg = c.open ? "The pressure drop has reached the setting of the bypass valve. The valve is open, and part of the oil goes to the reservoir with its dirt. The bypass protects the element from collapse, but the system is no longer protected. " + (c.dirtOnly ? "Change the element." : "Here the main cause is thick, cold oil. Warm the oil up at low engine speed and with light work.")
+    var msg = c.open ? "The pressure drop has reached the setting of the bypass valve. The valve is open, and part of the oil goes to the reservoir with its particles. The bypass protects the element from collapse, but the system is no longer protected. " + (c.dirtOnly ? "Change the element." : "Here the main cause is cold oil of high viscosity. Warm the oil at low engine speed and with light work.")
       : c.ratio >= 0.5 ? "All the oil still passes the element, but the pressure drop is high. The indicator shows that the element is near the end of its life."
       : "All the oil passes the element. The element holds the particles, and clean oil returns to the reservoir.";
     var el = $("status"); el.className = "status" + (c.open ? " stall" : ""); el.textContent = msg;
@@ -168,7 +178,7 @@
   $("reset").addEventListener("click", reset);
   H.onResize = function () { lastKey = ""; };
   H.predict("bypass", "Correct.", "Not quite. The bypass valve can open.",
-    "Cold oil is thick. It needs much more pressure to pass the element. When the pressure drop reaches the setting of the bypass valve, the valve opens and oil passes unfiltered. Try it: lower the oil temperature with a clean element.");
+    "Cold oil has a high viscosity. It requires much more pressure to pass the element. When the pressure drop reaches the setting of the bypass valve, the valve opens and oil passes unfiltered. Try it: lower the oil temperature with a clean element.");
   window.__filter = { get: calc, set: function (v) { if (v.D !== undefined) setD(v.D); if (v.T !== undefined) setT(v.T); if (v.Q !== undefined) setQ(v.Q); } };
   requestAnimationFrame(tick);
 })();
