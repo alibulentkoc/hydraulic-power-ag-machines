@@ -17,6 +17,7 @@ nav:
       - "2.1 Pressure and Pascal's Law": ch02-bottle-jack/01-pressure-and-pascals-law.md
       - "2.2 Force Multiplication: The Bottle Jack": ch02-bottle-jack/02-force-multiplication-bottle-jack.md
       - "2.3 Holding the Load: The Check Valve": ch02-bottle-jack/03-holding-a-load.md
+      - "Review, problems and assignment": ch02-bottle-jack/review.md
       - "In the lab: principles": ch02-bottle-jack/lab-principles.md
   - "3. The Shop Press: A Pump, a Relief Valve and the Oil":
       - ch03-shop-press/index.md
