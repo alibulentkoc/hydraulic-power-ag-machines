@@ -51,7 +51,7 @@ The pump must overcome more than the load. Each part on the pressure path and on
 p_\text{pump} = p_\text{load} + \text{losses in the valves} + \text{losses in the lines and the filter}
 \]
 
-List these pressures like a budget. The total must be below the relief valve setting, with a margin. A relief valve starts to open below its setting (Lesson 8.1), so a common margin is 10 to 20%.
+List these pressures like a budget. The total must be below the relief valve setting, with a margin. A relief valve starts to open below its setting (Lesson 8.2), so a common margin is 10 to 20%.
 
 <p class="table-caption">Table 18.1-2. A pressure budget for the lift circuit of Lesson 19.1. Example values.</p>
 

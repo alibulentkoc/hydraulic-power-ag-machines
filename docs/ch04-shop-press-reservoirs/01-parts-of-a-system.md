@@ -86,7 +86,7 @@ The pressure in a hydraulic system is therefore a result of the resistance to th
 
 ## The relief valve limits the pressure
 
-Without protection, the pressure at the end of the pressing stroke would increase until a hose bursts, a seal fails, the pump breaks or the electric motor stalls. The **relief valve** prevents this. It is connected between the pressure line and the reservoir. A spring holds a poppet on a seat, as in the overload relief valve of the jack. When the pressure reaches the **relief valve setting**, the oil lifts the poppet, the pump flow passes through the relief valve to the reservoir, and the pressure stops increasing. Lesson 8.1 examines this valve in detail.
+Without protection, the pressure at the end of the pressing stroke would increase until a hose bursts, a seal fails, the pump breaks or the electric motor stalls. The **relief valve** prevents this. It is connected between the pressure line and the reservoir. A spring holds a poppet on a seat, as in the overload relief valve of the jack. When the pressure reaches the **relief valve setting**, the oil lifts the poppet, the pump flow passes through the relief valve to the reservoir, and the pressure stops increasing. Lesson 8.2 examines this valve in detail.
 
 The relief valve setting determines the largest force of the press. It is the relief valve setting multiplied by the cross-sectional area of the piston:
 

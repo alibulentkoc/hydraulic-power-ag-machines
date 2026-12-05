@@ -23,7 +23,7 @@ This lesson uses these ideas:
 - Hot oil is thin. Thin oil leaks more and lubricates less (Lesson 2.2).
 - Air bubbles in the oil damage the pump (Lesson 2.3).
 - Overall efficiency of a pump and of a motor (Lessons 5.5 and 13.2).
-- An open relief valve turns all the power of its flow into heat (Lesson 8.1).
+- An open relief valve turns all the power of its flow into heat (Lesson 8.2).
 
 ## Where the heat comes from
 
@@ -37,7 +37,7 @@ Here \( P_\text{in} \) is the power into the pump, \( P_\text{out} \) is the pow
 
 The main sources of heat are:
 
-- Flow through a relief valve (Lesson 8.1).
+- Flow through a relief valve (Lesson 8.2).
 - Flow control valves that throttle the oil (Lesson 11.2).
 - Pressure losses in hoses, fittings and valves (Lesson 12.2).
 - Leakage inside pumps, motors and valves.

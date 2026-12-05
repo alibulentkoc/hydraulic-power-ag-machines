@@ -1,12 +1,9 @@
 # Chapter 8. The Clamp and the Grinder: Pressure Control Valves
 
-A cylinder clamps a part, and then a second actuator lowers a grinder onto it. This chapter covers the pressure control valves in full: the relief valve first, then the reducing, sequence, counterbalance and unloading valves.
+A cylinder clamps a part, and a second cylinder then lowers a grinding wheel onto it. This chapter starts with that fixture and covers the pressure control valves in full: the relief valve first, then the pressure reducing, sequence, counterbalance and unloading valves.
 
-This chapter has 2 lessons:
+This chapter has 3 lessons:
 
-1. [8.1 The Relief Valve](01-the-relief-valve.md)
-2. [8.2 Reducing, Sequence and Counterbalance Valves](02-reducing-sequence-counterbalance.md)
-
-Lessons to come in this chapter:
-
-- The clamp and the grinder: a sequence valve and a pressure reducing valve in one circuit
+1. [8.1 The Clamp and the Grinder: Two Motions in a Fixed Order](01-the-clamp-and-the-grinder.md)
+2. [8.2 The Relief Valve](02-the-relief-valve.md)
+3. [8.3 Reducing, Sequence and Counterbalance Valves](03-reducing-sequence-counterbalance.md)

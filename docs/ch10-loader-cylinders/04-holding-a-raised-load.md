@@ -70,7 +70,7 @@ p_\text{pilot} = \frac{p_\text{load}}{\text{pilot ratio}}
 Two details matter in a real circuit:
 
 - The control valve must connect its work ports to the reservoir in the center position, so that the pilot pressure can fall to zero and the check valve can close. A float-type center does this.
-- A pilot-operated check valve is either open or closed. With a load that pulls the cylinder down, it can open and close in quick steps, and the load comes down in jerks. A **counterbalance valve** lowers such a load smoothly. Lesson 8.2 covers it.
+- A pilot-operated check valve is either open or closed. With a load that pulls the cylinder down, it can open and close in quick steps, and the load comes down in jerks. A **counterbalance valve** lowers such a load smoothly. Lesson 8.3 covers it.
 
 ## Where the valve is mounted
 

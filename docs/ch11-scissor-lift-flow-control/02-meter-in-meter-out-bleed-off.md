@@ -340,7 +340,7 @@ A cylinder with a bore of 4 in and a rod of 2 in (100 mm and 50 mm) folds a wing
     - US customary: the cap-end area is 12.57 in² and the rod-end area is 9.42 in². The rod-end pressure is (2,250 x 12.57 + 6,000) / 9.42 = 3,640 psi.
     - SI: the cap-end area is 7,854 mm² and the rod-end area is 5,890 mm². The rod-end pressure is (15.5 x 7,854 + 27,000) / 5,890 = 25.3 MPa.
     - The pressure is above the rating of the hose, so the hose is not safe.
-    - A change: a hose and fittings with a higher rating, a lower pressure in this circuit (for example a pressure-reducing valve, Lesson 8.2), or a counterbalance valve in place of the orifice.
+    - A change: a hose and fittings with a higher rating, a lower pressure in this circuit (for example a pressure-reducing valve, Lesson 8.3), or a counterbalance valve in place of the orifice.
 
 
 *[psi]: pounds per square inch
