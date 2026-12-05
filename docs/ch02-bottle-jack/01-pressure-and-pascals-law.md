@@ -308,119 +308,126 @@ A raised implement keeps its oil under pressure. The weight of the implement act
 
 Select an answer. You can try again as often as you like. Nothing is recorded.
 
-<div class="kq" data-ok="3" markdown>
-**1. The same force acts on half the area. What happens to the pressure?**
-
-- It is one half
-- It is the same
-- It doubles
-
-Pressure is force divided by area.
-{: .why }
-</div>
-
 <div class="kq" data-ok="1" markdown>
-**2. A force in pounds is divided by an area in square inches. What is the unit of the result?**
+**1. A cylinder is replaced by one with twice the piston diameter. The load is the same. What happens to the oil pressure?**
 
-- psi
-- MPa
-- gpm
+- It falls to one quarter
+- It falls to one half
+- It stays the same
 
-One psi is one pound on one square inch.
+The cross-sectional area depends on the square of the diameter. Twice the diameter gives four times the area, and the same force on four times the area gives one quarter of the pressure.
+{: .why }
+</div>
+
+<div class="kq" data-ok="3" markdown>
+**2. A gauge on a hydraulic line indicates 1,000 psi (7 MPa). What is the absolute pressure in the line?**
+
+- The same value, because a gauge indicates absolute pressure
+- Approximately 985 psi (6.9 MPa)
+- Approximately 1,015 psi (7.1 MPa)
+
+Absolute pressure is gauge pressure plus atmospheric pressure, which is approximately 14.7 psi (0.1 MPa).
 {: .why }
 </div>
 
 <div class="kq" data-ok="2" markdown>
-**3. What does Pascal's law say about confined oil at rest?**
+**3. A closed container is full of oil at rest. The weight of the oil is neglected. A gauge at the top indicates 500 psi (3.5 MPa). What does a gauge on the side indicate?**
 
-- The pressure is highest near the pump
-- The pressure is the same everywhere
-- The pressure acts only downward
+- Less, because the pressure acts downward
+- The same value
+- More, because the side has a larger area
 
-The pressure is the same at every point and pushes at a right angle on every surface.
+By Pascal's law, the pressure in a confined fluid at rest is the same at every point. The area of a surface changes the force on it, not the pressure.
 {: .why }
 </div>
 
 <div class="kq" data-ok="2" markdown>
-**4. About how many psi is 1 bar?**
+**4. The pressure of trapped oil increases from 0 to 2,000 psi (14 MPa). By approximately how much does its volume decrease?**
 
-- 1.45
-- 14.5
-- 145
+- 0.1%
+- 1%
+- 10%
 
-One bar is 0.1 MPa, about 14.5 psi.
+The volume of oil decreases by approximately 0.5% for each 1,000 psi (7 MPa).
 {: .why }
 </div>
 
-<div class="kq" data-ok="2" markdown>
-**5. A thin hose carries oil to a large cylinder. What gives the cylinder its large force?**
+<div class="kq" data-ok="3" markdown>
+**5. Oil under pressure fills a round hose. In which direction does the pressure act on the wall of the hose?**
 
-- The size of the hose
-- The area of the piston
-- The length of the hose
+- Along the hose, in the direction of flow
+- Downward, as weight does
+- Perpendicular to the wall at every point
 
-Force is pressure multiplied by the piston area.
+Pressure acts perpendicular to every surface that the oil touches. This is the reason that a hose under pressure tries to expand, and that a damaged hose bursts outward.
 {: .why }
 </div>
 
 ## Practice questions
 
-??? question "Practice 1: Calculate a pressure"
+??? question "Practice 1: Pressure from a load and a bore"
     === "US customary"
 
-        A load of 12,000 lb rests on a piston with an area of 4 in². What is the oil pressure?
+        A load of 12,000 lb rests on a cylinder with a bore of 2.5 in. Calculate the oil pressure under the piston.
 
-        \( p = 12{,}000 / 4 = 3{,}000 \) psi.
+        \( A = \pi \times 2.5^2 / 4 = 4.91 \) in². \( p = 12{,}000 / 4.91 = 2{,}445 \) psi.
 
     === "SI (metric)"
 
-        A load of 40 kN rests on a piston with an area of 2,500 mm². What is the oil pressure?
+        A load of 40 kN rests on a cylinder with a bore of 63 mm. Calculate the oil pressure under the piston.
 
-        \( p = 40{,}000 / 2{,}500 = 16 \) MPa (160 bar).
+        \( A = \pi \times 63^2 / 4 = 3{,}117 \) mm². \( p = 40{,}000 / 3{,}117 = 12.8 \) MPa.
 
-??? question "Practice 2: Calculate a force"
+??? question "Practice 2: Two cylinders on one line"
     === "US customary"
 
-        Oil at 1,500 psi pushes on a piston with a diameter of 2 in. What force does the piston give?
+        Two cylinders are connected to the same line, and the oil is at rest at 2,000 psi. The bores are 3 in and 2 in. Calculate the force of each piston, and state which law permits the use of the same pressure for both.
 
-        \( A = \pi \times 2^2 / 4 = 3.14 \) in². \( F = 1{,}500 \times 3.14 = 4{,}710 \) lb.
+        \( A = 7.07 \) in² and 3.14 in². \( F = 2{,}000 \times 7.07 = 14{,}140 \) lb and \( F = 2{,}000 \times 3.14 = 6{,}280 \) lb. Pascal's law: the oil is confined and at rest, so the pressure is the same in both cylinders.
 
     === "SI (metric)"
 
-        Oil at 10 MPa pushes on a piston with a diameter of 50 mm. What force does the piston give?
+        Two cylinders are connected to the same line, and the oil is at rest at 14 MPa. The bores are 80 mm and 50 mm. Calculate the force of each piston, and state which law permits the use of the same pressure for both.
 
-        \( A = \pi \times 50^2 / 4 = 1{,}963 \) mm². \( F = 10 \times 1{,}963 = 19{,}630 \) N = 19.6 kN.
+        \( A = 5{,}027 \) mm² and 1,963 mm². \( F = 14 \times 5{,}027 = 70{,}400 \) N, which is 70.4 kN, and \( F = 14 \times 1{,}963 = 27{,}500 \) N, which is 27.5 kN. Pascal's law: the oil is confined and at rest, so the pressure is the same in both cylinders.
 
-??? question "Practice 3: Twice the diameter"
-    A cylinder is replaced by one with twice the piston diameter. The load is the same. How does the oil pressure change?
+??? question "Practice 3: Units, gauge and absolute"
+    A gauge on an imported machine indicates 180 bar. Express this pressure (a) in MPa and (b) in psi. (c) State the absolute pressure in bar.
 
-    It falls to one quarter.
+    (a) 18 MPa. (b) Approximately \( 180 \times 14.5 = 2{,}610 \) psi. (c) Approximately 181 bar, because atmospheric pressure is approximately 1 bar.
 
-    The area depends on the diameter squared. Twice the diameter gives four times the area, so the same force gives one quarter of the pressure.
+??? question "Practice 4: Compression of trapped oil"
+    === "US customary"
 
-??? question "Practice 4: Read the units"
-    A gauge on an imported machine reads 180 bar. (a) What is this in MPa? (b) About what is it in psi?
+        A cylinder and its hose hold 200 in³ of trapped oil. A load increases the pressure of this oil by 2,500 psi. With a bulk modulus of 200,000 psi, calculate the decrease in the volume of the oil.
 
-    (a) 18 MPa. (b) about \( 180 \times 14.5 = 2{,}610 \) psi.
+        \( \Delta V = V \times \Delta p / \beta = 200 \times 2{,}500 / 200{,}000 = 2.5 \) in³.
+
+    === "SI (metric)"
+
+        A cylinder and its hose hold 3,000 cm³ of trapped oil. A load increases the pressure of this oil by 17.5 MPa. With a bulk modulus of 1,400 MPa, calculate the decrease in the volume of the oil.
+
+        \( \Delta V = V \times \Delta p / \beta = 3{,}000 \times 17.5 / 1{,}400 = 37.5 \) cm³.
 
 ??? question "Practice 5: What the gauge indicates"
     Two neighbors compare tractors while each one lifts a load. The gauge of the first tractor indicates a higher pressure, and its owner concludes: "My tractor has higher pressure, so it must have a bigger pump." Use \( p = F / A \) to explain why the gauge reading does not indicate the size of the pump.
 
     The gauge indicates the pressure that the load produces in the lift cylinder, which is the load divided by the cross-sectional area of the piston. A heavier load or a smaller piston gives a higher reading with a pump of any size. The size of the pump determines the volume of oil that it delivers each minute, and therefore the speed of the cylinder, not the pressure.
 
-??? question "Practice 6: Safety"
-    A raised header rests on its lift cylinders with the engine off. Why is it dangerous to loosen a hose fitting on one of those cylinders?
+??? question "Practice 6: Stored pressure"
+    A raised header rests on its lift cylinders with the engine off. Explain why the oil in these cylinders is under pressure, and state what must be done before a fitting on one of them is loosened.
 
-    The weight of the header keeps the oil in the cylinders and hoses under pressure. Oil can escape at high pressure and injure you, and the header can fall. Lower the header onto its stops and release the pressure first.
+    The weight of the header acts on the pistons, and the trapped oil supports it, so the oil pressure is the weight on each cylinder divided by the cross-sectional area of its piston. The pump is not required for this pressure. Lower the header onto its stops, so that the oil no longer carries the weight, and release the pressure before any fitting is loosened.
 
 ## Challenge problem
 
-A cylinder must lift 9,000 lb (40 kN). The pressure must not be above 2,500 psi (17.5 MPa). Find the smallest piston area and the smallest piston diameter. Then choose a standard bore from 2, 2.5 and 3 in (50, 63 and 80 mm). Explain in one sentence why the hose size is not part of this calculation.
+A cylinder must lift 9,000 lb (40 kN). The pressure must not exceed 2,500 psi (17.5 MPa). (a) Calculate the smallest piston area and the smallest piston diameter, and select a standard bore from 2, 2.5 and 3 in (50, 63 and 80 mm). (b) Calculate the pressure with the selected bore. (c) The cylinder holds the load on a column of trapped oil that is 20 in (500 mm) long. Calculate the distance that the piston moves down when the load is applied, with a bulk modulus of 200,000 psi (1,400 MPa). (d) Explain in one sentence why the size of the hose is not part of the force calculation.
 
 ??? question "What a good answer includes"
-    - US customary: A = F / p = 9,000 / 2,500 = 3.6 in². The diameter is 2.14 in, so choose the bore of 2.5 in.
-    - SI: A = 40,000 N / 17.5 N/mm² = 2,286 mm². The diameter is 54 mm, so choose the bore of 63 mm.
-    - The hose only carries the pressure. The force comes from the pressure on the piston area. The hose size matters for the speed of the oil, not for the force.
+    - US customary: (a) \( A = F / p = 9{,}000 / 2{,}500 = 3.6 \) in², a diameter of 2.14 in, so the bore of 2.5 in is selected. (b) The area is 4.91 in², and the pressure is 9,000 / 4.91 = 1,833 psi. (c) The column shortens by the same fraction as the volume decreases: 20 × 1,833 / 200,000 = 0.18 in.
+    - SI: (a) \( A = 40{,}000 / 17.5 = 2{,}286 \) mm², a diameter of 54 mm, so the bore of 63 mm is selected. (b) The area is 3,117 mm², and the pressure is 40,000 / 3,117 = 12.8 MPa. (c) 500 × 12.8 / 1,400 = 4.6 mm.
+    - (d) The hose transmits the pressure. The force is the pressure multiplied by the cross-sectional area of the piston, so the size of the hose affects the speed of the oil, not the force.
+    - The result of (c) shows that the oil is stiff but not rigid: a long column of trapped oil yields by a small, measurable distance.
 
 
 *[psi]: pounds per square inch

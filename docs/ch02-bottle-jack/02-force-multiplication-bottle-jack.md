@@ -284,58 +284,58 @@ The two-piston principle appears in many other systems. Hydraulic brakes have a 
 
 Select an answer. You can try again as often as you like. Nothing is recorded.
 
-<div class="kq" data-ok="1" markdown>
-**1. The large piston has 10 times the area of the small piston. How do the forces compare?**
-
-- The large piston gives 10 times the force
-- The forces are equal
-- The large piston gives one tenth of the force
-
-The pressure is the same on both pistons, and force is pressure multiplied by area.
-{: .why }
-</div>
-
 <div class="kq" data-ok="3" markdown>
-**2. In the same jack, the small piston moves 1 in (25 mm). How far does the large piston move?**
+**1. The diameter of the ram is 4 times the diameter of the pump plunger. What is the ratio of the force on the ram to the force on the plunger?**
 
-- 10 times as far
-- The same distance
-- One tenth as far
+- 4
+- 8
+- 16
 
-The oil volume is the same, so the larger area moves a shorter distance.
-{: .why }
-</div>
-
-<div class="kq" data-ok="2" markdown>
-**3. What keeps the load from descending between strokes of the handle?**
-
-- The release valve
-- A check valve
-- The lever
-
-The check valve to the ram closes when the plunger is lifted.
+The force ratio is the ratio of the areas, and the area depends on the square of the diameter: 4 squared is 16.
 {: .why }
 </div>
 
 <div class="kq" data-ok="1" markdown>
-**4. The handle is made longer. What happens to the hand force for the same load?**
+**2. In the same jack, the plunger moves down 1 in (25 mm). How far does the ram rise?**
 
-- It is smaller
-- It is the same
-- It is larger
+- 1/16 in (1.6 mm)
+- 1/4 in (6.3 mm)
+- 1 in (25 mm)
 
-A longer handle gives a larger lever ratio.
+The plunger displaces a volume of oil equal to its area multiplied by its stroke. The same volume under an area that is 16 times as large raises the ram one sixteenth as far.
 {: .why }
 </div>
 
 <div class="kq" data-ok="2" markdown>
-**5. What must you do before you work under a load on a jack?**
+**3. Losses are neglected. How does the work that the ram does on the load compare with the work that the hand does on the handle?**
 
-- Pump the handle once more
-- Put stands or blocks under the load
-- Open the release valve
+- It is larger, by the force ratio
+- It is equal
+- It is smaller, by the force ratio
 
-Only a mechanical support is safe.
+Force is gained and distance is given up in the same ratio, so the product of force and distance does not change.
+{: .why }
+</div>
+
+<div class="kq" data-ok="2" markdown>
+**4. The handle is replaced by one that is twice as long. The pivot, the plunger and the ram are the same. What happens to the number of strokes for a lift?**
+
+- It is one half
+- It is the same
+- It doubles
+
+The number of strokes depends on the plunger stroke and on the two piston areas. A longer handle reduces the hand force and increases the hand travel for each stroke.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**5. During the upstroke of the handle, what is the state of the two check valves?**
+
+- The suction check valve is open and the delivery check valve is closed
+- The suction check valve is closed and the delivery check valve is open
+- Both check valves are open
+
+The pump chamber fills from the reservoir through the suction check valve. The pressure under the ram keeps the delivery check valve closed, so the load is held.
 {: .why }
 </div>
 
@@ -344,28 +344,28 @@ Only a mechanical support is safe.
 ??? question "Practice 1: Force from two pistons"
     === "US customary"
 
-        A small piston has an area of 1 in². A large piston has an area of 10 in². A force of 50 lb pushes on the small piston. (a) What is the oil pressure? (b) What force does the large piston give?
+        A small piston has a diameter of 0.5 in, and a large piston has a diameter of 2 in. Oil connects them. A force of 60 lb acts on the small piston. Calculate (a) the oil pressure and (b) the force on the large piston.
 
-        (a) \( p = 50 / 1 = 50 \) psi. (b) \( F_2 = 50 \times 10 = 500 \) lb.
+        (a) \( A_1 = \pi \times 0.5^2 / 4 = 0.196 \) in², and \( p = 60 / 0.196 = 306 \) psi. (b) \( A_2 = 3.14 \) in², and \( F_2 = 306 \times 3.14 = 960 \) lb. The ratio of the areas is 16.
 
     === "SI (metric)"
 
-        A small piston has an area of 500 mm². A large piston has an area of 5,000 mm². A force of 200 N pushes on the small piston. (a) What is the oil pressure? (b) What force does the large piston give?
+        A small piston has a diameter of 15 mm, and a large piston has a diameter of 60 mm. Oil connects them. A force of 300 N acts on the small piston. Calculate (a) the oil pressure and (b) the force on the large piston.
 
-        (a) \( p = 200 / 500 = 0.4 \) MPa. (b) \( F_2 = 0.4 \times 5{,}000 = 2{,}000 \) N.
+        (a) \( A_1 = \pi \times 15^2 / 4 = 177 \) mm², and \( p = 300 / 177 = 1.70 \) MPa. (b) \( A_2 = 2{,}827 \) mm², and \( F_2 = 1.70 \times 2{,}827 = 4{,}800 \) N. The ratio of the areas is 16.
 
-??? question "Practice 2: Distance"
+??? question "Practice 2: Travel and work"
     === "US customary"
 
-        In Practice 1, the small piston moves down 5 in. How far does the large piston rise?
+        In Practice 1, the small piston moves down 4 in. Calculate (a) the rise of the large piston, (b) the work at the input and (c) the work at the output.
 
-        \( s_2 = 5 \times 1 / 10 = 0.5 \) in.
+        (a) \( s_2 = 4 / 16 = 0.25 \) in. (b) \( 60 \times 4 = 240 \) in-lb. (c) \( 960 \times 0.25 = 240 \) in-lb. The two values are equal, because losses are neglected.
 
     === "SI (metric)"
 
-        In Practice 1, the small piston moves down 120 mm. How far does the large piston rise?
+        In Practice 1, the small piston moves down 100 mm. Calculate (a) the rise of the large piston, (b) the work at the input and (c) the work at the output.
 
-        \( s_2 = 120 \times 500 / 5{,}000 = 12 \) mm.
+        (a) \( s_2 = 100 / 16 = 6.25 \) mm. (b) \( 300\ \text{N} \times 0.1\ \text{m} = 30 \) J. (c) \( 4{,}800\ \text{N} \times 0.00625\ \text{m} = 30 \) J. The two values are equal, because losses are neglected.
 
 ??? question "Practice 3: A larger jack"
     === "US customary"
