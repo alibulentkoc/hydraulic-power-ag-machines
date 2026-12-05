@@ -2,7 +2,9 @@
 
 <p class="lesson-path">Chapter 5. The Log Splitter: Pumps | Lesson 5.2 of 5</p>
 
-The pump of the shop press in Lesson 4.1 is a small unit that is bolted to the electric motor. Its nameplate states "0.26 in³/rev" (5.5 cm³/rev in a metric catalog). It does not state a flow rate in gallons per minute or liters per minute, and it does not state a pressure. This lesson explains what the number means, why it is the correct way to specify a pump, and how the flow rate of 2 gpm (8 L/min) in Lesson 4.1 follows from it.
+The pump of the log splitter in Lesson 5.1 is a small unit that is bolted to the engine. Its nameplate states "0.71 in³/rev" (11 cm³/rev in a metric catalog). It does not state a flow rate in gallons per minute or liters per minute, and it does not state a pressure. Lesson 5.1 used this value to obtain a flow rate of 11 gpm (40 L/min) at 3,600 rpm.
+
+The question for this lesson: what happens inside a pump in one revolution of its shaft, and why does the manufacturer specify the pump by a volume for each revolution and not by a flow rate or a pressure?
 
 After this lesson, you will be able to:
 
@@ -217,6 +219,12 @@ The specification sheet of a tractor states the pump flow rate "at rated engine 
 Some implements, such as large planters and wood splitters, carry their own pump on the power take-off (PTO) shaft of the tractor. The PTO rotates at 540 or 1,000 rpm, which is much slower than the engine. A PTO pump therefore needs a large displacement, or a gear set that increases the speed, to deliver a useful flow rate.
 
 A field sprayer often has both families of pump. A centrifugal pump supplies the nozzles with spray liquid. On many machines a hydraulic motor drives this pump, and the positive displacement pump of the tractor supplies the hydraulic motor.
+
+## Back to the nameplate
+
+The question was what happens inside a pump in one revolution, and why the nameplate states a volume for each revolution.
+
+In each revolution, every chamber of the pump increases in volume at the inlet, fills with oil that atmospheric pressure pushes in, and decreases in volume at the outlet. The pump therefore delivers one displacement of oil in each revolution, at any pressure. The displacement is a property of the pump alone. The flow rate also depends on the shaft speed, which belongs to the engine, and the pressure depends on the load, which belongs to the log. For the log splitter, 0.71 in³/rev at 3,600 rpm gives 11 gpm (11 cm³/rev gives 40 L/min), and the same pump on a slower engine would deliver less.
 
 ## What to remember
 

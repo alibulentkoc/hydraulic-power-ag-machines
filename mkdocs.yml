@@ -70,6 +70,7 @@ nav:
       - "2.1 The Tractor on a Cold Morning: What the Oil Must Do": ch02-hydraulic-fluids/01-what-the-oil-does.md
       - "2.2 Viscosity and Temperature": ch02-hydraulic-fluids/02-viscosity-and-temperature.md
       - "2.3 Air in the Oil: Aeration and Cavitation": ch02-hydraulic-fluids/03-air-in-the-oil.md
+      - "Review, problems and assignment": ch02-hydraulic-fluids/review.md
   - "3. The Bottle Jack: Pressure, Force and Check Valves":
       - ch03-bottle-jack/index.md
       - "3.1 Pressure and Pascal's Law": ch03-bottle-jack/01-pressure-and-pascals-law.md
