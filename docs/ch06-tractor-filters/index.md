@@ -6,3 +6,5 @@ This chapter has 2 lessons:
 
 1. [6.1 The Loader Valve That Sticks: Contamination](01-the-sticking-loader-valve.md)
 2. [6.2 Filters: Types, Locations and Ratings](02-filters.md)
+
+The chapter ends with a [review page](review.md): a summary, key terms, review questions, problems and an assignment.
