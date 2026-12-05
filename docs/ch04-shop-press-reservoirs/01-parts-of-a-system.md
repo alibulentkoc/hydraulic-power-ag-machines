@@ -101,7 +101,7 @@ When the relief valve is open, the oil does no work on the part. All of the hydr
 
 ## The circuit diagram of the press
 
-A circuit diagram represents each component with a standard symbol, so that a technician in any country can read it. The international standard is ISO 1219-1, and all circuit diagrams in this book use it. Figure 4.1-1 shows the symbols of the press.
+A circuit diagram represents each component with a standard symbol, so that a technician in any country can read it. The international standard for these symbols is ISO 1219. The circuit diagrams in this book use symbols in the style of this standard, simplified for teaching. Figure 4.1-1 shows the symbols of the press.
 
 <figure markdown>
 ![Chart of eight symbols: reservoir, pump with electric motor, relief valve, pressure gauge, directional control valve, cylinder, filter and line types.](assets/basic-symbols.svg)
