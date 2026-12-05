@@ -11,14 +11,14 @@
 <div class="top">
   <div>
     <h1>Inside a relief valve</h1>
-    <p class="muted">A fixed pump works against a load. Change the setting of the relief valve and the pressure that the load needs. Watch the poppet, the flows and the chart.</p>
+    <p class="muted">A fixed displacement pump works against a load. Change the relief valve setting and the pressure that the load requires. Observe the poppet, the flow rates and the chart.</p>
   </div>
   <fieldset class="units"><legend>Units</legend>
     <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
   </fieldset>
 </div>
 <details class="predict" id="predBox" open>
-  <summary><strong>Predict first.</strong> The load needs a pressure that is a little below the relief valve setting. Is the relief valve fully closed?</summary>
+  <summary><strong>Predict first.</strong> The load requires a pressure that is slightly below the relief valve setting. Is the relief valve fully closed?</summary>
   <div class="radios" role="group" aria-label="Prediction">
     <label><input type="radio" name="pred" value="yes"> Yes. It opens only at the setting</label>
     <label><input type="radio" name="pred" value="no"> No. It is already partly open</label>
@@ -33,8 +33,8 @@
     <div class="row"><input type="range" id="Sr" aria-label="Relief valve setting slider"><input type="number" id="Sn" aria-label="Relief valve setting"><span class="unit" id="Su">psi</span></div>
   </fieldset>
   <fieldset class="grow">
-    <legend>Pressure that the load needs</legend>
-    <div class="row"><input type="range" id="Lr" aria-label="Load pressure slider"><input type="number" id="Ln" aria-label="Pressure that the load needs"><span class="unit" id="Lu">psi</span></div>
+    <legend>Pressure that the load requires</legend>
+    <div class="row"><input type="range" id="Lr" aria-label="Load pressure slider"><input type="number" id="Ln" aria-label="Pressure that the load requires"><span class="unit" id="Lu">psi</span></div>
   </fieldset>
   <fieldset>
     <legend>Valve type</legend>
@@ -78,9 +78,9 @@
   var HI = "#e06c66", LO = "#7fb0e0";
   var S = ' stroke="#24292f" stroke-width="1.5"', K = ' stroke="#24292f" stroke-width="2" fill="none"';
   var SYS = {
-    us: { Q: 10, S: [1000, 3000, 100, 2500, "psi"], L: [0, 3500, 100, 1500, "psi"], pTop: 3500, pStep: 500, txt: "The pump gives 10 gpm.",
+    us: { Q: 10, S: [1000, 3000, 100, 2500, "psi"], L: [0, 3500, 100, 1500, "psi"], pTop: 3500, pStep: 500, txt: "The pump delivers 10 gpm.",
           power: function (p, q) { return p * (q * 231 / 60) / 6600; }, fq: function (q) { return q.toFixed(1) + " gpm"; }, fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; }, fw: function (w) { return w.toFixed(1) + " hp"; }, qu: "gpm", pu: "psi" },
-    si: { Q: 40, S: [7, 21, 0.5, 17.5, "MPa"], L: [0, 24, 0.5, 10, "MPa"], pTop: 24, pStep: 4, txt: "The pump gives 40 L/min.",
+    si: { Q: 40, S: [7, 21, 0.5, 17.5, "MPa"], L: [0, 24, 0.5, 10, "MPa"], pTop: 24, pStep: 4, txt: "The pump delivers 40 L/min.",
           power: function (p, q) { return p * 1e6 * (q / 60000) / 1000; }, fq: function (q) { return q.toFixed(1) + " L/min"; }, fp: function (p) { return p.toFixed(1) + " MPa"; }, fw: function (w) { return w.toFixed(1) + " kW"; }, qu: "L/min", pu: "MPa" }
   };
   var U = SYS.us, st = { S: 0, L: 0, type: "direct" }, phase = 0, last = null, lastKey = "";
@@ -117,7 +117,7 @@
     var x0 = 570, xr = 812, yb = 320, yt = 70, X = function (q) { return x0 + (xr - x0) * q / U.Q; }, Y = function (p) { return yb - (yb - yt) * p / U.pTop; }, p;
     for (p = 0; p <= U.pTop; p += U.pStep) g += '<line x1="' + x0 + '" y1="' + Y(p) + '" x2="' + xr + '" y2="' + Y(p) + '" stroke="#e6e9ed"/>' + T(x0 - 8, Y(p) + 5, fmt(p), "end");
     g += '<path d="M' + x0 + ',' + yt + ' V' + yb + ' H' + xr + '" fill="none" stroke="#24292f" stroke-width="1.5"/>';
-    g += T(x0 - 44, 46, "Pressure (" + U.pu + ")", "start", ' font-weight="700"') + T((x0 + xr) / 2, yb + 14 + 2.2 * FS, "Flow through the valve (" + U.qu + ")", "middle", ' font-weight="700"');
+    g += T(x0 - 44, 46, "Pressure (" + U.pu + ")", "start", ' font-weight="700"') + T((x0 + xr) / 2, yb + 14 + 2.2 * FS, "Flow rate through the valve (" + U.qu + ")", "middle", ' font-weight="700"');
     g += T(x0, yb + 8 + FS, "0", "middle") + T(xr, yb + 8 + FS, fmt(U.Q), "middle");
     g += '<line x1="' + x0 + '" y1="' + yb + '" x2="' + x0 + '" y2="' + Y(c.pc) + '" stroke="' + HI + '" stroke-width="5"/><line x1="' + x0 + '" y1="' + Y(c.pc) + '" x2="' + xr + '" y2="' + Y(st.S) + '" stroke="' + HI + '" stroke-width="4"/>';
     g += '<circle cx="' + X(c.q) + '" cy="' + Y(c.p) + '" r="7" fill="#24292f"/>';
@@ -125,11 +125,11 @@
     $("sys").innerHTML = g;
   }
   function describe(c) {
-    var rows = [["System pressure", U.fp(c.p)], ["Pressure at which the valve starts to open", U.fp(c.pc)], ["Flow through the relief valve", U.fq(c.q)], ["Flow to the actuator", U.fq(c.qa)], ["Heat from the relief valve", U.fw(c.heat)]];
+    var rows = [["System pressure", U.fp(c.p)], ["Pressure at which the valve starts to open", U.fp(c.pc)], ["Flow rate through the relief valve", U.fq(c.q)], ["Flow rate to the actuator", U.fq(c.qa)], ["Heat from the relief valve", U.fw(c.heat)]];
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
-    var msg = c.stall ? "The load needs more pressure than the setting. The pressure stops at the setting, the full pump flow passes the relief valve, and the actuator does not move. All the pump power becomes heat."
-      : c.q > 0 ? "The pressure is above the point where the valve starts to open, but below the setting. Part of the pump flow already passes the relief valve, so the actuator moves slower than it could."
-      : "The pressure is below the point where the valve starts to open. The spring holds the poppet on its seat, and the full pump flow goes to the actuator.";
+    var msg = c.stall ? "The load requires more pressure than the relief valve setting. The pressure stops at the setting, the full pump flow rate passes the relief valve, and the actuator does not move. All of the hydraulic power is converted into heat."
+      : c.q > 0 ? "The pressure is above the point where the valve starts to open, but below the setting. Part of the pump flow rate already passes the relief valve, so the actuator moves more slowly."
+      : "The pressure is below the point where the valve starts to open. The spring holds the poppet on its seat, and the full pump flow rate reaches the actuator.";
     var el = $("status"); el.className = "status" + (c.stall ? " stall" : ""); el.textContent = msg;
   }
   function tick(ts) {
@@ -150,7 +150,7 @@
   $("reset").addEventListener("click", reset);
   H.onResize = function () { lastKey = ""; };
   H.predict("no", "Correct.", "Not quite. It is already partly open.",
-    "A relief valve does not snap open at its setting. It starts to open at a lower pressure and opens further as the pressure rises. Try it: raise the load pressure slowly toward the setting and watch the flow through the valve.");
+    "A relief valve does not open completely at one pressure. It starts to open at a lower pressure, the cracking pressure, and opens further as the pressure increases. Try it: increase the load pressure slowly toward the setting and observe the flow rate through the valve.");
   window.__relief = { get: calc, set: function (v) { if (v.S !== undefined) setS(v.S); if (v.L !== undefined) setL(v.L); if (v.type !== undefined) setType(v.type); } };
   requestAnimationFrame(tick);
 })();
