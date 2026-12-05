@@ -107,7 +107,7 @@ Use the flow test animation of Lesson 7.1. Test all three tractors with warm oil
 1. For each tractor, record at least six points from the open load valve to the opening of the relief valve. Present the readings in one table for each tractor.
 2. Draw the three charts of flow rate against pressure on one diagram, by hand or with a spreadsheet.
 3. For each tractor, state the flow rate at 2,250 psi (16 MPa) as a part of the theoretical flow rate, and the pressure at which the relief valve opens.
-4. Write the conclusion for each tractor in one sentence, with the limit of 80% and the specified relief valve setting that the animation states under "Assumptions".
+4. Write the conclusion for each tractor in one sentence, with a limit of 80% at the test pressure and the specified relief valve setting that the animation states under "Assumptions".
 5. The gauge of the tester has a range of 5,000 psi (35 MPa) and an accuracy of 1.6%, and the flow meter has an accuracy of 1% of the reading. State the possible error of your pressure reading and of your flow rate reading at the test pressure. Decide whether the result for the tractor with the relief valve fault could be an error of the gauge.
 6. Repeat the test of the worn pump with cold oil, and add this chart to the diagram. Write the instruction that this result justifies.
 7. List four safety rules for a flow test on a real tractor.
