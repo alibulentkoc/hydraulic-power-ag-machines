@@ -4,6 +4,8 @@
 
 A person lifts the corner of a loaded wagon with one hand on the handle of a bottle jack. Lesson 3.1 explained why the forces on the plunger and on the ram differ. This lesson calculates how large the difference is, and what the operator gives in exchange for it.
 
+The question for this lesson: if the jack multiplies the force of the hand approximately 90 times, what does the operator give in exchange?
+
 After this lesson, you will be able to:
 
 - Derive the force ratio and the travel ratio of two pistons of different area that are connected by oil.
@@ -270,6 +272,10 @@ A bottle jack is a lifting tool. It is not a support.
     The load on a jack can drift down if a valve leaks, and it can tip on soft or sloping ground. Lift on firm, level ground, and place the jack under a lifting point that the manual specifies. Then lower the machine onto stands or blocks that are rated for the load before anyone goes under it. Do not exceed the rated load of the jack.
 
 The two-piston principle appears in many other systems. Hydraulic brakes have a small master cylinder at the pedal and larger cylinders at the wheels. A shop press and the cab tilt system of a truck have a hand pump that works as the plunger of a jack does. In a system with an engine or an electric motor, the prime mover and the pump replace the hand and the plunger: a small flow of oil at high pressure enters a large cylinder and produces a large force. Chapter 4 makes this step with the shop press.
+
+## The question, answered
+
+The operator gives distance. In the worked example, a hand force of 44.4 lb lifts 4,000 lb, which is a ratio of 90. For this, the hand moves 10 in during each stroke, and the load rises 0.111 in. The lift of 4 in requires 36 strokes, so the hand travels 360 in, which is 30 ft, to raise the load 4 in. The work is the same on both sides, apart from losses: a small force over a long distance at the handle, and a large force over a short distance at the ram. No hydraulic machine multiplies work.
 
 ## What to remember
 

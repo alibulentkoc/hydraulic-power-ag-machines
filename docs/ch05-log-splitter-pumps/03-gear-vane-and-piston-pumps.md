@@ -1,6 +1,6 @@
-# Lesson 5.2 Gear, Vane and Piston Pumps
+# Lesson 5.3 Gear, Vane and Piston Pumps
 
-<p class="lesson-path">Chapter 5. The Log Splitter: Pumps | Lesson 5.2 of 4</p>
+<p class="lesson-path">Chapter 5. The Log Splitter: Pumps | Lesson 5.3 of 5</p>
 
 The pump of the shop press is an external gear pump. It has two gears, a housing and two bearings, and it costs less than the electric motor that drives it. The pump of a large tractor or a combine is an axial piston pump with nine pistons and an automatic control, and it costs many times more. Both are positive displacement pumps, and both obey \( Q = V_d \times N \). This lesson covers the three families of hydraulic pump, the way in which each one forms its chambers, and the reasons for selecting one or another.
 
@@ -13,7 +13,7 @@ After this lesson, you will be able to:
 - Explain the function of a pressure-compensated pump control.
 - Compare the three families for pressure, efficiency, cost, noise and sensitivity to contamination.
 
-The lesson builds on Lesson 5.1: a pump moves oil in chambers that increase in volume at the inlet and decrease in volume at the outlet; the displacement \( V_d \) is the volume for one revolution; and a fixed displacement pump changes its flow rate only with the shaft speed.
+The lesson builds on Lesson 5.2: a pump moves oil in chambers that increase in volume at the inlet and decrease in volume at the outlet; the displacement \( V_d \) is the volume for one revolution; and a fixed displacement pump changes its flow rate only with the shaft speed.
 
 ## Operate three pumps
 
@@ -37,7 +37,7 @@ An **external gear pump** has two gears that mesh in a housing with small cleara
 
 <figure markdown>
 ![A gear pump in section. Two meshed gears are in a housing. Blue oil enters at the left. Arrows show the oil carried around the outside of each gear, between the teeth and the housing. Red oil leaves at the right. Numbers 1, 2 and 3 mark the inlet, the path around the outside and the outlet.](assets/gear-pump.svg)
-<figcaption>Figure 5.2-1. The path of the oil in an external gear pump. Simplified drawing.</figcaption>
+<figcaption>Figure 5.3-1. The path of the oil in an external gear pump. Simplified drawing.</figcaption>
 </figure>
 
 1. At the inlet, the teeth leave the mesh. The space between them opens and fills with oil.
@@ -54,7 +54,7 @@ V_d = \frac{\pi}{4} \times \left( D_o^2 - D_r^2 \right) \times w
 
 where \( D_o \) is the outside diameter of the gears, \( D_r \) is the root diameter of the teeth and \( w \) is the width of the gears. All three are fixed dimensions, so the displacement of a gear pump is fixed.
 
-A gear pump has few parts. It is inexpensive, it tolerates oil that is not perfectly clean, and it operates over a wide range of speeds. It is the most common pump on small power units, on small and older tractors, on loaders and on log splitters. Its limitation is internal leakage. Oil returns from the outlet to the inlet through the clearances at the tips and at the sides of the gears. These clearances increase with wear, and the leakage increases with them (Lesson 5.4). A gear pump is also the loudest of the three families.
+A gear pump has few parts. It is inexpensive, it tolerates oil that is not perfectly clean, and it operates over a wide range of speeds. It is the most common pump on small power units, on small and older tractors, on loaders and on log splitters. Its limitation is internal leakage. Oil returns from the outlet to the inlet through the clearances at the tips and at the sides of the gears. These clearances increase with wear, and the leakage increases with them (Lesson 5.5). A gear pump is also the loudest of the three families.
 
 An **internal gear pump** has a small gear that rotates inside a larger ring gear. In the crescent type, a fixed crescent-shaped part fills the space between the two gears and separates the inlet from the outlet. In the **gerotor** type, the inner gear has one tooth fewer than the outer ring, and no crescent is required. Internal gear pumps are compact and quiet. They are used as small supply pumps, for example as the charge pump of a hydrostatic drive.
 
@@ -80,7 +80,7 @@ A vane pump is quiet, and its flow rate has little ripple. When the tips of the 
 
 An **axial piston pump** has a **cylinder block** with several pistons, usually 7 or 9, on a circle around the shaft. The pistons are parallel to the shaft. The cylinder block and its pistons rotate with the shaft.
 
-The end of each piston slides on an inclined plate, the **swashplate**, which does not rotate. During one half of a revolution the inclination of the swashplate lets a piston move out of the cylinder block, and during the other half it pushes the piston back. Each piston is a small copy of the one-piston pump of Lesson 5.1. A **port plate** with two curved openings replaces the check valves: each chamber is open to the inlet while its volume increases and to the outlet while its volume decreases.
+The end of each piston slides on an inclined plate, the **swashplate**, which does not rotate. During one half of a revolution the inclination of the swashplate lets a piston move out of the cylinder block, and during the other half it pushes the piston back. Each piston is a small copy of the one-piston pump of Lesson 5.2. A **port plate** with two curved openings replaces the check valves: each chamber is open to the inlet while its volume increases and to the outlet while its volume decreases.
 
 The stroke of each piston is the diameter of the piston circle multiplied by the tangent of the swashplate angle. The displacement is therefore
 
@@ -113,7 +113,7 @@ In a circuit diagram, the oblique arrow across the pump symbol shows only that t
 
 ## The three families compared
 
-<p class="table-caption">Table 5.2-1. External gear, vane and axial piston pumps. The values are typical. They differ by design and by manufacturer.</p>
+<p class="table-caption">Table 5.3-1. External gear, vane and axial piston pumps. The values are typical. They differ by design and by manufacturer.</p>
 
 | | External gear | Vane | Axial piston |
 | --- | --- | --- | --- |

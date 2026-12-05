@@ -17,8 +17,8 @@ After this lesson, you will be able to:
 
 This lesson uses these ideas:
 
-- The oil carries pressure from the pump to the actuators (Lessons 3.1 and 5.3).
-- Power that does not reach the load becomes heat in the oil (Lesson 5.3).
+- The oil carries pressure from the pump to the actuators (Lessons 3.1 and 5.4).
+- Power that does not reach the load becomes heat in the oil (Lesson 5.4).
 - Oil under pressure and hot oil are dangerous (Lesson 1.2).
 
 ## Six functions of the oil
@@ -270,7 +270,7 @@ The oil is the only lubricant of the pumps, valves and motors.
 ??? question "Practice 3: Read the sample"
     An oil sample is dark and smells burnt. The operator says that the loader has been used all week to push into a pile with the lever held. Explain the link.
 
-    **Answer:** holding the lever with the cylinder stopped keeps the relief valve open. All the pump power then becomes heat in the oil (Lesson 5.3). The heat has aged the oil. Change the oil and the filters, and change the way the loader is used.
+    **Answer:** holding the lever with the cylinder stopped keeps the relief valve open. All the pump power then becomes heat in the oil (Lesson 5.4). The heat has aged the oil. Change the oil and the filters, and change the way the loader is used.
 
 ??? question "Practice 4: Compression"
     === "US customary"

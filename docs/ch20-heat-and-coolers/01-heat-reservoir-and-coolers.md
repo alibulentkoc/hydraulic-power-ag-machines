@@ -19,10 +19,10 @@ After this lesson, you will be able to:
 
 This lesson uses these ideas:
 
-- Power that does no work becomes heat: \( P = p \times Q \) (Lesson 5.3).
+- Power that does no work becomes heat: \( P = p \times Q \) (Lesson 5.4).
 - Hot oil is thin. Thin oil leaks more and lubricates less (Lesson 2.2).
 - Air bubbles in the oil damage the pump (Lesson 2.3).
-- Overall efficiency of a pump and of a motor (Lessons 5.4 and 13.2).
+- Overall efficiency of a pump and of a motor (Lessons 5.5 and 13.2).
 - An open relief valve turns all the power of its flow into heat (Lesson 8.1).
 
 ## Where the heat comes from

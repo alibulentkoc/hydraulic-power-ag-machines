@@ -19,7 +19,7 @@ After this lesson, you will be able to:
 This lesson uses these ideas:
 
 - The oil must lubricate and seal (Lesson 2.1).
-- Fast or restricted flow loses pressure and makes heat (Lesson 5.3).
+- Fast or restricted flow loses pressure and makes heat (Lesson 5.4).
 
 === "US customary"
 
@@ -207,7 +207,7 @@ A machine uses ISO VG 46 oil. The pump manufacturer gives these limits: 13 to 80
 ??? question "Check your understanding 2: Weak when hot"
     A loader works well in the morning. In the afternoon, when the oil is very hot, it lifts slowly under load. Explain why.
 
-    **Answer:** hot oil is thin. More oil leaks through the gaps inside the pump and the valves, so less flow reaches the cylinders under load. Speed depends on flow (Lesson 5.3), so the loader is slower.
+    **Answer:** hot oil is thin. More oil leaks through the gaps inside the pump and the valves, so less flow reaches the cylinders under load. Speed depends on flow (Lesson 5.4), so the loader is slower.
 
 ??? question "Check your understanding 3: A thicker oil to stop leaks?"
     An owner wants to use a much thicker oil than the manual names, to make an old pump seal better. Give one risk.

@@ -1,6 +1,6 @@
-# Lesson 5.3 Flow, Pressure and Power
+# Lesson 5.4 Flow, Pressure and Power
 
-<p class="lesson-path">Chapter 5. The Log Splitter: Pumps | Lesson 5.3 of 4</p>
+<p class="lesson-path">Chapter 5. The Log Splitter: Pumps | Lesson 5.4 of 5</p>
 
 **A practical question.** Two tractors have the same relief valve setting, so their loaders can lift the same load. One of them raises the loader in half the time. What is different about it? And how much engine power does a hydraulic function use?
 
@@ -63,7 +63,7 @@ The same equation gives the speed of the oil inside a hose. Here \( A \) is the 
 
 <figure markdown>
 ![A large hose joined to a small hose. Short arrows in the large hose show slow oil. Long arrows in the small hose show fast oil. The flow is the same in both.](assets/flow-and-speed.svg)
-<figcaption>Figure 5.3-1. The same flow moves faster where the area is smaller. Simplified drawing.</figcaption>
+<figcaption>Figure 5.4-1. The same flow moves faster where the area is smaller. Simplified drawing.</figcaption>
 </figure>
 
 Oil speed matters. Fast oil rubs harder on the hose wall. It loses more pressure and makes more heat. Chapter 10 shows how to choose a hose size.
@@ -135,7 +135,7 @@ Half the diameter gives one quarter of the area and four times the speed. One th
 5. Double the flow. Find what happens to both speeds.
 6. Make the right section larger than the left section. Read what happens to the oil.
 
-<p class="table-caption">Table 5.3-1. What flow and pressure do.</p>
+<p class="table-caption">Table 5.4-1. What flow and pressure do.</p>
 
 | Quantity | What sets it | What it controls at the actuator |
 | --- | --- | --- |

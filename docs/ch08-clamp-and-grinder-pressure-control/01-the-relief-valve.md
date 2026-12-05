@@ -20,8 +20,8 @@ After this lesson, you will be able to:
 This lesson uses these ideas:
 
 - The relief valve limits the pressure and protects the system (Lesson 4.1).
-- A positive displacement pump needs a relief valve (Lesson 5.1).
-- Flow through an open relief valve becomes heat: \( P = p \times Q \) (Lesson 5.3).
+- A positive displacement pump needs a relief valve (Lesson 5.2).
+- Flow through an open relief valve becomes heat: \( P = p \times Q \) (Lesson 5.4).
 - A poppet on a seat seals tightly (Lesson 3.3).
 
 ## How a direct-acting relief valve works

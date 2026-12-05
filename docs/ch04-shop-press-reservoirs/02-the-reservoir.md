@@ -4,6 +4,8 @@
 
 Under the electric motor and the pump of the shop press in Lesson 4.1 is a steel box that holds a few gallons of oil. It has no moving parts, and it is the least expensive component of the press. A reservoir that is too small, that has no baffle plate or that has a blocked breather cap can still damage every other component, because it supplies the pump with oil that is hot, full of air or contaminated. This lesson covers the functions of the reservoir, each of its components, its size and its types.
 
+The question for this lesson: the cylinder of the press holds less than one gallon (a few liters) of oil, so why does the press have a reservoir of several gallons, and why does the oil level move each time the ram moves?
+
 After this lesson, you will be able to:
 
 - State the five functions of a reservoir.
@@ -258,6 +260,10 @@ Open the drain plug at the interval that the manual specifies. Water is heavier 
 
 !!! warning "Safety: hot oil"
     Oil at 180 °F (82 °C) burns the skin within a second. Let the machine cool before the filler cap, the drain plug or a filter is opened. A pressurized reservoir must be vented in the way that the manual describes before its cap is removed.
+
+## Back to the reservoir of the press
+
+The question had two parts. The reservoir is much larger than the volume of the cylinder because storage is only one of its five functions. The oil needs time in the reservoir to release its air, to transfer its heat to the walls and to let particles settle, and the guide of 3 times the volume that the pump delivers in one minute gives it approximately 3 minutes on each pass. The oil level moves because the rod occupies part of the cylinder: when the ram extends, the volume of the rod that leaves the cylinder comes from the reservoir, and air enters through the breather cap to take its place.
 
 ## What to remember
 

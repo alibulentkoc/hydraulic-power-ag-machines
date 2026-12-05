@@ -4,6 +4,8 @@
 
 In the bottle jack of Chapter 3, the hand supplied the power, and the oil moved only during a stroke of the handle. A powered shop press replaces the hand and the pump plunger with an electric motor and a pump that run continuously. This change has three consequences. The oil from the pump needs a path at every moment, also when the cylinder does not move. The pressure needs a limit, because the electric motor does not stop when the load becomes too large. And the oil circulates continuously, so it must be stored, cooled and cleaned.
 
+The question for this lesson: the pump of the press runs at a constant speed, so why does the pressure gauge indicate almost nothing while the ram moves down, and what determines the largest force that the press can produce?
+
 After this lesson, you will be able to:
 
 - Name the basic components of a powered hydraulic system, and state the function of each one.
@@ -222,6 +224,10 @@ On a tractor, the reservoir is often the housing of the transmission and the rea
 On a log splitter, the engine, the pump, the reservoir, the DCV with its lever and the cylinder are all in view, and the relief valve is usually built into the body of the DCV. Chapter 5 uses this machine.
 
 An open relief valve can be heard. When an operator keeps the lever of a loader or a three-point hitch in position after the cylinder has stopped, the sound of the engine changes, and a hiss or a squeal comes from the valve. This sound indicates that the power of the pump is converted into heat. The correct response is to release the lever.
+
+## Back to the press
+
+The question had two parts. The gauge indicates almost nothing while the ram approaches the part, because the pump only delivers a flow rate, and nothing resists it. The pressure appears when the ram touches the part, and it increases only to the force that the part requires divided by the cross-sectional area of the piston. The largest force of the press is not a property of the pump. It is the relief valve setting multiplied by the cross-sectional area of the piston: approximately 6 tons (54.6 kN) for the press of this lesson. A part that requires more stalls the ram, the relief valve opens, and the power of the pump is converted into heat.
 
 ## What to remember
 

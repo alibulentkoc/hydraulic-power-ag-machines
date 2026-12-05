@@ -1,6 +1,6 @@
 # Chapter 6. The Tractor Hydraulic System: Filters
 
-The hydraulic system of a tractor works in dust and shares its oil with the transmission. This chapter covers contamination and the filter in full: the strainer between the reservoir and the pump, the filter types and their locations.
+A loader valve sticks a few days after a hose was replaced in the field. This chapter starts with that failure and covers contamination and the filter in full: the strainer between the reservoir and the pump, the filter types and their locations.
 
 This chapter has 1 lesson:
 
@@ -8,4 +8,4 @@ This chapter has 1 lesson:
 
 Lessons to come in this chapter:
 
-- The hydraulic system of a tractor and its filters
+- A sticking loader valve after a field repair: where the particles came from

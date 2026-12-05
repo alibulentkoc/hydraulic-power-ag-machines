@@ -19,9 +19,9 @@ After this lesson, you will be able to:
 This lesson uses the equations of the earlier chapters. All of them are on the [equation card](../appendices/equation-card.md).
 
 - Force and speed of a cylinder: \( F = p \times A \), \( v = Q / A \) (Lesson 10.2).
-- Hydraulic power: \( P = p \times Q \) (Lesson 5.3).
+- Hydraulic power: \( P = p \times Q \) (Lesson 5.4).
 - Line size from flow and oil speed (Lesson 12.2).
-- Pump power and efficiency (Lesson 5.4).
+- Pump power and efficiency (Lesson 5.5).
 - Return flow and the area ratio (Lesson 19.1).
 
 ## Start from the load

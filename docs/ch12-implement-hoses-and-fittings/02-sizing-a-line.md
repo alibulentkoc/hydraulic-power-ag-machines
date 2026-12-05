@@ -18,8 +18,8 @@ After this lesson, you will be able to:
 
 This lesson uses these ideas:
 
-- The speed of oil in a line is the flow divided by the inside area: \( v = Q / A \) (Lesson 5.3).
-- Power that is lost in a line becomes heat (Lesson 5.3).
+- The speed of oil in a line is the flow divided by the inside area: \( v = Q / A \) (Lesson 5.4).
+- Power that is lost in a line becomes heat (Lesson 5.4).
 - Only air pressure fills a pump, so the inlet line must lose very little pressure (Lesson 2.3).
 - Hose sizes and laylines (Lesson 12.1).
 
@@ -54,7 +54,7 @@ This is why the three lines of one circuit have three sizes for the same flow. T
 
 ## From flow to diameter
 
-The steps are the reverse of the speed calculation in Lesson 5.3:
+The steps are the reverse of the speed calculation in Lesson 5.4:
 
 1. Change the flow to volume per second.
 2. Divide by the largest speed. This gives the smallest area: \( A = Q / v \).

@@ -21,7 +21,7 @@ This lesson uses these ideas:
 
 - Pressure on an area gives a force: \( F = p \times A \) (Lesson 3.1).
 - A control valve can send oil to a cylinder, return it, or block it. Blocked oil is trapped, and trapped oil holds a load (Lesson 4.1).
-- The pump makes flow. The load sets the pressure (Lessons 4.1 and 5.1).
+- The pump makes flow. The load sets the pressure (Lessons 4.1 and 5.2).
 
 ## What a cylinder does
 

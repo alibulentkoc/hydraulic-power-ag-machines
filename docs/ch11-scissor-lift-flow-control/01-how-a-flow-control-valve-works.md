@@ -19,9 +19,9 @@ After this lesson, you will be able to:
 
 This lesson uses these ideas:
 
-- Flow sets the speed of an actuator (Lesson 5.3).
-- The continuity equation: oil moves faster through a smaller area (Lesson 5.3).
-- A fixed pump cannot reduce its flow. Flow through an open relief valve becomes heat (Lessons 4.1 and 5.1).
+- Flow sets the speed of an actuator (Lesson 5.4).
+- The continuity equation: oil moves faster through a smaller area (Lesson 5.4).
+- A fixed pump cannot reduce its flow. Flow through an open relief valve becomes heat (Lessons 4.1 and 5.2).
 - Hydraulic power is \( P = p \times Q \).
 
 ## A restriction

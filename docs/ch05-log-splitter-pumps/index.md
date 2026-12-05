@@ -1,14 +1,11 @@
 # Chapter 5. The Log Splitter: Pumps
 
-A log splitter must push with a required force and complete its cycle in a required time. This chapter covers the pump in full: how a pump makes flow, the pump types, the flow rate, the power and the efficiency of a pump, and how to size and select a pump for the machine.
+A log splitter must push with a required force and complete its cycle in a required time. This chapter starts with the machine and the question of what its pump must do. It then covers the pump in full: how a pump makes flow, the pump types, and the flow rate, the power and the efficiency of a pump.
 
-This chapter has 4 lessons:
+This chapter has 5 lessons:
 
-1. [5.1 How a Pump Makes Flow](01-how-a-pump-makes-flow.md)
-2. [5.2 Gear, Vane and Piston Pumps](02-gear-vane-and-piston-pumps.md)
-3. [5.3 Flow, Pressure and Power](03-flow-pressure-and-power.md)
-4. [5.4 Pump Flow, Power and Efficiency](04-pump-flow-power-and-efficiency.md)
-
-Lessons to come in this chapter:
-
-- The log splitter: sizing and selecting its pump
+1. [5.1 The Log Splitter: What the Pump Must Do](01-the-log-splitter.md)
+2. [5.2 How a Pump Makes Flow](02-how-a-pump-makes-flow.md)
+3. [5.3 Gear, Vane and Piston Pumps](03-gear-vane-and-piston-pumps.md)
+4. [5.4 Flow, Pressure and Power](04-flow-pressure-and-power.md)
+5. [5.5 Pump Flow, Power and Efficiency](05-pump-flow-power-and-efficiency.md)

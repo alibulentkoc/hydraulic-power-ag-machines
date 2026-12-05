@@ -1,6 +1,6 @@
-# Lesson 5.1 How a Pump Makes Flow
+# Lesson 5.2 How a Pump Makes Flow
 
-<p class="lesson-path">Chapter 5. The Log Splitter: Pumps | Lesson 5.1 of 4</p>
+<p class="lesson-path">Chapter 5. The Log Splitter: Pumps | Lesson 5.2 of 5</p>
 
 The pump of the shop press in Lesson 4.1 is a small unit that is bolted to the electric motor. Its nameplate states "0.26 in³/rev" (5.5 cm³/rev in a metric catalog). It does not state a flow rate in gallons per minute or liters per minute, and it does not state a pressure. This lesson explains what the number means, why it is the correct way to specify a pump, and how the flow rate of 2 gpm (8 L/min) in Lesson 4.1 follows from it.
 
@@ -38,7 +38,7 @@ Every hydraulic pump has one or more **chambers**, which are spaces that change 
 2. The chamber is closed to the inlet and opened to the outlet.
 3. The volume of the chamber decreases. The oil is nearly incompressible and cannot return to the inlet, so the chamber forces it into the outlet line.
 
-In the pump of the animation, the two check valves perform step 2. Most pumps on machines have no check valves. Their rotating parts carry each chamber from the inlet to the outlet. Lesson 5.2 shows how gear pumps, vane pumps and piston pumps do this.
+In the pump of the animation, the two check valves perform step 2. Most pumps on machines have no check valves. Their rotating parts carry each chamber from the inlet to the outlet. Lesson 5.3 shows how gear pumps, vane pumps and piston pumps do this.
 
 A pump of this kind is a **positive displacement pump**. The term means that each volume of oil that enters at the inlet must leave at the outlet. The oil has no path back.
 
@@ -82,11 +82,11 @@ where \( Q \) is the flow rate, \( V_d \) is the displacement and \( N \) is the
 
     With \( V_d \) in cm³/rev and \( N \) in rpm, the flow rate is in cubic centimeters per minute. One liter is 1,000 cm³, so the flow rate in liters per minute (L/min) is this value divided by 1,000.
 
-This value is the **theoretical flow rate**. A real pump delivers slightly less, because a small quantity of oil leaks from the outlet side to the inlet side inside the pump. Lesson 5.4 treats this internal leakage and the efficiency of a pump.
+This value is the **theoretical flow rate**. A real pump delivers slightly less, because a small quantity of oil leaks from the outlet side to the inlet side inside the pump. Lesson 5.5 treats this internal leakage and the efficiency of a pump.
 
 The equation contains no pressure. This is the quantitative form of the principle of Lesson 4.1: the pump determines the flow rate, and the resistance determines the pressure.
 
-<p class="table-caption">Table 5.1-1. The effect of four changes on the flow rate of a positive displacement pump.</p>
+<p class="table-caption">Table 5.2-1. The effect of four changes on the flow rate of a positive displacement pump.</p>
 
 | Change | Effect on the flow rate |
 | --- | --- |
@@ -99,20 +99,20 @@ The equation contains no pressure. This is the quantitative form of the principl
 
 A **fixed displacement pump** delivers the same volume in every revolution. Only the shaft speed changes its flow rate. The pump of the shop press is of this type, and so are most gear pumps.
 
-A **variable displacement pump** has a mechanism that changes the volume of its chambers while the pump operates. Its flow rate can be set to any value from zero to the maximum at a constant shaft speed. Lesson 5.2 shows the mechanism.
+A **variable displacement pump** has a mechanism that changes the volume of its chambers while the pump operates. Its flow rate can be set to any value from zero to the maximum at a constant shaft speed. Lesson 5.3 shows the mechanism.
 
 In a circuit diagram, one arrow distinguishes the two types.
 
 <figure markdown>
 ![Three ISO pump symbols. A fixed displacement pump is a circle with a solid triangle that points out of the circle toward the outlet. A variable displacement pump is the same symbol with a long arrow across the circle. The third symbol shows a pump with its drive shaft and a curved arrow for the direction of rotation.](assets/pump-symbols.svg)
-<figcaption>Figure 5.1-1. ISO symbols of hydraulic pumps.</figcaption>
+<figcaption>Figure 5.2-1. ISO symbols of hydraulic pumps.</figcaption>
 </figure>
 
 ## Positive displacement pumps and centrifugal pumps
 
 Not every pump is a positive displacement pump. The coolant pump of an engine and the pump of most field sprayers are **centrifugal pumps**. A rotating impeller accelerates the liquid outward. A centrifugal pump has no closed chambers, so the liquid can slip back past the impeller.
 
-<p class="table-caption">Table 5.1-2. Positive displacement pumps and centrifugal pumps.</p>
+<p class="table-caption">Table 5.2-2. Positive displacement pumps and centrifugal pumps.</p>
 
 | | Positive displacement pump | Centrifugal pump |
 | --- | --- | --- |

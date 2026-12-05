@@ -1,6 +1,6 @@
-# Lesson 5.4 Pump Flow, Power and Efficiency
+# Lesson 5.5 Pump Flow, Power and Efficiency
 
-<p class="lesson-path">Chapter 5. The Log Splitter: Pumps | Lesson 5.4 of 4</p>
+<p class="lesson-path">Chapter 5. The Log Splitter: Pumps | Lesson 5.5 of 5</p>
 
 **A practical question.** A loader works well in the morning. After an hour of work the oil is hot, and the loader raises a full bucket slowly. It still raises an empty bucket quickly. The engine speed is the same. What is wrong?
 
@@ -19,8 +19,8 @@ After this lesson, you will be able to:
 
 This lesson uses these ideas:
 
-- Theoretical flow: \( Q = V_d \times N \) (Lesson 5.1).
-- Hydraulic power: \( P = p \times Q \), and efficiency as power out divided by power in (Lesson 5.3).
+- Theoretical flow: \( Q = V_d \times N \) (Lesson 5.2).
+- Hydraulic power: \( P = p \times Q \), and efficiency as power out divided by power in (Lesson 5.4).
 - Thin oil leaks more easily through small clearances (Lessons 2.1 and 2.2).
 
 One new term is needed. **Torque** is a turning effort. It is a force multiplied by its distance from the center of the shaft. A force of 10 lb at the end of a wrench that is 1 ft long gives a torque of 10 lb-ft. In SI units, a force of 10 N at 1 m gives 10 N-m.
@@ -92,10 +92,10 @@ The power that the pump gives to the oil is the hydraulic power, \( p \times Q_\
 
 <figure markdown>
 ![A diagram of the power in a pump. Shaft power from the engine enters at the left. Most of it leaves at the right as hydraulic power. Two smaller arrows leave downward: heat from friction, which is the mechanical loss, and heat from leakage, which is the volumetric loss.](assets/pump-losses.svg)
-<figcaption>Figure 5.4-1. Where the power goes in a pump. Both losses become heat in the oil.</figcaption>
+<figcaption>Figure 5.5-1. Where the power goes in a pump. Both losses become heat in the oil.</figcaption>
 </figure>
 
-<p class="table-caption">Table 5.4-1. The three efficiencies of a pump.</p>
+<p class="table-caption">Table 5.5-1. The three efficiencies of a pump.</p>
 
 | Efficiency | Compares | Loss that it describes |
 | --- | --- | --- |
@@ -103,7 +103,7 @@ The power that the pump gives to the oil is the hydraulic power, \( p \times Q_\
 | Mechanical, \( \eta_m \) | Theoretical torque with actual torque | Friction |
 | Overall, \( \eta_o = \eta_v \times \eta_m \) | Hydraulic power out with shaft power in | Both |
 
-Lesson 5.3 used one "pump efficiency" of 85%. That was the overall efficiency.
+Lesson 5.4 used one "pump efficiency" of 85%. That was the overall efficiency.
 
 ## The flow and pressure chart
 

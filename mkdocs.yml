@@ -82,10 +82,11 @@ nav:
       - "4.2 The Reservoir": ch04-shop-press-reservoirs/02-the-reservoir.md
   - "5. The Log Splitter: Pumps":
       - ch05-log-splitter-pumps/index.md
-      - "5.1 How a Pump Makes Flow": ch05-log-splitter-pumps/01-how-a-pump-makes-flow.md
-      - "5.2 Gear, Vane and Piston Pumps": ch05-log-splitter-pumps/02-gear-vane-and-piston-pumps.md
-      - "5.3 Flow, Pressure and Power": ch05-log-splitter-pumps/03-flow-pressure-and-power.md
-      - "5.4 Pump Flow, Power and Efficiency": ch05-log-splitter-pumps/04-pump-flow-power-and-efficiency.md
+      - "5.1 The Log Splitter: What the Pump Must Do": ch05-log-splitter-pumps/01-the-log-splitter.md
+      - "5.2 How a Pump Makes Flow": ch05-log-splitter-pumps/02-how-a-pump-makes-flow.md
+      - "5.3 Gear, Vane and Piston Pumps": ch05-log-splitter-pumps/03-gear-vane-and-piston-pumps.md
+      - "5.4 Flow, Pressure and Power": ch05-log-splitter-pumps/04-flow-pressure-and-power.md
+      - "5.5 Pump Flow, Power and Efficiency": ch05-log-splitter-pumps/05-pump-flow-power-and-efficiency.md
   - "6. The Tractor Hydraulic System: Filters":
       - ch06-tractor-filters/index.md
       - "6.1 Contamination and Filters": ch06-tractor-filters/01-contamination-and-filters.md

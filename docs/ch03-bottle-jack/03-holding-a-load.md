@@ -4,6 +4,8 @@
 
 The operator of the bottle jack in Lesson 3.2 stops pumping and releases the handle. The load of 4,000 lb (20 kN) stays where it is, and no hand force is required. The component that makes this possible is a steel ball smaller than a pea, in the passage between the pump plunger and the ram. This lesson examines that component, the check valve, and it shows what happens to the load when the valve does not seal.
 
+The question for this lesson: what holds 4,000 lb (20 kN) when no hand is on the handle, and why does a jack in poor condition still let the load move down?
+
 After this lesson, you will be able to:
 
 - Describe the construction of a check valve, and draw its ISO symbol in the correct direction.
@@ -223,6 +225,10 @@ A check valve is the simplest valve in hydraulics, and almost every machine has 
 The quick coupler shows a practical consequence of the force balance. The oil in a disconnected implement hose is trapped behind the poppet. If the hose lies in the sun, the oil expands, the pressure in the hose increases, and this pressure holds the poppet on its seat with a large force. The operator then cannot push the coupler into the tractor by hand until the trapped pressure is released in the way that the operator's manual describes.
 
 Later chapters add check valves that do more: a check valve that a pressure signal opens, so that a raised loader can be held and then lowered (Chapter 10), and check valves that are combined with other valves so that oil can bypass them in one direction.
+
+## Back to the load on the jack
+
+The question had two parts. The delivery check valve holds the load: the pressure under the ram presses its ball onto the seat, with a force of more than 100 lb (450 N) in the worked example, and a larger load closes it more tightly. The release valve and the seal of the ram complete the enclosure of the oil. The load moves down when one of these seals lets oil pass, most often because a particle is on a seat. The oil is nearly incompressible, so even a few drops per minute lower the ram by a distance that the operator can measure. For this reason a jack lifts a load, and stands or blocks hold it.
 
 ## What to remember
 

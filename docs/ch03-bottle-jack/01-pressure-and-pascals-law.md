@@ -4,6 +4,8 @@
 
 A mechanic raises the front axle of a tractor with a bottle jack. The force on the handle is a small fraction of the weight that the jack lifts, and the handle is not connected to the ram by any lever that could explain the difference. The explanation is the pressure of the oil inside the jack.
 
+The question for this lesson: how does a small force on the handle become a large force under the axle, when only oil connects the two?
+
 After this lesson, you will be able to:
 
 - Define pressure as the normal force on a unit of area, and calculate a pressure from a force and an area.
@@ -292,6 +294,10 @@ A raised implement keeps its oil under pressure. The weight of the implement act
 
 !!! warning "Safety: pressure does not require a running engine"
     Oil that supports a load is at full pressure with the engine off. Before you loosen any fitting, lower the load, stop the engine and move the control levers to release the pressure. Follow the procedure in the operator's manual.
+
+## Back to the jack
+
+The question was how a small force on the handle becomes a large force under the axle. The force of the hand acts on the small pump plunger and produces a pressure in the oil, \( p = F / A \). By Pascal's law, this pressure is the same at every point of the confined oil, including the space under the ram. The ram has a much larger area than the plunger, so the same pressure produces a much larger force on it. The oil is nearly incompressible, so the ram also holds the axle at an exact height while the mechanic works. Lesson 3.2 calculates the two forces.
 
 ## What to remember
 
