@@ -106,11 +106,11 @@ An indicator or a warning light is a reason for a measurement. It does not repla
 ## Instruments in a circuit diagram
 
 <figure markdown>
-![Four symbols. A pressure gauge: a circle with an oblique arrow, on a short line to the system. A thermometer: a circle with a vertical line that ends in a dot. A flow meter: a circle in the flow line with a curved line inside. A gauge with a snubber: two curved lines that narrow the line to the gauge.](assets/instrument-symbols.svg)
+![Four symbols. A pressure gauge: a circle with an oblique arrow, on a short line to the system. A thermometer: a circle with a vertical line that ends in a dot. A flow meter: a circle in the flow line with two opposed arcs inside. A gauge with a snubber: two curved lines that narrow the line to the gauge.](assets/instrument-symbols.svg)
 <figcaption>Figure 7.2-1. Symbols of measuring instruments. Simplified.</figcaption>
 </figure>
 
-A measuring instrument is drawn as a circle. An oblique arrow in the circle represents a pressure gauge, and a line with a dot represents a thermometer. Both are connected to the line with a short branch, because no flow passes through them. A flow meter is drawn in the line, because the flow passes through it. The symbol states the place of the measurement. This is the most useful information in the diagram for a technician: a gauge indicates the pressure only at the point where it is connected.
+A measuring instrument is drawn as a circle. An oblique arrow in the circle represents a pressure gauge, and a line with a dot represents a thermometer. Both are connected to the line with a short branch, because no flow passes through them. A flow meter is drawn in the line, because the flow passes through it. Its circle contains two opposed arcs, the sign of a restriction, because many flow meters measure the flow rate at a narrow passage. The symbol states the place of the measurement. This is the most useful information in the diagram for a technician: a gauge indicates the pressure only at the point where it is connected.
 
 ## Worked example: a gauge for the test of a relief valve
 

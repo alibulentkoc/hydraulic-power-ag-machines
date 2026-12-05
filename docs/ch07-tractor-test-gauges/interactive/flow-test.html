@@ -151,7 +151,7 @@
     g += coup(800, 130) + coup(800, 395) + T(800, 112, "Coupler", "middle") + T(800, 395 + FS + 12, "Coupler", "middle");
     // tester: outline, flow meter, gauge, load valve
     g += '<rect x="836" y="52" width="216" height="126" fill="none" stroke="#57606a" stroke-dasharray="8 5"/>' + T(844, 70, "Flow tester");
-    g += '<circle cx="880" cy="130" r="17" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M871,134 q9,-16 18,0" stroke="#24292f" stroke-width="2" fill="none"/>' + T(880, 166, "Flow meter", "middle");
+    g += '<circle cx="880" cy="130" r="17" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M870,119 Q880,130 890,119 M870,141 Q880,130 890,141" stroke="#24292f" stroke-width="2" fill="none"/>' + T(880, 166, "Flow meter", "middle");
     g += '<circle cx="940" cy="130" r="4" fill="#24292f"/><line x1="940" y1="130" x2="940" y2="106" stroke="#24292f" stroke-width="2"/><circle cx="940" cy="90" r="16" fill="#ffffff" stroke="#24292f" stroke-width="2"/><line x1="931" y1="99" x2="949" y2="81" stroke="#24292f" stroke-width="2"/><path d="M949,81 l-9,3 l6,6 z" fill="#24292f"/>' + T(962, 86, "Gauge") ;
     g += '<rect x="984" y="114" width="32" height="32" fill="#ffffff"/><path d="M986,116 q14,14 28,0 M986,144 q14,-14 28,0"' + K + '/><line x1="986" y1="150" x2="1016" y2="110" stroke="#24292f" stroke-width="2"/><path d="M1016,110 l-10,4 l7,5 z" fill="#24292f"/>' + T(1000, 166, "Load valve", "middle");
     g += T(666, 244, "Gauge of the tester:", "end") + T(666, 244 + 1.25 * FS, U.fp(c.p), "end", ' font-weight="700"');
