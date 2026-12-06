@@ -2,228 +2,262 @@
 
 <p class="lesson-path">Chapter 11. The Scissor Lift Table: Flow Control Valves | Lesson 11.3 of 3</p>
 
-**A practical question.** A flow control valve in the line to a lift cylinder gives a smooth, slow lift. The owner expects the same valve to give a slow descent. But the heavy load comes down fast and in jerks, as if the valve were not there. Why does the valve control the lift and not the descent?
+The lift table of this chapter has had a flow control valve at two positions. In the lowering line, the valve limits the oil that leaves the cylinder, and the descent is controlled. In the line from the pump, the valve limits the oil that enters the cylinder. The lift is slower, but the pump operates at the relief valve setting, and the oil heats. A mechanic proposes a third position: a branch from the pump line to the reservoir. The lift is then also slower, and the oil stays much cooler. On another machine in the shop, a flow control valve with a check valve is installed in the line to a lift cylinder. It controls the lift, and the load descends fast, as if the valve were not present.
 
-## What you will be able to do
+The question for this lesson: at which positions in a circuit is a flow control valve installed, and which position suits which load?
 
 After this lesson, you will be able to:
 
-- Describe meter-in, meter-out and bleed-off flow control.
-- Explain the difference between a load that pushes back and a load that pulls along.
-- Choose a circuit for each kind of load.
-- Explain why the pressure at the rod end can rise above the relief valve setting in a meter-out circuit, and calculate it.
-- Compare the heat that the three circuits make.
+- Describe meter-in, meter-out and bleed-off flow control, and identify each in a circuit.
+- Distinguish a load that opposes the motion from an overrunning load.
+- Select a circuit for each kind of load.
+- Calculate the pressure at the rod end in a meter-out circuit, and explain why it can exceed the relief valve setting.
+- Compare the heat that the three circuits produce.
+- Explain what the direction of a flow control valve with a check valve determines.
 
-## Before you start
+The lesson builds on earlier lessons: a flow control valve limits a flow rate, and with a fixed-displacement pump the rest passes through the relief valve (Lesson 11.2); the cap-end area and the smaller rod-end area of a cylinder (Lesson 10.2); an overrunning load and the counterbalance valve (Lesson 8.3); and the circuit of the lift table (Lesson 11.1).
 
-This lesson uses these ideas:
+## Operate the three circuits
 
-- A flow control valve limits flow. With a fixed pump, the rest goes through the relief valve (Lesson 11.2).
-- The cap-end area and the smaller rod-end area of a cylinder, and \( F = p \times A \) (Lesson 10.2).
-- A check valve gives free flow in one direction (Lesson 3.3).
+The animation shows a double-acting cylinder that extends. The flow control valve has three possible positions, and the load has two possible directions.
 
-## Two kinds of load
-
-- A load that **pushes back** acts against the motion. The cylinder must push it all the way. Lifting a weight and pressing a bale are examples. Engineers call it a resistive load.
-- A load that **pulls along** acts in the direction of the motion. It tries to move the cylinder faster than the oil does. Lowering a weight and a wing that falls past its balance point are examples. Engineers call it an overrunning load.
-
-Many machines have both in one cycle: the same boom is a load that pushes back on the way up and a load that pulls along on the way down.
-
-## Three places for the valve
-
-<figure markdown>
-![Three small circuits, each with a pump and a relief valve. Meter-in: the flow control valve is in the line from the pump to the cylinder. Meter-out: the valve is in the line from the cylinder to the reservoir. Bleed-off: the valve is in a branch from the pump line to the reservoir.](assets/three-circuits.svg)
-<figcaption>Figure 11.3-1. The three places for a flow control valve. Simplified.</figcaption>
-</figure>
-
-### Meter-in
-
-The valve is in the line **to** the cylinder. It limits the oil that enters.
-
-- It controls a load that pushes back.
-- It does not control a load that pulls along. The load moves the piston faster than the oil arrives, the space behind the piston does not stay full, and nothing holds the piston back.
-- The pump works at the relief valve pressure, so the circuit makes much heat.
-
-### Meter-out
-
-The valve is in the line **from** the cylinder. It limits the oil that leaves.
-
-- The piston is held between two columns of oil, so it controls both kinds of load. This is the usual choice for a cylinder.
-- The pump works at the relief valve pressure, so the circuit makes much heat.
-- The pressure at the rod end can be higher than the pump pressure. This is called **pressure intensification**.
-
-When a cylinder extends against a meter-out valve, the pump pressure acts on the large cap-end area. The oil at the rod end must push back with the same force on a smaller area, so its pressure is higher. A load that pulls along adds to it:
-
-\[
-p_\text{rod} = \frac{p_\text{cap} \times A_\text{cap} - F}{A_\text{ring}}
-\]
-
-Here \( F \) is the load: positive when it pushes back, negative when it pulls along.
-
-!!! warning "The rod end can see more than the relief valve setting"
-    The relief valve at the pump does not protect the rod end of a cylinder with a meter-out valve. With a load that pulls along, the pressure there can be almost twice the relief valve setting. The cylinder, the hose and the fittings at the rod end must be rated for it.
-
-### Bleed-off
-
-The valve is in a branch from the pump line to the reservoir. It lets part of the pump flow escape, and the rest goes to the cylinder.
-
-- The pump works only at the pressure of the load, so the circuit makes little heat.
-- It controls only a load that pushes back.
-- The speed changes when the load changes, because leakage in the pump and the valve changes with the pressure. It is the least exact of the three.
-
-<p class="table-caption">Table 11.3-1. The three circuits compared.</p>
-
-| | Meter-in | Meter-out | Bleed-off |
-| --- | --- | --- | --- |
-| Place of the valve | In the line to the actuator | In the line from the actuator | In a branch from the pump line to the reservoir |
-| Load that pushes back | Controlled | Controlled | Controlled |
-| Load that pulls along | Not controlled | Controlled | Not controlled |
-| Pump pressure | Relief valve setting | Relief valve setting | Load pressure only |
-| Heat | High | High | Low |
-| Watch for | A piston that runs ahead | Pressure intensification at the rod end | Speed that changes with the load |
-
-## One valve for one direction
-
-A flow control valve usually has a check valve beside it (Lesson 11.2). The oil passes the restriction in one direction and goes freely through the check valve in the other. The way the valve is turned in the line decides if it meters in or meters out, and in which direction of travel. Each valve body has an arrow for the controlled direction.
-
-This answers the practical question. In the line to the cap end of a lift cylinder, a valve that meters the oil **in** controls the lift. On the way down, the oil leaves through the check valve, so nothing limits the descent. To control the descent, the valve must meter the oil **out** of the cap end: turn it around, or use a valve that restricts in both directions.
-
-## See it work
-
-A cylinder extends. Choose the place of the flow control valve and the direction of the load. Predict first, then try each step.
-
-<iframe class="interactive" src="interactive/metering-circuits.html" title="Meter-in, meter-out and bleed-off: buttons for the place of the valve and for a load that pushes back or pulls along, a slider for the valve setting, a circuit with a pump, a relief valve, the flow control valve and a cylinder, and tiles that state the speed and the pressures"></iframe>
+<iframe class="interactive" src="interactive/metering-circuits.html" title="Meter-in, meter-out and bleed-off: a selection of the position of the valve, a selection of a load that opposes the motion or an overrunning load, a slider for the setting of the valve, a circuit with a pump, a relief valve, the flow control valve and a cylinder, and a table that states the speed, the pressures and the heat"></iframe>
 
 [Open the animation in a new tab](interactive/metering-circuits.html){target="_blank" rel="noopener"}
 
-**Try this:**
-
 1. Answer the prediction question at the top.
-2. With **Meter-in** and a load that **Pushes back**, change the valve setting. Read the speed and the pump pressure.
-3. Choose **Pulls along**. Read what happens to the cap end.
-4. Choose **Meter-out** with the same load. Read the rod-end pressure and compare it with the relief valve setting.
-5. Choose **Pushes back** with meter-out. Read the rod-end pressure again.
-6. Choose **Bleed-off** with a load that pushes back. Compare the pump pressure and the heat with meter-in.
+2. With **Meter-in** and a load that **Opposes the motion**, change the setting of the valve. Read the speed and the pressure at the pump.
+3. Select **Overrunning**. Read the condition of the cap end.
+4. Select **Meter-out** with the same load. Read the pressure at the rod end, and compare it with the relief valve setting.
+5. Select **Opposes the motion** with meter-out. Read the pressure at the rod end again.
+6. Select **Bleed-off** with a load that opposes the motion. Compare the pressure at the pump and the heat with meter-in.
 
-The table and the tiles state the same results as text.
+## Two kinds of load
 
-## Worked example: pressure at the rod end with meter-out
+- A load that **opposes the motion** acts against the direction in which the actuator moves. The actuator pushes it over the whole distance. A weight that is raised and a bale that is pressed are examples. It is also named a resistive load.
+- An **overrunning load** acts in the direction of the motion. It moves the actuator faster than the oil arrives, if nothing restrains it. A weight that is lowered and a wing that has passed its point of balance are examples (Lesson 8.3).
 
-A cylinder extends with a meter-out valve in its rod-end line.
+Many machines have both in one cycle. The platform of the lift table opposes the motion during the lift, and it is an overrunning load during the descent.
+
+## Three positions for the valve
+
+<figure markdown>
+![Three small circuits, each with a pump and a relief valve. Meter-in: the flow control valve is in the line from the pump to the cylinder. Meter-out: the valve is in the line from the cylinder to the reservoir. Bleed-off: the valve is in a branch from the pump line to the reservoir.](assets/three-circuits.svg)
+<figcaption>Figure 11.3-1. The three positions of a flow control valve. Simplified.</figcaption>
+</figure>
+
+In a **meter-in** circuit, the valve is in the line to the actuator. It limits the oil that enters.
+
+- It controls a load that opposes the motion.
+- It does not control an overrunning load. The load moves the piston faster than the oil arrives, the space behind the piston does not stay full, and nothing restrains the piston.
+- With a fixed-displacement pump, the pump operates at the relief valve setting, so the circuit produces much heat.
+
+In a **meter-out** circuit, the valve is in the line from the actuator. It limits the oil that leaves.
+
+- The piston is held between two columns of oil, so the circuit controls both kinds of load. It is the usual circuit for a cylinder.
+- With a fixed-displacement pump, the pump operates at the relief valve setting, so the circuit produces much heat.
+- The pressure at the outlet side of the cylinder can exceed the pressure of the pump.
+
+In a **bleed-off** circuit, the valve is in a branch from the pump line to the reservoir. It returns a part of the flow of the pump to the reservoir, and the rest enters the actuator.
+
+- The pump operates only at the pressure that the load requires, so the circuit produces little heat.
+- It controls only a load that opposes the motion.
+- The speed changes with the load. The leakage of the pump changes with the pressure, and with a needle valve the flow rate of the branch changes with the pressure as well. It is the least exact of the three.
+
+<p class="table-caption">Table 11.3-1. The three circuits with a fixed-displacement pump.</p>
+
+| | Meter-in | Meter-out | Bleed-off |
+| --- | --- | --- | --- |
+| Position of the valve | In the line to the actuator | In the line from the actuator | In a branch from the pump line to the reservoir |
+| A load that opposes the motion | Controlled | Controlled | Controlled |
+| An overrunning load | Not controlled | Controlled | Not controlled |
+| Pressure at the pump | The relief valve setting | The relief valve setting | The pressure of the load |
+| Heat | Large | Large | Small |
+| Caution | The piston moves ahead of the oil | A high pressure at the outlet side | The speed changes with the load |
+
+## The pressure at the rod end in a meter-out circuit
+
+When a double-acting cylinder extends against a meter-out valve, the pressure of the pump acts on the large cap-end area. The oil of the rod end carries the resulting force on a smaller area, so its pressure is higher. An overrunning load adds to it. For a piston at constant speed, the forces balance.
+
+\[
+p_{rod} = \frac{p_{cap} \times A_{cap} - F}{A_{ring}}
+\]
+
+\( F \) is the load. It is positive when it opposes the motion and negative when it is overrunning. This rise of the pressure is named **pressure intensification**.
+
+!!! warning "Safety: the rod end can be above the relief valve setting"
+    The relief valve at the pump does not protect the rod end of a cylinder with a meter-out valve. With an overrunning load, the pressure there can be almost twice the relief valve setting. The cylinder, the hose and the fittings at the rod end must be rated for this pressure.
+
+## A valve for one direction
+
+A flow control valve usually has a check valve in parallel (Lesson 11.2). The oil passes the restriction in one direction and the check valve in the other. The direction in which the valve is installed determines whether it meters the oil in or out, and for which direction of the motion. An arrow on the body of the valve shows the controlled direction.
+
+This explains the second machine of the opening. In the line to the cap end of its lift cylinder, the valve meters the oil in and controls the lift. During the descent, the oil leaves through the check valve, so nothing limits the speed. For a controlled descent, the valve must meter the oil out of the cap end: it is installed in the other direction, or a valve without a check valve is used.
+
+## The three positions at the lift table
+
+<p class="table-caption">Table 11.3-2. The flow control valve of the lift table at three positions.</p>
+
+| Position | Circuit | Load | Result |
+| --- | --- | --- | --- |
+| In the lowering line | Meter-out | Overrunning | The descent is controlled. The valve converts the energy of the raised load into heat |
+| In the line from the pump | Meter-in | Opposes the motion | The lift is slower. The pump operates at the relief valve setting, and most of its power becomes heat |
+| In a branch from the pump line to the reservoir | Bleed-off | Opposes the motion | The lift is slower. The pump operates at the pressure of the load, and the heat is much smaller |
+
+The heat of the two circuits for the slow lift can be compared with the values of Lesson 11.1. The pump delivers twice the flow rate that the slow lift requires, so one half of its flow does not enter the cylinder.
 
 === "US customary"
 
-    **Given:** the bore is 2.5 in and the rod is 1.25 in. The relief valve is set at 2,500 psi, and the pump works at this pressure. The load is 5,000 lb.
+    Given: the pump delivers 2 gpm, and the cylinder receives 1 gpm, which is 3.85 in³/s. The relief valve setting is 2,500 psi. The pressure of the load is 1,524 psi at the lowest position.
 
-    **Find:** the pressure at the rod end (a) when the load pushes back and (b) when the load pulls along.
-
-    **Step 1. Areas.**
+    Meter-in: the pump delivers 7.7 in³/s at 2,500 psi, and the cylinder uses 3.85 in³/s at 1,524 psi.
 
     \[
-    A_\text{cap} = \frac{\pi \times (2.5\ \text{in})^2}{4} = 4.909\ \text{in}^2 \qquad A_\text{ring} = 4.909 - \frac{\pi \times (1.25\ \text{in})^2}{4} = 3.682\ \text{in}^2
+    P_{heat} = 2{,}500\ \frac{\text{lb}}{\text{in}^2} \times 7.7\ \frac{\text{in}^3}{\text{s}} - 1{,}524\ \frac{\text{lb}}{\text{in}^2} \times 3.85\ \frac{\text{in}^3}{\text{s}} = 13{,}380\ \frac{\text{in} \cdot \text{lb}}{\text{s}} = 2.0\ \text{hp}
     \]
 
-    **Step 2. Force from the pump pressure on the cap end.**
+    Bleed-off: 3.85 in³/s returns to the reservoir at the pressure of the load.
 
     \[
-    p_\text{cap} \times A_\text{cap} = 2{,}500\ \frac{\text{lb}}{\text{in}^2} \times 4.909\ \text{in}^2 = 12{,}270\ \text{lb}
+    P_{heat} = 1{,}524\ \frac{\text{lb}}{\text{in}^2} \times 3.85\ \frac{\text{in}^3}{\text{s}} = 5{,}870\ \frac{\text{in} \cdot \text{lb}}{\text{s}} = 0.9\ \text{hp}
     \]
 
-    **Step 3. The load pushes back.** The rod-end oil carries the difference.
-
-    \[
-    p_\text{rod} = \frac{12{,}270\ \text{lb} - 5{,}000\ \text{lb}}{3.682\ \text{in}^2} = 1{,}975\ \text{psi}
-    \]
-
-    **Step 4. The load pulls along.** The rod-end oil carries the sum.
-
-    \[
-    p_\text{rod} = \frac{12{,}270\ \text{lb} + 5{,}000\ \text{lb}}{3.682\ \text{in}^2} = 4{,}690\ \text{psi}
-    \]
-
-    **What the answer means:** with the load that pulls along, the rod end is at 4,690 psi, almost twice the relief valve setting of 2,500 psi. A hose rated for 3,000 psi at the rod end is not safe in this circuit.
+    At full height, the pressure of the load is 269 psi. The heat of the meter-in circuit increases to 2.8 hp, and the heat of the bleed-off circuit decreases to 0.16 hp.
 
 === "SI (metric)"
 
-    **Given:** the bore is 63 mm and the rod is 32 mm. The relief valve is set at 17.5 MPa (17.5 N/mm²), and the pump works at this pressure. The load is 22 kN.
+    Given: the pump delivers 8 L/min, and the cylinder receives 4 L/min, which is 66,670 mm³/s. The relief valve setting is 16 MPa. The pressure of the load is 9.74 MPa at the lowest position.
 
-    **Find:** the pressure at the rod end (a) when the load pushes back and (b) when the load pulls along.
-
-    **Step 1. Areas.**
+    Meter-in: the pump delivers 133,300 mm³/s at 16 MPa, and the cylinder uses 66,670 mm³/s at 9.74 MPa.
 
     \[
-    A_\text{cap} = \frac{\pi \times (63\ \text{mm})^2}{4} = 3{,}117\ \text{mm}^2 \qquad A_\text{ring} = 3{,}117 - \frac{\pi \times (32\ \text{mm})^2}{4} = 2{,}313\ \text{mm}^2
+    P_{heat} = 16\ \frac{\text{N}}{\text{mm}^2} \times 133{,}300\ \frac{\text{mm}^3}{\text{s}} - 9.74\ \frac{\text{N}}{\text{mm}^2} \times 66{,}670\ \frac{\text{mm}^3}{\text{s}} = 1{,}484{,}000\ \frac{\text{N} \cdot \text{mm}}{\text{s}} = 1.48\ \text{kW}
     \]
 
-    **Step 2. Force from the pump pressure on the cap end.**
+    Bleed-off: 66,670 mm³/s returns to the reservoir at the pressure of the load.
 
     \[
-    p_\text{cap} \times A_\text{cap} = 17.5\ \frac{\text{N}}{\text{mm}^2} \times 3{,}117\ \text{mm}^2 = 54{,}550\ \text{N}
+    P_{heat} = 9.74\ \frac{\text{N}}{\text{mm}^2} \times 66{,}670\ \frac{\text{mm}^3}{\text{s}} = 649{,}000\ \frac{\text{N} \cdot \text{mm}}{\text{s}} = 0.65\ \text{kW}
     \]
 
-    **Step 3. The load pushes back.** The rod-end oil carries the difference.
+    At full height, the pressure of the load is 1.72 MPa. The heat of the meter-in circuit increases to 2.0 kW, and the heat of the bleed-off circuit decreases to 0.11 kW.
+
+The bleed-off circuit suits the lift of the table, because the load always opposes the motion and the speed is not required to be exact. It does not suit the descent, which is an overrunning load.
+
+## Worked example: the pressure at the rod end with meter-out
+
+A double-acting cylinder extends with a meter-out valve in the line from its rod end.
+
+=== "US customary"
+
+    Given: a bore of 2.5 in and a rod diameter of 1.25 in. The relief valve setting is 2,500 psi, and the pump operates at this pressure. The load is 5,000 lb.
+
+    Find: the pressure at the rod end (a) when the load opposes the motion and (b) when the load is overrunning.
+
+    Step 1: Areas.
 
     \[
-    p_\text{rod} = \frac{54{,}550\ \text{N} - 22{,}000\ \text{N}}{2{,}313\ \text{mm}^2} = 14.1\ \text{MPa}
+    A_{cap} = \frac{\pi \times (2.5\ \text{in})^2}{4} = 4.91\ \text{in}^2 \qquad A_{ring} = 4.91\ \text{in}^2 - \frac{\pi \times (1.25\ \text{in})^2}{4} = 3.68\ \text{in}^2
     \]
 
-    **Step 4. The load pulls along.** The rod-end oil carries the sum.
+    Step 2: Force of the pump pressure on the cap-end area.
 
     \[
-    p_\text{rod} = \frac{54{,}550\ \text{N} + 22{,}000\ \text{N}}{2{,}313\ \text{mm}^2} = 33.1\ \text{MPa}
+    p_{cap} \times A_{cap} = 2{,}500\ \frac{\text{lb}}{\text{in}^2} \times 4.91\ \text{in}^2 = 12{,}270\ \text{lb}
     \]
 
-    **What the answer means:** with the load that pulls along, the rod end is at 33.1 MPa, almost twice the relief valve setting of 17.5 MPa. A hose rated for 21 MPa at the rod end is not safe in this circuit.
+    Step 3: The load opposes the motion. The oil of the rod end carries the difference.
 
-**Assumptions:** the piston moves at a steady speed, the pump works at the relief valve pressure, and friction is ignored.
+    \[
+    p_{rod} = \frac{12{,}270\ \text{lb} - 5{,}000\ \text{lb}}{3.68\ \text{in}^2} = 1{,}975\ \text{psi}
+    \]
+
+    Step 4: The load is overrunning. The oil of the rod end carries the sum.
+
+    \[
+    p_{rod} = \frac{12{,}270\ \text{lb} + 5{,}000\ \text{lb}}{3.68\ \text{in}^2} = 4{,}690\ \text{psi}
+    \]
+
+    With the overrunning load, the pressure at the rod end is 4,690 psi, which is almost twice the relief valve setting of 2,500 psi. A hose with a rating of 3,000 psi at the rod end is not safe in this circuit.
+
+=== "SI (metric)"
+
+    Given: a bore of 63 mm and a rod diameter of 32 mm. The relief valve setting is 17.5 MPa, and the pump operates at this pressure. The load is 22 kN.
+
+    Find: the pressure at the rod end (a) when the load opposes the motion and (b) when the load is overrunning.
+
+    Step 1: Areas.
+
+    \[
+    A_{cap} = \frac{\pi \times (63\ \text{mm})^2}{4} = 3{,}117\ \text{mm}^2 \qquad A_{ring} = 3{,}117\ \text{mm}^2 - \frac{\pi \times (32\ \text{mm})^2}{4} = 2{,}313\ \text{mm}^2
+    \]
+
+    Step 2: Force of the pump pressure on the cap-end area.
+
+    \[
+    p_{cap} \times A_{cap} = 17.5\ \frac{\text{N}}{\text{mm}^2} \times 3{,}117\ \text{mm}^2 = 54{,}550\ \text{N}
+    \]
+
+    Step 3: The load opposes the motion. The oil of the rod end carries the difference.
+
+    \[
+    p_{rod} = \frac{54{,}550\ \text{N} - 22{,}000\ \text{N}}{2{,}313\ \text{mm}^2} = 14.1\ \text{MPa}
+    \]
+
+    Step 4: The load is overrunning. The oil of the rod end carries the sum.
+
+    \[
+    p_{rod} = \frac{54{,}550\ \text{N} + 22{,}000\ \text{N}}{2{,}313\ \text{mm}^2} = 33.1\ \text{MPa}
+    \]
+
+    With the overrunning load, the pressure at the rod end is 33.1 MPa, which is almost twice the relief valve setting of 17.5 MPa. A hose with a rating of 21 MPa at the rod end is not safe in this circuit.
+
+These are ideal values. The piston moves at a constant speed, the pump operates at the relief valve setting, and friction is ignored.
+
+## The three circuits on agricultural machines
+
+- **Folding wings.** A wing that folds over its point of balance opposes the motion in the first half of its travel and is an overrunning load in the second half. The cylinders of folding wings therefore have orifices that meter the oil out.
+- **The three-point hitch and the header.** The control for the rate of the descent restricts the oil that leaves the lift cylinders. It is a meter-out control of an overrunning load.
+- **Hydraulic motors.** For a motor that always works against its load, for example a fan or a conveyor, meter-in or bleed-off is common. A motor that its load can drive, for example a winch that lowers a load, requires a meter-out control or a counterbalance valve (Lesson 8.3).
+
+## Back to the lift table
+
+The question was at which positions in a circuit a flow control valve is installed, and which position suits which load.
+
+A flow control valve is installed in the line to the actuator (meter-in), in the line from the actuator (meter-out), or in a branch from the pump line to the reservoir (bleed-off). Meter-in and bleed-off control only a load that opposes the motion. Meter-out controls both kinds of load, and it is required for an overrunning load.
+
+The descent of the table is an overrunning load, so its valve is in the lowering line and meters the oil out. For the slow lift, the load opposes the motion. The meter-in valve gives the slow lift with much heat, and the bleed-off valve gives it with little heat and a speed that is less exact. The valve of the second machine metered the oil in during the lift, and its check valve passed the oil freely during the descent.
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Lowering a boom"
-    A boom is lowered by its own weight. Which circuit controls its speed: meter-in or meter-out?
+??? question "Check your understanding 1: A boom that is lowered"
+    The weight of a boom lowers it. Which circuit controls the speed: meter-in or meter-out?
 
-    **Answer:** meter-out.
+    Meter-out. The weight is an overrunning load. Only a valve that limits the oil that leaves the cylinder restrains the piston.
 
-    **Why:** the weight pulls along. Only a valve that limits the oil that leaves the cylinder can hold the piston back.
+??? question "Check your understanding 2: The least heat"
+    A fixed-displacement pump drives the motor of a conveyor, and the load always opposes the motion. The speed is not required to be exact. Which circuit produces the least heat?
 
-??? question "Check your understanding 2: The coolest circuit"
-    A fixed pump drives a conveyor motor, and the load always pushes back. The speed need not be exact. Which circuit makes the least heat?
+    Bleed-off. The pump operates only at the pressure of the load. With meter-in and meter-out, it operates at the relief valve setting.
 
-    **Answer:** bleed-off.
+??? question "Check your understanding 3: A pressure above the relief valve setting"
+    A gauge at the rod end of a cylinder with a meter-out valve reads more than the relief valve setting. A student concludes that the relief valve is defective. Is this correct?
 
-    **Why:** the pump works only at the pressure of the load. In meter-in and meter-out it works at the relief valve pressure.
+    No. The pressure of the pump acts on the large cap-end area, and the oil of the rod end carries this force on a smaller area. Its pressure is higher than the pressure of the pump. This is pressure intensification, and it is not a fault.
 
-??? question "Check your understanding 3: Pressure above the relief valve setting"
-    A gauge at the rod end of a cylinder with a meter-out valve reads more than the relief valve setting. A student says the relief valve must be faulty. Is that correct?
+??? question "Check your understanding 4: The lift table"
+    The flow control valve of the lift table is in the lowering line. Name the circuit, and state why a valve in the pump line cannot control the descent.
 
-    **Answer:** no.
+    Meter-out. During the descent, the pump is stopped, and no oil passes the pump line. The load is overrunning, so only a valve that limits the oil that leaves the cylinder controls it.
 
-    **Why:** the pump pressure acts on the large cap-end area, and the rod-end oil carries that force on a smaller area. Its pressure is higher than the pump pressure. This is pressure intensification, not a fault.
+## What to remember
 
-## On the farm
-
-**Folding wings.** A wing that folds over its balance point is a load that pushes back in the first half of its travel and a load that pulls along in the second half. Wing-fold cylinders therefore have orifices that meter the oil out.
-
-**Lowering a three-point hitch or a header.** The "rate of drop" control restricts the oil that leaves the lift cylinders. It is meter-out control of a load that pulls along.
-
-**Motors.** For a motor that always works against its load, such as a fan or a conveyor, meter-in or bleed-off is common. A motor that a load can drive, such as a winch that lowers, needs meter-out control or a counterbalance valve (Chapter 8).
-
-## Common mistakes
-
-- **Using meter-in for a load that pulls along.** The piston runs ahead of the oil. Use meter-out.
-- **Fitting a flow control valve the wrong way around.** The check valve then passes the oil that you wanted to restrict.
-- **Trusting the pump relief valve to protect the rod end in a meter-out circuit.** The rod-end pressure can be far above the relief valve setting.
-- **Expecting an exact speed from bleed-off.** Its speed changes with the load.
-- **Forgetting that a load can change direction in one stroke.** A wing that passes its balance point changes from pushing back to pulling along.
-
-## Key points
-
-- A load pushes back or pulls along. Many machines have both in one cycle.
-- Meter-in limits the oil that enters. It controls only a load that pushes back.
-- Meter-out limits the oil that leaves. It controls both kinds of load.
-- Bleed-off sends part of the pump flow to the reservoir. It makes the least heat, and it controls only a load that pushes back.
-- In a meter-out circuit, the rod-end pressure can be higher than the relief valve setting: \( p_\text{rod} = (p_\text{cap} \times A_\text{cap} - F) / A_\text{ring} \).
-- A flow control valve with a check valve controls one direction only. Its place and its direction in the line decide what it does.
+- A load opposes the motion, or it is overrunning. Many machines have both in one cycle.
+- Meter-in limits the oil that enters the actuator. It controls only a load that opposes the motion.
+- Meter-out limits the oil that leaves the actuator. It controls both kinds of load.
+- Bleed-off returns a part of the flow of the pump to the reservoir. It produces the least heat, and it controls only a load that opposes the motion.
+- In a meter-out circuit, the pressure at the rod end can exceed the relief valve setting: \( p_{rod} = (p_{cap} \times A_{cap} - F) / A_{ring} \).
+- A flow control valve with a check valve controls one direction only. Its position and its direction determine its function.
 
 ## Quick quiz
 
@@ -241,7 +275,7 @@ Meter-out limits the oil that leaves the actuator.
 </div>
 
 <div class="kq" data-ok="2" markdown>
-**2. Which circuit controls a load that pulls along?**
+**2. Which circuit controls an overrunning load?**
 
 - Meter-in
 - Meter-out
@@ -252,29 +286,29 @@ Only meter-out holds the piston between two columns of oil.
 </div>
 
 <div class="kq" data-ok="3" markdown>
-**3. Which circuit makes the least heat with a fixed pump?**
+**3. Which circuit produces the least heat with a fixed-displacement pump?**
 
 - Meter-in
 - Meter-out
 - Bleed-off
 
-In bleed-off the pump works only at the pressure of the load.
+With bleed-off, the pump operates only at the pressure of the load.
 {: .why }
 </div>
 
 <div class="kq" data-ok="2" markdown>
-**4. In a meter-out circuit, the rod-end pressure is higher than the pump pressure. Why?**
+**4. In a meter-out circuit, the pressure at the rod end is higher than the pressure of the pump. Why?**
 
-- The relief valve is faulty
-- The pump pressure acts on a larger area than the rod-end oil
+- The relief valve is defective
+- The pressure of the pump acts on a larger area than the oil of the rod end
 - The oil is too hot
 
-The same force on the smaller rod-end area needs a higher pressure. A load that pulls along adds to it.
+The same force on the smaller rod-end area requires a higher pressure. An overrunning load adds to it.
 {: .why }
 </div>
 
 <div class="kq" data-ok="2" markdown>
-**5. A lift cylinder has a meter-in valve with a check valve. What limits the speed when the load comes down?**
+**5. A lift cylinder has a meter-in valve with a check valve. What limits the speed of the descent?**
 
 - The same valve
 - Nothing in this valve: the oil leaves through its check valve
@@ -289,61 +323,71 @@ The check valve gives free flow in the other direction.
 ??? question "Practice 1: Name the circuit"
     Name the circuit for each description: (a) the valve is in the line from the cylinder to the reservoir, (b) the valve is in a branch from the pump line to the reservoir, (c) the valve is in the line from the pump to the cylinder.
 
-    **Answer:** (a) meter-out, (b) bleed-off, (c) meter-in.
+    (a) Meter-out. (b) Bleed-off. (c) Meter-in.
 
-??? question "Practice 2: Kind of load"
-    State if each load pushes back or pulls along: (a) a loader lifts a bale, (b) a loader lowers a bale, (c) a press compresses a bale, (d) a header is lowered to the ground.
+??? question "Practice 2: The kind of load"
+    State the kind of load in each case: (a) a loader raises a bale, (b) a loader lowers a bale, (c) a press compresses a bale, (d) a header is lowered to the ground.
 
-    **Answer:** (a) pushes back, (b) pulls along, (c) pushes back, (d) pulls along.
+    (a) It opposes the motion. (b) Overrunning. (c) It opposes the motion. (d) Overrunning.
 
-??? question "Practice 3: Choose a circuit"
-    Choose a circuit for each case: (a) a heavy gate that is lowered by a cylinder, (b) a fan motor on a fixed pump, where low heat matters most, (c) a cylinder that feeds a saw against a steady resistance, with an exact speed.
+??? question "Practice 3: Select a circuit"
+    Select a circuit for each case: (a) a heavy gate that a cylinder lowers, (b) the motor of a fan with a fixed-displacement pump, where the heat must be small, (c) a cylinder that feeds a saw against a constant resistance at an exact speed.
 
-    **Answer:** (a) meter-out, (b) bleed-off, (c) meter-in, or meter-out, with a pressure-compensated valve.
+    (a) Meter-out. (b) Bleed-off. (c) Meter-in or meter-out, with a pressure-compensated flow control valve.
 
-??? question "Practice 4: Rod-end pressure"
+??? question "Practice 4: The pressure at the rod end"
     === "US customary"
 
-        A cylinder with a bore of 3 in and a rod of 1.5 in extends with a meter-out valve. The pump works at 2,000 psi. A load of 4,000 lb pulls along. What is the pressure at the rod end?
+        A cylinder with a bore of 3 in and a rod diameter of 1.5 in extends with a meter-out valve. The pump operates at 2,000 psi. An overrunning load of 4,000 lb acts on the rod. Calculate the pressure at the rod end.
 
-        **Answer:** \( A_\text{cap} = 7.069 \) in². \( A_\text{ring} = 7.069 - 1.767 = 5.301 \) in². \( p_\text{rod} = (2{,}000 \times 7.069 + 4{,}000) / 5.301 = 3{,}420 \) psi.
+        \( A_{cap} = 7.07 \) in², and \( A_{ring} = 7.07 - 1.77 = 5.30 \) in². \( p_{rod} = (2{,}000 \times 7.07 + 4{,}000) / 5.30 = 3{,}420 \) psi.
 
     === "SI (metric)"
 
-        A cylinder with a bore of 80 mm and a rod of 40 mm extends with a meter-out valve. The pump works at 14 MPa. A load of 18 kN pulls along. What is the pressure at the rod end?
+        A cylinder with a bore of 80 mm and a rod diameter of 40 mm extends with a meter-out valve. The pump operates at 14 MPa. An overrunning load of 18 kN acts on the rod. Calculate the pressure at the rod end.
 
-        **Answer:** \( A_\text{cap} = 5{,}027 \) mm². \( A_\text{ring} = 5{,}027 - 1{,}257 = 3{,}770 \) mm². \( p_\text{rod} = (14 \times 5{,}027 + 18{,}000) / 3{,}770 = 23.4 \) MPa.
+        \( A_{cap} = 5{,}027 \) mm², and \( A_{ring} = 5{,}027 - 1{,}257 = 3{,}770 \) mm². \( p_{rod} = (14 \times 5{,}027 + 18{,}000) / 3{,}770 = 23.4 \) MPa.
 
 ??? question "Practice 5: No load"
     === "US customary"
 
-        The cylinder of Practice 4 extends with no load at all. What is the pressure at the rod end?
+        The cylinder of Practice 4 extends without a load. Calculate the pressure at the rod end.
 
-        **Answer:** \( p_\text{rod} = 2{,}000 \times 7.069 / 5.301 = 2{,}670 \) psi. It is above the pump pressure even with no load.
+        \( p_{rod} = 2{,}000 \times 7.07 / 5.30 = 2{,}670 \) psi. It is above the pressure of the pump without any load.
 
     === "SI (metric)"
 
-        The cylinder of Practice 4 extends with no load at all. What is the pressure at the rod end?
+        The cylinder of Practice 4 extends without a load. Calculate the pressure at the rod end.
 
-        **Answer:** \( p_\text{rod} = 14 \times 5{,}027 / 3{,}770 = 18.7 \) MPa. It is above the pump pressure even with no load.
+        \( p_{rod} = 14 \times 5{,}027 / 3{,}770 = 18.7 \) MPa. It is above the pressure of the pump without any load.
 
-??? question "Practice 6: Explain"
-    Explain the answer to the practical question at the start of this lesson in two or three sentences.
+??? question "Practice 6: The heat of two circuits"
+    === "US customary"
 
-    **Answer:** on the way up, the valve meters the oil into the cylinder, and the load pushes back, so the lift is controlled. On the way down, the oil leaves through the check valve of the flow control valve, and the load pulls along, so nothing limits the speed. The descent needs a valve that meters the oil out of the cylinder.
+        A fixed-displacement pump delivers 8 gpm, and the relief valve setting is 2,000 psi. A cylinder requires 3 gpm at 600 psi, and its load opposes the motion. Calculate the heat (a) with a meter-in valve and (b) with a bleed-off valve.
+
+        8 gpm is 30.8 in³/s, 3 gpm is 11.55 in³/s, and 5 gpm is 19.25 in³/s. (a) \( 2{,}000 \times 30.8 - 600 \times 11.55 = 54{,}670 \) in lb/s, which is 8.3 hp. (b) \( 600 \times 19.25 = 11{,}550 \) in lb/s, which is 1.75 hp.
+
+    === "SI (metric)"
+
+        A fixed-displacement pump delivers 30 L/min, and the relief valve setting is 14 MPa. A cylinder requires 12 L/min at 4 MPa, and its load opposes the motion. Calculate the heat (a) with a meter-in valve and (b) with a bleed-off valve.
+
+        30 L/min is 500,000 mm³/s, 12 L/min is 200,000 mm³/s, and 18 L/min is 300,000 mm³/s. (a) \( 14 \times 500{,}000 - 4 \times 200{,}000 = 6{,}200{,}000 \) N mm/s, which is 6.2 kW. (b) \( 4 \times 300{,}000 = 1{,}200{,}000 \) N mm/s, which is 1.2 kW.
 
 ## Challenge problem
 
-A cylinder with a bore of 4 in and a rod of 2 in (100 mm and 50 mm) folds a wing. Past the balance point, the wing pulls on the rod with 6,000 lb (27 kN) while the cylinder extends. The pump works at its relief valve setting of 2,250 psi (15.5 MPa), and a meter-out orifice controls the speed. Find the pressure at the rod end. The rod-end hose is rated for 3,000 psi (21 MPa). State if it is safe, and suggest one change.
+A cylinder with a bore of 4 in and a rod diameter of 2 in (100 mm and 50 mm) folds a wing. Beyond the point of balance, the wing pulls the rod with 6,000 lb (27 kN) while the cylinder extends. The pump operates at its relief valve setting of 2,250 psi (15.5 MPa), and a meter-out orifice controls the speed. (a) Calculate the pressure at the rod end. (b) The hose at the rod end has a rating of 3,000 psi (21 MPa). State whether it is safe. (c) Propose two changes, and state what each one changes. (d) State why a meter-in orifice is not a solution.
 
 ??? question "What a good answer includes"
-    - US customary: the cap-end area is 12.57 in² and the rod-end area is 9.42 in². The rod-end pressure is (2,250 x 12.57 + 6,000) / 9.42 = 3,640 psi.
-    - SI: the cap-end area is 7,854 mm² and the rod-end area is 5,890 mm². The rod-end pressure is (15.5 x 7,854 + 27,000) / 5,890 = 25.3 MPa.
-    - The pressure is above the rating of the hose, so the hose is not safe.
-    - A change: a hose and fittings with a higher rating, a lower pressure in this circuit (for example a pressure-reducing valve, Lesson 8.3), or a counterbalance valve in place of the orifice.
+    - (a) US customary: the cap-end area is 12.57 in², and the rod-end area is 9.42 in². The pressure at the rod end is \( (2{,}250 \times 12.57 + 6{,}000) / 9.42 = 3{,}640 \) psi. SI: the areas are 7,854 mm² and 5,890 mm², and the pressure is \( (15.5 \times 7{,}854 + 27{,}000) / 5{,}890 = 25.3 \) MPa.
+    - (b) The pressure is above the rating of the hose, so the hose is not safe.
+    - (c) A hose and fittings with a higher rating, which accept the pressure. A lower pressure in this circuit, for example with a pressure reducing valve (Lesson 8.3), which reduces the first term. A counterbalance valve in place of the orifice, which controls the overrunning load and limits the pressure.
+    - (d) Beyond the point of balance, the wing is an overrunning load. A meter-in orifice limits only the oil that enters, so the wing falls faster than the oil arrives.
 
 
 *[psi]: pounds per square inch
 *[MPa]: megapascals
 *[gpm]: gallons per minute
 *[kN]: kilonewtons
+*[hp]: horsepower
+*[kW]: kilowatts

@@ -11,17 +11,17 @@
 <div class="top">
   <div>
     <h1>Meter-in, meter-out and bleed-off</h1>
-    <p class="muted">A flow control valve can be in three places. Choose the place, the direction of the load and the setting of the valve.</p>
+    <p class="muted">A flow control valve has three possible positions in a circuit. Select the position, the direction of the load and the setting of the valve.</p>
   </div>
   <fieldset class="units"><legend>Units</legend>
     <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
   </fieldset>
 </div>
 <details class="predict" id="predBox" open>
-  <summary><strong>Predict first.</strong> A load pulls on the rod in the direction of motion. The flow control valve is in the line to the cap end (meter-in). Does the valve control the speed?</summary>
+  <summary><strong>Predict first.</strong> An overrunning load pulls the rod in the direction of the motion. The flow control valve is in the line to the cap end (meter-in). Does the valve control the speed?</summary>
   <div class="radios" role="group" aria-label="Prediction">
     <label><input type="radio" name="pred" value="yes"> Yes, as with any load</label>
-    <label><input type="radio" name="pred" value="no"> No. The load pulls the piston ahead of the oil</label>
+    <label><input type="radio" name="pred" value="no"> No. The load moves the piston faster than the oil arrives</label>
     <label><input type="radio" name="pred" value="stop"> The cylinder does not move</label>
     <button type="button" id="checkPred">Check my prediction</button>
   </div>
@@ -29,7 +29,7 @@
 </details>
 <form class="bar" onsubmit="return false">
   <fieldset>
-    <legend>Place of the valve</legend>
+    <legend>Position of the valve</legend>
     <div class="lever">
       <button type="button" data-mode="in" aria-pressed="true">Meter-in</button>
       <button type="button" data-mode="out" aria-pressed="false">Meter-out</button>
@@ -39,12 +39,12 @@
   <fieldset>
     <legend>Load</legend>
     <div class="lever">
-      <button type="button" data-load="res" aria-pressed="true">Pushes back</button>
-      <button type="button" data-load="over" aria-pressed="false">Pulls along</button>
+      <button type="button" data-load="res" aria-pressed="true">Opposes the motion</button>
+      <button type="button" data-load="over" aria-pressed="false">Overrunning</button>
     </div>
   </fieldset>
   <fieldset class="grow">
-    <legend>Valve setting</legend>
+    <legend>Setting of the valve</legend>
     <div class="row"><input type="range" id="sr" aria-label="Valve setting slider"><input type="number" id="sn" aria-label="Valve setting"><span class="unit" id="su">gpm</span></div>
   </fieldset>
   <button type="button" id="reset">Reset</button>
@@ -53,11 +53,11 @@
   <section>
     <h2 class="vh">The circuit while the cylinder extends (simplified)</h2>
     <div class="drawing">
-    <svg id="pic" viewBox="0 0 840 400" role="img" aria-label="A pump supplies the cap end of a cylinder, and the rod end returns to the reservoir. A relief valve is connected at the pump. A flow control valve is drawn in the line to the cap end, in the line from the rod end, or in a branch from the pump line to the reservoir. An arrow shows the direction of the load. The results table gives the speed and the pressures as text.">
+    <svg id="pic" viewBox="0 0 840 400" role="img" aria-label="A pump supplies the cap end of a cylinder, and the rod end returns to the reservoir. A relief valve is connected at the pump. A flow control valve is drawn in the line to the cap end, in the line from the rod end, or in a branch from the pump line to the reservoir. An arrow shows the direction of the load. The results table states the speed and the pressures.">
       <g id="sys"></g>
     </svg>
     </div>
-    <p class="cap">Red = high pressure. Orange = medium pressure. Blue = low pressure. The directional control valve is not drawn. The cylinder starts again when it reaches the end. Not to scale.</p>
+    <p class="cap">Red = high pressure. Orange = medium pressure. Blue = low pressure. The directional control valve is not drawn. The cylinder starts again at the end of its stroke. Not to scale.</p>
   </section>
   <section class="panel">
     <table>
@@ -66,7 +66,7 @@
     </table>
     <div class="status" id="status" aria-live="polite"></div>
     <details class="note"><summary><strong>Assumptions</strong></summary>
-    <p><span id="sysTxt"></span> The flow control valve is pressure-compensated, so it passes the flow of its setting. Friction and line losses are ignored. These are example values.</p>
+    <p><span id="sysTxt"></span> The flow control valve is pressure-compensated, so it passes the flow rate of its setting. Friction and the losses in the lines are ignored. These are example values.</p>
     </details>
   </section>
 </div>
@@ -79,9 +79,9 @@
   var S = ' stroke="#24292f" stroke-width="1.5"';
   // US: gpm, psi, lb, in^2, in/s. SI: L/min, MPa, N, mm^2, mm/s.
   var SYS = {
-    us: { Q: 10, relief: 2500, F: 5000, Ac: Math.PI * 6.25 / 4, Ar: Math.PI * (6.25 - 1.5625) / 4, s: [1, 9, 0.5, 4, "gpm"], txt: "Pump 10 gpm, relief valve 2,500 psi, bore 2.5 in, rod 1.25 in, load 5,000 lb.",
+    us: { Q: 10, relief: 2500, F: 5000, Ac: Math.PI * 6.25 / 4, Ar: Math.PI * (6.25 - 1.5625) / 4, s: [1, 9, 0.5, 4, "gpm"], txt: "Pump: 10 gpm. Relief valve setting: 2,500 psi. Bore: 2.5 in. Rod diameter: 1.25 in. Load: 5,000 lb.",
           vol: function (q) { return q * 231 / 60; }, toQ: function (x) { return x * 60 / 231; }, fq: function (q) { return q.toFixed(1) + " gpm"; }, fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; }, fv: function (v) { return v.toFixed(1) + " in/s"; }, power: function (p, q) { return p * (q * 231 / 60) / 6600; }, fw: function (w) { return w.toFixed(1) + " hp"; } },
-    si: { Q: 40, relief: 17.5, F: 22000, Ac: Math.PI * 63 * 63 / 4, Ar: Math.PI * (63 * 63 - 32 * 32) / 4, s: [5, 35, 2.5, 15, "L/min"], txt: "Pump 40 L/min, relief valve 17.5 MPa, bore 63 mm, rod 32 mm, load 22 kN.",
+    si: { Q: 40, relief: 17.5, F: 22000, Ac: Math.PI * 63 * 63 / 4, Ar: Math.PI * (63 * 63 - 32 * 32) / 4, s: [5, 35, 2.5, 15, "L/min"], txt: "Pump: 40 L/min. Relief valve setting: 17.5 MPa. Bore: 63 mm. Rod diameter: 32 mm. Load: 22 kN.",
           vol: function (q) { return q * 1e6 / 60; }, toQ: function (x) { return x * 60 / 1e6; }, fq: function (q) { return q.toFixed(1) + " L/min"; }, fp: function (p) { return p.toFixed(1) + " MPa"; }, fv: function (v) { return fmt(v) + " mm/s"; }, power: function (p, q) { return p * 1e6 * (q / 60000) / 1000; }, fw: function (w) { return w.toFixed(1) + " kW"; } }
   };
   var NAME = { in: "Meter-in", out: "Meter-out", bleed: "Bleed-off" };
@@ -131,7 +131,7 @@
     var ax = 770;
     g += st.load === "res" ? '<line x1="' + (ax + 50) + '" y1="34" x2="' + (ax - 2) + '" y2="34" stroke="#24292f" stroke-width="4"/><path d="M' + (ax - 16) + ',34 l16,-9 v18 z" fill="#24292f"/>'
                            : '<line x1="' + (ax - 16) + '" y1="34" x2="' + (ax + 36) + '" y2="34" stroke="#b42318" stroke-width="4"/><path d="M' + (ax + 50) + ',34 l-16,-9 v18 z" fill="#b42318"/>';
-    g += T(ax - 26, 39, st.load === "res" ? "Load pushes back" : "Load pulls along", "end", ' font-weight="700"' + (st.load === "over" ? ' fill="#b42318"' : ""));
+    g += T(ax - 26, 39, st.load === "res" ? "The load opposes the motion" : "Overrunning load", "end", ' font-weight="700"' + (st.load === "over" ? ' fill="#b42318"' : ""));
     // labels
     g += T(300, 39, "Cap end " + (c.run ? "empty" : U.fp(c.pCap))) + T(600, 124, "Rod end " + U.fp(c.pRod), "start", c.pRod > U.relief ? ' font-weight="700" fill="#b42318"' : "");
     var vx = m === "in" ? 345 : m === "out" ? 575 : 450, vy = m === "bleed" ? 266 : 148, an = "start";
@@ -139,17 +139,17 @@
     g += T(vx, vy, NAME[m] + " valve", an, ' font-weight="700"') + T(vx, vy + 1.2 * FS, "set at " + U.fq(st.s), an);
     g += T(230, 316, "Pump " + U.fq(U.Q)) + T(230, 316 + 1.2 * FS, U.fp(c.pPump), "start", ' font-weight="700"');
     g += T(100, 196, "Relief valve", "middle") + T(100, 196 + 1.2 * FS, rf ? "OPEN" : "closed", "middle", rf ? ' font-weight="700" fill="#b42318"' : "");
-    if (c.run) g += T(540, 318, "NOT CONTROLLED", "middle", ' font-weight="700" fill="#b42318"') + T(540, 318 + 1.2 * FS, "the load runs ahead of the oil", "middle", ' fill="#b42318"');
+    if (c.run) g += T(540, 318, "NOT CONTROLLED", "middle", ' font-weight="700" fill="#b42318"') + T(540, 318 + 1.2 * FS, "the load moves the piston faster than the oil arrives", "middle", ' fill="#b42318"');
     $("sys").innerHTML = g;
   }
   function describe(c) {
-    var rows = [["Circuit", NAME[st.mode]], ["Speed", c.run ? "Not controlled" : U.fv(c.v)], ["Pump pressure", U.fp(c.pPump)], ["Cap-end pressure", c.run ? "None: the cap end is not full" : U.fp(c.pCap)], ["Rod-end pressure", U.fp(c.pRod)], ["Heat", c.run ? "Not calculated" : U.fw(Math.max(0, c.heat))]];
+    var rows = [["Circuit", NAME[st.mode]], ["Speed", c.run ? "Not controlled" : U.fv(c.v)], ["Pressure at the pump", U.fp(c.pPump)], ["Pressure at the cap end", c.run ? "None: the cap end is not full" : U.fp(c.pCap)], ["Pressure at the rod end", U.fp(c.pRod)], ["Heat", c.run ? "Not calculated" : U.fw(Math.max(0, c.heat))]];
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
     var msg, bad = c.run || c.pRod > U.relief;
-    if (c.run) msg = "The load pulls the piston faster than the oil arrives. The cap end does not stay full, and nothing holds the piston back. This circuit cannot control a load that pulls along. Use meter-out.";
-    else if (st.mode === "in") msg = "The valve limits the flow into the cap end, so it sets the speed. The pump works at the relief valve pressure, and the rest of its flow goes through the relief valve as heat.";
-    else if (st.mode === "out") msg = "The valve limits the flow out of the rod end, so the piston is held between two columns of oil. The speed is controlled with either load." + (c.pRod > U.relief ? " The rod-end pressure is ABOVE the relief valve setting: the pump pressure and the pulling load both push on the oil in the smaller rod-end area. The cylinder and the hoses must be rated for it." : " The rod-end pressure is high, because the pump pressure acts on the larger cap-end area.");
-    else msg = "The valve sends part of the pump flow to the reservoir, and the rest goes to the cylinder. The pump works only at the pressure of the load, so little heat is made. The speed changes if the load changes.";
+    if (c.run) msg = "The load moves the piston faster than the oil arrives. The cap end does not stay full, and nothing restrains the piston. This circuit does not control an overrunning load. A meter-out circuit is required.";
+    else if (st.mode === "in") msg = "The valve limits the flow rate into the cap end, so it determines the speed. The pump operates at the relief valve setting, and the rest of its flow passes through the relief valve and becomes heat.";
+    else if (st.mode === "out") msg = "The valve limits the flow rate out of the rod end, so the piston is held between two columns of oil. The speed is controlled with either load." + (c.pRod > U.relief ? " The pressure at the rod end is ABOVE the relief valve setting: the pressure of the pump and the overrunning load both act on the oil of the smaller rod-end area. The cylinder and the hoses must be rated for this pressure." : " The pressure at the rod end is high, because the pressure of the pump acts on the larger cap-end area.");
+    else msg = "The valve returns a part of the flow of the pump to the reservoir, and the rest enters the cylinder. The pump operates only at the pressure of the load, so little heat is produced. In a real circuit, the speed changes with the load.";
     var el = $("status"); el.className = "status" + (bad ? " stall" : ""); el.textContent = msg;
   }
   function tick(ts) {
@@ -173,7 +173,7 @@
   $("reset").addEventListener("click", reset);
   H.onResize = function () { lastKey = ""; };
   H.predict("no", "Correct.", "Not quite. The valve does not control this load.",
-    "A meter-in valve limits only the oil that enters. A load that pulls along moves the piston faster than the oil arrives, and nothing on the other side holds it back. Try it: choose Pulls along with Meter-in, then choose Meter-out.");
+    "A meter-in valve limits only the oil that enters. An overrunning load moves the piston faster than the oil arrives, and nothing at the other side restrains it. Test it: select Overrunning with Meter-in, and then select Meter-out.");
   window.__meter = { get: calc, set: function (v) { if (v.mode !== undefined) setMode(v.mode); if (v.load !== undefined) setLoad(v.load); if (v.s !== undefined) sets(v.s); if (v.e !== undefined) e = v.e; } };
   requestAnimationFrame(tick);
 })();
