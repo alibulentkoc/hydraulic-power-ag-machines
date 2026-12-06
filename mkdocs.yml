@@ -114,6 +114,7 @@ nav:
       - "9.3 Center Positions: Closed, Tandem, Open and Float": ch09-liftgate-directional-control/03-center-types.md
       - "9.4 Solenoid Valves: Control with a Switch": ch09-liftgate-directional-control/04-solenoid-valves.md
       - "9.5 Wiring a Valve and Finding Electrical Faults": ch09-liftgate-directional-control/05-wiring-a-valve.md
+      - "Review, problems and assignment": ch09-liftgate-directional-control/review.md
   - "10. The Front-End Loader: Cylinders":
       - ch10-loader-cylinders/index.md
       - "10.1 Cylinder Types and Parts": ch10-loader-cylinders/01-cylinder-types.md

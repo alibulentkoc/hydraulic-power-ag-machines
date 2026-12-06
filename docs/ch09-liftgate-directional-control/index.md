@@ -9,3 +9,5 @@ This chapter has 5 lessons:
 3. [9.3 Center Positions: Closed, Tandem, Open and Float](03-center-types.md)
 4. [9.4 Solenoid Valves: Control with a Switch](04-solenoid-valves.md)
 5. [9.5 Wiring a Valve and Finding Electrical Faults](05-wiring-a-valve.md)
+
+The chapter ends with a [review page](review.md): a summary, key terms, review questions, problems and an assignment.
