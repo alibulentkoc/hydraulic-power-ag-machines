@@ -151,9 +151,9 @@
     <p class="cap">Red = high pressure. Blue = low pressure. Gold = trapped oil. The faded arm and cylinder are on the far side. Not to scale.</p>
   </section>
   <section>
-    <h2 class="vh">The lift circuit (ISO 1219 symbols)</h2>
+    <h2 class="vh">The lift circuit (symbols in the style of ISO 1219)</h2>
     <div class="drawing">
-    <svg id="iso" viewBox="84 60 706 430" role="img" aria-label="Circuit diagram of the loader lift circuit with ISO 1219 symbols: reservoir, engine, pump, pressure gauge, relief valve, directional control valve, filter and two lift cylinders in parallel. The results table gives the same information as text.">
+    <svg id="iso" viewBox="84 60 706 430" role="img" aria-label="Circuit diagram of the loader lift circuit with symbols in the style of ISO 1219: reservoir, engine, pump, pressure gauge, relief valve, directional control valve, filter and two lift cylinders in parallel. The results table gives the same information as text.">
       <defs>
         <marker id="ia" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#24292f"/></marker>
       </defs>
@@ -169,7 +169,7 @@
     </table>
     <div class="status" id="status" aria-live="polite"></div>
     <details class="note"><summary><strong>Assumptions</strong></summary>
-    <p><span id="sysTxt"></span>. The pump flow is in proportion to the engine speed. The weight of the loader arms and bucket, friction, leakage and line losses are ignored. The two cylinders share the load and the flow equally. The relief valve opens fully at its setting. This is a teaching model, not a specific loader.</p>
+    <p><span id="sysTxt"></span>. The flow rate of the pump is in proportion to the engine speed. The weight of the loader arms and bucket, friction, leakage and line losses are ignored. The two cylinders share the load and the flow equally. The relief valve opens fully at its setting. This is a teaching model, not a specific loader.</p>
     </details>
   </section>
 </div>
@@ -191,10 +191,10 @@
   }
   var SYS = {
     us: { D: 2.5, d: 1.5, scale: 0.3, qRated: 16 * 231 / 60, P: 2500, F: [0, 8000, 250, 2500, "lb"], fK: 1, hi: 100,
-          txt: "two lift cylinders with a 2.5 in bore, a pump that gives 16 gpm at 2,400 rpm, and a relief valve set at 2,500 psi",
+          txt: "two lift cylinders with a 2.5 in bore, a pump that delivers 16 gpm at 2,400 rpm, and a relief valve set at 2,500 psi",
           fq: function (q) { return (q * 60 / 231).toFixed(1) + " gpm"; }, fp: function (x) { return fmt(x) + " psi"; }, fv: function (v) { return v.toFixed(1) + " in/s"; }, ff: function (f) { return fmt(f) + " lb"; } },
     si: { D: 63, d: 36, scale: 7.5, qRated: 60 * 1e6 / 60, P: 17.5, F: [0, 36, 1, 11, "kN"], fK: 1000, hi: 0.7,
-          txt: "two lift cylinders with a 63 mm bore, a pump that gives 60 L/min at 2,400 rpm, and a relief valve set at 17.5 MPa",
+          txt: "two lift cylinders with a 63 mm bore, a pump that delivers 60 L/min at 2,400 rpm, and a relief valve set at 17.5 MPa",
           fq: function (q) { return (q * 60 / 1e6).toFixed(1) + " L/min"; }, fp: function (x) { return x.toFixed(1) + " MPa (" + fmt(x * 10) + " bar)"; }, fv: function (v) { return fmt(v) + " mm/s"; }, ff: function (f) { return (f / 1000).toFixed(1) + " kN"; } }
   };
   var unitKey = "us", U = SYS.us, Acap, Aring, stroke;
@@ -313,10 +313,10 @@
     var msg, bad = false, cyl;
     if (s.mode === "hold") { cyl = "Held by trapped oil at " + U.fp(s.pLoad); msg = "Hold. The valve traps the oil in the cylinders, and the trapped oil holds the load."; }
     else if (s.mode === "up") { cyl = "Rods extend at " + U.fv(s.vUp); msg = "Raise. Oil pushes on the cap end of each cylinder. The pressure follows the load: it changes as the arm rises, because the arm changes the force the cylinders need."; }
-    else if (s.mode === "stall") { cyl = "Do not move"; bad = true; msg = "Too heavy at this arm position. The cylinders need " + U.fp(s.pLoad) + ", but the relief valve opens at " + U.fp(U.P) + ". Engine speed does not help. Release the lever: the oil is heating."; }
+    else if (s.mode === "stall") { cyl = "Do not move"; bad = true; msg = "Too heavy at this arm position. The cylinders require " + U.fp(s.pLoad) + ", but the relief valve opens at " + U.fp(U.P) + ". Engine speed does not help. Release the lever: the oil is heating."; }
     else if (s.mode === "top" || s.mode === "bottom") { cyl = "At the end of the stroke"; bad = true; msg = "The cylinders are at the end of their stroke. The relief valve is open. Return the lever to Hold."; }
     else { cyl = "Rods retract at " + U.fv(s.vDown); msg = "Lower. Oil enters the rod end, where the area is smaller, so the rods move faster than in Raise. The load also pushes down. Real loaders use a valve to control this lowering speed."; }
-    var rows = [["Pump flow at " + fmt(st.N) + " rpm", U.fq(s.q)], ["Cylinders", cyl],
+    var rows = [["Flow rate of the pump at " + fmt(st.N) + " rpm", U.fq(s.q)], ["Cylinders", cyl],
       ["Time for a full lift at this engine speed", (stroke / s.vUp).toFixed(1) + " s"],
       ["Force from the two cylinders", s.mode === "down" ? "The load drives the motion" : U.ff(s.Fc)],
       ["Relief valve", s.relief ? "OPEN" : "Closed (set at " + U.fp(U.P) + ")"]];
@@ -362,7 +362,7 @@
   $("checkPred").addEventListener("click", function () {
     var sel = document.querySelector("input[name=pred]:checked"), fb = $("predFb");
     if (!sel) { fb.textContent = "Choose one answer first."; return; }
-    var base = " More engine speed gives more pump flow, and the lift speed is the pump flow rate divided by the cross-sectional area of the lift cylinders. The largest lift force is the relief valve setting times the same area, and the engine speed does not change either of them. Try it: time a lift at 1,000 rpm and at 2,400 rpm. Then try a load that stalls at both speeds.";
+    var base = " A higher engine speed increases the flow rate of the pump, and the lift speed is the flow rate divided by the cross-sectional area of the lift cylinders. The largest lift force is the relief valve setting times the same area, and the engine speed does not change either of them. Try it: time a lift at 1,000 rpm and at 2,400 rpm. Then try a load that stalls at both speeds.";
     fb.textContent = (sel.value === "fast" ? "Correct." : "Not quite. The loader lifts faster, but it cannot lift a heavier load.") + base;
   });
   var lastH = 0;

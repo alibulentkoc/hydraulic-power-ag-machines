@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cylinder force and speed explorer</title>
+<title>Cylinder force and speed</title>
 <style>
   @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; src: url("../../vendor/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
   @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; src: url("../../vendor/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
@@ -12,34 +12,39 @@
 <style>
   :root { --ink:#24292f; --mut:#57606a; --line:#d0d7de; --acc:#163F5C; --ok:#1a7f37; --bad:#b42318; --bg:#ffffff; --card:#f6f8fa; }
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 16px; font: 17px/1.5 "Atkinson Hyperlegible", Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  body { margin: 0; padding: 12px; font: 16px/1.4 "Atkinson Hyperlegible", Arial, sans-serif; color: var(--ink); background: var(--bg); }
   h1 { font-family: "Bitter", Georgia, serif; font-size: 20px; font-weight: 700; color: #163F5C; margin: 0 0 4px; }
   p { margin: 0 0 10px; }
   .muted { color: var(--mut); font-size: 15px; }
-  .grid { display: grid; grid-template-columns: minmax(230px, 320px) 1fr; gap: 16px; align-items: start; }
-  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  .grid { display: grid; grid-template-columns: 290px minmax(0, 1fr) 320px; gap: 14px; align-items: start; }
+  @media (max-width: 1180px) { .grid { grid-template-columns: 290px minmax(0, 1fr); } .grid .pic { grid-column: 2; } }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } .grid .pic { grid-column: 1; } }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  details.predict summary { cursor: pointer; }
+  details.predict .radios { margin-top: 8px; }
   .drawing { margin-bottom: 14px; }
   .units { display: inline-block; padding: 4px 10px 8px; }
   .lever { display: flex; gap: 8px; flex-wrap: wrap; }
   .lever button { padding: 3px 12px; }
   .lever button[aria-pressed=true] { background: var(--acc); color: #fff; }
-  fieldset { border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; margin: 0 0 12px; }
+  fieldset { border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; margin: 0 0 8px; }
   legend { font-weight: 700; padding: 0 4px; }
-  .ctl { margin-bottom: 10px; }
+  .ctl { margin-bottom: 5px; }
   .ctl label { display: block; font-weight: 700; font-size: 15px; }
   .ctl .row { display: flex; gap: 8px; align-items: center; }
   .ctl input[type=range] { flex: 1; accent-color: var(--acc); }
-  .ctl input[type=number] { width: 90px; font: inherit; padding: 2px 4px; }
+  .ctl input[type=number] { width: 70px; font: inherit; padding: 2px 4px; }
   .unit { color: var(--mut); font-size: 15px; min-width: 30px; }
   .radios label { font-weight: 400; display: inline-block; margin-right: 14px; }
   button { font: inherit; font-weight: 700; padding: 6px 14px; border: 1px solid var(--acc); background: #fff; color: var(--acc); border-radius: 4px; cursor: pointer; }
   button.primary { background: var(--acc); color: #fff; }
   button:focus-visible, input:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
-  .predict { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; margin-bottom: 14px; }
+  .predict { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; margin-bottom: 10px; }
   .feedback { margin-top: 8px; font-size: 16px; }
   svg { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
-  table { border-collapse: collapse; width: 100%; margin-top: 10px; font-size: 16px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
   caption { text-align: left; font-weight: 700; padding-bottom: 4px; }
+  th { font-weight: 400; }
   th, td { border-bottom: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; }
   td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .status { margin-top: 10px; padding: 8px 10px; border-left: 5px solid var(--ok); background: #eef7f0; }
@@ -47,41 +52,31 @@
   .buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
   .note { font-size: 15px; color: var(--mut); margin-top: 12px; }
   /* Page width and drawing size: readable in a new tab on a wide screen, and on a phone. */
-  body { max-width: 1120px; margin-left: auto; margin-right: auto; }
+  body { max-width: 1340px; margin-left: auto; margin-right: auto; }
   .drawing { overflow-x: auto; }
-  .drawing svg { min-width: 640px; max-width: 980px; margin: 0 auto; }
+  .drawing svg { min-width: 520px; }
 </style>
 </head>
 <body>
-<h1>Cylinder force and speed explorer</h1>
-<p class="muted">Simplified model of one double-acting cylinder. Change one control at a time and watch the results.</p>
-
+<div class="head">
+<div>
+<h1>Cylinder force and speed</h1>
+<p class="muted">Simplified model of one double-acting cylinder. Change one control at a time, and observe the results.</p>
+</div>
 <fieldset class="units"><legend>Units</legend>
   <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
 </fieldset>
-<div class="predict" role="group" aria-labelledby="pq">
-  <p id="pq"><strong>Predict first.</strong> The pump flow stays the same. Does the cylinder move faster when it extends or when it retracts?</p>
-  <div class="radios">
+</div>
+<details class="predict" id="predBox" open>
+  <summary id="pq"><strong>Predict first.</strong> The flow rate stays the same. Does the rod move faster when it extends or when it retracts?</summary>
+  <div class="radios" role="group" aria-labelledby="pq">
     <label><input type="radio" name="pred" value="ext"> Faster when it extends</label>
     <label><input type="radio" name="pred" value="ret"> Faster when it retracts</label>
-    <label><input type="radio" name="pred" value="same"> Same speed</label>
+    <label><input type="radio" name="pred" value="same"> The same speed</label>
+    <button type="button" id="checkPred">Check my prediction</button>
   </div>
-  <div class="buttons"><button type="button" id="checkPred">Check my prediction</button></div>
   <div class="feedback" id="predFb" aria-live="polite"></div>
-</div>
-
-<div class="drawing">
-<svg id="pic" viewBox="0 0 872 322" role="img" aria-label="Cylinder drawing. The text table under the drawing gives the same information.">
-      <defs>
-        <pattern id="mh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#c3cad1"/><line x1="0" y1="0" x2="0" y2="7" stroke="#6e7781" stroke-width="1.2"/></pattern>
-        <pattern id="mh2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="7" height="7" fill="#aeb6be"/><line x1="0" y1="0" x2="0" y2="7" stroke="#57606a" stroke-width="1.2"/></pattern>
-        <linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f99a3"/><stop offset="0.3" stop-color="#f6f8fa"/><stop offset="0.65" stop-color="#c2cad2"/><stop offset="1" stop-color="#7b8792"/></linearGradient>
-        <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f6973"/><stop offset="0.3" stop-color="#a9b2bb"/><stop offset="0.7" stop-color="#7d8791"/><stop offset="1" stop-color="#4b545d"/></linearGradient>
-        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#24292f"/></marker>
-      </defs>
-      <g id="cyl"></g>
-    </svg>
-</div>
+</details>
 
 <div class="grid">
   <form id="ctlForm" onsubmit="return false">
@@ -96,8 +91,8 @@
     </fieldset>
     <fieldset>
       <legend>Oil supply and load</legend>
-      <div class="ctl"><label for="Qn">Pump flow, Q</label>
-        <div class="row"><input type="range" id="Qr" min="2" max="30" step="0.5" aria-label="Pump flow slider"><input type="number" id="Qn" min="2" max="30" step="0.5"><span class="unit" id="Qu">gpm</span></div></div>
+      <div class="ctl"><label for="Qn">Flow rate to the cylinder, Q</label>
+        <div class="row"><input type="range" id="Qr" min="2" max="30" step="0.5" aria-label="Flow rate slider"><input type="number" id="Qn" min="2" max="30" step="0.5"><span class="unit" id="Qu">gpm</span></div></div>
       <div class="ctl"><label for="Fn">Load, F (opposes the motion)</label>
         <div class="row"><input type="range" id="Fr" min="0" max="20000" step="100" aria-label="Load slider"><input type="number" id="Fn" min="0" max="20000" step="100"><span class="unit" id="Fu">lb</span></div></div>
       <div class="ctl"><label for="Pn">Relief valve setting</label>
@@ -115,15 +110,28 @@
     <p class="muted" id="clampMsg" aria-live="polite"></p>
   </form>
 
+  <div class="mid">
+<div class="drawing" style="margin-bottom:8px">
+<svg id="pic" viewBox="0 0 872 322" role="img" aria-label="Cylinder drawing. The results table gives the same information.">
+      <defs>
+        <pattern id="mh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#c3cad1"/><line x1="0" y1="0" x2="0" y2="7" stroke="#6e7781" stroke-width="1.2"/></pattern>
+        <pattern id="mh2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="7" height="7" fill="#aeb6be"/><line x1="0" y1="0" x2="0" y2="7" stroke="#57606a" stroke-width="1.2"/></pattern>
+        <linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f99a3"/><stop offset="0.3" stop-color="#f6f8fa"/><stop offset="0.65" stop-color="#c2cad2"/><stop offset="1" stop-color="#7b8792"/></linearGradient>
+        <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f6973"/><stop offset="0.3" stop-color="#a9b2bb"/><stop offset="0.7" stop-color="#7d8791"/><stop offset="1" stop-color="#4b545d"/></linearGradient>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#24292f"/></marker>
+      </defs>
+      <g id="cyl"></g>
+    </svg>
+</div>
+
+    <div class="status" id="status" aria-live="polite"></div>
+    <p class="note"><strong>Assumptions:</strong> no friction, no leakage, no pressure loss in the hoses or the valves, and no pressure at the outlet side. The load opposes the motion in both directions and stays the same over the stroke. All of the flow enters the cylinder unless the relief valve opens. A real cylinder is slower and produces less force than these ideal values.</p>
+  </div>
   <div class="pic">
-
-
     <table>
       <caption>Results</caption>
       <tbody id="out"></tbody>
     </table>
-    <div class="status" id="status" aria-live="polite"></div>
-    <p class="note"><strong>Assumptions:</strong> no friction, no leakage, no pressure loss in hoses or valves, and no back pressure on the outlet side. The load opposes the motion in both directions and stays the same over the stroke. All pump flow goes to the cylinder unless the relief valve opens. Real cylinders are slower and give less force than these theoretical values.</p>
   </div>
 </div>
 
@@ -265,11 +273,11 @@
       out += '<text x="' + (x + 14) + '" y="22" font-size="16">' + label + '</text>';
       return out;
     }
-    g += hose(c.capX, inCap, inCap ? RED : BLUE, "Cap end: " + (inCap ? "oil IN from valve" : "oil OUT to tank"));
-    g += hose(c.rodX, !inCap, inCap ? BLUE : RED, "Rod end: " + (inCap ? "oil OUT to tank" : "oil IN from valve"));
+    g += hose(c.capX, inCap, inCap ? RED : BLUE, "Cap end: " + (inCap ? "oil in, from the DCV" : "oil out, to the reservoir"));
+    g += hose(c.rodX, !inCap, inCap ? BLUE : RED, "Rod end: " + (inCap ? "oil out, to the reservoir" : "oil in, from the DCV"));
     g += c.g;
     // inlet pressure gauge
-    var gx = 660, gy = 24, gp = r.stall ? st.P : r.p;
+    var gx = 706, gy = 24, gp = r.stall ? st.P : r.p;
     g += '<circle cx="' + gx + '" cy="' + gy + '" r="15" fill="#ffffff" stroke="#24292f"/>';
     var ang = Math.PI * (1.25 - 1.5 * Math.min(1, gp / U.pMax));
     g += '<line x1="' + gx + '" y1="' + gy + '" x2="' + (gx + 11 * Math.cos(ang)).toFixed(1) + '" y2="' + (gy - 11 * Math.sin(ang)).toFixed(1) + '" stroke="#b42318" stroke-width="2"/>';
@@ -283,7 +291,7 @@
       g += '<text x="50" y="' + sy + '" font-size="17" fill="#b42318" font-weight="700">STALLED: the relief valve is open. The rod does not move.</text>';
     }
     g += '<text x="10" y="' + (sy + 26) + '" font-size="14" fill="#57606a">Simplified section view, not to scale. Hatching = cut metal.</text>';
-    g += '<text x="10" y="' + (sy + 45) + '" font-size="14" fill="#57606a">Red = oil under pressure from the pump. Blue = return oil to tank. Moving dashes = flow.</text>';
+    g += '<text x="10" y="' + (sy + 45) + '" font-size="14" fill="#57606a">Red = oil at pressure from the pump. Blue = oil that returns to the reservoir. Moving dashes = flow.</text>';
     $("cyl").innerHTML = g;
   }
 
@@ -291,9 +299,9 @@
     var r = calc();
     var rows = [
       ["Area the oil pushes on, A (" + (st.dir === "ext" ? "cap-end area" : "rod-end ring area") + ")", fmt(r.A, U.aN) + " " + U.area],
-      ["Pressure needed to move the load, p = F / A", fp(r.p)],
+      ["Pressure that the load requires, p = F / A", fp(r.p)],
       ["Largest force at the relief valve setting, F = p x A", U.force(r.Fmax)],
-      ["Pump flow in " + U.vol + ", " + U.qTxt, fmt(r.q, U.qN) + " " + U.vol],
+      ["Flow rate in " + U.vol + ", " + U.qTxt, fmt(r.q, U.qN) + " " + U.vol],
       ["Rod speed, v = Q / A", r.stall ? "0 (stalled)" : fmt(r.v, U.vN) + " " + U.spd],
       ["Time for the full stroke, t = stroke / v", r.stall ? "does not finish" : fmt(r.t, 2) + " s"]
     ];
@@ -301,10 +309,10 @@
     var s = $("status");
     if (r.stall) {
       s.className = "status stall";
-      s.textContent = "Stalls. The load needs " + fp(r.p) + ", but the relief valve opens at " + fp(st.P) + ". The pump flow goes back to tank through the relief valve, and the cylinder does not move.";
+      s.textContent = "Stalls. The load requires " + fp(r.p) + ", but the relief valve opens at " + fp(st.P) + ". The flow of the pump returns to the reservoir through the relief valve, and the rod does not move.";
     } else {
       s.className = "status";
-      s.textContent = "Moves. Pressure rises to about " + fp(r.p) + ", which is below the relief valve setting of " + fp(st.P) + ". The rod " + (st.dir === "ext" ? "extends" : "retracts") + " at " + fmt(r.v, U.vN) + " " + U.spd + ".";
+      s.textContent = "Moves. The pressure rises to " + fp(r.p) + ", which is below the relief valve setting of " + fp(st.P) + ". The rod " + (st.dir === "ext" ? "extends" : "retracts") + " at " + fmt(r.v, U.vN) + " " + U.spd + ".";
     }
     draw(r);
     return r;
@@ -357,10 +365,10 @@
     var sel = document.querySelector("input[name=pred]:checked");
     var fb = $("predFb");
     if (!sel) { fb.textContent = "Choose one answer first."; return; }
-    var base = " Speed is v = Q / A. The flow Q is the same in both directions. On the rod side the rod takes up part of the piston face, so the area A is smaller. A smaller area needs less oil for each " + U.each + " of travel, so the rod moves faster. Now try it: note the stroke time for Extend, then select Retract and compare.";
+    var base = " The speed is v = Q / A. The flow rate Q is the same in both directions. At the rod end, the rod covers a part of the piston, so the area A is smaller. A smaller area requires less oil for each " + U.each + " of travel, so the rod moves faster. Test it: read the time for the stroke with Extend, then select Retract and compare.";
     if (sel.value === "ret") fb.textContent = "Correct." + base;
-    else if (sel.value === "ext") fb.textContent = "Not quite. Extending uses the full piston area, which is the larger area." + base;
-    else fb.textContent = "Not quite. The flow is the same, but the area is not." + base;
+    else if (sel.value === "ext") fb.textContent = "Not quite. The extension uses the full area of the piston, which is the larger area." + base;
+    else fb.textContent = "Not quite. The flow rate is the same, but the area is not." + base;
   });
 
   function tick(ts) {
