@@ -119,7 +119,7 @@ nav:
       - ch10-loader-cylinders/index.md
       - "10.1 The Front-End Loader: Cylinder Types and Parts": ch10-loader-cylinders/01-cylinder-types.md
       - "10.2 Cylinder Force and Speed": ch10-loader-cylinders/02-force-and-speed.md
-      - "10.3 Will the Rod Buckle?": ch10-loader-cylinders/03-buckling.md
+      - "10.3 Buckling of the Rod": ch10-loader-cylinders/03-buckling.md
       - "10.4 Holding a Raised Load: Pilot-Operated Check Valves": ch10-loader-cylinders/04-holding-a-raised-load.md
   - "11. The Scissor Lift Table: Flow Control Valves":
       - ch11-scissor-lift-flow-control/index.md

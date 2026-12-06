@@ -1,336 +1,318 @@
-# Lesson 10.3 Will the Rod Buckle?
+# Lesson 10.3 Buckling of the Rod
 
 <p class="lesson-path">Chapter 10. The Front-End Loader: Cylinders | Lesson 10.3 of 4</p>
 
-**A practical question.** A long, thin cylinder unfolds the wing of a toolbar. One day the rod bends sideways and the cylinder is destroyed. The pressure was below the relief valve setting, and the cylinder was pushing less than its rated force. What went wrong?
+A front-end loader has a second pair of cylinders, the bucket cylinders, which tip the bucket. An operator levels a gravel yard. The bucket is tipped completely forward, so the bucket cylinders are at full extension, and the tractor drives forward with the lever in Hold. The edge of the bucket strikes a buried stone. The rod of one bucket cylinder bends sideways, and the cylinder is destroyed. The gauge at the pump did not exceed the relief valve setting at any time.
 
-## What you will be able to do
+The question for this lesson: why does a rod bend sideways at a force that the steel can carry, and how is a cylinder checked against this failure?
 
 After this lesson, you will be able to:
 
-- Explain what buckling is, and why it happens only when a cylinder pushes.
-- Name the four things that set the buckling load of a rod.
-- Calculate the buckling load and the allowable load of a cylinder rod.
-- Compare the allowable load with the force that the cylinder can give.
-- State three ways to make a cylinder safer against buckling.
+- Explain what buckling is, and why it occurs only when a cylinder pushes.
+- Name the four quantities that determine the buckling load of a rod.
+- Calculate the buckling load and the allowable load of a rod.
+- Compare the allowable load with the largest force of the cylinder.
+- State four measures that reduce the risk of buckling.
 
-## Before you start
+The lesson builds on earlier lessons: the largest force of a cylinder is the relief valve setting multiplied by the cap-end area (Lesson 10.2); the bore, the rod diameter, the stroke and the mounts of a cylinder, and the damage that a side load causes (Lesson 10.1); and a DCV in its center position blocks the ports of a cylinder and traps the oil (Lesson 9.2).
 
-This lesson uses these ideas:
+A simple test shows the effect. A plastic ruler stands on a table, and a hand pushes down on its upper end. A small force has no visible effect. At a certain force, the ruler suddenly bows to the side. A short piece of the same ruler carries a much larger force.
 
-- The push force of a cylinder is the pressure multiplied by the cap-end area (Lesson 10.2).
-- Bore, rod diameter, stroke and mounts (Lesson 10.1).
+## Test the rod
 
-Try this first. Stand a plastic ruler on a table and push down on its top end. A small push does nothing. At a certain push the ruler suddenly bows to the side. That is buckling. A short piece of the same ruler carries a much larger push.
+The animation shows a cylinder at full extension between its two mounts. Three bars compare the load on the rod with the buckling load and the allowable load.
+
+<iframe class="interactive" src="interactive/buckling.html" title="Buckling of a rod: sliders for the rod diameter, the extended length and the push load, a selection of the mounting, a drawing of the cylinder that bends when the load is too large, three bars that compare the loads, and a table that states the buckling load and the allowable load"></iframe>
+
+[Open the animation in a new tab](interactive/buckling.html){target="_blank" rel="noopener"}
+
+1. Answer the prediction question at the top.
+2. Read the buckling load and the allowable load for the starting values.
+3. Increase the load until the message changes. Then increase it until the rod buckles.
+4. Return the load to a safe value. Double the length, and read the buckling load.
+5. Return the length to its starting value. Increase the rod diameter by one step, and read the buckling load.
+6. Select **Barrel fixed, rod end free**. Compare the buckling load with the value for a pin at both ends.
 
 ## What buckling is
 
-A rod that is pulled stays straight. A rod that is pushed can fail in two ways:
+A rod under tension stays straight. A rod under compression can fail in two ways.
 
-- A **short, thick** rod is crushed. This needs a very large force.
-- A **long, thin** rod bends sideways long before the steel is crushed. This is **buckling**.
+- A **short, thick** rod yields: the steel is compressed beyond its yield strength. This requires a very large force.
+- A **long, thin** rod bends sideways at a much smaller force. This is **buckling**.
 
-Buckling is sudden. Below the buckling load the rod stays straight. At the buckling load it bows out, and the bent rod can carry even less, so it folds. A bent rod is scrap, and it usually destroys the head and the seals too.
+Buckling is sudden. Below the buckling load, the rod stays straight. At the buckling load, it bows to the side. A bent rod carries less than a straight rod, so it folds. A bent rod cannot be used again, and it usually destroys the head and the seals as well.
 
-Buckling does not depend on the strength of the steel. It depends on the stiffness and the shape of the rod. A stronger steel does not help.
+The buckling of a long rod does not depend on the strength of the steel. It depends on the stiffness of the material and on the dimensions of the rod.
 
-A cylinder rod is loaded as a column only when the cylinder **pushes**. The risk is highest when the rod is fully extended, because the column is then at its longest.
+The rod is loaded as a column only when the cylinder **pushes**. The risk is greatest at full extension, because the column is then longest.
 
-## What sets the buckling load
+## The buckling load
 
-The **buckling load** is the push at which a straight rod bows out:
+The **buckling load** is the compressive force at which a straight column bows to the side. The Euler equation gives it.
 
 \[
-F_\text{buckle} = \frac{\pi^2 \times E \times I}{(K \times L)^2}
+F_{b} = \frac{\pi^2 \times E \times I}{(K \times L)^2}
 \]
 
-Four things are in this equation:
-
-- \( E \) is the **modulus of elasticity**: the stiffness of the material. For steel it is about 30,000,000 psi (200,000 MPa). It is almost the same for all steels.
-- \( I \) is the **area moment of inertia**: a number that states how well the shape of the rod resists bending. For a solid round rod of diameter \( d \):
+- \( E \) is the **modulus of elasticity**, the stiffness of the material. For steel it is approximately 30,000,000 psi (200,000 MPa), and it is almost the same for all steels.
+- \( I \) is the **area moment of inertia**, which describes how the cross section resists bending. For a solid round rod of diameter \( d \):
 
 \[
 I = \frac{\pi \times d^4}{64}
 \]
 
-- \( L \) is the length of the column: the distance between the two mounts when the cylinder is fully extended.
-- \( K \) is the **mounting factor**. It states how the mounts hold the ends.
+- \( L \) is the length of the column: the distance between the two mounts at full extension.
+- \( K \) is the **mounting factor**, which describes how the mounts hold the two ends. The product \( K \times L \) is the effective length.
 
-This is the Euler equation for a column (say "oiler").
-
-<p class="table-caption">Table 10.3-1. How each change affects the buckling load.</p>
+<p class="table-caption">Table 10.3-1. The effect of each change on the buckling load.</p>
 
 | Change | Buckling load |
 | --- | --- |
-| Rod diameter twice as large | 16 times larger, because of \( d^4 \) |
-| Rod diameter 25% larger | About 2.4 times larger |
-| Length twice as long | One quarter, because of \( L^2 \) |
-| Stronger steel | No real change |
+| Twice the rod diameter | 16 times as large, because of \( d^4 \) |
+| A rod diameter that is 25% larger | 2.4 times as large |
+| Twice the length | One quarter, because of \( L^2 \) |
+| A steel of higher strength | Almost no change |
 | A mounting that holds the ends more firmly | Larger |
 
-The diameter has by far the strongest effect. A small increase in rod diameter gives a large increase in the buckling load.
+The rod diameter has the strongest effect by far.
 
-### The mounting factor
+## The mounting factor
 
 <figure markdown>
-![Four columns under a push load, each with its bent shape as a dashed line. Both ends pinned: K is 1.0. One end fixed and the other free: K is 2.0. One end fixed and the other pinned: K is 0.7. Both ends fixed: K is 0.5.](assets/buckling-ends.svg)
-<figcaption>Figure 10.3-1. Four ways to hold the ends of a column, and the mounting factor for each.</figcaption>
+![Four columns under a compressive load, each with its bent shape as a dashed line. A pin at both ends: K is 1.0. One end fixed and the other free: K is 2.0. One end fixed and the other pinned: K is 0.7. Both ends fixed: K is 0.5.](assets/buckling-ends.svg)
+<figcaption>Figure 10.3-1. Four ways to hold the ends of a column, and the mounting factor of each.</figcaption>
 </figure>
 
 <p class="table-caption">Table 10.3-2. Mounting factors.</p>
 
 | How the ends are held | \( K \) | Example |
 | --- | --- | --- |
-| A pin at both ends | 1.0 | Most cylinders on farm machines |
-| One end fixed, the other end free to move sideways | 2.0 | A cylinder that is bolted down at its base and pushes a load that nothing guides |
-| One end fixed, the other end pinned and guided | 0.7 | A flange-mounted cylinder that pushes a guided part |
-| Both ends fixed and guided | 0.5 | A cylinder that is bolted down and pushes a part that slides in rigid guides |
+| A pin at both ends | 1.0 | Most cylinders on agricultural machines |
+| One end fixed, the other end free to move sideways | 2.0 | A cylinder that is bolted at its base and pushes a load without a guide |
+| One end fixed, the other end pinned and guided | 0.7 | A cylinder with a flange mount that pushes a guided part |
+| Both ends fixed and guided | 0.5 | A cylinder that is bolted at its base and pushes a part in rigid guides |
 
-A larger \( K \) gives a lower buckling load. The free end is the worst case: \( K = 2.0 \) gives one quarter of the buckling load of the pinned case.
+A larger \( K \) gives a smaller buckling load. With a free end, \( K \) = 2.0, and the buckling load is one quarter of the value for a pin at both ends.
 
-### The allowable load
+## The allowable load
 
-Do not load a rod close to its buckling load. Real cylinders are not perfect columns: the load is a little off center, the pins have friction, and loads come with shocks. Divide the buckling load by a **safety factor**:
+A rod is not loaded near its buckling load. A real cylinder is not a perfect column: the load is not exactly on the center line, the pins have friction, and shock loads occur. The buckling load is therefore divided by a **safety factor**.
 
 \[
-F_\text{allowable} = \frac{F_\text{buckle}}{\text{safety factor}}
+F_{allow} = \frac{F_{b}}{\text{safety factor}}
 \]
 
-This book uses a safety factor of 3. Cylinder manufacturers use values from about 2.5 to 4 and publish charts of allowable push load against length for each rod size. Use the manufacturer's chart for a real machine.
+This book uses a safety factor of 3. Manufacturers of cylinders use values of approximately 2.5 to 4, and they publish charts of the allowable push load against the length for each rod diameter. For a real machine, the chart of the manufacturer is used.
 
-## Ways to make a cylinder safer against buckling
+A cylinder therefore has two separate limits when it pushes: the force that the pressure produces, and the allowable load of the rod. A long cylinder with a thin rod can produce more force than its own rod can carry.
 
-- **Choose a larger rod.** Most cylinders are offered with two or three rod sizes for the same bore.
-- **Shorten the column.** Move a mount, or choose a mounting style that reduces the distance between the mounts.
-- **Keep side loads off the rod.** Worn pins, mounts that are out of line and loads that push from the side all bring buckling closer.
-- **Use a stop tube on long strokes.** A stop tube is a spacer on the rod that keeps the piston away from the head at full extension. The piston and the head then support the rod over a longer distance.
+## A short, thick rod
 
-## See it work
+The Euler equation is correct only for a column that is long in relation to its diameter. For a short, thick rod, it gives a buckling load above the load at which the steel yields, which is not possible. A second equation, the Johnson equation, is then used. It also contains the yield strength of the steel. The animation changes to this equation when it applies, and the message states it. The rods at risk on agricultural machines are long and thin, and the Euler equation applies to them.
 
-A cylinder is drawn fully extended between its mounts. The bars compare the load on the rod with the buckling load and the allowable load. Predict first, then try each step.
+## Measures against buckling
 
-<iframe class="interactive" src="interactive/buckling.html" title="Will the rod buckle: sliders for the rod diameter, the extended length and the push load, a choice of mounting, a drawing of the cylinder that bends when the load is too large, three bars that compare the loads, and a table that states the buckling load and the allowable load"></iframe>
+- **A larger rod.** Most cylinders are available with two or three rod diameters for the same bore.
+- **A shorter column.** A mount is moved, or a mounting is selected that reduces the distance between the mounts.
+- **No side load.** Worn pins, mounts that are not in line and forces from the side reduce the load at which the rod bends.
+- **A stop tube for a long stroke.** A stop tube is a spacer on the rod that keeps the piston away from the head at full extension. The piston and the head then support the rod over a longer distance.
 
-[Open the animation in a new tab](interactive/buckling.html){target="_blank" rel="noopener"}
+A larger rod has one more effect: the rod-end area is smaller, so the cylinder retracts faster and pulls with less force (Lesson 10.2).
 
-**Try this:**
+## Worked example: a bucket cylinder
 
-1. Answer the prediction question at the top.
-2. Read the buckling load and the allowable load for the first values.
-3. Increase the load until the message changes. Then increase it until the rod buckles.
-4. Return the load to a safe value. Double the length and read the buckling load.
-5. Return the length to its first value. Increase the rod diameter by one step and read the buckling load.
-6. Choose **Barrel fixed, rod end free**. Compare the buckling load with the value for a pin at both ends.
-
-The table beside the drawing states the same results as text.
-
-## Worked example: check a cylinder rod
-
-A cylinder with a pin at each end unfolds the wing of an implement.
+A bucket cylinder has a pin at each end, so \( K \) = 1.0. The safety factor is 3.
 
 === "US customary"
 
-    **Given:** the bore is 3 in and the rod diameter is 1.5 in. The distance between the pins at full extension is 60 in. The relief valve is set at 2,500 psi. For steel, \( E = 30{,}000{,}000 \) psi. The mounting factor is \( K = 1.0 \). The safety factor is 3.
+    Given: a bore of 2.5 in and a rod diameter of 1.25 in. The distance between the pins at full extension is 42 in. The relief valve setting is 2,500 psi. For steel, \( E \) = 30,000,000 psi.
 
-    **Find:** (a) the buckling load, (b) the allowable load, and (c) if the rod is safe at the largest push of the cylinder.
+    Find: (a) the buckling load, (b) the allowable load, (c) whether the rod is safe at the largest force of the cylinder, and (d) the same for a rod diameter of 1.5 in.
 
-    **Step 1. Area moment of inertia of the rod.**
-
-    \[
-    I = \frac{\pi \times d^4}{64} = \frac{\pi \times (1.5\ \text{in})^4}{64} = 0.2485\ \text{in}^4
-    \]
-
-    **Step 2. Buckling load.**
+    Step 1: Area moment of inertia of the rod.
 
     \[
-    F_\text{buckle} = \frac{\pi^2 \times E \times I}{(K \times L)^2} = \frac{\pi^2 \times 30{,}000{,}000\ \text{lb/in}^2 \times 0.2485\ \text{in}^4}{(1.0 \times 60\ \text{in})^2} = 20{,}440\ \text{lb}
+    I = \frac{\pi \times d^4}{64} = \frac{\pi \times (1.25\ \text{in})^4}{64} = 0.1198\ \text{in}^4
     \]
 
-    **Step 3. Allowable load.**
+    Step 2: Buckling load.
 
     \[
-    F_\text{allowable} = \frac{20{,}440\ \text{lb}}{3} = 6{,}810\ \text{lb}
+    F_{b} = \frac{\pi^2 \times E \times I}{(K \times L)^2} = \frac{\pi^2 \times 30{,}000{,}000\ \text{lb/in}^2 \times 0.1198\ \text{in}^4}{(1.0 \times 42\ \text{in})^2} = 20{,}110\ \text{lb}
     \]
 
-    **Step 4. Largest push of the cylinder.** The cap-end area is \( \pi \times (3\ \text{in})^2 / 4 = 7.07 \) in².
+    Step 3: Allowable load.
 
     \[
-    F = p \times A = 2{,}500\ \frac{\text{lb}}{\text{in}^2} \times 7.07\ \text{in}^2 = 17{,}670\ \text{lb}
+    F_{allow} = \frac{20{,}110\ \text{lb}}{3} = 6{,}700\ \text{lb}
     \]
 
-    **Step 5. Compare.** The cylinder can push with 17,670 lb. The rod is allowed to carry 6,810 lb. The rod is **not safe**.
-
-    **Step 6. Try a rod of 2 in.**
+    Step 4: Largest force of the cylinder. The cap-end area is 4.91 in².
 
     \[
-    I = \frac{\pi \times (2\ \text{in})^4}{64} = 0.7854\ \text{in}^4 \qquad F_\text{buckle} = \frac{\pi^2 \times 30{,}000{,}000 \times 0.7854}{60^2} = 64{,}600\ \text{lb}
+    F = p \times A = 2{,}500\ \frac{\text{lb}}{\text{in}^2} \times 4.91\ \text{in}^2 = 12{,}270\ \text{lb}
+    \]
+
+    The cylinder produces 12,270 lb, and the rod is allowed to carry 6,700 lb. The rod is not safe.
+
+    Step 5: A rod diameter of 1.5 in.
+
+    \[
+    I = \frac{\pi \times (1.5\ \text{in})^4}{64} = 0.2485\ \text{in}^4 \qquad F_{b} = \frac{\pi^2 \times 30{,}000{,}000\ \text{lb/in}^2 \times 0.2485\ \text{in}^4}{(42\ \text{in})^2} = 41{,}710\ \text{lb}
     \]
 
     \[
-    F_\text{allowable} = \frac{64{,}600\ \text{lb}}{3} = 21{,}530\ \text{lb}
+    F_{allow} = \frac{41{,}710\ \text{lb}}{3} = 13{,}900\ \text{lb}
     \]
 
-    This is above 17,670 lb. The rod of 2 in is safe.
-
-    **What the answer means:** with the rod of 1.5 in, the cylinder can push almost as hard as the buckling load itself. Any blocked wing could buckle it. A rod that is only 1/2 in larger carries more than three times the load.
+    This is above 12,270 lb, so the rod of 1.5 in is safe. A rod that is 1/4 in larger carries approximately twice the load.
 
 === "SI (metric)"
 
-    **Given:** the bore is 80 mm and the rod diameter is 40 mm. The distance between the pins at full extension is 1,500 mm. The relief valve is set at 16 MPa (16 N/mm²). For steel, \( E = 200{,}000 \) MPa (200,000 N/mm²). The mounting factor is \( K = 1.0 \). The safety factor is 3.
+    Given: a bore of 63 mm and a rod diameter of 30 mm. The distance between the pins at full extension is 1,100 mm. The relief valve setting is 17.5 MPa. For steel, \( E \) = 200,000 MPa, which is 200,000 N/mm².
 
-    **Find:** (a) the buckling load, (b) the allowable load, and (c) if the rod is safe at the largest push of the cylinder.
+    Find: (a) the buckling load, (b) the allowable load, (c) whether the rod is safe at the largest force of the cylinder, and (d) the same for a rod diameter of 40 mm.
 
-    **Step 1. Area moment of inertia of the rod.**
-
-    \[
-    I = \frac{\pi \times d^4}{64} = \frac{\pi \times (40\ \text{mm})^4}{64} = 125{,}700\ \text{mm}^4
-    \]
-
-    **Step 2. Buckling load.**
+    Step 1: Area moment of inertia of the rod.
 
     \[
-    F_\text{buckle} = \frac{\pi^2 \times E \times I}{(K \times L)^2} = \frac{\pi^2 \times 200{,}000\ \text{N/mm}^2 \times 125{,}700\ \text{mm}^4}{(1.0 \times 1{,}500\ \text{mm})^2} = 110{,}200\ \text{N} = 110.2\ \text{kN}
+    I = \frac{\pi \times d^4}{64} = \frac{\pi \times (30\ \text{mm})^4}{64} = 39{,}760\ \text{mm}^4
     \]
 
-    **Step 3. Allowable load.**
+    Step 2: Buckling load.
 
     \[
-    F_\text{allowable} = \frac{110.2\ \text{kN}}{3} = 36.7\ \text{kN}
+    F_{b} = \frac{\pi^2 \times E \times I}{(K \times L)^2} = \frac{\pi^2 \times 200{,}000\ \text{N/mm}^2 \times 39{,}760\ \text{mm}^4}{(1.0 \times 1{,}100\ \text{mm})^2} = 64{,}860\ \text{N} = 64.9\ \text{kN}
     \]
 
-    **Step 4. Largest push of the cylinder.** The cap-end area is \( \pi \times (80\ \text{mm})^2 / 4 = 5{,}027 \) mm².
+    Step 3: Allowable load.
 
     \[
-    F = p \times A = 16\ \frac{\text{N}}{\text{mm}^2} \times 5{,}027\ \text{mm}^2 = 80{,}400\ \text{N} = 80.4\ \text{kN}
+    F_{allow} = \frac{64.9\ \text{kN}}{3} = 21.6\ \text{kN}
     \]
 
-    **Step 5. Compare.** The cylinder can push with 80.4 kN. The rod is allowed to carry 36.7 kN. The rod is **not safe**.
-
-    **Step 6. Try a rod of 50 mm.**
+    Step 4: Largest force of the cylinder. The cap-end area is 3,117 mm².
 
     \[
-    I = \frac{\pi \times (50\ \text{mm})^4}{64} = 306{,}800\ \text{mm}^4 \qquad F_\text{buckle} = \frac{\pi^2 \times 200{,}000 \times 306{,}800}{1{,}500^2} = 269{,}200\ \text{N} = 269.2\ \text{kN}
+    F = p \times A = 17.5\ \frac{\text{N}}{\text{mm}^2} \times 3{,}117\ \text{mm}^2 = 54{,}550\ \text{N} = 54.6\ \text{kN}
+    \]
+
+    The cylinder produces 54.6 kN, and the rod is allowed to carry 21.6 kN. The rod is not safe.
+
+    Step 5: A rod diameter of 40 mm.
+
+    \[
+    I = \frac{\pi \times (40\ \text{mm})^4}{64} = 125{,}700\ \text{mm}^4 \qquad F_{b} = \frac{\pi^2 \times 200{,}000\ \text{N/mm}^2 \times 125{,}700\ \text{mm}^4}{(1{,}100\ \text{mm})^2} = 205{,}000\ \text{N} = 205\ \text{kN}
     \]
 
     \[
-    F_\text{allowable} = \frac{269.2\ \text{kN}}{3} = 89.7\ \text{kN}
+    F_{allow} = \frac{205\ \text{kN}}{3} = 68.3\ \text{kN}
     \]
 
-    This is above 80.4 kN. The rod of 50 mm is safe.
+    This is above 54.6 kN, so the rod of 40 mm is safe. A rod that is 10 mm larger carries approximately three times the load.
 
-    **What the answer means:** with the rod of 40 mm, the cylinder can push with more than twice the allowable load. A blocked wing could buckle it. A rod that is only 10 mm larger carries more than twice the load.
+The calculation treats the cylinder as a solid steel column with the diameter of the rod over the whole distance between the pins. The barrel is stiffer than the rod, so the result is on the safe side. The load is assumed to act along the center line.
 
-**Assumptions:** the rod is treated as a solid steel column over the full distance between the pins. This is on the safe side, because the barrel is stiffer than the rod. The load acts along the center line. A larger rod also makes the rod-end area smaller, so the cylinder retracts faster and pulls with less force (Lesson 10.2).
+## Back to the loader
 
-??? info "Deeper look (optional): short, thick rods"
-    The Euler equation is correct only for a column that is long compared with its thickness. For a short, thick rod it gives a buckling load that is higher than the load that crushes the steel, which is not possible. Engineers then use a second equation, the Johnson equation, which also uses the yield strength of the steel. The animation changes to that equation when it is needed and says so. For the long, thin rods that are at risk on farm machines, the Euler equation is the one that applies.
+The question was why a rod bends sideways at a force that the steel can carry, and how a cylinder is checked against this failure.
+
+A long rod under compression fails by buckling, and the buckling load depends on the stiffness of the steel, the rod diameter, the length and the mounting. It does not depend on the strength of the steel. The check has three steps: the buckling load, the allowable load with a safety factor, and the comparison with the largest force on the rod.
+
+The bucket cylinders of the loader bent for two reasons. First, the bucket was tipped completely forward, so the cylinders were at full extension, and the column was at its longest. Second, the force did not come from the pump. The lever was in Hold, so the DCV blocked the ports and trapped the oil. The moving tractor pushed the bucket against the stone, and the stone pushed the rods against the trapped oil. The relief valve at the pump is not connected to a blocked cylinder, so the pressure in the cap ends rose above the relief valve setting, and the gauge at the pump did not show it. The force on the rods exceeded the buckling load. For this reason, some loader valves have a separate relief valve at the cylinder ports.
+
+The manuals of loaders therefore state that the operator does not push or level material with the bucket tipped completely forward.
+
+!!! warning "Safety and service"
+    A bent rod is replaced, not straightened. The cause is then found: a rod that is too thin for its length, a worn or seized pin, a mount that is not in line, a relief valve setting that was raised, or a force from outside on a cylinder at full extension. The last stage of a telescopic cylinder is thin and far from its base. A dump trailer therefore stands on level, firm ground before the box is raised.
 
 ## Check your understanding
 
 ??? question "Check your understanding 1: Push or pull"
-    The same cylinder pulls a load of 10,000 lb and later pushes a load of 10,000 lb. In which case can the rod buckle?
+    The same cylinder pulls a load of 10,000 lb (45 kN) and later pushes the same load. In which case can the rod buckle?
 
-    **Answer:** only when it pushes.
+    Only when it pushes. Tension keeps the rod straight. Compression loads the rod as a column, and a column can bow to the side.
 
-    **Why:** a pull keeps the rod straight. A push loads the rod as a column, and a column can bow sideways.
+??? question "Check your understanding 2: A steel of higher strength"
+    A rod has buckled. The owner orders a new rod of the same diameter in a steel of higher strength. Does this prevent the failure?
 
-??? question "Check your understanding 2: A stronger steel"
-    A rod buckled. The owner wants a new rod of the same size, made of a stronger steel. Does this help?
-
-    **Answer:** no.
-
-    **Why:** the buckling load depends on the stiffness \( E \), which is almost the same for all steels, and on the diameter and the length. Strength is not in the equation. A larger rod diameter helps.
-
-    **A common wrong answer** is "yes, a stronger steel carries more load." That is true for crushing and for pulling, but not for the buckling of a long rod.
+    No. The buckling load of a long rod depends on the modulus of elasticity, which is almost the same for all steels, and on the diameter and the length. The yield strength is not in the Euler equation. A larger rod diameter increases the buckling load.
 
 ??? question "Check your understanding 3: Half the length"
-    A cylinder is replaced by one with the same rod and half the extended length. How does the buckling load change?
+    A cylinder is replaced by one with the same rod diameter and half the extended length. How does the buckling load change?
 
-    **Answer:** it is four times larger.
+    It is 4 times as large. The length is squared in the denominator of the equation.
 
-    **Why:** the length is squared in the bottom of the equation. Half the length gives one quarter of \( L^2 \).
+??? question "Check your understanding 4: The gauge at the pump"
+    In the opening case, the gauge at the pump did not exceed the relief valve setting. Explain why the rod buckled.
 
-## On the farm
+    The lever was in Hold, so the oil in the bucket cylinders was trapped, and the pump was not connected to them. The force came from the moving tractor. The pressure in the cap ends rose above the relief valve setting, and the gauge at the pump did not measure it.
 
-**The answer to the practical question.** The force that a cylinder can give, \( p \times A \), and the load that its rod can carry are two separate limits. A long cylinder with a thin rod can push harder than its own rod can stand. On the toolbar, the wing met an obstruction, the pressure rose toward the relief valve setting, and the push passed the buckling load of the long rod. The pressure was "within limits", but the rod was not.
+## What to remember
 
-**Where to look for the risk.** Buckling is a risk for long cylinders that push: wing-fold cylinders, the lift cylinders of high-lift loaders and telescopic handlers, and long hitch or steering cylinders on wide implements. The last stage of a telescopic cylinder is thin and far from its base, which is one reason why a trailer must stand on level ground when it tips.
-
-**A bent rod.** Replace a bent rod. Do not straighten it. Then find the cause: a rod that is too thin for the length, a worn or seized pin, a mount that is out of line, or a relief valve setting that someone raised.
-
-## Common mistakes
-
-- **Checking only the force that the pressure can give.** The rod has its own limit. Check both.
-- **Using the retracted length.** The column is longest, and weakest, at full extension.
-- **Using the stroke as the length.** Use the distance between the two mounts.
-- **Choosing a stronger steel to stop buckling.** Stiffness and diameter matter, not strength. Choose a larger rod.
-- **Leaving out the safety factor.** The buckling load is the load at which the rod fails, not a working load.
-- **Mixing units.** With E in psi, use inches and pounds. With E in MPa (N/mm²), use millimeters and newtons.
-
-## Key points
-
-- Buckling is the sudden sideways bending of a long, thin rod that is pushed.
-- It can happen only when the cylinder pushes, and the risk is highest at full extension.
-- Buckling load: \( F_\text{buckle} = \pi^2 \times E \times I / (K \times L)^2 \), with \( I = \pi \times d^4 / 64 \) for a solid round rod.
+- Buckling is the sudden sideways bending of a long, thin rod under compression.
+- It occurs only when the cylinder pushes, and the risk is greatest at full extension.
+- The buckling load is \( \pi^2 \times E \times I / (K \times L)^2 \), with \( I = \pi \times d^4 / 64 \) for a solid round rod.
 - Twice the rod diameter gives 16 times the buckling load. Twice the length gives one quarter.
 - The mounting factor \( K \) is 1.0 for a pin at both ends.
-- Allowable load = buckling load / safety factor. This book uses 3.
-- The push force of a cylinder and the allowable load of its rod are separate limits. Check both.
+- The allowable load is the buckling load divided by the safety factor. This book uses 3.
+- The force that the pressure produces and the allowable load of the rod are separate limits. Both are checked.
+- A force from outside on a cylinder with trapped oil is not limited by the relief valve at the pump.
 
 ## Quick quiz
 
 Select an answer. You can try again as often as you like. Nothing is recorded.
 
 <div class="kq" data-ok="2" markdown>
-**1. When can a cylinder rod buckle?**
+**1. When can the rod of a cylinder buckle?**
 
 - When the cylinder pulls
 - When the cylinder pushes
 - In both cases
 
-Only a push loads the rod as a column. A pull keeps it straight.
+Only compression loads the rod as a column.
 {: .why }
 </div>
 
 <div class="kq" data-ok="3" markdown>
 **2. The rod diameter doubles. How does the buckling load change?**
 
-- 2 times larger
-- 4 times larger
-- 16 times larger
+- It is 2 times as large
+- It is 4 times as large
+- It is 16 times as large
 
-The area moment of inertia depends on the diameter to the fourth power.
+The area moment of inertia contains the diameter to the fourth power.
 {: .why }
 </div>
 
 <div class="kq" data-ok="2" markdown>
 **3. The extended length doubles. How does the buckling load change?**
 
-- It falls to one half
-- It falls to one quarter
+- It decreases to one half
+- It decreases to one quarter
 - It does not change
 
-The length is squared in the bottom of the equation.
+The length is squared in the denominator.
 {: .why }
 </div>
 
 <div class="kq" data-ok="2" markdown>
-**4. What is the mounting factor K for a cylinder with a pin at each end?**
+**4. What is the mounting factor K of a cylinder with a pin at each end?**
 
 - 0.5
 - 1.0
 - 2.0
 
-Pinned ends give K = 1.0. This is the usual case on farm machines.
+A pin at both ends is the usual case on agricultural machines.
 {: .why }
 </div>
 
 <div class="kq" data-ok="1" markdown>
-**5. The buckling load of a rod is 30,000 lb (or 30 kN). The safety factor is 3. What is the allowable load?**
+**5. The buckling load of a rod is 30,000 lb (135 kN), and the safety factor is 3. What is the allowable load?**
 
-- 10,000 lb (10 kN)
-- 30,000 lb (30 kN)
-- 90,000 lb (90 kN)
+- 10,000 lb (45 kN)
+- 30,000 lb (135 kN)
+- 90,000 lb (405 kN)
 
 The allowable load is the buckling load divided by the safety factor.
 {: .why }
@@ -338,71 +320,76 @@ The allowable load is the buckling load divided by the safety factor.
 
 ## Practice questions
 
-??? question "Practice 1: Buckling load"
+??? question "Practice 1: The buckling load"
     === "US customary"
 
-        A cylinder has a rod of 1.25 in and a pin at each end. The distance between the pins at full extension is 40 in. Find (a) the buckling load and (b) the allowable load with a safety factor of 3.
+        A cylinder has a rod diameter of 1.25 in and a pin at each end. The distance between the pins at full extension is 40 in. Calculate (a) the buckling load and (b) the allowable load with a safety factor of 3.
 
-        **Answer:** \( I = \pi \times 1.25^4 / 64 = 0.1198 \) in⁴. (a) \( F_\text{buckle} = \pi^2 \times 30{,}000{,}000 \times 0.1198 / 40^2 = 22{,}180 \) lb. (b) \( 22{,}180 / 3 = 7{,}390 \) lb.
+        \( I = 0.1198 \) in⁴. (a) \( F_{b} = \pi^2 \times 30{,}000{,}000 \times 0.1198 / 40^2 = 22{,}180 \) lb. (b) \( 22{,}180 / 3 = 7{,}390 \) lb.
 
     === "SI (metric)"
 
-        A cylinder has a rod of 30 mm and a pin at each end. The distance between the pins at full extension is 1,000 mm. Find (a) the buckling load and (b) the allowable load with a safety factor of 3.
+        A cylinder has a rod diameter of 30 mm and a pin at each end. The distance between the pins at full extension is 1,000 mm. Calculate (a) the buckling load and (b) the allowable load with a safety factor of 3.
 
-        **Answer:** \( I = \pi \times 30^4 / 64 = 39{,}760 \) mm⁴. (a) \( F_\text{buckle} = \pi^2 \times 200{,}000 \times 39{,}760 / 1{,}000^2 = 78{,}480 \) N = 78.5 kN. (b) \( 78.5 / 3 = 26.2 \) kN.
+        \( I = 39{,}760 \) mm⁴. (a) \( F_{b} = \pi^2 \times 200{,}000 \times 39{,}760 / 1{,}000^2 = 78{,}500 \) N, which is 78.5 kN. (b) \( 78.5 / 3 = 26.2 \) kN.
 
 ??? question "Practice 2: A free end"
     === "US customary"
 
-        The cylinder of the worked example (rod 1.5 in, length 60 in) is now fixed at its base, and its rod end is free to move sideways. What is the buckling load?
+        A cylinder has a rod diameter of 1.5 in and a length of 60 in at full extension. It is fixed at its base, and its rod end is free to move sideways. Calculate the buckling load, and compare it with the value for a pin at both ends.
 
-        **Answer:** \( K = 2.0 \), so the effective length is 120 in. \( F_\text{buckle} = \pi^2 \times 30{,}000{,}000 \times 0.2485 / 120^2 = 5{,}110 \) lb. This is one quarter of the value for a pin at both ends.
+        \( K \) = 2.0, so the effective length is 120 in. \( F_{b} = \pi^2 \times 30{,}000{,}000 \times 0.2485 / 120^2 = 5{,}110 \) lb. With a pin at both ends it is 20,440 lb, which is 4 times as large.
 
     === "SI (metric)"
 
-        The cylinder of the worked example (rod 40 mm, length 1,500 mm) is now fixed at its base, and its rod end is free to move sideways. What is the buckling load?
+        A cylinder has a rod diameter of 40 mm and a length of 1,500 mm at full extension. It is fixed at its base, and its rod end is free to move sideways. Calculate the buckling load, and compare it with the value for a pin at both ends.
 
-        **Answer:** \( K = 2.0 \), so the effective length is 3,000 mm. \( F_\text{buckle} = \pi^2 \times 200{,}000 \times 125{,}700 / 3{,}000^2 = 27{,}570 \) N = 27.6 kN. This is one quarter of the value for a pin at both ends.
+        \( K \) = 2.0, so the effective length is 3,000 mm. \( F_{b} = \pi^2 \times 200{,}000 \times 125{,}700 / 3{,}000^2 = 27{,}600 \) N, which is 27.6 kN. With a pin at both ends it is 110.2 kN, which is 4 times as large.
 
-??? question "Practice 3: Check a cylinder"
+??? question "Practice 3: A wing-fold cylinder"
     === "US customary"
 
-        A cylinder has a bore of 3.5 in and a rod of 2 in. The distance between its pins at full extension is 48 in, and the relief valve is set at 3,000 psi. Is the rod safe with a safety factor of 3?
+        The cylinder that unfolds the wing of a toolbar has a bore of 3 in, a rod diameter of 1.5 in and a pin at each end. The distance between the pins at full extension is 60 in, and the relief valve setting is 2,500 psi. State whether the rod is safe with a safety factor of 3.
 
-        **Answer:** push force: \( A = \pi \times 3.5^2 / 4 = 9.62 \) in², \( F = 3{,}000 \times 9.62 = 28{,}860 \) lb. Rod: \( I = 0.7854 \) in⁴, \( F_\text{buckle} = \pi^2 \times 30{,}000{,}000 \times 0.7854 / 48^2 = 100{,}900 \) lb, allowable \( = 33{,}640 \) lb. The allowable load is above the push force, so the rod is safe.
+        Largest force: \( 2{,}500 \times 7.07 = 17{,}670 \) lb. Buckling load: 20,440 lb, so the allowable load is 6,810 lb. The rod is not safe. A wing that is blocked can buckle it.
 
     === "SI (metric)"
 
-        A cylinder has a bore of 90 mm and a rod of 50 mm. The distance between its pins at full extension is 1,200 mm, and the relief valve is set at 20 MPa. Is the rod safe with a safety factor of 3?
+        The cylinder that unfolds the wing of a toolbar has a bore of 80 mm, a rod diameter of 40 mm and a pin at each end. The distance between the pins at full extension is 1,500 mm, and the relief valve setting is 16 MPa. State whether the rod is safe with a safety factor of 3.
 
-        **Answer:** push force: \( A = \pi \times 90^2 / 4 = 6{,}362 \) mm², \( F = 20 \times 6{,}362 = 127{,}200 \) N = 127.2 kN. Rod: \( I = 306{,}800 \) mm⁴, \( F_\text{buckle} = \pi^2 \times 200{,}000 \times 306{,}800 / 1{,}200^2 = 420{,}500 \) N = 420.5 kN, allowable \( = 140.2 \) kN. The allowable load is above the push force, so the rod is safe.
+        Largest force: \( 16 \times 5{,}027 = 80{,}400 \) N, which is 80.4 kN. Buckling load: 110.2 kN, so the allowable load is 36.7 kN. The rod is not safe. A wing that is blocked can buckle it.
 
-??? question "Practice 4: Diameter"
-    A rod is replaced by one with twice the diameter. The length and the mounts are the same. How does the buckling load change?
+??? question "Practice 4: Check a cylinder"
+    === "US customary"
 
-    **Answer:** it is 16 times larger, because \( I \) depends on \( d^4 \) and \( 2^4 = 16 \).
+        A cylinder has a bore of 3.5 in, a rod diameter of 2 in and a pin at each end. The distance between the pins at full extension is 48 in, and the relief valve setting is 3,000 psi. State whether the rod is safe with a safety factor of 3.
 
-??? question "Practice 5: Three ways"
-    State three ways to make a long cylinder safer against buckling.
+        Largest force: \( 3{,}000 \times 9.62 = 28{,}860 \) lb. \( I = 0.7854 \) in⁴, \( F_{b} = 100{,}900 \) lb, and the allowable load is 33,640 lb. This is above the largest force, so the rod is safe.
 
-    **Answer:** any three of: a larger rod, a shorter distance between the mounts, a mounting that holds the ends more firmly, a stop tube, and removing side loads (worn pins and mounts that are out of line).
+    === "SI (metric)"
 
-??? question "Practice 6: Explain"
-    Explain the answer to the practical question at the start of this lesson in two or three sentences.
+        A cylinder has a bore of 90 mm, a rod diameter of 50 mm and a pin at each end. The distance between the pins at full extension is 1,200 mm, and the relief valve setting is 20 MPa. State whether the rod is safe with a safety factor of 3.
 
-    **Answer:** a cylinder has two limits: the force that the pressure can give and the load at which its rod buckles. On a long, thin cylinder the buckling load can be lower than the force at the relief valve pressure. When the wing was blocked, the push rose above the buckling load, and the rod bent sideways.
+        Largest force: \( 20 \times 6{,}362 = 127{,}200 \) N, which is 127.2 kN. \( I = 306{,}800 \) mm⁴, \( F_{b} = 420.5 \) kN, and the allowable load is 140.2 kN. This is above the largest force, so the rod is safe.
+
+??? question "Practice 5: Four measures"
+    State four measures that reduce the risk of buckling for a long cylinder.
+
+    A larger rod, a shorter distance between the mounts, a mounting that holds the ends more firmly, a stop tube, and the removal of side loads (worn pins, and mounts that are not in line). Any four are correct.
 
 ## Challenge problem
 
-An implement builder needs a wing-fold cylinder with a distance of 80 in (2,000 mm) between its pins at full extension. The cylinder can push with 12,000 lb (48 kN) at the relief valve setting. Rods of 1.5, 1.75 and 2 in (40, 45 and 50 mm) are offered. Find the smallest rod that is safe with a safety factor of 3. Then name one change to the machine that would allow a smaller rod.
+A manufacturer of implements requires a wing-fold cylinder with a distance of 80 in (2,000 mm) between its pins at full extension. The largest force of the cylinder at the relief valve setting is 12,000 lb (48 kN). Rod diameters of 1.5, 1.75 and 2 in (40, 45 and 50 mm) are available. (a) Find the smallest rod that is safe with a safety factor of 3. (b) Name one change to the machine that permits a smaller rod. (c) The wing is folded out, and the tractor then turns so that the wing strikes a post. State whether the check of part (a) covers this case, and explain.
 
 ??? question "What a good answer includes"
-    - For each rod, calculate the area moment of inertia, then the buckling load with K = 1.0, then the allowable load.
-    - US customary: the allowable loads are about 3,830 lb, 7,100 lb and 12,110 lb. Only the rod of 2 in is above 12,000 lb.
-    - SI: the allowable loads are about 20.7 kN, 33.1 kN and 50.5 kN. Only the rod of 50 mm is above 48 kN.
-    - A change that allows a smaller rod: a shorter distance between the pins, a lower relief valve setting on this circuit, or a mounting that holds the ends more firmly.
+    - (a) For each rod: the area moment of inertia, the buckling load with \( K \) = 1.0, and the allowable load.
+    - US customary: the allowable loads are 3,830 lb, 7,100 lb and 12,110 lb. Only the rod of 2 in is above 12,000 lb.
+    - SI: the allowable loads are 20.7 kN, 33.1 kN and 50.5 kN. Only the rod of 50 mm is above 48 kN.
+    - (b) A shorter distance between the pins, a lower relief valve setting in this circuit, or a mounting that holds the ends more firmly.
+    - (c) It does not. The check uses the largest force that the pump produces. With the DCV in its center position, the oil is trapped, and a force from outside is not limited by the relief valve at the pump. The force of the post on the wing can exceed the buckling load.
 
 
 *[psi]: pounds per square inch
 *[MPa]: megapascals
 *[kN]: kilonewtons
+*[DCV]: directional control valve

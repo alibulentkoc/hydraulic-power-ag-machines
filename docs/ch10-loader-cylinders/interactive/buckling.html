@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Will the rod buckle?</title>
+<title>Buckling of the rod</title>
 <link rel="stylesheet" href="../../stylesheets/interactive.css">
 </head>
 <body>
 <div class="top">
   <div>
-    <h1>Will the rod buckle?</h1>
+    <h1>Buckling of the rod</h1>
     <p class="muted">A cylinder pushes a load. Change the rod diameter, the extended length, the mounting and the load. Compare the load with the load that buckles the rod.</p>
   </div>
   <fieldset class="units"><legend>Units</legend>
@@ -17,11 +17,11 @@
   </fieldset>
 </div>
 <details class="predict" id="predBox" open>
-  <summary><strong>Predict first.</strong> The extended length of a cylinder doubles. The rod is the same. What happens to the load that buckles the rod?</summary>
+  <summary><strong>Predict first.</strong> The extended length of a cylinder doubles. The rod is the same. How does the buckling load of the rod change?</summary>
   <div class="radios" role="group" aria-label="Prediction">
-    <label><input type="radio" name="pred" value="same"> It stays the same</label>
-    <label><input type="radio" name="pred" value="half"> It falls to one half</label>
-    <label><input type="radio" name="pred" value="quarter"> It falls to one quarter</label>
+    <label><input type="radio" name="pred" value="same"> It is the same</label>
+    <label><input type="radio" name="pred" value="half"> It decreases to one half</label>
+    <label><input type="radio" name="pred" value="quarter"> It decreases to one quarter</label>
     <button type="button" id="checkPred">Check my prediction</button>
   </div>
   <div class="feedback" id="predFb" aria-live="polite"></div>
@@ -68,7 +68,7 @@
     </table>
     <div class="status" id="status" aria-live="polite"></div>
     <details class="note"><summary><strong>Assumptions</strong></summary>
-    <p><span id="sysTxt"></span> The rod is treated as a solid steel column over the full length between the mounts. This is on the safe side, because the barrel is stiffer than the rod. The load acts along the center line, with no side load. The allowable load is the buckling load divided by a safety factor of 3. For a short, thick rod the simple equation gives too high a value, so the animation uses a second equation (Johnson) there. Use the cylinder manufacturer's chart for a real design.</p>
+    <p><span id="sysTxt"></span> The rod is treated as a solid steel column over the full length between the mounts. This is on the safe side, because the barrel is stiffer than the rod. The load acts along the center line, with no side load. The allowable load is the buckling load divided by a safety factor of 3. For a short, thick rod the Euler equation gives a value that is too high, so the animation uses the Johnson equation there. A real design uses the chart of the cylinder manufacturer.</p>
     </details>
   </section>
 </div>
@@ -129,13 +129,13 @@
     $("sys").innerHTML = g;
   }
   function describe(c) {
-    var rows = [["Mounting factor K", c.K.toFixed(1)], ["Effective length = K &#215; length", U.fl(Math.round(c.Le * 10) / 10)], ["Buckling load", U.ff(c.crit)], ["Allowable load (safety factor " + SF + ")", U.ff(c.allow)], ["Load on the rod", U.ff(c.load)], ["Load as a share of the buckling load", (100 * c.load / c.crit).toFixed(0) + "%"]];
+    var rows = [["Mounting factor K", c.K.toFixed(1)], ["Effective length = K &#215; length", U.fl(Math.round(c.Le * 10) / 10)], ["Buckling load", U.ff(c.crit)], ["Allowable load (safety factor " + SF + ")", U.ff(c.allow)], ["Load on the rod", U.ff(c.load)], ["Load as a percentage of the buckling load", (100 * c.load / c.crit).toFixed(0) + "%"]];
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
     H.tiles("tiles", [["Buckling load", U.ff(c.crit)], ["Allowable load", U.ff(c.allow), "ok"], ["Load on the rod", U.ff(c.load), c.state === 2 ? "bad" : c.state === 1 ? "warn" : ""], ["Result", c.state === 2 ? "Buckles" : c.state === 1 ? "Margin too small" : "Safe", c.state === 2 ? "bad" : c.state === 1 ? "warn" : "ok"]]);
-    var msg = c.state === 2 ? "The load is above the buckling load. The rod bends sideways and the cylinder is destroyed. Use a larger rod, a shorter cylinder or a different mounting."
-            : c.state === 1 ? "The rod does not buckle in this calculation, but the load is above the allowable load. The margin is too small: a side load, a worn mount or a shock can buckle it. Use a larger rod or reduce the load."
+    var msg = c.state === 2 ? "The load is above the buckling load. The rod bends sideways, and the cylinder is destroyed. A larger rod, a shorter cylinder or a different mounting is required."
+            : c.state === 1 ? "The rod does not buckle in this calculation, but the load is above the allowable load. The margin is too small: a side load, a worn mount or a shock load can buckle it. A larger rod or a smaller load is required."
             : "The load is below the allowable load. The rod is safe against buckling in this calculation.";
-    if (c.short) msg += " This rod is short and thick, so the simple (Euler) equation does not apply. The animation uses the Johnson equation here.";
+    if (c.short) msg += " This rod is short and thick, so the Euler equation does not apply. The animation uses the Johnson equation here.";
     var el = $("status"); el.className = "status" + (c.state ? " stall" : ""); el.textContent = msg;
   }
   function render() { var c = calc(); draw(c); describe(c); H.report(); }
@@ -146,8 +146,8 @@
   H.units(function (k) { U = SYS[k]; setd.range(U.d); setL.range(U.L); setF.range(U.F); $("sysTxt").textContent = U.txt; reset(); });
   $("reset").addEventListener("click", reset);
   H.onResize = render;
-  H.predict("quarter", "Correct.", "Not quite. It falls to one quarter.",
-    "The buckling load depends on one divided by the length squared. Twice the length gives one quarter of the buckling load. Try it: read the buckling load, double the length and read it again.");
+  H.predict("quarter", "Correct.", "Not quite. It decreases to one quarter.",
+    "The buckling load is in proportion to 1 divided by the square of the length. Twice the length gives one quarter of the buckling load. Test it: read the buckling load, double the length and read it again.");
   window.__buck = { get: calc, set: function (v) { if (v.d !== undefined) setd(v.d); if (v.L !== undefined) setL(v.L); if (v.F !== undefined) setF(v.F); if (v.m !== undefined) { st.m = v.m; $("mount").value = String(v.m); } render(); } };
 })();
 </script>
