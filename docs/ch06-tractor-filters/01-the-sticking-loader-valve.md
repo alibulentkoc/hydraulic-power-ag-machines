@@ -96,6 +96,16 @@ New oil is not clean oil. Oil from a drum often contains more particles than a m
 
 The field repair added particles of the first two origins at one time. The saw that cut the new hose left rubber and wire particles inside it. Soil entered the open ends of the hose on the ground, and dust settled in the open fittings on the tractor for an hour.
 
+## Follow one quantity of oil from the refinery to the machine
+
+The page [Contamination control](interactive/contamination.html){target="_blank" rel="noopener"} is an animation in nine parts. It follows one quantity of oil from the refinery into a machine, and the ISO 4406 code at the right changes as particles enter and as filters remove them. The section after the next explains this code. The buttons under the drawing select a part.
+
+1. Select **New oil**. Count the transfers between the refinery and the reservoir of the machine, and read the code after each transfer.
+2. Select **New parts**. Name the particles that six new components bring into a system.
+3. Select **Running**. Name the three ways in which a system in operation receives new particles.
+4. Select **Damage**. Compare the three cases of a particle and a clearance in the drawing with the description in this lesson.
+5. Read the table under the animation. For each of the four sources, state one measure that controls it.
+
 ## Why the filter did not prevent it
 
 The path of the oil gives the answer. You followed it in step 5. The replaced hose connects the DCV with the lift cylinders. When the loader is lowered for the first time after the repair, the oil in this hose flows to the DCV and passes the spool. Only then does it reach the return filter and the reservoir. The particles reach the valve before they reach the filter.
@@ -138,6 +148,8 @@ Oil at 18/16/13 contains up to 2,500 particles of 4 µm and larger, up to 640 pa
 | Piston pumps, hydraulic motors and proportional valves | 18/16/13 |
 | Servo valves | 16/14/11 |
 | For comparison: new oil from a drum | Often 21/19/16, or more particles |
+
+In the animation, select **Monitoring**. It shows where an oil sample is taken, how a particle counter counts the particles, and how the counts become the code. A sample is taken from a line with flow while the system operates, and a code that rises from one sample to the next is an early sign of wear.
 
 ## Water in the oil
 

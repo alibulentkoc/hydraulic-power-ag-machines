@@ -141,6 +141,16 @@ A pressure filter before a servo valve often has no bypass valve, so that no unf
 
 The symbol of a filter is a square that stands on one corner, with a dashed line across the flow line. The dashed line represents the element. The same symbol represents a strainer. A bypass valve is drawn as a check valve with a spring in a line around the symbol. The symbol does not state the location or the rating. The location follows from the line in which the symbol is drawn.
 
+## Filters in the animation of the oil
+
+Four parts of the page [Contamination control](interactive/contamination.html){target="_blank" rel="noopener"} show the filters of this lesson in motion.
+
+1. Select **Filtering**. Name the five devices that keep particles out or remove them, and read the code as each one starts to work.
+2. Select **Locations**. Follow the oil from the reservoir through the circuit, and name each filter with its typical rating.
+3. Select **Bypass**. Compare the symbol at the left with the section view at the right. Read the pressure drop at which the clogging indicator responds and the pressure drop at which the bypass valve opens.
+4. State what passes to the system while the bypass valve is open.
+5. Select **Beta ratio**. Read the number of particles before and after the filter, and calculate the beta ratio and the efficiency.
+
 ## Selecting and servicing a filter
 
 Four values describe a filter for a given location.

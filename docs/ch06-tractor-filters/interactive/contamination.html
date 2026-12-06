@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contamination control and oil temperature</title>
+<style>
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; src: url("../../vendor/fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; src: url("../../vendor/fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bitter"; font-weight: 700; src: url("../../vendor/fonts/bitter-latin-700-normal.woff2") format("woff2"); }
+</style>
+<style>
+/* VOICE everyday training explainer, clear and technical
+   IDEA a shop-floor training film: the illustrated contamination poster brought to life
+   PICTURE a 16:9 animated stage following one batch of oil from refinery to running machine, with dirt particles drawn as red dots
+   COLOUR white ground, cobalt machinery, hydraulic amber oil, vermilion dirt; pale cobalt stage
+   TYPE Bitter + Atkinson Hyperlegible
+   LAYOUT laptop: stage left, chapter panel with live ISO code right; phone: title, stage, controls, panel */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d14,#eef1fb);--mute:light-dark(#4a5063,#a9b0c6);
+--stage:light-dark(#eef2ff,#111830);--card:light-dark(#ffffff,#0f1528);--line:light-dark(#d3daee,#27314f);
+--cobalt:light-dark(#1240e0,#88a3ff);--steel:light-dark(#c6ccd8,#3a4359);--steel2:light-dark(#8d96a9,#5d6883);--steel3:light-dark(#5a6377,#8e99b5);
+--blue:light-dark(#2f5fe8,#4a70ee);--blued:light-dark(#163aae,#2846b8);--bluel:light-dark(#b0c1ff,#9cb1ff);
+--oil:#f2a900;--water:light-dark(#0a86c8,#4cc3ff);--oilt:light-dark(#ffe4a0,#5b4512);--dirt:light-dark(#d9380f,#ff6b3d);--good:light-dark(#1240e0,#88a3ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bitter","Atkinson Hyperlegible",sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header h1{font-size:clamp(32px,4.2vw,48px);text-wrap:balance}
+header p{color:var(--mute);margin:10px 0 0;max-width:80ch;font-size:17px}
+.main{display:grid;gap:20px;grid-template-columns:minmax(0,1fr) 330px;align-items:start;margin-top:22px}
+.stagebox{background:var(--stage);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.stage{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+button{font:600 15px "Atkinson Hyperlegible",sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover{border-color:var(--cobalt)}
+button:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+button svg{width:18px;height:18px;fill:currentColor}
+#bPlay{background:var(--cobalt);border-color:var(--cobalt);color:#fff;min-width:110px}
+.chap{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;list-style:none;padding:0;margin:12px 0 0}
+.chap button{width:100%;flex-direction:column;align-items:stretch;gap:6px;padding:8px 10px;font-size:13px;text-align:left;font-weight:500}
+.chap button[aria-current=true]{border-color:var(--cobalt);font-weight:600}
+.chap .bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.chap .bar i{display:block;height:100%;width:0;background:var(--cobalt)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.panel h2{font-size:26px;text-wrap:balance}
+#cap{margin:12px 0 0;font-size:17px;min-height:6.4em}
+.iso{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.iso .k{font-size:14px;color:var(--mute)}
+#code{font:700 clamp(38px,4vw,48px)/1 "Bitter",sans-serif;margin:6px 0 12px;font-variant-numeric:tabular-nums;transition:color .4s}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:4.4em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.row .m{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.row .m i{display:block;height:100%;background:var(--dirt);transition:width .5s,background .4s}
+.row b{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.scroll{overflow-x:auto}
+.chap .num{display:none;font:600 15px "Bitter",sans-serif}
+.chap .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+svg text{font-family:"Bitter","Atkinson Hyperlegible",sans-serif;paint-order:stroke;stroke:var(--stage);stroke-width:5px;stroke-linejoin:round}
+.ns{stroke:none}
+.lb{font-size:25px;font-weight:600;fill:var(--ink)}
+.sm{font-size:20px;font-weight:500;fill:var(--mute)}
+.pipe{fill:none;stroke:var(--steel2);stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.flow{fill:none;stroke:var(--oil);stroke-width:5;stroke-dasharray:14 16;stroke-linecap:round;stroke-linejoin:round}
+.ref h2{font-size:clamp(26px,3vw,34px)}
+.ref>p{color:var(--mute);max-width:66ch}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:15px}
+th{text-align:left;font:600 14px "Atkinson Hyperlegible",sans-serif;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:12px 10px;vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+.pill{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--dirt);margin-right:8px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.tabs .in{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font-size:16px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.unit{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-left:auto}.unit>span{font-size:14px;color:var(--mute)}.unit button[aria-pressed=true]{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
+.opt{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.opt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vh{font-size:17px;margin:14px 0 8px;color:var(--mute);font-weight:600}.vh:first-child{margin-top:0}
+@media(min-width:981px){.stick{position:sticky;top:76px}}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:20px}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}.chart.wide{grid-column:1/-1}
+.chart h3{font-size:19px}.chart .cs{margin:6px 0 10px;font-size:14.5px;color:var(--mute)}.chart .fig{background:var(--stage);border-radius:10px;touch-action:none}
+.read{margin:10px 0 0;font-size:15.5px;font-weight:500}.read b{color:var(--cobalt)}
+@media(max-width:900px){.charts{grid-template-columns:minmax(0,1fr)}.chart.wide{grid-column:auto}}
+.clock{font:600 16px "Bitter",sans-serif;margin-left:auto;font-variant-numeric:tabular-nums}
+.bigT{font:700 clamp(36px,4vw,46px)/1 "Bitter",sans-serif;margin-top:6px;font-variant-numeric:tabular-nums;transition:color .4s}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.card3{margin:0;background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .3s}
+.card3.on{border-color:var(--cobalt);box-shadow:0 0 0 2px var(--cobalt)}
+.card3 svg{display:block;width:100%;height:auto;background:var(--stage)}
+.card3 svg .sm{font-size:17px}
+.card3 figcaption{padding:14px 16px}.card3 h3{font-size:19px}.card3 p{margin:8px 0 0;font-size:15px;color:var(--mute)}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:12px}legend{font:600 16px "Bitter",sans-serif;padding:0;margin-bottom:4px}
+fieldset+fieldset{border-top:1px solid var(--line);padding-top:14px}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cmp>div{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px;align-content:start}
+.cmp>div.on{border-color:var(--cobalt);box-shadow:0 0 0 2px var(--cobalt)}
+.cmp h3{font-size:17px}.cmp dl{margin:0;display:grid;gap:6px}.cmp dt{font-size:13px;color:var(--mute)}.cmp dd{margin:0;font:700 19px/1.2 "Bitter",sans-serif;font-variant-numeric:tabular-nums}
+.verdict{font-size:14px;font-weight:600;padding:6px 10px;border-radius:8px;background:var(--stage)}.verdict.bad{background:light-dark(#fff1ec,#2a1410);color:var(--dirt)}.verdict.good{color:var(--cobalt)}
+.wl{fill:none;stroke:var(--ink);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.pl{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:9 7}
+.fd{fill:none;stroke-width:5;stroke-dasharray:4 22;stroke-linecap:round}
+@media(max-width:900px){.three,.cmp{grid-template-columns:minmax(0,1fr)}}
+.c2 h2{font-size:clamp(26px,3vw,34px)}
+.c2 .lede{color:var(--mute);max-width:66ch;margin:10px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:20px}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.box{background:var(--stage);border:1px solid var(--line);border-radius:14px}
+.eq{display:grid;gap:12px;margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.eq div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.eq h3{font-size:18px;margin-bottom:8px}
+.eq code,.f{font:600 17px/1.5 "Bitter",sans-serif;color:var(--cobalt);display:block;overflow-wrap:anywhere}
+.eq p{margin:8px 0 0;font-size:15px;color:var(--mute)}
+.calc{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;margin-top:20px;align-items:start}
+.inp{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.inp label{display:grid;gap:4px;font-size:14px;font-weight:500}
+.inp .u{display:flex;align-items:center;gap:8px}
+.inp input,.inp select{font:16px "Atkinson Hyperlegible",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;min-height:44px;padding:0 10px;width:100%}
+.inp input:focus-visible,.inp select:focus-visible{outline:3px solid var(--cobalt);outline-offset:1px}
+.inp .u span{white-space:nowrap;color:var(--mute);font-size:14px;min-width:4.5em}
+.res{display:grid;gap:16px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px}
+.big div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.big b{display:block;font:700 clamp(20px,2vw,27px)/1.15 "Bitter",sans-serif;white-space:nowrap}
+.big span{font-size:13px;color:var(--mute)}
+.big .hl{background:var(--cobalt);border-color:var(--cobalt);color:#fff}.big .hl span{color:#dfe6ff}
+.hb{display:flex;height:34px;border-radius:8px;overflow:hidden;font-size:13px;font-weight:600}
+.hb i{display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden;color:#fff;font-style:normal;transition:width .3s}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px}
+.steps b{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.steps .f{font-size:16px}
+.steps .ex{margin:6px 0 0;font-size:14.5px;color:var(--mute);line-height:1.5}
+.sym td:first-child{font:700 17px "Bitter",sans-serif;color:var(--cobalt);white-space:nowrap}
+.sym td{font-size:15px}
+@media(max-width:600px){.sym td:first-child::before{display:none}.sym td:first-child{font-size:20px}}
+.warn{background:light-dark(#fff1ec,#2a1410);border:1.5px solid var(--dirt);border-radius:10px;padding:10px 14px;font-size:15px}
+.rng{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px}
+.rng input{flex:1 1 220px;accent-color:var(--cobalt);min-height:44px}
+.vr{display:flex;gap:10px;flex-wrap:wrap}
+.vr span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px;white-space:nowrap}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+@media(max-width:800px){.two,.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){.main{grid-template-columns:minmax(0,1fr)}#cap{min-height:0}.chap{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:600px){.chap{grid-template-columns:repeat(5,minmax(0,1fr))}.chap .t{display:none}.chap .num{display:block;text-align:center}.chap button{min-height:44px;justify-content:center}#bRe .t{display:none}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0;white-space:normal}.stack td[data-l]::before{content:attr(data-l);display:block;color:var(--mute);font-size:13px;font-weight:500}.stack td:first-child{font-size:17px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="gTank" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--steel)"/><stop offset=".45" stop-color="var(--bg)"/><stop offset="1" stop-color="var(--steel2)"/></linearGradient>
+<linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--bluel)"/><stop offset=".5" stop-color="var(--blue)"/><stop offset="1" stop-color="var(--blued)"/></linearGradient>
+<pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="var(--steel)"/><line x1="0" y1="0" x2="0" y2="10" stroke="var(--steel2)" stroke-width="3"/></pattern>
+<pattern id="hatch2" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="28" height="28" fill="var(--steel)"/><line x1="0" y1="0" x2="0" y2="28" stroke="var(--steel3)" stroke-width="3"/></pattern>
+<pattern id="pleat" width="8" height="10" patternUnits="userSpaceOnUse"><rect width="8" height="10" fill="var(--bg)"/><line x1="1" y1="0" x2="1" y2="10" stroke="var(--cobalt)" stroke-width="2"/></pattern>
+</defs></svg>
+<nav class="tabs" style="padding-inline:max(4vw,16px)"><div class="in" role="tablist">
+<button role="tab" id="tb1" aria-selected="true" aria-controls="tab1">Contamination control</button>
+<button role="tab" id="tb2" aria-selected="false" aria-controls="tab2">Temperature &amp; cooling</button>
+<div class="unit" id="unitSw" role="group" aria-label="Units" hidden><span>Units</span><button id="uSI" aria-pressed="true">SI</button><button id="uUS" aria-pressed="false">US customary</button></div></div></nav>
+<div id="tab1" role="tabpanel">
+<header class="band"><div class="in">
+<h1>How dirt gets into hydraulic oil, and how to keep it out</h1>
+<p>A nine-part animation following one batch of oil from the refinery into a working machine. Watch the ISO 4406 cleanliness code climb as dirt gets in, then fall once filters and seals are in place. Oil sampling confirms the result.</p>
+
+<div class="main">
+<div>
+<div class="stagebox">
+<svg class="stage" id="stage" viewBox="0 0 1280 720" role="img" aria-label="Animated hydraulic contamination diagram">
+
+<g id="g0"></g><g id="g1"></g><g id="g2"></g><g id="g3"></g><g id="g4"></g><g id="g5"></g><g id="g6"></g><g id="g7"></g><g id="g8"></g>
+<g id="pl"></g>
+<g id="over"></g>
+</svg>
+</div>
+<div class="ctl">
+<button id="bPrev" aria-label="Previous chapter"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+<button id="bPlay" aria-label="Pause"><svg viewBox="0 0 24 24" id="icPlay"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><span id="tPlay">Pause</span></button>
+<button id="bNext" aria-label="Next chapter"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+<button id="bRe" aria-label="Replay from start"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg><span class="t">Replay</span></button>
+</div>
+<ol class="chap" id="chap"></ol>
+</div>
+
+<aside class="panel" aria-live="polite">
+<h2 id="ttl">New oil isn't clean oil</h2>
+<p id="cap"></p>
+<div class="iso">
+<div class="k" id="isoK">Oil cleanliness, ISO 4406</div>
+<div id="code">14/12/9</div>
+<div class="rows">
+<div class="row"><span>≥ 4 µm</span><span class="m"><i id="m0"></i></span><b id="n0"></b></div>
+<div class="row"><span>≥ 6 µm</span><span class="m"><i id="m1"></i></span><b id="n1"></b></div>
+<div class="row"><span>≥ 14 µm</span><span class="m"><i id="m2"></i></span><b id="n2"></b></div>
+</div>
+<p class="note">Upper limit of particles per mL for each code. The codes are illustrative values for a typical industrial system. Particles are drawn hugely enlarged.</p>
+</div>
+</aside>
+</div>
+</div></header>
+
+<section class="band ref"><div class="in">
+<h2>Four ways dirt gets in, and how to stop each one</h2>
+<p>Contamination control means keeping dirt out, removing whatever does get in, and checking the result with oil samples. Most of the dirt in a system was either added with the oil or built in with new parts, so controlling it starts before the machine runs.</p>
+<table class="stack">
+<thead><tr><th>Source</th><th>Where it comes from</th><th>Typical dirt</th><th>Control</th></tr></thead>
+<tbody>
+<tr><td><span class="pill"></span>New oil</td><td>Refinery, bulk tanks, tankers, drums, transfer hoses</td><td>Rust, dust, metal fines, water</td><td>Fill only through a filter cart; store drums indoors and on their sides; fit desiccant breathers to bulk tanks</td></tr>
+<tr><td><span class="pill"></span>Built-in</td><td>New or rebuilt reservoirs, pumps, valves, hoses, fittings, cylinders</td><td>Weld scale, casting sand, machining burrs, thread chips, sealant, rubber, paint</td><td>Clean and cap parts; flush the system through fine filters before start-up and after repairs</td></tr>
+<tr><td><span class="pill"></span>Generated</td><td>Wear in pumps, valves, cylinders and motors; oil breakdown</td><td>Metal wear particles, seal fragments, sludge</td><td>Pressure and return filters sized for the target code; change elements on differential pressure, not by the calendar</td></tr>
+<tr><td><span class="pill"></span>Ingested</td><td>Reservoir breathers, rod seals, open lids and ports, careless maintenance</td><td>Airborne dust, dirt carried in on rods, water</td><td>Breather filters, rod wipers and boots, sealed reservoirs, clean work habits</td></tr>
+</tbody>
+</table>
+<p class="note">To check the result, take samples from a live, turbulent line, count them to ISO 4406, and compare with the target code for your most sensitive component. A rising trend shows a problem before anything fails.</p>
+</div></section>
+
+
+</div>
+<div id="tab2" role="tabpanel" hidden class="c2">
+<header class="band"><div class="in">
+<h1 style="font-size:clamp(32px,4.2vw,48px);text-wrap:balance">Oil temperature: three ways to cool the same machine</h1>
+<p style="color:var(--mute);margin:10px 0 0;max-width:66ch;font-size:17px">The machine and its surroundings stay the same. Only the way its heat is removed changes: the reservoir on its own, an air-cooled oil cooler, or a water-cooled shell-and-tube cooler. The circuits are drawn with symbols in the style of ISO 1219.</p>
+<div class="opt" role="group" aria-label="Cooling option" id="optA"></div>
+<div class="main">
+<div><h3 class="vh">Realistic view</h3><div class="stagebox"><svg class="stage" id="cr" viewBox="0 0 1280 720" role="img" aria-label="Pictorial animation of the hydraulic circuit with the selected cooling option"></svg></div>
+<h3 class="vh">Circuit diagram</h3><div class="stagebox"><svg class="stage" id="cs" viewBox="0 0 1280 720" role="img" aria-label="ISO schematic of the hydraulic circuit with the selected cooling option"></svg></div>
+<div class="ctl"><button id="cPlay" aria-label="Pause"><svg viewBox="0 0 24 24" id="cIc"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg><span id="cPt">Pause</span></button>
+<button id="cRe" aria-label="Restart from cold"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg><span>Cold start</span></button>
+<span class="clock" id="clock">Running time 0.0 h</span></div></div>
+<aside class="panel stick" aria-live="polite"><h2 id="cTtl"></h2><p id="cCap" style="margin:12px 0 0;font-size:16px"></p>
+<div class="iso"><div class="k">Tank temperature now</div><div id="cTemp" class="bigT"></div>
+<div class="k" style="margin-top:12px">Heat flow right now</div>
+<div class="rows" style="margin-top:8px">
+<div class="row"><span>Made</span><span class="m"><i id="hm0" style="background:var(--dirt)"></i></span><b id="hv0"></b></div>
+<div class="row"><span>Tank walls</span><span class="m"><i id="hm1" style="background:var(--steel3)"></i></span><b id="hv1"></b></div>
+<div class="row"><span>Cooler</span><span class="m"><i id="hm2" style="background:var(--cobalt)"></i></span><b id="hv2"></b></div>
+<div class="row"><span>Heating oil</span><span class="m"><i id="hm3" style="background:var(--oil)"></i></span><b id="hv3"></b></div></div>
+<p class="note">Same values as the calculator below. Change them there and the animation follows. One hour of running passes every 1.6 seconds.</p></div></aside>
+</div></div></header>
+
+<section class="band"><div class="in">
+<h2>How each option gets rid of heat</h2>
+<div class="three">
+<figure class="card3" id="k0"><svg viewBox="0 0 400 390" role="img" aria-label="Reservoir with baffle plate, top view"><g id="fr"></g></svg>
+<figcaption><h3>Reservoir only, with a baffle</h3><p>All heat leaves through the tank walls by natural convection and radiation. A baffle plate between the return and suction ends makes the oil travel the length of the tank and back. That gives it more wall contact and time to cool, lets entrained air escape and lets dirt settle before the pump draws it in. It works only when the heat load is small for the tank's surface area.</p></figcaption></figure>
+<figure class="card3" id="k1"><svg viewBox="0 0 400 390" role="img" aria-label="Air-cooled oil cooler cutaway"><g id="fa"></g></svg>
+<figcaption><h3>Air-cooled oil cooler</h3><p>Oil flows through finned tubes while a fan blows ambient air across them. It needs only electricity, so it suits mobile machines and plants without cooling water. Its capacity drops on hot days, because it depends on the gap between oil and air temperature. Fins clog with dust, and the fan is noisy.</p></figcaption></figure>
+<figure class="card3" id="k2"><svg viewBox="0 0 400 390" role="img" aria-label="Shell-and-tube water-cooled oil cooler cutaway"><g id="fw"></g></svg>
+<figcaption><h3>Water-cooled shell and tube</h3><p>Water flows through a bundle of tubes. Oil flows around them inside the shell, and baffles steer it back and forth across the tubes. Water carries about four times more heat per kilogram than air and transfers it far better, so the cooler is compact and quiet. It needs a water supply, risks water getting into the oil if a tube leaks, and can scale or corrode. Keep the oil pressure above the water pressure, so a leak sends oil into the water rather than water into the oil.</p></figcaption></figure>
+</div>
+<p class="note">Cooler symbol in the style of ISO 1219: the filled triangles inside point outward, meaning heat leaves the oil. On the coolant lines, open triangles mean air or gas and filled triangles mean a liquid such as water.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>What temperature does to hydraulic oil</h2>
+<p class="lede">Oil viscosity falls steeply as it warms. Pumps and valves are designed for a viscosity band, typically about 16 to 36 cSt for best efficiency and wear, so the right running temperature depends on the oil grade. Drag the slider to compare grades.</p>
+<div class="two">
+<div><div class="box fig" style="min-height:380px"><svg id="vc" role="img" aria-label="Viscosity against temperature for ISO VG 32, 46 and 68 oils"></svg></div>
+<div class="legend"><span><i style="background:var(--cobalt)"></i>ISO VG 32</span><span><i style="background:var(--ink)"></i>ISO VG 46</span><span><i style="background:var(--oil)"></i>ISO VG 68</span><span><i style="background:var(--line);height:12px"></i>Optimum 16 to 36 cSt</span></div>
+<div class="rng"><label for="vt" style="font-weight:600">Oil temperature</label><input id="vt" type="range" min="0" max="100" value="50"><b id="vtv" style="white-space:nowrap">50 °C</b></div>
+<div class="vr" id="vr"></div>
+<p class="note">Curves use typical values for VI 100 mineral oils (Walther equation, ASTM D341). Check your oil's data sheet.</p></div>
+<div><table class="stack" style="margin-top:0"><thead><tr><th>Oil temperature</th><th>What happens</th></tr></thead><tbody id="ttb"></tbody></table></div>
+</div></div></section>
+
+<section class="band"><div class="in">
+<h2>The thermodynamics</h2>
+<p class="lede">At a steady temperature, heat generated equals heat removed. Until then, the difference heats the oil, and the oil's heat capacity sets how fast the temperature climbs.</p>
+<div class="eq" id="eqs"></div></div></section>
+
+<section class="band"><div class="in">
+<h2>Calculator: compare the three options</h2>
+<p class="lede">Shared values describe the machine and its surroundings. The air and water values only affect their own option. Every result and step updates as you type.</p>
+<div class="calc">
+<form class="inp" id="cf">
+<fieldset><legend>Machine and surroundings</legend>
+<label for="iq">Pump flow<span class="u"><input id="iq" type="number" value="60" min="1" step="1"><span id="u_iq">L/min</span></span></label>
+<label for="ip">System pressure<span class="u"><input id="ip" type="number" value="16" min="0.1" step="0.5"><span id="u_ip">MPa</span></span></label>
+<label for="il">Power lost as heat<span class="u"><input id="il" type="number" value="25" min="1" max="100" step="1"><span id="u_il">%</span></span></label>
+<label for="iV">Oil volume in tank<span class="u"><input id="iV" type="number" value="200" min="1" step="10"><span id="u_iV">L</span></span></label>
+<label for="it">Highest allowed oil temperature<span class="u"><input id="it" type="number" value="55" step="1"><span id="u_it">°C</span></span></label>
+<label for="ia">Ambient air temperature<span class="u"><input id="ia" type="number" value="30" step="1"><span id="u_ia">°C</span></span></label>
+<label for="iA">Reservoir surface area<span class="u"><input id="iA" type="number" value="2.5" min="0.1" step="0.1"><span id="u_iA">m²</span></span></label>
+<label for="ik">Air around the reservoir<span class="u"><select id="ik"><option value="6">Still air, k = 6</option><option value="12" selected>Free circulation, k = 12</option><option value="20">Forced air, k = 20</option></select><span id="u_ik">W/m²&middot;K</span></span></label></fieldset>
+<fieldset><legend>Air-cooled cooler</legend>
+<label for="iv">Cooler air flow<span class="u"><input id="iv" type="number" value="2000" min="1" step="100"><span id="u_iv">m³/h</span></span></label>
+<label for="iu">U value, air side<span class="u"><input id="iu" type="number" value="35" min="1" step="1"><span id="u_iu">W/m²&middot;K</span></span></label></fieldset>
+<fieldset><legend>Water-cooled shell and tube</legend>
+<label for="iw">Water inlet temperature<span class="u"><input id="iw" type="number" value="25" step="1"><span id="u_iw">°C</span></span></label>
+<label for="iwf">Water flow<span class="u"><input id="iwf" type="number" value="30" min="1" step="1"><span id="u_iwf">L/min</span></span></label>
+<label for="iuw">U value, oil to water<span class="u"><input id="iuw" type="number" value="250" min="1" step="10"><span id="u_iuw">W/m²&middot;K</span></span></label></fieldset>
+<button type="button" id="cReset">Reset to example</button>
+</form>
+<div class="res">
+<div class="cmp" id="cmp"></div>
+<div id="cWarn"></div>
+<div><h3 style="font-size:20px">Oil temperature from a cold start</h3>
+<div class="box fig" style="min-height:300px;margin-top:10px"><svg id="tc" role="img" aria-label="Tank temperature against running time for the three options"></svg></div>
+<div class="legend"><span><i style="background:var(--dirt)"></i>Reservoir only</span><span><i style="background:var(--oil)"></i>Air-cooled</span><span><i style="background:var(--cobalt)"></i>Water-cooled</span><span><i style="background:var(--ink);height:2px"></i>Your temperature limit</span></div></div>
+<div><h3 style="font-size:20px">Working for the selected option</h3><div class="opt" role="group" aria-label="Cooling option for the working" id="optB" style="margin-top:10px"></div></div>
+<ul class="steps" id="steps"></ul>
+<p class="note" id="cnote"></p>
+</div></div></div></section>
+
+<section class="band"><div class="in">
+<h2>Charts and nomograms</h2>
+<p class="lede">The same answers, read off graphs the way they were before calculators. Each chart plots your operating point from the calculator above. Drag the dots on the nomogram to change pressure and flow.</p>
+<div class="charts">
+<div class="chart"><h3>Hydraulic power nomogram</h3><p class="cs">Lay a straight line from pressure to flow. Where it crosses the middle scale is the power.</p><div class="fig" style="min-height:470px"><svg id="nm" role="img" aria-label="Nomogram: pressure, power and flow scales"></svg></div><p class="read" id="nmR"></p></div>
+<div class="chart"><h3>Reservoir heat dissipation</h3><p class="cs">Each line is one tank surface area. The first line above your point is the area the tank alone would need.</p><div class="fig" style="min-height:470px"><svg id="tk" role="img" aria-label="Heat shed by the tank against oil-to-air temperature difference"></svg></div><p class="read" id="tkR"></p></div>
+<div class="chart"><h3 id="ccH">Cooler selection curves</h3><p class="cs">Cooler makers publish curves like these. Choose the first curve that passes above your point, including margin.</p><div class="fig" style="min-height:330px"><svg id="cc" role="img" aria-label="Cooler specific heat dissipation against oil flow for a family of sizes"></svg></div><p class="read" id="ccR"></p><p class="note">Illustrative family of curves, not a real product range. Use your cooler maker's published curves for the final choice.</p></div>
+<div class="chart"><h3>Warm-up curve for any system</h3><p class="cs">Every option follows the same curve when time is counted in time constants (τ).</p><div class="fig" style="min-height:300px"><svg id="wu" role="img" aria-label="Percentage of temperature rise against time in time constants"></svg></div><p class="read" id="wuR"></p></div>
+<div class="chart wide"><h3>Oil heating across a valve</h3><p class="cs">Any pressure drop with no useful work heats the oil by a fixed amount per unit of pressure.</p><div class="fig" style="min-height:300px"><svg id="vl" role="img" aria-label="Oil temperature rise against pressure drop"></svg></div><p class="read" id="vlR"></p></div>
+</div></div></section>
+
+<section class="band"><div class="in">
+<h2>Symbols and units used in the equations</h2>
+<p class="lede">Every equation on this tab uses the symbols below. A temperature difference of 1 K is the same size as 1 °C, so K and °C are interchangeable in differences (and 1 °C of difference equals 1.8 °F).</p>
+<div class="scroll"><table class="stack sym" id="symT"><thead><tr><th>Symbol</th><th>What it is</th><th>SI unit</th><th>US unit</th><th>Typical value or note</th></tr></thead><tbody id="symB"></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Choosing between them</h2>
+<table class="stack" id="cmpT"><thead><tr><th></th><th>Reservoir only</th><th>Air-cooled</th><th>Water-cooled shell and tube</th></tr></thead><tbody>
+<tr><td>Heat it can remove</td><td>Low. Limited by tank surface area</td><td>Medium to high</td><td>High, from a small unit</td></tr>
+<tr><td>Needs</td><td>A large tank and free air around it</td><td>Electric fan, airflow, space</td><td>Cooling water supply, drains, often a thermostatic water valve</td></tr>
+<tr><td>Weak spot</td><td>Hot days and small tanks</td><td>Hot ambient air, clogged fins, fan noise</td><td>Leaks that put water in the oil, scaling, corrosion, freezing</td></tr>
+<tr><td>Typical use</td><td>Small or intermittent-duty power units</td><td>Mobile machines, plants without water</td><td>Presses, injection molding, high heat loads, hot or dusty sites</td></tr>
+</tbody></table></div></section>
+</div>
+<script>
+{
+const q=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,u)=>a+(b-a)*u;
+const ez=u=>u*u*(3-2*u);
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+const R=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
+const pr=i=>i%7==0?7.5:(i%3==0?5.2:3.6);
+const L=(x,y,t,c='lb',a='middle')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${t}</text>`;
+
+function poly(pts){const c=[0];for(let i=1;i<pts.length;i++)c.push(c[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]));
+ const T=c[c.length-1];
+ const at=d=>{d=cl(d,0,T);let i=1;while(i<c.length-1&&c[i]<d)i++;const u=(d-c[i-1])/((c[i]-c[i-1])||1);return[lerp(pts[i-1][0],pts[i][0],u),lerp(pts[i-1][1],pts[i][1],u)]};
+ return{c,T,at,f:f=>at(((f%1)+1)%1*T)}}
+
+/* ---------- component drawings ---------- */
+const reservoir=(x,y,w,h,oy,id='')=>`<g ${id?`id="${id}"`:''}>
+<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="var(--bg)" stroke="var(--steel3)" stroke-width="5"/>
+<rect x="${x+6}" y="${oy}" width="${w-12}" height="${y+h-oy-6}" rx="4" fill="var(--oilt)"/>
+<line x1="${x+6}" y1="${oy}" x2="${x+w-6}" y2="${oy}" stroke="var(--oil)" stroke-width="4"/>
+<rect x="${x-8}" y="${y-10}" width="${w+16}" height="14" rx="4" fill="var(--steel2)"/>
+<rect x="${x+20}" y="${y+28}" width="14" height="${h-60}" rx="7" fill="var(--bg)" stroke="var(--steel3)" stroke-width="3"/>
+<rect x="${x+23}" y="${oy+4}" width="8" height="${y+h-oy-40}" rx="4" fill="var(--oil)"/>
+<rect x="${x+10}" y="${y+h-2}" width="30" height="14" fill="var(--steel3)"/><rect x="${x+w-40}" y="${y+h-2}" width="30" height="14" fill="var(--steel3)"/>
+</g>`;
+const pump=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-48" y="26" width="96" height="14" rx="3" fill="var(--steel3)"/>
+<circle r="40" fill="url(#gBlue)"/><circle r="26" fill="var(--bluel)" stroke="var(--blued)" stroke-width="4"/><circle r="9" fill="var(--blued)"/>
+<rect x="38" y="-8" width="30" height="16" fill="var(--steel2)"/></g>`;
+const motor=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-58" y="28" width="116" height="12" rx="3" fill="var(--steel3)"/>
+<rect x="-56" y="-38" width="112" height="70" rx="14" fill="var(--blued)"/>
+${[-36,-18,0,18,36].map(d=>`<rect x="${d-3}" y="-38" width="6" height="70" fill="var(--blue)"/>`).join('')}
+<rect x="-70" y="-26" width="16" height="46" rx="4" fill="var(--blue)"/><rect x="-30" y="-52" width="40" height="16" rx="3" fill="var(--steel2)"/></g>`;
+const dcv=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-70" y="-30" width="140" height="60" rx="6" fill="url(#gTank)" stroke="var(--steel3)" stroke-width="3"/>
+<line x1="-23" y1="-30" x2="-23" y2="30" stroke="var(--steel3)" stroke-width="2"/><line x1="23" y1="-30" x2="23" y2="30" stroke="var(--steel3)" stroke-width="2"/>
+<rect x="-108" y="-20" width="38" height="40" rx="5" fill="var(--blued)"/><rect x="70" y="-20" width="0" height="0"/>
+<circle cx="-89" cy="0" r="6" fill="var(--dirt)"/></g>`;
+const flowc=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-26" y="-17" width="52" height="34" rx="5" fill="var(--steel)" stroke="var(--steel3)" stroke-width="3"/>
+<rect x="-6" y="-38" width="12" height="22" fill="var(--steel3)"/><rect x="-14" y="-46" width="28" height="10" rx="4" fill="var(--blued)"/>
+<path d="M-16 8 L16 -8" stroke="var(--blued)" stroke-width="3"/><path d="M10 -12 L17 -8 L12 -2" fill="none" stroke="var(--blued)" stroke-width="3"/></g>`;
+const cylH=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-130" y="10" width="24" height="10" fill="var(--steel3)"/>
+<rect x="-108" y="-28" width="190" height="56" rx="8" fill="var(--oil)" stroke="#c98a00" stroke-width="3"/>
+<rect x="-118" y="-34" width="22" height="68" rx="4" fill="var(--steel2)"/><rect x="70" y="-34" width="22" height="68" rx="4" fill="var(--steel2)"/>
+<rect x="92" y="-8" width="50" height="16" fill="var(--steel)" stroke="var(--steel3)" stroke-width="2"/>
+<circle cx="-60" cy="-30" r="7" fill="var(--steel3)"/><circle cx="40" cy="-30" r="7" fill="var(--steel3)"/></g>`;
+const hoses=(x,y)=>`<g transform="translate(${x} ${y})">
+<path d="M-80 -20 C -40 -60, 20 20, 70 -30" fill="none" stroke="var(--ink)" stroke-width="13" stroke-linecap="round"/>
+<path d="M-90 30 C -30 0, 30 60, 80 25" fill="none" stroke="var(--ink)" stroke-width="13" stroke-linecap="round"/>
+${[[-84,-18],[72,-30],[-92,30],[82,24]].map(p=>`<rect x="${p[0]-12}" y="${p[1]-11}" width="24" height="22" rx="3" fill="var(--steel2)"/>`).join('')}</g>`;
+const hexN=(cx,cy,r)=>`<polygon points="${[0,1,2,3,4,5].map(k=>{const a=Math.PI/3*k;return(cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)}).join(' ')}" fill="var(--steel)" stroke="var(--steel3)" stroke-width="3"/>`;
+const fittings=(x,y)=>`<g transform="translate(${x} ${y})">${hexN(-40,0,32)}<circle cx="-40" cy="0" r="14" fill="var(--stage)" stroke="var(--steel3)" stroke-width="3"/>
+<rect x="10" y="-22" width="44" height="44" fill="var(--steel)" stroke="var(--steel3)" stroke-width="3"/>
+${[0,1,2,3,4].map(k=>`<line x1="${54+k*9}" y1="-16" x2="${50+k*9}" y2="16" stroke="var(--steel3)" stroke-width="3"/>`).join('')}
+<rect x="54" y="-16" width="44" height="32" fill="none" stroke="var(--steel3)" stroke-width="3"/></g>`;
+const filt=(x,y,h,w=40)=>`<rect x="${x-w/2-8}" y="${y-12}" width="${w+16}" height="24" rx="4" fill="var(--steel3)"/>
+<rect x="${x-w/2}" y="${y+12}" width="${w}" height="${h}" rx="${w/2.6}" fill="url(#pleat)" stroke="var(--cobalt)" stroke-width="3"/>`;
+
+/* ---------- scene 1: fluid handling ---------- */
+const P1=poly([[190,335],[570,335],[990,335],[1230,335],[1230,390],[90,390],[90,675],[330,675],[880,675]]);
+const stopD=[P1.c[0],P1.c[1],P1.c[2],P1.c[7],P1.c[8]];
+q('g0').innerHTML=`
+<path id="p1" d="M150 335 H1230 V390 H90 V675 H1000" fill="none" stroke="var(--oil)" stroke-width="16" stroke-linejoin="round" opacity=".35"/>
+<path id="p1f" d="M150 335 H1230 V390 H90 V675 H1000" class="flow" stroke-width="6"/>
+<path d="M985 660 L1012 675 L985 690z" fill="var(--oil)"/>
+<g id="st0">${L(195,58,'Refinery')}
+<rect x="80" y="90" width="24" height="150" fill="var(--steel2)"/><rect x="122" y="112" width="24" height="128" fill="var(--steel2)"/>
+<rect x="160" y="168" width="34" height="70" fill="var(--steel3)"/>
+<rect x="66" y="232" width="190" height="88" rx="4" fill="url(#gTank)" stroke="var(--steel3)" stroke-width="3"/>
+${[0,1,2,3].map(k=>`<rect x="${84+k*42}" y="252" width="24" height="18" fill="var(--bluel)"/>`).join('')}
+<circle cx="278" cy="262" r="52" fill="url(#gTank)" stroke="var(--steel3)" stroke-width="3"/><rect x="250" y="306" width="56" height="14" fill="var(--steel3)"/></g>
+<g id="st1">${L(570,58,'Bulk storage')}
+<rect x="455" y="200" width="140" height="120" fill="url(#gTank)" stroke="var(--steel3)" stroke-width="3"/><path d="M455 200 Q525 158 595 200z" fill="var(--steel)" stroke="var(--steel3)" stroke-width="3"/>
+<rect x="606" y="240" width="92" height="80" fill="url(#gTank)" stroke="var(--steel3)" stroke-width="3"/><path d="M606 240 Q652 214 698 240z" fill="var(--steel)" stroke="var(--steel3)" stroke-width="3"/>
+${[230,260,290].map(v=>`<line x1="455" y1="${v}" x2="595" y2="${v}" stroke="var(--steel2)" stroke-width="2"/>`).join('')}</g>
+<g id="st2">${L(990,58,'Tanker transport')}
+<rect x="770" y="168" width="330" height="104" rx="52" fill="url(#gTank)" stroke="var(--steel3)" stroke-width="3"/>
+<rect x="768" y="270" width="444" height="16" fill="var(--steel3)"/>
+<path d="M1110 285 V205 Q1110 192 1124 192 H1178 Q1196 192 1202 210 L1214 250 V285z" fill="var(--oil)" stroke="#c98a00" stroke-width="3"/>
+<path d="M1150 204 H1180 Q1188 204 1191 212 L1200 240 H1150z" fill="var(--bluel)"/>
+<rect x="1100" y="150" width="12" height="122" fill="var(--steel2)"/>
+${[815,872,1040,1170].map(v=>`<circle cx="${v}" cy="298" r="23" fill="var(--ink)"/><circle cx="${v}" cy="298" r="9" fill="var(--steel)"/>`).join('')}</g>
+<g id="st3">${L(330,445,'Shipping drum')}
+<rect x="272" y="462" width="116" height="180" rx="10" fill="var(--steel3)"/>
+<rect x="272" y="462" width="44" height="180" rx="10" fill="var(--steel2)" opacity=".7"/>
+${[500,552,604].map(v=>`<rect x="268" y="${v}" width="124" height="8" rx="3" fill="var(--ink)" opacity=".55"/>`).join('')}
+<rect x="350" y="455" width="18" height="10" fill="var(--ink)"/></g>
+<g id="st4">${L(880,442,'Your reservoir')}${reservoir(700,468,360,180,532)}</g>
+<g id="tok"><path d="M0 -26 C 14 -8, 20 2, 20 10 A 20 20 0 0 1 -20 10 C -20 2, -14 -8, 0 -26z" fill="var(--oil)" stroke="#c98a00" stroke-width="3"/></g>`;
+
+/* ---------- scene 2: new equipment ---------- */
+const comps=[[180,'Pump','casting sand',pump(180,212)],[420,'Valve','machining burrs',`<g transform="translate(420 212)">${dcv(20,0).replace('translate(20 0)','translate(20 0)')}</g>`],[660,'Fittings','thread chips',fittings(660,212)],[880,'Hoses','cut rubber',hoses(880,212)],[1110,'Cylinder','paint, honing grit',cylH(1110,212)]];
+q('g1').innerHTML=`
+${reservoir(440,470,400,210,548)}
+<g id="c0"><path d="M446 474 l12 10 l12 -10 l12 10 l12 -10 l12 10 l12 -10 l12 10 l12 -10 l12 10" fill="none" stroke="var(--dirt)" stroke-width="4"/>
+<path d="M834 474 l-12 10 l-12 -10 l-12 10 l-12 -10 l-12 10 l-12 -10 l-12 10" fill="none" stroke="var(--dirt)" stroke-width="4"/>
+${L(862,560,'Reservoir welds','lb','start')}${L(862,588,'weld scale, spatter','sm','start')}</g>
+${comps.map((c,k)=>`<g id="c${k+1}">${L(c[0],84,c[1])}${L(c[0],112,c[2],'sm')}${c[3]}</g>`).join('')}`;
+
+/* ---------- scenes 3 & 4: circuit ---------- */
+const LOOP=poly([[300,625],[200,612],[200,320],[600,320],[740,305],[960,305],[960,190],[1010,190],[1060,215],[1060,490],[1010,510],[930,510],[930,335],[740,335],[660,350],[660,440],[480,440],[480,560],[380,630],[300,625]]);
+const fracOf=(i,extra)=> (LOOP.c[i]+extra)/LOOP.T;
+const circuit=(s)=>`
+${reservoir(80,470,440,200,522)}
+<path class="pipe" d="M200 470 V612" stroke-width="10"/>
+<path class="pipe" d="M200 392 V320 H600"/><path class="pipe" d="M740 305 H960 V190 H1010"/><path class="pipe" d="M740 335 H930 V510 H1010"/><path class="pipe" d="M660 350 V440 H480 V530"/>
+<g id="fl${s}"><path class="flow" d="M200 392 V320 H600"/><path class="flow" d="M740 305 H960 V190 H1010"/><path class="flow" d="M1010 510 H930 V335 H740"/><path class="flow" d="M660 350 V440 H480 V530"/></g>
+${pump(200,430)}${motor(330,430)}
+<line x1="330" y1="284" x2="330" y2="306" stroke="var(--steel3)" stroke-width="5"/>
+<circle cx="330" cy="262" r="23" fill="var(--bg)" stroke="var(--steel3)" stroke-width="5"/><line id="ndl${s}" x1="330" y1="262" x2="330" y2="246" stroke="var(--dirt)" stroke-width="3"/>
+<rect x="312" y="305" width="36" height="30" rx="4" fill="var(--steel)" stroke="var(--steel3)" stroke-width="3"/>
+${dcv(670,320)}${flowc(850,305)}
+<rect x="995" y="140" width="130" height="30" rx="5" fill="var(--steel2)"/><rect x="995" y="525" width="130" height="30" rx="5" fill="var(--steel2)"/>
+<rect x="1012" y="170" width="96" height="355" fill="var(--oilt)" stroke="var(--blued)" stroke-width="4"/>
+<rect id="rod${s}" x="1050" y="40" width="20" height="260" fill="var(--steel)" stroke="var(--steel3)" stroke-width="2"/>
+<rect id="pis${s}" x="1014" y="330" width="92" height="30" fill="var(--blued)"/>
+<circle id="eye${s}" cx="1060" cy="40" r="14" fill="var(--steel2)"/>
+<rect x="1046" y="136" width="28" height="10" rx="3" fill="var(--ink)"/>
+<rect x="97" y="458" width="36" height="14" rx="4" fill="var(--steel3)"/>
+${L(186,365,'Pump','sm','end')}${L(398,446,'Motor','sm','start')}${L(330,368,'Relief valve','sm')}${L(680,384,'Directional valve','sm','start')}${L(850,256,'Flow control','sm')}${L(1124,360,'Cylinder','sm','start')}${L(300,704,'Reservoir','sm')}`;
+q('g2').innerHTML=circuit(3)+`
+<circle id="hiP" cx="200" cy="430" r="58" fill="none" stroke="var(--dirt)" stroke-width="5" stroke-dasharray="8 8"/>
+<circle id="hiR" cx="1060" cy="150" r="46" fill="none" stroke="var(--dirt)" stroke-width="5" stroke-dasharray="8 8"/>
+<circle id="hiB" cx="115" cy="455" r="38" fill="none" stroke="var(--dirt)" stroke-width="5" stroke-dasharray="8 8"/>
+${L(1086,96,'Rod seal','sm','start')}${L(115,416,'Breather','sm')}`;
+q('g3').innerHTML=circuit(4)+`
+<g id="fB"><rect x="93" y="410" width="44" height="52" rx="12" fill="url(#pleat)" stroke="var(--cobalt)" stroke-width="3"/><rect x="88" y="404" width="54" height="10" rx="4" fill="var(--steel3)"/>${L(86,424,'Breather','sm','end')}${L(86,448,'filter','sm','end')}</g>
+<g id="fC"><path d="M612 610 C 570 612, 560 600, 522 600" fill="none" stroke="var(--ink)" stroke-width="9"/><path d="M612 640 C 570 640, 560 630, 522 630" fill="none" stroke="var(--ink)" stroke-width="9"/>
+<rect x="608" y="586" width="250" height="70" rx="8" fill="var(--steel)" stroke="var(--steel3)" stroke-width="3"/>
+<circle cx="672" cy="576" r="24" fill="url(#gBlue)"/>
+<rect x="756" y="530" width="48" height="92" rx="16" fill="url(#pleat)" stroke="var(--cobalt)" stroke-width="3"/><rect x="750" y="522" width="60" height="12" rx="4" fill="var(--steel3)"/>
+<circle cx="640" cy="664" r="14" fill="var(--ink)"/><circle cx="826" cy="664" r="14" fill="var(--ink)"/>
+${L(870,612,'Filter cart','sm','start')}${L(870,638,'filtered filling','sm','start')}</g>
+<g id="fP">${filt(450,320,62)}${L(450,290,'Pressure filter','sm')}</g>
+<g id="fR">${filt(565,440,58,46)}${L(606,494,'Return filter','sm','start')}</g>
+<g id="fW"><rect x="1040" y="124" width="40" height="14" rx="4" fill="var(--cobalt)"/><circle cx="1060" cy="140" r="44" fill="none" stroke="var(--cobalt)" stroke-width="4"/>${L(1112,104,'Rod wiper','sm','start')}</g>`;
+
+/* ---------- scene 5: monitoring ---------- */
+q('g4').innerHTML=`
+${L(220,140,'Sample a live line')}
+<rect x="30" y="186" width="400" height="28" fill="var(--steel2)"/><path class="flow" id="p5f" d="M30 200 H430"/>
+<rect x="206" y="214" width="28" height="44" fill="var(--steel3)"/><rect x="180" y="226" width="80" height="12" rx="5" fill="var(--blued)"/>
+<line x1="220" y1="258" x2="220" y2="372" stroke="var(--steel3)" stroke-width="6"/>
+<line id="drip" x1="220" y1="372" x2="220" y2="600" stroke="var(--oil)" stroke-width="5"/>
+<rect x="198" y="360" width="44" height="34" rx="4" fill="var(--bg)" stroke="var(--steel3)" stroke-width="4"/>
+<rect x="160" y="390" width="120" height="216" rx="16" fill="var(--bg)" stroke="var(--steel3)" stroke-width="5"/>
+<rect id="bfill" x="166" y="600" width="108" height="0" rx="10" fill="var(--oil)"/>
+${L(650,140,'Particle counter')}
+<rect x="470" y="168" width="360" height="440" rx="18" fill="var(--steel)" stroke="var(--steel3)" stroke-width="4"/>
+<rect x="632" y="178" width="36" height="300" rx="6" fill="var(--oilt)" stroke="var(--steel3)" stroke-width="3"/>
+<rect x="500" y="334" width="80" height="32" rx="6" fill="var(--blued)"/><rect id="det" x="720" y="334" width="80" height="32" rx="6" fill="var(--steel3)"/>
+<line x1="580" y1="350" x2="720" y2="350" stroke="var(--cobalt)" stroke-width="4" stroke-dasharray="6 5"/>
+<rect x="494" y="494" width="312" height="100" rx="10" fill="var(--ink)"/>
+<g id="scr" font-size="22">${['≥ 4 µm','≥ 6 µm','≥ 14 µm'].map((s,k)=>`<text x="512" y="${528+k*28}" class="ns" fill="var(--bg)" font-weight="500">${s}</text><text id="sc${k}" x="788" y="${528+k*28}" class="ns" fill="var(--oil)" text-anchor="end" font-weight="600">0</text>`).join('')}</g>
+<g id="card"><rect x="866" y="168" width="384" height="440" rx="18" fill="var(--card)" stroke="var(--cobalt)" stroke-width="4"/>
+${L(1058,226,'ISO 4406 result','sm')}
+<text x="1058" y="318" text-anchor="middle" font-size="76" font-weight="700" fill="var(--cobalt)">16/14/11</text>
+${L(1058,382,'Target 17/15/12','lb')}
+<g id="ok"><rect x="926" y="420" width="264" height="58" rx="29" fill="var(--cobalt)"/><text x="1058" y="458" text-anchor="middle" font-size="25" font-weight="600" fill="#fff" class="ns">Within target</text></g>
+${L(1058,530,'Exclude, remove, monitor','lb')}${L(1058,566,'then trend every sample','sm')}</g>`;
+
+
+/* ---------- damage scene: particle size vs clearance ---------- */
+const X0=[48,475,902],PT=[0,5.5,11];
+const DT=[['Smaller than clearance','Abrasion','Particles scrape both surfaces','and wear the gap wider'],
+ ['Equal to clearance','Silting and sticking','Particles wedge in the gap,','block flow and jam parts'],
+ ['Greater than clearance','Crushing','A large particle blocks the gap,','then breaks into small ones']];
+q('g5').innerHTML=DT.map((d,k)=>{const x=X0[k],c=x+165;return `<g id="dp${k}">
+${L(c,96,d[0])}
+<clipPath id="dc${k}"><rect x="${x-40}" y="120" width="410" height="420"/></clipPath>
+<g clip-path="url(#dc${k})"><path id="df${k}" class="flow" d="M${x-40} 330 H${x+370}"/><g id="dd${k}"></g>
+<rect id="dt${k}" x="${x}" y="150" width="330" height="150" fill="url(#hatch2)" stroke="var(--steel3)" stroke-width="3"/>
+<rect x="${x}" y="360" width="330" height="150" fill="url(#hatch2)" stroke="var(--steel3)" stroke-width="3"/>
+<g id="ds${k}"></g></g>
+${L(c,572,d[1])}${L(c,604,d[2],'sm')}${L(c,630,d[3],'sm')}</g>`}).join('')+`<g id="clr"><path d="M382 300 h12 M388 300 V360 M382 360 h12" stroke="var(--ink)" stroke-width="2.5" fill="none"/><path d="M388 360 V516" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4"/>${L(388,540,'Clearance','sm')}</g>`;
+const blob=(x,y,r,i,rot)=>{let pts=[];for(let k=0;k<8;k++){const a=k/8*6.283+rot,rr=r*(.72+.42*R(i,30+k));pts.push((x+Math.cos(a)*rr).toFixed(1)+','+(y+Math.sin(a)*rr).toFixed(1))}
+ return `<polygon points="${pts.join(' ')}" fill="var(--dirt)" stroke="var(--bg)" stroke-width="2"/>`};
+const scr=(x,n,seed)=>{let h='';for(let j=0;j<n;j++){const sx=x+15+R(j+seed,40)*280,w=14+R(j+seed,41)*30,top=R(j+seed,42)<.5;
+ h+=`<line x1="${sx.toFixed(0)}" y1="${top?303:357}" x2="${(sx+w).toFixed(0)}" y2="${top?303:357}" stroke="var(--dirt)" stroke-width="4"/>`;}return h};
+
+
+/* ---------- filter & bypass scene ---------- */
+const arc=(cx,cy,r,a0,a1)=>{const p=a=>[cx+r*Math.sin(a*Math.PI/180),cy-r*Math.cos(a*Math.PI/180)];const A=p(a0),B=p(a1);return `M${A[0].toFixed(1)} ${A[1].toFixed(1)} A${r} ${r} 0 ${a1-a0>180?1:0} 1 ${B[0].toFixed(1)} ${B[1].toFixed(1)}`};
+const dpA=v=>-120+240*v/2.5;
+const spring=(x,y1,y2,w=14,n=6)=>{let d=`M${x} ${y1}`;for(let k=1;k<=n*2;k++){const y=lerp(y1,y2,k/(n*2+1));d+=` L${x+(k%2?w:-w)} ${y.toFixed(1)}`}return d+` L${x} ${y2}`};
+const springH=(y,x1,x2,h=12,n=5)=>{let d=`M${x1} ${y}`;for(let k=1;k<=n*2;k++){const x=lerp(x1,x2,k/(n*2+1));d+=` L${x.toFixed(1)} ${y+(k%2?h:-h)}`}return d+` L${x2} ${y}`};
+q('g6').innerHTML=`
+${L(300,40,'Schematic symbol')}${L(880,40,'Inside the filter')}
+<path class="pipe" d="M300 680 V70" stroke-width="8" stroke="var(--ink)"/>
+<path class="pipe" d="M300 560 H500 V180 H300" stroke-width="8" stroke="var(--ink)"/>
+<path d="M286 86 L300 62 L314 86z" fill="var(--ink)"/>
+<path id="sfm" class="flow" d="M300 680 V70"/><path id="sfb" class="flow" d="M300 560 H500 V180 H300" opacity="0"/>
+<polygon points="300,260 410,370 300,480 190,370" fill="var(--bg)" stroke="var(--ink)" stroke-width="6"/>
+<line id="sel" x1="200" y1="370" x2="400" y2="370" stroke="var(--cobalt)" stroke-width="6" stroke-dasharray="16 10"/>
+<circle cx="300" cy="560" r="10" fill="var(--ink)"/><circle cx="300" cy="180" r="10" fill="var(--ink)"/>
+<rect x="478" y="300" width="44" height="140" fill="var(--bg)"/>
+<path d="M470 400 L500 432 L530 400" fill="none" stroke="var(--ink)" stroke-width="6"/>
+<line x1="500" y1="432" x2="500" y2="440" stroke="var(--ink)" stroke-width="8"/>
+<circle id="sball" cx="500" cy="402" r="20" fill="var(--steel)" stroke="var(--ink)" stroke-width="5"/>
+<path id="sspr" d="" fill="none" stroke="var(--ink)" stroke-width="4"/>
+<line x1="500" y1="300" x2="500" y2="306" stroke="var(--ink)" stroke-width="8"/>
+${L(180,378,'Element','sm','end')}${L(540,372,'Bypass','sm','start')}${L(540,398,'check valve','sm','start')}${L(318,700,'In','sm','start')}${L(326,92,'Out','sm','start')}
+<rect x="680" y="140" width="380" height="90" rx="10" fill="url(#gTank)" stroke="var(--steel3)" stroke-width="4"/>
+<rect x="640" y="166" width="44" height="38" fill="var(--steel2)"/><rect x="1056" y="166" width="44" height="38" fill="var(--steel2)"/>
+<path d="M700 230 H1040 V580 Q1040 630 990 630 H750 Q700 630 700 580z" fill="var(--oilt)" stroke="var(--steel3)" stroke-width="5"/>
+<path d="M640 185 H726 V600" fill="none" stroke="var(--oil)" stroke-width="22" opacity=".45"/>
+<path d="M870 270 V185 H1100" fill="none" stroke="var(--oil)" stroke-width="22" opacity=".45"/>
+<rect x="770" y="260" width="200" height="330" rx="8" fill="url(#pleat)" stroke="var(--cobalt)" stroke-width="4"/>
+<rect id="cake" x="764" y="262" width="14" height="326" fill="var(--dirt)" opacity="0"/>
+<rect x="848" y="262" width="44" height="326" fill="var(--oilt)" stroke="var(--steel3)" stroke-width="3"/>
+${[300,340,380,420,460,500,540].map(y=>`<circle cx="870" cy="${y}" r="5" fill="var(--steel3)"/>`).join('')}
+<path d="M726 156 H870" stroke="var(--steel3)" stroke-width="22" fill="none"/>
+<path d="M726 156 H870" stroke="var(--oilt)" stroke-width="15" fill="none"/>
+<path id="cfb" class="flow" d="M640 185 H726 V156 H870 V185 H1100" opacity="0"/>
+<path id="cfm" class="flow" d="M640 185 H726 V430 H770 M870 560 V185 H1100"/>
+<line x1="812" y1="144" x2="812" y2="168" stroke="var(--ink)" stroke-width="5"/>
+<path id="cspr" d="" fill="none" stroke="var(--ink)" stroke-width="3"/>
+<circle id="cball" cx="800" cy="156" r="10" fill="var(--steel)" stroke="var(--ink)" stroke-width="3"/>
+<rect id="ind" x="988" y="114" width="26" height="28" rx="5" fill="var(--steel2)"/>
+${L(760,122,'Bypass valve','sm')}${L(1000,100,'Clog indicator','sm')}${L(636,192,'In','sm','end')}${L(1108,160,'Out','sm','start')}${L(870,668,'Element traps dirt on its outer surface','sm')}
+${L(1172,300,'Pressure drop','sm')}
+<path d="${arc(1172,400,62,-120,dpA(1.3))}" stroke="var(--cobalt)" stroke-width="12" fill="none"/>
+<path d="${arc(1172,400,62,dpA(1.3),dpA(1.7))}" stroke="var(--oil)" stroke-width="12" fill="none"/>
+<path d="${arc(1172,400,62,dpA(1.7),120)}" stroke="var(--dirt)" stroke-width="12" fill="none"/>
+<line id="gn" x1="1172" y1="400" x2="1172" y2="352" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><circle cx="1172" cy="400" r="8" fill="var(--ink)"/>
+<text id="gv" x="1172" y="500" text-anchor="middle" class="lb">20 kPa</text>${L(1172,530,'Bypass opens','sm')}${L(1172,554,'at 170 kPa','sm')}`;
+const SM=poly([[300,690],[300,382]]),SB=poly([[300,690],[300,560],[500,560],[500,180],[300,180],[300,40]]);
+const CB=poly([[640,185],[726,185],[726,156],[870,156],[870,185],[1110,185]]);
+const dpOf=t=>t<11.5?0.2+1.5*Math.pow(seg(t,3,11.5),1.6):1.7+0.06*seg(t,11.5,12.5);
+
+
+/* ---------- beta ratio scene ---------- */
+const BL=[[2,'50%',500000],[10,'90%',100000],[20,'95%',50000],[75,'98.7%',13333],[200,'99.5%',5000],[1000,'99.9%',1000]];
+const sub=(a,b)=>`<tspan>${a}</tspan><tspan font-size="22" dy="9">${b}</tspan><tspan dy="-9"> </tspan>`;
+q('g7').innerHTML=`
+<text x="300" y="72" text-anchor="middle" class="sm">Upstream, particles &gt; 5 µm</text><text id="bu" x="300" y="106" text-anchor="middle" class="lb">0</text>
+<text x="950" y="72" text-anchor="middle" class="sm">Downstream, particles &gt; 5 µm</text><text id="bd" x="950" y="106" text-anchor="middle" class="lb">0</text>
+<rect x="40" y="130" width="540" height="170" fill="var(--dirt)" opacity=".16"/>
+<rect x="650" y="130" width="590" height="170" fill="var(--oil)" opacity=".2"/>
+<path class="flow" id="bfl" d="M40 215 H1240" opacity=".6"/>
+<rect x="580" y="122" width="70" height="186" fill="url(#pleat)" stroke="var(--cobalt)" stroke-width="4"/>
+<rect x="572" y="112" width="86" height="14" rx="4" fill="var(--steel3)"/><rect x="572" y="304" width="86" height="14" rx="4" fill="var(--steel3)"/>
+${L(615,346,'Filter','sm')}
+<g id="bf1"><text x="40" y="420" class="lb" font-size="32">${sub('β','x')}= n upstream ÷ n downstream</text>
+<text x="40" y="452" class="sm">n = number of particles larger than x µm</text></g>
+<g id="bf2"><text x="40" y="510" class="lb" font-size="32" fill="var(--cobalt)">${sub('β','5')}= 1,000,000 ÷ 1,000 = 1,000</text></g>
+<g id="bf3"><text x="40" y="580" class="lb" font-size="32">Efficiency = (β - 1) ÷ β × 100</text>
+<text x="40" y="630" class="lb" font-size="32" fill="var(--cobalt)">= (1,000 - 1) ÷ 1,000 × 100 = 99.9%</text></g>
+<g id="bt">${L(700,396,'Beta','sm','start')}${L(900,396,'Efficiency','sm','end')}${L(1236,396,'Passing per million','sm','end')}
+${BL.map((b,k)=>{const y=438+k*44;return `<g id="br${k}"><text x="700" y="${y}" class="lb" font-size="24">β ${b[0].toLocaleString('en-US')}</text>${L(900,y,b[1],'lb','end')}
+<rect x="916" y="${y-17}" width="190" height="18" rx="3" fill="var(--line)"/><rect id="bb${k}" x="916" y="${y-17}" width="0" height="18" rx="3" fill="var(--dirt)"/>
+${L(1236,y,b[2].toLocaleString('en-US'),'lb','end')}</g>`}).join('')}</g>`;
+
+
+/* ---------- filter locations scene ---------- */
+const FL=poly([[300,640],[460,630],[570,630],[600,630],[600,420],[960,420],[1000,420],[1000,200],[700,200],[620,200],[540,185],[330,185],[330,120],[220,85],[110,120],[110,215],[540,215],[640,230],[640,330],[420,330],[420,520],[300,640]]);
+const FCAP=[[FL.c[1]+55,[515,630],[44,12]],[FL.c[4]+170,[770,462],[13,22]],[FL.c[7]+150,[850,250],[13,26]],[FL.c[18]+120,[520,372],[13,22]]];
+q('g8').innerHTML=`
+${reservoir(120,470,520,210,522)}
+<path class="pipe" d="M570 630 H600 V420 H960"/><path class="pipe" d="M1000 380 V200 H700"/>
+<path class="pipe" d="M540 185 H330 V122"/><path class="pipe" d="M540 215 H110 V122"/><path class="pipe" d="M640 230 V330 H420 V530"/>
+<g id="lfl"><path class="flow" d="M570 630 H600 V420 H960"/><path class="flow" d="M1000 380 V200 H700"/><path class="flow" d="M540 185 H330 V122"/><path class="flow" d="M110 122 V215 H540"/><path class="flow" d="M640 230 V330 H420 V530"/></g>
+<rect x="456" y="610" width="116" height="40" rx="12" fill="url(#pleat)" stroke="var(--oil)" stroke-width="4"/>
+${pump(1000,420)}${cylH(222,88)}${dcv(620,200)}
+${filt(770,420,64)}${filt(850,200,74)}${filt(520,330,62)}
+<rect x="240" y="446" width="40" height="26" fill="url(#pleat)" stroke="var(--cobalt)" stroke-width="3"/><rect x="234" y="438" width="52" height="11" rx="4" fill="var(--steel3)"/>
+${L(222,32,'Cylinder','sm')}${L(620,150,'Directional valve','sm')}${L(812,248,'Pressure filter','sm','end')}${L(812,274,'with bypass','sm','end')}
+${L(1000,498,'Pump','sm')}${L(770,526,'Suction filter','sm')}${L(588,378,'Return filter','sm','start')}${L(515,596,'Strainer','sm')}
+${L(260,398,'Breather / filler cap','sm')}${L(200,706,'Reservoir','sm')}
+${L(880,408,'Suction line','sm')}${L(1014,300,'Pressure line','sm','start')}${L(408,300,'Return line','sm','end')}
+${[[515,630,72],[770,452,62],[850,240,66],[520,362,58],[260,456,46]].map((h,k)=>`<circle id="hl${k}" cx="${h[0]}" cy="${h[1]}" r="${h[2]}" fill="none" stroke="var(--cobalt)" stroke-width="5" stroke-dasharray="9 8"/>`).join('')}`;
+
+/* ---------- particles ---------- */
+const pool=[];for(let i=0;i<190;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('fill','var(--dirt)');c.setAttribute('stroke','var(--bg)');c.setAttribute('stroke-width','1.5');q('pl').appendChild(c);pool.push(c)}
+function paint(ps){for(let k=0;k<pool.length;k++){const c=pool[k],p=ps[k];if(p){c.setAttribute('cx',p[0].toFixed(1));c.setAttribute('cy',p[1].toFixed(1));c.setAttribute('r',p[2]);c.style.display='';c.setAttribute('opacity',p[3]??1)}else c.style.display='none'}}
+const op=(id,v)=>{const e=q(id);if(e)e.setAttribute('opacity',v.toFixed(3))};
+const bez=(a,b,u)=>{const c=[(a[0]+b[0])/2,Math.min(a[1],b[1])-70];return[(1-u)**2*a[0]+2*(1-u)*u*c[0]+u*u*b[0],(1-u)**2*a[1]+2*(1-u)*u*c[1]+u*u*b[1]]};
+const mix=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u)];
+
+function cyl(s,t){const p=345+55*Math.sin(t*2*Math.PI/4.5),top=p-260;
+ q('pis'+s).setAttribute('y',p-15);q('rod'+s).setAttribute('y',top);q('rod'+s).setAttribute('height',p-top);q('eye'+s).setAttribute('cy',top);
+ q('fl'+s).style.strokeDashoffset=-t*45;q('ndl'+s).setAttribute('transform',`rotate(${30+8*Math.sin(t*3)} 330 262)`);return top}
+const loopP=(i,t)=>{const p=LOOP.f(R(i,7)+t*.055);return[p[0]+(R(i,8)-.5)*9,p[1]+(R(i,9)-.5)*9]};
+const sp3=i=>[96+R(i,1)*405,532+R(i,2)*124];
+
+/* ---------- scenes ---------- */
+const S=[
+{t:'New oil isn\'t clean oil',n:'New oil',g:'g0',dur:16.5,beats:[
+ [0,'Hydraulic oil leaves the refinery fairly clean. Follow one batch on its way to your machine.',[14,12,9]],
+ [4.5,'Each transfer into bulk storage tanks adds rust, dust and water from the tank walls and air.',[16,14,11]],
+ [8,'Tanker hoses, couplings and tank walls add more dirt in transit.',[18,16,13]],
+ [11.8,'Drums are filled from shared lines and breathe in dust and moisture while they sit in storage.',[20,18,15]],
+ [13.8,'Poured straight in, this "new" oil is already dirtier than many systems allow, and all of that dirt ends up in the reservoir.',[21,19,16]]],
+ draw(t){
+  for(let k=0;k<5;k++)op('st'+k,ez(seg(t,k*.25,k*.25+.5)));
+  q('p1f').style.strokeDashoffset=-t*40;
+  const sch=[[0,3,0,0],[3,4.5,0,1],[4.5,6.5,1,1],[6.5,8,1,2],[8,10,2,2],[10,11.8,2,3],[11.8,13,3,3],[13,13.8,3,4],[13.8,99,4,4]];
+  const s=sch.find(z=>t<z[1])||sch[sch.length-1];const d=lerp(stopD[s[2]],stopD[s[3]],ez(seg(t,s[0],s[1])));
+  let tp=P1.at(d);tp=[tp[0],lerp(tp[1],585,ez(seg(t,13.9,14.7)))];
+  q('tok').setAttribute('transform',`translate(${tp[0]} ${tp[1]})`);op('tok',1-seg(t,14.6,15.2));
+  const C=[6,14,26,40,52],B=[.8,4.5,8,11.8,13.8],SC=[[195,215],[570,250],[990,230],[330,555],[880,480]],ps=[];
+  for(let i=0;i<52;i++){let s2=C.findIndex(c=>i<c);const b=B[s2]+(i-(s2?C[s2-1]:0))*.09;if(t<b)continue;
+   const a=R(i,5)*6.283,rd=22+R(i,6)*30,cloud=[tp[0]+Math.cos(a)*rd,tp[1]+Math.sin(a)*rd*.8];
+   let p=mix(SC[s2],cloud,ez(seg(t,b,b+.7)));p=mix(p,[720+R(i,1)*320,545+R(i,2)*92],ez(seg(t,14.4,15.6)));ps.push([...p,pr(i)])}
+  return ps}},
+{t:'New parts arrive dirty',n:'New parts',g:'g1',dur:16,beats:[
+ [0,'Building the reservoir leaves weld scale and spatter inside the tank.',[21,19,16]],
+ [2.5,'Pump housings can hold casting sand and core material.',[22,20,16]],
+ [5,'Valve bodies carry machining burrs and chips from drilled passages.',[22,20,17]],
+ [7.5,'Fittings shed thread chips and loose sealant when tightened.',[23,21,17]],
+ [10,'Cutting and crimping hoses leaves rubber and wire fragments inside them.',[23,21,18]],
+ [12.5,'Cylinders bring paint flakes and honing grit. Without a flush, all of this built-in dirt washes straight into the oil.',[23,21,18]]],
+ draw(t){const T=[0,2.5,5,7.5,10,12.5];for(let k=0;k<6;k++)op('c'+k,ez(seg(t,T[k],T[k]+.5)));
+  const src=[null,[180,262],[440,250],[660,250],[880,250],[1110,250]],ps=[];
+  const sp=i=>[456+R(i,1)*368,556+R(i,2)*106+Math.sin(t*1.3+i)*2];
+  for(let i=0;i<52;i++)ps.push([...sp(i),pr(i)]);
+  for(let i=52;i<94;i++){const s=Math.floor((i-52)/7),j=(i-52)%7,b=T[s]+.5+j*.24;if(t<b)continue;
+   const a=s?src[s]:[470+j*52,492];ps.push([...bez(a,sp(i),ez(seg(t,b,b+1.4))),pr(i)])}
+  return ps}},
+{t:'A running system makes and lets in dirt',n:'Running',g:'g2',dur:14.5,beats:[
+ [0,'Once the machine starts, the oil carries every particle through the pump, valves and cylinder, over and over.',[23,21,18]],
+ [4.2,'Wear: particles grinding between moving parts break off more metal, which makes more particles. The process feeds itself.',[24,22,18]],
+ [8.2,'Rod seals: each time the rod retracts, it drags a film of dust past the seal and into the cylinder.',[24,22,19]],
+ [11.5,'Breathers: each time the oil level drops, the reservoir draws in outside air, and the dust it carries.',[24,22,19]]],
+ draw(t){const top=cyl(3,t);
+  op('hiP',seg(t,4.2,4.6)*(1-seg(t,7.8,8.2)));op('hiR',seg(t,8.2,8.6)*(1-seg(t,11.2,11.5)));op('hiB',seg(t,11.5,11.9)*(1-seg(t,13.8,14.1)));
+  const ps=[];for(let i=0;i<94;i++)ps.push([...(i%2==0?loopP(i,t):sp3(i)),pr(i)]);
+  const fp=fracOf(1,182),fr=fracOf(8,0);
+  for(let i=94;i<110;i++){const b=4.3+(i-94)*.2;if(t<b)continue;const o=[200+(R(i,3)-.5)*40,430+(R(i,4)-.5)*40];
+   const lp=LOOP.f(fp+(t-b)*.055);ps.push([...mix(o,lp,ez(seg(t,b+.3,b+1))),pr(i)])}
+  for(let i=110;i<122;i++){const b=8.3+(i-110)*.24;if(t<b)continue;const o=[1060+(R(i,3)-.5)*90,top-10-R(i,4)*40],g=[1060+(R(i,5)-.5)*14,150];
+   const p=t<b+.8?mix(o,g,ez(seg(t,b,b+.8))):mix(g,LOOP.f(fr+(t-b-.8)*.055),ez(seg(t,b+.8,b+1.4)));ps.push([...p,pr(i)])}
+  for(let i=122;i<132;i++){const b=11.5+(i-122)*.22;if(t<b)continue;const o=[115+(R(i,3)-.5)*80,380-R(i,4)*40],g=[115,478];
+   const p=t<b+.6?mix(o,g,ez(seg(t,b,b+.6))):bez(g,sp3(i),ez(seg(t,b+.6,b+1.5)));ps.push([...p,pr(i)])}
+  return ps}},
+{t:'What particles do inside parts',n:'Damage',g:'g5',dur:21,beats:[
+ [0,'Moving parts are kept apart by an oil film in a gap called the clearance, typically about 0.5 to 25 µm in pumps and valves. What a particle does depends on its size compared with that gap.',[24,22,19]],
+ [1.6,'Smaller than the clearance: particles pass through but scrape both surfaces. The gap slowly wears wider, so the part leaks internally and loses efficiency.',[24,22,19]],
+ [5.5,'Equal to the clearance: particles wedge in the gap. They block flow paths and orifices and can jam a valve spool. This is called silting or stiction.',[24,22,19]],
+ [11,'Greater than the clearance: a large particle blocks the gap entrance until the moving parts crush it. The fragments go on through the gap and cause more abrasion.',[24,22,19]],
+ [17,'That is why ISO 4406 counts several sizes: fine silt causes wear, particles near the clearance size cause sticking, and large particles cause sudden failures.',[24,22,19]]],
+ draw(t){
+  for(let k=0;k<3;k++){const tl=t-PT[k],x=X0[k];op('dp'+k,ez(seg(tl,0,.6)));if(tl<0)continue;
+   let amp=16,off=-tl*55,h='',sc='';
+   if(k==0){for(let i=0;i<6;i++){const px=x-40+((tl*62+i*70)%430),py=330+Math.sin(tl*2+i*1.7)*13;h+=blob(px,py,9+R(i,50)*4,i,tl*3+i)}
+    sc=scr(x,Math.min(16,Math.floor(tl*1.4)),0)}
+   if(k==1){const lodge=[x+95,x+190];for(let i=0;i<2;i++){const b=.5+i*2;const px=lerp(x-70,lodge[i],ez(seg(tl,b,b+2)));h+=blob(px,330,30,i+10,i*.7)}
+    const tt=Math.min(tl,2.6)+Math.max(0,Math.min(tl,4.6)-2.6)*.5;off=-tt*55;amp=16*(1-seg(tl,3.6,4.6));
+    if(tl>4.6)sc=`<g opacity="${seg(tl,4.6,5.2).toFixed(2)}"><path d="M${x+268} 316 l28 28 M${x+296} 316 l-28 28" stroke="var(--dirt)" stroke-width="6"/></g>`}
+   if(k==2){const crush=seg(tl,2.6,3.6),bx=lerp(x-110,x-28,ez(seg(tl,.4,2.6)));
+    if(crush<1)h+=blob(bx,330,48*(1-crush*.8),20,tl*.3);
+    for(let i=0;i<14;i++){const b=2.8+i*.16;if(tl<b)continue;const px=bx+(tl-b)*68+(R(i,60)-.5)*20,py=330+(R(i,61)-.5)*36*Math.max(0,1-(tl-b)*.8)+Math.sin(tl*3+i)*6;
+     if(px<x+380)h+=blob(px,py,3.5+R(i,62)*3,i+40,tl*4+i)}
+    sc=scr(x,Math.max(0,Math.min(12,Math.floor((tl-4.2)*2))),100)}
+   q('dt'+k).setAttribute('x',(x+amp*Math.sin(tl*2.2)).toFixed(1));
+   q('df'+k).style.strokeDashoffset=off.toFixed(1);q('dd'+k).innerHTML=h;q('ds'+k).innerHTML=sc}
+  op('clr',ez(seg(t,0,.6)));return[]}},
+{t:'Filters and seals take control',n:'Filtering',g:'g3',dur:18.5,beats:[
+ [0,'Contamination control works two ways: keep dirt out, and remove whatever gets in.',[24,22,19]],
+ [1,'A breather filter on the reservoir stops dust in the air before it gets in.',[24,22,19]],
+ [3.5,'A filter cart fills and tops up the reservoir through a fine filter, and can clean the oil off-line.',[22,20,17]],
+ [6,'A pressure filter after the pump protects the valves and actuators downstream.',[20,18,15]],
+ [8.5,'A return filter catches wear debris on its way back to the tank.',[18,16,13]],
+ [11,'A rod wiper scrapes dust off the rod before it reaches the seal.',[17,15,12]],
+ [14,'Some particles are always present, but the oil now settles at a stable 16/14/11, cleaner than the 17/15/12 target set for this system.',[16,14,11]]],
+ draw(t){cyl(4,t);const FA={fB:1,fC:3.5,fP:6,fR:8.5,fW:11};for(const k in FA)op(k,ez(seg(t,FA[k],FA[k]+.6)));
+  const cap=[[3.5,[780,578],[16,38]],[6,[450,366],[13,26]],[8.5,[565,476],[16,24]]],ps=[];
+  for(let i=0;i<132;i++){const lp=loopP(i,t);if(R(i,9)<.1){ps.push([...lp,pr(i)]);continue}
+   const c=4.2+R(i,10)*11.2,act=cap.filter(z=>z[0]+.4<c),f=act[Math.floor(R(i,11)*act.length)];
+   if(t<c){ps.push([...lp,pr(i)]);continue}
+   const g=[f[1][0]+(R(i,12)-.5)*f[2][0]*2,f[1][1]+(R(i,13)-.5)*f[2][1]*2];
+   ps.push([...mix(loopP(i,c),g,ez(seg(t,c,c+.5))),Math.min(pr(i),4.5)])}
+  for(let j=0;j<6;j++){const b=1.6+j*.35;if(t<b)continue;const o=[115+(R(j,20)-.5)*90,330],g=[100+j*6,401-(j%2)*7];ps.push([...mix(o,g,ez(seg(t,b,b+.7))),4])}
+  for(let j=0;j<6;j++){const b=11.6+j*.35;if(t<b)continue;const o=[1060+(R(j,21)-.5)*120,70],g=[j<3?1030+j*6:1076+(j-3)*6,116];ps.push([...mix(o,g,ez(seg(t,b,b+.7))),4])}
+  return ps}},
+{t:'Where filters go in a circuit',n:'Locations',g:'g8',dur:22,beats:[
+ [0,'With the oil now clean, here is where each filter sits and what it protects. Follow the oil around the loop from the reservoir.',[16,14,11]],
+ [2.5,'Strainer: coarse wire mesh, about 75 to 150 µm, on the pump inlet inside the reservoir. It stops large debris without restricting the pump\'s suction.',[16,14,11]],
+ [6,'Suction filter: finer than a strainer but kept fairly coarse, often 25 µm or more, so the pump does not cavitate. It protects the pump.',[16,14,11]],
+ [9.5,'Pressure filter with bypass: right after the pump, in a housing built for full system pressure. It is usually the finest filter, often 3 to 10 µm, and protects the valves and cylinder. In front of servo valves, a non-bypass filter with a high-collapse element is used instead.',[16,14,11]],
+ [13.5,'Return line filter: cleans all the oil coming back to the tank, catching wear debris from the circuit before the pump can draw it in again. It runs at low pressure, so it costs less.',[16,14,11]],
+ [17,'Breather / filler cap: filters the air drawn in as the oil level rises and falls, and keeps dirt out when the tank is topped up.',[16,14,11]]],
+ draw(t){q('lfl').style.strokeDashoffset=-t*45;
+  const H=[2.5,6,9.5,13.5,17,22];for(let k=0;k<5;k++)op('hl'+k,seg(t,H[k],H[k]+.4)*(1-seg(t,H[k+1]-.3,H[k+1])));
+  const v=FL.T/10,ps=[];
+  for(let i=0;i<170;i++){const e=i*.11;if(t<e)continue;const d=(t-e)*v,sz=pr(i)*.9;
+   let cap=-1;if(R(i,90)>=.06){if(i%7==0)cap=0;else if(i%3==0)cap=R(i,91)<.6?1:2;else cap=R(i,91)<.5?2:3}
+   if(cap>=0&&d>=FCAP[cap][0]){const f=FCAP[cap];ps.push([f[1][0]+(R(i,92)-.5)*2*f[2][0],f[1][1]+(R(i,93)-.5)*2*f[2][1],Math.min(sz,4.5)]);continue}
+   if(d<FL.T){const p=FL.at(d);ps.push([p[0]+(R(i,8)-.5)*8,p[1]+(R(i,9)-.5)*8,sz])}}
+  for(let j=0;j<6;j++){const b=17.4+j*.35;if(t<b)continue;ps.push([...mix([260+(R(j,94)-.5)*90,360],[246+j*6,433-(j%2)*6],ez(seg(t,b,b+.7))),4])}
+  return ps}},
+{t:'How a filter and its bypass valve work',n:'Bypass',g:'g6',dur:22,beats:[
+ [0,'On a schematic, a filter is a diamond, and the dashed line across it is the element. The bypass check valve is drawn beside it, held shut by a spring.',[16,14,11]],
+ [3,'With a clean element, all the oil goes through the element, which traps the particles. The pressure drop across the filter is small.',[16,14,11]],
+ [7,'As dirt builds up on the element, oil is harder to push through, so the pressure drop rises. The clog indicator trips first: that is the time to change the element.',[16,14,11]],
+ [11.5,'Once the pressure drop beats the spring setting (170 kPa, about 25 psi, in this example), the ball lifts off its seat.',[17,15,12]],
+ [13.5,'Oil now goes around the element instead of through it. Flow continues and the element does not collapse, but unfiltered dirt goes straight to the pumps and valves.',[19,17,14]],
+ [17.5,'Strainers work the same way but use coarse wire mesh, often about 75 to 150 µm. They protect pump inlets from large debris without starving the pump, while filters trap particles only a few microns across.',[19,17,14]]],
+ draw(t){const dp=dpOf(t),open=ez(seg(t,11.5,12.3)),load=seg(t,3,11.5);
+  q('sfm').style.strokeDashoffset=-t*(45-25*open);q('sfb').style.strokeDashoffset=-t*45;op('sfb',open);
+  q('cfm').style.strokeDashoffset=-t*(45-25*open);q('cfb').style.strokeDashoffset=-t*45;op('cfb',open);
+  q('sel').setAttribute('stroke-width',(6+6*load).toFixed(1));
+  const by=402-24*open;q('sball').setAttribute('cy',by.toFixed(1));q('sspr').setAttribute('d',spring(500,306,by-20));
+  const bx=800+16*open;q('cball').setAttribute('cx',bx.toFixed(1));q('cspr').setAttribute('d',springH(156,bx+10,846,7,4));
+  op('cake',.55*load);q('ind').setAttribute('fill',dp>=1.3?'var(--dirt)':'var(--steel2)');q('ind').setAttribute('y',dp>=1.3?100:114);
+  q('gn').setAttribute('transform',`rotate(${dpA(dp).toFixed(1)} 1172 400)`);q('gv').textContent=Math.round(dp*100)+' kPa';
+  const ps=[];
+  for(let j=0;j<60;j++){const e=.6+j*.34;if(t<e)continue;const arr=e+1.1,byp=arr>12.2,sz=3+R(j,70)*3;
+   if(!byp){const u=seg(t,e,arr);const p=u<1?SM.at(u*SM.T):[300+(R(j,71)-.5)*176,381+R(j,72)*14];ps.push([...p,sz])}
+   else{const u=seg(t,e,e+2.6);if(u<1)ps.push([...SB.at(u*SB.T),sz])}
+   const yT=275+R(j,73)*300,CM=poly([[640,185],[726,185],[726,yT],[760,yT]]);
+   if(!byp){const u=seg(t,e,arr);ps.push([...(u<1?CM.at(u*CM.T):[756+R(j,74)*10,yT]),sz])}
+   else{const u=seg(t,e,e+2.2);if(u<1)ps.push([...CB.at(u*CB.T),sz])}}
+  return ps}},
+{t:'Filter efficiency and the beta ratio',n:'Beta ratio',g:'g7',dur:22,beats:[
+ [0,'How well does a filter work? In a multi-pass test (ISO 16889), particles are counted upstream and downstream of the filter at set sizes.',[16,14,11]],
+ [4.5,'The beta ratio for size x is the number of particles larger than x µm going in, divided by the number coming out.',[16,14,11]],
+ [8,'Here, 1,000,000 particles larger than 5 µm go in and 1,000 come out, so β5 = 1,000.',[16,14,11]],
+ [11.5,'Efficiency = (β - 1) ÷ β × 100. A β of 1,000 means the filter captures 99.9% of particles larger than 5 µm.',[16,14,11]],
+ [15,'Efficiency rises steeply at first and then levels off. Raising beta from 2 to 75 cuts the particles getting through from 500,000 to about 13,000 per million. Compare filters by a beta at a stated size, such as β10(c) ≥ 1,000, not by a nominal micron rating alone.',[16,14,11]]],
+ draw(t){const c=ez(seg(t,.8,6));q('bu').textContent=Math.round(1e6*c).toLocaleString('en-US');q('bd').textContent=Math.round(1e3*c).toLocaleString('en-US');
+  q('bfl').style.strokeDashoffset=-t*60;
+  op('bf1',ez(seg(t,4.5,5.1)));op('bf2',ez(seg(t,8,8.6)));op('bf3',ez(seg(t,11.5,12.1)));op('bt',ez(seg(t,15,15.5)));
+  BL.forEach((b,k)=>{const u=ez(seg(t,15.3+k*.4,16+k*.4));op('br'+k,u);q('bb'+k).setAttribute('width',Math.max(2,190*b[2]/5e5*u).toFixed(1))});
+  const ps=[];
+  for(let i=0;i<150;i++){const pass=R(i,80)<.05,x=40+((t*95+R(i,81)*1200)%1200),y=140+R(i,82)*150,r=pr(i)*.8;
+   if(x<574)ps.push([x,y,r]);else if(pass&&x>656)ps.push([x,y,r])}
+  const n=Math.min(36,Math.floor(t*3));for(let j=0;j<n;j++)ps.push([575+R(j,83)*8,135+R(j,84)*162,3.2]);
+  return ps}},
+{t:'Measure it to manage it',n:'Monitoring',g:'g4',dur:14,beats:[
+ [0,'Take a sample from a live, turbulent line, such as a sampling valve before the return filter, while the system is running.',[16,14,11]],
+ [3.8,'A particle counter sizes each particle as it passes through a light beam and casts a shadow.',[16,14,11]],
+ [7.6,'The counts per mL at 4, 6 and 14 µm convert to the ISO 4406 code. Compare it with the target for your most sensitive component.',[16,14,11]],
+ [10.5,'Exclude dirt, remove what gets in, and monitor the trend. A rising code is your early warning.',[16,14,11]]],
+ draw(t){q('p5f').style.strokeDashoffset=-t*40;const f=ez(seg(t,.5,3.6));q('bfill').setAttribute('height',(150*f).toFixed(1));q('bfill').setAttribute('y',(600-150*f).toFixed(1));
+  op('drip',t>.4&&t<3.8?1:0);q('drip').setAttribute('y2',600-150*f);
+  const on=seg(t,3.8,4.3),ps=[];let hit=false;
+  for(let i=0;i<14;i++){const y=184+((t*70+i*21.4)%290);if(Math.abs(y-350)<9)hit=true;ps.push([650+(R(i,1)-.5)*14,y,pr(i),on])}
+  q('det').setAttribute('fill',hit&&on>0?'var(--cobalt)':'var(--steel3)');
+  const cu=ez(seg(t,4.5,8));[512,118,14].forEach((v,k)=>q('sc'+k).textContent=Math.round(v*cu)+' /mL');
+  op('card',ez(seg(t,7.6,8.3)));op('ok',ez(seg(t,9,9.5)));return ps}}
+];
+
+/* ---------- player ---------- */
+const UP={9:5,10:10,11:20,12:40,13:80,14:160,15:320,16:640,17:1300,18:2500,19:5000,20:10000,21:20000,22:40000,23:80000,24:160000,25:320000};
+q('chap').innerHTML=S.map((s,k)=>`<li><button data-k="${k}" aria-label="Chapter ${k+1}: ${s.n}"><span class="num" aria-hidden="true">${k+1}</span><span class="t">${s.n}</span><span class="bar"><i id="pb${k}"></i></span></button></li>`).join('');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let si=0,lt=0,playing=!rm,last=null,lastBeat=null;
+function show(){S.forEach((s,k)=>{q(s.g).style.display=k==si?'':'none';q('chap').querySelectorAll('button')[k].setAttribute('aria-current',k==si)});q('ttl').textContent=S[si].t;lastBeat=null}
+function setPlay(v){playing=v;q('tPlay').textContent=v?'Pause':'Play';q('bPlay').setAttribute('aria-label',v?'Pause':'Play');
+ q('icPlay').innerHTML=v?'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>':'<path d="M7 4v16l13-8z"/>'}
+function go(k,t=0){si=cl(k,0,S.length-1);lt=t;show();render()}
+function render(){const s=S[si],ps=s.draw(lt);paint(ps);
+ q(s.g).setAttribute('opacity',ez(seg(lt,0,.5)).toFixed(3));
+ S.forEach((z,k)=>q('pb'+k).style.width=(k<si?100:k>si?0:100*lt/z.dur)+'%');
+ let b=s.beats[0];for(const x of s.beats)if(lt>=x[0])b=x;
+ if(b!==lastBeat){lastBeat=b;q('cap').textContent=b[1];const c=b[2];q('code').textContent=c.join('/');
+  q('code').style.color=c[0]>19?'var(--dirt)':'var(--cobalt)';
+  c.forEach((v,k)=>{const m=q('m'+k);m.style.width=(100*cl((v-6)/19)).toFixed(0)+'%';m.style.background=c[0]>19?'var(--dirt)':'var(--cobalt)';q('n'+k).textContent='≤ '+UP[v].toLocaleString('en-US')});
+  q('isoK').textContent=s.n=='Monitoring'?'Sample result, ISO 4406':'Oil cleanliness, ISO 4406'}}
+function frame(ts){if(last==null)last=ts;const dt=Math.min(.1,(ts-last)/1000);last=ts;
+ if(playing){lt+=dt;if(lt>=S[si].dur){if(si<S.length-1){si++;lt=0;show()}else{lt=S[si].dur;setPlay(false)}}render()}
+ requestAnimationFrame(frame)}
+q('bPlay').addEventListener('click',()=>{if(!playing&&si==S.length-1&&lt>=S[si].dur)go(0);setPlay(!playing)});
+q('bPrev').addEventListener('click',()=>go(lt>1.5?si:si-1));
+q('bNext').addEventListener('click',()=>go(si+1));
+q('bRe').addEventListener('click',()=>{go(0);setPlay(true)});
+q('chap').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.k)});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||!q('tab2').hidden)return;
+ if(e.key==' '&&!e.target.closest('button')){e.preventDefault();q('bPlay').click()}
+ if(e.key=='ArrowRight')go(si+1);if(e.key=='ArrowLeft')go(si-1)});
+document.querySelectorAll('.stack tbody tr').forEach(r=>[...r.cells].forEach((c,k)=>{if(k)c.dataset.l=r.closest('table').rows[0].cells[k].textContent}));
+window.__seek=(k,t)=>{setPlay(false);go(k,t)};
+show();setPlay(playing);if(rm)lt=S[0].dur-.01;render();requestAnimationFrame(frame);
+
+/* ================= TAB 2: temperature & cooling ================= */
+let US=false,OPT=1,RS=null;const US0=(function(){try{return localStorage.getItem('hpam-units')!=='si'}catch(e){return true}})();
+const C2F=x=>x*1.8+32;
+const fmt=(v,d=2)=>Number.isFinite(v)?v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'-';
+const uT=(c,d=1)=>US?fmt(C2F(c),d)+' °F':fmt(c,d)+' °C';
+const uD=(c,d=2)=>US?fmt(c*1.8,d)+' °F':fmt(c,d)+' °C';
+const uQ=(kw,d=2)=>US?fmt(kw*3412.14,0)+' BTU/h':fmt(kw,d)+' kW';
+const uUA=wk=>US?fmt(wk*1.8956,0)+' BTU/h\u00b7°F':fmt(wk,0)+' W/K';
+const uP01=kwk=>US?fmt(kwk*1895.6,0)+' BTU/h\u00b7°F':fmt(kwk,3)+' kW/°C';
+const uA=m2=>US?fmt(m2*10.7639,0)+' ft²':fmt(m2,m2<10?2:1)+' m²';
+const uM=kgs=>US?fmt(kgs*7936.64,0)+' lb/h':fmt(kgs,3)+' kg/s';
+const uCp=kj=>US?fmt(kj/4.1868,3)+' BTU/lb\u00b7°F':fmt(kj,kj>3?2:kj<1.5?3:1)+' kJ/kg\u00b7K';
+const uVol=L=>US?fmt(L*.264172,0)+' gal':fmt(L,0)+' L';
+const uFl=l=>US?fmt(l/3.78541,1)+' gpm':fmt(l,0)+' L/min';
+const tcol=T=>T<=56.5?'var(--cobalt)':T<=65?'#e89a00':T<=80?'#e2581a':'#c81e1e';
+const zH=(x1,x2,y,h=7,n=4)=>{let d=`M${x1} ${y}`;for(let k=1;k<=n*2;k++)d+=` L${(x1+(x2-x1)*k/(n*2+1)).toFixed(1)} ${y+(k%2?-h:h)}`;return d+` L${x2} ${y}`};
+const zV=(x,y1,y2,w=7,n=3)=>{let d=`M${x} ${y1}`;for(let k=1;k<=n*2;k++)d+=` L${x+(k%2?w:-w)} ${(y1+(y2-y1)*k/(n*2+1)).toFixed(1)}`;return d+` L${x} ${y2}`};
+const ah=(x,y,dir,s=9)=>{const D={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]}[dir]||dir,px=-D[1],py=D[0];return `<polygon points="${x},${y} ${x-D[0]*s*1.6+px*s*.7},${y-D[1]*s*1.6+py*s*.7} ${x-D[0]*s*1.6-px*s*.7},${y-D[1]*s*1.6-py*s*.7}" fill="var(--ink)"/>`};
+const tx=(x,y,t,a='middle',id='',cls='sm')=>`<text ${id?`id="${id}"`:''} x="${x}" y="${y}" class="${cls}" text-anchor="${a}">${t}</text>`;
+const pill=(id)=>`<g id="${id}"><rect x="-50" y="-19" width="100" height="34" rx="17"/><text x="0" y="5" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" class="ns"></text></g>`;
+const coolerSym=(cx,cy,h,medium,vert)=>{/* vert: oil flows vertically through top/bottom corners */
+ const fill=medium=='w'?'var(--ink)':'var(--stage)';
+ let g=`<polygon points="${cx},${cy-h} ${cx+h},${cy} ${cx},${cy+h} ${cx-h},${cy}" fill="var(--stage)" stroke="var(--ink)" stroke-width="3.5"/>`;
+ if(vert)g+=`<line x1="${cx-h+14}" y1="${cy}" x2="${cx+h-14}" y2="${cy}" class="wl"/><polygon points="${cx-h},${cy} ${cx-h+15},${cy-8} ${cx-h+15},${cy+8}" fill="var(--ink)"/><polygon points="${cx+h},${cy} ${cx+h-15},${cy-8} ${cx+h-15},${cy+8}" fill="var(--ink)"/>`;
+ else g+=`<line x1="${cx}" y1="${cy-h+14}" x2="${cx}" y2="${cy+h-14}" class="wl"/><polygon points="${cx},${cy-h} ${cx-8},${cy-h+15} ${cx+8},${cy-h+15}" fill="var(--ink)"/><polygon points="${cx},${cy+h} ${cx-8},${cy+h-15} ${cx+8},${cy+h-15}" fill="var(--ink)"/>`;
+ return g};
+
+/* ---- ISO schematic stage ---- */
+q('cs').innerHTML=`
+<rect id="tfill" x="143" y="586" width="454" height="81" fill="var(--cobalt)" opacity=".22"/>
+<line x1="370" y1="668" x2="370" y2="600" stroke="var(--steel3)" stroke-width="6"/>${tx(370,590,'Baffle')}
+<path class="wl" d="M140 560 V670 H600 V560"/>${tx(370,700,'Reservoir')}
+<path class="wl" d="M220 454 V592"/><polygon points="220,592 240,612 220,632 200,612" fill="var(--stage)" stroke="var(--ink)" stroke-width="3"/><line x1="203" y1="612" x2="237" y2="612" class="pl" stroke-dasharray="5 4"/>
+${tx(250,628,'Strainer','start')}
+<circle cx="100" cy="420" r="30" fill="var(--stage)" stroke="var(--ink)" stroke-width="3.5"/><text x="100" y="429" text-anchor="middle" font-size="26" font-weight="700" fill="var(--ink)" class="ns">M</text>
+<line x1="130" y1="415" x2="186" y2="415" class="wl" stroke-width="2.5"/><line x1="130" y1="425" x2="186" y2="425" class="wl" stroke-width="2.5"/>
+<circle cx="220" cy="420" r="34" fill="var(--stage)" stroke="var(--ink)" stroke-width="3.5"/><polygon points="220,386 207,409 233,409" fill="var(--ink)"/>
+${tx(100,474,'Motor')}${tx(268,470,'Pump','start')}
+<path class="wl" d="M220 386 V300 H622 V250"/>
+<path class="wl" d="M330 300 V338"/><rect x="308" y="338" width="44" height="44" fill="var(--stage)" stroke="var(--ink)" stroke-width="3.5"/>
+<line x1="341" y1="344" x2="341" y2="366" class="wl" stroke-width="2.5"/>${ah(341,376,'d',6)}
+<path class="wl" d="${zH(352,392,360,7,3)}" stroke-width="2.5"/><line x1="358" y1="378" x2="388" y2="342" class="wl" stroke-width="2"/>${ah(390,340,[.64,-.77],6)}
+<path class="pl" d="M330 318 H290 V360 H300"/>${ah(308,360,'r',6)}
+<path class="wl" d="M330 382 V404"/><path class="wl" d="M308 404 V420 H352 V404"/>${tx(402,366,'Relief valve','start')}
+<path class="wl" d="M280 300 V274"/><circle cx="280" cy="256" r="18" fill="var(--stage)" stroke="var(--ink)" stroke-width="3"/><line x1="270" y1="266" x2="288" y2="248" class="wl" stroke-width="2"/>${ah(290,246,[.7,-.7],5)}${tx(306,262,'Gauge','start')}
+<g id="dcv"><rect x="532" y="190" width="216" height="60" fill="var(--stage)" stroke="var(--ink)" stroke-width="3.5"/>
+<line x1="604" y1="190" x2="604" y2="250" class="wl"/><line x1="676" y1="190" x2="676" y2="250" class="wl"/>
+<line x1="550" y1="246" x2="550" y2="204" class="wl" stroke-width="2.5"/>${ah(550,196,'u',6)}<line x1="586" y1="194" x2="586" y2="236" class="wl" stroke-width="2.5"/>${ah(586,244,'d',6)}
+${[622,658].map(x=>`<path class="wl" stroke-width="2.5" d="M${x} 250 V236 M${x-8} 236 H${x+8} M${x} 190 V204 M${x-8} 204 H${x+8}"/>`).join('')}
+<line x1="694" y1="246" x2="724" y2="202" class="wl" stroke-width="2.5"/>${ah(728,196,[.55,-.83],6)}<line x1="694" y1="194" x2="724" y2="238" class="wl" stroke-width="2.5"/>${ah(728,244,[.55,.83],6)}
+<path class="wl" stroke-width="2.5" d="${zH(504,532,220,7,3)}"/><rect x="478" y="200" width="26" height="40" fill="var(--stage)" stroke="var(--ink)" stroke-width="3"/><line x1="478" y1="240" x2="504" y2="200" class="wl" stroke-width="2"/>
+<path class="wl" stroke-width="2.5" d="${zH(748,776,220,7,3)}"/><rect x="776" y="200" width="26" height="40" fill="var(--stage)" stroke="var(--ink)" stroke-width="3"/><line x1="776" y1="240" x2="802" y2="200" class="wl" stroke-width="2"/></g>
+${tx(890,214,'4/3 directional valve','start')}${tx(890,238,'solenoid, spring centered','start')}
+<path class="wl" d="M622 190 V160 H545 V120"/><path class="wl" d="M658 190 V145 H735 V120"/>
+<rect x="520" y="70" width="240" height="50" fill="var(--stage)" stroke="var(--ink)" stroke-width="3.5"/>
+<rect id="crod" x="566" y="89" width="200" height="12" fill="var(--stage)" stroke="var(--ink)" stroke-width="3"/><rect id="cpis" x="556" y="72" width="10" height="46" fill="var(--ink)"/>${tx(640,56,'Double-acting cylinder')}
+<path class="wl" d="M658 250 V310 H900 V540 H480 V650"/>
+<polygon points="900,347 928,375 900,403 872,375" fill="var(--stage)" stroke="var(--ink)" stroke-width="3.5"/><line x1="878" y1="375" x2="922" y2="375" class="pl" stroke-dasharray="6 5"/>
+<path class="wl" d="M900 325 H955 V425 H900"/><path class="wl" d="M943 368 L955 356 L967 368" stroke-width="3"/><circle cx="955" cy="378" r="9" fill="var(--stage)" stroke="var(--ink)" stroke-width="3"/><path class="wl" stroke-width="2" d="${zV(955,388,412,5,2)}"/>
+${tx(980,370,'Return filter','start')}${tx(980,394,'with bypass check','start')}
+<path class="wl" d="M600 625 H632"/><circle cx="650" cy="625" r="18" fill="var(--stage)" stroke="var(--ink)" stroke-width="3"/><line x1="650" y1="612" x2="650" y2="630" class="wl" stroke-width="3"/><circle cx="650" cy="633" r="5" fill="var(--ink)"/>${tx(650,696,'Thermometer')}
+<g id="fds">
+<path class="fd" id="dP" d="M220 386 V300 H622 V250"/><path class="fd" id="dS" d="M220 592 V454"/>
+<path class="fd" id="dA" d="M622 190 V160 H545 V120 M735 120 V145 H658 V190"/>
+<path class="fd" id="dR1" d=""/><path class="fd" id="dR2" d=""/><path class="fd" id="dM" d="" style="stroke-dasharray:6 14"/></g>
+<g id="copt"></g>
+${pill('tgT')}${pill('tgI')}${pill('tgO')}
+<text id="warn" x="420" y="528" text-anchor="middle" font-size="22" font-weight="700" fill="var(--dirt)" class="ns">Over 80 °C: oil and seals at risk</text>`;
+
+/* ---- realistic (pictorial) stage ---- */
+const rserp='M1062 560 H1010 V450 A25 25 0 0 0 960 450 V560 A25 25 0 0 1 910 560 V450 A25 25 0 0 0 860 450 V560 A25 25 0 0 1 810 560 V450 H740';
+q('cr').innerHTML=`<defs><linearGradient id="gHotR" gradientUnits="userSpaceOnUse" x1="1062" y1="0" x2="740" y2="0"><stop offset="0" stop-color="#e2581a"/><stop offset="1" stop-color="var(--cobalt)"/></linearGradient></defs>
+${reservoir(80,480,440,200,535)}
+<rect id="rfill" x="118" y="537" width="396" height="137" fill="var(--oilt)"/>
+<rect x="326" y="548" width="9" height="126" fill="var(--steel3)"/>${L(330,532,'Baffle','sm')}
+<path class="pipe" d="M200 470 V632" stroke-width="10"/><path class="flow" id="rf0" d="M200 632 V470"/>
+<rect x="180" y="628" width="40" height="34" rx="10" fill="url(#pleat)" stroke="var(--cobalt)" stroke-width="3"/>${L(232,654,'Strainer','sm','start')}
+<g id="rheat">${[[80,560,-1,0],[80,630,-1,0],[520,600,1,0],[520,650,1,0],[200,680,0,1],[420,680,0,1]].map(([x,y,dx,dy])=>`<line x1="${x+dx*6}" y1="${y+dy*6}" x2="${x+dx*26}" y2="${y+dy*26}" stroke="var(--dirt)" stroke-width="4" stroke-linecap="round"/>`).join('')}</g>
+<path class="pipe" d="M200 404 V300 H532"/><path class="pipe" d="M380 315 V480" stroke-width="9"/>
+<path class="pipe" d="M710 288 H900 V182"/><path class="pipe" d="M710 312 H1050 V182"/>
+<path class="flow" id="rf1" d="M200 404 V300 H532"/><path class="flow" id="rf4" d="M710 288 H900 V182 M1050 182 V312 H710"/>
+<g id="rop"></g>
+${pump(200,442)}${motor(330,442)}
+<rect x="362" y="285" width="36" height="30" rx="4" fill="var(--steel)" stroke="var(--steel3)" stroke-width="3"/><path d="M372 296 l16 8" stroke="var(--blued)" stroke-width="3"/>
+${dcv(640,300)}${cylH(1000,150)}${filt(600,450,56)}
+<g id="rh"><circle cx="200" cy="442" r="58" fill="var(--dirt)" opacity=".16"/><circle cx="380" cy="300" r="40" fill="var(--dirt)" opacity=".2"/><ellipse cx="620" cy="300" rx="120" ry="52" fill="var(--dirt)" opacity=".14"/><ellipse cx="1005" cy="150" rx="160" ry="48" fill="var(--dirt)" opacity=".12"/></g>
+${L(130,452,'Pump','sm','end')}${L(380,262,'Relief valve','sm')}${L(640,248,'Directional valve','sm')}${L(1005,96,'Cylinder','sm')}${L(600,548,'Return filter','sm')}${L(300,706,'Reservoir','sm')}
+${pill('rT1')}${pill('rT2')}${pill('rT3')}`;
+function buildReal(){let g='';
+ if(OPT==0)g=`<path class="pipe" d="M640 330 V450 H470 V535"/><path class="flow" id="rf2" d="M640 330 V450 H470 V535"/><path id="rf3" d=""/>
+  ${L(760,500,'No cooler: every watt of heat','sm','start')}${L(760,526,'must leave through the tank walls','sm','start')}`;
+ else if(OPT==1)g=`<path class="pipe" d="M640 330 V380 H1100 V560 H1062"/><path class="pipe" d="M740 450 H470 V535"/>
+  <path class="flow" id="rf2" d="M640 330 V380 H1100 V560 H1062"/><path class="flow" id="rf3" d="M740 450 H470 V535"/>
+  <rect x="784" y="418" width="258" height="172" rx="6" fill="var(--bg)" stroke="var(--steel3)" stroke-width="4"/>
+  ${Array.from({length:18},(_,k)=>`<line x1="788" y1="${426+k*9.2}" x2="1038" y2="${426+k*9.2}" stroke="var(--steel2)" stroke-width="2"/>`).join('')}
+  <path d="${rserp}" fill="none" stroke="var(--steel3)" stroke-width="16" stroke-linejoin="round"/><path d="${rserp}" fill="none" stroke="url(#gHotR)" stroke-width="10" stroke-linejoin="round"/>
+  <path id="rs5" d="${rserp}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 18" opacity=".8"/>
+  ${[830,880,940,990].map((x,k)=>`<g id="rar${k}"><line x1="${x}" y1="0" x2="${x}" y2="-44" stroke-width="5" stroke-linecap="round"/><path d="M${x-10} -36 L${x} -52 L${x+10} -36" fill="none" stroke-width="5" stroke-linecap="round"/></g>`).join('')}
+  <rect x="900" y="640" width="26" height="54" rx="4" fill="var(--steel3)"/><g id="rfan"><rect x="802" y="622" width="220" height="16" rx="8" fill="var(--blue)"/></g><circle cx="912" cy="630" r="14" fill="var(--blued)"/>
+  ${L(1120,616,'Air-cooled','sm','start')}${L(1120,640,'oil cooler','sm','start')}${L(1036,676,'Blower','sm','start')}
+  <text id="rmo" x="770" y="410" class="sm" text-anchor="end"></text><text id="rmi" x="770" y="668" class="sm" text-anchor="end"></text>`;
+ else{const ys=[490,504,518,532,546,560];g=`<path class="pipe" d="M640 330 V380 H1100 V610 H1010 V582"/><path class="pipe" d="M820 470 V450 H470 V535"/>
+  <path class="flow" id="rf2" d="M640 330 V380 H1100 V610 H1010 V582"/><path class="flow" id="rf3" d="M820 470 V450 H470 V535"/>
+  <path class="pipe" d="M776 566 V660" style="stroke:var(--water);opacity:.55"/><path class="pipe" d="M1074 566 V660" style="stroke:var(--water);opacity:.55"/>
+  <path id="rwp" d="M776 660 V566 M1074 566 V660" fill="none" stroke="var(--water)" stroke-width="5" stroke-dasharray="4 18" stroke-linecap="round"/>
+  <rect x="790" y="470" width="270" height="110" rx="18" fill="var(--oilt)" stroke="var(--steel3)" stroke-width="5"/>
+  <rect x="760" y="480" width="34" height="90" rx="10" fill="var(--bg)" stroke="var(--steel3)" stroke-width="4"/><rect x="1056" y="480" width="34" height="90" rx="10" fill="var(--bg)" stroke="var(--steel3)" stroke-width="4"/>
+  ${ys.map(y=>`<line x1="792" y1="${y}" x2="1058" y2="${y}" stroke="var(--steel2)" stroke-width="7"/>`).join('')}
+  <path id="rwt" d="${ys.map(y=>`M792 ${y} H1058`).join(' ')}" fill="none" stroke="var(--water)" stroke-width="3" stroke-dasharray="7 9"/>
+  <rect x="846" y="472" width="8" height="74" fill="var(--steel3)"/><rect x="906" y="504" width="8" height="74" fill="var(--steel3)"/><rect x="966" y="472" width="8" height="74" fill="var(--steel3)"/>
+  <path class="flow" id="rwo" d="M1010 580 V562 H940 V488 H880 V562 H820 V470" style="stroke-width:6"/>
+  ${L(960,456,'Shell-and-tube oil cooler','sm')}
+  <text id="rmi" x="776" y="688" class="sm" text-anchor="middle"></text><text id="rmo" x="1074" y="688" class="sm" text-anchor="middle"></text>`}
+ q('rop').innerHTML=g}
+function realDraw(T,Tin,Qk,r){
+ q('rfill').setAttribute('fill',`color-mix(in srgb,${tcol(T)} 45%,var(--bg))`);
+ const f0=q('rf0');f0.style.stroke=tcol(T);f0.style.strokeDashoffset=-ct*40;
+ ['rf1','rf4'].forEach(id=>{const e=q(id);e.style.stroke=tcol(T+.5*r.Qg/(r.mo*1.9));e.style.strokeDashoffset=-ct*40});
+ const f2=q('rf2');if(f2){f2.style.stroke=tcol(Tin);f2.style.strokeDashoffset=-ct*40}const f3=q('rf3');if(f3&&f3.style){f3.style.stroke=tcol(T);f3.style.strokeDashoffset=-ct*40}
+ op('rh',.55+.45*Math.sin(ct*4));op('rheat',(OPT==0?.6:.3)+.3*Math.sin(ct*3));
+ setTag('rT3',300,612,uT(T,0),tcol(T),true);setTag('rT1',1170,472,uT(Tin,0),tcol(Tin),OPT>0);setTag('rT2',OPT==2?690:700,492,uT(T,0),tcol(T),OPT>0);
+ if(OPT==1){q('rs5').style.strokeDashoffset=-ct*30;q('rfan').setAttribute('transform',`translate(912 630) scale(${Math.cos(ct*14).toFixed(3)} 1) translate(-912 -630)`);
+  [830,880,940,990].forEach((x,k)=>{const u=((ct*.55+k*.27)%1),g=q('rar'+k);g.setAttribute('transform',`translate(0 ${(610-u*230).toFixed(1)})`);g.setAttribute('stroke',u<.45?'var(--cobalt)':'#e89a00');g.setAttribute('opacity',Math.sin(u*Math.PI).toFixed(2))})}
+ if(OPT==2){q('rwt').style.strokeDashoffset=-ct*30;q('rwp').style.strokeDashoffset=-ct*30;q('rwo').style.stroke=tcol(Tin);q('rwo').style.strokeDashoffset=-ct*35}
+ if(OPT>0){const mi=OPT==1?r.Ta:r.Tw,mout=mi+(OPT==1?Qk/(r.ma*1.006):Qk/(r.mw*4.18)),n=OPT==1?'Air':'Water';
+  q('rmo').textContent=`${n} out ${uT(Number.isFinite(mout)?mout:mi,1)}`;q('rmi').textContent=`${n} in ${uT(mi,0)}`}}
+
+function buildOpt(){buildReal();let g='';
+ if(OPT==0)g=tx(930,470,'No cooler: all heat','start')+tx(930,494,'leaves through the tank','start');
+ else{const w=OPT==2,tri=(x,y,dir)=>{const d=dir=='l'?-1:1;return `<polygon points="${x+d*8},${y} ${x-d*7},${y-8} ${x-d*7},${y+8}" fill="${w?'var(--ink)':'var(--stage)'}" stroke="var(--ink)" stroke-width="2.5"/>`};
+  g=coolerSym(900,470,32,w?'w':'a',true)+`<path class="wl" d="M916 454 H1078"/><path class="wl" d="M916 486 H1078"/>`+tri(1004,454,'r')+tri(1004,486,'l')+
+  tx(1084,460,'','start','mo')+tx(1084,492,'','start','mi')+tx(880,580,w?'Shell-and-tube oil cooler, water-cooled':'Oil cooler, air-cooled (fan driven)','middle');}
+
+ q('copt').innerHTML=g;
+ q('dR1').setAttribute('d',OPT==0?'M658 250 V310 H900 V540 H480 V650':'M658 250 V310 H900 V438');
+ q('dR2').setAttribute('d',OPT==0?'':'M900 502 V540 H480 V650');
+ q('dM').setAttribute('d',OPT==0?'':'M1078 486 H916 M916 454 H1078');
+ q('dM').style.stroke=OPT==2?'var(--water)':'var(--steel2)';
+ for(let k=0;k<3;k++)q('k'+k).classList.toggle('on',k==OPT);
+ document.querySelectorAll('.opt button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.o==OPT))}
+const OPTN=['Reservoir only','Air-cooled','Water-cooled'];
+['optA','optB'].forEach(id=>q(id).innerHTML=OPTN.map((n,k)=>`<button type="button" data-o="${k}" aria-pressed="${k==OPT}">${n}</button>`).join(''));
+document.querySelectorAll('.opt').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setOpt(+b.dataset.o)}));
+function setOpt(o){OPT=o;buildOpt();renderSteps();ct=0;cdraw(true);charts()}
+
+/* ---- explainer drawings ---- */
+const symLbl=tx(200,286,'Symbol','middle','','sm sym');
+q('fr').innerHTML=`${tx(200,26,'Top view')}
+<rect x="40" y="40" width="320" height="180" rx="6" fill="var(--oilt)" stroke="var(--steel3)" stroke-width="6"/>
+<rect x="40" y="126" width="250" height="9" fill="var(--steel3)"/>${tx(165,160,'Baffle')}
+<path id="frf" class="flow" d="M92 82 H325 V178 H92" style="stroke:var(--dirt)"/>
+<circle cx="80" cy="82" r="14" fill="var(--ink)"/>${tx(104,112,'Return in','start')}<circle cx="80" cy="178" r="14" fill="var(--blued)"/>${tx(104,204,'Suction out','start')}
+<g id="frh">${[[120,40,'u'],[240,40,'u'],[360,90,'r'],[360,170,'r'],[120,220,'d'],[240,220,'d']].map(([x,y,d])=>{const v={u:[0,-1],d:[0,1],r:[1,0]}[d];return `<line x1="${x+v[0]*6}" y1="${y+v[1]*6}" x2="${x+v[0]*26}" y2="${y+v[1]*26}" stroke="var(--dirt)" stroke-width="4" stroke-linecap="round"/>`}).join('')}</g>
+${tx(200,252,'Heat leaves through every wall')}
+${symLbl}<path class="wl" d="M150 320 V370 H250 V320"/><path class="wl" d="M180 300 V355"/><path class="wl" d="M220 300 V355"/>`;
+const serp2='M60 190 H80 V60 A20 20 0 0 1 120 60 V190 A20 20 0 0 0 160 190 V60 A20 20 0 0 1 200 60 V190 A20 20 0 0 0 240 190 V60 H272';
+q('fa').innerHTML=`<defs><linearGradient id="gHot2" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="272" y2="0"><stop offset="0" stop-color="var(--dirt)"/><stop offset="1" stop-color="var(--cobalt)"/></linearGradient></defs>
+<rect x="66" y="36" width="194" height="178" rx="6" fill="var(--bg)" stroke="var(--steel3)" stroke-width="4"/>
+${Array.from({length:19},(_,k)=>`<line x1="70" y1="${44+k*9}" x2="256" y2="${44+k*9}" stroke="var(--steel2)" stroke-width="2"/>`).join('')}
+<path d="${serp2}" fill="none" stroke="var(--steel3)" stroke-width="14"/><path d="${serp2}" fill="none" stroke="url(#gHot2)" stroke-width="8"/>
+<path id="fat" d="${serp2}" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 15" opacity=".85"/>
+<rect x="300" y="60" width="16" height="130" rx="6" fill="var(--blue)" id="fan2"/><rect x="316" y="110" width="40" height="30" rx="4" fill="var(--steel3)"/>
+<g id="fair">${[70,110,150,190].map((y,k)=>`<g id="fa${k}"><line x1="0" y1="${y}" x2="-34" y2="${y}" stroke-width="4" stroke-linecap="round"/><path d="M-26 ${y-8} L-40 ${y} L-26 ${y+8}" fill="none" stroke-width="4"/></g>`).join('')}</g>
+${tx(40,234,'Hot oil in','start')}${tx(286,234,'Cooled oil out','end')}${tx(330,234,'Fan','middle')}
+${symLbl}<line x1="110" y1="335" x2="290" y2="335" class="wl"/>${coolerSym(200,335,34,'a',false)}
+<path class="wl" d="M183 352 V390"/><path class="wl" d="M217 352 V390"/><polygon points="183,366 175,380 191,380" fill="var(--stage)" stroke="var(--ink)" stroke-width="2.5"/><polygon points="217,380 209,366 225,366" fill="var(--stage)" stroke="var(--ink)" stroke-width="2.5"/>`;
+q('fw').innerHTML=`<rect x="70" y="50" width="20" height="24" fill="var(--steel3)"/><rect x="310" y="176" width="20" height="24" fill="var(--steel3)"/>
+<rect x="36" y="168" width="16" height="36" fill="var(--steel3)"/><rect x="349" y="46" width="16" height="36" fill="var(--steel3)"/>
+<rect x="56" y="70" width="288" height="110" rx="14" fill="var(--oilt)" stroke="var(--steel3)" stroke-width="5"/>
+<rect x="26" y="78" width="32" height="94" rx="8" fill="var(--bg)" stroke="var(--steel3)" stroke-width="4"/><rect x="342" y="78" width="32" height="94" rx="8" fill="var(--bg)" stroke="var(--steel3)" stroke-width="4"/>
+${[92,106,120,134,148,162].map(y=>`<line x1="56" y1="${y-4}" x2="344" y2="${y-4}" stroke="var(--steel2)" stroke-width="6"/>`).join('')}
+<path id="fwt" d="${[92,106,120,134,148,162].map(y=>`M344 ${y-4} H56`).join(' ')}" fill="none" stroke="var(--water)" stroke-width="3" stroke-dasharray="7 9"/>
+<rect x="107" y="72" width="7" height="80" fill="var(--steel3)"/><rect x="167" y="98" width="7" height="80" fill="var(--steel3)"/><rect x="227" y="72" width="7" height="80" fill="var(--steel3)"/><rect x="287" y="98" width="7" height="80" fill="var(--steel3)"/>
+<path id="fwo" class="flow" d="M80 50 V164 H140 V86 H200 V164 H260 V86 H320 V200" style="stroke:var(--dirt);stroke-width:5"/>
+${tx(80,38,'Oil in')}${tx(320,222,'Oil out')}${tx(357,36,'Water in','end')}${tx(44,222,'Water out','start')}${tx(200,62,'Baffles')}
+${tx(200,256,'Oil weaves across the water-filled tubes')}
+${symLbl}<line x1="110" y1="335" x2="290" y2="335" class="wl"/>${coolerSym(200,335,34,'w',false)}
+<path class="wl" d="M183 352 V390"/><path class="wl" d="M217 352 V390"/><polygon points="183,366 175,380 191,380" fill="var(--ink)"/><polygon points="217,380 209,366 225,366" fill="var(--ink)"/>`;
+
+/* ---- calculator ---- */
+const FLD={iq:['L/min','gpm',x=>x/3.78541,x=>x*3.78541,1,0],ip:['MPa','psi',x=>x*145.038,x=>x/145.038,0,1],il:['%','%',x=>x,x=>x,0,0],
+ iV:['L','gal',x=>x*.264172,x=>x/.264172,0,0],it:['°C','°F',C2F,x=>(x-32)/1.8,0,0],ia:['°C','°F',C2F,x=>(x-32)/1.8,0,0],
+ iA:['m²','ft²',x=>x*10.7639,x=>x/10.7639,1,1],ik:['W/m²\u00b7K','BTU/h\u00b7ft²\u00b7°F'],iv:['m³/h','cfm',x=>x*.588578,x=>x/.588578,0,0],
+ iu:['W/m²\u00b7K','BTU/h\u00b7ft²\u00b7°F',x=>x*.17611,x=>x/.17611,2,0],iw:['°C','°F',C2F,x=>(x-32)/1.8,0,0],
+ iwf:['L/min','gpm',x=>x/3.78541,x=>x*3.78541,1,0],iuw:['W/m²\u00b7K','BTU/h\u00b7ft²\u00b7°F',x=>x*.17611,x=>x/.17611,1,0]};
+const KO={6:['Still air, k = 6','Still air, k = 1.06'],12:['Free circulation, k = 12','Free circulation, k = 2.11'],20:['Forced air, k = 20','Forced air, k = 3.52']};
+const DEF={iq:60,ip:16,il:25,iV:200,it:55,ia:30,iA:2.5,ik:'12',iv:2000,iu:35,iw:25,iwf:30,iuw:250};
+const toSI=id=>{const v=parseFloat(q(id).value);return US&&FLD[id][3]?FLD[id][3](v):v};
+const lm=(a,b)=>a>0&&b>0?(Math.abs(a-b)<1e-6?a:(a-b)/Math.log(a/b)):NaN;
+function calc(){
+ const qf=toSI('iq'),p=toSI('ip'),loss=toSI('il')/100,V=toSI('iV'),Tm=toSI('it'),Ta=toSI('ia'),A=toSI('iA'),k=parseFloat(q('ik').value),Vair=toSI('iv'),Ua=toSI('iu'),Tw=toSI('iw'),qw=toSI('iwf'),Uw=toSI('iuw');
+ const Ph=p*qf/60,Qg=Ph*loss,kA=k*A/1000,Qr=Math.max(0,kA*(Tm-Ta)),Qc=Math.max(0,Qg-Qr),mo=.87*qf/60,Cth=V*.87*1.9;
+ const Teq0=Ta+Qg/kA,tau0=Cth/kA,Areq=Tm>Ta?Qg*1000/(k*(Tm-Ta)):NaN,Vt=Math.pow(Areq/6.3,1.5)*1000,tR=Teq0>Tm&&Tm>Ta?-tau0*Math.log(1-(Tm-Ta)/(Teq0-Ta)):NaN;
+ const dTo=Qc/(mo*1.9),Ti=Tm+dTo;
+ const ma=1.16*Vair/3600,dTa=Qc/(ma*1.006),Tao=Ta+dTa,ETDa=Ti-Ta,P01a=Qc/ETDa,LMa=lm(Ti-Tao,Tm-Ta),UAa=Qc*1000/(.9*LMa),Aa=UAa/Ua,Pa=Qc>0&&Tm>Ta?Qc/(Tm-Ta):0,tauA=Cth/(kA+Pa),TeqA=Ta+Qg/(kA+Pa);
+ const mw=qw/60,dTw=Qc/(mw*4.18),Two=Tw+dTw,ETDw=Ti-Tw,P01w=Qc/ETDw,LMw=lm(Ti-Two,Tm-Tw),UAw=Qc*1000/(.9*LMw),Aw=UAw/Uw,Pw=Qc>0&&Tm>Tw?Qc/(Tm-Tw):0,tauW=Cth/(kA+Pw),TeqW=(Qg+kA*Ta+Pw*Tw)/(kA+Pw);
+ const okA=Qc>0&&Tm>Ta&&Ti-Tao>0,okW=Qc>0&&Tm>Tw&&Ti-Two>0;
+ RS={qf,p,loss,V,Tm,Ta,A,k,Vair,Ua,Tw,qw,Uw,Ph,Qg,kA,Qr,Qc,mo,Cth,Teq0,tau0,Areq,Vt,tR,dTo,Ti,ma,dTa,Tao,ETDa,P01a,LMa,UAa,Aa,Pa,tauA,TeqA,mw,dTw,Two,ETDw,P01w,LMw,UAw,Aw,Pw,tauW,TeqW,okA,okW,
+  sim:[{Teq:Teq0,tau:tau0,P:0,ref:Ta},{Teq:TeqA,tau:tauA,P:Pa,ref:Ta},{Teq:TeqW,tau:tauW,P:Pw,ref:Tw}]};
+ const w=[];
+ if(!(qf>0&&p>0&&loss>0&&V>0&&A>0))w.push('Enter positive values for flow, pressure, losses, oil volume and tank area.');
+ if(Tm<=Ta)w.push('Your oil limit is at or below the air temperature, so neither the tank nor an air cooler can reach it. Only a water cooler with colder water, or a chiller, can.');
+ if(Qc>0&&Tm>Ta&&!(Ti-Tao>0))w.push('Air cooler: the air would leave hotter than the oil enters. Increase the air flow.');
+ if(Qc>0&&Tm<=Tw)w.push('Water cooler: the water must be colder than the oil limit.');
+ else if(Qc>0&&!(Ti-Two>0))w.push('Water cooler: the water would leave hotter than the oil enters. Increase the water flow.');
+ if(Tm>65)w.push(US?'An oil limit above 150 °F shortens oil and seal life. Most systems aim for 120 to 130 °F.':'An oil limit above 65 °C shortens oil and seal life. Most systems aim for 50 to 55 °C.');
+ q('cWarn').innerHTML=w.map(x=>`<div class="warn">${x}</div>`).join('');
+ const none=Qc===0,cell=(t,v)=>`<div><dt>${t}</dt><dd>${v}</dd></div>`;
+ const cards=[
+  ['Reservoir only',[cell('Settles at',uT(Teq0,0)),cell('Reaches your limit after',Teq0>Tm?fmt(tR/3600,1)+' h':'never'),cell('Tank surface needed',uA(Areq)),cell('That is roughly a tank of',uVol(Vt))],
+   Teq0<=Tm?['good','Works: stays below your limit']:['bad',`Too hot: needs ${fmt(Areq/A,1)}× this tank's surface`]],
+  ['Air-cooled',none?[cell('Cooler duty','none needed')]:[cell('Cooler duty',uQ(Qc)),cell('Rating needed (at ETD)',okA?uP01(P01a):'-'),cell('Air-side surface',okA?uA(Aa):'-'),cell('Air leaves at',okA?uT(Tao):'-')],
+   none?['good','Tank alone is enough']:okA?['good',`Holds ${uT(Tm,0)}`]:['bad','Cannot hold your limit']],
+  ['Water-cooled',none?[cell('Cooler duty','none needed')]:[cell('Cooler duty',uQ(Qc)),cell('Rating needed (at ETD)',okW?uP01(P01w):'-'),cell('Heat-transfer surface',okW?uA(Aw):'-'),cell('Water leaves at',okW?uT(Two):'-')],
+   none?['good','Tank alone is enough']:okW?['good',`Holds ${uT(Tm,0)}`]:['bad','Cannot hold your limit']]];
+ q('cmp').innerHTML=cards.map((c,i)=>`<div class="${i==OPT?'on':''}"><h3>${c[0]}</h3><dl>${c[1].join('')}</dl><div class="verdict ${c[2][0]}">${c[2][1]}</div></div>`).join('');
+ renderSteps();tdraw();cdraw(true);charts()}
+
+
+const SYM=[
+ ['p','System pressure at the pump outlet','MPa (1 MPa = 1,000 kPa)','psi','Up to the relief valve setting. 16 MPa ≈ 2,320 psi'],
+ ['q','Pump flow rate','L/min','gpm','Fixed pumps deliver nearly constant flow'],
+ ['P<sub>hyd</sub>','Hydraulic power the pump puts into the oil','kW','hp','p × q ÷ 60 (SI) or p × q ÷ 1714 (US)'],
+ ['Fraction lost','Share of power that ends up as heat','%','%','20 to 30% typical; up to 100% while flow dumps over the relief valve'],
+ ['Q<sub>gen</sub>','Heat generated in the oil','kW or W','BTU/h','1 kW = 3,412 BTU/h; 1 hp = 2,545 BTU/h'],
+ ['Q<sub>tank</sub>','Heat the reservoir walls shed to the air','W or kW','BTU/h','Depends on k, A and the oil-to-air temperature difference'],
+ ['Q<sub>cooler</sub>','Heat the cooler must remove (cooler duty)','kW','BTU/h','Q<sub>gen</sub> - Q<sub>tank</sub> at your temperature limit'],
+ ['k','Heat-transfer coefficient, tank wall to surrounding air','W/m²\u00b7K','BTU/h\u00b7ft²\u00b7°F','6 still air, 12 free circulation, 20+ forced air (SI)'],
+ ['A','Tank surface area wetted by oil inside and open to air outside','m²','ft²','Count the bottom only if air can circulate under it'],
+ ['V','Oil volume in the tank','L (or m³)','gal (or ft³)','Often 3 to 5 minutes of pump flow'],
+ ['T<sub>max</sub>','Highest oil temperature you will allow','°C','°F','50 to 55 °C (120 to 130 °F) is a common target'],
+ ['T<sub>air</sub>','Ambient air temperature around the machine','°C','°F','Use the hottest expected day'],
+ ['T<sub>eq</sub>','Settling (equilibrium) temperature, where heat in equals heat out','°C','°F','The oil stops heating at this point'],
+ ['ΔT','A temperature difference','K (= °C difference)','°F difference','1 K = 1.8 °F of difference'],
+ ['ρ','Density, mass per volume','kg/L or kg/m³','lb/gal or lb/ft³','Oil 0.87 kg/L, water 1.0 kg/L, air 1.16 kg/m³ at 30 °C'],
+ ['c<sub>p</sub>','Specific heat capacity: energy to warm 1 kg by 1 K','kJ/kg\u00b7K','BTU/lb\u00b7°F','Oil 1.9, water 4.18, air 1.006 kJ/kg\u00b7K'],
+ ['C','Heat capacity of all the oil: energy to warm it by 1 degree','kJ/K','BTU/°F','C = V × ρ × c<sub>p</sub>'],
+ ['ṁ','Mass flow rate','kg/s','lb/h','ṁ = ρ × volume flow'],
+ ['τ','Time constant of the warm-up curve','s or h','h','63% of the temperature rise after 1τ, 95% after 3τ'],
+ ['t','Running time from a cold start','h','h','Oil assumed to start at ambient temperature'],
+ ['U','Overall heat-transfer coefficient of a cooler, both fluid films plus the wall','W/m²\u00b7K','BTU/h\u00b7ft²\u00b7°F','Air cooler 25 to 50 (air side); oil-to-water 150 to 350 (SI)'],
+ ['UA','Cooler conductance: heat moved per degree of mean difference','W/K','BTU/h\u00b7°F','UA ÷ U gives the surface area'],
+ ['ΔT<sub>1</sub>, ΔT<sub>2</sub>','Oil-to-coolant temperature gap at each end of the cooler','K','°F','Used to work out the LMTD'],
+ ['LMTD','Log-mean temperature difference: the true average driving difference','K','°F','(ΔT<sub>1</sub> - ΔT<sub>2</sub>) ÷ ln(ΔT<sub>1</sub> ÷ ΔT<sub>2</sub>)'],
+ ['F','Correction factor for cross-flow or multi-pass layouts','none','none','1.0 pure counterflow; about 0.9 here'],
+ ['ETD','Entering temperature difference: oil in minus coolant in','K','°F','The largest gap available to the cooler'],
+ ['P<sub>01</sub>','Specific heat dissipation: heat removed per degree of ETD','kW/°C','BTU/h\u00b7°F','The rating cooler makers publish at a stated oil flow'],
+ ['ln, e','Natural logarithm and its base (2.718...)','none','none','From the exponential warm-up curve']];
+q('symB').innerHTML=SYM.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${['Symbol','What it is','SI unit','US unit','Typical value or note'][i]}">${c}</td>`).join('')}</tr>`).join('');
+const EX={
+ 'Hydraulic power':()=>US?'p is the pump outlet pressure in psi and q the pump flow in gpm. Pressure times flow is the rate at which the pump pushes energy into the oil. The constant 1714 turns psi × gpm into horsepower.':'p is the pump outlet pressure in MPa and q the pump flow in L/min. Pressure times flow is the rate at which the pump pushes energy into the oil. Dividing by 60 turns MPa × L/min into kW, because 1 MPa × 1 L/min = 1,000 kN/m² × 0.001 m³ per 60 s = 1/60 kW.',
+ 'Heat generated':()=>`Q<sub>gen</sub> is the part of that power that never becomes useful work. Pump and motor leakage, pressure drops across valves, filters and pipes, actuator friction, and any flow over the relief valve all end up as heat in the oil.${US?' Multiplying horsepower by 2,545 converts it to BTU/h.':''}`,
+ 'Heat the tank walls shed at your limit':()=>`k is how well heat passes from the tank wall to the surrounding air, by convection and radiation, in ${US?'BTU/h\u00b7ft²\u00b7°F':'W/m²\u00b7K'}. A is the wall area wetted by oil inside and open to air outside. T<sub>max</sub> - T<sub>air</sub> is the temperature difference that pushes heat out. The result is the most heat the tank can shed while the oil sits at your limit.`,
+ 'Heat capacity of the oil':()=>`C is the energy needed to warm all the oil by one degree. V is the oil volume, ρ its density and c<sub>p</sub> its specific heat capacity, the energy needed to warm ${US?'1 lb by 1 °F':'1 kg by 1 K'}. The larger C is, the more slowly the oil heats up, but it does not change the final temperature.`,
+ 'Settling temperature':()=>`T<sub>eq</sub> is where the oil stops heating, because the walls shed exactly the heat generated. k × A is how much heat the tank sheds per degree above ambient, in ${US?'BTU/h\u00b7°F':'W/K'}. If T<sub>eq</sub> is above your limit, the tank alone is not enough.`,
+ 'Surface needed to hold your limit':()=>`This rearranges the wall equation to find the area that would shed all of Q<sub>gen</sub> at T<sub>max</sub>. The 2:1:1 box rule (length to width to height, all six faces counted) links wall area to tank volume, with V in ${US?'ft³':'m³'}. Tanks are commonly sized at 3 to 5 minutes of pump flow, so a much bigger number shows a cooler is needed.`,
+ 'Warm-up time constant':()=>'τ (tau) sets how quickly the oil approaches its final temperature: the oil\'s heat capacity divided by the total heat removed per degree, through the tank walls plus any cooler. After 1τ the oil has covered 63% of its temperature rise, and after 3τ about 95%.',
+ 'Time to reach your limit':()=>'This solves the warm-up curve T(t) = T<sub>eq</sub> - (T<sub>eq</sub> - T<sub>air</sub>) × e<sup>-t/τ</sup> for the time t when T reaches T<sub>max</sub>, starting with the oil at ambient temperature. ln is the natural logarithm.',
+ 'What a baffle adds':()=>'Baffles also let entrained air rise out and dirt settle before the oil reaches the pump inlet. A common guide is a baffle about two-thirds of the oil depth, separating return and suction.',
+ 'Cooler duty':()=>'Q<sub>cooler</sub> is the heat the cooler must remove when the oil is at your limit: everything generated, minus what the tank walls already shed.',
+ 'Oil temperature drop through the cooler':()=>`ṁ<sub>oil</sub> is the oil mass flow through the cooler, ρ × q converted to ${US?'lb/h':'kg/s'}. With the full pump flow passing through, the oil only cools a degree or two on each pass, but it passes many times a minute. Oil enters at T<sub>max</sub> plus this drop and leaves at T<sub>max</sub>.`,
+ 'Air temperature rise':()=>`ṁ<sub>air</sub> is the air mass flow, the fan\'s volume flow times the air density. Air has a low heat capacity (c<sub>p</sub> ≈ ${US?'0.240 BTU/lb\u00b7°F':'1.006 kJ/kg\u00b7K'}), so coolers need a lot of air. The air leaves warmer by this amount.`,
+ 'Water temperature rise':()=>`ṁ<sub>w</sub> is the water mass flow (1 L of water is about 1 kg). Water stores about four times more heat per kilogram than air (c<sub>p</sub> ≈ ${US?'1.0 BTU/lb\u00b7°F':'4.18 kJ/kg\u00b7K'}), so a small water flow removes the heat with only a small temperature rise.`,
+ 'Rating needed':()=>`ETD, the entering temperature difference, is oil-in temperature minus coolant-in temperature: the largest temperature gap the cooler has to work with. P<sub>01</sub>, the specific heat dissipation, is heat removed per degree of ETD, in ${US?'BTU/h\u00b7°F':'kW/°C'}. It is the figure cooler makers publish for a stated oil flow, so choose a cooler at or above it, plus margin for fouling and hot days.`,
+ 'Log-mean temperature difference':()=>'The gap between oil and air temperature changes along the cooler. ΔT<sub>1</sub> and ΔT<sub>2</sub> are the gaps at each end, and the LMTD is their logarithmic average, the correct mean for a heat exchanger.',
+ 'Log-mean temperature difference (counterflow)':()=>'The gap between oil and water temperature changes along the cooler. With water flowing opposite to the oil (counterflow), ΔT<sub>1</sub> is the gap where the hot oil enters and ΔT<sub>2</sub> where it leaves. The LMTD is their logarithmic average. Counterflow gives the largest LMTD and the smallest cooler.',
+ 'Heat-transfer surface':()=>`U is the overall heat-transfer coefficient: heat passed per unit area per degree, covering the oil film, the wall and the coolant film, in ${US?'BTU/h\u00b7ft²\u00b7°F':'W/m²\u00b7K'}. F corrects the LMTD for cross-flow or multi-pass layouts (1.0 for pure counterflow). UA is the cooler\'s total conductance, and dividing by U gives the surface area. For air coolers, A is the finned air-side surface.`,
+ 'Water to oil flow ratio':()=>'Makers usually publish shell-and-tube performance at a water-to-oil flow ratio of about 0.5. Less water raises the water outlet temperature and cuts capacity. Much more adds pumping cost and can erode the tubes.'};
+
+function renderSteps(){if(!RS)return;const r=RS;
+ document.querySelectorAll('#cmp>div').forEach((d,i)=>d.classList.toggle('on',i==OPT));
+ const nk=US?r.k*.17611:r.k,nA=US?r.A*10.7639:r.A,nT=x=>US?fmt(C2F(x),0):fmt(x,0),nD=x=>US?fmt(x*1.8,1):fmt(x,1),nQ=kw=>US?fmt(kw*3412.14,0):fmt(kw*1000,0),qU=US?'BTU/h':'W';
+ const tau=(G)=>US?`${fmt(r.Cth*.52657,0)} BTU/°F ÷ ${fmt(G*1895.6,0)} BTU/h\u00b7°F = ${fmt(r.Cth/G/3600,2)} h`:`${fmt(r.Cth,0)} kJ/K ÷ ${fmt(G,3)} kW/K = ${fmt(r.Cth/G,0)} s = ${fmt(r.Cth/G/3600,2)} h`;
+ const st=[
+  ['Hydraulic power',US?`P = p × q ÷ 1714 = ${fmt(r.p*145.038,0)} psi × ${fmt(r.qf/3.78541,1)} gpm ÷ 1714 = ${fmt(r.Ph*1.34102,1)} hp`:`P = p × q ÷ 60 = ${fmt(r.p,1)} MPa × ${fmt(r.qf,0)} L/min ÷ 60 = ${fmt(r.Ph,1)} kW`],
+  ['Heat generated',US?`Q<sub>gen</sub> = ${fmt(r.Ph*1.34102,1)} hp × ${fmt(r.loss*100,0)}% × 2545 = ${uQ(r.Qg)}`:`Q<sub>gen</sub> = ${fmt(r.Ph,1)} kW × ${fmt(r.loss*100,0)}% = ${uQ(r.Qg)}`],
+  ['Heat the tank walls shed at your limit',`Q<sub>tank</sub> = k × A × (T<sub>max</sub> - T<sub>air</sub>) = ${fmt(nk,US?2:0)} × ${fmt(nA,1)} × (${nT(r.Tm)} - ${nT(r.Ta)}) = ${nQ(r.Qr)} ${qU}`],
+  ['Heat capacity of the oil',`C = V × ρ × c<sub>p</sub> = ${uVol(r.V)} × ${US?'7.26 lb/gal':'0.87 kg/L'} × ${uCp(1.9)} = ${US?fmt(r.Cth*.52657,0)+' BTU/°F':fmt(r.Cth,0)+' kJ/K'}`]];
+ if(OPT==0)st.push(
+  ['Settling temperature',`T<sub>eq</sub> = T<sub>air</sub> + Q<sub>gen</sub> ÷ (k × A) = ${nT(r.Ta)} + ${nQ(r.Qg)} ÷ ${fmt(nk*nA,1)} = ${uT(r.Teq0,0)}`],
+  ['Surface needed to hold your limit',`A = Q<sub>gen</sub> ÷ (k × ΔT) = ${nQ(r.Qg)} ÷ (${fmt(nk,US?2:0)} × ${nD(r.Tm-r.Ta)}) = ${uA(r.Areq)}. As a 2:1:1 box (A ≈ 6.3 V<sup>2/3</sup>), that is about ${uVol(r.Vt)}, or ${fmt(r.Vt/r.qf,0)} minutes of pump flow`],
+  ['Warm-up time constant',`τ = C ÷ (k × A) = ${tau(r.kA)}`],
+  ['Time to reach your limit',r.Teq0>r.Tm?`t = -τ × ln(1 - (T<sub>max</sub> - T<sub>air</sub>) ÷ (T<sub>eq</sub> - T<sub>air</sub>)) = ${fmt(r.tR/3600,2)} h`:'Never: the oil settles below your limit'],
+  ['What a baffle adds','A baffle does not change the formula, but it makes the oil use the whole wall area. Without one, hot return oil can short-circuit straight to the suction and the real k × A is lower.']);
+ const coolerSteps=(w)=>{if(r.Qc===0)return[['Cooler duty','Q<sub>cooler</sub> = 0: the tank walls already shed all the heat at your limit']];
+  const L=[['Cooler duty',`Q<sub>cooler</sub> = Q<sub>gen</sub> - Q<sub>tank</sub> = ${uQ(r.Qg)} - ${uQ(r.Qr)} = ${uQ(r.Qc)}`],
+   ['Oil temperature drop through the cooler',`ΔT<sub>oil</sub> = Q ÷ (ṁ<sub>oil</sub> × c<sub>p</sub>) = ${uQ(r.Qc)} ÷ (${uM(r.mo)} × ${uCp(1.9)}) = ${uD(r.dTo)}, so oil enters at ${uT(r.Ti)}`.replace(' × 1/1000','')]];
+  if(!w){if(!r.okA)return L;L.push(
+   ['Air temperature rise',`ΔT<sub>air</sub> = Q ÷ (ṁ<sub>air</sub> × c<sub>p</sub>) with ṁ<sub>air</sub> = ${uM(r.ma)}, c<sub>p</sub> = ${uCp(1.006)}: ${uD(r.dTa)}, so air leaves at ${uT(r.Tao)}`],
+   ['Rating needed',`ETD = T<sub>oil in</sub> - T<sub>air in</sub> = ${nT(r.Ti)} - ${nT(r.Ta)} = ${uD(r.ETDa,1)};  P<sub>01</sub> = Q ÷ ETD = ${uP01(r.P01a)}. With 10 to 20% margin: about ${uP01(r.P01a*1.15)}`],
+   ['Log-mean temperature difference',`ΔT<sub>1</sub> = ${uD(r.Ti-r.Tao,1)}, ΔT<sub>2</sub> = ${uD(r.Tm-r.Ta,1)}, LMTD = ${uD(r.LMa,1)}`],
+   ['Heat-transfer surface',`UA = Q ÷ (F × LMTD) = ${uUA(r.UAa)} with F = 0.9;  A = UA ÷ U = ${uA(r.Aa)} of air-side surface`],
+   ['Warm-up time constant',`τ = C ÷ (k × A + cooler) = ${tau(r.kA+r.Pa)}. The oil is about 95% warmed up after 3τ = ${fmt(3*r.tauA/3600,1)} h`])}
+  else{if(!r.okW)return L;L.push(
+   ['Water temperature rise',`ΔT<sub>w</sub> = Q ÷ (ṁ<sub>w</sub> × c<sub>p,w</sub>) with ṁ<sub>w</sub> = ${uM(r.mw)}, c<sub>p,w</sub> = ${uCp(4.18)}: ${uD(r.dTw)}, so water leaves at ${uT(r.Two)}`],
+   ['Rating needed',`ETD = T<sub>oil in</sub> - T<sub>water in</sub> = ${nT(r.Ti)} - ${nT(r.Tw)} = ${uD(r.ETDw,1)};  P<sub>01</sub> = Q ÷ ETD = ${uP01(r.P01w)}. With 10 to 20% margin: about ${uP01(r.P01w*1.15)}`],
+   ['Log-mean temperature difference (counterflow)',`ΔT<sub>1</sub> = ${uD(r.Ti-r.Two,1)}, ΔT<sub>2</sub> = ${uD(r.Tm-r.Tw,1)}, LMTD = ${uD(r.LMw,1)}`],
+   ['Heat-transfer surface',`UA = Q ÷ (F × LMTD) = ${uUA(r.UAw)} with F = 0.9 for one shell pass and two tube passes;  A = UA ÷ U = ${uA(r.Aw)}`],
+   ['Water to oil flow ratio',`${uFl(r.qw)} ÷ ${uFl(r.qf)} = ${fmt(r.qw/r.qf,2)}. Makers often suggest about 0.5`],
+   ['Warm-up time constant',`τ = C ÷ (k × A + cooler) = ${tau(r.kA+r.Pw)}. The oil is about 95% warmed up after 3τ = ${fmt(3*r.tauW/3600,1)} h`])}
+  return L};
+ if(OPT>0)st.push(...coolerSteps(OPT==2));
+ q('steps').innerHTML=st.map(x=>`<li><b>${x[0]}</b><span class="f">${x[1]}</span>${EX[x[0]]?`<p class="ex">${EX[x[0]]()}</p>`:''}</li>`).join('')}
+
+/* ---- warm-up chart ---- */
+const tcv=q('tc'),Tat=(o,h)=>{const s=RS.sim[o];return s.Teq-(s.Teq-RS.Ta)*Math.exp(-h*3600/s.tau)};
+let simH=0;
+function tdraw(){if(!RS)return;const W=tcv.clientWidth,H=tcv.clientHeight;if(!W)return;const m={l:52,r:W<520?14:118,t:16,b:40},D=x=>US?C2F(x):x;
+ let lo=D(RS.Ta),hi=Math.max(D(RS.Tm),...[0,1,2].map(o=>D(Tat(o,8))),D(80));const pad=(hi-lo)*.08;lo-=pad;hi+=pad;
+ const X=h=>m.l+(W-m.l-m.r)*h/8,Y=v=>m.t+(H-m.t-m.b)*(1-(v-lo)/(hi-lo));
+ const step=hi-lo>150?40:hi-lo>60?20:10;let g='';
+ for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+5}" text-anchor="end" font-size="13" fill="var(--mute)" class="ns" style="font-family:"Atkinson Hyperlegible"">${v}</text>`;
+ for(let h=0;h<=8;h+=W<520?2:1)g+=`<text x="${X(h)}" y="${H-m.b+20}" text-anchor="middle" font-size="13" fill="var(--mute)" class="ns" style="font-family:"Atkinson Hyperlegible"">${h} h</text>`;
+ g+=`<text x="14" y="${m.t+4}" font-size="13" fill="var(--mute)" class="ns" style="font-family:"Atkinson Hyperlegible"" transform="rotate(-90 14 ${m.t+4})" text-anchor="end">Tank temperature, ${US?'°F':'°C'}</text>`;
+ g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(D(RS.Tm))}" y2="${Y(D(RS.Tm))}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>`;
+ const cols=['var(--dirt)','var(--oil)','var(--cobalt)'],ends=[];
+ [0,1,2].forEach(o=>{let d='';for(let i=0;i<=80;i++){const h=i/10;d+=(i?'L':'M')+X(h).toFixed(1)+' '+Y(D(Tat(o,h))).toFixed(1)}
+  g+=`<path d="${d}" fill="none" stroke="${cols[o]}" stroke-width="${o==OPT?5:2.5}" opacity="${o==OPT?1:.75}"/>`;ends.push([Y(D(Tat(o,8))),o])});
+ if(W>=520){ends.sort((a,b)=>a[0]-b[0]);for(let i=1;i<3;i++)if(ends[i][0]-ends[i-1][0]<18)ends[i][0]=ends[i-1][0]+18;
+  ends.forEach(([y,o])=>g+=`<text x="${W-m.r+8}" y="${y+5}" font-size="14" font-weight="600" fill="${cols[o]}" class="ns" style="font-family:"Atkinson Hyperlegible"">${['Tank','Air','Water'][o]} ${fmt(D(Tat(o,8)),0)}°</text>`)}
+ g+=`<line id="tmk" x1="${X(simH)}" x2="${X(simH)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--ink)" stroke-width="1.5" opacity=".5"/>`;
+ tcv.innerHTML=g;tcv._X=X}
+const tro=new ResizeObserver(tdraw);tro.observe(tcv);
+
+
+/* ---- charts and nomograms ---- */
+const LBL=(x,y,t,a='middle',c='var(--mute)',w=400,fs=13)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${a}" font-size="${fs}" font-weight="${w}" fill="${c}" class="ns" style="font-family:"Atkinson Hyperlegible"">${t}</text>`;
+const nice=(v)=>{const e=Math.pow(10,Math.floor(Math.log10(v))),f=v/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e};
+function chartFrame(svg,cfg){const W=svg.clientWidth,H=svg.clientHeight;if(!W)return null;const m={l:cfg.l??(W<480?48:60),r:cfg.r??16,t:cfg.t??14,b:44};
+ const X=v=>m.l+(W-m.l-m.r)*(v-cfg.x0)/(cfg.x1-cfg.x0),Y=v=>m.t+(H-m.t-m.b)*(1-(v-cfg.y0)/(cfg.y1-cfg.y0));
+ let g='';const sx=nice((cfg.x1-cfg.x0)/(W<480?4:6)),sy=nice((cfg.y1-cfg.y0)/5),fd=v=>Math.abs(v)<10&&v%1?fmt(v,v<1?2:1):fmt(v,0);
+ for(let v=Math.ceil(cfg.y0/sy)*sy;v<=cfg.y1+1e-9;v+=sy)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/>`+LBL(m.l-7,Y(v)+4,fd(v),'end');
+ for(let v=Math.ceil(cfg.x0/sx)*sx;v<=cfg.x1+1e-9;v+=sx)g+=LBL(X(v),H-m.b+18,fd(v));
+ g+=LBL((m.l+W-m.r)/2,H-8,cfg.xl)+`<text x="13" y="${m.t+2}" font-size="13" fill="var(--mute)" class="ns" style="font-family:"Atkinson Hyperlegible"" transform="rotate(-90 13 ${m.t+2})" text-anchor="end">${cfg.yl}</text>`;
+ return{W,H,m,X,Y,g}}
+const dot=(x,y,c='var(--dirt)',r=7)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c}" stroke="var(--bg)" stroke-width="2.5"/>`;
+
+/* nomogram */
+const nmS=q('nm');let nmG=null;
+function nomo(){if(!RS)return;const W=nmS.clientWidth,H=nmS.clientHeight;if(!W)return;const yb=H-34,yt=30,mod=(yb-yt)/2,xl=Math.min(90,W*.18),xr=W-xl,xm=(xl+xr)/2;
+ const Yp=p=>yb-mod*Math.log10(p/1),Yq=qq=>yb-mod*Math.log10(qq/5),YP=P=>yb-(mod/2)*Math.log10(12*P);
+ nmG={yb,mod,xl,xr};
+ const PT=US?[200,300,500,700,1000,1500,2000,3000,5000]:[1,1.5,2,3,5,7,10,15,20,30,40],pc=US?v=>v/145.038:v=>v;
+ const QT=US?[1.5,2,3,5,7,10,15,20,30,50,70,100,130]:[5,7,10,15,20,30,50,70,100,150,200,300,500],qc=US?v=>v*3.78541:v=>v;
+ const KT=US?[.1,.2,.5,1,2,5,10,20,50,100,200,400]:[.1,.2,.5,1,2,5,10,20,50,100,200,300],kc=US?v=>v/1.34102:v=>v;
+ const scale=(x,ticks,conv,Yf,side,lo,hi)=>{let h=`<line x1="${x}" x2="${x}" y1="${Yf(lo)}" y2="${Yf(hi)}" stroke="var(--ink)" stroke-width="3"/>`;
+  ticks.forEach(v=>{const y=Yf(conv(v));if(y<yt-4||y>yb+4)return;h+=`<line x1="${x-(side<0?12:0)}" x2="${x+(side>0?12:0)}" y1="${y}" y2="${y}" stroke="var(--ink)" stroke-width="2"/>`+LBL(x+side*16,y+4,fmt(v,v<1?1:v<10&&v%1?1:0),side<0?'end':'start','var(--ink)',500)});return h};
+ let g=scale(xl,PT,pc,Yp,-1,1,40)+scale(xr,QT,qc,Yq,1,5,500)+scale(xm,KT,kc,YP,1,1*5/60,40*500/60);
+ g+=LBL(xl,18,US?'Pressure, psi':'Pressure, MPa','middle','var(--ink)',600)+LBL(xm,18,US?'Power, hp':'Power, kW','middle','var(--ink)',600)+LBL(xr,18,US?'Flow, gpm':'Flow, L/min','middle','var(--ink)',600);
+ const p=cl(RS.p,1,40),qq=cl(RS.qf,5,500),y1=Yp(p),y2=Yq(qq),ym=(y1+y2)/2;
+ g+=`<line x1="${xl}" y1="${y1}" x2="${xr}" y2="${y2}" stroke="var(--dirt)" stroke-width="3"/>`+dot(xl,y1,'var(--dirt)',11)+dot(xr,y2,'var(--dirt)',11)+dot(xm,ym,'var(--cobalt)',8);
+ nmS.innerHTML=g;
+ q('nmR').innerHTML=US?`${fmt(RS.p*145.038,0)} psi × ${fmt(RS.qf/3.78541,1)} gpm reads <b>${fmt(RS.Ph*1.34102,1)} hp</b>. At ${fmt(RS.loss*100,0)}% lost, that is <b>${uQ(RS.Qg)}</b> of heat.`:`${fmt(RS.p,1)} MPa × ${fmt(RS.qf,0)} L/min reads <b>${fmt(RS.Ph,1)} kW</b>. At ${fmt(RS.loss*100,0)}% lost, that is <b>${uQ(RS.Qg)}</b> of heat.`}
+let nmDrag=null;
+nmS.addEventListener('pointerdown',e=>{if(!nmG)return;const r=nmS.getBoundingClientRect(),x=e.clientX-r.left,W=r.width;nmDrag=x<W*.4?'p':x>W*.6?'q':null;if(nmDrag){nmS.setPointerCapture(e.pointerId);nmMove(e)}});
+nmS.addEventListener('pointermove',e=>{if(nmDrag)nmMove(e)});
+nmS.addEventListener('pointerup',()=>nmDrag=null);nmS.addEventListener('pointercancel',()=>nmDrag=null);
+function nmMove(e){const r=nmS.getBoundingClientRect(),y=e.clientY-r.top,d=(nmG.yb-y)/nmG.mod;
+ if(nmDrag=='p'){const p=cl(Math.pow(10,d),1,40);q('ip').value=US?Math.round(p*145.038/10)*10:+p.toFixed(1)}
+ else{const v=cl(5*Math.pow(10,d),5,500);q('iq').value=US?+(v/3.78541).toFixed(1):Math.round(v)}
+ calc()}
+
+/* tank dissipation */
+function tankC(){if(!RS)return;const r=RS,dl=r.Tm-r.Ta,U=US?1.8:1,HQ=US?3412.14:1,AA=US?[5,10,20,30,50,80,120,200,300,500].map(v=>v/10.7639):[.5,1,2,3,5,8,13,20,30,50];
+ const xmax=Math.max(30,dl*1.5)*U,ymax=Math.max(r.Qg*1.5,r.kA*Math.max(30,dl*1.5))*HQ;
+ const F=chartFrame(q('tk'),{x0:0,x1:xmax,y0:0,y1:ymax,xl:`Oil temperature above air, ${US?'°F':'°C'}`,yl:`Heat shed, ${US?'BTU/h':'kW'}`,r:96,t:28,l:US?78:60});if(!F)return;let g=F.g;const ly=[];
+ const line=(A,cur)=>{const Qx=dd=>r.k*A*(dd/U)/1000*HQ;let xe=xmax,ye=Qx(xmax);if(ye>ymax){ye=ymax;xe=ymax/(r.k*A/1000*HQ)*U}
+  g+=`<line x1="${F.X(0)}" y1="${F.Y(0)}" x2="${F.X(xe)}" y2="${F.Y(ye)}" stroke="${cur?'var(--ink)':'var(--steel2)'}" stroke-width="${cur?3.5:1.8}"/>`;
+  const lx=F.X(xe)+(xe<xmax?0:6),lyy=F.Y(ye)-(xe<xmax?6:-4),t=(US?fmt(A*10.7639,0)+' ft²':fmt(A,A<10&&Math.abs(A-Math.round(A))>.05?1:0)+' m²')+(cur?' (yours)':'');
+  if(cur||ly.every(o=>Math.hypot(o[0]-lx,o[1]-lyy)>30)){ly.push([lx,lyy]);g+=LBL(lx,lyy,t,xe<xmax?'middle':'start',cur?'var(--ink)':'var(--mute)',cur?700:500,12)}};
+ AA.forEach(A=>{if(Math.abs(A-r.A)/r.A>.08)line(A,false)});line(r.A,true);
+ if(dl>0){const px=F.X(dl*U),py=F.Y(r.Qg*HQ);g+=`<line x1="${px}" x2="${px}" y1="${F.Y(0)}" y2="${py}" stroke="var(--dirt)" stroke-dasharray="5 4" stroke-width="2"/><line x1="${F.X(0)}" x2="${px}" y1="${py}" y2="${py}" stroke="var(--dirt)" stroke-dasharray="5 4" stroke-width="2"/>`+dot(px,py)+LBL(px+10,py-10,'Your heat load at your limit','start','var(--dirt)',600,12)}
+ q('tk').innerHTML=g;
+ q('tkR').innerHTML=dl>0?`To shed <b>${uQ(r.Qg)}</b> at <b>${uD(dl,0)}</b> above the air, the tank alone needs about <b>${uA(r.Areq)}</b>, which is ${fmt(r.Areq/r.A,1)}× yours.`:'Your oil limit is not above the air temperature, so the tank cannot shed heat at that limit.'}
+
+/* cooler selection */
+const FAM={a:[.05,.09,.15,.24,.38,.6,.95],w:[.08,.14,.22,.35,.55,.85,1.3]},SZ='ABCDEFG';
+const famP=(P,qq)=>P*(1-Math.exp(-qq/(30+260*P)));
+function coolC(){if(!RS)return;const r=RS,w=OPT==2,fam=w?FAM.w:FAM.a,req=w?r.P01w:r.P01a,ok=w?r.okW:r.okA,K=US?1895.6:1,QU=US?1/3.78541:1;
+ q('ccH').textContent=w?'Water cooler selection curves':'Air cooler selection curves';
+ const qmax=Math.max(250,r.qf*1.6),pmax=Math.max(ok&&r.Qc>0?req*1.15*2.2:.3,.2)*K;
+ const F=chartFrame(q('cc'),{x0:0,x1:qmax*QU,y0:0,y1:pmax,xl:`Oil flow, ${US?'gpm':'L/min'}`,yl:`Rating, ${US?'BTU/h\u00b7°F':'kW/°C'}`,r:30,t:24});if(!F)return;let g=F.g;
+ const need=req*1.15,pick=ok&&r.Qc>0?fam.findIndex(P=>famP(P,r.qf)>=need):-1;
+ fam.forEach((P,i)=>{let d='',ex=null;for(let k=0;k<=120;k++){const qq=qmax*k/120,v=famP(P,qq)*K;if(v>pmax){ex=F.X(qq*QU);break}d+=(k?'L':'M')+F.X(qq*QU).toFixed(1)+' '+F.Y(v).toFixed(1)}
+  const sel=i==pick;g+=`<path d="${d}" fill="none" stroke="${sel?'var(--cobalt)':'var(--steel2)'}" stroke-width="${sel?4:2}"/>`;
+  const ve=famP(P,qmax)*K,c=sel?'var(--cobalt)':'var(--mute)';if(ex==null)g+=LBL(F.W-F.m.r+4,F.Y(ve)+4,SZ[i],'start',c,700,13);else g+=LBL(ex,F.m.t-8,SZ[i],'middle',c,700,13)});
+ if(ok&&r.Qc>0){const x=F.X(r.qf*QU);g+=`<line x1="${x}" x2="${x}" y1="${F.Y(0)}" y2="${F.Y(need*K)}" stroke="var(--dirt)" stroke-dasharray="5 4" stroke-width="2"/>`+dot(x,F.Y(req*K),'var(--oil)',6)+dot(x,F.Y(need*K))+LBL(x+10,F.Y(need*K)-8,'Needed + 15% margin','start','var(--dirt)',600,12);
+  q('ccR').innerHTML=pick>=0?`At ${uFl(r.qf)} you need <b>${uP01(need)}</b> with margin. <b>Size ${SZ[pick]}</b> gives ${uP01(famP(fam[pick],r.qf))}, so it is the smallest that works.`:`At ${uFl(r.qf)} you need ${uP01(need)}, more than the largest size here. Use two coolers or a bigger range.`}
+ else q('ccR').innerHTML=r.Qc===0?'No cooler needed: the tank alone sheds all the heat at your limit.':'No valid rating: see the calculator warnings above.';
+ q('cc').innerHTML=g}
+
+/* generic warm-up */
+function warmC(){if(!RS)return;const F=chartFrame(q('wu'),{x0:0,x1:5,y0:0,y1:100,xl:'Running time in time constants, t ÷ τ',yl:'Share of final rise, %'});if(!F)return;let g=F.g,d='';
+ for(let k=0;k<=100;k++){const x=k/20;d+=(k?'L':'M')+F.X(x).toFixed(1)+' '+F.Y(100*(1-Math.exp(-x))).toFixed(1)}g+=`<path d="${d}" fill="none" stroke="var(--cobalt)" stroke-width="4"/>`;
+ const tau=[RS.tau0,RS.tauA,RS.tauW][OPT]/3600;
+ [1,2,3].forEach(n=>{const v=100*(1-Math.exp(-n)),x=F.X(n),y=F.Y(v);g+=`<line x1="${x}" x2="${x}" y1="${F.Y(0)}" y2="${y}" stroke="var(--ink)" stroke-dasharray="4 4"/>`+dot(x,y,'var(--ink)',6)+LBL(x+8,y+18,`${fmt(v,0)}%`,'start','var(--ink)',700,13)+LBL(x+6,F.Y(0)-8,`${fmt(n*tau,1)} h`,'start','var(--cobalt)',600,12)});
+ q('wu').innerHTML=g;
+ q('wuR').innerHTML=`Time constants: reservoir only <b>${fmt(RS.tau0/3600,2)} h</b>, air-cooled <b>${fmt(RS.tauA/3600,2)} h</b>, water-cooled <b>${fmt(RS.tauW/3600,2)} h</b>. Hours marked on the chart are for ${OPTN[OPT].toLowerCase()}.`}
+
+/* valve heating */
+function valveC(){if(!RS)return;const k=1/(.87*1.9),pmx=US?6000:40,P=US?v=>v/145.038:v=>v,dT=US?v=>v*1.8:v=>v;
+ const F=chartFrame(q('vl'),{x0:0,x1:pmx,y0:0,y1:dT(40*k)*1.05,xl:`Pressure drop, ${US?'psi':'MPa'}`,yl:`Oil temperature rise, ${US?'°F':'°C'}`});if(!F)return;let g=F.g;
+ g+=`<line x1="${F.X(0)}" y1="${F.Y(0)}" x2="${F.X(pmx)}" y2="${F.Y(dT(P(pmx)*k))}" stroke="var(--cobalt)" stroke-width="4"/>`;
+ const pd=US?RS.p*145.038:RS.p,x=F.X(Math.min(pd,pmx)),y=F.Y(dT(RS.p*k));
+ g+=`<line x1="${x}" x2="${x}" y1="${F.Y(0)}" y2="${y}" stroke="var(--dirt)" stroke-dasharray="5 4" stroke-width="2"/><line x1="${F.X(0)}" x2="${x}" y1="${y}" y2="${y}" stroke="var(--dirt)" stroke-dasharray="5 4" stroke-width="2"/>`+dot(x,y)+LBL(x+10,y+16,'Flow over the relief valve','start','var(--dirt)',600,12);
+ q('vl').innerHTML=g;
+ q('vlR').innerHTML=`ΔT = Δp ÷ (ρ × c<sub>p</sub>): about <b>${US?'0.75 °F per 100 psi':'0.6 °C per MPa'}</b>. Oil dumped over the relief valve at ${US?fmt(RS.p*145.038,0)+' psi':fmt(RS.p,1)+' MPa'} heats by about <b>${uD(RS.p*k,1)}</b> each pass.`}
+function charts(){nomo();tankC();coolC();warmC();valveC()}
+['nm','tk','cc','wu','vl'].forEach(id=>new ResizeObserver(()=>charts()).observe(q(id)));
+
+/* ---- stage animation ---- */
+let ct=0,cplay=!rm,clast=null,cOn=false,lastCap='';
+function setTag(id,x,y,txt,col,show){const g=q(id);g.setAttribute('transform',`translate(${x} ${y})`);g.style.display=show?'':'none';if(!show)return;g.querySelector('rect').setAttribute('fill',col);g.querySelector('text').textContent=txt}
+function cdraw(force){if(!RS)return;const r=RS,s=r.sim[OPT],cyc=16,tt=ct%cyc,h=Math.min(8,tt/1.6);simH=h;
+ const T=Tat(OPT,h),Qt=r.kA*(T-r.Ta),Qk=Math.max(0,s.P*(T-s.ref)),Qh=r.Qg-Qt-Qk;
+ q('clock').textContent=`Running time ${fmt(h,1)} h`;
+ q('tfill').setAttribute('fill',tcol(T));q('tfill').setAttribute('opacity','.35');
+ const Tin=T+(OPT?Qk:r.Qg)/(r.mo*1.9);
+ ['dP','dS','dA'].forEach(id=>{const e=q(id);e.style.stroke=tcol(T+.5*r.Qg/(r.mo*1.9));e.style.strokeDashoffset=-ct*40});
+ q('dR1').style.stroke=tcol(Tin);q('dR1').style.strokeDashoffset=-ct*40;q('dR2').style.stroke=tcol(T);q('dR2').style.strokeDashoffset=-ct*40;q('dM').style.strokeDashoffset=-ct*30;
+ setTag('tgT',735,625,uT(T,0),tcol(T),true);setTag('tgI',836,420,uT(Tin,0),tcol(Tin),OPT>0);setTag('tgO',760,540,uT(T,0),tcol(T),OPT>0);
+ if(OPT>0&&q('mo')){const mi=OPT==1?r.Ta:r.Tw,mout=mi+(OPT==1?Qk/(r.ma*1.006):Qk/(r.mw*4.18)),n=OPT==1?'Air':'Water';
+  q('mo').textContent=`${n} out ${uT(Number.isFinite(mout)?mout:mi,1)}`;q('mi').textContent=`${n} in ${uT(mi,0)}`}
+ realDraw(T,Tin,Qk,r);q('warn').style.display=T>80?'':'none';q('warn').textContent=US?'Over 176 °F: oil and seals at risk':'Over 80 °C: oil and seals at risk';
+ const shift=(()=>{const u=ct%6;return u<.3?72*ez(u/.3):u<2.4?72:u<2.7?72*(1-ez((u-2.4)/.3)):u<3?0:u<3.3?-72*ez((u-3)/.3):u<5.4?-72:u<5.7?-72*(1-ez((u-5.4)/.3)):0})();
+ q('dcv').setAttribute('transform',`translate(${shift.toFixed(1)} 0)`);
+ const u=ct%6,px=u<2.4?lerp(560,720,ez(cl((u-.3)/2.1))):u<3?720:u<5.4?lerp(720,560,ez(cl((u-3.3)/2.1))):560;
+ q('cpis').setAttribute('x',px-5);q('crod').setAttribute('x',px+5);
+ q('cTemp').textContent=uT(T,1);q('cTemp').style.color=tcol(T);
+ [r.Qg,Qt,Qk,Qh].forEach((v,i)=>{q('hm'+i).style.width=(100*cl(v/r.Qg)).toFixed(1)+'%';q('hv'+i).textContent=uQ(v)});
+ const cap=[`The tank walls are the only way out for ${uQ(r.Qg)} of heat. At ${uT(r.Tm,0)} they shed just ${uQ(r.Qr)}, so the oil keeps heating toward ${uT(r.Teq0,0)}. To hold ${uT(r.Tm,0)}, the tank would need about ${uA(r.Areq)} of surface.`,
+  r.Qc===0?`The tank alone sheds all ${uQ(r.Qg)} below ${uT(r.Tm,0)}, so the air cooler barely works.`:`The air cooler in the return line removes up to ${uQ(r.Qc)} by blowing ${uT(r.Ta,0)} air through its fins. The oil warms up in about ${fmt(3*r.tauA/3600,1)} h, then holds at ${uT(r.TeqA,0)}.`,
+  r.Qc===0?`The tank alone sheds all ${uQ(r.Qg)} below ${uT(r.Tm,0)}, so the water cooler barely works.`:`Water at ${uT(r.Tw,0)} flows through the tubes and carries away up to ${uQ(r.Qc)}. A unit with about ${uA(r.Aw)} of surface holds the oil at ${uT(r.TeqW,0)}, and it is not affected by hot air.`][OPT];
+ if(cap!==lastCap||force){lastCap=cap;q('cTtl').textContent=OPTN[OPT];q('cCap').textContent=cap}
+ if(tcv._X&&q('tmk')){const x=tcv._X(h);q('tmk').setAttribute('x1',x);q('tmk').setAttribute('x2',x)}
+ q('frf').style.strokeDashoffset=-ct*30;op('frh',.5+.5*Math.sin(ct*3));q('fat').style.strokeDashoffset=-ct*25;
+ q('fan2').setAttribute('transform',`translate(308 125) scale(1 ${Math.cos(ct*14).toFixed(3)}) translate(-308 -125)`);
+ [0,1,2,3].forEach(k=>{const v=(ct*.5+k*.25)%1,x=300-v*270,g=q('fa'+k);g.setAttribute('transform',`translate(${x.toFixed(1)} 0)`);g.setAttribute('stroke',v<.45?'var(--cobalt)':'var(--oil)');g.setAttribute('opacity',Math.sin(v*Math.PI).toFixed(2))});
+ q('fwt').style.strokeDashoffset=ct*30;q('fwo').style.strokeDashoffset=-ct*30}
+function cframe(ts){if(clast==null)clast=ts;const dt=Math.min(.1,(ts-clast)/1000);clast=ts;if(cOn&&cplay){ct+=dt;cdraw()}requestAnimationFrame(cframe)}
+const setCP=v=>{cplay=v;q('cPt').textContent=v?'Pause':'Play';q('cPlay').setAttribute('aria-label',v?'Pause':'Play');q('cIc').innerHTML=v?'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>':'<path d="M7 4v16l13-8z"/>'};
+q('cPlay').addEventListener('click',()=>setCP(!cplay));q('cRe').addEventListener('click',()=>{ct=0;setCP(true);cdraw(true)});
+if(rm){ct=12.8;setCP(false)}
+
+/* ---- viscosity chart ---- */
+const VG=[['ISO VG 32',32,5.4,'var(--cobalt)'],['ISO VG 46',46,6.8,'var(--ink)'],['ISO VG 68',68,8.7,'var(--oil)']].map(g=>{
+ const W=v=>Math.log10(Math.log10(v+.7)),l1=Math.log10(313.15),l2=Math.log10(373.15),B=(W(g[1])-W(g[2]))/(l2-l1),A=W(g[1])+B*l1;
+ return{n:g[0],c:g[3],nu:T=>Math.pow(10,Math.pow(10,A-B*Math.log10(T+273.15)))-.7}});
+const vc=q('vc');
+function vdraw(){const W=vc.clientWidth,H=vc.clientHeight;if(!W)return;const m={l:W<520?46:58,r:18,t:18,b:44},tv=+q('vt').value;
+ const X=T=>m.l+(W-m.l-m.r)*T/100,Y=v=>m.t+(H-m.t-m.b)*(1-(Math.log10(v)-Math.log10(5))/(Math.log10(2000)-Math.log10(5))),lab=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="13" fill="var(--mute)" class="ns" style="font-family:"Atkinson Hyperlegible"">${t}</text>`;
+ let h=`<rect x="${m.l}" y="${Y(36)}" width="${W-m.l-m.r}" height="${Y(16)-Y(36)}" fill="var(--line)"/>`;
+ [5,10,20,50,100,200,500,1000,2000].forEach(v=>{h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/>`+lab(m.l-8,Y(v)+5,v,'end')});
+ if(US){for(let F=40;F<=200;F+=W<520?40:20)h+=lab(X((F-32)/1.8),H-m.b+22,F)}else for(let T=0;T<=100;T+=W<520?20:10)h+=lab(X(T),H-m.b+22,T);
+ h+=lab((m.l+W-m.r)/2,H-6,`Oil temperature, ${US?'°F':'°C'}`)+`<text x="14" y="${m.t+4}" font-size="13" fill="var(--mute)" class="ns" style="font-family:"Atkinson Hyperlegible"" transform="rotate(-90 14 ${m.t+4})" text-anchor="end">Viscosity, cSt (log scale)</text>`;
+ VG.forEach(g=>{let d='';for(let T=0;T<=100;T+=2)d+=(T?'L':'M')+X(T).toFixed(1)+' '+Y(Math.min(2000,g.nu(T))).toFixed(1);h+=`<path d="${d}" fill="none" stroke="${g.c}" stroke-width="3"/>`});
+ h+=`<line x1="${X(tv)}" x2="${X(tv)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--dirt)" stroke-width="2" stroke-dasharray="5 4"/>`;
+ VG.forEach(g=>{const v=g.nu(tv);if(v<2000)h+=`<circle cx="${X(tv)}" cy="${Y(v)}" r="6" fill="${g.c}" stroke="var(--bg)" stroke-width="2"/>`});
+ vc.innerHTML=h;q('vtv').textContent=US?Math.round(C2F(tv))+' °F':tv+' °C';
+ q('vr').innerHTML=VG.map(g=>{const v=g.nu(tv),st=v<10?'too thin':v<16?'thin':v<=36?'optimum':v<=100?'thick':v<=1000?'too thick':'cold start limit';return `<span>${g.n}: <b>${v>=100?Math.round(v):v.toFixed(1)} cSt</b>, ${st}</span>`}).join('')}
+const vro=new ResizeObserver(vdraw);vro.observe(vc);q('vt').addEventListener('input',vdraw);
+
+/* ---- unit-dependent text ---- */
+const EQ={si:[
+ ['Energy balance',['C × dT/dt = Q<sub>gen</sub> - Q<sub>tank</sub> - Q<sub>cooler</sub>'],'While the right side is positive the oil heats up. At steady state it is zero: heat generated equals heat removed.'],
+ ['Heat from losses',['P<sub>hyd</sub> (kW) = p (MPa) × q (L/min) ÷ 60','Q<sub>gen</sub> = P<sub>hyd</sub> × fraction lost'],'Typical losses are 20 to 30% of input power. Oil dumped across a relief valve turns all its power into heat. Each 1 MPa (1,000 kPa) of pressure drop heats the oil about 0.6 °C.'],
+ ['Reservoir walls',['Q<sub>tank</sub> (W) = k × A × (T<sub>oil</sub> - T<sub>air</sub>)','A ≈ 6.3 × V<sup>2/3</sup> for a 2:1:1 box'],'k is about 6 W/m²\u00b7K in still air, 12 with free circulation and 20 or more with forced air. A is the surface in m², V the tank volume in m³. The 6.3 rule counts all six faces of a full box, so use the real wetted area when you know it.'],
+ ['Warm-up from cold',['T(t) = T<sub>eq</sub> - (T<sub>eq</sub> - T<sub>0</sub>) × e<sup>-t/τ</sup>','τ = C ÷ (k × A + cooler)'],'C = oil mass × c<sub>p</sub>. After 3τ the oil is about 95% of the way to its final temperature. Steel in the tank and pipes adds thermal mass, so real warm-up is slower.'],
+ ['Oil side of a cooler',['Q = ṁ<sub>oil</sub> × c<sub>p,oil</sub> × ΔT<sub>oil</sub>'],'Mineral oil: ρ ≈ 870 kg/m³, c<sub>p</sub> ≈ 1.9 kJ/kg\u00b7K. High flow gives a small temperature drop.'],
+ ['Air or water side',['Q = ṁ × c<sub>p</sub> × ΔT'],'Air at 30 °C: ρ ≈ 1.16 kg/m³, c<sub>p</sub> ≈ 1.006 kJ/kg\u00b7K. Water: ρ ≈ 1000 kg/m³, c<sub>p</sub> ≈ 4.18 kJ/kg\u00b7K, so a liter of water carries far more heat than a liter of air.'],
+ ['Heat-transfer rate',['Q = U × A × F × LMTD','LMTD = (ΔT<sub>1</sub> - ΔT<sub>2</sub>) ÷ ln(ΔT<sub>1</sub> ÷ ΔT<sub>2</sub>)'],'Typical U: air coolers 25 to 50 W/m²\u00b7K on the finned air side; oil-to-water shell and tube 150 to 350 W/m²\u00b7K. F ≈ 0.9 corrects for cross-flow or multiple passes.'],
+ ['Catalogue sizing',['P<sub>01</sub> (kW/°C) = Q<sub>cooler</sub> ÷ ETD','ETD = T<sub>oil in</sub> - T<sub>coolant in</sub>'],'Makers rate coolers by specific heat dissipation at a given oil flow (and water flow). Choose one at or above P<sub>01</sub>, with 10 to 20% extra for fouling and hot days.']],
+us:[
+ ['Energy balance',['C × dT/dt = Q<sub>gen</sub> - Q<sub>tank</sub> - Q<sub>cooler</sub>'],'While the right side is positive the oil heats up. At steady state it is zero: heat generated equals heat removed.'],
+ ['Heat from losses',['P<sub>hyd</sub> (hp) = p (psi) × q (gpm) ÷ 1714','Q<sub>gen</sub> (BTU/h) = P<sub>hyd</sub> × 2545 × fraction lost'],'Typical losses are 20 to 30% of input power. Oil dumped across a relief valve turns all its power into heat. Each 100 psi of pressure drop heats the oil about 0.75 °F.'],
+ ['Reservoir walls',['Q<sub>tank</sub> (BTU/h) = k × A × (T<sub>oil</sub> - T<sub>air</sub>)','A ≈ 6.3 × V<sup>2/3</sup> for a 2:1:1 box'],'k is about 1.06 BTU/h\u00b7ft²\u00b7°F in still air, 2.1 with free circulation and 3.5 or more with forced air. A is the surface in ft², V the volume in ft³. The 6.3 rule counts all six faces of a full box, so use the real wetted area when you know it.'],
+ ['Warm-up from cold',['T(t) = T<sub>eq</sub> - (T<sub>eq</sub> - T<sub>0</sub>) × e<sup>-t/τ</sup>','τ = C ÷ (k × A + cooler)'],'C = oil weight × c<sub>p</sub> in BTU/°F. After 3τ the oil is about 95% of the way to its final temperature. Steel in the tank and pipes adds thermal mass, so real warm-up is slower.'],
+ ['Oil side of a cooler',['Q = ṁ<sub>oil</sub> × c<sub>p,oil</sub> × ΔT<sub>oil</sub>','Q (BTU/h) ≈ 198 × gpm × ΔT (°F)'],'Mineral oil: 7.26 lb/gal, c<sub>p</sub> ≈ 0.454 BTU/lb\u00b7°F. High flow gives a small temperature drop.'],
+ ['Air or water side',['Air: Q (BTU/h) ≈ 1.04 × cfm × ΔT (°F)','Water: Q (BTU/h) ≈ 500 × gpm × ΔT (°F)'],'A gallon of water carries far more heat than a cubic foot of air, which is why water coolers are so compact.'],
+ ['Heat-transfer rate',['Q = U × A × F × LMTD','LMTD = (ΔT<sub>1</sub> - ΔT<sub>2</sub>) ÷ ln(ΔT<sub>1</sub> ÷ ΔT<sub>2</sub>)'],'Typical U: air coolers 4 to 9 BTU/h\u00b7ft²\u00b7°F on the finned air side; oil-to-water shell and tube 26 to 62 BTU/h\u00b7ft²\u00b7°F. F ≈ 0.9 corrects for cross-flow or multiple passes.'],
+ ['Catalogue sizing',['P<sub>01</sub> (BTU/h\u00b7°F) = Q<sub>cooler</sub> ÷ ETD','ETD = T<sub>oil in</sub> - T<sub>coolant in</sub>'],'US catalogues rate coolers in BTU/h or hp per °F of ETD at a given gpm. Choose one at or above P<sub>01</sub>, with 10 to 20% extra for fouling and hot days.']]};
+const TT={si:[['Below 10 °C','Oil is many times thicker. The pump inlet can starve and cavitate, and response is slow. Warm the system at low pressure before loading it.'],
+ ['10 to 40 °C','Thick but workable. Pressure drops and pumping losses are higher.'],['40 to 55 °C','The usual target for mineral oils. Viscosity sits in the optimum band for most grades.'],
+ ['55 to 65 °C','Acceptable, but the oil ages faster and the film between parts gets thinner.'],['65 to 80 °C','Oxidation roughly doubles every 10 °C, forming varnish and sludge. Thin oil leaks internally, so actuators slow down and wear rises.'],
+ ['Above 80 °C','Common upper limit. Nitrile seals harden and leak, and oil life collapses. Relative life: 60 °C 100%, 70 °C 50%, 80 °C 25%, 90 °C about 12%.']],
+us:[['Below 50 °F','Oil is many times thicker. The pump inlet can starve and cavitate, and response is slow. Warm the system at low pressure before loading it.'],
+ ['50 to 105 °F','Thick but workable. Pressure drops and pumping losses are higher.'],['105 to 130 °F','The usual target for mineral oils. Viscosity sits in the optimum band for most grades.'],
+ ['130 to 150 °F','Acceptable, but the oil ages faster and the film between parts gets thinner.'],['150 to 175 °F','Oxidation roughly doubles every 18 °F, forming varnish and sludge. Thin oil leaks internally, so actuators slow down and wear rises.'],
+ ['Above 175 °F','Common upper limit. Nitrile seals harden and leak, and oil life collapses. Relative life: 140 °F 100%, 158 °F 50%, 176 °F 25%, 194 °F about 12%.']]};
+const NOTE={si:'Assumes mineral oil (870 kg/m³, c<sub>p</sub> 1.9 kJ/kg\u00b7K), air at 1.16 kg/m³ and 1.006 kJ/kg\u00b7K, water at 1000 kg/m³ and 4.18 kJ/kg\u00b7K, all pump flow through the cooler, F = 0.9, and a cooler that runs from cold start. Warm-up ignores the steel\'s heat capacity. Use it for first sizing, then confirm with the maker\'s curves.',
+ us:'Assumes mineral oil (7.26 lb/gal, c<sub>p</sub> 0.454 BTU/lb\u00b7°F), air at 0.0724 lb/ft³ and 0.240 BTU/lb\u00b7°F, water at 8.33 lb/gal and 1.0 BTU/lb\u00b7°F, all pump flow through the cooler, F = 0.9, and a cooler that runs from cold start. Warm-up ignores the steel\'s heat capacity. Use it for first sizing, then confirm with the maker\'s curves.'};
+function unitText(){const k=US?'us':'si';
+ q('eqs').innerHTML=EQ[k].map(e=>`<div><h3>${e[0]}</h3>${e[1].map(x=>`<code>${x}</code>`).join('')}<p>${e[2]}</p></div>`).join('');
+ q('ttb').innerHTML=TT[k].map(r=>`<tr><td data-l="Oil temperature">${r[0]}</td><td data-l="What happens">${r[1]}</td></tr>`).join('');
+ q('cnote').innerHTML=NOTE[k];
+ for(const id in FLD)q('u_'+id).textContent=FLD[id][US?1:0];
+ [...q('ik').options].forEach(o=>o.textContent=KO[o.value][US?1:0]);
+ q('uSI').setAttribute('aria-pressed',!US);q('uUS').setAttribute('aria-pressed',US)}
+function setUnits(us){if(us===US)return;
+ for(const id in FLD){const F=FLD[id];if(!F[2])continue;const v=parseFloat(q(id).value);if(!Number.isFinite(v))continue;
+  const s0=US?F[3](v):v;q(id).value=+(us?F[2](s0):s0).toFixed(us?F[4]:F[5])}
+ US=us;try{localStorage.setItem('hpam-units',us?'us':'si')}catch(e){}
+ unitText();calc();vdraw()}
+q('uSI').addEventListener('click',()=>setUnits(false));q('uUS').addEventListener('click',()=>setUnits(true));
+q('cf').addEventListener('input',calc);q('cf').addEventListener('submit',e=>e.preventDefault());
+q('cReset').addEventListener('click',()=>{for(const k in DEF){const F=FLD[k];q(k).value=k=='ik'||!US?DEF[k]:+F[2](DEF[k]).toFixed(F[4])}calc()});
+buildOpt();unitText();calc();
+if(US0)setUnits(true);
+requestAnimationFrame(cframe);
+
+/* ---- tabs ---- */
+function tab(n,push){const two=n==2;q('tab1').hidden=two;q('tab2').hidden=!two;q('tb1').setAttribute('aria-selected',!two);q('tb2').setAttribute('aria-selected',two);
+ cOn=two;q('unitSw').hidden=!two;if(two){setPlay(false);vdraw();tdraw();cdraw(true);charts()}if(push){try{history.replaceState(null,'',two?'#cooling':'#contamination')}catch(e){}}}
+q('tb1').addEventListener('click',()=>tab(1,true));q('tb2').addEventListener('click',()=>tab(2,true));
+addEventListener('hashchange',()=>tab(location.hash=='#cooling'?2:1));
+if(location.hash=='#cooling')tab(2);else tab(1);
+document.querySelectorAll('.stack tbody tr').forEach(r=>[...r.cells].forEach((c,k)=>{if(k)c.dataset.l=r.closest('table').rows[0].cells[k].textContent}));
+}
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+</body>
+</html>
