@@ -1,6 +1,6 @@
-# Lesson 11.2 Meter-In, Meter-Out and Bleed-Off
+# Lesson 11.3 Meter-In, Meter-Out and Bleed-Off
 
-<p class="lesson-path">Chapter 11. The Scissor Lift Table: Flow Control Valves | Lesson 11.2 of 2</p>
+<p class="lesson-path">Chapter 11. The Scissor Lift Table: Flow Control Valves | Lesson 11.3 of 3</p>
 
 **A practical question.** A flow control valve in the line to a lift cylinder gives a smooth, slow lift. The owner expects the same valve to give a slow descent. But the heavy load comes down fast and in jerks, as if the valve were not there. Why does the valve control the lift and not the descent?
 
@@ -18,7 +18,7 @@ After this lesson, you will be able to:
 
 This lesson uses these ideas:
 
-- A flow control valve limits flow. With a fixed pump, the rest goes through the relief valve (Lesson 11.1).
+- A flow control valve limits flow. With a fixed pump, the rest goes through the relief valve (Lesson 11.2).
 - The cap-end area and the smaller rod-end area of a cylinder, and \( F = p \times A \) (Lesson 10.2).
 - A check valve gives free flow in one direction (Lesson 3.3).
 
@@ -33,7 +33,7 @@ Many machines have both in one cycle: the same boom is a load that pushes back o
 
 <figure markdown>
 ![Three small circuits, each with a pump and a relief valve. Meter-in: the flow control valve is in the line from the pump to the cylinder. Meter-out: the valve is in the line from the cylinder to the reservoir. Bleed-off: the valve is in a branch from the pump line to the reservoir.](assets/three-circuits.svg)
-<figcaption>Figure 11.2-1. The three places for a flow control valve. Simplified.</figcaption>
+<figcaption>Figure 11.3-1. The three places for a flow control valve. Simplified.</figcaption>
 </figure>
 
 ### Meter-in
@@ -71,7 +71,7 @@ The valve is in a branch from the pump line to the reservoir. It lets part of th
 - It controls only a load that pushes back.
 - The speed changes when the load changes, because leakage in the pump and the valve changes with the pressure. It is the least exact of the three.
 
-<p class="table-caption">Table 11.2-1. The three circuits compared.</p>
+<p class="table-caption">Table 11.3-1. The three circuits compared.</p>
 
 | | Meter-in | Meter-out | Bleed-off |
 | --- | --- | --- | --- |
@@ -84,7 +84,7 @@ The valve is in a branch from the pump line to the reservoir. It lets part of th
 
 ## One valve for one direction
 
-A flow control valve usually has a check valve beside it (Lesson 11.1). The oil passes the restriction in one direction and goes freely through the check valve in the other. The way the valve is turned in the line decides if it meters in or meters out, and in which direction of travel. Each valve body has an arrow for the controlled direction.
+A flow control valve usually has a check valve beside it (Lesson 11.2). The oil passes the restriction in one direction and goes freely through the check valve in the other. The way the valve is turned in the line decides if it meters in or meters out, and in which direction of travel. Each valve body has an arrow for the controlled direction.
 
 This answers the practical question. In the line to the cap end of a lift cylinder, a valve that meters the oil **in** controls the lift. On the way down, the oil leaves through the check valve, so nothing limits the descent. To control the descent, the valve must meter the oil **out** of the cap end: turn it around, or use a valve that restricts in both directions.
 

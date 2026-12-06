@@ -1,6 +1,6 @@
-# Lesson 11.1 How a Flow Control Valve Sets the Speed
+# Lesson 11.2 How a Flow Control Valve Sets the Speed
 
-<p class="lesson-path">Chapter 11. The Scissor Lift Table: Flow Control Valves | Lesson 11.1 of 2</p>
+<p class="lesson-path">Chapter 11. The Scissor Lift Table: Flow Control Valves | Lesson 11.2 of 3</p>
 
 **A practical question.** The wing of an implement folds too fast and slams into its stop. The owner fits a needle valve in the hose and closes it part of the way. The wing now folds gently when it is empty. With soil stuck on the wing, it folds much slower, and the oil runs hotter than before. Why does the speed change with the load, and where does the heat come from?
 
@@ -47,10 +47,10 @@ The pressure that is lost in a restriction does no work. It becomes heat: \( P =
 
 <figure markdown>
 ![Four ISO symbols. A fixed orifice: two arcs that narrow the line. A needle valve: the same with an arrow across it. A flow control valve with a check valve: a needle valve with a check valve beside it. A pressure-compensated flow control valve: a needle valve in a box with a small arrow on the flow line.](assets/flow-control-symbols.svg)
-<figcaption>Figure 11.1-1. ISO symbols for flow control valves. The arrow across a symbol means "adjustable".</figcaption>
+<figcaption>Figure 11.2-1. ISO symbols for flow control valves. The arrow across a symbol means "adjustable".</figcaption>
 </figure>
 
-<p class="table-caption">Table 11.1-1. Simple flow control valves.</p>
+<p class="table-caption">Table 11.2-1. Simple flow control valves.</p>
 
 | Valve | What it is | Typical use |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ Follow what happens when the valve is closed part of the way:
 So the pump works at the relief valve pressure the whole time, even with a light load. Two streams make heat: the oil through the relief valve, and the oil that loses pressure in the flow control valve. This answers the second part of the practical question.
 
 !!! note "A flow control valve wastes power on purpose"
-    With a fixed pump, a simple flow control valve sets the speed by turning the power that is not needed into heat. This is acceptable for small flows and for motions that last a short time. For a large flow or a long working time, a variable pump or a different circuit is better (Lesson 11.2 and Chapter 19).
+    With a fixed pump, a simple flow control valve sets the speed by turning the power that is not needed into heat. This is acceptable for small flows and for motions that last a short time. For a large flow or a long working time, a variable pump or a different circuit is better (Lesson 11.3 and Chapter 19).
 
 ## Why the speed changes with the load
 
