@@ -11,6 +11,9 @@ After this lesson, you will be able to:
 - Name the main parts of a hydraulic cylinder and state the function of each part.
 - State the three dimensions that describe a cylinder: bore, rod diameter and stroke.
 - Distinguish single-acting, double-acting, telescopic and double-rod cylinders, and identify the symbol of each type.
+- Describe a tandem cylinder and a duplex cylinder, and state one use of each.
+- Distinguish a static seal from a dynamic seal, and state the sign of a fault of each seal of a cylinder.
+- Distinguish a fixed mount from a pivot mount, and state which mounts keep the force on the center line of the cylinder.
 - Distinguish an external leak from an internal leak.
 - Calculate the volume of oil that a cylinder requires.
 - State the safe way to support a load that a cylinder holds.
@@ -73,6 +76,35 @@ Three dimensions describe the size of a cylinder.
 
 The bore and the rod diameter determine the force and the speed, which Lesson 10.2 treats. The rod diameter and the length determine the load at which the rod buckles, which Lesson 10.3 treats.
 
+## Seals: static and dynamic
+
+A cylinder has two kinds of seal.
+
+- A **static seal** is between two parts that do not move in relation to each other, for example the barrel and the cap. It is compressed once, when the cylinder is assembled. O-rings and gaskets are typical static seals.
+- A **dynamic seal** is between two surfaces that slide on each other, for example the rod and the head, or the piston and the barrel. It holds the pressure during the motion, it resists wear, and it leaves only a thin film of oil. U-cup seals, V-ring packings, piston rings and wipers are typical dynamic seals.
+
+The test is the relative motion of the two surfaces, not the motion of the seal. The O-ring between the piston and the rod travels the whole stroke, but it is a static seal: the piston and the rod move together.
+
+<p class="table-caption">Table 10.1-2. The seals of a double-acting cylinder.</p>
+
+| Seal | Kind | Seals between | Function | Sign of a fault |
+| --- | --- | --- | --- | --- |
+| Wiper | Dynamic | The rod and the outer end of the head | Removes soil, dust and water from the rod as it retracts. It does not hold pressure | Particles enter. They score the rod and destroy the rod seal |
+| Rod seal | Dynamic | The rod and the head | Keeps the oil at pressure in the rod end | An external leak: oil drops from the rod at the head, and dust adheres to the rod |
+| Rod packing | Dynamic | The rod and the head | A set of V-rings behind the rod seal on some cylinders. The pressure presses the lips of the rings against the rod | A leak at the rod, mainly at high pressure, and play of the rod in the head |
+| Head O-ring | Static | The barrel and the head | Seals the joint of the barrel and the head | An external leak at this joint. On a tie-rod cylinder, often after the tie rods have loosened |
+| Cap O-ring | Static | The barrel and the cap | Seals the joint of the barrel and the cap | An external leak at this joint |
+| Piston seals | Dynamic | The piston and the barrel | Prevent oil from passing from one side of the piston to the other | An internal leak: no oil outside, but the cylinder is slow, the oil heats, and the load drifts |
+| O-ring of the piston and the rod | Static | The piston and the rod | Seals the joint of the piston and the rod | An internal leak with the same signs as worn piston seals |
+
+The [seals page of the hydraulic cylinders site](https://alibulentkoc.github.io/hydraulic-cylinders/seals.html){target="_blank" rel="noopener"} shows these seals in a moving section view and in a view in three dimensions.
+
+1. Select each seal in the list, and read the two parts between which it seals.
+2. Observe the marks on the rod as they pass the rod seal, and the piston seals as they pass the marks on the barrel. This sliding motion makes a seal dynamic.
+3. Under "Make a seal fail", select **Worn piston seals**, and then **Worn rod seal**. State where the oil goes in each case.
+4. Select **Missing rod wiper**, and state what enters the cylinder.
+5. Select **Start quiz**, and answer the five questions.
+
 ## Four types of cylinder
 
 The animation shows each type as a section view, with its ISO symbol at the right.
@@ -90,15 +122,15 @@ The animation shows each type as a section view, with its ISO symbol at the righ
 7. Select **Double-rod**. Move it in both directions, and compare the speeds.
 8. For each type, compare the ISO symbol with the section view.
 
-A **single-acting** cylinder has one port. The pressure of the oil extends the rod. To retract it, the valve opens the port to the reservoir, and the weight of the load pushes the oil out. Some small cylinders have a spring for the return. The pump cannot retract a single-acting cylinder, and without a load the rod stays extended. The side of the piston without oil has a small vent, so that air can enter and leave.
+A **single-acting** cylinder has one port. The pressure of the oil extends the rod. To retract it, the valve opens the port to the reservoir, and the weight of the load pushes the oil out. Some small cylinders have a spring for the return. In such a cylinder, the spring opposes the oil, so the useful force decreases as the spring is compressed. The pump cannot retract a single-acting cylinder, and without a load the rod stays extended. The side of the piston without oil has a small vent, so that air can enter and leave.
 
 A **double-acting** cylinder has a port at each end. The pressure of the oil moves the rod in both directions: it extends with pressure at the cap end and retracts with pressure at the rod end. It can push and pull. This is the most common type. The two sides of its piston have different areas, because the rod covers a part of one side.
 
-A **telescopic** cylinder has several tubes, the **stages**, one inside another. It gives a long stroke from a short cylinder: the stroke can be several times the retracted length. The largest stage extends first. Each smaller stage that follows moves faster and produces less force, because its area is smaller. Most telescopic cylinders are single-acting.
+A **telescopic** cylinder has several tubes, the **stages**, one inside another. It gives a long stroke from a short cylinder: the stroke can be several times the retracted length. The largest stage extends first. Each smaller stage follows when the stage before it reaches its stop. A smaller stage has a smaller area, so it moves faster at the same flow rate, and it requires a higher pressure for the same load. The pressure therefore rises in a step each time a smaller stage starts, and the relief valve setting must be sufficient for the smallest stage. Each stage has its own seals. Most telescopic cylinders are single-acting.
 
 A **double-rod** cylinder has a rod at each side of the piston. The two sides of the piston have the same area, so the cylinder has the same speed and the same force in both directions. A steering system requires this property.
 
-<p class="table-caption">Table 10.1-2. Types of cylinder and their uses.</p>
+<p class="table-caption">Table 10.1-3. Types of cylinder and their uses.</p>
 
 | Type | Ports | Extended by | Retracted by | Typical use |
 | --- | --- | --- | --- | --- |
@@ -112,22 +144,69 @@ A **double-rod** cylinder has a rod at each side of the piston. The two sides of
 <figcaption>Figure 10.1-2. Symbols of four types of cylinder. Simplified.</figcaption>
 </figure>
 
-## Construction and mounting
+## Further types: tandem and duplex
+
+Two further types combine two cylinders on one center line.
+
+A **tandem cylinder** has two pistons on one common rod, each in its own barrel. The oil acts on both pistons at the same time. The force is almost twice the force of one cylinder with the same bore, because the second piston adds its area. A tandem cylinder is used where a large force is required and the space does not permit a larger bore, for example in a narrow machine frame. It is long, and it requires approximately twice the flow rate for the same speed. The rod passes through the head between the two barrels, and this head has its own rod seal.
+
+A **duplex cylinder** has two cylinders on one center line with separate rods. The rod of the rear cylinder pushes the piston of the front cylinder. With the rear cylinder extended, the front rod is at an intermediate position that the shorter stroke of the rear cylinder determines. With the front cylinder extended, the rod is at its full stroke. The cylinder therefore has three fixed positions: retracted, intermediate and full. It is used where a part must stop at two defined distances without a sensor. The two rods are not connected, so the rear rod can only push.
+
+The [hydraulic cylinders site](https://alibulentkoc.github.io/hydraulic-cylinders/index.html){target="_blank" rel="noopener"} shows each type in a moving section view and in a view in three dimensions, with its symbol and a calculator.
+
+1. Open the [tandem cylinder](https://alibulentkoc.github.io/hydraulic-cylinders/index.html#tandem){target="_blank" rel="noopener"}. Count the ports, and find the two areas on which the oil acts during the extension.
+2. Open the [duplex cylinder](https://alibulentkoc.github.io/hydraulic-cylinders/index.html#duplex){target="_blank" rel="noopener"}. Find the port that gives the intermediate position and the port that gives the full stroke.
+3. Open the [telescopic cylinder](https://alibulentkoc.github.io/hydraulic-cylinders/index.html#telescoping){target="_blank" rel="noopener"}. Read the pressure that each stage requires and the speed of each stage in the calculator.
+4. Open the [single-acting cylinder with spring return](https://alibulentkoc.github.io/hydraulic-cylinders/index.html#spring-return){target="_blank" rel="noopener"}. Compare the force of the spring at full stroke with the useful force.
+
+## Construction and cushions
 
 Most cylinders on agricultural machines are **welded** cylinders: the cap is welded to the barrel, and threads or a retaining ring hold the head. They are compact and strong. A **tie-rod** cylinder has a cap and a head that four long bolts hold against the barrel. It is simple to take apart, and it is common on industrial machines and on some implements.
 
-Most of these cylinders have a pin at each end. The pins permit the cylinder to pivot as the machine moves, so that the force stays on the center line of the rod. A cylinder is designed for a force along its center line only. A side load bends the rod and wears the seals and the head at one side.
-
 A piston that reaches the end of its stroke at full speed strikes the cap or the head. The moving parts and the load stop within a very short distance, so the force is very large, and mounts and welds crack in time. Some cylinders therefore have a **cushion** at one end or at both ends. Near the end of the stroke, a plug on the piston closes the main path of the oil that leaves the cylinder, and the remaining oil must pass a small opening. The piston decelerates over the last part of the stroke, and the force is much smaller. Most simple cylinders on agricultural machines have no cushions. The operator then provides the soft stop: the speed is reduced before the end of the stroke.
 
-The [hydraulic cylinders site](https://alibulentkoc.github.io/hydraulic-cylinders/){target="_blank" rel="noopener"} shows further types in moving section views, with pages on [seals](https://alibulentkoc.github.io/hydraulic-cylinders/seals.html){target="_blank" rel="noopener"} and on [mounting methods](https://alibulentkoc.github.io/hydraulic-cylinders/mounting.html){target="_blank" rel="noopener"}.
+## Mounts
+
+The mount determines the path of the force from the cylinder to the machine. A cylinder is designed for a force along its center line only. A side load bends the rod and wears the seals and the head at one side.
+
+- A **fixed mount** holds the cylinder rigidly. The cylinder pushes and pulls in a straight line, and the load must be guided on this line.
+- A **pivot mount** permits the cylinder to turn. The load moves on an arc, and the cylinder turns with it, so the force stays on the center line.
+
+<p class="table-caption">Table 10.1-4. Mounts of cylinders.</p>
+
+| Mount | Kind | Force on the center line? | Suitable for | Caution |
+| --- | --- | --- | --- | --- |
+| Lug (foot) mount: lugs on the two ends, bolted to a surface parallel to the cylinder | Fixed | No. The bolts are below the center line | A guided load on a straight line, where a flat surface is available | The offset produces a moment that tips the cylinder. Keys or dowels carry the shear force, not the bolts |
+| Flange mount: a plate on one end, bolted to a surface at a right angle to the cylinder | Fixed | Yes | Large loads on a straight line. A flange at the cap end for a push load, a flange at the rod end for a pull load | A flange at the wrong end loads the bolts in tension |
+| Flush side mount: the ends rest on the surface and are bolted from below | Fixed | No. The offset is smaller than with lugs | Compact machines with a guided load | Keys or shear pins carry the thrust |
+| Extended tie rods: the tie rods pass through a plate and are held by nuts | Fixed | Yes | A simple mount of low cost, mainly for push loads | The nuts also hold the cylinder together, so their torque is checked. Not for very large loads |
+| Clevis mount: a fork and a pin at the cap end, and an eye or a clevis at the rod end | Pivot | Yes, through the pins | Loads that move on an arc: loader arms, tipping boxes, booms, gates | The cylinder turns in one plane only. A long cylinder that pushes is checked for buckling (Lesson 10.3) |
+| Trunnion mount: two pins at the sides of the head, the cap or the barrel, in bearings | Pivot | Yes, through the trunnions | Motion on an arc, and long cylinders. A trunnion at the middle balances the weight | The pins carry the whole load in shear. The bearings must be in line and lubricated |
+
+For a mount with an offset, the moment on the mount is the force of the cylinder multiplied by the distance \( h \) between the center line and the mounting surface.
+
+\[
+M = F \times h
+\]
+
+The bolts and the keys carry this moment in addition to the thrust. A flange mount and extended tie rods surround the center line, so \( h \) = 0, and no moment results.
+
+Almost all cylinders on agricultural machines have pivot mounts, because the parts that they move turn about pins: the arms of a loader, the wing of a toolbar, the box of a trailer. The lift cylinders of the loader have a pin at each end.
+
+The [mounting page of the hydraulic cylinders site](https://alibulentkoc.github.io/hydraulic-cylinders/mounting.html){target="_blank" rel="noopener"} shows the six mounts in three dimensions with the forces as arrows.
+
+1. Select the **Lug (foot) mount**, and switch the force arrows on. Find the offset between the force of the rod and the bolts.
+2. Select the **Flange mount**, and state why it has no moment.
+3. Select the **Clevis mount**. Observe how the cylinder turns as the lever moves on its arc.
+4. Select "What if the pivot were locked?". State what happens to the rod, and why a cylinder that moves a lever requires a pivot mount.
+5. Read the torque on the lever in the calculator at three positions of the stroke.
 
 ## External and internal leaks
 
 A cylinder can leak in two ways.
 
 - An **external leak** passes the rod seal. Oil is visible on the rod, on the head and on the ground. A thin film of oil on the rod is normal. Drops are not.
-- An **internal leak** passes the piston seal, from one side of the piston to the other. No oil appears outside. The cylinder is slow under load, because a part of the flow rate passes the piston, and a load can drift.
+- An **internal leak** passes the piston seals or the O-ring between the piston and the rod, from one side of the piston to the other. No oil appears outside. The cylinder is slow under load, because a part of the flow rate passes the piston, and a load can drift.
 
 A load that drifts with the lever in Hold can result from a piston seal that leaks or from a DCV that leaks (Lesson 6.1). A test is required to distinguish the two, and Lesson 10.4 returns to this question.
 
@@ -211,6 +290,11 @@ The cylinder of the trailer is single-acting and telescopic. Oil enters through 
 
     Both sides of its piston have the same area. The wheels turn to the left and to the right with the same speed and the same force for the same movement of the steering wheel.
 
+??? question "Check your understanding 4: Static or dynamic"
+    State whether each seal is static or dynamic, and give the reason: (a) the rod seal, (b) the O-ring between the barrel and the cap, (c) the O-ring between the piston and the rod.
+
+    (a) Dynamic: the rod slides through it. (b) Static: the barrel and the cap do not move in relation to each other. (c) Static: the seal travels with the piston, but the piston and the rod move together, so the two surfaces do not slide.
+
 ## What to remember
 
 - A cylinder converts pressure and flow rate into a force and a motion in a straight line.
@@ -218,7 +302,10 @@ The cylinder of the trailer is single-acting and telescopic. Oil enters through 
 - Bore, rod diameter and stroke describe its size.
 - A single-acting cylinder has one port. The oil extends it, and the load or a spring retracts it.
 - A double-acting cylinder has two ports. The oil moves it in both directions.
-- A telescopic cylinder has several stages and a long stroke. A double-rod cylinder has equal areas at both sides.
+- A telescopic cylinder has several stages and a long stroke. The largest stage moves first, and the pressure rises with each smaller stage.
+- A double-rod cylinder has equal areas at both sides. A tandem cylinder has almost twice the force for the same bore. A duplex cylinder has three fixed positions.
+- A static seal is between parts that do not move in relation to each other. A dynamic seal is between surfaces that slide.
+- A fixed mount suits a guided load on a straight line. A pivot mount suits a load that moves on an arc. A mount with an offset produces a moment.
 - An external leak passes the rod seal and is visible. An internal leak passes the piston seal and is not.
 - A cylinder is loaded along its center line only. A side load damages it.
 - No person works under a load that only a cylinder holds.
@@ -332,6 +419,29 @@ An external leak at the rod passes the rod seal.
     The pins of a loader cylinder are worn, and the cylinder no longer pivots freely. Name two parts of the cylinder that this damages, and explain.
 
     The rod and the rod seal, and also the head. The force is no longer on the center line of the rod, so a side load bends the rod and presses it against one side of the head. The seal and the guide wear at this side, and an external leak follows.
+
+??? question "Practice 6: The moment on a lug mount"
+    === "US customary"
+
+        A cylinder on a lug mount pushes with 10,000 lb. The center line is 2 in above the mounting surface. Calculate the moment on the mount, and state how a flange mount changes it.
+
+        \( M = 10{,}000\ \text{lb} \times 2\ \text{in} = 20{,}000\ \text{in} \cdot \text{lb} \). A flange mount surrounds the center line, so the offset is zero, and no moment results.
+
+    === "SI (metric)"
+
+        A cylinder on a lug mount pushes with 45 kN. The center line is 50 mm above the mounting surface. Calculate the moment on the mount, and state how a flange mount changes it.
+
+        \( M = 45\ \text{kN} \times 0.050\ \text{m} = 2.25\ \text{kN} \cdot \text{m} \). A flange mount surrounds the center line, so the offset is zero, and no moment results.
+
+??? question "Practice 7: Select a mount"
+    Select a mount for each use, and give the reason: (a) a cylinder that raises the arm of a loader, (b) a press cylinder that pushes a guided plate straight down with a large force, (c) a long cylinder that tips a platform.
+
+    (a) A clevis mount at each end, because the arm moves on an arc. (b) A flange mount at the cap end, because the load is guided, the force is large, and the flange keeps the force on the center line. (c) A trunnion mount or a clevis mount, because the platform moves on an arc. A trunnion near the middle balances the weight of a long cylinder.
+
+??? question "Practice 8: Three positions"
+    A gate on a conveyor must stop at three positions: closed, half open and fully open. No position sensor is available. Name a type of cylinder for this, and explain how it gives the half-open position.
+
+    A duplex cylinder. The rear cylinder has the shorter stroke. When it extends, its rod pushes the front piston by this stroke, which is the half-open position. When the front cylinder extends, the gate opens completely.
 
 ## Challenge problem
 

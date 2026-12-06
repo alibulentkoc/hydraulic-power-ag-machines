@@ -12,7 +12,7 @@ After this lesson, you will be able to:
 - Name the four quantities that determine the buckling load of a rod.
 - Calculate the buckling load and the allowable load of a rod.
 - Compare the allowable load with the largest force of the cylinder.
-- State four measures that reduce the risk of buckling.
+- State four measures that reduce the risk of buckling, and explain the function of a stop tube.
 
 The lesson builds on earlier lessons: the largest force of a cylinder is the relief valve setting multiplied by the cap-end area (Lesson 10.2); the bore, the rod diameter, the stroke and the mounts of a cylinder, and the damage that a side load causes (Lesson 10.1); and a DCV in its center position blocks the ports of a cylinder and traps the oil (Lesson 9.2).
 
@@ -115,9 +115,17 @@ The Euler equation is correct only for a column that is long in relation to its 
 - **A larger rod.** Most cylinders are available with two or three rod diameters for the same bore.
 - **A shorter column.** A mount is moved, or a mounting is selected that reduces the distance between the mounts.
 - **No side load.** Worn pins, mounts that are not in line and forces from the side reduce the load at which the rod bends.
-- **A stop tube for a long stroke.** A stop tube is a spacer on the rod that keeps the piston away from the head at full extension. The piston and the head then support the rod over a longer distance.
+- **A stop tube for a long stroke.** The next section describes it.
 
 A larger rod has one more effect: the rod-end area is smaller, so the cylinder retracts faster and pulls with less force (Lesson 10.2).
+
+## The stop tube
+
+At full extension, the piston of a long cylinder is next to the head. The piston and the bearing of the rod in the head are the two supports of the rod, and they are then close together. A side load, or the weight of a long horizontal rod, tilts the piston and bends the rod. The bearing and the seals wear at one side, and the rod buckles at a smaller load.
+
+A **stop tube** is a spacer on the rod between the piston and the head. The piston stops earlier, so the distance between the two supports at full extension is larger. The stroke is shorter by the length of the stop tube. A cylinder with a barrel for a stroke of 40 in (1,000 mm) and a stop tube of 4 in (100 mm) has a stroke of 36 in (900 mm). For the original stroke, a longer barrel is required.
+
+Stop tubes are used on cylinders with a long stroke, mainly when they are horizontal or carry a side load. The [stop tube page of the hydraulic cylinders site](https://alibulentkoc.github.io/hydraulic-cylinders/index.html#stop-tube){target="_blank" rel="noopener"} shows the same cylinder with and without a stop tube. Select "Fit a stop tube", and compare the distance between the piston and the head at full extension.
 
 ## Worked example: a bucket cylinder
 

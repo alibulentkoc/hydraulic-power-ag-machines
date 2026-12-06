@@ -13,6 +13,7 @@ After this lesson, you will be able to:
 - Calculate the pressure that a load requires, and state whether the cylinder moves or stalls.
 - Calculate the speed of the rod and the time for a stroke from the flow rate.
 - Explain why a double-acting cylinder retracts faster than it extends at the same flow rate.
+- Apply the two equations to a telescopic cylinder, a tandem cylinder and a cylinder with spring return.
 - Distinguish the ideal calculated force from the force of a real cylinder.
 - Explain why the force of the lift cylinders is not the lifting capacity of a loader.
 
@@ -39,7 +40,7 @@ The load in the bucket does not change during the lift, but the force of the cyl
 In a double-acting cylinder, oil that enters at the cap end acts on the whole piston. Oil that enters at the rod end acts on the other side of the piston. The rod covers a part of this side, so the oil acts only on the ring around the rod. The same cylinder therefore has two areas.
 
 - The **cap-end area**, \( A_{cap} \), is the full circle of the bore.
-- The **rod-end area**, \( A_{ring} \), is the circle of the bore minus the circle of the rod.
+- The **rod-end area**, \( A_{ring} \), is the circle of the bore minus the circle of the rod. It is also named the annulus area.
 
 <figure markdown>
 ![Section view of a double-acting cylinder with the bore diameter D and the rod diameter d. Two end views show the full circle of the cap-end area and the smaller ring of the rod-end area.](assets/cylinder-areas.svg)
@@ -138,6 +139,72 @@ When the rod retracts, the oil enters the smaller rod end, and a larger flow rat
 
 The return line, the filter and the DCV are therefore selected for the larger flow rate.
 
+## The same equations for other types of cylinder
+
+The two equations apply to every type of Lesson 10.1. Only the area changes.
+
+**Double-rod cylinder.** Both sides have the rod-end area, so the force and the speed are the same in both directions.
+
+**Tandem cylinder.** During the extension, the oil acts on the cap-end area of the rear piston and on the rod-end area of the front piston, because the common rod passes through the front barrel at both sides of its piston.
+
+\[
+A_{ext} = A_{cap} + A_{ring}
+\]
+
+The force is almost twice the force of one cylinder, and the cylinder requires almost twice the flow rate for the same speed.
+
+**Single-acting cylinder with spring return.** The spring opposes the oil, and its force increases as it is compressed. The useful force is smallest at full stroke.
+
+\[
+F_{useful} = p \times A_{cap} - F_{spring}
+\]
+
+**Telescopic cylinder.** Each stage has its own area. The largest stage moves first. For the same load and the same flow rate, each smaller stage requires a higher pressure and moves faster.
+
+=== "US customary"
+
+    Given: a single-acting telescopic cylinder with three stages. The diameters on which the oil acts are 5 in, 4 in and 3 in. The load on the cylinder is 12,000 lb, and the flow rate is 8 gpm, which is 30.8 in³/s.
+
+    Find: the pressure and the speed of each stage.
+
+    Step 1: Areas. \( A_1 = 19.63 \) in², \( A_2 = 12.57 \) in² and \( A_3 = 7.07 \) in².
+
+    Step 2: Pressure and speed of each stage, with \( p = F / A \) and \( v = Q / A \).
+
+    <p class="table-caption">Table 10.2-2. Pressure and speed of the three stages.</p>
+
+    | Stage | Area | Pressure | Speed |
+    | --- | --- | --- | --- |
+    | 1 (5 in) | 19.63 in² | 611 psi | 1.57 in/s |
+    | 2 (4 in) | 12.57 in² | 955 psi | 2.45 in/s |
+    | 3 (3 in) | 7.07 in² | 1,698 psi | 4.36 in/s |
+
+    The last stage requires 2.8 times the pressure of the first stage and moves 2.8 times as fast. The relief valve setting must be above 1,698 psi, or the last stage does not extend.
+
+=== "SI (metric)"
+
+    Given: a single-acting telescopic cylinder with three stages. The diameters on which the oil acts are 125 mm, 100 mm and 75 mm. The load on the cylinder is 50 kN, and the flow rate is 30 L/min, which is 500,000 mm³/s.
+
+    Find: the pressure and the speed of each stage.
+
+    Step 1: Areas. \( A_1 = 12{,}272 \) mm², \( A_2 = 7{,}854 \) mm² and \( A_3 = 4{,}418 \) mm².
+
+    Step 2: Pressure and speed of each stage, with \( p = F / A \) and \( v = Q / A \).
+
+    <p class="table-caption">Table 10.2-2. Pressure and speed of the three stages.</p>
+
+    | Stage | Area | Pressure | Speed |
+    | --- | --- | --- | --- |
+    | 1 (125 mm) | 12,272 mm² | 4.07 MPa | 40.7 mm/s |
+    | 2 (100 mm) | 7,854 mm² | 6.37 MPa | 63.7 mm/s |
+    | 3 (75 mm) | 4,418 mm² | 11.3 MPa | 113 mm/s |
+
+    The last stage requires 2.8 times the pressure of the first stage and moves 2.8 times as fast. The relief valve setting must be above 11.3 MPa, or the last stage does not extend.
+
+On a dump trailer, the force on the cylinder also changes as the box tips, so the real pressures differ from this example with a constant load. The step in the pressure at each change of stage remains.
+
+The [hydraulic cylinders site](https://alibulentkoc.github.io/hydraulic-cylinders/index.html){target="_blank" rel="noopener"} has a calculator for each type, with the substitution of the values in each formula. Open the [telescopic cylinder](https://alibulentkoc.github.io/hydraulic-cylinders/index.html#telescoping){target="_blank" rel="noopener"}, and read the pressure and the speed of each stage in its calculator. Then open the [tandem cylinder](https://alibulentkoc.github.io/hydraulic-cylinders/index.html#tandem){target="_blank" rel="noopener"}, and compare its force with the force of one cylinder with the same bore.
+
 ## Test the two equations
 
 <iframe class="interactive" src="interactive/cylinder-explorer.html" title="Cylinder force and speed: sliders for the bore, the rod diameter, the stroke, the flow rate, the load and the relief valve setting, a selection of the direction, a moving section view of the cylinder, and a table that states the area, the pressure that the load requires, the largest force, the speed of the rod and the time for the stroke"></iframe>
@@ -179,7 +246,7 @@ The moment of a force about a pivot is the force multiplied by its perpendicular
 F \times a = W \times b + W_a \times c
 \]
 
-The distance \( a \) is much shorter than the distance \( b \). The cylinders therefore produce a force several times as large as the load. In the animation, the force of the two cylinders is approximately 2 times the load at the bottom of the lift and approximately 4 times the load at the top. The distances change as the arms turn, so the ratio changes during the lift. A load that leaves the ground can stall higher up.
+The distance \( a \) is much shorter than the distance \( b \). The cylinders therefore produce a force several times as large as the load. In the animation, the force of the two cylinders is approximately 2 times the load at the bottom of the lift and approximately 4 times the load at the top. The distances change as the arms turn, so the ratio changes during the lift. A load that leaves the ground can stall higher up. The [mounting page of the hydraulic cylinders site](https://alibulentkoc.github.io/hydraulic-cylinders/mounting.html#clevis){target="_blank" rel="noopener"} shows this for a cylinder with a clevis mount that turns a lever: the calculator states the torque on the lever, which changes with the angle between the cylinder and the lever during the stroke.
 
 Five facts separate the force of the cylinders from the lifting capacity of the loader.
 
@@ -387,6 +454,7 @@ The lifting capacity is smaller than the force of the cylinders because the arms
 - A double-acting cylinder extends with more force and retracts with more speed.
 - Twice the bore gives 4 times the force and one quarter of the speed.
 - The flow rate that leaves the cap end during retraction is larger than the flow rate that enters the rod end.
+- A tandem cylinder adds the areas of two pistons. A spring opposes the oil in a cylinder with spring return. In a telescopic cylinder, each smaller stage requires a higher pressure and moves faster.
 - The equations give ideal values. A real cylinder produces less force and is slower.
 - The force of the lift cylinders is not the lifting capacity of a loader. The lever of the arms, the weight of the arms and the tractor reduce it, and the capacity is taken from the manual.
 
@@ -520,6 +588,45 @@ The arms are a lever with the load at the long end, and the cylinders also carry
         A loader has two lift cylinders with a bore of 80 mm, and the relief valve setting is 16 MPa. In one position, \( a \) = 350 mm, \( b \) = 1,900 mm and \( c \) = 1,100 mm. The arms and the bucket weigh 4 kN. Calculate the largest ideal load in the bucket.
 
         \( F = 2 \times 16 \times 5{,}027 = 160{,}900 \) N, which is 160.9 kN. \( W = (160.9 \times 350 - 4 \times 1{,}100) / 1{,}900 = 27.3 \) kN.
+
+??? question "Practice 7: A tandem cylinder"
+    === "US customary"
+
+        A tandem cylinder has a bore of 3 in and a rod diameter of 1.5 in. The pressure is 2,000 psi. Calculate the ideal force of the extension, and compare it with one cylinder of the same bore.
+
+        \( A_{ext} = 7.07 + 5.30 = 12.37 \) in². \( F = 2{,}000 \times 12.37 = 24{,}740 \) lb. One cylinder produces \( 2{,}000 \times 7.07 = 14{,}140 \) lb. The tandem cylinder produces 1.75 times this force.
+
+    === "SI (metric)"
+
+        A tandem cylinder has a bore of 80 mm and a rod diameter of 40 mm. The pressure is 14 MPa. Calculate the ideal force of the extension, and compare it with one cylinder of the same bore.
+
+        \( A_{ext} = 5{,}027 + 3{,}770 = 8{,}797 \) mm². \( F = 14 \times 8{,}797 = 123{,}200 \) N, which is 123.2 kN. One cylinder produces \( 14 \times 5{,}027 = 70{,}400 \) N, which is 70.4 kN. The tandem cylinder produces 1.75 times this force.
+
+??? question "Practice 8: A cylinder with spring return"
+    === "US customary"
+
+        A single-acting cylinder with spring return has a bore of 2 in. The pressure is 1,500 psi, and the force of the spring at full stroke is 150 lb. Calculate the useful force at full stroke.
+
+        \( F = 1{,}500 \times 3.14 - 150 = 4{,}712 - 150 = 4{,}562 \) lb.
+
+    === "SI (metric)"
+
+        A single-acting cylinder with spring return has a bore of 50 mm. The pressure is 10 MPa, and the force of the spring at full stroke is 700 N. Calculate the useful force at full stroke.
+
+        \( F = 10 \times 1{,}963 - 700 = 19{,}630 - 700 = 18{,}930 \) N, which is 18.9 kN.
+
+??? question "Practice 9: The last stage"
+    === "US customary"
+
+        The telescopic cylinder of the example has a relief valve setting of 1,500 psi. State what happens during the extension with the load of 12,000 lb.
+
+        Stages 1 and 2 extend, because they require 611 psi and 955 psi. Stage 3 requires 1,698 psi, which is above the setting. The cylinder stalls after stage 2, and the flow of the pump passes through the relief valve.
+
+    === "SI (metric)"
+
+        The telescopic cylinder of the example has a relief valve setting of 10 MPa. State what happens during the extension with the load of 50 kN.
+
+        Stages 1 and 2 extend, because they require 4.07 MPa and 6.37 MPa. Stage 3 requires 11.3 MPa, which is above the setting. The cylinder stalls after stage 2, and the flow of the pump passes through the relief valve.
 
 ## Challenge problem
 
