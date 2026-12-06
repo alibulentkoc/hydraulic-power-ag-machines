@@ -139,7 +139,7 @@
     g += T(vx, vy, NAME[m] + " valve", an, ' font-weight="700"') + T(vx, vy + 1.2 * FS, "set at " + U.fq(st.s), an);
     g += T(230, 316, "Pump " + U.fq(U.Q)) + T(230, 316 + 1.2 * FS, U.fp(c.pPump), "start", ' font-weight="700"');
     g += T(100, 196, "Relief valve", "middle") + T(100, 196 + 1.2 * FS, rf ? "OPEN" : "closed", "middle", rf ? ' font-weight="700" fill="#b42318"' : "");
-    if (c.run) g += T(540, 318, "NOT CONTROLLED", "middle", ' font-weight="700" fill="#b42318"') + T(540, 318 + 1.2 * FS, "the load moves the piston faster than the oil arrives", "middle", ' fill="#b42318"');
+    if (c.run) g += T(540, 318, "NOT CONTROLLED", "middle", ' font-weight="700" fill="#b42318"') + T(540, 318 + 1.2 * FS, "the piston moves ahead of the oil", "middle", ' fill="#b42318"');
     $("sys").innerHTML = g;
   }
   function describe(c) {

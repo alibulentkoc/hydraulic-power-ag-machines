@@ -127,6 +127,7 @@ nav:
       - "11.1 The Scissor Lift Table: The Speed of the Lift and of the Descent": ch11-scissor-lift-flow-control/01-the-scissor-lift-table.md
       - "11.2 How a Flow Control Valve Limits the Flow Rate": ch11-scissor-lift-flow-control/02-how-a-flow-control-valve-works.md
       - "11.3 Meter-In, Meter-Out and Bleed-Off": ch11-scissor-lift-flow-control/03-meter-in-meter-out-bleed-off.md
+      - "Review, problems and assignment": ch11-scissor-lift-flow-control/review.md
   - "12. Connecting an Implement: Hoses, Tubes and Fittings":
       - ch12-implement-hoses-and-fittings/index.md
       - "12.1 Hoses, Tubes, Pipes and Fittings": ch12-implement-hoses-and-fittings/01-hoses-tubes-and-fittings.md
