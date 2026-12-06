@@ -121,6 +121,7 @@ nav:
       - "10.2 Cylinder Force and Speed": ch10-loader-cylinders/02-force-and-speed.md
       - "10.3 Buckling of the Rod": ch10-loader-cylinders/03-buckling.md
       - "10.4 Holding a Raised Load: Pilot-Operated Check Valves": ch10-loader-cylinders/04-holding-a-raised-load.md
+      - "Review, problems and assignment": ch10-loader-cylinders/review.md
   - "11. The Scissor Lift Table: Flow Control Valves":
       - ch11-scissor-lift-flow-control/index.md
       - "11.1 How a Flow Control Valve Sets the Speed": ch11-scissor-lift-flow-control/01-how-a-flow-control-valve-works.md

@@ -191,10 +191,10 @@
   }
   var SYS = {
     us: { D: 2.5, d: 1.5, scale: 0.3, qRated: 16 * 231 / 60, P: 2500, F: [0, 8000, 250, 2500, "lb"], fK: 1, hi: 100,
-          txt: "two lift cylinders with a 2.5 in bore, a pump that delivers 16 gpm at 2,400 rpm, and a relief valve set at 2,500 psi",
+          txt: "two lift cylinders with a 2.5 in bore and a 1.5 in rod diameter, a pump that delivers 16 gpm at 2,400 rpm, and a relief valve set at 2,500 psi",
           fq: function (q) { return (q * 60 / 231).toFixed(1) + " gpm"; }, fp: function (x) { return fmt(x) + " psi"; }, fv: function (v) { return v.toFixed(1) + " in/s"; }, ff: function (f) { return fmt(f) + " lb"; } },
     si: { D: 63, d: 36, scale: 7.5, qRated: 60 * 1e6 / 60, P: 17.5, F: [0, 36, 1, 11, "kN"], fK: 1000, hi: 0.7,
-          txt: "two lift cylinders with a 63 mm bore, a pump that delivers 60 L/min at 2,400 rpm, and a relief valve set at 17.5 MPa",
+          txt: "two lift cylinders with a 63 mm bore and a 36 mm rod diameter, a pump that delivers 60 L/min at 2,400 rpm, and a relief valve set at 17.5 MPa",
           fq: function (q) { return (q * 60 / 1e6).toFixed(1) + " L/min"; }, fp: function (x) { return x.toFixed(1) + " MPa (" + fmt(x * 10) + " bar)"; }, fv: function (v) { return fmt(v) + " mm/s"; }, ff: function (f) { return (f / 1000).toFixed(1) + " kN"; } }
   };
   var unitKey = "us", U = SYS.us, Acap, Aring, stroke;
