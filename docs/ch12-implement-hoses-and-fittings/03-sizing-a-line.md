@@ -1,286 +1,291 @@
-# Lesson 12.3 Sizing a Line: Velocity and Pressure Rating
+# Lesson 12.3 The Size of a Line: Velocity and Pressure Rating
 
 <p class="lesson-path">Chapter 12. Connecting an Implement: Hoses, Tubes and Fittings | Lesson 12.3 of 3</p>
 
-**A practical question.** A 1/2 in (12.5 mm) pressure hose on an implement must be replaced. The shop has a 3/8 in (10 mm) hose with the same fittings and a higher pressure rating. It is cheaper and easier to bend. Is it a good replacement?
+A planter receives 10 gpm (40 L/min) from the tractor through a pressure hose with an inside diameter of 1/2 in (12.5 mm) and a length of 10 ft (3 m). The hose is worn and must be replaced. The parts store has a hose of 3/8 in (10 mm) with the same fittings and a higher working pressure. It costs less, and it bends more easily.
 
-## What you will be able to do
+The question for this lesson: is a smaller hose with a higher pressure rating a suitable replacement, and how is the size of a line selected?
 
 After this lesson, you will be able to:
 
-- Explain why the oil speed decides the inside diameter of a line.
-- Use speed guidelines for pressure lines, return lines and pump inlet lines.
-- Calculate the smallest inside diameter for a flow and choose a standard size.
-- Read a line sizing nomogram.
-- Explain working pressure and burst pressure, and choose a hose by its working pressure.
+- Explain why the velocity of the oil determines the inside diameter of a line.
+- Apply the velocity guidelines for pressure lines, return lines and pump inlet lines.
+- Calculate the minimum inside diameter for a flow rate, and select a standard size.
+- Read a nomogram for the size of a line.
+- Distinguish the working pressure from the burst pressure, and select a hose by its working pressure.
 
-## Before you start
+The lesson builds on earlier lessons: the velocity of the oil in a line is the flow rate divided by the inside area, \( v = Q / A \), and power that is lost in a line becomes heat (Lesson 5.4); only the pressure of the atmosphere fills a pump, so the inlet line can lose very little pressure (Lesson 2.3); and the sizes and laylines of hoses (Lesson 12.2).
 
-This lesson uses these ideas:
+## Replace the hose by a smaller one
 
-- The speed of oil in a line is the flow divided by the inside area: \( v = Q / A \) (Lesson 5.4).
-- Power that is lost in a line becomes heat (Lesson 5.4).
-- Only air pressure fills a pump, so the inlet line must lose very little pressure (Lesson 2.3).
-- Hose sizes and laylines (Lesson 12.2).
+The animation shows one line between a pump and a valve. At the start, it has the values of the planter hose.
 
-## The size of a line sets the oil speed
-
-The pump sets the flow. The line does not change the flow: the same volume passes each second through a large line or a small one. What changes is the **speed** of the oil. In a small line the oil must move fast.
-
-Fast oil rubs hard on the wall of the line. This friction uses pressure. The pressure that is lost does no work at the actuator. It becomes heat.
-
-The loss rises very quickly as the line gets smaller. For the same flow, a line with half the inside diameter has four times the oil speed, and it loses about 16 times the pressure or more.
-
-Two things follow:
-
-- A line that is too small wastes power, heats the oil and makes the actuators slow and weak.
-- A line that is larger than needed works well, but it costs more, weighs more and is harder to route.
-
-So a line is sized to keep the oil speed at or below a guideline.
-
-## Speed guidelines
-
-The three kinds of line have different guidelines, because a pressure loss matters more where the pressure is low.
-
-<p class="table-caption">Table 12.3-1. Common guidelines for the largest oil speed. Use the values of the hose or machine manufacturer for a real machine.</p>
-
-| Line | Largest oil speed | Why |
-| --- | --- | --- |
-| Pressure line | 20 ft/s (6 m/s) | A small loss is a small part of a high pressure |
-| Return line | 10 ft/s (3 m/s) | Pressure in the return line pushes back on the actuators and on seals and filters |
-| Pump inlet line | 4 ft/s (1.2 m/s) | Only air pressure pushes the oil to the pump. A small loss can cause cavitation |
-
-This is why the three lines of one circuit have three sizes for the same flow. The inlet line is the largest, the return line is in the middle and the pressure line is the smallest.
-
-## From flow to diameter
-
-The steps are the reverse of the speed calculation in Lesson 5.4:
-
-1. Change the flow to volume per second.
-2. Divide by the largest speed. This gives the smallest area: \( A = Q / v \).
-3. Change the area to a diameter:
-
-\[
-d = \sqrt{\frac{4A}{\pi}}
-\]
-
-4. Choose the next **larger** standard size.
-
-## A sizing chart: the nomogram
-
-Hose catalogs and textbooks give a chart for these steps, called a **nomogram**. It has three scales: flow, inside diameter and oil speed. A straight line through any two known values crosses the third scale at the answer. No calculation is needed.
-
-The usual use has three steps. First choose the type of line: suction, return or pressure. That fixes the oil speed. Then mark the flow from the pump. The line through the two points crosses the middle scale at the inside diameter. A **suction line** is another name for the pump inlet line.
-
-The nomogram below works the same way, and you can move the line.
-
-<iframe class="interactive" src="interactive/nomogram.html" title="Line sizing nomogram: three vertical scales for flow, inside diameter and oil speed, joined by a straight line that you can move. Choose the type of line, which fixes the oil speed, and set the flow from the pump to find the hose size. A second mode finds the oil speed from a flow and a size. A table states the reading"></iframe>
-
-[Open the nomogram in a new tab](interactive/nomogram.html){target="_blank" rel="noopener"}
-
-**Try this:**
-
-1. Select the type of line: **Suction (pump inlet)**, **Return** or **Pressure**. This fixes the oil speed on the right scale at the guideline for that line.
-2. Set the flow from the pump on the left scale. Drag the handle, or use the slider.
-3. Read where the line crosses the middle scale. That is the smallest inside diameter. Choose the next standard hose size above it.
-4. Keep the flow and select the other two types of line. Compare the three sizes.
-5. Select **Check a size** to work the other way: set a flow and a hose size, and read the oil speed.
-
-The colored parts of the speed scale show the guidelines of Table 12.3-1. The nomogram solves only \( v = Q / A \). It does not show the pressure loss, which the next animation does.
-
-## Pressure rating
-
-The size is one half of the choice. The other half is strength.
-
-- The **working pressure** of a hose is the highest pressure for continuous use. It is the number on the layline. It must be equal to or higher than the highest pressure in that line, which is usually the relief valve setting.
-- The **burst pressure** is the pressure at which a new hose fails in a test. For most hydraulic hose it is four times the working pressure. The burst pressure is a safety margin. It is not a pressure that you can use.
-
-The margin exists for good reasons. The pressure in a real system jumps above the relief valve setting for an instant when a valve closes or a load stops suddenly. Hoses also get weaker with age, heat, bending and wear.
-
-Two more points:
-
-- **For the same construction, a larger hose often has a lower working pressure.** Check the rating of the size that you choose.
-- **A system is as strong as its weakest part.** Fittings, adapters and quick couplers have their own pressure ratings.
-
-Return lines and inlet lines carry low pressure, so they can use a lighter hose. An inlet hose has a different requirement: it must not collapse when the pressure inside is below the air pressure outside. Hose for inlet lines has a wire spiral for this.
-
-## See it work
-
-Choose the type of line, the flow, the inside diameter and the length. Predict first, then try each step.
-
-<iframe class="interactive" src="interactive/line-sizing.html" title="Size a hydraulic line: buttons for pressure, return or pump inlet line, sliders for the flow and the length, a list of inside diameters, a drawing with bars for the oil speed and the pressure loss, and a table that states the speed, the guideline, the smallest diameter, the pressure loss and the power lost as heat"></iframe>
+<iframe class="interactive" src="interactive/line-sizing.html" title="The size of a line: buttons for a pressure line, a return line or a pump inlet line, sliders for the flow rate and the length, a list of inside diameters, a drawing with bars for the velocity of the oil and the pressure loss, and a table that states the velocity, the guideline, the minimum diameter, the pressure loss and the power lost as heat"></iframe>
 
 [Open the animation in a new tab](interactive/line-sizing.html){target="_blank" rel="noopener"}
 
-**Try this:**
-
 1. Answer the prediction question at the top.
-2. Read the oil speed and the pressure loss for the pressure line at the start values.
-3. Choose the next smaller inside diameter. Compare the speed, the pressure loss and the power lost as heat.
-4. Choose the smallest diameter in the list. Read the message.
-5. Select **Reset**, then select **Return**. Find the smallest diameter that meets the guideline.
+2. Read the velocity of the oil and the pressure loss for the pressure line at the start values.
+3. Select the next smaller inside diameter. Compare the velocity, the pressure loss and the power lost as heat.
+4. Select the smallest diameter in the list. Read the message.
+5. Select **Reset**, and then **Return**. Find the smallest diameter that meets the guideline.
 6. Select **Pump inlet**. Find the smallest diameter that meets the guideline. Compare the three sizes.
-7. For one line, double the length. See how the pressure loss changes.
+7. For one line, double the length. Observe the change of the pressure loss.
 
-The table beside the drawing states the same results as text.
+## The size of a line determines the velocity of the oil
 
-## Worked example: size the lines for a pump
+The pump determines the flow rate. The line does not change it: the same volume passes each second through a large line or a small one. The size of the line determines the velocity of the oil.
+
+\[
+v = \frac{Q}{A} \qquad A = \frac{\pi d^2}{4}
+\]
+
+The area depends on the square of the diameter. For the same flow rate, a line with half the inside diameter has four times the velocity.
+
+Oil that moves along a wall loses pressure by friction. The pressure that is lost does no work at the actuator. Its power becomes heat (Lesson 5.4).
+
+The loss increases strongly as the line becomes smaller. For the same flow rate, a line with half the inside diameter loses approximately 16 times the pressure, and more when the flow is turbulent.
+
+Two consequences follow.
+
+- A line that is too small wastes power and heats the oil. Less pressure remains at the actuator, so its force is lower. If the pressure at the pump reaches the relief valve setting, a part of the flow rate leaves through the relief valve, and the actuator is also slower.
+- A line that is larger than required operates correctly. It costs more, it is heavier, and it is more difficult to route.
+
+The size of a line is therefore selected so that the velocity of the oil is at or below a guideline.
+
+## Velocity guidelines
+
+The three kinds of line have different guidelines, because a pressure loss has a larger effect where the pressure is low.
+
+<p class="table-caption">Table 12.3-1. Common guidelines for the maximum velocity of the oil. For a real machine, the values of the manufacturer of the hose or of the machine apply.</p>
+
+| Line | Maximum velocity | Reason |
+| --- | --- | --- |
+| Pressure line | 20 ft/s (6 m/s) | A small loss is a small fraction of a high pressure |
+| Return line | 10 ft/s (3 m/s) | Pressure in the return line acts against the actuators, and it loads seals and filters |
+| Pump inlet line | 4 ft/s (1.2 m/s) | Only the pressure of the atmosphere moves the oil to the pump. A small loss can cause cavitation |
+
+For this reason, the three lines of one circuit have three sizes for the same flow rate. The inlet line is the largest, and the pressure line is the smallest.
+
+The guidelines are not exact limits. A short line can accept a higher velocity, and a long line requires a lower velocity, because the pressure loss is proportional to the length.
+
+## From the flow rate to the diameter
+
+The steps are the reverse of the calculation of the velocity in Lesson 5.4.
+
+1. Convert the flow rate to volume per second.
+2. Divide by the maximum velocity. The result is the minimum area: \( A = Q / v \).
+3. Convert the area to a diameter:
+
+    \[
+    d = \sqrt{\frac{4A}{\pi}}
+    \]
+
+4. Select the next larger standard size.
+
+## A chart for the size of a line: the nomogram
+
+Hose catalogs and textbooks contain a chart for these steps, a **nomogram**. It has three scales: the flow rate, the inside diameter and the velocity of the oil. A straight line through two known values crosses the third scale at the result. No calculation is required.
+
+The type of line is selected first: suction, return or pressure. This fixes the velocity. The flow rate of the pump is then marked. The line through the two points crosses the middle scale at the inside diameter. A **suction line** is another name for the pump inlet line.
+
+The nomogram below operates in the same way, and its line can be moved.
+
+<iframe class="interactive" src="interactive/nomogram.html" title="A nomogram for the size of a line: three vertical scales for the flow rate, the inside diameter and the velocity of the oil, joined by a straight line that can be moved. The type of line fixes the velocity, and the flow rate of the pump gives the hose size. A second mode gives the velocity for a flow rate and a size. A table states the reading"></iframe>
+
+[Open the nomogram in a new tab](interactive/nomogram.html){target="_blank" rel="noopener"}
+
+1. Select the type of line: **Suction (pump inlet)**, **Return** or **Pressure**. This fixes the velocity on the right scale at the guideline for that line.
+2. Set the flow rate of the pump on the left scale. Drag the handle, or use the slider.
+3. Read the point where the line crosses the middle scale. This is the minimum inside diameter. Select the next standard hose size above it.
+4. Keep the flow rate, and select the other two types of line. Compare the three sizes.
+5. Select **Check a size** for the other direction: set a flow rate and a hose size, and read the velocity.
+
+The colored parts of the velocity scale show the guidelines of Table 12.3-1. The nomogram solves only \( v = Q / A \). It does not show the pressure loss, which the first animation shows.
+
+## The pressure rating
+
+The size is one half of the selection. The other half is the strength.
+
+- The **working pressure** of a hose is the highest pressure for continuous use. It is the value on the layline. It is equal to or higher than the highest pressure that can occur in the line. In most lines, this is the relief valve setting. At the rod end of a cylinder, it can be higher (Lesson 12.1).
+- The **burst pressure** is the pressure at which a new hose fails in a test. For most hydraulic hose, it is four times the working pressure. The burst pressure is a safety margin. It is not a pressure for use.
+
+The margin has reasons. The pressure in a real system rises above the relief valve setting for an instant when a valve closes or a load stops suddenly. A hose also loses strength with age, heat, bending and wear.
+
+Two further points apply.
+
+- For the same construction, a larger hose often has a lower working pressure. The rating is checked for the selected size.
+- A line is as strong as its weakest part. Fittings, adapters and quick couplers have their own pressure ratings.
+
+Return lines and inlet lines carry a low pressure, so a lighter hose is sufficient. An inlet hose has a different requirement: it must not collapse when the pressure inside is below the pressure of the atmosphere outside. A hose for inlet lines has a wire spiral for this purpose.
+
+## Losses that the calculation does not include
+
+The method of this lesson treats a straight line. A real line has further losses.
+
+- **Reducers and quick couplers.** An adapter that reduces the size is a narrow place in the line. One small adapter or one small quick coupler can limit a whole circuit.
+- **Long lines.** The hoses to the rear of a wide planter or an air seeder can be 30 ft (10 m) long or more. The loss is proportional to the length, so these lines are selected one size larger.
+- **Cold oil.** Oil of high viscosity loses considerably more pressure in the same line (Lesson 2.2). A line that is correct in summer can limit an implement on a cold morning until the oil is warm.
+
+## Worked example: the lines of a pump
 
 === "US customary"
 
-    **Given:** a pump delivers 16 gpm. The relief valve is set at 2,500 psi. Standard hose inside diameters are 3/8, 1/2, 5/8, 3/4, 1, 1-1/4 and 1-1/2 in.
+    Given: a pump delivers 16 gpm. The relief valve setting is 2,500 psi. The standard inside diameters of hose are 3/8, 1/2, 5/8, 3/4, 1, 1-1/4 and 1-1/2 in.
 
-    **Find:** the hose size for the pressure line, and the working pressure that the hose needs. Then the sizes for the return line and the inlet line.
+    Find: the size of the pressure line and the required working pressure of its hose. Then the sizes of the return line and the inlet line.
 
-    **Step 1. Flow in consistent units.**
+    Step 1: Flow rate in consistent units.
 
     \[
     Q = 16\ \frac{\text{gal}}{\text{min}} \times \frac{231\ \text{in}^3}{1\ \text{gal}} \times \frac{1\ \text{min}}{60\ \text{s}} = 61.6\ \frac{\text{in}^3}{\text{s}}
     \]
 
-    **Step 2. Largest speed in consistent units.** The guideline for a pressure line is 20 ft/s.
+    Step 2: Maximum velocity in consistent units. The guideline for a pressure line is 20 ft/s.
 
     \[
     20\ \frac{\text{ft}}{\text{s}} \times \frac{12\ \text{in}}{1\ \text{ft}} = 240\ \frac{\text{in}}{\text{s}}
     \]
 
-    **Step 3. Smallest area.**
+    Step 3: Minimum area.
 
     \[
     A = \frac{Q}{v} = \frac{61.6\ \text{in}^3/\text{s}}{240\ \text{in/s}} = 0.257\ \text{in}^2
     \]
 
-    **Step 4. Smallest diameter.**
+    Step 4: Minimum diameter.
 
     \[
     d = \sqrt{\frac{4 \times 0.257\ \text{in}^2}{\pi}} = 0.572\ \text{in}
     \]
 
-    **Step 5. Standard size.** 1/2 in (0.500 in) is too small. The next larger size is 5/8 in (0.625 in), a -10 hose.
+    Step 5: Standard size. 1/2 in (0.500 in) is too small. The next larger size is 5/8 in (0.625 in), a -10 hose.
 
-    **Step 6. Check the speed in the chosen hose.**
+    Step 6: Velocity in the selected hose.
 
     \[
-    A = \frac{\pi \times (0.625\ \text{in})^2}{4} = 0.307\ \text{in}^2 \qquad v = \frac{61.6}{0.307} = 201\ \frac{\text{in}}{\text{s}} = 16.7\ \frac{\text{ft}}{\text{s}}
+    A = \frac{\pi \times (0.625\ \text{in})^2}{4} = 0.307\ \text{in}^2 \qquad v = \frac{61.6\ \text{in}^3/\text{s}}{0.307\ \text{in}^2} = 201\ \frac{\text{in}}{\text{s}} = 16.7\ \frac{\text{ft}}{\text{s}}
     \]
 
-    **Step 7. Pressure rating.** The hose needs a working pressure of at least 2,500 psi. A -10 hose rated at 3,000 psi is suitable.
+    Step 7: Pressure rating. The hose requires a working pressure of at least 2,500 psi. A -10 hose with a working pressure of 3,000 psi is suitable.
 
-    **The other lines.** The same steps with 10 ft/s give 0.81 in for the return line: choose 1 in. With 4 ft/s they give 1.28 in for the inlet line: choose 1-1/2 in.
+    Step 8: The other lines. The same steps with 10 ft/s give 0.81 in for the return line: 1 in is selected. With 4 ft/s, they give 1.28 in for the inlet line: 1-1/2 in is selected.
 
-    **What the answer means:** for 16 gpm, the pressure line is 5/8 in, the return line is 1 in and the inlet line is 1-1/2 in. A 1/2 in pressure hose would carry the oil at 26 ft/s, above the guideline.
+    For 16 gpm, the pressure line is 5/8 in, the return line is 1 in, and the inlet line is 1-1/2 in. A pressure hose of 1/2 in would carry the oil at 26 ft/s, which is above the guideline.
 
 === "SI (metric)"
 
-    **Given:** a pump delivers 60 L/min. The relief valve is set at 17.5 MPa (175 bar). Standard hose inside diameters are 10, 12.5, 16, 19, 25, 31.5 and 38 mm.
+    Given: a pump delivers 60 L/min. The relief valve setting is 17.5 MPa. The standard inside diameters of hose are 10, 12.5, 16, 19, 25, 31.5 and 38 mm.
 
-    **Find:** the hose size for the pressure line, and the working pressure that the hose needs. Then the sizes for the return line and the inlet line.
+    Find: the size of the pressure line and the required working pressure of its hose. Then the sizes of the return line and the inlet line.
 
-    **Step 1. Flow in consistent units.**
+    Step 1: Flow rate in consistent units.
 
     \[
     Q = 60\ \frac{\text{L}}{\text{min}} \times \frac{1{,}000{,}000\ \text{mm}^3}{1\ \text{L}} \times \frac{1\ \text{min}}{60\ \text{s}} = 1{,}000{,}000\ \frac{\text{mm}^3}{\text{s}}
     \]
 
-    **Step 2. Largest speed in consistent units.** The guideline for a pressure line is 6 m/s.
+    Step 2: Maximum velocity in consistent units. The guideline for a pressure line is 6 m/s.
 
     \[
     6\ \frac{\text{m}}{\text{s}} \times \frac{1{,}000\ \text{mm}}{1\ \text{m}} = 6{,}000\ \frac{\text{mm}}{\text{s}}
     \]
 
-    **Step 3. Smallest area.**
+    Step 3: Minimum area.
 
     \[
     A = \frac{Q}{v} = \frac{1{,}000{,}000\ \text{mm}^3/\text{s}}{6{,}000\ \text{mm/s}} = 166.7\ \text{mm}^2
     \]
 
-    **Step 4. Smallest diameter.**
+    Step 4: Minimum diameter.
 
     \[
     d = \sqrt{\frac{4 \times 166.7\ \text{mm}^2}{\pi}} = 14.6\ \text{mm}
     \]
 
-    **Step 5. Standard size.** 12.5 mm is too small. The next larger size is 16 mm (DN 16).
+    Step 5: Standard size. 12.5 mm is too small. The next larger size is 16 mm (DN 16).
 
-    **Step 6. Check the speed in the chosen hose.**
+    Step 6: Velocity in the selected hose.
 
     \[
-    A = \frac{\pi \times (16\ \text{mm})^2}{4} = 201.1\ \text{mm}^2 \qquad v = \frac{1{,}000{,}000}{201.1} = 4{,}970\ \frac{\text{mm}}{\text{s}} = 4.97\ \frac{\text{m}}{\text{s}}
+    A = \frac{\pi \times (16\ \text{mm})^2}{4} = 201.1\ \text{mm}^2 \qquad v = \frac{1{,}000{,}000\ \text{mm}^3/\text{s}}{201.1\ \text{mm}^2} = 4{,}970\ \frac{\text{mm}}{\text{s}} = 4.97\ \frac{\text{m}}{\text{s}}
     \]
 
-    **Step 7. Pressure rating.** The hose needs a working pressure of at least 17.5 MPa. A DN 16 hose rated at 21 MPa is suitable.
+    Step 7: Pressure rating. The hose requires a working pressure of at least 17.5 MPa. A DN 16 hose with a working pressure of 21 MPa is suitable.
 
-    **The other lines.** The same steps with 3 m/s give 20.6 mm for the return line: choose 25 mm. With 1.2 m/s they give 32.6 mm for the inlet line: choose 38 mm.
+    Step 8: The other lines. The same steps with 3 m/s give 20.6 mm for the return line: 25 mm is selected. With 1.2 m/s, they give 32.6 mm for the inlet line: 38 mm is selected.
 
-    **What the answer means:** for 60 L/min, the pressure line is 16 mm, the return line is 25 mm and the inlet line is 38 mm. A 12.5 mm pressure hose would carry the oil at 8.1 m/s, above the guideline.
+    For 60 L/min, the pressure line is 16 mm, the return line is 25 mm, and the inlet line is 38 mm. A pressure hose of 12.5 mm would carry the oil at 8.1 m/s, which is above the guideline.
 
-**Assumptions:** the guidelines are common values, and the sizes are examples of standard sizes. Fittings, bends and quick couplers add losses that this method does not count. Short lines can accept a higher speed, and long lines need a lower one.
+The guidelines are common values, and the sizes are examples of standard sizes. This is an ideal calculation for a straight line: fittings, bends and quick couplers add losses that it does not include.
 
-## Back to the practical question
+## Back to the planter
 
-The 3/8 in (10 mm) hose is not a good replacement, although its pressure rating is high enough. It has about 60% of the inside area of the 1/2 in (12.5 mm) hose, so the oil moves about 1.7 times as fast. The animation shows that the pressure loss is then several times larger. The implement gets slower, and the oil gets hotter. Match the inside diameter first, and then check the pressure rating.
+The question was whether a smaller hose with a higher pressure rating is a suitable replacement.
+
+=== "US customary"
+
+    It is not suitable for the planter. At 10 gpm, the velocity in the hose of 1/2 in is 16.3 ft/s, which is within the guideline of 20 ft/s. In the hose of 3/8 in, it is 29 ft/s. The animation gives a pressure loss of approximately 12 psi for the hose of 1/2 in and 70 psi for the hose of 3/8 in, and the power lost as heat increases from 0.07 hp to 0.41 hp.
+
+    The answer depends on the flow rate. The cultivator of Lesson 12.1 receives 4 gpm. At this flow rate, the velocity in a hose of 3/8 in is 11.6 ft/s, which is within the guideline.
+
+=== "SI (metric)"
+
+    It is not suitable for the planter. At 40 L/min, the velocity in the hose of 12.5 mm is 5.4 m/s, which is within the guideline of 6 m/s. In the hose of 10 mm, it is 8.5 m/s. The animation gives a pressure loss of approximately 93 kPa for the hose of 12.5 mm and 414 kPa for the hose of 10 mm, and the power lost as heat increases from 0.06 kW to 0.28 kW.
+
+    The answer depends on the flow rate. The cultivator of Lesson 12.1 receives 15 L/min. At this flow rate, the velocity in a hose of 10 mm is 3.2 m/s, which is within the guideline.
+
+The pressure rating states nothing about the inside diameter. A hose is selected in this order: the inside diameter for the flow rate, and then the working pressure for the highest pressure in the line.
 
 ## Check your understanding
 
 ??? question "Check your understanding 1: Three sizes"
-    One pump has a small pressure hose, a larger return hose and a very large inlet hose. The flow in all three is the same. Why are the sizes different?
+    One pump has a small pressure hose, a larger return hose and a very large inlet hose. The flow rate in all three is the same. Why are the sizes different?
 
-    **Answer:** a pressure loss matters more where the pressure is low. In the pressure line a small loss is a small part of a high pressure. In the return line it pushes back on the actuators and the filter. In the inlet line only air pressure moves the oil, so almost no loss is allowed.
+    A pressure loss has a larger effect where the pressure is low. In the pressure line, a small loss is a small fraction of a high pressure. In the return line, it acts against the actuators and loads the filter. In the inlet line, only the pressure of the atmosphere moves the oil, so almost no loss is acceptable.
 
-??? question "Check your understanding 2: Burst pressure"
-    A hose has a working pressure of 3,000 psi (21 MPa) and a burst pressure of 12,000 psi (84 MPa). A neighbor says that it is safe to use at 6,000 psi (42 MPa), "because that is only half of the burst pressure." What is wrong?
+??? question "Check your understanding 2: The burst pressure"
+    A hose has a working pressure of 3,000 psi (21 MPa) and a burst pressure of 12,000 psi (84 MPa). A neighbor states that it is safe at 6,000 psi (42 MPa), "because that is only half of the burst pressure." What is the error?
 
-    **Answer:** the working pressure is the limit for use. The burst pressure is measured on a new hose in a test. The margin between them covers pressure peaks, aging, heat, bending and wear. A hose that is used above its working pressure can burst without warning.
+    The working pressure is the limit for use. The burst pressure is measured on a new hose in a test. The margin between them covers pressure peaks, age, heat, bending and wear. A hose that is used above its working pressure can burst without warning.
 
 ??? question "Check your understanding 3: A longer hose"
     The same hose is made twice as long. How does the pressure loss change?
 
-    **Answer:** it doubles. Each length of hose loses the same pressure at the same flow. This is why long runs to the rear of a large implement need a larger line.
+    It doubles. Each unit of length loses the same pressure at the same flow rate. For this reason, the long lines to the rear of a large implement are one size larger.
 
-## On the farm
+??? question "Check your understanding 4: Half the diameter"
+    The inside diameter of a line is halved, and the flow rate is the same. By which factor does the velocity change?
 
-**Adapters that reduce the size.** A reducer that is added to make two parts fit puts a narrow place in the line. A whole circuit can be limited by one small adapter or one small quick coupler.
+    By a factor of 4. The area depends on the square of the diameter, so half the diameter is one quarter of the area, and \( v = Q / A \).
 
-**Long implements.** The hoses to a fan motor at the rear of a wide planter or an air seeder can be 30 ft (10 m) long or more. If the motor does not reach its speed, check the hose size and the couplers before you blame the motor or the tractor.
+## What to remember
 
-**Cold oil.** Thick oil loses far more pressure in the same line (Lesson 2.2). A line that is correct in summer can starve an implement on a cold morning until the oil warms.
-
-**Return lines of hydraulic motors.** Some motors need a return line with very low pressure, or a separate small line for leakage oil, called a case drain. A return line that is too small can damage the shaft seal of the motor. Chapter 13 covers this.
-
-## Common mistakes
-
-- **Choosing a hose by its pressure rating only.** The size must also suit the flow.
-- **Using a smaller hose because it is rated higher.** The oil speed, the pressure loss and the heat all rise.
-- **Using the pressure-line size for the pump inlet.** The inlet line needs the lowest speed and the largest size.
-- **Rounding down to the smaller standard size.** Choose the next larger size.
-- **Treating the burst pressure as a working pressure.** It is a safety margin.
-
-## Key points
-
-- The pump sets the flow. The size of the line sets the oil speed.
-- A smaller line gives a higher speed, a much larger pressure loss and more heat.
-- Common speed guidelines are 20 ft/s (6 m/s) for pressure lines, 10 ft/s (3 m/s) for return lines and 4 ft/s (1.2 m/s) for pump inlet lines.
-- To size a line: \( A = Q / v \), then \( d = \sqrt{4A / \pi} \), then the next larger standard size. A nomogram gives the same answer with a straight line.
-- The working pressure of the hose must be at least the highest pressure in the line. The burst pressure is a safety margin, not a usable pressure.
-- Check the pressure rating of the size that you choose, and of the fittings and couplers.
+- The pump determines the flow rate. The size of the line determines the velocity of the oil: \( v = Q / A \).
+- A smaller line has a higher velocity, a considerably larger pressure loss and more heat.
+- Common guidelines are 20 ft/s (6 m/s) for pressure lines, 10 ft/s (3 m/s) for return lines and 4 ft/s (1.2 m/s) for pump inlet lines.
+- The size of a line: \( A = Q / v \), then \( d = \sqrt{4A / \pi} \), then the next larger standard size. A nomogram gives the same result with a straight line.
+- The working pressure of the hose is at least the highest pressure in the line. The burst pressure is a safety margin and not a pressure for use.
+- The pressure rating is checked for the selected size, and for the fittings and the couplers.
+- The calculation is for a straight line. Reducers, couplers, long lines and cold oil add losses.
 
 ## Quick quiz
 
 Select an answer. You can try again as often as you like. Nothing is recorded.
 
 <div class="kq" data-ok="1" markdown>
-**1. What sets the speed of the oil in a line?**
+**1. What determines the velocity of the oil in a line?**
 
-- The flow and the size of the line
+- The flow rate and the inside diameter of the line
 - The pressure
 - The length of the line
 
-Speed is flow divided by the inside area.
+The velocity is the flow rate divided by the inside area.
 {: .why }
 </div>
 
 <div class="kq" data-ok="3" markdown>
-**2. Which speed guideline does this book use for pressure lines?**
+**2. Which velocity guideline does this book use for pressure lines?**
 
 - 4 ft/s (1.2 m/s)
 - 10 ft/s (3 m/s)
@@ -291,110 +296,123 @@ Pressure lines 20 ft/s, return lines 10 ft/s, pump inlet lines 4 ft/s.
 </div>
 
 <div class="kq" data-ok="3" markdown>
-**3. Which line of a system needs the largest diameter for the same flow?**
+**3. Which line of a system requires the largest diameter for the same flow rate?**
 
 - The pressure line
 - The return line
 - The pump inlet line
 
-The inlet line has the lowest speed limit, because only air pressure pushes the oil into the pump.
+The inlet line has the lowest velocity guideline, because only the pressure of the atmosphere moves the oil into the pump.
 {: .why }
 </div>
 
 <div class="kq" data-ok="2" markdown>
-**4. The calculation gives a diameter between two standard sizes. Which do you choose?**
+**4. The calculation gives a diameter between two standard sizes. Which size is selected?**
 
 - The smaller size
 - The larger size
-- Either one
+- Either size
 
-The larger size keeps the speed below the guideline.
+The larger size keeps the velocity below the guideline.
 {: .why }
 </div>
 
 <div class="kq" data-ok="2" markdown>
 **5. What is the burst pressure of a hose?**
 
-- The pressure at which it can work all day
-- A safety margin above the working pressure
+- The pressure for continuous use
+- The pressure at which a new hose fails in a test
 - The relief valve setting
 
-Use the working pressure to choose a hose. Never use the burst pressure.
+A hose is selected by its working pressure. The burst pressure is a safety margin.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**6. A hose is replaced by a hose of the same size with twice the length. How does the pressure loss change?**
+
+- It doubles
+- It remains the same
+- It becomes four times as large
+
+The pressure loss is proportional to the length.
 {: .why }
 </div>
 
 ## Practice questions
 
-??? question "Practice 1: Size a pressure line"
+??? question "Practice 1: The size of a pressure line"
     === "US customary"
 
-        A circuit carries 8 gpm. Use the guideline of 20 ft/s. Find the smallest inside diameter and choose from 1/4, 3/8, 1/2 and 5/8 in.
+        A circuit carries 8 gpm. Use the guideline of 20 ft/s. Calculate the minimum inside diameter, and select from 1/4, 3/8, 1/2 and 5/8 in.
 
-        **Answer:** \( Q = 8 \times 231 / 60 = 30.8 \) in³/s. \( A = 30.8 / 240 = 0.128 \) in². \( d = \sqrt{4 \times 0.128 / \pi} = 0.404 \) in. Choose 1/2 in.
+        \( Q = 8 \times 231 / 60 = 30.8 \) in³/s. \( A = 30.8 / 240 = 0.128 \) in². \( d = \sqrt{4 \times 0.128 / \pi} = 0.404 \) in. The size is 1/2 in.
 
     === "SI (metric)"
 
-        A circuit carries 30 L/min. Use the guideline of 6 m/s. Find the smallest inside diameter and choose from 6.3, 10, 12.5 and 16 mm.
+        A circuit carries 30 L/min. Use the guideline of 6 m/s. Calculate the minimum inside diameter, and select from 6.3, 10, 12.5 and 16 mm.
 
-        **Answer:** \( Q = 500{,}000 \) mm³/s. \( A = 500{,}000 / 6{,}000 = 83.3 \) mm². \( d = \sqrt{4 \times 83.3 / \pi} = 10.3 \) mm. Choose 12.5 mm.
+        \( Q = 500{,}000 \) mm³/s. \( A = 500{,}000 / 6{,}000 = 83.3 \) mm². \( d = \sqrt{4 \times 83.3 / \pi} = 10.3 \) mm. The size is 12.5 mm.
 
-??? question "Practice 2: Which line is largest?"
-    Put these three lines of one pump in order of size, from the smallest to the largest: return line, pump inlet line, pressure line.
+??? question "Practice 2: The order of the sizes"
+    Place these three lines of one pump in the order of their size, from the smallest to the largest: return line, pump inlet line, pressure line.
 
-    **Answer:** pressure line, return line, pump inlet line.
+    Pressure line, return line, pump inlet line.
 
-??? question "Practice 3: Choose by pressure"
+??? question "Practice 3: Select by pressure"
     === "US customary"
 
-        A relief valve is set at 2,800 psi. Three hoses of the correct size are available, with working pressures of 2,250 psi, 3,000 psi and 4,000 psi. Which can you use?
+        A relief valve setting is 2,800 psi. Three hoses of the correct size are available, with working pressures of 2,250 psi, 3,000 psi and 4,000 psi. Which are suitable?
 
-        **Answer:** the 3,000 psi hose or the 4,000 psi hose. The 2,250 psi hose is below the highest pressure in the line.
+        The hose with 3,000 psi and the hose with 4,000 psi. The working pressure of 2,250 psi is below the highest pressure in the line.
 
     === "SI (metric)"
 
-        A relief valve is set at 19 MPa. Three hoses of the correct size are available, with working pressures of 16 MPa, 21 MPa and 28 MPa. Which can you use?
+        A relief valve setting is 19 MPa. Three hoses of the correct size are available, with working pressures of 16 MPa, 21 MPa and 28 MPa. Which are suitable?
 
-        **Answer:** the 21 MPa hose or the 28 MPa hose. The 16 MPa hose is below the highest pressure in the line.
+        The hose with 21 MPa and the hose with 28 MPa. The working pressure of 16 MPa is below the highest pressure in the line.
 
 ??? question "Practice 4: Use the nomogram"
     === "US customary"
 
         Use the nomogram. A pump delivers 20 gpm. Select each type of line in turn. Find the standard size for (a) the pressure line, (b) the return line and (c) the suction line.
 
-        **Answer:** (a) 3/4 in (the smallest diameter is 0.64 in). (b) 1 in (0.90 in). (c) 1-1/2 in (1.43 in).
+        (a) 3/4 in (the minimum diameter is 0.64 in). (b) 1 in (0.90 in). (c) 1-1/2 in (1.43 in).
 
     === "SI (metric)"
 
         Use the nomogram. A pump delivers 80 L/min. Select each type of line in turn. Find the standard size for (a) the pressure line, (b) the return line and (c) the suction line.
 
-        **Answer:** (a) 19 mm (the smallest diameter is 16.8 mm). (b) 25 mm (23.8 mm). (c) 38 mm (37.6 mm).
+        (a) 19 mm (the minimum diameter is 16.8 mm). (b) 25 mm (23.8 mm). (c) 38 mm (37.6 mm).
 
 ??? question "Practice 5: Use the animation"
-    Use the animation with the start values for the flow and the length. Select the pressure line. By what factor does the pressure loss change when you go from the start size to the next smaller size?
+    Use the first animation with the start values for the flow rate and the length. Select the pressure line. By which factor does the pressure loss change from the start size to the next smaller size?
 
-    **Answer:** in US units, from about 12 psi in the 1/2 in hose to about 70 psi in the 3/8 in hose: almost 6 times. In SI units, from about 0.93 bar in the 12.5 mm hose to about 4.1 bar in the 10 mm hose: more than 4 times.
+    In US customary units, from approximately 12 psi in the hose of 1/2 in to approximately 70 psi in the hose of 3/8 in: almost 6 times. In SI units, from approximately 93 kPa in the hose of 12.5 mm to approximately 414 kPa in the hose of 10 mm: more than 4 times. The factors differ because 10 mm is larger than 3/8 in.
 
-??? question "Practice 6: The slow fan"
-    A planter fan motor turns too slowly. The hoses from the tractor are long, and a previous owner replaced one section with a smaller hose. Explain how this can cause the fault.
+??? question "Practice 6: A replaced section"
+    The lift cylinders of a wide implement extend slowly. The hoses from the tractor are long, and a previous owner replaced one section by a smaller hose. Explain how this can cause the fault.
 
-    **Answer:** the small section forces the oil to a high speed and loses much pressure. Less pressure is left at the motor, and the oil is hotter. If the pressure at the pump reaches its limit, less flow reaches the motor, so it turns more slowly. Replace the section with hose of the correct inside diameter.
+    The velocity in the small section is high, and its pressure loss is large. Less pressure remains at the cylinders, and the oil is hotter. If the pressure at the pump reaches the relief valve setting, a part of the flow rate leaves through the relief valve, so the cylinders extend more slowly. The section is replaced by a hose of the correct inside diameter.
 
 ??? question "Practice 7: Explain"
-    A student says, "A hose with a higher pressure rating is always a better replacement." Give one reason why this can be wrong.
+    A student states: "A hose with a higher pressure rating is always a better replacement." Give one reason why this can be incorrect.
 
-    **Answer:** the pressure rating says nothing about the inside diameter. A stronger hose with a smaller inside diameter raises the oil speed and the pressure loss. A hose with more wire layers is also stiffer and has a larger smallest bend radius, so it can be hard to route correctly.
+    The pressure rating states nothing about the inside diameter. A stronger hose with a smaller inside diameter increases the velocity and the pressure loss. A hose with more layers of wire is also stiffer and has a larger minimum bend radius, so its correct routing can be difficult.
 
 ## Challenge problem
 
-A pump gives 22 gpm (80 L/min). Size the pressure line, the return line and the pump inlet line with the speed guidelines of this lesson. Choose from the standard sizes 1/2, 5/8, 3/4, 1, 1-1/4 and 1-1/2 in (12.5, 16, 19, 25, 31.5 and 38 mm).
+A pump delivers 22 gpm (80 L/min). Select the sizes of the pressure line, the return line and the pump inlet line with the velocity guidelines of this lesson. Select from the standard sizes 1/2, 5/8, 3/4, 1, 1-1/4 and 1-1/2 in (12.5, 16, 19, 25, 31.5 and 38 mm).
 
 ??? question "What a good answer includes"
-    - Use A = Q / v, then d = the square root of 4A / pi, then the next larger standard size.
-    - US customary: the flow is 84.7 in³/s. Pressure line: 0.353 in², 0.67 in, choose 3/4 in. Return line: 0.706 in², 0.95 in, choose 1 in. Inlet line: 1.76 in², 1.50 in, choose 1-1/2 in.
-    - SI: the flow is 1,333,000 mm³/s. Pressure line: 222 mm², 16.8 mm, choose 19 mm. Return line: 444 mm², 23.8 mm, choose 25 mm. Inlet line: 1,111 mm², 37.6 mm, choose 38 mm.
-    - A check that each hose and its fittings are rated for the pressure in that line.
+    - The method: A = Q / v, then d = the square root of 4A / pi, then the next larger standard size.
+    - US customary: the flow rate is 84.7 in³/s. Pressure line: 0.353 in², 0.67 in, so 3/4 in. Return line: 0.706 in², 0.95 in, so 1 in. Inlet line: 1.76 in², 1.50 in, so 1-1/2 in.
+    - SI: the flow rate is 1,333,000 mm³/s. Pressure line: 222 mm², 16.8 mm, so 19 mm. Return line: 444 mm², 23.8 mm, so 25 mm. Inlet line: 1,111 mm², 37.6 mm, so 38 mm.
+    - A check that each hose and its fittings have a rating for the pressure in that line.
+    - A statement that the result is for straight lines, and that fittings and couplers add losses.
 
 
 *[psi]: pounds per square inch
 *[MPa]: megapascals
+*[kPa]: kilopascals
 *[gpm]: gallons per minute

@@ -18,8 +18,8 @@
 <body>
 <div class="top">
   <div>
-    <h1>Line sizing nomogram</h1>
-    <p class="muted">Choose the type of line. This fixes the oil speed. Set the flow from the pump. The straight line crosses the middle scale at the inside diameter you need.</p>
+    <h1>A nomogram for the size of a line</h1>
+    <p class="muted">Select the type of line, and set the flow rate. The line crosses the middle scale at the required diameter.</p>
   </div>
   <fieldset class="units"><legend>Units</legend>
     <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
@@ -35,8 +35,8 @@
     </div>
   </fieldset>
   <fieldset class="grow">
-    <legend>2. Flow from the pump</legend>
-    <div class="row"><input type="range" id="Qr" aria-label="Flow slider"><input type="number" id="Qn" aria-label="Flow from the pump"><span class="unit" id="Qu">gpm</span></div>
+    <legend>2. Flow rate of the pump</legend>
+    <div class="row"><input type="range" id="Qr" aria-label="Flow rate slider"><input type="number" id="Qn" aria-label="Flow rate of the pump"><span class="unit" id="Qu">gpm</span></div>
   </fieldset>
   <fieldset id="fsSize" hidden>
     <legend>Inside diameter</legend>
@@ -55,11 +55,11 @@
   <section>
     <h2 class="vh">Nomogram</h2>
     <div class="drawing">
-    <svg id="pic" viewBox="0 0 820 470" role="img" aria-label="A nomogram with three vertical scales: flow at the left, inside diameter in the middle and oil speed at the right. A straight line joins the selected flow and inside diameter and shows the oil speed. Colored parts of the speed scale show the guidelines for suction, return and pressure lines. The results table gives the same information as text.">
+    <svg id="pic" viewBox="0 0 820 470" role="img" aria-label="A nomogram with three vertical scales: flow rate at the left, inside diameter in the middle and oil velocity at the right. A straight line joins the selected flow rate and inside diameter and shows the oil velocity. Colored parts of the velocity scale show the guidelines for suction, return and pressure lines. The results table gives the same information as text.">
       <g id="sys"></g>
     </svg>
     </div>
-    <p class="cap">Drag the handle on the flow scale, or use the controls above. The suction line is the pump inlet line. On the speed scale: green suits all lines, blue suits return and pressure lines, gold suits pressure lines only, red is too fast for all three. The scales are logarithmic.</p>
+    <p class="cap">Drag the handle on the flow rate scale, or use the controls. The suction line is the pump inlet line. On the velocity scale: green is suitable for all lines, blue for return and pressure lines, gold for pressure lines only, and red is above the guideline for all three. The scales are logarithmic.</p>
   </section>
   <section class="panel">
     <table>
@@ -68,7 +68,7 @@
     </table>
     <div class="status" id="status" aria-live="polite"></div>
     <details class="note"><summary><strong>Assumptions</strong></summary>
-    <p>The chart solves one equation: oil speed = flow / inside area. It does not include pressure loss, line length, fittings or oil temperature. The speed guidelines are common values. Follow the hose and machine manufacturer for a real machine.</p>
+    <p>The chart solves one equation: velocity = flow rate / inside area. It does not include pressure loss, line length, fittings or oil temperature. The velocity guidelines are common values. For a real machine, the values of the manufacturer of the hose and of the machine apply.</p>
     </details>
   </section>
 </div>
@@ -116,9 +116,9 @@
       g += '<line x1="' + (XD - 8) + '" y1="' + y + '" x2="' + (XD + 8) + '" y2="' + y + '"' + S2 + '/>' + T(i % 2 ? XD - 15 : XD + 15, +y + 5, s[1], i % 2 ? "end" : "start", on ? ' font-weight="700" fill="#163F5C"' : ""); });
     var limName = {}; limName[U.lim.i] = "suction line"; limName[U.lim.r] = "return line"; limName[U.lim.p] = "pressure line";
     U.vT.forEach(function (v) { var y = yV(v).toFixed(1); g += '<line x1="' + (XV + 7) + '" y1="' + y + '" x2="' + (XV + 14) + '" y2="' + y + '"' + S2 + '/>' + T(XV + 19, +y + 5, String(v) + (limName[v] ? "  " + limName[v] : ""), "start", limName[v] ? ' font-weight="700"' : ""); });
-    g += T(XQ, 30, "Flow", "middle", ' font-weight="700"') + T(XQ, 30 + 1.15 * FS, "(" + U.qU + ")", "middle");
+    g += T(XQ, 30, "Flow rate", "middle", ' font-weight="700"') + T(XQ, 30 + 1.15 * FS, "(" + U.qU + ")", "middle");
     g += T(XD, 30, "Inside diameter", "middle", ' font-weight="700"') + T(XD, 30 + 1.15 * FS, "(" + U.dU + ")", "middle");
-    g += T(XV, 30, "Oil speed", "middle", ' font-weight="700"') + T(XV, 30 + 1.15 * FS, "(" + U.vU + ")", "middle");
+    g += T(XV, 30, "Oil velocity", "middle", ' font-weight="700"') + T(XV, 30 + 1.15 * FS, "(" + U.vU + ")", "middle");
     // the line through the three scales
     var y1 = yQ(c.Q), y3 = yV(Math.max(U.vMin, Math.min(U.vMax, c.v))), off = c.v > U.vMax || c.v < U.vMin, y2 = yD(c.d);
     var y3true = yV(c.v), xe = XV, ye = y3true;
@@ -128,24 +128,24 @@
     g += '<circle ' + (st.mode === "speed" ? 'class="handle" data-h="D" ' : "") + 'cx="' + XD + '" cy="' + y2.toFixed(1) + '" r="' + (st.mode === "speed" ? 10 : 7) + '" fill="' + (st.mode === "speed" ? "#163F5C" : "#ffffff") + '" stroke="' + (st.mode === "speed" ? "#ffffff" : "#b42318") + '" stroke-width="2.5"/>';
     if (st.mode === "size") g += '<circle cx="' + XV + '" cy="' + y3.toFixed(1) + '" r="8" fill="#163F5C" stroke="#ffffff" stroke-width="2.5"/>';
     else if (!off) g += '<circle cx="' + XV + '" cy="' + y3.toFixed(1) + '" r="7" fill="#ffffff" stroke="#b42318" stroke-width="2.5"/>';
-    g += T(14, 462, st.mode === "speed" ? "Blue handles: the values you set. White circle: the answer." : "Blue: the pump flow (drag it) and the speed for this type of line. White circle: the smallest diameter. Choose the next size above it.", "start", ' fill="#57606a" style="font-size:' + Math.min(FS, 14) + 'px"');
+    g += T(14, 462, st.mode === "speed" ? "Blue handles: the set values. White circle: the result." : "Blue: the flow rate (drag it) and the velocity for this line. White circle: the minimum diameter.", "start", ' fill="#57606a" style="font-size:' + Math.min(FS, 14) + 'px"');
     $("sys").innerHTML = g;
 
     var rows, msg, bad = false;
-    function verdict(k) { return c.v <= U.lim[k] + 1e-9 ? "Suitable" : "Too fast"; }
+    function verdict(k) { return c.v <= U.lim[k] + 1e-9 ? "Suitable" : "Above the guideline"; }
     if (st.mode === "speed") {
-      rows = [["Flow", fmt(c.Q) + " " + U.qU], ["Inside diameter", c.name + " " + U.dU], ["Oil speed", U.fv(c.v)],
+      rows = [["Flow rate", fmt(c.Q) + " " + U.qU], ["Inside diameter", c.name + " " + U.dU], ["Oil velocity", U.fv(c.v)],
         ["As a pressure line (limit " + U.fv(U.lim.p) + ")", verdict("p")], ["As a return line (limit " + U.fv(U.lim.r) + ")", verdict("r")], ["As a suction line (limit " + U.fv(U.lim.i) + ")", verdict("i")]];
       bad = c.v > U.lim.p;
-      msg = off ? "The line leaves the speed scale: the answer is outside the range of this chart." :
-        bad ? "This line is too small for the flow, even as a pressure line. Move the diameter handle up to a larger size." :
-        c.v <= U.lim.i ? "The oil speed suits all three kinds of line, including a suction line." :
-        c.v <= U.lim.r ? "The oil speed suits a return line or a pressure line. It is too fast for a suction line." :
-        "The oil speed suits a pressure line only. It is too fast for a return line or a suction line.";
+      msg = off ? "The line leaves the velocity scale: the result is outside the range of this chart." :
+        bad ? "This line is too small for the flow rate, also as a pressure line. Move the diameter handle up to a larger size." :
+        c.v <= U.lim.i ? "The oil velocity is suitable for all three kinds of line, including a suction line." :
+        c.v <= U.lim.r ? "The oil velocity is suitable for a return line or a pressure line. It is above the guideline for a suction line." :
+        "The oil velocity is suitable for a pressure line only. It is above the guideline for a return line and a suction line.";
     } else {
       var bt = c.best < 0 ? "larger than the sizes on this chart" : U.sizes[c.best][1] + " " + U.dU;
-      rows = [["Type of line", NAMES[st.line].charAt(0).toUpperCase() + NAMES[st.line].slice(1)], ["Oil speed for this type of line", U.fv(c.v)], ["Flow from the pump", fmt(c.Q) + " " + U.qU], ["Smallest inside diameter", U.fd(c.d)], ["Hose to choose (next larger standard size)", bt]];
-      msg = "A " + NAMES[st.line] + " uses an oil speed of " + U.fv(c.v) + ". The line from " + fmt(c.Q) + " " + U.qU + " to that speed crosses the middle scale at " + U.fd(c.d) + ". Choose the next size above that point: " + bt + ". Then check the pressure rating of that hose.";
+      rows = [["Type of line", NAMES[st.line].charAt(0).toUpperCase() + NAMES[st.line].slice(1)], ["Oil velocity for this type of line", U.fv(c.v)], ["Flow rate of the pump", fmt(c.Q) + " " + U.qU], ["Minimum inside diameter", U.fd(c.d)], ["Hose size (the next larger standard size)", bt]];
+      msg = "A " + NAMES[st.line] + " uses an oil velocity of " + U.fv(c.v) + ". The line from " + fmt(c.Q) + " " + U.qU + " to that velocity crosses the middle scale at " + U.fd(c.d) + ". Select the next size above that point: " + bt + ". Then check the pressure rating of that hose.";
     }
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
     var el = $("status"); el.className = "status" + (bad ? " stall" : ""); el.textContent = msg;

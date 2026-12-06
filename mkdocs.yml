@@ -132,7 +132,7 @@ nav:
       - ch12-implement-hoses-and-fittings/index.md
       - "12.1 Connecting an Implement: Couplers and Their Faults": ch12-implement-hoses-and-fittings/01-connecting-an-implement.md
       - "12.2 Hoses, Tubes, Pipes and Fittings": ch12-implement-hoses-and-fittings/02-hoses-tubes-and-fittings.md
-      - "12.3 Sizing a Line: Velocity and Pressure Rating": ch12-implement-hoses-and-fittings/03-sizing-a-line.md
+      - "12.3 The Size of a Line: Velocity and Pressure Rating": ch12-implement-hoses-and-fittings/03-sizing-a-line.md
   - "13. The Auger and the Fan: Hydraulic Motors":
       - ch13-auger-and-fan-motors/index.md
       - "13.1 How a Hydraulic Motor Works": ch13-auger-and-fan-motors/01-how-a-motor-works.md
