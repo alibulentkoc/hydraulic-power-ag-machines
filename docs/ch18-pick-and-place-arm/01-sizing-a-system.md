@@ -20,7 +20,7 @@ This lesson uses the equations of the earlier chapters. All of them are on the [
 
 - Force and speed of a cylinder: \( F = p \times A \), \( v = Q / A \) (Lesson 10.2).
 - Hydraulic power: \( P = p \times Q \) (Lesson 5.4).
-- Line size from flow and oil speed (Lesson 12.2).
+- Line size from flow and oil speed (Lesson 12.3).
 - Pump power and efficiency (Lesson 5.5).
 - Return flow and the area ratio (Lesson 19.1).
 
@@ -37,7 +37,7 @@ A design starts at the end: with the work that the machine must do. Each step us
 | 3. Cylinder | What piston area gives the force at this pressure? | \( A = F / p \) |
 | 4. Flow | What flow gives the speed? | \( Q = v \times A \) |
 | 5. Power | What power does the pump need? | \( P = p \times Q \), divided by the efficiency |
-| 6. Lines | What flows are in each line, and what sizes follow? | Area ratio, then the speed limits of Lesson 12.2 |
+| 6. Lines | What flows are in each line, and what sizes follow? | Area ratio, then the speed limits of Lesson 12.3 |
 | 7. Relief valve | What setting protects the system and still lets it work? | Above the working pressure plus the losses |
 | 8. Heat | Where does power become heat, and is it too much? | Lesson 20.1 |
 
@@ -73,7 +73,7 @@ Do the same for flow. Write down the flow in each line for each state, and size 
 - The **pressure line** carries the pump flow.
 - The **cylinder lines** carry the pump flow in one direction and the return flow in the other.
 - The **return line and the filter** carry the largest return flow. For a cylinder that retracts, this is the pump flow times the area ratio.
-- The **suction line** carries the pump flow at a low oil speed (Lesson 12.2).
+- The **suction line** carries the pump flow at a low oil speed (Lesson 12.3).
 
 ## Power: the reason for two pumps
 
@@ -161,7 +161,7 @@ The table and the tiles state the same results as text.
     Q_\text{return} = 16\ \text{gpm} \times \frac{12.57}{9.43} = 21.3\ \text{gpm}
     \]
 
-    **Step 7. Lines.** Use 20 ft/s for the pressure line and 10 ft/s for the return line (Lesson 12.2).
+    **Step 7. Lines.** Use 20 ft/s for the pressure line and 10 ft/s for the return line (Lesson 12.3).
 
     \[
     A_\text{pressure} = \frac{61.6\ \text{in}^3/\text{s}}{240\ \text{in/s}} = 0.257\ \text{in}^2 \quad \Rightarrow \quad d = 0.57\ \text{in: choose } 5/8\ \text{in}
@@ -220,7 +220,7 @@ The table and the tiles state the same results as text.
     Q_\text{return} = 60\ \text{L/min} \times \frac{7{,}854}{5{,}891} = 80\ \text{L/min}
     \]
 
-    **Step 7. Lines.** Use 6 m/s for the pressure line and 3 m/s for the return line (Lesson 12.2).
+    **Step 7. Lines.** Use 6 m/s for the pressure line and 3 m/s for the return line (Lesson 12.3).
 
     \[
     A_\text{pressure} = \frac{1{,}000{,}000\ \text{mm}^3/\text{s}}{6{,}000\ \text{mm/s}} = 167\ \text{mm}^2 \quad \Rightarrow \quad d = 14.6\ \text{mm: choose } 16\ \text{mm}

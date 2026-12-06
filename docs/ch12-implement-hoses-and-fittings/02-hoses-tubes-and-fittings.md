@@ -1,6 +1,6 @@
-# Lesson 12.1 Hoses, Tubes, Pipes and Fittings
+# Lesson 12.2 Hoses, Tubes, Pipes and Fittings
 
-<p class="lesson-path">Chapter 12. Connecting an Implement: Hoses, Tubes and Fittings | Lesson 12.1 of 2</p>
+<p class="lesson-path">Chapter 12. Connecting an Implement: Hoses, Tubes and Fittings | Lesson 12.2 of 3</p>
 
 **A practical question.** A hose on a loader bursts next to its fitting. The parts store has a hose of the same length with ends that screw on. Is that enough? What must match before the new hose is safe to use?
 
@@ -28,7 +28,7 @@ Two terms are needed. A **conductor** is a part that carries the oil: a hose, a 
 
 A hydraulic system uses three kinds of conductor.
 
-<p class="table-caption">Table 12.1-1. The three kinds of conductor.</p>
+<p class="table-caption">Table 12.2-1. The three kinds of conductor.</p>
 
 | Conductor | What it is | How its size is given | Where it is used |
 | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ A hose is built in layers. Every hose has three kinds of layer, but the number o
 
 <figure markdown>
 ![A hose with its layers cut back in steps. From the inside: the inner tube, a first layer of wire braid, a thin rubber layer, a second layer of wire braid and the cover. A straight printed line runs along the cover.](assets/hose-layers.svg)
-<figcaption>Figure 12.1-1. The layers of a hose with two wire braids: five layers in total. Simplified drawing.</figcaption>
+<figcaption>Figure 12.2-1. The layers of a hose with two wire braids: five layers in total. Simplified drawing.</figcaption>
 </figure>
 
 - The **inner tube** is a rubber or plastic layer that holds the oil. It must suit the type of oil.
@@ -61,7 +61,7 @@ A hose is built in layers. Every hose has three kinds of layer, but the number o
 
 More reinforcement layers give a higher pressure rating. They also make the hose stiffer and heavier, and they increase its smallest bend radius.
 
-<p class="table-caption">Table 12.1-2. Common hose constructions. The layer count includes the inner tube, the rubber layers between the reinforcement layers, and the cover.</p>
+<p class="table-caption">Table 12.2-2. Common hose constructions. The layer count includes the inner tube, the rubber layers between the reinforcement layers, and the cover.</p>
 
 | Reinforcement | Layers in total | Typical use |
 | --- | --- | --- |
@@ -99,7 +99,7 @@ An example of a layline:
 MAKER NAME   SAE 100R2AT   -8   1/2 in   DN 12   WP 3,500 PSI (24 MPa)   2Q26
 ```
 
-<p class="table-caption">Table 12.1-3. How to read the example layline. The content and its order differ between manufacturers.</p>
+<p class="table-caption">Table 12.2-3. How to read the example layline. The content and its order differ between manufacturers.</p>
 
 | Printed text | Meaning |
 | --- | --- |
@@ -131,7 +131,7 @@ A -8 hose has an inside diameter of 8/16 in, which is 1/2 in. To go the other wa
 - Hoses, tubes, fittings and adapters all use it. A -8 hose takes -8 hose ends, so parts from different catalogs can be matched by one number.
 - It is used worldwide, also where diameters are given in millimeters. Hose in metric markets carries both the dash size and a nominal size in millimeters, written DN.
 
-<p class="table-caption">Table 12.1-4. Dash sizes for hydraulic hose.</p>
+<p class="table-caption">Table 12.2-4. Dash sizes for hydraulic hose.</p>
 
 | Dash size | Calculation | Inside diameter (in) | Inside diameter (mm) | Nominal size (DN) |
 | --- | --- | --- | --- | --- |
@@ -151,13 +151,13 @@ Two cautions:
 - **For hose, the dash size is the inside diameter. For tube, it is the outside diameter.** A -8 tube has an outside diameter of 1/2 in, and its inside diameter is smaller by twice the wall thickness.
 - **A few hose types are different.** Some hoses that are made to replace tube lines use the tube dash size, so their inside diameter is smaller than the table shows. Read the inside diameter on the layline or in the catalog when the oil speed matters.
 
-This answers the practical question. Length and thread are not enough. The new hose must match the size, the working pressure, the fitting type and the oil. Lesson 12.2 shows how the size and the pressure rating are chosen.
+This answers the practical question. Length and thread are not enough. The new hose must match the size, the working pressure, the fitting type and the oil. Lesson 12.3 shows how the size and the pressure rating are chosen.
 
 ## How fittings seal
 
 A fitting must hold the hose or tube and seal against the full pressure. Three sealing methods are common. They look alike, and parts of different types can start to thread together, so identify the type before you order or tighten a fitting.
 
-<p class="table-caption">Table 12.1-5. Three ways that fittings seal.</p>
+<p class="table-caption">Table 12.2-5. Three ways that fittings seal.</p>
 
 | Sealing method | How it seals | What to know |
 | --- | --- | --- |
@@ -181,7 +181,7 @@ Three things go wrong with couplers:
 
 Most hoses fail early because of the way they are fitted, not because of the pressure.
 
-<p class="table-caption">Table 12.1-6. Rules for hose routing.</p>
+<p class="table-caption">Table 12.2-6. Rules for hose routing.</p>
 
 | Rule | Reason |
 | --- | --- |
@@ -216,7 +216,7 @@ Five hoses run between a fixed fitting and a fitting on a part that moves. One i
 
     **Find:** (a) the inside diameter. (b) The slack to allow for the hose getting shorter under pressure.
 
-    **Step 1. Inside diameter.** The dash size is in sixteenths of an inch (Table 12.1-4).
+    **Step 1. Inside diameter.** The dash size is in sixteenths of an inch (Table 12.2-4).
 
     \[
     \frac{10}{16}\ \text{in} = 0.625\ \text{in} = \frac{5}{8}\ \text{in}
@@ -366,7 +366,7 @@ Tube is sized by its outside diameter.
 ??? question "Practice 1: Dash sizes"
     (a) What is the inside diameter of a -6 hose and of a -16 hose, in inches and in millimeters? (b) What is the dash size of a hose with an inside diameter of 5/8 in? (c) A hose is marked DN 19. What is its dash size?
 
-    **Answer:** (a) -6 is 6/16 in = 3/8 in = 9.5 mm. -16 is 16/16 in = 1 in = 25.4 mm. (b) \( 0.625 \times 16 = 10 \), so -10. (c) -12, from Table 12.1-4.
+    **Answer:** (a) -6 is 6/16 in = 3/8 in = 9.5 mm. -16 is 16/16 in = 1 in = 25.4 mm. (b) \( 0.625 \times 16 = 10 \), so -10. (c) -12, from Table 12.2-4.
 
 ??? question "Practice 2: Read a layline"
     A layline reads: `MAKER NAME  SAE 100R1AT  -6  3/8 in  DN 10  WP 2,600 PSI (18 MPa)  4Q24`. (a) What is the inside diameter? (b) Can this hose be used in a line where the relief valve is set at 3,000 psi (21 MPa)? (c) When was it made?

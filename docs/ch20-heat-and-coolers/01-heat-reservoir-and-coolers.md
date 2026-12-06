@@ -39,7 +39,7 @@ The main sources of heat are:
 
 - Flow through a relief valve (Lesson 8.2).
 - Flow control valves that throttle the oil (Lesson 11.3).
-- Pressure losses in hoses, fittings and valves (Lesson 12.2).
+- Pressure losses in hoses, fittings and valves (Lesson 12.3).
 - Leakage inside pumps, motors and valves.
 - An open-center system with the oil going around at pressure.
 

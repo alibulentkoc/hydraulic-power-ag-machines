@@ -1,6 +1,6 @@
-# Lesson 12.2 Sizing a Line: Velocity and Pressure Rating
+# Lesson 12.3 Sizing a Line: Velocity and Pressure Rating
 
-<p class="lesson-path">Chapter 12. Connecting an Implement: Hoses, Tubes and Fittings | Lesson 12.2 of 2</p>
+<p class="lesson-path">Chapter 12. Connecting an Implement: Hoses, Tubes and Fittings | Lesson 12.3 of 3</p>
 
 **A practical question.** A 1/2 in (12.5 mm) pressure hose on an implement must be replaced. The shop has a 3/8 in (10 mm) hose with the same fittings and a higher pressure rating. It is cheaper and easier to bend. Is it a good replacement?
 
@@ -21,7 +21,7 @@ This lesson uses these ideas:
 - The speed of oil in a line is the flow divided by the inside area: \( v = Q / A \) (Lesson 5.4).
 - Power that is lost in a line becomes heat (Lesson 5.4).
 - Only air pressure fills a pump, so the inlet line must lose very little pressure (Lesson 2.3).
-- Hose sizes and laylines (Lesson 12.1).
+- Hose sizes and laylines (Lesson 12.2).
 
 ## The size of a line sets the oil speed
 
@@ -42,7 +42,7 @@ So a line is sized to keep the oil speed at or below a guideline.
 
 The three kinds of line have different guidelines, because a pressure loss matters more where the pressure is low.
 
-<p class="table-caption">Table 12.2-1. Common guidelines for the largest oil speed. Use the values of the hose or machine manufacturer for a real machine.</p>
+<p class="table-caption">Table 12.3-1. Common guidelines for the largest oil speed. Use the values of the hose or machine manufacturer for a real machine.</p>
 
 | Line | Largest oil speed | Why |
 | --- | --- | --- |
@@ -86,7 +86,7 @@ The nomogram below works the same way, and you can move the line.
 4. Keep the flow and select the other two types of line. Compare the three sizes.
 5. Select **Check a size** to work the other way: set a flow and a hose size, and read the oil speed.
 
-The colored parts of the speed scale show the guidelines of Table 12.2-1. The nomogram solves only \( v = Q / A \). It does not show the pressure loss, which the next animation does.
+The colored parts of the speed scale show the guidelines of Table 12.3-1. The nomogram solves only \( v = Q / A \). It does not show the pressure loss, which the next animation does.
 
 ## Pressure rating
 

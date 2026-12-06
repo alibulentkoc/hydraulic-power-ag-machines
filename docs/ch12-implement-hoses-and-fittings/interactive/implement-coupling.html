@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connecting an implement</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>Connecting an implement to the tractor</h1>
+    <p class="muted">Select the condition of the two hoses and their couplers, and move the lever of the tractor DCV (SCV). Simplified model.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The coupler of the rod-end hose is not seated, so its valve stays closed. The operator selects Extend. What happens?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="normal"> The cylinder extends as usual</label>
+    <label><input type="radio" name="pred" value="slow"> The cylinder extends slowly</label>
+    <label><input type="radio" name="pred" value="block"> The cylinder does not move, and the pressure at the rod end rises</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Lever of the tractor DCV (SCV)</legend>
+    <div class="lever">
+      <button type="button" data-lev="ext" aria-pressed="false">Extend</button>
+      <button type="button" data-lev="hold" aria-pressed="true">Hold</button>
+      <button type="button" data-lev="ret" aria-pressed="false">Retract</button>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Hoses and couplers</legend>
+    <div class="lever">
+      <button type="button" data-conn="ok" aria-pressed="true">Connected</button>
+      <button type="button" data-conn="rev" aria-pressed="false">Hoses exchanged</button>
+      <button type="button" data-conn="rod" aria-pressed="false">Rod-end coupler not seated</button>
+      <button type="button" data-conn="off" aria-pressed="false">Disconnected</button>
+    </div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The tractor and the implement, and the circuit with symbols in the style of ISO 1219 (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 1100 430" role="img" aria-label="Left: the rear of a tractor with two couplers, and an implement with a frame, three tools and a lift cylinder that stands on a wheel. Two hoses connect the couplers to the two ports of the cylinder. Right: the circuit: a pump, a relief valve, the tractor directional control valve with three positions, two quick couplers and a double-acting cylinder with its load. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Red = high pressure. Gold = pressure of the load, or trapped oil. Blue = low pressure. White = no oil. The labels and the table state the same conditions in words. The two parts of the drawing move together. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>At this point</caption>
+      <tbody id="out" data-tiles="0,1,3,4"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The cylinder extends to raise the frame. The tractor DCV (SCV) unloads the pump in Hold and blocks both couplers. Friction, the pressure losses in the hoses and the couplers, and the weight of the oil are ignored. These are example values, not the data of a specific tractor.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var HI = "#e06c66", LO = "#7fb0e0", TR = "#e3b341", NO = "#ffffff", K = ' stroke="#24292f" stroke-width="2" fill="none"', S = ' stroke="#24292f" stroke-width="1.5"';
+  var SYS = {
+    us: { Ac: Math.PI * 9 / 4, Ar: Math.PI * (9 - 2.25) / 4, stroke: 8, Q: 4 * 231 / 60, F: 4000, relief: 2500,
+          fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; }, fv: function (v) { return v.toFixed(1) + " in/s"; },
+          txt: "Lift cylinder: bore 3 in, rod diameter 1.5 in, stroke 8 in. Flow rate at the coupler: 4 gpm. Relief valve setting: 2,500 psi. Load on the cylinder with the frame raised: 4,000 lb." },
+    si: { Ac: Math.PI * 6400 / 4, Ar: Math.PI * (6400 - 1600) / 4, stroke: 200, Q: 15e6 / 60, F: 18000, relief: 17.5,
+          fp: function (p) { return p.toFixed(1) + " MPa"; }, fv: function (v) { return fmt(v) + " mm/s"; },
+          txt: "Lift cylinder: bore 80 mm, rod diameter 40 mm, stroke 200 mm. Flow rate at the coupler: 15 L/min. Relief valve setting: 17.5 MPa. Load on the cylinder with the frame raised: 18 kN." }
+  };
+  var U = SYS.us, st = { lev: "hold", conn: "ok" }, pos = 0.5, phase = 0, last = null, lastKey = "";
+  function calc() {
+    var pL = pos > 0 ? U.F / U.Ac : 0, c = st.lev, r = { mode: "hold", v: 0, pPump: 0, pCap: pL, pRod: 0, relief: false, void: false, toCap: false, toRod: false, back: false };
+    if (st.conn === "rev" && c !== "hold") c = c === "ext" ? "ret" : "ext";
+    r.cmd = c;
+    if (st.lev === "hold") { r.mode = pos > 0 ? "hold" : "ground"; return r; }
+    if (st.conn === "off") { r.mode = "deadhead"; r.relief = true; r.pPump = U.relief; return r; }
+    if (st.conn === "rod") {
+      if (st.lev === "ext") { r.mode = "blocked"; r.relief = true; r.pPump = U.relief; r.pCap = U.relief; r.pRod = (U.relief * U.Ac - U.F) / U.Ar; r.toCap = true; return r; }
+      r.relief = true; r.pPump = U.relief;
+      if (pos > 0) { r.mode = "fall"; r.v = -U.Q / U.Ar; r.pCap = 0; r.void = true; r.back = true; } else { r.mode = "deadhead2"; r.pCap = 0; }
+      return r;
+    }
+    if (c === "ext") { r.toCap = true;
+      if (pos < 1) { r.mode = "up"; r.v = U.Q / U.Ac; r.pPump = U.F / U.Ac; r.pCap = r.pPump; r.back = true; }
+      else { r.mode = "end"; r.relief = true; r.pPump = U.relief; r.pCap = U.relief; } }
+    else { r.toRod = true;
+      if (pos > 0) { r.mode = "down"; r.v = -U.Q / U.Ar; r.pPump = 0; r.pCap = U.F / U.Ac; r.back = true; }
+      else { r.mode = "end0"; r.relief = true; r.pPump = U.relief; r.pRod = U.relief; r.pCap = 0; } }
+    return r;
+  }
+  function col(p) { return p >= U.relief * 0.99 ? HI : p > U.relief * 0.03 ? TR : LO; }
+  function tank(x, y) { return '<path d="M' + (x - 13) + ',' + y + ' v11 h26 v-11"' + K + '/>'; }
+  function hose(d, c) { return '<path d="' + d + '" fill="none" stroke="#24292f" stroke-width="9" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="' + c + '" stroke-width="5" stroke-linecap="round"/>'; }
+  function coup(x, y, open) {
+    var d = open ? 0 : 9;
+    var g = '<rect x="' + (x - 22) + '" y="' + (y - 13) + '" width="44" height="26" fill="#ffffff"/>';
+    g += '<path d="M' + (x - 10 - d) + ',' + (y - 10) + ' l8,10 l-8,10 M' + (x + 10 + d) + ',' + (y - 10) + ' l-8,10 l8,10"' + K + '/>';
+    if (!open) g += '<path d="M' + (x - 2 - d) + ',' + (y - 7) + ' v14 M' + (x + 2 + d) + ',' + (y - 7) + ' v14"' + K + '/>';
+    return g;
+  }
+  function draw(r) {
+    var FS = H.fit("pic", 1100, 430, 14, 16), g = "", yf = 320 - 60 * pos, rev = st.conn === "rev", off = st.conn === "off", rodc = st.conn === "rod";
+    var cCap = r.void ? LO : col(r.pCap), cRod = r.void ? NO : col(r.pRod), cP = col(r.pPump);
+    // lines at the tractor side of the couplers
+    var cA = st.lev === "ext" ? cP : LO, cB = st.lev === "ret" ? cP : LO;
+    if (st.lev === "hold") { cA = LO; cB = LO; }
+    // ----- tractor and implement -----
+    g += '<line x1="0" y1="381" x2="540" y2="381" stroke="#57606a" stroke-width="2"/>';
+    g += '<circle cx="62" cy="322" r="58" fill="#3a3f45"' + S + '/><circle cx="62" cy="322" r="24" fill="#c3cad1"' + S + '/><rect x="20" y="196" width="112" height="96" rx="8" fill="#2f6b3a"' + S + '/>' + T(76, 186, "Tractor", "middle", ' font-weight="700"');
+    g += '<rect x="132" y="232" width="16" height="14" fill="#c3cad1"' + S + '/><rect x="132" y="262" width="16" height="14" fill="#c3cad1"' + S + '/>' + T(124, 244, "A", "end", ' fill="#ffffff" font-weight="700"') + T(124, 274, "B", "end", ' fill="#ffffff" font-weight="700"');
+    // drawbar and frame
+    g += '<line x1="118" y1="350" x2="252" y2="' + (yf + 8).toFixed(1) + '" stroke="#24292f" stroke-width="6" stroke-linecap="round"/>';
+    for (var i = 0; i < 3; i++) g += '<path d="M' + (270 + i * 55) + ',' + (yf + 14).toFixed(1) + ' v44 q0,14 -14,16" fill="none" stroke="#57606a" stroke-width="6" stroke-linecap="round"/>';
+    g += '<rect x="250" y="' + yf.toFixed(1) + '" width="250" height="14" fill="#b42318"' + S + '/>' + T(375, yf + 11.5, "Frame", "middle", ' fill="#ffffff" font-weight="700"');
+    // lift cylinder: the barrel is fixed to the frame, the rod stands on the wheel
+    var bt = yf - 70, py = 258;
+    g += '<rect x="438" y="' + (yf + 14).toFixed(1) + '" width="8" height="' + (345 - yf - 14).toFixed(1) + '" fill="#d8dee4"' + S + '/><circle cx="442" cy="361" r="20" fill="#3a3f45"' + S + '/><circle cx="442" cy="361" r="6" fill="#c3cad1"' + S + '/>';
+    g += '<rect x="428" y="' + bt.toFixed(1) + '" width="28" height="70" fill="#ffffff" stroke="#24292f" stroke-width="2"/>';
+    g += '<rect x="430" y="' + (bt + 2).toFixed(1) + '" width="24" height="' + Math.max(0, py - bt - 2).toFixed(1) + '" fill="' + cCap + '"/><rect x="430" y="' + (py + 6) + '" width="24" height="' + Math.max(0, yf - py - 8).toFixed(1) + '" fill="' + cRod + '"/>';
+    g += '<rect x="428" y="' + py + '" width="28" height="6" fill="#24292f"/><rect x="438" y="' + (py + 6) + '" width="8" height="' + Math.max(0, yf - py - 6).toFixed(1) + '" fill="#d8dee4"' + S + '/>';
+    g += T(466, bt + 10, "Lift cylinder") + T(470, 366, "Wheel");
+    // hoses
+    var capP = [428, bt + 8], rodP = [428, yf - 8], a0 = [150, 239], b0 = [150, 269];
+    if (off) { a0 = [176, 300]; b0 = [196, 318]; }
+    if (rodc) b0 = [162, 269];
+    var hA = rev ? rodP : capP, hB = rev ? capP : rodP;
+    function hp(s, e, sag) { return "M" + s[0] + "," + s[1] + " C" + (s[0] + 90) + "," + (s[1] + sag) + " " + (e[0] - 110) + "," + (e[1] + sag) + " " + e[0] + "," + e[1].toFixed(1); }
+    var cHA = rev ? cRod : cCap, cHB = rev ? cCap : cRod;
+    g += hose(hp(a0, hA, rev ? 24 : -30), cHA) + hose(hp(b0, hB, rev ? -34 : 22), cHB);
+    g += '<rect x="' + (a0[0] - 2) + '" y="' + (a0[1] - 7) + '" width="14" height="14" fill="#8c959f"' + S + '/><rect x="' + (b0[0] - 2) + '" y="' + (b0[1] - 7) + '" width="14" height="14" fill="#8c959f"' + S + '/>';
+    if (rodc) g += T(160, 200, "coupler B not seated", "start", ' font-weight="700" fill="#b42318"');
+    if (off) g += T(160, 200, "disconnected", "start", ' font-weight="700" fill="#b42318"');
+    if (rev) g += T(160, 200, "hoses exchanged", "start", ' font-weight="700" fill="#b42318"');
+    g += T(250, 24, "Lever: " + { ext: "Extend", hold: "Hold", ret: "Retract" }[st.lev], "start", ' font-weight="700"') + T(250, 24 + 1.3 * FS, "Pressure at the pump: " + U.fp(r.pPump));
+    g += T(250, 24 + 2.6 * FS, "Relief valve: " + (r.relief ? "OPEN" : "closed"), "start", r.relief ? ' font-weight="700" fill="#b42318"' : "");
+    // ----- circuit -----
+    g += '<line x1="548" y1="20" x2="548" y2="420" stroke="#d0d7de"/>' + T(560, 36, "Circuit", "start", ' font-weight="700"');
+    g += T(660, 36, "Cap end: " + U.fp(r.pCap), "start", ' font-weight="700"') + T(660, 36 + 1.3 * FS, "Rod end: " + (r.void ? "no oil" : U.fp(r.pRod)), "start", ' font-weight="700"' + (r.pRod > U.relief ? ' fill="#b42318"' : ""));
+    var fl = r.v !== 0, ext = st.lev === "ext", ret = st.lev === "ret", open = !off, openB = !off && !rodc;
+    // pump line, relief branch, return
+    g += H.pipe([[640, 408], [640, 384]], LO, true, phase, 5) + H.pipe([[640, 348], [640, 320], [742, 320], [742, 286]], cP, true, phase, 5);
+    g += H.pipe([[640, 320], [590, 320], [590, 334]], cP, r.relief, phase, 5) + H.pipe([[590, 370], [590, 388]], LO, r.relief, phase, 5);
+    g += H.pipe([[766, 286], [766, 400]], LO, st.lev === "hold" || r.back, phase, 5);
+    // A and B lines: tractor side, then implement side
+    g += H.pipe([[742, 250], [742, 100], [838, 100]], cA, ext && fl && !r.void, phase, 5) + H.pipe([[766, 250], [766, 170], [838, 170]], cB, (ret && fl && !r.void) || (ext && r.back), phase, 5);
+    var iA = rev ? cRod : cCap, iB = rev ? cCap : cRod;
+    if (!rev) {
+      g += H.pipe([[862, 100], [960, 100], [960, 72], [1010, 72]], iA, fl && open, phase, 5);
+      g += H.pipe([[862, 170], [960, 170], [960, 150], [1010, 150]], iB, fl && openB, phase, 5);
+    } else {
+      g += H.pipe([[862, 100], [900, 100], [900, 196], [975, 196], [975, 150], [1010, 150]], iA, fl, phase, 5);
+      g += H.pipe([[862, 170], [930, 170], [930, 60], [985, 60], [985, 72], [1010, 72]], iB, fl, phase, 5);
+    }
+    g += tank(640, 408) + tank(590, 388) + tank(766, 400) + '<circle cx="640" cy="320" r="4" fill="#24292f"/>';
+    // pump
+    g += '<circle cx="640" cy="366" r="18" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M640,348 l-7,11 h14 z" fill="#24292f"/>' + T(666, 372, "Pump");
+    // relief valve
+    var ro = r.relief ? 8 : 0;
+    g += '<rect x="572" y="334" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M' + (582 + ro) + ',340 V364"' + K + '/><path d="M' + (582 + ro) + ',364 l-4,-8 h8 z" fill="#24292f"/>';
+    g += '<path d="M572,352 l-3,-6 l-5,12 l-5,-12 l-5,12 l-3,-6" stroke="#24292f" stroke-width="1.6" fill="none"/><path d="M590,326 H622 V352 H608" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>';
+    g += T(556, 306, "Relief valve" + (r.relief ? ": OPEN" : ""), "start", r.relief ? ' font-weight="700" fill="#b42318"' : "");
+    // tractor DCV: three boxes, the active box is at the port lines
+    var xs = 736 + (ext ? 36 : ret ? -36 : 0);
+    function box(x) { return '<rect x="' + x + '" y="250" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/>'; }
+    g += box(xs - 36) + box(xs) + box(xs + 36);
+    var x1 = xs - 36; // straight arrows: P to A, B to T
+    g += '<path d="M' + (x1 + 6) + ',282 V258"' + K + '/><path d="M' + (x1 + 6) + ',252 l-4,8 h8 z" fill="#24292f"/><path d="M' + (x1 + 30) + ',254 V278"' + K + '/><path d="M' + (x1 + 30) + ',284 l-4,-8 h8 z" fill="#24292f"/>';
+    g += '<path d="M' + (xs + 6) + ',286 v-12 h24 v12 M' + (xs + 6) + ',250 v9 m-5,0 h10 M' + (xs + 30) + ',250 v9 m-5,0 h10"' + K + '/>';
+    var x3 = xs + 36; // crossed arrows: P to B, A to T
+    g += '<path d="M' + (x3 + 6) + ',284 L' + (x3 + 27) + ',259"' + K + '/><path d="M' + (x3 + 30) + ',253 l-9,3 l6,6 z" fill="#24292f"/><path d="M' + (x3 + 6) + ',252 L' + (x3 + 27) + ',277"' + K + '/><path d="M' + (x3 + 30) + ',283 l-3,-9 l-6,6 z" fill="#24292f"/>';
+    g += T(852, 272, "Tractor DCV (SCV)") + T(734, 242, "A", "end") + T(774, 242, "B") + T(734, 304, "P", "end") + T(774, 304, "T");
+    // couplers
+    g += coup(850, 100, open) + coup(850, 170, openB) + T(850, 80, "Coupler A" + (open ? "" : ": closed"), "middle", open ? "" : ' fill="#b42318" font-weight="700"') + T(850, 198, "Coupler B" + (openB ? "" : ": closed"), "middle", openB ? "" : ' fill="#b42318" font-weight="700"');
+    // cylinder
+    var cy = 66 + 62 * pos;
+    g += '<rect x="1010" y="60" width="44" height="100" fill="#ffffff" stroke="#24292f" stroke-width="2"/><rect x="1012" y="62" width="40" height="' + (cy - 62).toFixed(1) + '" fill="' + cCap + '"/><rect x="1012" y="' + (cy + 8).toFixed(1) + '" width="40" height="' + (150 - cy).toFixed(1) + '" fill="' + cRod + '"/>';
+    g += '<rect x="1010" y="' + cy.toFixed(1) + '" width="44" height="8" fill="#24292f"/><rect x="1028" y="' + (cy + 8).toFixed(1) + '" width="8" height="118" fill="#8c959f"' + S + '/>';
+    g += '<rect x="1004" y="' + (cy + 126).toFixed(1) + '" width="56" height="22" fill="#d9c7a0"' + S + '/>' + T(1032, cy + 142, "Load", "middle") + T(1032, 300, "Lift cylinder", "middle");
+    $("sys").innerHTML = g;
+  }
+  function describe(r) {
+    var names = { hold: "Held by trapped oil", ground: "Frame on the ground", up: "Extends: the frame rises", down: "Retracts: the frame descends", end: "End of the stroke", end0: "Retracted completely",
+      deadhead: "No flow: couplers closed", deadhead2: "No flow: coupler B closed", blocked: "Blocked by the closed coupler", fall: "Descends under its weight" };
+    var rows = [["Condition", names[r.mode]], ["Pressure at the pump", U.fp(r.pPump)], ["Pressure at the cap end", U.fp(r.pCap)], ["Pressure at the rod end", r.void ? "No oil: the rod end does not fill" : U.fp(r.pRod)], ["Relief valve", r.relief ? "OPEN" : "Closed (set at " + U.fp(U.relief) + ")"], ["Speed of the rod", r.v ? U.fv(Math.abs(r.v)) : "0"]];
+    $("out").innerHTML = rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; }).join("");
+    var msg = "", bad = r.relief || r.void, revn = st.conn === "rev" && st.lev !== "hold" ? " The hoses are exchanged, so the cylinder moves opposite to the lever. Exchange the two couplers, and mark the hoses." : "";
+    if (r.mode === "up") msg = "Oil from the pump enters the cap end, and the oil of the rod end returns through the other coupler to the reservoir. The load determines the pressure." + revn;
+    else if (r.mode === "down") msg = "Oil from the pump enters the rod end, and the oil of the cap end returns to the reservoir. The tractor valve restricts this return, so the frame does not fall." + revn;
+    else if (r.mode === "end" || r.mode === "end0") msg = "The cylinder is at the end of its stroke. The pressure rises to the relief valve setting, and the flow of the pump becomes heat. Return the lever to Hold." + revn;
+    else if (r.mode === "hold") msg = "The tractor valve blocks both couplers, and the pump is unloaded. Trapped oil in the cap end holds the frame. A spool does not seal, so the frame drifts slowly (Lesson 10.4).";
+    else if (r.mode === "ground") msg = "The frame is on the ground, and the cylinder carries no load. This is the condition in which the hoses are connected and disconnected.";
+    else if (r.mode === "deadhead") msg = "The hoses are disconnected, and the valve in each coupler half is closed. The oil from the pump cannot leave the tractor, so the pressure rises to the relief valve setting. Return the lever to Hold. The oil in the implement is trapped.";
+    else if (r.mode === "blocked") msg = "The valve of coupler B is closed, so the oil of the rod end cannot leave. The piston does not move. The pressure of the pump acts on the cap-end area, and the trapped oil of the rod end carries this force on a smaller area: its pressure is " + U.fp(r.pRod) + ", above the relief valve setting. Return the lever to Hold, and seat the coupler.";
+    else if (r.mode === "fall") msg = "The cap end is open to the reservoir, and the weight pushes its oil out. Coupler B is closed, so no oil enters the rod end. The rod end does not fill, and air can enter past the rod seal. The oil from the pump passes through the relief valve.";
+    else msg = "Coupler B is closed, so the oil from the pump cannot enter the rod end. The pressure rises to the relief valve setting. Return the lever to Hold, and seat the coupler.";
+    var el = $("status"); el.className = "status" + (bad ? " stall" : ""); el.textContent = msg;
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.1, (ts - last) / 1000); last = ts;
+    var r = calc();
+    if (!H.still) { pos = Math.max(0, Math.min(1, pos + r.v / U.stroke * dt)); phase += dt * 40; }
+    r = calc(); draw(r);
+    var key = [r.mode, st.lev, st.conn, U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; describe(r); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  function press(attr, v) { document.querySelectorAll("[" + attr + "]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === String(v))); }); }
+  function setLev(v) { st.lev = v; press("data-lev", v); }
+  function setConn(v) { st.conn = v; press("data-conn", v); }
+  document.querySelectorAll("[data-lev]").forEach(function (b) { b.addEventListener("click", function () { setLev(b.getAttribute("data-lev")); }); });
+  document.querySelectorAll("[data-conn]").forEach(function (b) { b.addEventListener("click", function () { setConn(b.getAttribute("data-conn")); }); });
+  function reset() { setLev("hold"); setConn("ok"); pos = 0.5; H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("block", "Correct.", "Not quite. The cylinder does not move, and the pressure at the rod end rises.",
+    "The piston moves only if the oil of the rod end leaves. The closed coupler traps this oil. The pressure of the pump acts on the cap-end area, and the trapped oil carries the force on the smaller rod-end area, so its pressure is above the relief valve setting. Test it: select the coupler that is not seated, and then Extend.");
+  window.__imp = { get: calc, pos: function (v) { if (v !== undefined) pos = v; return pos; }, set: function (v) { if (v.lev) setLev(v.lev); if (v.conn) setConn(v.conn); } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>
