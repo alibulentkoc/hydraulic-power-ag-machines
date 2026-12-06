@@ -16,8 +16,8 @@
 <body>
 <div class="top">
   <div>
-    <h1>Hose routing: find the fault</h1>
-    <p class="muted">Five hoses, each between a fixed fitting and a fitting on a part that moves. One is routed correctly. Select a hose to see what is right or wrong.</p>
+    <h1>The routing of a hose: find the faults</h1>
+    <p class="muted">Five hoses connect a fixed fitting to a fitting on a part that moves. One hose is routed correctly. Observe all five, and then select a hose.</p>
   </div>
 </div>
 <form class="bar" onsubmit="return false">
@@ -35,14 +35,14 @@
       <g id="sys"></g>
     </svg>
     </div>
-    <p class="cap">The thin yellow line on each hose is the printed line that every hose has along its length (the layline). Simplified drawing.</p>
+    <p class="cap">The thin yellow line on each hose is the layline: the line of print along the length of every hose. The part at the right moves up and down. Simplified.</p>
   </section>
   <section class="panel" aria-live="polite">
     <h2 id="name"></h2>
     <dl>
-      <dt>What you see</dt><dd id="see"></dd>
-      <dt>Why it matters</dt><dd id="why"></dd>
-      <dt>What to do</dt><dd id="todo"></dd>
+      <dt>Observation</dt><dd id="see"></dd>
+      <dt>Consequence</dt><dd id="why"></dd>
+      <dt>Correction</dt><dd id="todo"></dd>
     </dl>
   </section>
 </div>
@@ -52,13 +52,13 @@
   "use strict";
   var H = window.HPAM, $ = H.$, T = H.T;
   var D = [
-    { n: "A", name: "Hose A: too short", see: "The hose is pulled straight between the two fittings. It has no slack.", why: "A hose gets a little shorter when the pressure rises, and the moving part pulls on it. The pull goes into the fittings, and the hose comes out of a fitting or tears next to it.", todo: "Fit a longer hose, so that it stays in a gentle curve at every position of the moving part." },
-    { n: "B", name: "Hose B: correct", see: "The hose has a gentle curve with some slack. The printed line is straight along the hose. The bends are wide and start a short distance from the fittings.", why: "The hose can move and change length without a pull on the fittings, and no part of it is forced.", todo: "Nothing. Use this as the pattern." },
-    { n: "C", name: "Hose C: twisted", see: "The printed line spirals around the hose.", why: "The hose was turned when the fitting was tightened. Pressure tries to untwist it. This loosens the fitting and breaks the wire reinforcement. A small twist shortens the life of a hose very much.", todo: "Loosen the fitting, let the hose turn until the printed line is straight, and tighten again. Hold the hose with a second wrench." },
-    { n: "D", name: "Hose D: bend too tight", see: "The hose bends sharply right at the fitting.", why: "Each hose has a smallest bend radius. A tighter bend overloads the reinforcement on the outside of the bend and can kink the inner tube, which also blocks the flow.", todo: "Use an angled fitting (45 or 90 degrees) or a longer hose, so that the hose leaves the fitting straight and then bends in a wide curve." },
-    { n: "E", name: "Hose E: rubbing", see: "The hose lies on a sharp metal edge. The cover is worn where it touches.", why: "Each movement wears the cover. When the wire reinforcement is open to the air it rusts and breaks, and the hose bursts. Rubbing is the most common cause of hose failure on machines.", todo: "Replace the hose if wire shows. Route it away from the edge and hold it with a clamp or a sleeve." }
+    { n: "A", name: "Hose A: too short", see: "At the farthest position of the moving part, the hose is straight and tight between the two fittings. It has no slack.", why: "A hose becomes shorter when the pressure rises, and the moving part pulls on it. The fittings carry this force. The hose leaves a fitting, or it tears next to it.", todo: "A longer hose, so that it keeps a wide curve at every position of the moving part." },
+    { n: "B", name: "Hose B: correct", see: "The hose has a wide curve with slack at every position. The layline is straight along the hose. The bends begin a short distance from the fittings.", why: "The hose moves and changes its length without a force on the fittings, and no part of it is overloaded.", todo: "None. This routing is the pattern." },
+    { n: "C", name: "Hose C: twisted", see: "The layline winds around the hose.", why: "The hose turned with the nut when the fitting was tightened. Under pressure, a twisted hose tends to untwist. This loosens the fitting and overloads a part of the wire reinforcement. A small twist reduces the life of a hose considerably.", todo: "Loosen the fitting, let the hose turn until the layline is straight, and tighten the fitting again. Hold the hose end with a second wrench." },
+    { n: "D", name: "Hose D: a bend that is too tight", see: "The hose bends sharply at the fitting.", why: "Each hose has a minimum bend radius. A tighter bend overloads the reinforcement at the outside of the bend, and it can kink the inner tube, which also restricts the flow.", todo: "An angled fitting (45 or 90 degrees) or a longer hose, so that the hose leaves the fitting straight and then bends in a wide curve." },
+    { n: "E", name: "Hose E: abrasion", see: "The hose lies on a sharp metal edge and slides on it as the part moves. The cover is worn at this place.", why: "Each motion removes material from the cover. When the wire reinforcement is exposed, it rusts and breaks, and the hose bursts. Abrasion is the most common cause of the failure of hoses on machines.", todo: "Replace the hose if wire is visible. Route it away from the edge, and hold it with a clamp or protect it with a sleeve." }
   ];
-  var sel = 1, S = ' stroke="#24292f" stroke-width="1.5"';
+  var sel = -1, off = 0, tm = 0, S = ' stroke="#24292f" stroke-width="1.5"';
   function hose(d, lay, dash) {
     var o = '<path d="' + d + '" fill="none" stroke="#24292f" stroke-width="15" stroke-linecap="butt" stroke-linejoin="round"/>';
     o += '<path d="' + (lay || d) + '" fill="none" stroke="#f2c230" stroke-width="2.5"' + (dash ? ' stroke-dasharray="' + dash + '"' : "") + '/>';
@@ -69,9 +69,9 @@
     var g = "", on = i === sel, L = x + 12, R = x + 124;
     if (on) g += '<rect x="' + (x - 6) + '" y="40" width="148" height="270" rx="8" fill="#eef4fb" stroke="#163F5C" stroke-width="2.5"/>';
     // fixed block (left, low) and moving block (right, high)
-    g += '<rect x="' + (L - 12) + '" y="232" width="14" height="50" fill="url(#hx)"' + S + '/><rect x="' + (R - 2) + '" y="86" width="14" height="50" fill="url(#hx)"' + S + '/>';
-    var a = [L + 11, 257], b = [R - 11, 111], d;
-    if (i === 0) { d = "M" + a[0] + "," + a[1] + " L" + b[0] + "," + b[1]; g += hose(d); }
+    g += '<rect x="' + (L - 12) + '" y="232" width="14" height="50" fill="url(#hx)"' + S + '/><rect x="' + (R - 2) + '" y="' + (86 + off).toFixed(1) + '" width="14" height="50" fill="url(#hx)"' + S + '/>';
+    var a = [L + 11, 257], b = [R - 11, 111 + off], d;
+    if (i === 0) { var sg = (off + 16) * 0.9; d = "M" + a[0] + "," + a[1] + " Q" + ((a[0] + b[0]) / 2 + sg).toFixed(1) + "," + ((a[1] + b[1]) / 2 + sg * 0.75).toFixed(1) + " " + b[0] + "," + b[1].toFixed(1); g += hose(d); }
     else if (i === 1) { d = "M" + a[0] + "," + a[1] + " C" + (a[0] + 70) + "," + a[1] + " " + (b[0] - 70) + "," + b[1] + " " + b[0] + "," + b[1]; g += hose(d); }
     else if (i === 2) { d = "M" + a[0] + "," + a[1] + " C" + (a[0] + 70) + "," + a[1] + " " + (b[0] - 70) + "," + b[1] + " " + b[0] + "," + b[1];
       g += '<path d="' + d + '" fill="none" stroke="#24292f" stroke-width="15"/>';
@@ -84,22 +84,27 @@
     g += T(x + 68, 70, "Hose " + D[i].n, "middle", ' font-weight="700"');
     return g;
   }
-  function render() {
+  function draw() {
     H.fit("pic", 800, 320, 15, 19);
     var g = "";
     for (var i = 0; i < 5; i++) g += scene(i, 22 + i * 156);
-    g += T(16, 26, "Left: fixed fitting. Right: fitting on a part that moves.", "start", ' fill="#57606a"');
+    g += T(16, 26, "Left: a fixed fitting. Right: a fitting on a part that moves.", "start", ' fill="#57606a"');
     $("sys").innerHTML = g;
-    var d = D[sel];
+  }
+  function render() {
+    draw();
+    var d = sel < 0 ? { name: "No hose is selected", see: "Observe the five hoses while the part moves. Decide which hose is routed correctly, and name the fault of each of the other four.", why: "", todo: "Then select a hose, and compare." } : D[sel];
     $("name").textContent = d.name; $("see").textContent = d.see; $("why").textContent = d.why; $("todo").textContent = d.todo;
     document.querySelectorAll("#btns button").forEach(function (b, i) { b.setAttribute("aria-pressed", String(i === sel)); });
     H.report();
   }
+  function tick(ts) { if (!H.still) { tm = ts / 1000; off = -16 * Math.cos(tm * 1.1); draw(); } requestAnimationFrame(tick); }
   $("btns").innerHTML = D.map(function (d, i) { return '<button type="button" data-i="' + i + '">Hose ' + d.n + '</button>'; }).join("");
   document.querySelectorAll("#btns button").forEach(function (b) { b.addEventListener("click", function () { sel = +b.getAttribute("data-i"); render(); }); });
   $("pic").addEventListener("click", function (e) { var r = $("pic").getBoundingClientRect(), i = Math.floor(((e.clientX - r.left) / r.width * 800 - 16) / 156); if (i >= 0 && i < 5) { sel = i; render(); } });
   H.onResize = render;
   render();
+  requestAnimationFrame(tick);
 })();
 </script>
 <p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>

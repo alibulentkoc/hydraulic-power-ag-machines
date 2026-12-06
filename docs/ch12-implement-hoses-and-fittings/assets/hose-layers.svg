@@ -9,7 +9,7 @@
 <rect x="510" y="84" width="320" height="102" rx="4" fill="#24292f"/>
 <line x1="524" y1="148" x2="816" y2="148" stroke="#f2c230" stroke-width="1.5"/>
 <text x="670" y="136" text-anchor="middle" fill="#f2c230" font-size="13">SAE 100R2AT   -8   1/2 in   WP 3,500 PSI   2Q26</text>
-<line x1="110" y1="112" x2="110" y2="58" stroke="#57606a"/><text x="110" y="50" text-anchor="middle" font-weight="bold">1. Inner tube</text><text x="110" y="30" text-anchor="middle" font-size="13">holds the oil</text>
+<line x1="110" y1="112" x2="110" y2="58" stroke="#57606a"/><text x="110" y="50" text-anchor="middle" font-weight="bold">1. Inner tube</text><text x="110" y="30" text-anchor="middle" font-size="13">contains the oil</text>
 <line x1="230" y1="104" x2="230" y2="80" stroke="#57606a"/><text x="230" y="72" text-anchor="middle" font-weight="bold">2. Wire braid</text>
 <line x1="340" y1="98" x2="340" y2="58" stroke="#57606a"/><text x="340" y="50" text-anchor="middle" font-weight="bold">3. Rubber layer</text><text x="340" y="30" text-anchor="middle" font-size="13">separates and bonds</text>
 <line x1="450" y1="92" x2="450" y2="80" stroke="#57606a"/><text x="450" y="72" text-anchor="middle" font-weight="bold">4. Wire braid</text>
