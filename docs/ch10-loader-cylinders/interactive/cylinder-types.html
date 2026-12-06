@@ -46,7 +46,7 @@
 </form>
 <div class="stage">
   <section>
-    <h2 class="vh">The cylinder as a section view, and its ISO symbol (simplified)</h2>
+    <h2 class="vh">The cylinder as a section view, and its symbol (simplified)</h2>
     <div class="drawing">
     <svg id="pic" viewBox="0 0 1060 400" role="img" aria-label="A section view of the selected cylinder with its ports, and the ISO symbol of this cylinder at the right. Red oil is at high pressure, blue oil is at low pressure and gold oil is trapped. The results table and the status text give the same information.">
       <g id="sys"></g>
@@ -134,9 +134,11 @@
   }
   // The ISO symbol of the selected cylinder, beside the section view (simplified)
   function iso(type, FS) {
-    var K = ' stroke="#24292f" stroke-width="2" fill="none"', x = 890, y = 150, g = '<line x1="850" y1="30" x2="850" y2="370" stroke="#d0d7de"/>' + T(950, 110, "ISO symbol", "middle", ' font-weight="700"');
-    g += '<rect x="' + x + '" y="' + y + '" width="110" height="44" fill="#ffffff" stroke="#24292f" stroke-width="2"/>';
-    if (type === "te") g += '<rect x="' + (x + 28) + '" y="' + (y + 8) + '" width="100" height="28" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M' + (x + 52) + ',' + (y + 8) + ' v28 M' + (x + 52) + ',' + (y + 22) + ' h100"' + K + '/>';
+    var K = ' stroke="#24292f" stroke-width="2" fill="none"', x = 890, y = 150, g = '<line x1="850" y1="30" x2="850" y2="370" stroke="#d0d7de"/>' + T(950, 110, "Symbol", "middle", ' font-weight="700"');
+    function R(dx, dy, w, h) { return '<rect x="' + (x + dx) + '" y="' + (y + dy) + '" width="' + w + '" height="' + h + '" fill="#ffffff" stroke="#24292f" stroke-width="2"/>'; }
+    if (type === "te") g += R(0, 0, 60, 44) + R(60, 6, 40, 32) + R(100, 14, 36, 16);
+    else g += R(0, 0, 110, 44);
+    if (type === "te") g += "";
     else if (type === "dr") g += '<path d="M' + (x + 55) + ',' + y + ' v44 M' + (x - 30) + ',' + (y + 22) + ' h170"' + K + '/>';
     else g += '<path d="M' + (x + 36) + ',' + y + ' v44 M' + (x + 36) + ',' + (y + 22) + ' h110"' + K + '/>';
     g += '<path d="M' + (x + 12) + ',' + (y + 44) + ' v30"' + K + '/>' + T(x + 12, y + 74 + FS, "A", "middle");

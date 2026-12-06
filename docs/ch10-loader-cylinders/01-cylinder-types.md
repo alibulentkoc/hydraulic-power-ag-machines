@@ -107,9 +107,9 @@ The [seals page of the hydraulic cylinders site](https://alibulentkoc.github.io/
 
 ## Four types of cylinder
 
-The animation shows each type as a section view, with its ISO symbol at the right.
+The animation shows each type as a section view, with its symbol at the right.
 
-<iframe class="interactive" src="interactive/cylinder-types.html" title="Cylinder types: buttons that select a double-acting, single-acting, telescopic or double-rod cylinder, a valve lever with Extend, Hold and Retract, a moving section view with the oil colored by pressure, the ISO symbol of the selected cylinder, and a table that states how the cylinder extends and retracts"></iframe>
+<iframe class="interactive" src="interactive/cylinder-types.html" title="Cylinder types: buttons that select a double-acting, single-acting, telescopic or double-rod cylinder, a valve lever with Extend, Hold and Retract, a moving section view with the oil colored by pressure, the symbol of the selected cylinder, and a table that states how the cylinder extends and retracts"></iframe>
 
 [Open the animation in a new tab](interactive/cylinder-types.html){target="_blank" rel="noopener"}
 
@@ -120,7 +120,7 @@ The animation shows each type as a section view, with its ISO symbol at the righ
 5. Select **Single-acting**. Extend it, and then retract it. State what pushes the oil out.
 6. Select **Telescopic**, and extend it completely. Observe the order in which the stages move.
 7. Select **Double-rod**. Move it in both directions, and compare the speeds.
-8. For each type, compare the ISO symbol with the section view.
+8. For each type, compare the symbol with the section view.
 
 A **single-acting** cylinder has one port. The pressure of the oil extends the rod. To retract it, the valve opens the port to the reservoir, and the weight of the load pushes the oil out. Some small cylinders have a spring for the return. In such a cylinder, the spring opposes the oil, so the useful force decreases as the spring is compressed. The pump cannot retract a single-acting cylinder, and without a load the rod stays extended. The side of the piston without oil has a small vent, so that air can enter and leave.
 
@@ -140,8 +140,8 @@ A **double-rod** cylinder has a rod at each side of the piston. The two sides of
 | Double-rod | 2 | The pressure of the oil | The pressure of the oil | Power steering |
 
 <figure markdown>
-![Four cylinder symbols. Single-acting: a rectangle with a piston and a rod, and one port line. Double-acting: the same with two port lines. Double-rod: a rod at both sides of the piston. Telescopic: the rod is drawn as a second, smaller cylinder inside the first.](assets/cylinder-symbols.svg)
-<figcaption>Figure 10.1-2. Symbols of four types of cylinder. Simplified.</figcaption>
+![Four cylinder symbols. Single-acting: a rectangle with a piston and a rod, and one port line. Double-acting: the same with two port lines. Double-rod: a rod at both sides of the piston. Telescopic: a rectangle for the barrel and three smaller rectangles in a row for the stages, with one port line.](assets/cylinder-symbols.svg)
+<figcaption>Figure 10.1-2. Symbols of four types of cylinder. Simplified. In the symbol of the telescopic cylinder, each smaller rectangle is one stage.</figcaption>
 </figure>
 
 ## Further types: tandem and duplex
