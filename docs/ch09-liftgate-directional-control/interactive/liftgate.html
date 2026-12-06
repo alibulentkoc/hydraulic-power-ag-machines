@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A truck liftgate</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>A truck liftgate: power up, gravity down</h1>
+    <p class="muted">Operate the two push buttons, change the load on the platform, and follow the oil in the circuit. Simplified model.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The platform is raised with a load on it, and the operator releases the Raise button. The electric motor and the pump stop. What does the platform do?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="fall"> It lowers, because no pump holds the pressure</label>
+    <label><input type="radio" name="pred" value="hold"> It stays, because two closed valves trap the oil in the cylinder</label>
+    <label><input type="radio" name="pred" value="rise"> It continues to rise for a time</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Push buttons</legend>
+    <div class="lever">
+      <button type="button" data-btn="raise" aria-pressed="false">Raise (held)</button>
+      <button type="button" data-btn="none" aria-pressed="true">Released</button>
+      <button type="button" data-btn="lower" aria-pressed="false">Lower (held)</button>
+    </div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend id="Wl">Load on the platform</legend>
+    <div class="row"><input type="range" id="Wr" aria-label="Load slider"><input type="number" id="Wn" aria-label="Load on the platform"><span class="unit" id="Wu">lb</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Seat of the lowering valve</legend>
+    <div class="lever">
+      <button type="button" data-seat="0" aria-pressed="true">Clean</button>
+      <button type="button" data-seat="1" aria-pressed="false">Particle on the seat</button>
+    </div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The liftgate at the rear of the truck, and its circuit with symbols in the style of ISO 1219 (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 1100 430" role="img" aria-label="Left: the rear of a truck from the side, with a platform on a lift arm and a lift cylinder under the bed. The platform moves between the ground and the level of the bed and carries a load. Right: the circuit of the power unit: an electric motor, a pump, a relief valve, a check valve, a single-acting lift cylinder with its load, and a lowering branch with a normally closed solenoid valve of two ports and two positions and an orifice before the reservoir. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Red = high pressure from the pump. Gold = trapped oil under the load. Blue = low pressure. The labels and the table state the same conditions in words. The two gray bars under the bed are the lift arms. The two parts of the drawing move together. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>At this point</caption>
+      <tbody id="out" data-tiles="0,1,2,3"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The lift arm doubles the force on the cylinder, so the force of the cylinder is twice the weight of the platform and its load. The lowering speed follows the flow rate through a fixed orifice, which increases with the square root of the pressure. The battery current is estimated from the hydraulic power with an efficiency of 55% for the motor and the pump. Friction is ignored. These are example values, and many liftgates use other circuits, for example with power in both directions.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var HI = "#e06c66", LO = "#7fb0e0", TR = "#e3b341", K = ' stroke="#24292f" stroke-width="2" fill="none"', S = ' stroke="#24292f" stroke-width="1.5"';
+  var SYS = {
+    us: { W: [0, 4000, 100, 1500, "lb"], plat: 300, A: 3.14, stroke: 24, Q: 1.5 * 231 / 60, relief: 2200, wt: function (w) { return w; }, V: 12,
+          fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; }, fw: function (w) { return fmt(w) + " lb"; }, pw: function (p, q) { return p * q * 0.113; },
+          txt: "Lift cylinder: single-acting, bore 2 in, stroke 24 in. Pump: 1.5 gpm. Relief valve setting: 2,200 psi. Platform: 300 lb. Battery: 12 V." },
+    si: { W: [0, 1800, 50, 700, "kg"], plat: 135, A: 1963, stroke: 600, Q: 6e6 / 60, relief: 15, wt: function (m) { return m * 9.81; }, V: 12,
+          fp: function (p) { return p.toFixed(1) + " MPa"; }, fw: function (w) { return fmt(w) + " kg"; }, pw: function (p, q) { return p * q / 1000; },
+          txt: "Lift cylinder: single-acting, bore 50 mm, stroke 600 mm. Pump: 6 L/min. Relief valve setting: 15 MPa. Platform: 135 kg. Battery: 12 V." }
+  };
+  var U = SYS.us, st = { btn: "none", W: 0, seat: 0 }, pos = 0, phase = 0, last = null, lastKey = "";
+  function calc() {
+    var F = 2 * U.wt(st.W + U.plat), pL = F / U.A, vUp = U.Q / U.A / U.stroke, r = { pL: pL, over: pL > U.relief, mode: "hold", p: pL, motor: false, valve: false, relief: false, v: 0 };
+    var pRef = 2 * U.wt(U.W[3] + U.plat) / U.A;
+    if (st.btn === "raise") { r.motor = true;
+      if (r.over) { r.mode = "stall"; r.relief = true; r.p = U.relief; }
+      else if (pos >= 1) { r.mode = "top"; r.relief = true; r.p = U.relief; }
+      else { r.mode = "up"; r.v = vUp; } }
+    else if (st.btn === "lower") { r.valve = true;
+      if (pos <= 0) { r.mode = "ground"; r.p = 0; } else { r.mode = "down"; r.v = -vUp * 1.5 * Math.sqrt(pL / pRef); } }
+    else if (pos <= 0) { r.mode = "ground"; r.p = 0; }
+    else if (st.seat) { r.mode = "drift"; r.v = -vUp * 0.12 * Math.sqrt(pL / pRef); }
+    r.pPump = r.motor ? r.p : 0;
+    r.amps = r.motor ? U.pw(r.pPump, U.Q) / 0.55 / U.V : 0;
+    return r;
+  }
+  function tank(x, y) { return '<path d="M' + (x - 13) + ',' + y + ' v11 h26 v-11"' + K + '/>'; }
+  function draw(r) {
+    var FS = H.fit("pic", 1100, 430, 14, 16), g = "", th = (36 - 59.5 * pos) * Math.PI / 180, R = 120, cs = Math.cos(th), sn = Math.sin(th);
+    var j1x = 180 + R * cs, j1y = 286 + R * sn, j2y = 310 + R * sn, yp = j1y + 11.5, mx = 180 + 0.55 * R * cs, my = 310 + 0.55 * R * sn;
+    var cylc = r.mode === "up" || r.mode === "top" || r.mode === "stall" ? HI : pos > 0 ? TR : LO;
+    // ----- truck -----
+    g += '<line x1="0" y1="381" x2="530" y2="381" stroke="#57606a" stroke-width="2"/>';
+    g += '<rect x="14" y="60" width="246" height="190" fill="#e9eef3"' + S + '/><rect x="14" y="250" width="246" height="26" fill="#57606a"' + S + '/><circle cx="96" cy="334" r="46" fill="#3a4047"' + S + '/><circle cx="96" cy="334" r="18" fill="#c9d1d9"' + S + '/>';
+    g += T(110, 130, "Truck body", "middle") + T(110, 268, "Bed", "middle", ' fill="#ffffff"');
+    g += '<rect x="222" y="170" width="26" height="58" rx="3" fill="#3a4047"' + S + '/><circle cx="235" cy="187" r="8" fill="' + (st.btn === "raise" ? "#2da44e" : "#8c959f") + '"' + S + '/><circle cx="235" cy="211" r="8" fill="' + (st.btn === "lower" ? "#d1242f" : "#8c959f") + '"' + S + '/>';
+    g += T(248, 162, "Push buttons", "end");
+    // lift cylinder (behind the arms)
+    var ax = 172, ay = 352, dx = mx - ax, dy = my - ay, L = Math.sqrt(dx * dx + dy * dy), ux = dx / L, uy = dy / L, bl = 46;
+    g += '<line x1="' + ax + '" y1="' + ay + '" x2="' + mx.toFixed(1) + '" y2="' + my.toFixed(1) + '" stroke="#24292f" stroke-width="8"/><line x1="' + ax + '" y1="' + ay + '" x2="' + mx.toFixed(1) + '" y2="' + my.toFixed(1) + '" stroke="#d8dee4" stroke-width="5"/>';
+    g += '<line x1="' + ax + '" y1="' + ay + '" x2="' + (ax + ux * bl).toFixed(1) + '" y2="' + (ay + uy * bl).toFixed(1) + '" stroke="#24292f" stroke-width="17"/><line x1="' + (ax + ux * 2).toFixed(1) + '" y1="' + (ay + uy * 2).toFixed(1) + '" x2="' + (ax + ux * (bl - 2)).toFixed(1) + '" y2="' + (ay + uy * (bl - 2)).toFixed(1) + '" stroke="' + cylc + '" stroke-width="12"/>';
+    // two parallel lift arms and the bracket of the platform
+    [[286, j1y], [310, j2y]].forEach(function (a) { g += '<line x1="180" y1="' + a[0] + '" x2="' + j1x.toFixed(1) + '" y2="' + a[1].toFixed(1) + '" stroke="#24292f" stroke-width="10" stroke-linecap="round"/><line x1="180" y1="' + a[0] + '" x2="' + j1x.toFixed(1) + '" y2="' + a[1].toFixed(1) + '" stroke="#8c959f" stroke-width="6" stroke-linecap="round"/>'; });
+    g += '<rect x="' + (j1x - 7).toFixed(1) + '" y="' + (j1y - 8).toFixed(1) + '" width="14" height="35" rx="3" fill="#2f6b3a"' + S + '/>';
+    g += '<circle cx="180" cy="286" r="4" fill="#ffffff"' + S + '/><circle cx="180" cy="310" r="4" fill="#ffffff"' + S + '/><circle cx="' + j1x.toFixed(1) + '" cy="' + j1y.toFixed(1) + '" r="4" fill="#ffffff"' + S + '/><circle cx="' + j1x.toFixed(1) + '" cy="' + j2y.toFixed(1) + '" r="4" fill="#ffffff"' + S + '/>';
+    g += '<circle cx="' + ax + '" cy="' + ay + '" r="5" fill="#ffffff"' + S + '/><circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="4" fill="#ffffff"' + S + '/>';
+    // platform and load
+    g += '<rect x="' + j1x.toFixed(1) + '" y="' + yp.toFixed(1) + '" width="190" height="12" fill="#2f6b3a"' + S + '/>';
+    if (st.W > 0) g += '<rect x="' + (j1x + 60).toFixed(1) + '" y="' + (yp - 62).toFixed(1) + '" width="100" height="62" fill="#d9c7a0"' + S + '/>' + T(j1x + 110, yp - 26, U.fw(st.W), "middle", ' font-weight="700"');
+    g += T(j1x + 110, yp + 30, "Platform", "middle") + '<line x1="196" y1="394" x2="188" y2="358" stroke="#24292f"/>' + T(200, 410, "Lift cylinder", "middle");
+    g += T(290, 30, "Motor: " + (r.motor ? "ON" : "off"), "start", r.motor ? ' font-weight="700" fill="#1a7f37"' : "") + T(290, 30 + 1.3 * FS, "Lowering valve: " + (r.valve ? "OPEN" : "closed"), "start", r.valve ? ' font-weight="700" fill="#b42318"' : "");
+    g += T(290, 30 + 2.6 * FS, "Cylinder pressure: " + U.fp(r.p));
+    if (r.mode === "drift") g += T(290, 30 + 3.9 * FS, "DRIFT: the lowering valve leaks", "start", ' font-weight="700" fill="#b42318"');
+    if (r.mode === "stall") g += T(290, 30 + 3.9 * FS, "OVERLOAD: the relief valve is open", "start", ' font-weight="700" fill="#b42318"');
+    // ----- circuit -----
+    g += '<line x1="548" y1="20" x2="548" y2="420" stroke="#d0d7de"/>';
+    var up = r.mode === "up", rel = r.relief, dn = r.mode === "down" || r.mode === "drift";
+    g += H.pipe([[670, 400], [670, 368]], LO, r.motor, phase, 5);
+    g += H.pipe([[670, 328], [670, 232]], r.motor ? HI : LO, up, phase, 5);
+    g += H.pipe([[670, 208], [670, 180], [900, 180], [900, 162]], cylc, up, phase, 5);
+    g += H.pipe([[670, 280], [730, 280], [730, 292]], r.motor ? HI : LO, rel, phase, 5) + H.pipe([[730, 328], [730, 350]], LO, rel, phase, 5);
+    g += H.pipe([[840, 180], [840, 222]], cylc, dn, phase, 5) + H.pipe([[840, 258], [840, 345]], LO, dn, phase, 5);
+    g += tank(670, 400) + tank(730, 350) + tank(840, 345) + '<circle cx="670" cy="280" r="4" fill="#24292f"/><circle cx="840" cy="180" r="4" fill="#24292f"/>';
+    // motor and pump
+    g += '<rect x="588" y="330" width="36" height="36" fill="' + (r.motor ? "#d2f4d9" : "#ffffff") + '" stroke="#24292f" stroke-width="2"/>' + T(606, 354, "M", "middle", ' font-weight="700"') + '<line x1="624" y1="348" x2="650" y2="348" stroke="#24292f" stroke-width="3"/>';
+    g += '<circle cx="670" cy="348" r="20" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M670,328 l-7,11 h14 z" fill="#24292f"/>' + T(606, 384, "Electric motor", "middle") + T(670, 428, "Pump", "middle");
+    // check valve (free flow upward: the point of the V is at the inlet, below)
+    g += '<rect x="656" y="206" width="28" height="28" fill="#ffffff"/><path d="M658,208 L670,232 L682,208"' + K + ' stroke-width="2.5"/><circle cx="670" cy="' + (up ? 211 : 217) + '" r="6" fill="#ffffff" stroke="#24292f" stroke-width="2"/>' + T(650, 224, "Check valve", "end");
+    // relief valve
+    var ro = rel ? 8 : 0;
+    g += '<rect x="712" y="292" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M' + (722 + ro) + ',298 V322"' + K + '/><path d="M' + (722 + ro) + ',322 l-4,-8 h8 z" fill="#24292f"/>';
+    g += '<path d="M748,310 l3,-6 l5,12 l5,-12 l5,12 l3,-6" stroke="#24292f" stroke-width="1.6" fill="none"/><path d="M730,280 H700 V310 H712" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>';
+    g += T(752, 372, "Relief valve", "start") + (rel ? T(752, 372 + 1.2 * FS, "OPEN", "start", ' font-weight="700" fill="#b42318"') : "");
+    // lowering valve: 2 ports, 2 positions, solenoid and spring, normally closed
+    var x0 = 786 + (r.valve ? 36 : 0);
+    g += '<rect x="' + x0 + '" y="222" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/><rect x="' + (x0 + 36) + '" y="222" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/>';
+    g += '<path d="M' + (x0 + 18) + ',228 V250"' + K + '/><path d="M' + (x0 + 18) + ',256 l-5,-10 h10 z" fill="#24292f"/>';
+    g += '<path d="M' + (x0 + 54) + ',222 v10 m-7,0 h14 M' + (x0 + 54) + ',258 v-10 m-7,0 h14"' + K + '/>';
+    g += '<rect x="' + (x0 - 22) + '" y="230" width="22" height="20" fill="' + (r.valve ? "#ffd8a8" : "#ffffff") + '" stroke="#24292f" stroke-width="2"/><line x1="' + (x0 - 20) + '" y1="248" x2="' + (x0 - 2) + '" y2="232" stroke="#24292f" stroke-width="2"/>';
+    g += '<path d="M' + (x0 + 72) + ',240 l3,-6 l5,12 l5,-12 l5,12 l3,-6" stroke="#24292f" stroke-width="1.6" fill="none"/>';
+    g += T(950, 226, "Lowering valve") + T(950, 226 + 1.2 * FS, "(solenoid): " + (r.valve ? "OPEN" : "closed"), "start", r.valve ? ' font-weight="700" fill="#b42318"' : "");
+    if (st.seat) g += T(950, 226 + 2.4 * FS, "particle on the seat", "start", ' fill="#b42318"');
+    // orifice
+    g += '<rect x="828" y="286" width="24" height="26" fill="#ffffff"/><path d="M828,288 q12,11 0,22 M852,288 q-12,11 0,22"' + K + '/>' + T(862, 304, "Orifice");
+    // single-acting cylinder with its load
+    var py = 152 - 62 * pos;
+    g += '<rect x="872" y="72" width="56" height="90" fill="#ffffff" stroke="#24292f" stroke-width="2"/><rect x="874" y="' + py.toFixed(1) + '" width="52" height="' + (160 - py).toFixed(1) + '" fill="' + cylc + '"/>';
+    g += '<rect x="872" y="' + (py - 8).toFixed(1) + '" width="56" height="8" fill="#24292f"/><rect x="896" y="' + (py - 50).toFixed(1) + '" width="8" height="42" fill="#8c959f"' + S + '/>';
+    g += '<rect x="872" y="' + (py - 72).toFixed(1) + '" width="56" height="22" fill="#d9c7a0"' + S + '/>' + T(900, py - 56, "Load", "middle");
+    g += T(940, 120, "Lift cylinder") + T(940, 120 + 1.2 * FS, "(single-acting)") + T(940, 120 + 2.6 * FS, U.fp(r.p), "start", ' font-weight="700"');
+    g += T(560, 36, "Circuit of the power unit", "start", ' font-weight="700"');
+    $("sys").innerHTML = g;
+  }
+  function describe(r) {
+    var names = { up: "The platform rises", top: "At the level of the bed: relief valve open", stall: "Overload: the platform does not rise", hold: "Held by trapped oil", down: "The platform lowers by gravity", ground: "On the ground", drift: "The platform drifts down" };
+    var rows = [["Condition", names[r.mode]], ["Pressure in the lift cylinder", U.fp(r.p)], ["Electric motor and pump", r.motor ? "Running" : "Stopped"], ["Lowering valve", r.valve ? "Open (solenoid energized)" : st.seat && pos > 0 ? "Closed, but it leaks" : "Closed"],
+      ["Current from the battery (approximately)", r.motor ? fmt(Math.round(r.amps / 5) * 5) + " A" : "0 A"], ["Relief valve", r.relief ? "OPEN" : "Closed (set at " + U.fp(U.relief) + ")"]];
+    $("out").innerHTML = rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; }).join("");
+    var msg = "", bad = false;
+    if (r.mode === "up") msg = "The Raise button starts the electric motor. The pump delivers oil through the check valve into the lift cylinder. The pressure is the pressure that the load requires, " + U.fp(r.pL) + ". The lowering valve is closed.";
+    else if (r.mode === "top") { bad = true; msg = "The platform is at the level of the bed, and the cylinder cannot move further. The pressure increases to the relief valve setting, and the pump flow rate returns to the reservoir. Release the button: the motor draws its largest current, and the oil heats."; }
+    else if (r.mode === "stall") { bad = true; msg = "The load requires " + U.fp(r.pL) + ", which is above the relief valve setting. The relief valve opens, and the platform does not rise. The liftgate is overloaded. Do not increase the relief valve setting."; }
+    else if (r.mode === "down") msg = "The Lower button energizes the solenoid of the lowering valve, and the valve opens. The motor is stopped. The weight of the platform and its load pushes the oil out of the cylinder, through the valve and the orifice, to the reservoir. The orifice limits the lowering speed, and a heavier load lowers faster.";
+    else if (r.mode === "drift") { bad = true; msg = "Both buttons are released, but the platform drifts down. A particle holds the lowering valve off its seat, and oil leaks from the cylinder to the reservoir. The check valve still holds."; }
+    else if (r.mode === "ground") msg = st.btn === "lower" ? "The platform is on the ground. No oil flows." : "The platform is on the ground. Select Raise.";
+    else msg = "Both buttons are released. The motor is stopped. The check valve and the lowering valve are closed, so the oil in the cylinder is trapped and holds the platform. No power is used.";
+    var el = $("status"); el.className = "status" + (bad ? " stall" : ""); el.textContent = msg;
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.1, (ts - last) / 1000); last = ts;
+    var r = calc();
+    if (!H.still) { pos = Math.max(0, Math.min(1, pos + r.v * dt)); phase += dt * 40; }
+    r = calc(); draw(r);
+    var key = [r.mode, st.btn, st.W, st.seat, U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; describe(r); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  var setW = H.slider("W", function (x) { st.W = x; });
+  function press(attr, v) { document.querySelectorAll("[" + attr + "]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === String(v))); }); }
+  function setBtn(v) { st.btn = v; press("data-btn", v); }
+  function setSeat(v) { st.seat = +v; press("data-seat", v); }
+  document.querySelectorAll("[data-btn]").forEach(function (b) { b.addEventListener("click", function () { setBtn(b.getAttribute("data-btn")); }); });
+  document.querySelectorAll("[data-seat]").forEach(function (b) { b.addEventListener("click", function () { setSeat(b.getAttribute("data-seat")); }); });
+  function reset() { setW(U.W[3]); setBtn("none"); setSeat(0); pos = 0; H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; setW.range(U.W); $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("hold", "Correct.", "Not quite. The platform stays.",
+    "The pump is not required to hold a load. When the motor stops, the check valve closes and the lowering valve is closed, so the oil in the cylinder cannot leave. Oil is almost incompressible, and the platform stays. Try it: raise the platform to half of its height and release the button.");
+  window.__gate = { get: calc, pos: function (v) { if (v !== undefined) pos = v; return pos; }, set: function (v) { if (v.W !== undefined) setW(v.W); if (v.btn) setBtn(v.btn); if (v.seat !== undefined) setSeat(v.seat); } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>

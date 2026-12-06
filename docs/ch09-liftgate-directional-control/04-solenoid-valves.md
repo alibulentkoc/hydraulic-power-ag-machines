@@ -1,6 +1,6 @@
-# Lesson 9.3 Solenoid Valves: Control with a Switch
+# Lesson 9.4 Solenoid Valves: Control with a Switch
 
-<p class="lesson-path">Chapter 9. The Liftgate: Directional Control Valves | Lesson 9.3 of 4</p>
+<p class="lesson-path">Chapter 9. The Liftgate: Directional Control Valves | Lesson 9.4 of 5</p>
 
 **A practical question.** A sprayer folds its booms with a small switch box in the cab. No hydraulic lever is near the operator. One morning the left boom does not unfold. The right boom works, and there is no oil leak. Is the fault in the hydraulic system or in the wiring, and how can you find out in one minute?
 
@@ -19,8 +19,8 @@ After this lesson, you will be able to:
 
 This lesson uses these ideas:
 
-- A spool valve and its positions (Lesson 9.1).
-- Center types (Lesson 9.2).
+- A spool valve and its positions (Lesson 9.2).
+- Center types (Lesson 9.3).
 - Cylinder speed from flow and area (Lesson 10.2).
 - Reading a circuit diagram (Lesson 19.1).
 
@@ -41,7 +41,7 @@ The rest of the valve is the spool valve of Chapter 5. Only the way to shift it 
 **Why use it?** A wire is easier to route than a hose or a linkage. The valve can sit next to its cylinder, far from the operator. And a controller, not only a person, can give the command: by time, by position, by ground speed or by a map.
 
 ![Four symbols. A solenoid: a small box with a diagonal line at the end of a valve. A 4/2 valve with one solenoid and a spring return. A 4/3 valve with two solenoids and springs that center it. A proportional valve: the same symbol with an arrow through each solenoid and two extra lines along the boxes.](assets/solenoid-symbols.svg)
-<figcaption>Figure 9.3-1. ISO symbols of solenoid valves. Simplified.</figcaption>
+<figcaption>Figure 9.4-1. ISO symbols of solenoid valves. Simplified.</figcaption>
 
 In the symbol, each solenoid is drawn next to the box that it selects. With current in a solenoid, the box next to it is at the lines.
 
@@ -61,7 +61,7 @@ P = V \times I
 
 The force of the solenoid rises with the current. So a low voltage at the coil gives a weak solenoid. Below a certain voltage, the solenoid cannot move the spool against the spring.
 
-<p class="table-caption">Table 9.3-1. Typical data of a solenoid coil on a mobile machine. Typical values. Use the data of the valve.</p>
+<p class="table-caption">Table 9.4-1. Typical data of a solenoid coil on a mobile machine. Typical values. Use the data of the valve.</p>
 
 | Item | Typical value |
 | --- | --- |
@@ -188,7 +188,7 @@ The current is 58% of the normal value. The valve needs about 9 V, so it does no
 
 **The answer to the practical question.** Find the valve of the left boom and push its manual override, with nobody near the boom. If the boom moves, the hydraulic side is good, and the fault is electrical. Then check the fuse, the connector at the coil and the voltage at the coil with the switch on. A corroded connector is the most common cause.
 
-<p class="table-caption">Table 9.3-2. Solenoid valves on farm machines. Machines differ; these are common examples.</p>
+<p class="table-caption">Table 9.4-2. Solenoid valves on farm machines. Machines differ; these are common examples.</p>
 
 | Machine | What the solenoid valves do | Who gives the command |
 | --- | --- | --- |

@@ -1,14 +1,11 @@
 # Chapter 9. The Liftgate: Directional Control Valves
 
-A truck liftgate rises when the operator pushes a button. This chapter covers the directional control valve (DCV) in full: the spool valve, its positions and ports, its center types, its operation by a solenoid, and its wiring.
+A truck liftgate rises when the driver holds a button, stays when the button is released, and lowers without its pump. This chapter starts with that machine and covers the directional control valve (DCV) in full: its ports and positions, the spool valve, its center positions, its operation by a solenoid, and its wiring.
 
-This chapter has 4 lessons:
+This chapter has 5 lessons:
 
-1. [9.1 How a Directional Control Valve Works](01-how-a-dcv-works.md)
-2. [9.2 Center Types: Closed, Tandem, Open and Float](02-center-types.md)
-3. [9.3 Solenoid Valves: Control with a Switch](03-solenoid-valves.md)
-4. [9.4 Wiring a Valve and Finding Electrical Faults](04-wiring-a-valve.md)
-
-Lessons to come in this chapter:
-
-- A liftgate with a push button and a limit switch
+1. [9.1 The Truck Liftgate: A Valve with Two Positions](01-the-truck-liftgate.md)
+2. [9.2 How a Directional Control Valve Works](02-how-a-dcv-works.md)
+3. [9.3 Center Types: Closed, Tandem, Open and Float](03-center-types.md)
+4. [9.4 Solenoid Valves: Control with a Switch](04-solenoid-valves.md)
+5. [9.5 Wiring a Valve and Finding Electrical Faults](05-wiring-a-valve.md)

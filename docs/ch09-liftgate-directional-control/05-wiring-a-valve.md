@@ -1,6 +1,6 @@
-# Lesson 9.4 Wiring a Valve and Finding Electrical Faults
+# Lesson 9.5 Wiring a Valve and Finding Electrical Faults
 
-<p class="lesson-path">Chapter 9. The Liftgate: Directional Control Valves | Lesson 9.4 of 4</p>
+<p class="lesson-path">Chapter 9. The Liftgate: Directional Control Valves | Lesson 9.5 of 5</p>
 
 **A practical question.** A solenoid valve on a planter worked in the shop. In the field, with the long harness to the back of the frame, it does not shift. The battery is full, the fuse is good, and a test lamp at the coil lights up. Why is the lamp on and the valve still not working?
 
@@ -18,8 +18,8 @@ After this lesson, you will be able to:
 
 This lesson uses these ideas:
 
-- A solenoid needs enough voltage at its coil to shift the spool (Lesson 9.3).
-- Ohm's law: \( I = V / R \) (Lesson 9.3).
+- A solenoid needs enough voltage at its coil to shift the spool (Lesson 9.4).
+- Ohm's law: \( I = V / R \) (Lesson 9.4).
 - Pulse width modulation (Lesson 17.1).
 
 ## A circuit is a loop
@@ -28,7 +28,7 @@ Current flows only in a closed loop: from the positive terminal of the battery, 
 
 A hydraulic circuit and an electrical circuit are close relatives.
 
-<p class="table-caption">Table 9.4-1. Hydraulic and electrical circuits compared.</p>
+<p class="table-caption">Table 9.5-1. Hydraulic and electrical circuits compared.</p>
 
 | Hydraulic | Electrical |
 | --- | --- |
@@ -43,7 +43,7 @@ A hydraulic circuit and an electrical circuit are close relatives.
 ## Three ways to wire a valve
 
 ![Three wiring diagrams. First: a battery, a fuse, a switch and the coil of the valve in series, with the return through the ground. A diode across the coil is marked. Second: a small switch feeds the coil of a relay, and the contact of the relay switches the current of the valve coil. Third: a controller gets a signal from a joystick and a sensor, and its output sends a pulsed current to the coil of a proportional valve.](assets/wiring-diagrams.svg)
-<figcaption>Figure 9.4-1. Three ways to wire a solenoid valve. Simplified.</figcaption>
+<figcaption>Figure 9.5-1. Three ways to wire a solenoid valve. Simplified.</figcaption>
 
 **1. A switch in series.** The current goes from the battery through a fuse and a switch to the coil, and back through the ground. This is the simplest circuit. The switch carries the full coil current.
 
@@ -51,7 +51,7 @@ A hydraulic circuit and an electrical circuit are close relatives.
 
 **3. A controller.** For a proportional valve, a controller replaces the switch. It reads a joystick and sensors, and it sends a pulsed current to the coil (Lesson 17.1). Many controllers also measure the coil current, so they can report an open coil or a short circuit.
 
-<p class="table-caption">Table 9.4-2. The parts of a valve circuit.</p>
+<p class="table-caption">Table 9.5-2. The parts of a valve circuit.</p>
 
 | Part | What it does |
 | --- | --- |
@@ -73,7 +73,7 @@ V_\text{lost} = I \times R_\text{wire}
 
 The resistance of a wire rises with its length and falls with its cross section. Count the full loop: the wire to the coil and the wire back.
 
-<p class="table-caption">Table 9.4-3. Resistance of copper wire. Typical values at room temperature.</p>
+<p class="table-caption">Table 9.5-3. Resistance of copper wire. Typical values at room temperature.</p>
 
 | Wire size | Resistance |
 | --- | --- |

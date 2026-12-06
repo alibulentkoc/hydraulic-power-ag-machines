@@ -18,8 +18,8 @@ After this lesson, you will be able to:
 
 This lesson uses these ideas:
 
-- A spool has no seals. It fits its bore with a very small clearance (Lesson 9.1).
-- A center with A and B blocked holds the cylinder (Lesson 9.2).
+- A spool has no seals. It fits its bore with a very small clearance (Lesson 9.2).
+- A center with A and B blocked holds the cylinder (Lesson 9.3).
 - The speed of a cylinder rod is the flow rate into the cylinder divided by the cross-sectional area of the piston, \( v = Q / A \) (Lesson 5.4).
 - A check valve seals with a ball or a poppet on a seat and permits flow in one direction only (Lesson 3.3).
 

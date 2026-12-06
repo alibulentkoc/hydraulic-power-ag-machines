@@ -18,13 +18,13 @@ After this lesson, you will be able to:
 
 This lesson uses these ideas:
 
-- Solenoid valves and proportional valves (Lessons 9.3 and 17.1).
+- Solenoid valves and proportional valves (Lessons 9.4 and 17.1).
 - Sensors, the closed loop and the gain (Lesson 17.1).
-- Wiring, connectors and resistance (Lesson 9.4).
+- Wiring, connectors and resistance (Lesson 9.5).
 
 ## From many wires to one bus
 
-In Lesson 9.4, each valve had its own wire from a switch. A machine with 40 valves and 20 sensors would need a harness as thick as an arm.
+In Lesson 9.5, each valve had its own wire from a switch. A machine with 40 valves and 20 sensors would need a harness as thick as an arm.
 
 Modern machines use small computers, called **controllers** or ECUs (electronic control units), close to the valves and the sensors. The controllers talk to each other over one shared pair of wires. This shared line is a **bus**. The type that almost all tractors and implements use is the **CAN bus** (controller area network).
 
@@ -57,8 +57,8 @@ Follow one command on a sprayer:
 1. The operator touches "boom up" on the terminal in the cab.
 2. The terminal sends a message on the bus.
 3. The controller of the sprayer reads the message.
-4. This controller sends current to the coil of the boom valve (Lesson 9.4).
-5. The valve sends oil to the boom cylinder (Lesson 9.3).
+4. This controller sends current to the coil of the boom valve (Lesson 9.5).
+5. The valve sends oil to the boom cylinder (Lesson 9.4).
 6. A sensor reports the new height, and the controller sends it back to the terminal as another message.
 
 The wire from the controller to the coil is short. Only the bus and the power supply run the length of the machine.

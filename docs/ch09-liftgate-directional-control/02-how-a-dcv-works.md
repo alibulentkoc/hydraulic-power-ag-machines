@@ -1,6 +1,6 @@
-# Lesson 9.1 How a Directional Control Valve Works
+# Lesson 9.2 How a Directional Control Valve Works
 
-<p class="lesson-path">Chapter 9. The Liftgate: Directional Control Valves | Lesson 9.1 of 4</p>
+<p class="lesson-path">Chapter 9. The Liftgate: Directional Control Valves | Lesson 9.2 of 5</p>
 
 **A practical question.** A catalog describes a loader valve as "4/3, spring centered, lever operated". A circuit diagram shows it as three boxes in a row with arrows inside. What do the numbers mean, and how do you read the three boxes?
 
@@ -31,7 +31,7 @@ A **directional control valve** (DCV) chooses the path of the oil. It does three
 
 Most DCVs for a double-acting cylinder or a motor have four ports:
 
-<p class="table-caption">Table 9.1-1. The ports of a directional control valve.</p>
+<p class="table-caption">Table 9.2-1. The ports of a directional control valve.</p>
 
 | Port | Name | Connects to |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ The name is written as ways/positions. A **4/3 valve** has 4 ports and 3 positio
 
 <figure markdown>
 ![The ISO symbol of a 4/3 directional control valve. Three boxes stand in a row. The left box has two straight arrows, the center box has four blocked ports, and the right box has two crossed arrows. The port letters A and B are above the center box, and P and T are below it. A lever is drawn at the left end and a spring at each end.](assets/dcv-symbol.svg)
-<figcaption>Figure 9.1-1. How to read the ISO symbol of a 4/3 directional control valve.</figcaption>
+<figcaption>Figure 9.2-1. How to read the ISO symbol of a 4/3 directional control valve.</figcaption>
 </figure>
 
 Read the symbol with these rules:
@@ -77,7 +77,7 @@ Read the symbol with these rules:
 
 ## What moves the spool
 
-<p class="table-caption">Table 9.1-2. Ways to move and hold a spool.</p>
+<p class="table-caption">Table 9.2-2. Ways to move and hold a spool.</p>
 
 | Part | What it does | Where you find it |
 | --- | --- | --- |
@@ -118,7 +118,7 @@ A valve is described as "4/3, lever operated, spring centered". Its center box s
 
 **Step 3. The rest position.** "Spring centered" means that springs hold the spool in the center box when no one moves the lever. The port lines are drawn at the center box.
 
-**Step 4. The center box.** Four lines with bars mean that all four ports are blocked in the center. The cylinder is held. This is a closed center (Lesson 9.2).
+**Step 4. The center box.** Four lines with bars mean that all four ports are blocked in the center. The cylinder is held. This is a closed center (Lesson 9.3).
 
 **Step 5. The other boxes.** One box has straight arrows: P to A and B to T. The other has crossed arrows: P to B and A to T. They move the actuator in opposite directions.
 
@@ -149,7 +149,7 @@ A valve is described as "4/3, lever operated, spring centered". Its center box s
 
 ## On the farm
 
-**The tractor remote valve.** Each pair of couplers at the rear of a tractor is the A and B port of one tractor DCV (SCV). The lever or the switch in the cab moves its spool. Many of these valves have four positions: extend, neutral, retract and float (Lesson 9.2).
+**The tractor remote valve.** Each pair of couplers at the rear of a tractor is the A and B port of one tractor DCV (SCV). The lever or the switch in the cab moves its spool. Many of these valves have four positions: extend, neutral, retract and float (Lesson 9.3).
 
 **Valve stacks.** A loader valve is usually two spool valves in one body: one for lift and one for the bucket. Larger machines stack several valve sections side by side, with one P and one T connection for the whole stack.
 

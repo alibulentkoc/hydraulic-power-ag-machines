@@ -1,6 +1,6 @@
-# Lesson 9.2 Center Types: Closed, Tandem, Open and Float
+# Lesson 9.3 Center Types: Closed, Tandem, Open and Float
 
-<p class="lesson-path">Chapter 9. The Liftgate: Directional Control Valves | Lesson 9.2 of 4</p>
+<p class="lesson-path">Chapter 9. The Liftgate: Directional Control Valves | Lesson 9.3 of 5</p>
 
 **A practical question.** A farmer fits a new valve to a wood splitter with a gear pump. The splitter works, but after ten minutes the oil is too hot to touch, even when no log is being split. The old valve never did this. The two valves look the same from outside. What is different inside?
 
@@ -18,7 +18,7 @@ After this lesson, you will be able to:
 
 This lesson uses these ideas:
 
-- The center box of a 4/3 valve symbol, and a bar for a blocked port (Lesson 9.1).
+- The center box of a 4/3 valve symbol, and a bar for a blocked port (Lesson 9.2).
 - A fixed pump always gives its flow. A pressure-compensated pump lowers its flow when the system does not use it (Lesson 5.3).
 - Hydraulic power is \( P = p \times Q \). Flow through an open relief valve becomes heat (Lesson 5.4).
 
@@ -33,10 +33,10 @@ The inside of the center box answers both. Four center types are common.
 
 <figure markdown>
 ![Four center boxes of a 4/3 valve. Closed center: all four ports blocked. Tandem center: A and B blocked, P joined to T. Open center: all four ports joined. Float center: A and B joined to T, P blocked.](assets/center-types.svg)
-<figcaption>Figure 9.2-1. The four common center types of a 4/3 valve.</figcaption>
+<figcaption>Figure 9.3-1. The four common center types of a 4/3 valve.</figcaption>
 </figure>
 
-<p class="table-caption">Table 9.2-1. The four center types.</p>
+<p class="table-caption">Table 9.3-1. The four center types.</p>
 
 | Center | P | A and B | Pump flow | Cylinder |
 | --- | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ The inside of the center box answers both. Four center types are common.
 
 **A pressure-compensated pump needs a blocked P.** This pump lowers its own flow when the pressure reaches its setting. With a closed center it waits at high pressure with almost no flow, ready to work. With a tandem or an open center it would send its full flow to the reservoir and never build pressure for other valves.
 
-<p class="table-caption">Table 9.2-2. Which center goes with which pump.</p>
+<p class="table-caption">Table 9.3-2. Which center goes with which pump.</p>
 
 | System | Pump | Valve center | In the center position |
 | --- | --- | --- | --- |

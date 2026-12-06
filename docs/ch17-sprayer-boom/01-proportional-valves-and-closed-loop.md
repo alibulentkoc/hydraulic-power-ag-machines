@@ -18,7 +18,7 @@ After this lesson, you will be able to:
 
 This lesson uses these ideas:
 
-- The solenoid valve and its overshoot (Lesson 9.3).
+- The solenoid valve and its overshoot (Lesson 9.4).
 - Flow sets speed: \( v = Q / A \) (Lesson 10.2).
 - Force from pressure and area: \( F = p \times A \) (Lesson 3.1).
 

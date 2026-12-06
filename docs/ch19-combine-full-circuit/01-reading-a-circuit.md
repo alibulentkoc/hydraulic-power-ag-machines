@@ -20,7 +20,7 @@ This lesson puts earlier lessons together:
 
 - The parts of a system and the basic symbols (Lesson 4.1).
 - Force, pressure and speed of a cylinder (Lesson 10.2).
-- The directional control valve and its center types (Lessons 9.1 and 9.2).
+- The directional control valve and its center types (Lessons 9.2 and 9.3).
 - Check valves (Lesson 3.3), the relief valve (Lesson 8.2) and the counterbalance valve (Lesson 8.3).
 - Filters (Lesson 6.2).
 
@@ -208,7 +208,7 @@ The table and the tiles state the same results as text.
 
     **Answer:** through the tandem center from P to T, through the filter, to the reservoir. The pressure is low.
 
-    **Why:** the center box connects P to T. The pump meets only the losses of the valve, the filter and the lines, so it makes little heat (Lesson 9.2).
+    **Why:** the center box connects P to T. The pump meets only the losses of the valve, the filter and the lines, so it makes little heat (Lesson 9.3).
 
 ??? question "Check your understanding 3: Two flows"
     A cylinder has a cap-end area that is 1.5 times its rod-end area. The pump gives 10 gpm (40 L/min). What is the largest flow in the return line?
@@ -343,7 +343,7 @@ The cap end has the larger area, so it pushes out more oil than the pump sends t
 
     **Answer:** the pump flow has no path to the reservoir except the relief valve. The pump works at the relief valve pressure, and all its power becomes heat.
 
-    **Why:** a closed center blocks P. A fixed pump always delivers its flow, so the pressure rises until the relief valve opens (Lesson 9.2).
+    **Why:** a closed center blocks P. A fixed pump always delivers its flow, so the pressure rises until the relief valve opens (Lesson 9.3).
 
 ## Challenge problem
 
