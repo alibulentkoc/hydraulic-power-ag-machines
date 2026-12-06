@@ -139,7 +139,7 @@ The lowering valve draws only a few amperes. Lessons 9.4 and 9.5 treat coils, sw
     \]
 
     \[
-    P_\text{electrical} = \frac{748\ \text{W}}{0.55} = 1{,}360\ \text{W} \qquad I = \frac{P_\text{electrical}}{U} = \frac{1{,}360\ \text{W}}{12\ \text{V}} = 113\ \text{A}
+    P_\text{electrical} = \frac{748\ \text{W}}{0.55} = 1{,}360\ \text{W} \qquad I = \frac{P_\text{electrical}}{V} = \frac{1{,}360\ \text{W}}{12\ \text{V}} = 113\ \text{A}
     \]
 
     Step 5: Largest load. At the relief valve setting, the force of the cylinder is \( 2{,}200 \times 3.14 = 6{,}910 \) lb. The arm halves it to 3,455 lb at the platform, and the platform itself weighs 300 lb.
@@ -179,7 +179,7 @@ The lowering valve draws only a few amperes. Lessons 9.4 and 9.5 treat coils, sw
     \]
 
     \[
-    P_\text{electrical} = \frac{830\ \text{W}}{0.55} = 1{,}510\ \text{W} \qquad I = \frac{P_\text{electrical}}{U} = \frac{1{,}510\ \text{W}}{12\ \text{V}} = 126\ \text{A}
+    P_\text{electrical} = \frac{830\ \text{W}}{0.55} = 1{,}510\ \text{W} \qquad I = \frac{P_\text{electrical}}{V} = \frac{1{,}510\ \text{W}}{12\ \text{V}} = 126\ \text{A}
     \]
 
     Step 5: Largest load. At the relief valve setting, the force of the cylinder is \( 15 \times 1{,}963 = 29{,}450 \) N. The arm halves it to 14,720 N at the platform, which is the weight of \( 14{,}720 / 9.81 = 1{,}500 \) kg. The platform itself has 135 kg.

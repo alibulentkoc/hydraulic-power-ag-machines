@@ -18,7 +18,7 @@
   </fieldset>
 </div>
 <details class="predict" id="predBox" open>
-  <summary><strong>Predict first.</strong> A bad connection lowers the voltage at the coil from 12 V to 7 V. What does the valve do when the switch is on?</summary>
+  <summary><strong>Predict first.</strong> A corroded connector reduces the voltage at the coil from 12 V to 7 V. What does the valve do when the switch is on?</summary>
   <div class="radios" role="group" aria-label="Prediction">
     <label><input type="radio" name="pred" value="slow"> It shifts, and the cylinder moves at a lower speed</label>
     <label><input type="radio" name="pred" value="no"> It does not shift, and the cylinder does not move</label>
@@ -165,7 +165,7 @@
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
     var msg = c.weak ? "The coil has current, but the voltage is too low. The magnetic force is smaller than the force of the spring, so the spool stays in the center. On a machine, look for a weak battery, a bad ground or a corroded connector. The manual override still works."
       : st.ov !== "off" ? "The manual override pushes the spool by hand. Use it to find out if a fault is electrical or hydraulic: if the cylinder moves with the override, the valve and the hydraulic side are good."
-      : c.target !== 0 ? "The current makes a magnetic field in the coil. The field pulls the armature, the armature moves the push pin, and the pin shifts the spool. The valve is fully open: an on/off valve has no position in between."
+      : c.target !== 0 ? "The current produces a magnetic field in the coil. The field pulls the armature, the armature moves the push pin, and the pin moves the spool. The valve is completely open: an on/off valve has no position between."
       : "No current. The two springs hold the spool in the center, and all four ports are blocked.";
     var el = $("status"); el.className = "status" + (c.weak ? " stall" : ""); el.textContent = msg;
   }
