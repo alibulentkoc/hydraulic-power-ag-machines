@@ -11,11 +11,11 @@
 <div class="top">
   <div>
     <h1>Cylinder types</h1>
-    <p class="muted">Choose a cylinder type and move the valve lever. Find where the oil goes in, where it comes out, and what moves the rod in each direction.</p>
+    <p class="muted">Select a type of cylinder and move the valve lever. Find where the oil enters, where it leaves, and what moves the rod in each direction.</p>
   </div>
 </div>
 <details class="predict" id="predBox" open>
-  <summary><strong>Predict first.</strong> A single-acting cylinder has one port. The valve lets the oil out of the cylinder. What pushes the rod back in?</summary>
+  <summary><strong>Predict first.</strong> A single-acting cylinder has one port. The valve opens the port to the reservoir. What retracts the rod?</summary>
   <div class="radios" role="group" aria-label="Prediction">
     <label><input type="radio" name="pred" value="pump"> Oil from the pump</label>
     <label><input type="radio" name="pred" value="load"> The weight of the load</label>
@@ -46,9 +46,9 @@
 </form>
 <div class="stage">
   <section>
-    <h2 class="vh">The cylinder (simplified section view)</h2>
+    <h2 class="vh">The cylinder as a section view, and its ISO symbol (simplified)</h2>
     <div class="drawing">
-    <svg id="pic" viewBox="0 0 840 400" role="img" aria-label="A section view of the chosen cylinder with its ports. Red oil is at high pressure, blue oil is at low pressure and gold oil is trapped. The results table and the status text give the same information.">
+    <svg id="pic" viewBox="0 0 1060 400" role="img" aria-label="A section view of the selected cylinder with its ports, and the ISO symbol of this cylinder at the right. Red oil is at high pressure, blue oil is at low pressure and gold oil is trapped. The results table and the status text give the same information.">
       <g id="sys"></g>
     </svg>
     </div>
@@ -61,7 +61,7 @@
     </table>
     <div class="status" id="status" aria-live="polite"></div>
     <details class="note"><summary><strong>Assumptions</strong></summary>
-    <p>The pump flow is the same in every case, so the speeds can be compared. The drawing shows how each type works. It does not show real seals, cushions or mounts.</p>
+    <p>The pump flow rate is the same in every case, so the speeds can be compared. The drawing shows how each type works. It does not show real seals, cushions or mounts.</p>
     </details>
   </section>
 </div>
@@ -132,9 +132,22 @@
     g += T(60, 100, "The rod passes through both ends. The two sides of the piston have the same area.");
     return g;
   }
+  // The ISO symbol of the selected cylinder, beside the section view (simplified)
+  function iso(type, FS) {
+    var K = ' stroke="#24292f" stroke-width="2" fill="none"', x = 890, y = 150, g = '<line x1="850" y1="30" x2="850" y2="370" stroke="#d0d7de"/>' + T(950, 110, "ISO symbol", "middle", ' font-weight="700"');
+    g += '<rect x="' + x + '" y="' + y + '" width="110" height="44" fill="#ffffff" stroke="#24292f" stroke-width="2"/>';
+    if (type === "te") g += '<rect x="' + (x + 28) + '" y="' + (y + 8) + '" width="100" height="28" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M' + (x + 52) + ',' + (y + 8) + ' v28 M' + (x + 52) + ',' + (y + 22) + ' h100"' + K + '/>';
+    else if (type === "dr") g += '<path d="M' + (x + 55) + ',' + y + ' v44 M' + (x - 30) + ',' + (y + 22) + ' h170"' + K + '/>';
+    else g += '<path d="M' + (x + 36) + ',' + y + ' v44 M' + (x + 36) + ',' + (y + 22) + ' h110"' + K + '/>';
+    g += '<path d="M' + (x + 12) + ',' + (y + 44) + ' v30"' + K + '/>' + T(x + 12, y + 74 + FS, "A", "middle");
+    if (type === "da" || type === "dr") g += '<path d="M' + (x + 98) + ',' + (y + 44) + ' v30"' + K + '/>' + T(x + 98, y + 74 + FS, "B", "middle");
+    g += T(950, y + 74 + 2.6 * FS, type === "da" || type === "dr" ? "Two port lines" : "One port line", "middle");
+    return g;
+  }
   function draw() {
-    var FS = H.fit("pic", 840, 400, 15, 17), g = T(40, 44, INFO[st.type].name, "start", ' font-weight="700"');
+    var FS = H.fit("pic", 1060, 400, 15, 17), g = T(40, 44, INFO[st.type].name, "start", ' font-weight="700"');
     g += st.type === "te" ? drawTele(FS) : st.type === "dr" ? drawRod2(FS) : drawBasic(FS, st.type === "sa");
+    g += iso(st.type, FS);
     $("sys").innerHTML = g;
   }
   function describe() {
@@ -142,9 +155,9 @@
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
     var msg, single = st.type === "sa" || st.type === "te";
     if (st.lever === "hold") msg = "The valve blocks the port" + (single ? "" : "s") + ". The oil is trapped, so the rod cannot move. The load is held by trapped oil, not by the pump.";
-    else if (atEnd()) msg = st.lever === "ext" ? "The cylinder is at the end of its stroke. The oil has nowhere to go, so the pressure rises to the relief valve setting. Return the lever to Hold." : (single ? "The rod is fully in. No more oil leaves the cylinder." : "The cylinder is at the end of its stroke. The pressure rises to the relief valve setting. Return the lever to Hold.");
-    else if (st.lever === "ext") msg = st.type === "te" ? "Oil from the pump pushes the stages out. The largest stage has the largest area, so it moves first. Each smaller stage moves faster and pushes with less force." : st.type === "dr" ? "Oil enters at port A and pushes the piston to the right. The same volume leaves at port B, because the two areas are equal." : "Oil from the pump enters at the cap end and pushes on the full face of the piston. The rod extends." + (single ? " Air leaves the rod end through the vent." : " The oil on the rod side returns to the reservoir.");
-    else msg = single ? "The valve opens port A to the reservoir. The pump does not push the rod in. The weight of the load pushes the oil out. With no load, the rod stays out." : st.type === "dr" ? "Oil enters at port B and pushes the piston to the left. The speed and the force are the same in both directions." : "Oil from the pump enters at the rod end and pushes on the ring around the rod. The rod retracts faster than it extends, because this area is smaller (Lesson 10.2).";
+    else if (atEnd()) msg = st.lever === "ext" ? "The cylinder is at the end of its stroke. The oil has no path, so the pressure increases to the relief valve setting. Return the lever to Hold." : (single ? "The rod is completely retracted. No more oil leaves the cylinder." : "The cylinder is at the end of its stroke. The pressure increases to the relief valve setting. Return the lever to Hold.");
+    else if (st.lever === "ext") msg = st.type === "te" ? "Oil from the pump pushes the stages out. The largest stage has the largest area, so it moves first. Each smaller stage moves faster and produces less force." : st.type === "dr" ? "Oil enters at port A and pushes the piston to the right. The same volume leaves at port B, because the two areas are equal." : "Oil from the pump enters at the cap end and acts on the full area of the piston. The rod extends." + (single ? " Air leaves the rod end through the vent." : " The oil on the rod side returns to the reservoir.");
+    else msg = single ? "The valve opens port A to the reservoir. The pump does not retract the rod. The weight of the load pushes the oil out. Without a load, the rod stays extended." : st.type === "dr" ? "Oil enters at port B and pushes the piston to the left. The speed and the force are the same in both directions." : "Oil from the pump enters at the rod end and acts on the area around the rod. The rod retracts faster than it extends, because this area is smaller (Lesson 10.2).";
     var el = $("status"); el.className = "status" + (atEnd() && st.lever === "ext" || (atEnd() && !single) ? " stall" : ""); el.textContent = msg;
   }
   function tick(ts) {
@@ -169,8 +182,8 @@
   document.querySelectorAll("[data-lever]").forEach(function (b) { b.addEventListener("click", function () { setLever(b.getAttribute("data-lever")); }); });
   $("reset").addEventListener("click", function () { setType("da"); H.clearPredict(); });
   H.onResize = function () { lastKey = ""; };
-  H.predict("load", "Correct.", "Not quite. The weight of the load pushes it back.",
-    "A single-acting cylinder has oil on one side of the piston only. The pump can push the rod out but cannot pull it in. The load, or a spring, pushes the oil back out. Try it: choose Single-acting, extend the rod, then select Retract.");
+  H.predict("load", "Correct.", "Not quite. The weight of the load retracts it.",
+    "A single-acting cylinder has oil on one side of the piston only. The pump can extend the rod, but it cannot retract it. The load, or a spring, pushes the oil out again. Try it: select Single-acting, extend the rod, and then select Retract.");
   window.__cyl = { set: function (v) { if (v.type !== undefined) setType(v.type); if (v.lever !== undefined) setLever(v.lever); if (v.e !== undefined) st.e = v.e; }, get: function () { return st; } };
   setType("da");
   requestAnimationFrame(tick);

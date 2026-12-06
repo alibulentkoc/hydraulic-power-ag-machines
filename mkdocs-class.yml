@@ -71,7 +71,7 @@ nav:
       - "In the lab: electrohydraulic": ch09-liftgate-directional-control/lab-electrohydraulic.md
   - "10. The Front-End Loader: Cylinders":
       - ch10-loader-cylinders/index.md
-      - "10.1 Cylinder Types and Parts": ch10-loader-cylinders/01-cylinder-types.md
+      - "10.1 The Front-End Loader: Cylinder Types and Parts": ch10-loader-cylinders/01-cylinder-types.md
       - "10.2 Cylinder Force and Speed": ch10-loader-cylinders/02-force-and-speed.md
       - "10.3 Will the Rod Buckle?": ch10-loader-cylinders/03-buckling.md
       - "10.4 Holding a Raised Load: Pilot-Operated Check Valves": ch10-loader-cylinders/04-holding-a-raised-load.md
