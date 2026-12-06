@@ -56,6 +56,16 @@ The center box of the symbol states both answers. Four center positions are comm
 
 The difference is in the spool. The lands of each spool have different widths or additional passages, so the same body with another spool has another center position. The outside of the valve does not show it. The catalog number and the symbol on the nameplate do.
 
+## The four center positions in section view
+
+The page [Directional control valves in section view](interactive/dcv-sections.html#closed){target="_blank" rel="noopener"} shows what is different inside the spool for each center position.
+
+1. Select the [closed center valve](interactive/dcv-sections.html#closed){target="_blank" rel="noopener"}, and select the center position. Read the pressure at the pump and the state of the relief valve.
+2. Select the [open center valve](interactive/dcv-sections.html#open){target="_blank" rel="noopener"}. In the center position, compare the width of the lands with the width of the grooves. State which ports are connected, and what the cylinder does.
+3. Select the [tandem center valve](interactive/dcv-sections.html#tandem){target="_blank" rel="noopener"}. Find the passage in the spool that connects P to T in the center position. Read the pressure at the pump.
+4. Select the [float center valve](interactive/dcv-sections.html#float){target="_blank" rel="noopener"}. Find the two notches that connect A and B to T. Observe the cylinder, and read where the flow of the pump goes.
+5. In the calculator, read the power loss in the center position for the closed center valve and for the tandem center valve with the same pump. State the ratio of the two values.
+
 ## The center position and the pump must match
 
 A fixed displacement pump delivers its flow rate whenever its shaft turns. This flow rate requires a path.

@@ -99,6 +99,86 @@ The rules are those of Lesson 9.1, applied to more ports and more positions.
 
 In Figure 9.2-1, the box with straight arrows connects P to A and B to T. The box with crossed arrows connects P to B and A to T, which reverses the actuator. The center box blocks all four ports. Lesson 9.3 treats other center positions.
 
+## Six valves in section view
+
+The page [Directional control valves in section view](interactive/dcv-sections.html){target="_blank" rel="noopener"} shows six valves with a cylinder, a pump, a relief valve and a reservoir. The symbol beside the drawing moves with the spool. The page also has a calculator and a quiz for each valve.
+
+1. Select the [3/2 valve](interactive/dcv-sections.html#v32){target="_blank" rel="noopener"}. Select **Actuated**, and then **Normal**. State what extends the single-acting cylinder and what retracts it. In the normal position, read where the flow of the pump goes.
+2. Select the [4/2 valve](interactive/dcv-sections.html#v42){target="_blank" rel="noopener"}. Wait until the rod reaches the end of its stroke. Read the pressure at the pump and the state of the relief valve. State why this valve is not suitable for a cylinder that stays at the end of its stroke for a long time with a pump that runs continuously.
+3. Select the [4/3 closed center valve](interactive/dcv-sections.html#closed){target="_blank" rel="noopener"}. Select position a, the center position and position b. In each position, compare the lands and the grooves in the section view with the box of the symbol that is at the port lines.
+4. Find the two springs that center the spool and the push pin of each solenoid. State which solenoid is energized in position a.
+5. Answer the four questions of the quiz for each of the three valves.
+
+## The pressure drop of the valve
+
+The paths through a DCV are narrow, so the oil loses pressure in each path. The catalog of a valve states this pressure drop for a flow rate, and it increases approximately with the square of the flow rate. Two paths are in use during a motion: from P to the cylinder, and from the cylinder to T. The pump therefore delivers a higher pressure than the load alone requires, and the difference becomes heat.
+
+=== "US customary"
+
+    Given: a cylinder with a cap-end area of 4.91 in² and a rod-end area of 3.14 in². The load is 6,000 lb, and the flow rate is 10 gpm. The pressure drop of each path of the valve is 45 psi at 10 gpm.
+
+    Find: the pressure at the pump during the extension.
+
+    Step 1: Return flow rate. The piston displaces less oil at the rod end than enters the cap end.
+
+    \[
+    Q_{return} = 10\ \text{gpm} \times \frac{3.14\ \text{in}^2}{4.91\ \text{in}^2} = 6.4\ \text{gpm}
+    \]
+
+    Step 2: Pressure drop of the return path, in proportion to the square of the flow rate.
+
+    \[
+    \Delta p_{return} = 45\ \text{psi} \times \left( \frac{6.4\ \text{gpm}}{10\ \text{gpm}} \right)^2 = 18\ \text{psi}
+    \]
+
+    Step 3: Pressure at the cap end. This pressure moves the load and also pushes the oil of the rod end through the return path.
+
+    \[
+    p_{cap} = \frac{6{,}000\ \text{lb} + 18\ \text{psi} \times 3.14\ \text{in}^2}{4.91\ \text{in}^2} = 1{,}234\ \text{psi}
+    \]
+
+    Step 4: Pressure at the pump.
+
+    \[
+    p_{pump} = 1{,}234\ \text{psi} + 45\ \text{psi} = 1{,}279\ \text{psi}
+    \]
+
+    The load alone requires 1,222 psi. The valve adds 57 psi, which is approximately 5%.
+
+=== "SI (metric)"
+
+    Given: a cylinder with a cap-end area of 3,117 mm² and a rod-end area of 2,099 mm². The load is 27 kN, and the flow rate is 40 L/min. The pressure drop of each path of the valve is 0.3 MPa at 40 L/min.
+
+    Find: the pressure at the pump during the extension.
+
+    Step 1: Return flow rate. The piston displaces less oil at the rod end than enters the cap end.
+
+    \[
+    Q_{return} = 40\ \text{L/min} \times \frac{2{,}099\ \text{mm}^2}{3{,}117\ \text{mm}^2} = 26.9\ \text{L/min}
+    \]
+
+    Step 2: Pressure drop of the return path, in proportion to the square of the flow rate.
+
+    \[
+    \Delta p_{return} = 0.3\ \text{MPa} \times \left( \frac{26.9\ \text{L/min}}{40\ \text{L/min}} \right)^2 = 0.14\ \text{MPa}
+    \]
+
+    Step 3: Pressure at the cap end. This pressure moves the load and also pushes the oil of the rod end through the return path.
+
+    \[
+    p_{cap} = \frac{27{,}000\ \text{N} + 0.14\ \text{N/mm}^2 \times 2{,}099\ \text{mm}^2}{3{,}117\ \text{mm}^2} = 8.75\ \text{MPa}
+    \]
+
+    Step 4: Pressure at the pump.
+
+    \[
+    p_{pump} = 8.75\ \text{MPa} + 0.3\ \text{MPa} = 9.05\ \text{MPa}
+    \]
+
+    The load alone requires 8.66 MPa. The valve adds 0.39 MPa, which is approximately 5%.
+
+The calculator of the page uses these starting values. Change the pressure drop of the valve, and read the pressure at the pump and the power loss in the valve. A valve that is too small for the flow rate has a large pressure drop, so it wastes power and heats the oil.
+
 ## Actuation: what moves the spool
 
 <p class="table-caption">Table 9.2-3. Devices that move a spool or hold it.</p>
@@ -174,6 +254,7 @@ The name 4/3 states four ports and three positions. The symbol shows each positi
 - The ends of the symbol show the actuation: lever, solenoid, pilot pressure, spring or detent.
 - Centering springs return the spool when the command stops. A detent holds it.
 - A spool has no seals. It leaks slightly, and it requires clean oil.
+- Each path through a DCV has a pressure drop that increases approximately with the square of the flow rate. The pump delivers the pressure of the load plus the pressure drops.
 
 ## Quick quiz
 
