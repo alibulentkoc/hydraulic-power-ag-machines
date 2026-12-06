@@ -10,15 +10,15 @@
 <body>
 <div class="top">
   <div>
-    <h1>The center position: four types</h1>
-    <p class="muted">The lever is in the center and a load pushes on the cylinder. Choose the center type and the pump.</p>
+    <h1>The center position of a directional control valve</h1>
+    <p class="muted">The lever is in its center position, and a load acts on the cylinder. Select the center position and the pump.</p>
   </div>
   <fieldset class="units"><legend>Units</legend>
     <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
   </fieldset>
 </div>
 <details class="predict" id="predBox" open>
-  <summary><strong>Predict first.</strong> A fixed displacement pump supplies a valve with a closed center. The lever is in the center. Where does the pump flow go?</summary>
+  <summary><strong>Predict first.</strong> A fixed displacement pump supplies a valve with a closed center. The lever is in its center position. Where does the pump flow rate go?</summary>
   <div class="radios" role="group" aria-label="Prediction">
     <label><input type="radio" name="pred" value="cyl"> Into the cylinder</label>
     <label><input type="radio" name="pred" value="valve"> Through the valve to the reservoir at low pressure</label>
@@ -29,7 +29,7 @@
 </details>
 <form class="bar" onsubmit="return false">
   <fieldset>
-    <legend>Center type</legend>
+    <legend>Center position</legend>
     <div class="lever">
       <button type="button" data-center="closed" aria-pressed="true">Closed</button>
       <button type="button" data-center="tandem" aria-pressed="false">Tandem</button>
@@ -63,7 +63,7 @@
     </table>
     <div class="status" id="status" aria-live="polite"></div>
     <details class="note"><summary><strong>Assumptions</strong></summary>
-    <p><span id="sysTxt"></span> Oil that passes through an open valve center loses a small pressure, taken here as <span id="dropTxt"></span>. A pressure-compensated pump at standby gives only a small leakage flow, taken here as 3% of its full flow. Leakage past the spool is ignored (Lesson 3.3). These are example values.</p>
+    <p><span id="sysTxt"></span> Oil that passes through an open valve center loses a small pressure, taken here as <span id="dropTxt"></span>. A pressure-compensated pump at standby delivers only a small leakage flow rate, taken here as 3% of its full flow rate. Leakage past the spool is ignored (Lesson 3.3). These are example values.</p>
     </details>
   </section>
 </div>
@@ -75,8 +75,8 @@
   var HI = "#e06c66", LO = "#7fb0e0", TR = "#e3b341";
   var S = ' stroke="#24292f" stroke-width="1.5"', K = ' stroke="#24292f" stroke-width="3" fill="none"';
   var SYS = {
-    us: { Q: 10, relief: 2500, drop: 50, txt: "The pump gives 10 gpm and the relief valve is set at 2,500 psi.", dropTxt: "50 psi", power: function (p, q) { return p * (q * 231 / 60) / 6600; }, fp: function (p) { return fmt(p) + " psi"; }, fq: function (q) { return q.toFixed(q < 1 ? 1 : 0) + " gpm"; }, fw: function (w) { return w.toFixed(w < 1 ? 2 : 1) + " hp"; } },
-    si: { Q: 40, relief: 17.5, drop: 0.35, txt: "The pump gives 40 L/min and the relief valve is set at 17.5 MPa.", dropTxt: "0.35 MPa", power: function (p, q) { return p * 1e6 * (q / 60000) / 1000; }, fp: function (p) { return p.toFixed(p < 1 ? 2 : 1) + " MPa"; }, fq: function (q) { return q.toFixed(q < 2 ? 1 : 0) + " L/min"; }, fw: function (w) { return w.toFixed(w < 1 ? 2 : 1) + " kW"; } }
+    us: { Q: 10, relief: 2500, drop: 50, txt: "The pump delivers 10 gpm, and the relief valve setting is 2,500 psi.", dropTxt: "50 psi", power: function (p, q) { return p * (q * 231 / 60) / 6600; }, fp: function (p) { return fmt(p) + " psi"; }, fq: function (q) { return q.toFixed(q < 1 ? 1 : 0) + " gpm"; }, fw: function (w) { return w.toFixed(w < 1 ? 2 : 1) + " hp"; } },
+    si: { Q: 40, relief: 17.5, drop: 0.35, txt: "The pump delivers 40 L/min, and the relief valve setting is 17.5 MPa.", dropTxt: "0.35 MPa", power: function (p, q) { return p * 1e6 * (q / 60000) / 1000; }, fp: function (p) { return p.toFixed(p < 1 ? 2 : 1) + " MPa"; }, fq: function (q) { return q.toFixed(q < 2 ? 1 : 0) + " L/min"; }, fw: function (w) { return w.toFixed(w < 1 ? 2 : 1) + " kW"; } }
   };
   var NAME = { closed: "Closed center", tandem: "Tandem center", open: "Open center", float: "Float center" };
   var U = SYS.us, st = { center: "closed", pump: "fixed", e: 0.75 }, phase = 0, last = null, lastKey = "";
@@ -123,11 +123,11 @@
     $("sys").innerHTML = g;
   }
   function describe(c) {
-    var rows = [["Center type", NAME[st.center]], ["Pump pressure", U.fp(c.p)], ["Pump flow goes", c.where], ["Cylinder", c.free ? "Free to move" : "Held"], ["Heat made while the lever is in the center", U.fw(c.heat)]];
+    var rows = [["Center type", NAME[st.center]], ["Pump pressure", U.fp(c.p)], ["The pump flow rate passes", c.where], ["Cylinder", c.free ? "Free to move" : "Held"], ["Power converted into heat in the center position", U.fw(c.heat)]];
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
-    var msg = { closed: "All four ports are blocked. The cylinder is held. ", tandem: "Ports A and B are blocked, so the cylinder is held. P is connected to T, so the pump flow returns to the reservoir at low pressure. ",
-      open: "All four ports are connected. The pump flow returns to the reservoir at low pressure, but the cylinder is not held: the load can move it. ", float: "Ports A and B are connected to the reservoir, so the load can move the cylinder freely. P is blocked. " }[st.center];
-    if (!c.pOpen) msg += c.pc ? "The pressure-compensated pump holds the pressure and lowers its flow to almost zero, so little heat is made." : "The fixed pump must send its full flow through the relief valve. All of its power becomes heat. This combination is not used for a system that waits in the center position.";
+    var msg = { closed: "All four ports are blocked. The cylinder is held. ", tandem: "Ports A and B are blocked, so the cylinder is held. P is connected to T, so the pump flow rate returns to the reservoir at low pressure. ",
+      open: "All four ports are connected. The pump flow rate returns to the reservoir at low pressure, but the cylinder is not held: the load can move it. ", float: "Ports A and B are connected to the reservoir, so the load can move the cylinder freely. P is blocked. " }[st.center];
+    if (!c.pOpen) msg += c.pc ? "The pressure-compensated pump holds the pressure and reduces its flow rate to almost zero, so little power is converted into heat." : "The fixed displacement pump delivers its full flow rate through the relief valve. All of its hydraulic power is converted into heat. This combination is not used for a machine that waits in the center position.";
     var el = $("status"); el.className = "status" + (c.relief ? " stall" : ""); el.textContent = msg;
   }
   function tick(ts) {

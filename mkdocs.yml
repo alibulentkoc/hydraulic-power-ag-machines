@@ -111,7 +111,7 @@ nav:
       - ch09-liftgate-directional-control/index.md
       - "9.1 The Truck Liftgate: A Valve with Two Positions": ch09-liftgate-directional-control/01-the-truck-liftgate.md
       - "9.2 How a Directional Control Valve Works": ch09-liftgate-directional-control/02-how-a-dcv-works.md
-      - "9.3 Center Types: Closed, Tandem, Open and Float": ch09-liftgate-directional-control/03-center-types.md
+      - "9.3 Center Positions: Closed, Tandem, Open and Float": ch09-liftgate-directional-control/03-center-types.md
       - "9.4 Solenoid Valves: Control with a Switch": ch09-liftgate-directional-control/04-solenoid-valves.md
       - "9.5 Wiring a Valve and Finding Electrical Faults": ch09-liftgate-directional-control/05-wiring-a-valve.md
   - "10. The Front-End Loader: Cylinders":

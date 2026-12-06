@@ -1,315 +1,292 @@
-# Lesson 9.3 Center Types: Closed, Tandem, Open and Float
+# Lesson 9.3 Center Positions: Closed, Tandem, Open and Float
 
 <p class="lesson-path">Chapter 9. The Liftgate: Directional Control Valves | Lesson 9.3 of 5</p>
 
-**A practical question.** A farmer fits a new valve to a wood splitter with a gear pump. The splitter works, but after ten minutes the oil is too hot to touch, even when no log is being split. The old valve never did this. The two valves look the same from outside. What is different inside?
+The 4/3 valve of the folding platform in Lesson 9.2 blocks all four ports in its center position, and the liftgate works well with it. A shop has a second valve of the same model and installs it on a log splitter, in place of a valve that leaked. The log splitter splits as before. After ten minutes the oil is too hot to touch, also when no log is split. The old valve did not do this, and from the outside the two valves are the same.
 
-## What you will be able to do
+The question for this lesson: what differs inside two valves with the same ports and the same lever, and which center position fits which pump?
 
 After this lesson, you will be able to:
 
-- Describe the closed, tandem, open and float centers of a 4/3 valve.
-- State for each center what happens to the pump flow and to the cylinder.
-- Calculate the heat that a system makes while the lever is in the center.
-- Match the center type to the type of pump.
-- Explain what the float position of a tractor valve is for.
+- Describe the closed, tandem, open and float center positions of a 4/3 valve, and identify each one in a symbol.
+- State for each center position where the pump flow rate goes and what the cylinder does.
+- Calculate the power that is converted into heat while a valve is in its center position.
+- Match the center position of a valve to the type of pump.
+- Explain the use and the hazard of the float position.
 
-## Before you start
+The lesson builds on earlier lessons: the center box of the symbol of a 4/3 valve, and the crossbar for a blocked port (Lesson 9.2); a fixed displacement pump delivers its flow rate continuously, and a pressure-compensated pump reduces its flow rate at its pressure setting (Lesson 5.3); the flow rate through an open relief valve is converted into heat, with \( P = p \times Q \) (Lessons 5.4 and 8.2); and the pump of the liftgate runs only while a button is held (Lesson 9.1).
 
-This lesson uses these ideas:
+## Compare four center positions
 
-- The center box of a 4/3 valve symbol, and a bar for a blocked port (Lesson 9.2).
-- A fixed pump always gives its flow. A pressure-compensated pump lowers its flow when the system does not use it (Lesson 5.3).
-- Hydraulic power is \( P = p \times Q \). Flow through an open relief valve becomes heat (Lesson 5.4).
+The animation shows a circuit with the valve in its center position: the pump, the relief valve, the center box of the valve symbol, and a cylinder with a load.
 
-## Why the center position matters
-
-A machine spends most of its time with the levers in the center. In that position the valve must answer two questions:
-
-1. **Where does the pump flow go?** It can pass to the reservoir, or it can be blocked.
-2. **What does the cylinder do?** It can be held, or it can be free to move.
-
-The inside of the center box answers both. Four center types are common.
-
-<figure markdown>
-![Four center boxes of a 4/3 valve. Closed center: all four ports blocked. Tandem center: A and B blocked, P joined to T. Open center: all four ports joined. Float center: A and B joined to T, P blocked.](assets/center-types.svg)
-<figcaption>Figure 9.3-1. The four common center types of a 4/3 valve.</figcaption>
-</figure>
-
-<p class="table-caption">Table 9.3-1. The four center types.</p>
-
-| Center | P | A and B | Pump flow | Cylinder |
-| --- | --- | --- | --- | --- |
-| Closed | Blocked | Blocked | Blocked | Held |
-| Tandem | Joined to T | Blocked | To the reservoir at low pressure | Held |
-| Open | Joined to T, A and B | Joined to T | To the reservoir at low pressure | Free to move |
-| Float | Blocked | Joined to T | Blocked | Free to move |
-
-## The center and the pump must match
-
-**A fixed pump needs a path.** A gear pump gives its full flow all the time. With a tandem or an open center, this flow returns to the reservoir at low pressure, and the pump uses little power. With a closed or a float center, P is blocked. The flow must then go through the relief valve at full pressure, and all of the pump's power becomes heat.
-
-**A pressure-compensated pump needs a blocked P.** This pump lowers its own flow when the pressure reaches its setting. With a closed center it waits at high pressure with almost no flow, ready to work. With a tandem or an open center it would send its full flow to the reservoir and never build pressure for other valves.
-
-<p class="table-caption">Table 9.3-2. Which center goes with which pump.</p>
-
-| System | Pump | Valve center | In the center position |
-| --- | --- | --- | --- |
-| Open-center system | Fixed displacement (gear pump) | Tandem or open | Full flow at low pressure |
-| Closed-center system | Pressure-compensated or load-sensing | Closed | Almost no flow, at high pressure |
-
-This answers the practical question. The new valve has a closed center, and the splitter has a gear pump. In the center position the full pump flow goes through the relief valve.
-
-In an open-center system with several valves, the flow passes through the center of each valve in turn on its way to the reservoir. Chapter 19 shows these circuits.
-
-## Float
-
-In a **float** center, both work ports are joined to the reservoir. The cylinder can move freely in both directions, so the implement follows the ground. A loader bucket in float slides along the ground when the tractor backs up. A mower deck in float follows the field.
-
-Many tractor valves have float as a fourth position, beyond "lower". It also lets a hydraulic motor coast to a stop (Lesson 13.1).
-
-!!! warning "Float lowers a raised load"
-    In float, nothing holds the cylinder. A raised loader or implement comes down by its own weight as soon as the lever enters float. Make sure that no one is under or near the load.
-
-## See it work
-
-The lever is in the center, and a load pushes on the cylinder. Predict first, then try each step.
-
-<iframe class="interactive" src="interactive/center-types.html" title="Center types: buttons for a closed, tandem, open or float center and for a fixed or pressure-compensated pump, a circuit with the pump, the relief valve, the center box of the valve and a loaded cylinder, and tiles that state the pump pressure, the state of the cylinder and the heat"></iframe>
+<iframe class="interactive" src="interactive/center-types.html" title="The center position of a directional control valve: buttons for a closed, tandem, open or float center and for a fixed displacement or pressure-compensated pump, a circuit with the pump, the relief valve, the center box of the valve and a loaded cylinder, and tiles that state the pump pressure, the condition of the cylinder and the power that is converted into heat"></iframe>
 
 [Open the animation in a new tab](interactive/center-types.html){target="_blank" rel="noopener"}
 
-**Try this:**
-
 1. Answer the prediction question at the top.
-2. With the **Closed** center and the **Fixed displacement** pump, read the pump pressure and the heat.
-3. Choose **Tandem**. Read the pressure and the heat again. Check that the cylinder is still held.
-4. Choose **Open**. Watch the cylinder.
-5. Choose **Float**. Find what differs from the open center.
-6. Return to **Closed** and choose the **Pressure-compensated** pump. Compare the heat with step 2.
+2. With the **Closed** center and the **Fixed displacement** pump, read the pump pressure and the power that is converted into heat.
+3. Select **Tandem**. Read the pressure and the power again, and state whether the cylinder is held.
+4. Select **Open**. Observe the cylinder.
+5. Select **Float**. State what differs from the open center.
+6. Return to **Closed**, and select the **Pressure-compensated** pump. Compare the power with step 2.
 
-The table and the tiles state the same results as text.
+## Two questions for the center position
 
-## Worked example: heat in the center position
+Most machines spend most of their time with the valves in the center position. In this position the valve answers two questions.
 
-A machine has a fixed pump. Compare a closed center with a tandem center while the lever is in the center.
+1. Where does the pump flow rate go? It passes to the reservoir, or the pump port is blocked.
+2. What does the actuator do? It is held, or it is free to move.
+
+The center box of the symbol states both answers. Four center positions are common.
+
+<figure markdown>
+![Four center boxes of a valve with four ports and three positions. Closed center: all four ports are blocked. Tandem center: A and B are blocked, and P is connected to T. Open center: all four ports are connected. Float center: A and B are connected to T, and P is blocked.](assets/center-types.svg)
+<figcaption>Figure 9.3-1. The four common center positions of a 4/3 valve. Simplified.</figcaption>
+</figure>
+
+<p class="table-caption">Table 9.3-1. The four center positions.</p>
+
+| Center | Port P | Ports A and B | Pump flow rate | Actuator |
+| --- | --- | --- | --- | --- |
+| Closed | Blocked | Blocked | Has no path through the valve | Held |
+| Tandem | Connected to T | Blocked | To the reservoir at low pressure | Held |
+| Open | Connected to T, A and B | Connected to T | To the reservoir at low pressure | Free to move |
+| Float | Blocked | Connected to T | Has no path through the valve | Free to move |
+
+The difference is in the spool. The lands of each spool have different widths or additional passages, so the same body with another spool has another center position. The outside of the valve does not show it. The catalog number and the symbol on the nameplate do.
+
+## The center position and the pump must match
+
+A fixed displacement pump delivers its flow rate whenever its shaft turns. This flow rate requires a path.
+
+- With a tandem center or an open center, the flow rate returns to the reservoir through the valve at a low pressure, and the pump requires little power.
+- With a closed center or a float center, port P is blocked. The only path is the relief valve, at the relief valve setting. All of the hydraulic power of the pump is converted into heat.
+
+This is the fault of the log splitter. Its engine drives a gear pump continuously, and the valve from the liftgate has a closed center. In the center position, the full pump flow rate passes the relief valve.
+
+A pressure-compensated pump is the opposite case. It reduces its own flow rate when the pressure reaches its setting. With a closed center, it stays at high pressure with almost no flow rate, ready for the next motion, and little power is lost. With a tandem center or an open center, its flow rate would return to the reservoir, the pressure would not increase, and other valves on the same pump would not receive the pressure that they require.
+
+<p class="table-caption">Table 9.3-2. Systems, pumps and center positions.</p>
+
+| System | Pump | Center position | In the center position |
+| --- | --- | --- | --- |
+| Open-center system | Fixed displacement, driven continuously | Tandem or open | The full flow rate at low pressure |
+| Closed-center system | Pressure-compensated or load-sensing | Closed | Almost no flow rate, at high pressure |
+| Power unit on demand | Fixed displacement, driven by an electric motor only during a motion | Closed | The pump is stopped |
+
+The third row is the liftgate. Its motor runs only while the driver holds a button, so its pump never delivers oil against a closed valve for more than a moment. The same valve on a pump that runs continuously is the wrong valve.
+
+In an open-center system with several valves, the pump flow rate passes through the center of each valve in turn on its way to the reservoir. A fitting that is called a power beyond sleeve leads this flow rate from the first valve to a second valve, so that two valves share one pump. Chapter 19 shows such circuits.
+
+## Float
+
+In a **float** center, both work ports are connected to the reservoir. The cylinder moves freely in both directions under an external force, so an implement follows the ground. A loader bucket in float slides along the ground when the tractor reverses, and a mower deck in float follows the surface of the field. A hydraulic motor in float coasts to a stop.
+
+Many tractor DCVs (SCVs) have float as a fourth position, beyond the position that lowers the implement.
+
+!!! warning "Safety: float lowers a raised load"
+    In float, nothing holds the cylinder. A raised loader or implement descends under its own weight as soon as the lever enters the float position. Make certain that no person is under or near the load. Float is not the center position: the center position of these valves blocks the work ports, and float opens them.
+
+## Worked example: the log splitter with the wrong valve
 
 === "US customary"
 
-    **Given:** the pump flow is 12 gpm. The relief valve is set at 2,500 psi. Oil that passes through a tandem center loses 60 psi.
+    Given: the gear pump of the log splitter delivers 11 gpm, and the relief valve setting is 2,500 psi. The oil that passes through a tandem center loses 60 psi.
 
-    **Find:** the power that becomes heat with (a) a closed center and (b) a tandem center.
+    Find: the power that is converted into heat in the center position with (a) the closed center and (b) a tandem center.
 
-    **Step 1. Flow in consistent units.**
-
-    \[
-    Q = 12\ \frac{\text{gal}}{\text{min}} \times \frac{231\ \text{in}^3}{1\ \text{gal}} \times \frac{1\ \text{min}}{60\ \text{s}} = 46.2\ \frac{\text{in}^3}{\text{s}}
-    \]
-
-    **Step 2. Closed center.** The full flow passes the relief valve at 2,500 psi.
+    Step 1: Flow rate in the units of the calculation.
 
     \[
-    P = p \times Q = 2{,}500\ \frac{\text{lb}}{\text{in}^2} \times 46.2\ \frac{\text{in}^3}{\text{s}} = 115{,}500\ \frac{\text{in} \cdot \text{lb}}{\text{s}} \times \frac{1\ \text{hp}}{6{,}600\ \text{in} \cdot \text{lb/s}} = 17.5\ \text{hp}
+    Q = 11\ \frac{\text{gal}}{\text{min}} \times \frac{231\ \text{in}^3}{1\ \text{gal}} \times \frac{1\ \text{min}}{60\ \text{s}} = 42.4\ \frac{\text{in}^3}{\text{s}}
     \]
 
-    **Step 3. Tandem center.** The full flow passes the valve at 60 psi.
+    Step 2: Closed center. The full flow rate passes the relief valve at 2,500 psi.
 
     \[
-    P = 60\ \frac{\text{lb}}{\text{in}^2} \times 46.2\ \frac{\text{in}^3}{\text{s}} = 2{,}772\ \frac{\text{in} \cdot \text{lb}}{\text{s}} = 0.42\ \text{hp}
+    P = 2{,}500\ \frac{\text{lb}}{\text{in}^2} \times 42.4\ \frac{\text{in}^3}{\text{s}} = 106{,}000\ \frac{\text{in} \cdot \text{lb}}{\text{s}} \qquad \frac{106{,}000}{6{,}600} = 16.1\ \text{hp}
     \]
 
-    **What the answer means:** with the closed center, 17.5 hp heats the oil whenever the machine waits. That is about the heat of thirteen 1,000 W heaters. With the tandem center it is 0.42 hp, about 40 times less.
+    Step 3: Tandem center. The full flow rate passes the valve at 60 psi.
+
+    \[
+    P = 60\ \frac{\text{lb}}{\text{in}^2} \times 42.4\ \frac{\text{in}^3}{\text{s}} = 2{,}540\ \frac{\text{in} \cdot \text{lb}}{\text{s}} \qquad \frac{2{,}540}{6{,}600} = 0.39\ \text{hp}
+    \]
+
+    With the closed center, 16.1 hp heats the oil whenever the machine waits, which is 12 kW. With a tandem center the value is 0.39 hp, approximately one fortieth.
 
 === "SI (metric)"
 
-    **Given:** the pump flow is 45 L/min. The relief valve is set at 17.5 MPa. Oil that passes through a tandem center loses 0.4 MPa.
+    Given: the gear pump of the log splitter delivers 40 L/min, and the relief valve setting is 17.5 MPa. The oil that passes through a tandem center loses 0.4 MPa.
 
-    **Find:** the power that becomes heat with (a) a closed center and (b) a tandem center.
+    Find: the power that is converted into heat in the center position with (a) the closed center and (b) a tandem center.
 
-    **Step 1. Flow in consistent units.**
-
-    \[
-    Q = 45\ \frac{\text{L}}{\text{min}} \times \frac{1\ \text{m}^3}{1{,}000\ \text{L}} \times \frac{1\ \text{min}}{60\ \text{s}} = 0.00075\ \frac{\text{m}^3}{\text{s}}
-    \]
-
-    **Step 2. Closed center.** The full flow passes the relief valve at 17.5 MPa.
+    Step 1: Flow rate in the units of the calculation.
 
     \[
-    P = p \times Q = 17{,}500{,}000\ \frac{\text{N}}{\text{m}^2} \times 0.00075\ \frac{\text{m}^3}{\text{s}} = 13{,}125\ \text{W} = 13.1\ \text{kW}
+    Q = 40\ \frac{\text{L}}{\text{min}} \times \frac{1\ \text{m}^3}{1{,}000\ \text{L}} \times \frac{1\ \text{min}}{60\ \text{s}} = 0.000667\ \frac{\text{m}^3}{\text{s}}
     \]
 
-    **Step 3. Tandem center.** The full flow passes the valve at 0.4 MPa.
+    Step 2: Closed center. The full flow rate passes the relief valve at 17.5 MPa.
 
     \[
-    P = 400{,}000\ \frac{\text{N}}{\text{m}^2} \times 0.00075\ \frac{\text{m}^3}{\text{s}} = 300\ \text{W} = 0.3\ \text{kW}
+    P = 17{,}500{,}000\ \frac{\text{N}}{\text{m}^2} \times 0.000667\ \frac{\text{m}^3}{\text{s}} = 11{,}700\ \text{W} = 11.7\ \text{kW}
     \]
 
-    **What the answer means:** with the closed center, 13.1 kW heats the oil whenever the machine waits. That is the heat of thirteen 1,000 W heaters. With the tandem center it is 0.3 kW, about 40 times less.
+    Step 3: Tandem center. The full flow rate passes the valve at 0.4 MPa.
 
-**Assumptions:** the pump has a fixed displacement, and the pressure loss through the tandem center is an example value. The engine supplies this power plus the losses in the pump.
+    \[
+    P = 400{,}000\ \frac{\text{N}}{\text{m}^2} \times 0.000667\ \frac{\text{m}^3}{\text{s}} = 267\ \text{W} = 0.27\ \text{kW}
+    \]
+
+    With the closed center, 11.7 kW heats the oil whenever the machine waits. With a tandem center the value is 0.27 kW, approximately one fortieth.
+
+The pressure loss through the tandem center is an example value. The engine supplies this power and, in addition, the losses of the pump. A log splitter with a two-stage pump (Lesson 8.3) loses less at the relief valve setting, because its large pump is unloaded, but the small pump still delivers its flow rate through the relief valve.
+
+## Back to the log splitter
+
+The question was what differs inside two valves with the same ports and the same lever, and which center position fits which pump.
+
+The spools differ. The valve from the liftgate has a closed center: in the center position its lands block port P. On the liftgate this is correct, because the pump is stopped. On the log splitter the gear pump runs continuously, the flow rate has no path except the relief valve, and 16.1 hp (11.7 kW) heats the oil while the machine waits. The original valve of the log splitter had a tandem center, which connects P to T and blocks A and B. The flow rate returns to the reservoir at low pressure, and the wedge is held.
+
+A fixed displacement pump that runs continuously requires a tandem or open center. A pressure-compensated pump requires a closed center. A person who replaces a valve compares the catalog number or the symbol on the nameplate, not the outside of the valve.
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Tandem or open?"
-    A loader must hold its load when the lever is released, and its gear pump must not heat the oil. Which center fits: tandem or open?
+??? question "Check your understanding 1: Tandem or open"
+    A loader must hold its load when the lever is released, and its gear pump must not heat the oil. Which center position is suitable, tandem or open?
 
-    **Answer:** tandem.
+    Tandem. Both center positions return the pump flow rate to the reservoir at low pressure. Only the tandem center blocks A and B, so only it holds the load.
 
-    **Why:** both centers send the pump flow to the reservoir. Only the tandem center blocks A and B, so only it holds the load.
+??? question "Check your understanding 2: A valve for the wrong system"
+    A valve with a tandem center is added to a tractor with a pressure-compensated pump. Describe the fault.
 
-??? question "Check your understanding 2: The wrong valve on a new tractor"
-    A valve with a tandem center is added to a tractor that has a pressure-compensated pump. What goes wrong?
-
-    **Answer:** the pump flow passes through the tandem center to the reservoir, so the pump runs at full flow all the time and cannot hold its standby pressure. Other valves get little pressure, and the oil heats.
-
-    **Why:** a pressure-compensated pump needs a blocked P port to build pressure and reduce its flow.
+    The pump flow rate returns through the tandem center to the reservoir. The pressure does not increase to the setting of the pump, so the pump delivers its full flow rate continuously, other valves receive too little pressure, and the oil heats. A pressure-compensated pump requires a blocked port P.
 
 ??? question "Check your understanding 3: Float and a raised bucket"
-    A loader is raised 6 ft (2 m). The operator pushes the lever into float. What happens?
+    A loader is raised 6 ft (2 m). The operator moves the lever into float. What happens?
 
-    **Answer:** the loader comes down by its own weight.
+    The loader descends under its own weight. Float connects both ports of the cylinders to the reservoir, so nothing holds the load. Float is not the center position, which blocks the work ports.
 
-    **Why:** float joins both cylinder ports to the reservoir, so nothing holds the load.
+## What to remember
 
-    **A common wrong answer** is "the loader stays, because float is like neutral." Neutral blocks the ports. Float opens them.
-
-## On the farm
-
-**Buying a valve.** Valves for loaders, splitters and implements are sold as "open center" or "closed center". The body and the levers look the same. Read the label or the catalog, and match the valve to the pump of the machine or the tractor. Many valves can be changed from one type to the other with a plug.
-
-**Power beyond.** An open-center valve passes the pump flow on to the reservoir through its center. A fitting called a power beyond sleeve sends that flow to a second valve instead, so that two valves can share one pump.
-
-**Float on a tractor remote.** Use float for implements that must follow the ground, such as a mower, and for single-acting cylinders that come down by their own weight.
-
-## Common mistakes
-
-- **Choosing a valve by its ports and levers only.** The center type must match the pump.
-- **Using a closed center with a gear pump.** The full flow goes through the relief valve, and the oil overheats.
-- **Using a tandem or open center with a pressure-compensated pump.** The pump cannot build its standby pressure.
-- **Mixing up open and tandem.** Both unload the pump. Only the tandem center holds the cylinder.
-- **Treating float as neutral.** Float lets a raised load come down.
-
-## Key points
-
-- The center position decides where the pump flow goes and what the cylinder does.
-- Closed: all ports blocked. Tandem: P to T, cylinder held. Open: all ports joined. Float: A and B to T, P blocked.
-- A fixed pump needs a tandem or an open center. With a blocked P, its full flow goes through the relief valve as heat.
-- A pressure-compensated pump needs a closed center.
-- Heat in the center position is the pressure multiplied by the flow.
-- Float lets an implement follow the ground. It also lets a raised load come down.
+- The center position determines where the pump flow rate goes and what the actuator does.
+- Closed: all ports blocked. Tandem: P to T, actuator held. Open: all ports connected. Float: A and B to T, P blocked.
+- A fixed displacement pump that runs continuously requires a tandem or open center. With a blocked port P, its full flow rate passes the relief valve and is converted into heat.
+- A pressure-compensated pump requires a closed center.
+- A pump that runs only during a motion, as on the liftgate, can work with a closed center.
+- The power that is converted into heat in the center position is the pressure multiplied by the flow rate.
+- Float lets an implement follow the ground. It also lets a raised load descend.
+- Two valves that are the same from the outside can have different center positions. The catalog number and the symbol state the difference.
 
 ## Quick quiz
 
 Select an answer. You can try again as often as you like. Nothing is recorded.
 
-<div class="kq" data-ok="1" markdown>
-**1. Which center blocks all four ports?**
-
-- Closed
-- Tandem
-- Open
-
-In a closed center, P, T, A and B are all blocked.
-{: .why }
-</div>
-
 <div class="kq" data-ok="2" markdown>
-**2. Which center holds the cylinder and also sends the pump flow to the reservoir?**
+**1. Which center position connects P to T and blocks A and B?**
 
 - Closed
 - Tandem
 - Float
 
-A tandem center joins P to T and blocks A and B.
+The tandem center unloads the pump and holds the actuator.
 {: .why }
 </div>
 
-<div class="kq" data-ok="2" markdown>
-**3. A gear pump supplies a valve with a closed center. The lever is in the center. Where does the flow go?**
+<div class="kq" data-ok="3" markdown>
+**2. A gear pump that runs continuously supplies a valve with a closed center. Where does the pump flow rate go in the center position?**
 
-- Through the valve to the reservoir
-- Through the relief valve
-- Nowhere: the pump stops
+- Through the valve to the reservoir at low pressure
+- Into the cylinder
+- Through the relief valve at the relief valve setting
 
-A fixed pump cannot stop its flow, so the pressure rises until the relief valve opens.
+Port P is blocked, so the relief valve is the only path. The hydraulic power is converted into heat.
 {: .why }
 </div>
 
 <div class="kq" data-ok="1" markdown>
-**4. Which center type goes with a pressure-compensated pump?**
+**3. Which center position does a pressure-compensated pump require?**
 
 - Closed
 - Tandem
 - Open
 
-The pump needs a blocked P port to hold its pressure and reduce its flow.
+With port P blocked, the pump holds the pressure and reduces its flow rate to almost zero.
 {: .why }
 </div>
 
 <div class="kq" data-ok="2" markdown>
-**5. A raised loader is put into float. What happens?**
+**4. In which two center positions is the actuator free to move?**
 
-- It stays where it is
-- It comes down by its own weight
-- It rises
+- Closed and tandem
+- Open and float
+- Tandem and float
 
-Float joins both cylinder ports to the reservoir, so nothing holds the load.
+Open and float connect the work ports to the reservoir.
+{: .why }
+</div>
+
+<div class="kq" data-ok="3" markdown>
+**5. An operator moves the lever of a raised loader into float. What happens?**
+
+- The loader is held
+- The loader rises
+- The loader descends under its own weight
+
+Float connects both work ports to the reservoir, so nothing holds the load.
 {: .why }
 </div>
 
 ## Practice questions
 
-??? question "Practice 1: Name the center"
-    Name the center type for each description: (a) all four ports blocked, (b) P joined to T, A and B blocked, (c) A and B joined to T, P blocked, (d) all four ports joined.
+??? question "Practice 1: Name the center position"
+    Name the center position for each description: (a) all four ports blocked, (b) P connected to T, and A and B blocked, (c) A and B connected to T, and P blocked, (d) all four ports connected.
 
-    **Answer:** (a) closed, (b) tandem, (c) float, (d) open.
+    (a) Closed. (b) Tandem. (c) Float. (d) Open.
 
-??? question "Practice 2: Held or free?"
-    For each center type, state if the cylinder is held or free: closed, tandem, open, float.
+??? question "Practice 2: Held or free"
+    For each center position, state whether the actuator is held or free: closed, tandem, open, float.
 
-    **Answer:** closed: held. Tandem: held. Open: free. Float: free.
+    Closed: held. Tandem: held. Open: free. Float: free.
 
-??? question "Practice 3: Heat in the center"
+??? question "Practice 3: Heat in the center position"
     === "US customary"
 
-        A fixed pump gives 8 gpm. The valve has a closed center and the relief valve is set at 2,000 psi. How much power becomes heat while the lever is in the center?
+        A fixed displacement pump delivers 8 gpm. The valve has a closed center, and the relief valve setting is 2,000 psi. Calculate the power that is converted into heat in the center position.
 
-        **Answer:** \( Q = 8 \times 231 / 60 = 30.8 \) in³/s. \( P = 2{,}000 \times 30.8 / 6{,}600 = 9.3 \) hp.
+        \( Q = 8 \times 231 / 60 = 30.8 \) in³/s. \( P = 2{,}000 \times 30.8 = 61{,}600\ \text{in} \cdot \text{lb/s} \), which is 9.3 hp.
 
     === "SI (metric)"
 
-        A fixed pump gives 30 L/min. The valve has a closed center and the relief valve is set at 14 MPa. How much power becomes heat while the lever is in the center?
+        A fixed displacement pump delivers 30 L/min. The valve has a closed center, and the relief valve setting is 14 MPa. Calculate the power that is converted into heat in the center position.
 
-        **Answer:** \( Q = 30 / 60{,}000 = 0.0005 \) m³/s. \( P = 14{,}000{,}000 \times 0.0005 = 7{,}000 \) W = 7 kW.
+        \( Q = 30 / 60{,}000 = 0.0005 \) m³/s. \( P = 14{,}000{,}000 \times 0.0005 = 7{,}000 \) W, which is 7 kW.
 
 ??? question "Practice 4: Match the pump"
-    Which center type goes with (a) a gear pump on a loader, (b) a pressure-compensated pump on a large tractor?
+    State the center position for (a) a loader valve on a tractor with a gear pump, (b) a valve on a large tractor with a pressure-compensated pump, (c) the valve of a power unit whose electric motor runs only while a button is held.
 
-    **Answer:** (a) a tandem center (or an open center where the load need not be held). (b) A closed center.
+    (a) A tandem center, or an open center where the load is not to be held. (b) A closed center. (c) A closed center is suitable, because the pump is stopped in the center position.
 
 ??? question "Practice 5: Float"
-    Give one use of float and one hazard.
+    State one use of float and one hazard.
 
-    **Answer:** use: a mower deck or a loader bucket follows the ground. Hazard: a raised load comes down as soon as the lever enters float.
-
-??? question "Practice 6: Explain"
-    Explain the answer to the practical question at the start of this lesson in two or three sentences.
-
-    **Answer:** the new valve has a closed center, and the splitter has a fixed gear pump. In the center position P is blocked, so the full pump flow goes through the relief valve and all its power becomes heat. A valve with a tandem or open center returns the flow to the reservoir at low pressure.
+    Use: a mower deck or a loader bucket follows the ground. Hazard: a raised load descends as soon as the lever enters float.
 
 ## Challenge problem
 
-A wood splitter has a gear pump of 11 gpm (42 L/min) and a relief valve set at 2,250 psi (15.5 MPa). The owner has two valves: one with a closed center and one with a tandem center that loses 50 psi (0.35 MPa). For each valve, find the power that becomes heat while the splitter waits. Then state which valve to use, and what would have to change to use the other one.
+A log splitter has a gear pump of 13 gpm (50 L/min) and a relief valve setting of 2,250 psi (15.5 MPa). The owner has two valves: one with a closed center, and one with a tandem center that loses 50 psi (0.35 MPa). (a) For each valve, calculate the power that is converted into heat while the log splitter waits. (b) State which valve is correct. (c) State two changes of the machine with which the closed-center valve could be used. (d) The reservoir holds 5 gal (19 L). Explain, without a calculation, why the oil of this machine heats so rapidly with the wrong valve, with reference to Lesson 4.2.
 
 ??? question "What a good answer includes"
-    - US customary: the flow is 42.35 in³/s. Closed center: 2,250 x 42.35 / 6,600 = 14.4 hp. Tandem center: 50 x 42.35 / 6,600 = 0.32 hp.
-    - SI: the flow is 0.0007 m³/s. Closed center: 15,500,000 x 0.0007 = 10,850 W = 10.9 kW. Tandem center: 350,000 x 0.0007 = 245 W = 0.25 kW.
-    - Use the valve with the tandem center.
-    - The closed-center valve needs a pump that reduces its own flow, such as a pressure-compensated pump, or a change of the valve to an open center if the maker allows it.
+    - (a) US customary: the flow rate is 50.05 in³/s. Closed center: \( 2{,}250 \times 50.05 / 6{,}600 = 17.1 \) hp. Tandem center: \( 50 \times 50.05 / 6{,}600 = 0.38 \) hp. SI: the flow rate is 0.000833 m³/s. Closed center: \( 15{,}500{,}000 \times 0.000833 = 12{,}900 \) W, which is 12.9 kW. Tandem center: \( 350{,}000 \times 0.000833 = 290 \) W.
+    - (b) The valve with the tandem center.
+    - (c) A pump that reduces its own flow rate, such as a pressure-compensated pump, or a relief valve that is vented in the center position (Lesson 8.2), or a change of the valve to an open-center function with the parts that its manufacturer offers.
+    - (d) The reservoir is small in relation to the pump flow rate, so the oil stays in it for only approximately 20 s and has little time and little surface to transfer heat. All of the lost power enters this small volume of oil.
 
 
+*[DCV]: directional control valve
+*[SCV]: selective control valve
 *[psi]: pounds per square inch
 *[MPa]: megapascals
 *[gpm]: gallons per minute
-*[hp]: horsepower
-*[kW]: kilowatts

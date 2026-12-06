@@ -6,6 +6,6 @@ This chapter has 5 lessons:
 
 1. [9.1 The Truck Liftgate: A Valve with Two Positions](01-the-truck-liftgate.md)
 2. [9.2 How a Directional Control Valve Works](02-how-a-dcv-works.md)
-3. [9.3 Center Types: Closed, Tandem, Open and Float](03-center-types.md)
+3. [9.3 Center Positions: Closed, Tandem, Open and Float](03-center-types.md)
 4. [9.4 Solenoid Valves: Control with a Switch](04-solenoid-valves.md)
 5. [9.5 Wiring a Valve and Finding Electrical Faults](05-wiring-a-valve.md)
