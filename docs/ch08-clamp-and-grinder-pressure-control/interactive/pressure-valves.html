@@ -10,8 +10,8 @@
 <body>
 <div class="top">
   <div>
-    <h1>Three more pressure valves</h1>
-    <p class="muted">Choose a valve. Change its setting and operate the circuit. Find what the valve senses and what it does.</p>
+    <h1>Pressure reducing, sequence and counterbalance valves</h1>
+    <p class="muted">Select a valve. Change its setting and operate the circuit. Find the pressure that the valve senses, and what the valve does.</p>
   </div>
   <fieldset class="units"><legend>Units</legend>
     <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
@@ -55,9 +55,9 @@
 </form>
 <div class="stage">
   <section>
-    <h2 class="vh">Cross section of the valve in its circuit (simplified)</h2>
+    <h2 class="vh">ISO symbol, and cross section of the valve in its circuit (simplified)</h2>
     <div class="drawing">
-    <svg id="pic" viewBox="0 0 840 420" role="img" aria-label="A cross section of the chosen valve in its circuit. Reducing valve: a main line, the valve and a branch with a small clamp cylinder. Sequence valve: two cylinders, the second behind the valve. Counterbalance valve: an upright cylinder with a load and the valve in the line under it. The results table gives the pressures and the state of the valve as text.">
+    <svg id="pic" viewBox="-170 0 1010 420" role="img" aria-label="A cross section of the selected valve in its circuit, with the ISO symbol of the valve at the left. Reducing valve: a main line, the valve and a branch with a small clamp cylinder. Sequence valve: two cylinders, the second behind the valve. Counterbalance valve: an upright cylinder with a load and the valve in the line under it. The results table gives the pressures and the state of the valve as text.">
       <defs>
         <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#D3D8DD"/><line x1="0" y1="0" x2="0" y2="7" stroke="#7D8893" stroke-width="1"/></pattern>
         <linearGradient id="steelV" x1="0" x2="1"><stop offset="0" stop-color="#66717C"/><stop offset=".3" stop-color="#C9D0D6"/><stop offset=".5" stop-color="#F1F4F6"/><stop offset=".75" stop-color="#A5AEB7"/><stop offset="1" stop-color="#66717C"/></linearGradient>
@@ -89,10 +89,10 @@
   // US: psi, lb. SI: MPa, kN.
   var SYS = {
     us: { relief: 2500, red: [300, 2000, 50, 800, "psi"], main: [500, 2500, 100, 2000, "psi"], seq: [300, 2000, 50, 1200, "psi"], cb: [500, 2000, 50, 1300, "psi"], pA: 500, pB: 900, pL: 1000, Aclamp: 3.14,
-          txt: "Relief valve 2,500 psi. Sequence circuit: the first cylinder needs 500 psi and the second needs 900 psi. Counterbalance circuit: the load makes 1,000 psi under the piston. Clamp cylinder: bore 2 in.",
+          txt: "Relief valve 2,500 psi. Sequence circuit: the first cylinder requires 500 psi and the second requires 900 psi. Counterbalance circuit: the load produces 1,000 psi under the piston. Clamp cylinder: bore 2 in.",
           fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; }, force: function (p) { return fmt(Math.round(p * 3.1416 / 10) * 10) + " lb"; } },
     si: { relief: 17.5, red: [2, 14, 0.5, 5.5, "MPa"], main: [3.5, 17.5, 0.5, 14, "MPa"], seq: [2, 14, 0.5, 8.5, "MPa"], cb: [3.5, 14, 0.5, 9, "MPa"], pA: 3.5, pB: 6, pL: 7, Aclamp: 1963.5,
-          txt: "Relief valve 17.5 MPa. Sequence circuit: the first cylinder needs 3.5 MPa and the second needs 6 MPa. Counterbalance circuit: the load makes 7 MPa under the piston. Clamp cylinder: bore 50 mm.",
+          txt: "Relief valve 17.5 MPa. Sequence circuit: the first cylinder requires 3.5 MPa and the second requires 6 MPa. Counterbalance circuit: the load produces 7 MPa under the piston. Clamp cylinder: bore 50 mm.",
           fp: function (p) { return p.toFixed(1) + " MPa"; }, force: function (p) { return (p * 1963.5 / 1000).toFixed(1) + " kN"; } }
   };
   var U = SYS.us, st = { mode: "red", V: 0, M: 0, run: "a" }, a = 0, b = 0, y = 0.8, phase = 0, last = null, lastKey = "";
@@ -152,8 +152,8 @@
     g += xsec({ nc: false, zt: regulating ? 20 + 8 * (1 - st.V / st.M) : 0, cin: col(st.M), cout: col(pb), csense: col(pb), side: "out", flow: false, key: "red" });
     g += lead(560, 318, 498, 312, "Pilot passage") + hcyl(620, 250, 1, col(pb), "Clamp cylinder", FS);
     g += gaugeTxt(40, 220, "Main system", st.M, FS) + gaugeTxt(640, 350, "Branch after the valve", pb, FS) + T(640, 396, "Clamp force " + U.force(pb), "start", ' font-weight="700"');
-    g += T(420, 374, "Pressure-reducing valve", "middle", ' font-weight="700"') + T(420, 374 + 1.2 * FS, regulating ? "spool lifted: it limits the branch" : "fully open", "middle");
-    return { g: g, rows: [["Valve", "Pressure-reducing valve"], ["Main system pressure", U.fp(st.M)], ["Branch pressure", U.fp(pb)], ["Clamp force", U.force(pb)]],
+    g += T(420, 374, "Pressure reducing valve", "middle", ' font-weight="700"') + T(420, 374 + 1.2 * FS, regulating ? "spool lifted: it limits the branch" : "fully open", "middle");
+    return { g: g, rows: [["Valve", "Pressure reducing valve"], ["Main system pressure", U.fp(st.M)], ["Branch pressure", U.fp(pb)], ["Clamp force", U.force(pb)]],
       msg: pb < st.M ? "The valve senses the pressure after it, in the branch. When the branch reaches the setting, the valve closes far enough to hold that pressure. The main system can work at a higher pressure, and the clamp force stays the same." : "The main pressure is below the setting, so the valve is fully open. The branch has the same pressure as the main system." };
   }
   // --- sequence valve ---
@@ -168,11 +168,11 @@
     g += H.pipe([[40, 270], [300, 270]], col(p), run && !doneB ? 1 : 0, phase, 9) + H.pipe([[150, 270], [150, 60], [620, 60]], col(p), run && !doneA ? 1 : 0, phase, 8) + H.pipe([[540, 270], [620, 270]], col(pOut), flowB ? 1 : 0, phase, 9);
     g += xsec({ nc: true, zt: open ? 34 : 0, cin: col(p), cout: col(pOut), csense: col(p), side: "in", flow: flowB, key: "seq" });
     g += lead(250, 330, 343, 316, "Pilot passage", "end");
-    g += hcyl(620, 40, a, col(run ? Math.min(p, doneA ? p : U.pA) : 0), "Cylinder 1: needs " + U.fp(U.pA), FS) + hcyl(620, 250, b, col(open && run ? (doneB ? p : U.pB) : 0), "Cylinder 2: needs " + U.fp(U.pB), FS);
+    g += hcyl(620, 40, a, col(run ? Math.min(p, doneA ? p : U.pA) : 0), "Cylinder 1: requires " + U.fp(U.pA), FS) + hcyl(620, 250, b, col(open && run ? (doneB ? p : U.pB) : 0), "Cylinder 2: requires " + U.fp(U.pB), FS);
     g += gaugeTxt(30, 214, "From the pump", p, FS);
     g += T(420, 374, "Sequence valve", "middle", ' font-weight="700"') + T(420, 374 + 1.2 * FS, open ? "open" : "closed", "middle", early && run && !doneA ? ' fill="#b42318" font-weight="700"' : "");
     return { g: g, rows: [["Valve", "Sequence valve"], ["Pump pressure", U.fp(p)], ["Sequence valve", open ? "Open" : "Closed"], ["Step", step]],
-      msg: !run ? "Select Start. The first cylinder is connected to the pump directly. The second cylinder is behind the sequence valve." : early && !doneA ? "The setting is not above the pressure that the first cylinder needs. The valve opens at once, and both cylinders move together. The order is lost. Set the valve higher." : !doneA ? "The first cylinder moves at the pressure that it needs. This is below the setting, so the sequence valve stays closed and the second cylinder waits." : !doneB ? "The first cylinder has reached its end. The pressure rose to the setting, the sequence valve opened, and the second cylinder now moves. The first cylinder stays clamped at this pressure." : "Both cylinders are at the end. The pressure rises to the relief valve setting. Select Reset.", bad: early && run && !doneA };
+      msg: !run ? "Select Start. The first cylinder is connected to the pump directly. The second cylinder is behind the sequence valve." : early && !doneA ? "The setting is not above the pressure that the first cylinder requires. The valve opens at once, and both cylinders move together. The order is lost. Set the valve higher." : !doneA ? "The first cylinder moves at the pressure that it requires. This is below the setting, so the sequence valve stays closed and the second cylinder waits." : !doneB ? "The first cylinder has reached its end. The pressure rose to the setting, the sequence valve opened, and the second cylinder now moves. The first cylinder stays clamped at this pressure." : "Both cylinders are at the end. The pressure rises to the relief valve setting. Select Reset.", bad: early && run && !doneA };
   }
   // --- counterbalance valve ---
   function cb(FS) {
@@ -192,14 +192,29 @@
     g += T(650, 266, "to the control valve") + T(830, 388, lower ? "from the pump" : "blocked by the control valve", "end");
     g += gaugeTxt(700, 150, "Load pressure", U.pL, FS) + gaugeTxt(700, 205, "Valve setting", st.V, FS);
     return { g: g, moving: moving, weak: weak, rows: [["Valve", "Counterbalance valve"], ["Pressure from the load", U.fp(U.pL)], ["Valve setting", U.fp(st.V)], ["Load", weak ? (y > 0 ? "Comes down by itself" : "On the ground") : lower ? (y > 0 ? "Lowers under control" : "On the ground") : "Held"]],
-      msg: weak ? "The setting is below the pressure that the load makes. The load pushes the valve open and comes down with no command. Set the valve above the load pressure: about 1.3 times is common." : lower ? "The pump pressurizes the top of the cylinder. This pressure reaches the valve through the pilot line and helps to open it. The oil under the piston leaves against the valve, so the load cannot run ahead." : "The setting is above the pressure that the load makes, so the valve stays closed. The load is held, with the lever in Hold or with the engine off.", bad: weak };
+      msg: weak ? "The setting is below the pressure that the load produces. The load pushes the valve open and comes down with no command. Set the valve above the load pressure: approximately 1.3 times is common." : lower ? "The pump pressurizes the top of the cylinder. This pressure reaches the valve through the pilot line and helps to open it. The oil under the piston leaves against the valve, so the load cannot run ahead." : "The setting is above the pressure that the load produces, so the valve stays closed. The load is held, with the lever in Hold or with the engine off.", bad: weak };
+  }
+  // The ISO symbol of the selected valve, beside the cross section (simplified)
+  function iso(mode, FS) {
+    var K = ' stroke="#24292f" stroke-width="2" fill="none"', D = ' stroke="#24292f" stroke-width="1.6" fill="none" stroke-dasharray="6 4"', ax = mode === "red" ? 78 : 66, g = '<line x1="-14" y1="20" x2="-14" y2="400" stroke="#d0d7de"/><g transform="translate(-170 -110)">';
+    g += T(78, 262, "ISO symbol", "middle", ' font-weight="700"');
+    g += '<path d="M78,280 V308 M78,352 V380"' + K + '/><rect x="56" y="308" width="44" height="44" fill="#ffffff" stroke="#24292f" stroke-width="2"/>';
+    g += '<path d="M' + ax + ',314 V338"' + K + '/><path d="M' + ax + ',347 l-5,-10 h10 z" fill="#24292f"/>';
+    g += '<path d="M100,330 l3,-7 l6,14 l6,-14 l6,14 l3,-7" stroke="#24292f" stroke-width="1.8" fill="none"/><path d="M102,344 L124,316" stroke="#24292f" stroke-width="1.8"/><path d="M126,313 l-8,1 l5,6 z" fill="#24292f"/>';
+    if (mode === "red") g += '<path d="M78,366 H38 V330 H56"' + D + '/>';
+    else g += '<path d="M78,294 H38 V330 H56"' + D + '/>';
+    if (mode !== "cb") g += '<path d="M100,346 h36 v12"' + D + '/><path d="M128,358 v6 h16 v-6" stroke="#24292f" stroke-width="1.8" fill="none"/>';
+    else g += '<path d="M10,342 H56"' + D + '/>';
+    g += T(78, 400, mode === "red" ? "Normally open" : "Normally closed", "middle");
+    if (mode === "cb") g += T(10, 330, "Pilot", "start");
+    return g + "</g>";
   }
   var cur = null;
   function draw() {
     if (!(st.V > 0)) return;
-    var FS = H.fit("pic", 840, 420, 15, 17);
+    var FS = H.fit("pic", 1010, 420, 15, 17);
     cur = st.mode === "red" ? red(FS) : st.mode === "seq" ? seq(FS) : cb(FS);
-    $("sys").innerHTML = cur.g;
+    $("sys").innerHTML = cur.g + iso(st.mode, FS);
   }
   function describe() {
     $("out").innerHTML = cur.rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
@@ -235,7 +250,7 @@
   $("reset").addEventListener("click", reset);
   H.onResize = function () { lastKey = ""; };
   H.predict("fall", "Correct.", "Not quite. The load comes down by itself.",
-    "A counterbalance valve holds a load only if its setting is above the pressure that the load makes. Below that, the load pushes the valve open. Try it: choose Counterbalance and lower the setting below the load pressure.");
+    "A counterbalance valve holds a load only if its setting is above the pressure that the load produces. Below that, the load pushes the valve open. Try it: choose Counterbalance and lower the setting below the load pressure.");
   window.__pv = { set: function (v) { if (v.mode !== undefined) setMode(v.mode); if (v.V !== undefined) setV(v.V); if (v.M !== undefined) setM(v.M); if (v.run !== undefined) setRun(v.run); if (v.a !== undefined) a = v.a; if (v.b !== undefined) b = v.b; if (v.y !== undefined) y = v.y; } };
   requestAnimationFrame(tick);
 })();

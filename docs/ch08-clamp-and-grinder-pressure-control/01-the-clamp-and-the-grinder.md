@@ -40,7 +40,7 @@ On the fixture, the jaw requires approximately 300 psi (2 MPa) to move, and the 
 
 ## The sequence valve
 
-A **sequence valve** is a pressure control valve in the line to the second cylinder. It is closed in its normal condition. A pilot line transmits the pressure at its inlet to one side of its valve element, and a spring acts on the other side. The valve opens when the pressure at its inlet reaches the setting of the spring.
+A **sequence valve** is a pressure control valve in the line to the second cylinder. It is normally closed: without pressure, its spring holds it closed. A pilot line transmits the pressure at its inlet to one side of its valve element, and a spring acts on the other side. The valve opens when the pressure at its inlet reaches the setting of the spring.
 
 In the circuit of the fixture, the clamp cylinder is connected directly to port A, and the feed cylinder is connected through the sequence valve. The cycle has two steps.
 
@@ -180,7 +180,7 @@ The sequence valve does not confirm that the blade is in its place. The shop add
 ## What to remember
 
 - Of two cylinders on one line, the cylinder that requires the lower pressure moves first.
-- A sequence valve is closed in its normal condition. It senses the pressure at its inlet and opens at its setting, so a second actuator moves only after this pressure is reached.
+- A sequence valve is normally closed. It senses the pressure at its inlet and opens at its setting, so a second actuator moves only after this pressure is reached.
 - During the second motion, the valve holds the pressure at its inlet, and so at the first cylinder, at the setting or above it.
 - A check valve in parallel permits the return flow.
 - The setting is at least the required force divided by the cross-sectional area of the piston, with a margin. It is above the pressure that moves the first cylinder and clearly below the relief valve setting.

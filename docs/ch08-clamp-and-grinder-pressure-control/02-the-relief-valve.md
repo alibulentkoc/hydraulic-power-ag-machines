@@ -44,10 +44,10 @@ p \times A_\text{seat} > F_\text{spring}
 
 The adjusting screw compresses the spring. A larger compression gives a larger spring force, and the valve opens at a higher pressure. A lock nut holds the screw in its position.
 
-The valve is closed in its normal condition, and it senses the pressure at its inlet. In these two properties it is the same as the sequence valve of Lesson 8.1. Its outlet leads to the reservoir.
+The valve is normally closed, and it senses the pressure at its inlet. In these two properties it is the same as the sequence valve of Lesson 8.1. Its outlet leads to the reservoir.
 
 <figure markdown>
-![The symbol of a relief valve, with notes. A square represents the valve. An arrow inside it is beside the flow line, which shows that the valve is closed in its normal condition. A zigzag line at one side is the spring, and an oblique arrow across it shows that it is adjustable. A dashed line from the inlet to the other side is the pilot line: the pressure at the inlet acts against the spring.](assets/relief-valve-symbol.svg)
+![The symbol of a relief valve, with notes. A square represents the valve. An arrow inside it is beside the flow line, which shows that the valve is normally closed. A zigzag line at one side is the spring, and an oblique arrow across it shows that it is adjustable. A dashed line from the inlet to the other side is the pilot line: the pressure at the inlet acts against the spring.](assets/relief-valve-symbol.svg)
 <figcaption>Figure 8.2-1. The symbol of a relief valve. Simplified.</figcaption>
 </figure>
 
@@ -194,7 +194,7 @@ A pilot-operated relief valve with the same setting stays closed up to approxima
 ??? question "Check your understanding 1: The arrow beside the flow line"
     In the symbol of a relief valve, the arrow is drawn beside the flow line and not in it. What does this show?
 
-    The valve is closed in its normal condition. The symbol shows the valve without pressure: the spring holds the arrow away from the ports until the pressure in the pilot line moves it into the flow line.
+    The valve is normally closed. The symbol shows the valve without pressure: the spring holds the arrow away from the ports until the pressure in the pilot line moves it into the flow line.
 
 ??? question "Check your understanding 2: A slow machine below the setting"
     A machine is slow under a heavy load, and its gauge indicates a pressure slightly below the relief valve setting. Name two possible causes in the relief valve.
@@ -209,7 +209,7 @@ A pilot-operated relief valve with the same setting stays closed up to approxima
 ## What to remember
 
 - In a direct-acting relief valve, the pressure on the seat area acts against a spring. The adjusting screw sets the spring force.
-- The valve is closed in its normal condition, it senses the pressure at its inlet, and its outlet leads to the reservoir.
+- The valve is normally closed, it senses the pressure at its inlet, and its outlet leads to the reservoir.
 - The valve starts to open at the cracking pressure and passes the full pump flow rate at the relief valve setting. The difference is the pressure override.
 - Between the two pressures, a part of the pump flow rate passes the valve. The actuator is slow, and the power of this flow rate is converted into heat.
 - A pilot-operated relief valve has a main stage with a light spring and a small pilot stage. Its pressure override is small.

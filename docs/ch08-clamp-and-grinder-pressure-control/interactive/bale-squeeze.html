@@ -48,7 +48,7 @@
 </form>
 <div class="stage">
   <section>
-    <h2 class="vh">The bale squeeze from the front, and its circuit with ISO 1219 symbols (simplified)</h2>
+    <h2 class="vh">The bale squeeze from the front, and its circuit with symbols in the style of ISO 1219 (simplified)</h2>
     <div class="drawing">
     <svg id="pic" viewBox="0 0 840 420" role="img" aria-label="On the left, a front view of a bale squeeze on a loader: two arms close on a round bale, and the carriage then rises. On the right, the circuit with ISO symbols: a pump, a relief valve, a directional control valve, a clamp cylinder that is connected directly, and lift cylinders behind a sequence valve with a check valve beside it. The results table gives the same information as text.">
       <g id="sys"></g>
@@ -176,7 +176,7 @@
       : a && r.relief ? "The carriage is at the top. The pump flow passes the relief valve and makes heat. Return the lever to Hold."
       : a ? "The arms close first, with all the pump flow. When they touch the bale, the pressure rises. At the setting of the sequence valve, the valve opens and the carriage rises. The clamp keeps at least this pressure during the lift."
       : b ? "The lift cylinders return their oil through the check valve, around the sequence valve. Then the arms open."
-      : "Hold. The valve is in the center position and traps the oil. With this fixed pump and closed-center valve, the pump flow passes the relief valve. Chapter 5 shows better center types.";
+      : "Hold. The valve is in the center position and traps the oil. With this fixed pump and closed-center valve, the pump flow passes the relief valve. Chapter 9 shows better center types.";
     var el = $("status"); el.className = "status" + ((k.early || !k.gripOK) ? " stall" : ""); el.textContent = msg;
   }
   var lastR = { seqOpen: false, relief: false, moving: "" };

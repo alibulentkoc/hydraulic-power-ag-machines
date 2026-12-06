@@ -56,7 +56,7 @@ nav:
       - ch08-clamp-and-grinder-pressure-control/index.md
       - "8.1 The Clamp and the Grinder: Two Motions in a Fixed Order": ch08-clamp-and-grinder-pressure-control/01-the-clamp-and-the-grinder.md
       - "8.2 The Relief Valve": ch08-clamp-and-grinder-pressure-control/02-the-relief-valve.md
-      - "8.3 Reducing, Sequence and Counterbalance Valves": ch08-clamp-and-grinder-pressure-control/03-reducing-sequence-counterbalance.md
+      - "8.3 Pressure Reducing, Sequence, Counterbalance and Unloading Valves": ch08-clamp-and-grinder-pressure-control/03-reducing-sequence-counterbalance-unloading.md
       - "In the lab: pressure control": ch08-clamp-and-grinder-pressure-control/lab-pressure-control.md
   - "9. The Liftgate: Directional Control Valves":
       - ch09-liftgate-directional-control/index.md
