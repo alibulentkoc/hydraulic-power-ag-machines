@@ -2,176 +2,178 @@
 
 <p class="lesson-path">Chapter 9. The Liftgate: Directional Control Valves | Lesson 9.2 of 5</p>
 
-**A practical question.** A catalog describes a loader valve as "4/3, spring centered, lever operated". A circuit diagram shows it as three boxes in a row with arrows inside. What do the numbers mean, and how do you read the three boxes?
+A larger liftgate has a platform that folds up against the rear of the truck body for the road. A double-acting cylinder tilts the platform in both directions, with power in both. The driver has a lever with three positions: one opens the platform, one closes it, and when the lever is released the platform stops where it is. The lowering valve of Lesson 9.1 cannot do this. It opens and closes one path. The parts catalog describes the new valve as "4/3, lever operated, spring centered".
 
-## What you will be able to do
+The question for this lesson: how does one valve send oil to either end of a cylinder, return the oil from the other end and stop the cylinder between, and how is all of this read from its name and its symbol?
 
 After this lesson, you will be able to:
 
-- Explain what a directional control valve does.
-- Describe how a spool connects and blocks the ports of a valve.
+- State what a directional control valve does, and what it does not do.
 - Name the four ports P, T, A and B.
-- State what "ways" and "positions" mean, and read a name such as 4/3.
-- Read the ISO symbol of a directional control valve, with its actuators.
-- Explain what spring centering and a detent do.
+- Describe how a spool connects and blocks the ports.
+- Read a name such as 4/3, and state the number of ports and positions.
+- Read the symbol of a directional control valve, with its actuation.
+- Explain the functions of centering springs and of a detent.
 
-## Before you start
+The lesson builds on earlier lessons: the lowering valve with two ports and two positions, and the reading of its symbol (Lesson 9.1); the three positions of the DCV of the shop press, and the cap end and the rod end of a cylinder (Lesson 4.1); the spool and its clearance (Lesson 6.1); and a valve with a seat seals almost completely, and a spool does not (Lesson 9.1).
 
-This lesson uses these ideas:
+## Move the spool
 
-- The DCV sends oil to raise, hold or lower a load (Lesson 4.1).
-- A double-acting cylinder has a cap-end port and a rod-end port (Lesson 10.1).
-- Reversing the flow reverses a motor (Lesson 13.1).
+The animation shows a directional control valve as a section view, with the cylinder that it controls. Its ISO symbol is at the right, and the box of the present position is marked.
 
-## What the valve does
+<iframe class="interactive" src="interactive/spool-valve.html" title="Inside a spool valve: a lever with Extend, Center and Retract, a section view of a spool valve with its five grooves and a cylinder, the oil colored by pressure, the ISO symbol with the active box marked, and tiles that state which ports are connected"></iframe>
 
-A **directional control valve** (DCV) chooses the path of the oil. It does three things for an actuator: it starts the motion, it stops the motion, and it chooses the direction. It does not set the force. The load sets the pressure, and the pressure sets the force. In its simple form it also does not set the speed: the flow sets the speed.
+[Open the animation in a new tab](interactive/spool-valve.html){target="_blank" rel="noopener"}
+
+1. Answer the prediction question at the top.
+2. With the lever in **Center**, find the three wide sections of the spool. Find the grooves that they cover.
+3. Select **Extend**. Follow the oil from port P to the cylinder, and follow the oil from the other end of the cylinder to port T.
+4. Find the marked box of the ISO symbol, and compare its arrows with the paths of the oil.
+5. Select **Center** before the cylinder reaches its end. Read what holds the cylinder.
+6. Select **Retract**. State what has changed in the valve and in the symbol.
+
+## What a directional control valve does
+
+A **directional control valve (DCV)** selects the path of the oil. For an actuator it does three things: it starts the motion, it stops the motion, and it selects the direction of the motion.
+
+It does not determine the force. The load determines the pressure, and the pressure on the piston area gives the force. In its simple form it does not determine the speed either: the flow rate of the pump does.
 
 ## The four ports
 
-Most DCVs for a double-acting cylinder or a motor have four ports:
+A DCV for a double-acting cylinder has four ports.
 
 <p class="table-caption">Table 9.2-1. The ports of a directional control valve.</p>
 
-| Port | Name | Connects to |
+| Port | Name | Connected to |
 | --- | --- | --- |
-| P | Pressure | The pump |
-| T | Tank | The reservoir |
+| P | Pressure port | The pump |
+| T | Tank port | The reservoir |
 | A | Work port A | One port of the actuator |
 | B | Work port B | The other port of the actuator |
 
+A double-acting cylinder receives oil at one end and returns oil from the other end at the same time. The valve therefore makes two connections in each working position: the pump to one work port, and the other work port to the reservoir.
+
 ## The spool
 
-Inside the valve body is a round bore with grooves that lead to the ports. A **spool** slides in the bore. The spool has thick parts, called **lands**, that fit the bore closely, and thin parts between them.
+The valve body has a round bore, and grooves in the wall of the bore lead to the ports. A **spool** slides in the bore. Its wide sections are the **lands**, which fit the bore closely. Narrow sections are between them.
 
-- A land that sits over a groove **blocks** that port.
-- A thin part of the spool **connects** the grooves that it spans.
+- A land that covers a groove blocks the port of this groove.
+- A narrow section connects the grooves that it spans.
 
-When the spool moves a short distance, different grooves are connected. One movement of the lever changes all the paths at the same time.
+A short movement of the spool changes all connections at the same time. In the animation, the valve has five grooves for four ports: the pump groove in the center, a work groove at each side of it, and a reservoir groove at each end. A passage inside the body joins the two reservoir grooves to the one port T.
 
-The lands do not have seals. The spool fits the bore with a clearance of a few thousandths of a millimeter. This close fit has two results. A little oil always leaks past the lands. And a small particle of dirt can score the spool or make it stick, which is one reason why the oil must be clean (Chapter 20).
+The lands have no seals. They fit the bore with a clearance of a few micrometers, as Lesson 6.1 described. Two consequences follow. A small quantity of oil always leaks past the lands, so a spool valve alone does not hold a load for a long time. And fine particles in the clearance make the spool stick.
 
-## Ways and positions
+## Ports and positions in the name
 
-Two numbers name a DCV:
+Two numbers name a DCV.
 
-- The number of **ways** is the number of main ports. A valve with P, T, A and B is a 4-way valve.
-- The number of **positions** is the number of places where the spool can stay. A valve with extend, center and retract has 3 positions.
+- The first is the number of main ports. In North America these are often called **ways**: a valve with P, T, A and B is a 4-way valve.
+- The second is the number of **positions** in which the spool can stay.
 
-The name is written as ways/positions. A **4/3 valve** has 4 ports and 3 positions. A 4/2 valve has no center position: the actuator always moves one way or the other. A 3/2 valve has P, T and one work port, for a single-acting cylinder.
+A **4/3 valve** has four ports and three positions. The lowering valve of Lesson 9.1 is a 2/2 valve.
+
+<p class="table-caption">Table 9.2-2. Common directional control valves.</p>
+
+| Name | Ports and positions | Typical use |
+| --- | --- | --- |
+| 2/2 | Two ports, two positions | Opens and closes one line: the lowering valve of a liftgate |
+| 3/2 | Three ports (P, T and one work port), two positions | A single-acting cylinder: pressure or return |
+| 4/2 | Four ports, two positions | A double-acting cylinder that is always at one end or the other: a clamp |
+| 4/3 | Four ports, three positions | A double-acting cylinder or a hydraulic motor that must also stop: the platform cylinder, a loader |
 
 ## Reading the symbol
 
 <figure markdown>
-![The ISO symbol of a 4/3 directional control valve. Three boxes stand in a row. The left box has two straight arrows, the center box has four blocked ports, and the right box has two crossed arrows. The port letters A and B are above the center box, and P and T are below it. A lever is drawn at the left end and a spring at each end.](assets/dcv-symbol.svg)
-<figcaption>Figure 9.2-1. How to read the ISO symbol of a 4/3 directional control valve.</figcaption>
+![The symbol of a directional control valve with four ports and three positions. Three boxes are in a row. The left box has two straight arrows, the center box has four blocked ports, and the right box has two crossed arrows. The port letters A and B are above the center box, and P and T are below it. A lever is drawn at the left end and a spring at each end.](assets/dcv-symbol.svg)
+<figcaption>Figure 9.2-1. The symbol of a 4/3 directional control valve. Simplified.</figcaption>
 </figure>
 
-Read the symbol with these rules:
+The rules are those of Lesson 9.1, applied to more ports and more positions.
 
-1. **One box for each position.** Three boxes mean three positions.
-2. **The lines to the ports touch one box only.** That box shows the position in which the valve rests, usually the center.
-3. **Arrows inside a box show the paths** in that position. A short line with a bar across its end is a blocked port.
-4. **To see another position, slide the row of boxes** in your mind until that box is at the port lines.
-5. **The ends of the row show what moves the spool:** a lever, a pedal, a solenoid or a pilot pressure. A zigzag line is a spring.
+1. The symbol has one box for each position. Three boxes show three positions.
+2. The lines to the ports are drawn at one box only. This box is the normal position, in which the valve stays when no command acts. For a valve with three positions it is usually the center box.
+3. Inside a box, an arrow shows a connection in this position. A short line with a crossbar shows a blocked port.
+4. For another position, slide the row of boxes in your mind until that box is at the port lines.
+5. The two ends of the row show the actuation: the devices that move the spool. A zigzag line is a spring.
 
-## What moves the spool
+In Figure 9.2-1, the box with straight arrows connects P to A and B to T. The box with crossed arrows connects P to B and A to T, which reverses the actuator. The center box blocks all four ports. Lesson 9.3 treats other center positions.
 
-<p class="table-caption">Table 9.2-2. Ways to move and hold a spool.</p>
+## Actuation: what moves the spool
 
-| Part | What it does | Where you find it |
+<p class="table-caption">Table 9.2-3. Devices that move a spool or hold it.</p>
+
+| Device | Function | Typical use |
 | --- | --- | --- |
-| Lever | The operator moves the spool by hand | Loader valves, older tractor remotes |
-| Solenoid | An electric coil pulls the spool | Valves with switches or a joystick (Chapter 9) |
-| Pilot pressure | A small oil pressure pushes the spool | Large valves, joystick controls |
-| Centering springs | Return the spool to the center when the operator lets go | Most loader and implement valves |
-| Detent | A catch that holds the spool in a position until the operator moves it back | Tractor remote valves that run a motor |
+| Lever | The operator moves the spool by hand | Loader valves, older tractor DCVs (SCVs) |
+| Solenoid | An energized coil moves the spool | Valves that a switch, a joystick or a controller operates (Lesson 9.4) |
+| Pilot pressure | A low oil pressure on the end of the spool moves it | Large valves, joystick controls |
+| Centering springs | Return the spool to the center position when the command stops | Most loader and implement valves |
+| Detent | A catch that holds the spool in a position until the operator moves it back | Tractor DCVs (SCVs) that supply a hydraulic motor |
 
-With **spring centering**, the motion stops when the operator lets go of the lever. This is a safety feature for a loader. With a **detent**, the valve stays where it is put, so the operator does not have to hold the lever while a motor runs. Many tractor valves release the detent by themselves when the pressure rises at the end of a cylinder stroke.
+With **spring centering**, the motion stops when the operator releases the lever. For a loader or the platform of a liftgate, this is a safety property. With a **detent**, the valve stays in the position that the operator selected, so the operator does not hold the lever while a hydraulic motor runs for hours. Many tractor valves release the detent automatically when the pressure increases at the end of a cylinder stroke.
 
-## See it work
+## Directional control valves on machines
 
-A 4/3 valve controls a cylinder. The section view and the ISO symbol change together. Predict first, then try each step.
+Each pair of couplers at the rear of a tractor is connected to the ports A and B of one tractor DCV (SCV). A lever or a switch in the cab moves its spool. Many of these valves have a fourth position, float, which Lesson 9.3 explains.
 
-<iframe class="interactive" src="interactive/spool-valve.html" title="Inside a spool valve: a lever with extend, center and retract, a section view of a spool valve with its five grooves and a cylinder, the oil colored by pressure, the ISO symbol with the active box marked, and a table that states which ports are connected"></iframe>
+A loader valve usually has two spools in one body, one for the lift cylinders and one for the bucket cylinders. Larger machines have several valve sections side by side, with one P connection and one T connection for the whole assembly.
 
-[Open the animation in a new tab](interactive/spool-valve.html){target="_blank" rel="noopener"}
+A lever that does not return to its center position, or returns slowly, is the sign of a spool that sticks. Particles, deposits from overheated oil and a bent linkage are possible causes. A spool that stays in a working position keeps the actuator in motion, so the machine is repaired before further use (Lesson 6.1).
 
-**Try this:**
+## Worked example: read a name and a symbol
 
-1. Answer the prediction question at the top.
-2. With the lever in **Center**, find the three lands of the spool. Find which grooves they cover.
-3. Select **Extend**. Follow the red oil from P to the cylinder. Follow the blue oil back to T.
-4. Look at the ISO symbol. Find the box that is marked, and compare its arrows with the oil paths.
-5. Select **Center** before the cylinder reaches its end. Read what holds the cylinder.
-6. Select **Retract**. Find what changed in the valve and in the symbol.
+The valve of the folding platform is described as "4/3, lever operated, spring centered". The center box of its symbol shows four short lines with crossbars.
 
-The table and the tiles state the same results as text.
+Step 1: Ports. The first number is 4. The valve has the four ports P, T, A and B.
 
-## Worked example: read a valve name and symbol
+Step 2: Positions. The second number is 3. The spool has three positions, and the symbol has three boxes.
 
-A valve is described as "4/3, lever operated, spring centered". Its center box shows four short lines with bars.
+Step 3: Normal position. "Spring centered" states that springs hold the spool in the center position when nobody moves the lever. The port lines are drawn at the center box.
 
-**Step 1. Ways.** The first number is 4: the valve has four ports, P, T, A and B.
+Step 4: The center box. Four lines with crossbars show that all four ports are blocked. The oil in both ends of the cylinder is trapped, and the platform stops. The pump port is blocked as well, which has a consequence for the pump that Lesson 9.3 treats.
 
-**Step 2. Positions.** The second number is 3: the spool has three positions, so the symbol has three boxes.
+Step 5: The outer boxes. One box has straight arrows: P to A and B to T. The other has crossed arrows: P to B and A to T. They move the cylinder in opposite directions.
 
-**Step 3. The rest position.** "Spring centered" means that springs hold the spool in the center box when no one moves the lever. The port lines are drawn at the center box.
+Step 6: Actuation. A lever is drawn at one end and a spring at each end. The driver moves the spool by hand, and the springs return it.
 
-**Step 4. The center box.** Four lines with bars mean that all four ports are blocked in the center. The cylinder is held. This is a closed center (Lesson 9.3).
+This valve opens, stops and closes the platform, and the platform stops when the driver releases the lever.
 
-**Step 5. The other boxes.** One box has straight arrows: P to A and B to T. The other has crossed arrows: P to B and A to T. They move the actuator in opposite directions.
+## Back to the folding platform
 
-**What the answer means:** this valve extends, holds and retracts a double-acting cylinder, and the cylinder stops when the operator lets go of the lever. This answers the practical question.
+The question was how one valve sends oil to either end of a cylinder, returns the oil from the other end and stops the cylinder between, and how this is read from its name and its symbol.
+
+A spool with three lands slides in a bore with five grooves. In one outer position, a narrow section of the spool connects the pump groove with work port A, and another connects work port B with a reservoir groove. In the other outer position, the connections are exchanged. In the center position, the lands cover the pump groove and both reservoir grooves, so all ports are blocked and the cylinder stops.
+
+The name 4/3 states four ports and three positions. The symbol shows each position as a box, with arrows for the connections and crossbars for blocked ports, and with the lever and the springs at its ends. The spool leaks slightly, so the platform is held by this valve for the minutes of loading, and by a mechanical latch for the road.
 
 ## Check your understanding
 
 ??? question "Check your understanding 1: Force and the DCV"
-    An operator wants a loader to lift more. Can a different position of the DCV lever give more force?
+    An operator wants a loader to lift a heavier load. Can another position of the lever of the DCV give more force?
 
-    **Answer:** no.
-
-    **Why:** the DCV only chooses the path of the oil. The force comes from the pressure on the piston area, and the relief valve limits the pressure.
+    No. The DCV only selects the path of the oil. The force is the pressure multiplied by the area of the piston, and the relief valve limits the pressure.
 
 ??? question "Check your understanding 2: A 4/2 valve"
-    A valve is named 4/2. How many boxes does its symbol have, and what can it not do?
+    A valve is named 4/2. How many boxes does its symbol have, and what can this valve not do?
 
-    **Answer:** two boxes. It cannot stop the actuator in the middle of its travel.
-
-    **Why:** with two positions, the valve always connects P to A or P to B. There is no center position.
+    Two boxes. It cannot stop the actuator between the ends of its travel, because it has no center position. In each position it connects the pump to one of the work ports.
 
 ??? question "Check your understanding 3: Crossed arrows"
-    In one box of a symbol, the arrows are crossed. What does this box do?
+    One box of a symbol shows two crossed arrows. State the connections of this box.
 
-    **Answer:** it connects P to B and A to T.
+    P to B, and A to T. It reverses the connections of the box with straight arrows, so the actuator moves in the opposite direction.
 
-    **Why:** the crossed box reverses the connections of the straight box, so the actuator moves the other way.
+## What to remember
 
-## On the farm
-
-**The tractor remote valve.** Each pair of couplers at the rear of a tractor is the A and B port of one tractor DCV (SCV). The lever or the switch in the cab moves its spool. Many of these valves have four positions: extend, neutral, retract and float (Lesson 9.3).
-
-**Valve stacks.** A loader valve is usually two spool valves in one body: one for lift and one for the bucket. Larger machines stack several valve sections side by side, with one P and one T connection for the whole stack.
-
-**A sticking spool.** If a lever does not return to the center, or returns slowly, the spool may be sticking. Dirt, varnish from overheated oil, or a bent linkage can cause it. A spool that sticks in a working position keeps the actuator moving, so repair it before the machine is used.
-
-## Common mistakes
-
-- **Expecting the DCV to give more force.** It only chooses the path. Pressure and area give the force.
-- **Counting the boxes as ports.** Boxes are positions. Count the port lines on one box for the ways.
-- **Reading all three boxes at the same time.** Only the box at the port lines is active.
-- **Thinking that a land seals like an O-ring.** It is a close fit. A little oil always leaks past it.
-- **Ignoring a lever that returns slowly.** A sticking spool can keep an actuator moving.
-
-## Key points
-
-- A directional control valve starts, stops and reverses an actuator. It does not set the force.
-- The ports are P (pump), T (reservoir), A and B (actuator).
-- A spool with lands slides in a bore. A land blocks a port, and a thin part connects ports.
-- A valve is named by ways/positions. A 4/3 valve has 4 ports and 3 positions.
-- In the ISO symbol, each box is one position. The port lines touch the rest position. Arrows show paths, and a bar shows a blocked port.
-- Springs return the spool to the center. A detent holds it in a position.
-- The spool has no seals, so it leaks a little and it needs clean oil.
+- A directional control valve starts, stops and reverses an actuator. It does not determine the force.
+- The ports are P (pump), T (reservoir), and A and B (actuator).
+- A spool with lands slides in a bore. A land blocks a groove, and a narrow section connects grooves.
+- The name states ports/positions. A 4/3 valve has four ports and three positions. Ports are also called ways.
+- In the symbol, each box is one position. The port lines are drawn at the normal position. An arrow is a connection, and a crossbar is a blocked port.
+- The ends of the symbol show the actuation: lever, solenoid, pilot pressure, spring or detent.
+- Centering springs return the spool when the command stops. A detent holds it.
+- A spool has no seals. It leaks slightly, and it requires clean oil.
 
 ## Quick quiz
 
@@ -180,100 +182,96 @@ Select an answer. You can try again as often as you like. Nothing is recorded.
 <div class="kq" data-ok="2" markdown>
 **1. What does a directional control valve do?**
 
-- It sets the largest pressure
+- It limits the pressure
 - It starts, stops and reverses an actuator
-- It makes the flow
+- It produces the flow rate
 
-It chooses the path of the oil. The relief valve limits the pressure, and the pump makes the flow.
+It selects the path of the oil. The relief valve limits the pressure, and the pump produces the flow rate.
 {: .why }
 </div>
 
 <div class="kq" data-ok="2" markdown>
-**2. What does port T connect to?**
+**2. To which component is port T connected?**
 
 - The pump
 - The reservoir
 - The cylinder
 
-T stands for tank, another word for the reservoir.
+T stands for tank, which is another word for the reservoir.
 {: .why }
 </div>
 
 <div class="kq" data-ok="2" markdown>
-**3. A valve is named 4/3. What does this mean?**
+**3. A valve is named 4/3. What does the name state?**
 
-- 4 positions and 3 ports
-- 4 ports and 3 positions
-- 4 levers and 3 springs
+- Four positions and three ports
+- Four ports and three positions
+- Four levers and three springs
 
-The name is ways/positions.
+The first number is the number of ports, and the second is the number of positions.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**4. In the symbol of a valve, what does a short line with a crossbar show?**
+
+- A blocked port
+- A spring
+- A connection to the reservoir
+
+An arrow shows a connection, and a crossbar shows a blocked port.
 {: .why }
 </div>
 
 <div class="kq" data-ok="2" markdown>
-**4. In an ISO valve symbol, what does each box show?**
-
-- One port
-- One position of the spool
-- One spring
-
-A valve with three positions has three boxes.
-{: .why }
-</div>
-
-<div class="kq" data-ok="2" markdown>
-**5. What do centering springs do?**
+**5. What is the function of centering springs?**
 
 - They hold the spool in a working position
-- They return the spool to the center when the lever is released
-- They set the pressure
+- They return the spool to the center position when the lever is released
+- They determine the pressure
 
-With spring centering, the motion stops when the operator lets go.
+With spring centering, the motion stops when the operator releases the lever.
 {: .why }
 </div>
 
 ## Practice questions
 
-??? question "Practice 1: Name the ports"
-    State what each port letter connects to: P, T, A, B.
+??? question "Practice 1: Ports and positions"
+    State the number of ports and the number of positions of each valve: (a) 4/3, (b) 4/2, (c) 3/2, (d) 2/2.
 
-    **Answer:** P to the pump, T to the reservoir, A and B to the two ports of the actuator.
+    (a) Four ports and three positions. (b) Four ports and two positions. (c) Three ports and two positions. (d) Two ports and two positions.
 
-??? question "Practice 2: Ways and positions"
-    State the number of ports and the number of positions of each valve: (a) 4/3, (b) 4/2, (c) 3/2.
+??? question "Practice 2: Select a valve"
+    Select a valve from Table 9.2-2 for each use: (a) a double-acting cylinder that must stop at any point of its stroke, (b) a single-acting cylinder that is raised by the pump and lowered by its load, (c) a clamp that is always completely open or completely closed.
 
-    **Answer:** (a) 4 ports and 3 positions, (b) 4 ports and 2 positions, (c) 3 ports and 2 positions.
+    (a) A 4/3 valve. (b) A 3/2 valve, or a valve with three ports and three positions if the cylinder must also hold. (c) A 4/2 valve.
 
-??? question "Practice 3: Which valve?"
-    Choose a valve for each use: (a) a double-acting cylinder that must stop anywhere in its stroke, (b) a single-acting cylinder that is raised and lowered, (c) a clamp that is always fully open or fully closed.
+??? question "Practice 3: Spring or detent"
+    Select the suitable device for each use: (a) the lift valve of a loader, (b) a valve that supplies the hydraulic motor of a planter fan for hours.
 
-    **Answer:** (a) a 4/3 valve, (b) a 3-way valve, with two or three positions, (c) a 4/2 valve.
+    (a) Centering springs, so that the loader stops when the operator releases the lever. (b) A detent, so that the operator does not hold the lever.
 
-??? question "Practice 4: Spring or detent?"
-    Which feature fits each use: (a) a loader lift valve, (b) a valve that runs a planter fan for hours?
+??? question "Practice 4: The lands"
+    In the center position of the valve in the animation, which grooves do the three lands cover, and why are ports A and B blocked?
 
-    **Answer:** (a) spring centering, so that the loader stops when the operator lets go. (b) A detent, so that the operator does not have to hold the lever.
+    The lands cover the pump groove and the two reservoir grooves. Ports A and B open into the closed spaces between the lands, which have no connection to another groove.
 
-??? question "Practice 5: Lands"
-    In the center position of the valve in the animation, which grooves do the three lands cover?
+??? question "Practice 5: A platform that creeps"
+    The folding platform of this lesson is left half open with the lever released. After one hour it has moved slightly. Explain, with reference to the construction of the valve.
 
-    **Answer:** the two reservoir grooves and the pump groove. Ports A and B open only into the closed spaces between the lands, so they are blocked.
-
-??? question "Practice 6: Explain"
-    Explain the answer to the practical question at the start of this lesson in two or three sentences.
-
-    **Answer:** 4/3 means four ports (P, T, A, B) and three positions. Each box of the symbol is one position: one extends the cylinder, the center one holds it, and one retracts it. Springs return the spool to the center box when the operator lets go of the lever.
+    The spool has a small clearance in its bore and no seals. The weight of the platform pressurizes the oil in one end of the cylinder, and a small quantity leaks past the lands. A valve with a seat, or a mechanical latch, is required to hold a load for a long time.
 
 ## Challenge problem
 
-Draw the ISO symbol of a 4/3 valve with a lever, centering springs and a closed center. Label the four ports. Then describe in words what each box does to a double-acting cylinder, and state which box is active when no one touches the lever.
+Draw the symbol of a 4/3 valve with a lever, centering springs and a center position that blocks all four ports. Label the ports. Then describe in words what each box does to a double-acting cylinder, and state which box is at the port lines when nobody moves the lever. Finally, state how the symbol changes if a solenoid at each end replaces the lever.
 
 ??? question "What a good answer includes"
     - Three boxes in a row, with the port lines at the center box: A and B above, P and T below.
-    - One outer box with two straight arrows (P to A, B to T) and the other with crossed arrows (P to B, A to T).
-    - A center box with four blocked ports: short lines with bars.
+    - One outer box with two straight arrows (P to A, B to T), and the other with crossed arrows (P to B, A to T).
+    - A center box with four blocked ports: short lines with crossbars.
     - A lever at one end and a spring at each end.
-    - The center box is active at rest and holds the cylinder. The outer boxes extend and retract it.
+    - The center box is at the port lines without a command and holds the cylinder. The outer boxes extend and retract it.
+    - With solenoids, a small rectangle with an oblique line is drawn at each end in place of the lever, and the springs stay.
 
 
 *[DCV]: directional control valve
