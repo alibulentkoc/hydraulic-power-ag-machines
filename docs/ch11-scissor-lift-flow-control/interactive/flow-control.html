@@ -10,15 +10,15 @@
 <body>
 <div class="top">
   <div>
-    <h1>A flow control valve sets the speed</h1>
-    <p class="muted">A fixed pump supplies a cylinder through a flow control valve. Turn the needle, change the load and choose the valve type. Find where the pump flow goes.</p>
+    <h1>A flow control valve limits the flow rate</h1>
+    <p class="muted">A fixed-displacement pump supplies a cylinder through this valve. Change the opening, the load and the type of valve.</p>
   </div>
   <fieldset class="units"><legend>Units</legend>
     <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
   </fieldset>
 </div>
 <details class="predict" id="predBox" open>
-  <summary><strong>Predict first.</strong> A needle valve is partly closed, and the cylinder moves slower. The pump still gives its full flow. Where does the rest of the flow go?</summary>
+  <summary><strong>Predict first.</strong> A needle valve is partly closed, and the cylinder moves more slowly. The pump still delivers its full flow rate. Where does the rest of the flow go?</summary>
   <div class="radios" role="group" aria-label="Prediction">
     <label><input type="radio" name="pred" value="pump"> It stays in the pump</label>
     <label><input type="radio" name="pred" value="relief"> Through the relief valve</label>
@@ -29,15 +29,15 @@
 </details>
 <form class="bar" onsubmit="return false">
   <fieldset class="grow">
-    <legend>Valve opening</legend>
+    <legend>Opening of the valve</legend>
     <div class="row"><input type="range" id="or" aria-label="Valve opening slider"><input type="number" id="on" aria-label="Valve opening"><span class="unit" id="ou">%</span></div>
   </fieldset>
   <fieldset class="grow">
-    <legend>Pressure that the load needs</legend>
-    <div class="row"><input type="range" id="Lr" aria-label="Load pressure slider"><input type="number" id="Ln" aria-label="Pressure that the load needs"><span class="unit" id="Lu">psi</span></div>
+    <legend>Pressure that the load requires</legend>
+    <div class="row"><input type="range" id="Lr" aria-label="Load pressure slider"><input type="number" id="Ln" aria-label="Pressure that the load requires"><span class="unit" id="Lu">psi</span></div>
   </fieldset>
   <fieldset>
-    <legend>Valve type</legend>
+    <legend>Type of valve</legend>
     <div class="lever">
       <button type="button" data-type="needle" aria-pressed="true">Needle valve</button>
       <button type="button" data-type="comp" aria-pressed="false">Pressure-compensated</button>
@@ -47,9 +47,9 @@
 </form>
 <div class="stage">
   <section>
-    <h2 class="vh">Cross section of the valve (simplified)</h2>
+    <h2 class="vh">Section view of the valve, and its symbol (simplified)</h2>
     <div class="drawing">
-    <svg id="pic" viewBox="0 0 840 420" role="img" aria-label="A cross section of the flow control valve. Oil from the pump enters at the left, passes the gap between a tapered needle and its seat, and leaves at the right to the cylinder. A knob turns the needle up and down. The pressure-compensated valve also has a spool with a spring before the needle. The results table gives the flows, the pressures, the speed and the heat as text.">
+    <svg id="pic" viewBox="0 0 840 420" role="img" aria-label="A section view of the flow control valve, with its symbol at the upper right. Oil from the pump enters at the left, passes the gap between a tapered needle and its seat, and leaves at the right to the cylinder. A knob turns the needle up and down. The pressure-compensated valve also has a spool with a spring before the needle. The results table states the flow rates, the pressures, the speed and the heat.">
       <defs>
         <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#D3D8DD"/><line x1="0" y1="0" x2="0" y2="7" stroke="#7D8893" stroke-width="1"/></pattern>
         <linearGradient id="steelV" x1="0" x2="1"><stop offset="0" stop-color="#66717C"/><stop offset=".3" stop-color="#C9D0D6"/><stop offset=".5" stop-color="#F1F4F6"/><stop offset=".75" stop-color="#A5AEB7"/><stop offset="1" stop-color="#66717C"/></linearGradient>
@@ -59,7 +59,7 @@
       <g id="sys"></g>
     </svg>
     </div>
-    <p class="cap">Red = pressure before the valve. Gold = pressure after the needle. In the pressure-compensated valve, orange = pressure between the spool and the needle, and the thin passages carry the two pressures to the ends of the spool. Hatching = cut metal. The dashes move faster when more oil flows. Not to scale.</p>
+    <p class="cap">Red = pressure before the valve. Gold = pressure after the needle. In the pressure-compensated valve, orange = pressure between the spool and the needle, and the thin passages carry the two pressures to the ends of the spool. Hatching = cut metal. The dashes move faster at a larger flow rate. Not to scale.</p>
   </section>
   <section class="panel">
     <table>
@@ -68,7 +68,7 @@
     </table>
     <div class="status" id="status" aria-live="polite"></div>
     <details class="note"><summary><strong>Assumptions</strong></summary>
-    <p><span id="sysTxt"></span> The flow through the needle valve follows the square root of the pressure difference across it. The pressure-compensated valve holds its flow as long as the pressure difference is above a small value. These are example values, not data for a specific valve.</p>
+    <p><span id="sysTxt"></span> The flow rate through the needle valve increases with the square root of the pressure difference across it. The pressure-compensated valve keeps its flow rate while the pressure difference is above a small value. These are example values, not data for a specific valve.</p>
     </details>
   </section>
 </div>
@@ -81,10 +81,10 @@
   var S = ' stroke="#24292f" stroke-width="1.5"';
   // US: gpm, psi, in/s, hp. SI: L/min, MPa, mm/s, kW. k = flow at full opening for one unit of sqrt(pressure difference).
   var SYS = {
-    us: { Q: 10, relief: 2500, L: [0, 2400, 100, 1000, "psi"], k: 1.0, dmin: 100, A: Math.PI * 2.5 * 2.5 / 4, txt: "The pump gives 10 gpm. The relief valve is set at 2,500 psi. The cylinder has a bore of 2.5 in.",
+    us: { Q: 10, relief: 2500, L: [0, 2400, 100, 1000, "psi"], k: 1.0, dmin: 100, A: Math.PI * 2.5 * 2.5 / 4, txt: "The pump delivers 10 gpm. The relief valve setting is 2,500 psi. The cylinder has a bore of 2.5 in.",
           speed: function (q) { return q * 231 / 60 / (Math.PI * 6.25 / 4); }, power: function (p, q) { return p * (q * 231 / 60) / 6600; },
           fq: function (q) { return q.toFixed(1) + " gpm"; }, fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; }, fv: function (v) { return v.toFixed(1) + " in/s"; }, fw: function (w) { return w.toFixed(1) + " hp"; } },
-    si: { Q: 40, relief: 17.5, L: [0, 17, 0.5, 7, "MPa"], k: 47.8, dmin: 0.7, A: Math.PI * 63 * 63 / 4, txt: "The pump gives 40 L/min. The relief valve is set at 17.5 MPa. The cylinder has a bore of 63 mm.",
+    si: { Q: 40, relief: 17.5, L: [0, 17, 0.5, 7, "MPa"], k: 47.8, dmin: 0.7, A: Math.PI * 63 * 63 / 4, txt: "The pump delivers 40 L/min. The relief valve setting is 17.5 MPa. The cylinder has a bore of 63 mm.",
           speed: function (q) { return q * 1e6 / 60 / (Math.PI * 63 * 63 / 4); }, power: function (p, q) { return p * 1e6 * (q / 60000) / 1000; },
           fq: function (q) { return q.toFixed(1) + " L/min"; }, fp: function (p) { return p.toFixed(1) + " MPa"; }, fv: function (v) { return fmt(v) + " mm/s"; }, fw: function (w) { return w.toFixed(1) + " kW"; } }
   };
@@ -159,17 +159,22 @@
     g += lead(500, 50, 466, 50, "Adjustment knob") + lead(640, 128, 437, 200, "Needle") + lead(640, 290, 437, 226, "Seat (the orifice)") + lead(640, 350, 596, 340, "Valve body");
     if (comp) {
       g += lead(150, 150, 290, 228, "Compensator spool", "end") + lead(150, 330, 286, 268 + (reg ? 12 : 0), "Throttling edge", "end") + lead(150, 400, 292, 356, "Spring", "end");
-      g += T(30, 128, "Top end: pressure before the needle (closes)") + T(330, 404, "Bottom end: pressure after the needle and the spring (open)");
+      g += T(30, 128, "Top end: the pressure before the needle (closes)") + T(330, 404, "Bottom end: the pressure after the needle, and the spring (open)");
     }
+    // symbol of the valve, beside the section view
+    var K2 = ' stroke="#24292f" stroke-width="2" fill="none"', sx = 770, sy = 80;
+    g += T(sx, sy - 44, "Symbol", "middle", ' font-weight="700"') + '<path d="M' + (sx - 50) + ',' + sy + ' H' + (sx + 50) + '"' + K2 + '/><path d="M' + (sx - 11) + ',' + (sy - 14) + ' q11,14 22,0 M' + (sx - 11) + ',' + (sy + 14) + ' q11,-14 22,0"' + K2 + '/>';
+    g += '<line x1="' + (sx - 20) + '" y1="' + (sy + 20) + '" x2="' + (sx + 16) + '" y2="' + (sy - 18) + '" stroke="#24292f" stroke-width="2"/><path d="M' + (sx + 21) + ',' + (sy - 23) + ' l-10,3 l7,7 z" fill="#24292f"/>';
+    if (comp) g += '<rect x="' + (sx - 34) + '" y="' + (sy - 28) + '" width="68" height="56"' + K2 + '/><path d="M' + (sx + 30) + ',' + sy + ' l-9,-4 v8 z" fill="#24292f"/>';
     $("sys").innerHTML = g;
   }
   function describe(c) {
-    var rows = [["Flow to the cylinder", U.fq(c.q)], ["Flow through the relief valve", U.fq(c.qr)], ["Pressure before the valve", U.fp(c.p1)], ["Cylinder speed", U.fv(c.v)], ["Heat from the valve and the relief valve", U.fw(c.heat)], ["Power that moves the load", U.fw(c.use)], ["Pressure after the valve", U.fp(c.p2)]];
+    var rows = [["Flow rate to the cylinder", U.fq(c.q)], ["Flow rate through the relief valve", U.fq(c.qr)], ["Pressure before the valve", U.fp(c.p1)], ["Speed of the cylinder", U.fv(c.v)], ["Heat in the valve and the relief valve", U.fw(c.heat)], ["Power that moves the load", U.fw(c.use)], ["Pressure after the valve", U.fp(c.p2)]];
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
     var msg;
-    if (!c.relief) msg = "The valve is open far enough to pass the full pump flow. The cylinder moves at full speed, and the relief valve stays closed. The valve does not control the speed at this opening.";
-    else if (st.type === "needle") msg = "The valve passes only part of the pump flow. The pressure before the valve rises to the relief valve setting, and the rest of the flow goes through the relief valve as heat. Change the load: the flow through a needle valve changes with it.";
-    else msg = "The spool has moved and partly closes the inlet. It holds the pressure between the spool and the needle a fixed amount above the outlet pressure. The pressure difference across the needle is then constant, so the flow, and the speed, do not change with the load.";
+    if (!c.relief) msg = "At this opening, the valve passes the full flow rate of the pump. The cylinder moves at full speed, and the relief valve stays closed. The valve does not control the speed.";
+    else if (st.type === "needle") msg = "The valve passes only a part of the flow rate of the pump. The pressure before the valve rises to the relief valve setting, and the rest of the flow passes through the relief valve and becomes heat. Change the load: the flow rate through a needle valve changes with it.";
+    else msg = "The compensator spool has moved and partly closes the inlet. It keeps the pressure between the spool and the needle a fixed amount above the pressure at the outlet. The pressure difference across the needle is then constant, so the flow rate and the speed do not change with the load.";
     var el = $("status"); el.className = "status"; el.textContent = msg;
   }
   function tick(ts) {
@@ -190,8 +195,8 @@
   H.units(function (k) { U = SYS[k]; setL.range(U.L); $("sysTxt").textContent = U.txt; reset(); });
   $("reset").addEventListener("click", reset);
   H.onResize = function () { lastKey = ""; };
-  H.predict("relief", "Correct.", "Not quite. It goes through the relief valve.",
-    "A fixed pump cannot reduce its flow. The oil that cannot pass the needle valve raises the pressure until the relief valve opens. That flow becomes heat. Read the flow through the relief valve and the heat in the table.");
+  H.predict("relief", "Correct.", "Not quite. It passes through the relief valve.",
+    "A fixed-displacement pump does not reduce its flow rate. The oil that does not pass the needle valve raises the pressure until the relief valve opens. The power of this flow becomes heat. Read the flow rate through the relief valve and the heat in the table.");
   window.__fc = { get: calc, set: function (v) { if (v.o !== undefined) seto(v.o); if (v.L !== undefined) setL(v.L); if (v.type !== undefined) setType(v.type); if (v.e !== undefined) e = v.e; } };
   requestAnimationFrame(tick);
 })();
