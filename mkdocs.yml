@@ -139,6 +139,7 @@ nav:
       - "13.1 The Air Cart: A Fan Motor and an Auger Motor": ch13-auger-and-fan-motors/01-the-air-cart.md
       - "13.2 How a Hydraulic Motor Works": ch13-auger-and-fan-motors/02-how-a-motor-works.md
       - "13.3 Motor Speed, Torque and Power": ch13-auger-and-fan-motors/03-motor-speed-torque-and-power.md
+      - "Review, problems and assignment": ch13-auger-and-fan-motors/review.md
   - "14. Loader Ride Control: Accumulators":
       - ch14-ride-control-accumulators/index.md
   - "15. The Zero-Turn Mower: Hydrostatic Drives":
