@@ -11,17 +11,17 @@
 <div class="top">
   <div>
     <h1>Inside an external gear motor</h1>
-    <p class="muted">A control valve sends oil to an external gear motor. Move the lever and change the flow. Find which way the shaft turns and how fast.</p>
+    <p class="muted">A DCV sends oil to an external gear motor. Move the lever, and change the flow rate. Find the direction and the speed of the shaft.</p>
   </div>
   <fieldset class="units"><legend>Units</legend>
     <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
   </fieldset>
 </div>
 <details class="predict" id="predBox" open>
-  <summary><strong>Predict first.</strong> A motor turns an auger. The two hoses of the motor are swapped. What happens?</summary>
+  <summary><strong>Predict first.</strong> A motor turns an auger. The two hoses of the motor are exchanged. What happens?</summary>
   <div class="radios" role="group" aria-label="Prediction">
     <label><input type="radio" name="pred" value="same"> Nothing changes</label>
-    <label><input type="radio" name="pred" value="rev"> The auger turns the other way</label>
+    <label><input type="radio" name="pred" value="rev"> The auger turns in the opposite direction</label>
     <label><input type="radio" name="pred" value="stop"> The auger does not turn</label>
     <button type="button" id="checkPred">Check my prediction</button>
   </div>
@@ -29,7 +29,7 @@
 </details>
 <form class="bar" onsubmit="return false">
   <fieldset>
-    <legend>Valve lever</legend>
+    <legend>Lever of the DCV</legend>
     <div class="lever">
       <button type="button" data-lever="fwd" aria-pressed="true">Forward</button>
       <button type="button" data-lever="stop" aria-pressed="false">Stop</button>
@@ -37,8 +37,8 @@
     </div>
   </fieldset>
   <fieldset class="grow">
-    <legend>Flow to the motor</legend>
-    <div class="row"><input type="range" id="Qr" aria-label="Flow slider"><input type="number" id="Qn" aria-label="Flow to the motor"><span class="unit" id="Qu">gpm</span></div>
+    <legend>Flow rate to the motor</legend>
+    <div class="row"><input type="range" id="Qr" aria-label="Flow rate slider"><input type="number" id="Qn" aria-label="Flow rate to the motor"><span class="unit" id="Qu">gpm</span></div>
   </fieldset>
   <button type="button" id="reset">Reset</button>
 </form>
@@ -52,7 +52,7 @@
     </svg>
     </div>
     <div class="tiles" id="tiles" aria-hidden="true"></div>
-    <p class="cap">Red = high pressure. Blue = low pressure. Gold = trapped oil. The drawing turns much slower than the real shaft. Not to scale.</p>
+    <p class="cap">Red = high pressure. Blue = low pressure. Gold = trapped oil. The drawing turns considerably slower than the real shaft. The symbol at the right is in the style of ISO 1219. Not to scale.</p>
   </section>
   <section class="panel">
     <table>
@@ -61,7 +61,7 @@
     </table>
     <div class="status" id="status" aria-live="polite"></div>
     <details class="note"><summary><strong>Assumptions</strong></summary>
-    <p><span id="sysTxt"></span> The speed is the theoretical speed, with no leakage inside the motor. The drawing does not show the real number of teeth or the real port shapes.</p>
+    <p><span id="sysTxt"></span> The speed is the ideal speed, without leakage inside the motor. The drawing does not show the real number of teeth or the real shape of the ports.</p>
     </details>
   </section>
 </div>
@@ -72,8 +72,8 @@
   var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
   var HI = "#e06c66", LO = "#7fb0e0", TR = "#e3b341";
   var SYS = {
-    us: { Q: [2, 20, 1, 10, "gpm"], D: 6, txt: "The motor has a displacement of 6 in³/rev.", speed: function (q) { return q * 231 / 6; }, fq: function (q) { return fmt(q) + " gpm"; } },
-    si: { Q: [10, 80, 5, 40, "L/min"], D: 100, txt: "The motor has a displacement of 100 cm³/rev.", speed: function (q) { return q * 1000 / 100; }, fq: function (q) { return fmt(q) + " L/min"; } }
+    us: { Q: [5, 20, 0.5, 16, "gpm"], D: 1, txt: "The motor has a displacement of 1.0 in³/rev, as the fan motor of Lesson 13.1.", speed: function (q) { return Math.round(q * 231 / 1 / 10) * 10; }, fq: function (q) { return fmt(q) + " gpm"; } },
+    si: { Q: [20, 75, 1, 64, "L/min"], D: 16, txt: "The motor has a displacement of 16 cm³/rev, as the fan motor of Lesson 13.1.", speed: function (q) { return Math.round(q * 1000 / 16 / 10) * 10; }, fq: function (q) { return fmt(q) + " L/min"; } }
   };
   var U = SYS.us, st = { lever: "fwd", Q: 0 }, ang = 0, phase = 0, last = null, lastKey = "";
   var S = ' stroke="#24292f" stroke-width="1.5"';
@@ -92,21 +92,22 @@
     g += H.pipe(d >= 0 ? [[60, 200], [292, 200]] : [[292, 200], [60, 200]], ca, d ? 1 : 0, phase, 12);
     g += H.pipe(d >= 0 ? [[428, 200], [660, 200]] : [[660, 200], [428, 200]], cb, d ? 1 : 0, phase, 12);
     g += gear(360, 138, ang, 10, 50, 72) + gear(360, 262, -ang + Math.PI / 10, 10, 50, 72);
-    g += T(60, 160, "Port A", "start", ' font-weight="700"') + T(60, 160 + 1.2 * FS, d > 0 ? "oil in, from the valve" : d < 0 ? "oil out, to the reservoir" : "blocked by the valve");
-    g += T(470, 160, "Port B", "start", ' font-weight="700"') + T(470, 160 + 1.2 * FS, d > 0 ? "oil out, to the reservoir" : d < 0 ? "oil in, from the valve" : "blocked by the valve");
+    g += T(60, 160, "Port A", "start", ' font-weight="700"') + T(60, 160 + 1.2 * FS, d > 0 ? "oil in, from the DCV" : d < 0 ? "oil out, to the reservoir" : "blocked by the DCV");
+    g += T(470, 160, "Port B", "start", ' font-weight="700"') + T(470, 160 + 1.2 * FS, d > 0 ? "oil out, to the reservoir" : d < 0 ? "oil in, from the DCV" : "blocked by the DCV");
     g += T(470, 92, "Gear on the output shaft") + T(470, 92 + 1.2 * FS, d ? (d > 0 ? "turns clockwise" : "turns counterclockwise") : "does not turn", "start", ' font-weight="700"');
     g += T(470, 310, "Second gear");
-    g += T(360, 384, d ? "The oil pushes the teeth around the outside, from the red side to the blue side." : "Both ports are blocked. The trapped oil holds the gears.", "middle");
+    g += '<path d="M750,244 V264 M750,316 V336" stroke="#24292f" stroke-width="2"/><circle cx="750" cy="290" r="26" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M750,280 l-9,-14 h18 z M750,300 l-9,14 h18 z" fill="#24292f"/>' + T(750, 356, "Symbol", "middle");
+    g += T(360, 384, d ? "The oil pushes the teeth around the outside, from the side at high pressure to the side at low pressure." : "Both ports are blocked. The trapped oil holds the gears.", "middle");
     $("sys").innerHTML = g;
   }
   function describe() {
     var d = dir(), n = d ? U.speed(st.Q) : 0;
-    var rows = [["Lever", st.lever === "fwd" ? "Forward" : st.lever === "rev" ? "Reverse" : "Stop"], ["High-pressure port", d > 0 ? "A" : d < 0 ? "B" : "None: both blocked"], ["Flow to the motor", d ? U.fq(st.Q) : "0"], ["Shaft speed = flow / displacement", fmt(n) + " rpm"], ["Direction of the output shaft", d > 0 ? "Clockwise" : d < 0 ? "Counterclockwise" : "Stopped"]];
+    var rows = [["Lever", st.lever === "fwd" ? "Forward" : st.lever === "rev" ? "Reverse" : "Stop"], ["High-pressure port", d > 0 ? "A" : d < 0 ? "B" : "None: both blocked"], ["Flow rate to the motor", d ? U.fq(st.Q) : "0"], ["Shaft speed = flow rate / displacement", fmt(n) + " rpm"], ["Direction of the output shaft", d > 0 ? "Clockwise" : d < 0 ? "Counterclockwise" : "Stopped"]];
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
     H.tiles("tiles", [["Shaft speed", fmt(n) + " rpm"], ["Direction", d > 0 ? "Clockwise" : d < 0 ? "Counterclockwise" : "Stopped"], ["High-pressure port", d > 0 ? "A" : d < 0 ? "B" : "None"]]);
     $("status").className = "status";
-    $("status").textContent = d ? "Oil at high pressure enters at port " + (d > 0 ? "A" : "B") + ". It cannot pass between the meshed gears, so it pushes the teeth around the outside and leaves at low pressure at the other port. More flow turns the shaft faster. Reversing the flow reverses the shaft."
-      : "The valve blocks both ports, so no oil can pass and the motor stops. A little oil always leaks past the gears, so a heavy load can still turn the shaft slowly. A motor is not a brake.";
+    $("status").textContent = d ? "Oil at high pressure enters at port " + (d > 0 ? "A" : "B") + ". It cannot pass between the meshed gears, so it pushes the teeth around the outside and leaves at low pressure at the other port. A higher flow rate gives a higher speed. A reversal of the flow reverses the shaft."
+      : "The DCV blocks both ports, so no oil passes, and the motor stops. A small quantity of oil always leaks past the gears, so a large load can turn the shaft slowly. A motor is not a brake.";
   }
   function tick(ts) {
     if (last === null) last = ts;
@@ -125,8 +126,8 @@
   H.units(function (k) { U = SYS[k]; setQ.range(U.Q); $("sysTxt").textContent = U.txt; reset(); });
   $("reset").addEventListener("click", reset);
   H.onResize = function () { lastKey = ""; };
-  H.predict("rev", "Correct.", "Not quite. The auger turns the other way.",
-    "The oil now enters at the other port, so it pushes the gears in the opposite direction. Try it: select Reverse and watch the red side and the gears.");
+  H.predict("rev", "Correct.", "Not quite. The auger turns in the opposite direction.",
+    "The oil now enters at the other port, so it pushes the gears in the opposite direction. Test it: select Reverse, and observe the side at high pressure and the gears.");
   window.__motor = { set: function (v) { if (v.lever !== undefined) setLever(v.lever); if (v.Q !== undefined) setQ(v.Q); }, angle: function (a) { ang = a; } };
   requestAnimationFrame(tick);
 })();

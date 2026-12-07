@@ -2,350 +2,393 @@
 
 <p class="lesson-path">Chapter 13. The Auger and the Fan: Hydraulic Motors | Lesson 13.2 of 3</p>
 
-**A practical question.** A hydraulic motor turns the unloading auger of a grain cart. After the cart is connected to another tractor, the auger turns backward. Nothing is broken. What happened? And why do some motors have a third, smaller hose?
+The two motors of the air cart of Lesson 13.1 do not have the same construction. The fan motor is a gear motor with two hoses and a third, smaller hose. The auger motor is a short, thick motor that is bolted directly to the auger, without a gearbox, and it turns at 400 rpm with a large torque. In a catalog, its name is "orbital motor".
 
-## What you will be able to do
+The question for this lesson: how does a motor convert pressure into torque, why does one type of motor produce a large torque at a low speed, and what is the function of the third hose?
 
 After this lesson, you will be able to:
 
-- Explain how a hydraulic motor changes pressure and flow into rotation.
-- Explain how a motor differs from a pump.
-- Describe the motor types on agricultural machines and where each is used.
-- Explain what sets the direction and the speed of a motor.
-- Explain what a case drain is for.
-- Explain why a motor is not a brake, and what happens when a turning load is stopped suddenly.
-- Recognize the ISO symbols for motors.
+- Explain how a gear motor converts the pressure of the oil into torque.
+- State the differences between a pump and a motor of the same construction.
+- Describe the three families of motors and the types within them, and select a type for an application.
+- Explain why a geroller motor produces a large torque at a low speed.
+- Identify the symbols of motors, and explain the function of a case drain.
+- Explain the pressure peak during the stop of a motor, and why a motor is not a brake.
+- Describe rotary actuators, and calculate the torque of a vane actuator.
 
-## Before you start
+The lesson builds on earlier lessons: the gear pump, the vane pump and the piston pump, and their displacement equations (Lesson 5.3); the float center of a DCV (Lesson 9.3); a relief valve limits a pressure (Lesson 8.2); and the speed and the pressure of a motor on the air cart (Lesson 13.1).
 
-This lesson uses these ideas:
+## Inside a gear motor
 
-- A pump moves oil in closed chambers. Its displacement is the volume in one turn (Lesson 5.2).
-- Gear, vane and piston pumps (Lesson 5.3).
-- Torque is a turning effort: a force multiplied by its distance from the center of the shaft (Lesson 5.5).
-- A cylinder changes pressure into force (Lesson 10.2).
+The animation shows a section through an external gear motor with the displacement of the fan motor of Lesson 13.1. The symbol of the motor is beside the section.
 
-## A pump in reverse
-
-A pump takes rotation from the engine and gives a flow of oil. A **hydraulic motor** does the opposite: it takes a flow of oil and gives rotation. A cylinder gives motion in a straight line over a limited stroke. A motor gives rotation with no limit.
-
-Inside, a motor looks like a pump. Take an external gear motor:
-
-1. Oil at high pressure enters at one port.
-2. The oil cannot pass between the meshed gears, so it pushes on the teeth and turns the gears. It travels around the outside, between the teeth and the housing.
-3. The oil leaves at low pressure at the other port.
-
-The pressure pushes on the teeth, and the teeth are at a distance from the center of the shaft. A force at a distance is a torque. So in a motor:
-
-- **Flow sets the speed.** Each turn of the shaft takes one displacement of oil. More flow gives more turns in each minute.
-- **Pressure sets the torque.** A higher pressure pushes harder on the teeth.
-
-This is the same rule as for a cylinder, where flow sets the speed and pressure sets the force.
-
-<p class="table-caption">Table 13.2-1. A pump and a motor compared.</p>
-
-| | Pump | Motor |
-| --- | --- | --- |
-| Takes in | Rotation: torque and speed from the engine | Oil: pressure and flow |
-| Gives out | Oil: pressure and flow | Rotation: torque and speed |
-| Direction | Usually turns one way only | Usually turns both ways |
-| Ports | A large inlet at low pressure and a smaller outlet | Two equal ports. Either can be at high pressure |
-| Must start under load? | No. It starts with the engine | Yes. It must give torque from a standstill |
-
-Because of these differences, a pump does not always work well as a motor, even when the two look alike.
-
-## Direction: the flow decides
-
-A motor turns one way when the oil enters at port A and the other way when the oil enters at port B. The control valve chooses the direction. Swapping the two hoses does the same thing.
-
-This answers the first part of the practical question. On the second tractor, the two hoses were connected to the couplers the other way around.
-
-## Motor types
-
-<p class="table-caption">Table 13.2-2. Hydraulic motor types on agricultural machines. The speed ranges are typical values.</p>
-
-| Type | How it works | Speed and torque | Where you find it |
-| --- | --- | --- | --- |
-| External gear motor | Oil pushes the teeth of two gears that mesh side by side | High speed, low torque. Up to about 3,000 rpm | Fans, small conveyors, spinner discs |
-| Internal gear motor (gerotor) | An inner gear turns and rolls inside an outer ring gear that has one more tooth. The output shaft turns once while the rotor rolls around several times | Low speed, high torque. About 10 to 800 rpm | Augers, conveyors, reels, planter drives, small wheel drives. The most common motor on implements |
-| Vane motor | Oil pushes on vanes in a rotor | Medium speed and torque | Less common on farm machines |
-| Axial piston motor | Oil pushes pistons against a tilted swashplate | High speed, high pressure, high efficiency. Fixed or variable | Hydrostatic drives, large fans |
-| Radial piston motor | Pistons push outward on a cam ring | Very low speed, very high torque | Wheel drives of sprayers and harvesters |
-
-The **internal gear motor** matters most for implements. It gives a high torque at a low speed, so it can turn an auger or a reel directly, with no gearbox. Catalogs and dealers often call this motor a gerotor motor or an orbital motor. These are names for the same kind of internal gear motor.
-
-## The ISO symbols
-
-<figure markdown>
-![Four ISO symbols. A pump: a circle with a filled triangle that points out. A motor that turns one way: a circle with a filled triangle that points in. A motor that turns both ways: a circle with two triangles that point in. A variable motor: a motor symbol with a long arrow across it.](assets/motor-symbols.svg)
-<figcaption>Figure 13.2-1. ISO symbols for a pump and for hydraulic motors.</figcaption>
-</figure>
-
-In the symbol of a pump the triangle points **out** of the circle: energy leaves with the oil. In the symbol of a motor the triangle points **in**: energy arrives with the oil. A motor that turns both ways has two triangles.
-
-## The case drain: the third hose
-
-A little oil always leaks past the moving parts inside a motor and collects in the housing, which is also called the case. In many motors this oil goes to the low-pressure port through passages inside the motor.
-
-Some motors have a separate small port for it, the **case drain**. A hose takes the leaked oil straight to the reservoir at almost no pressure. It protects the shaft seal, which cannot stand a high pressure.
-
-This answers the second part of the practical question: the third, smaller hose is the case drain.
-
-!!! warning "Connect the case drain first"
-    A case drain line must go to the reservoir with no restriction. If it is left off, blocked or connected to a line under pressure, the pressure in the case rises and pushes the shaft seal out. Many case drain couplers are of a flat type that connects with no tools: connect this line before the two large hoses.
-
-## Stopping a motor
-
-A motor and its load have momentum. When the control valve closes both ports, the load keeps turning for a moment and drives the motor, which now acts as a pump. It pushes oil against a closed port, and the pressure there rises very fast. This pressure peak can burst a hose or break the motor shaft.
-
-Circuits for motors that drive heavy loads have protection:
-
-- A valve with a **motor center**. In its center position the two motor ports are connected to each other and to the reservoir, so the motor can coast to a stop.
-- **Cross-port relief valves**. These open when the pressure at either port is too high and pass the oil to the other port.
-
-A blocked motor does not hold a load in place for long. Oil leaks slowly past its internal clearances, and the shaft creeps. **A motor is not a brake.** A winch or a wheel drive that must hold a load has a separate mechanical brake.
-
-## Rotary actuators: less than one turn
-
-A **rotary actuator** turns through a limited angle, for example 90, 180 or 360 degrees, and gives a high torque. In one common design, a piston moves a toothed rack that turns a gear. Rotary actuators turn the spout of a forage harvester, swing a boom and rotate a bale grab.
-
-## See it work
-
-A control valve sends oil to an external gear motor. Predict first, then try each step.
-
-<iframe class="interactive" src="interactive/motor-direction.html" title="Inside an external gear motor: a valve lever with forward, stop and reverse, a slider for the flow, a moving section view of the motor with the oil colored by pressure, and a table that states the speed and the direction of the shaft"></iframe>
+<iframe class="interactive" src="interactive/motor-direction.html" title="Inside an external gear motor: a lever of the directional control valve with forward, stop and reverse, a slider for the flow rate, a section view of the motor in motion with the oil colored by its pressure, the symbol of the motor, and a table that states the speed and the direction of the shaft"></iframe>
 
 [Open the animation in a new tab](interactive/motor-direction.html){target="_blank" rel="noopener"}
 
-**Try this:**
-
 1. Answer the prediction question at the top.
-2. With the lever in **Forward**, find the high-pressure port. Follow the oil around the outside of the gears.
-3. Double the flow. Read the shaft speed.
-4. Select **Reverse**. Find the high-pressure port and the direction of the shaft.
-5. Select **Stop**. Read what holds the gears, and why this is not a brake.
+2. With the lever in **Forward**, find the port at high pressure. Follow the oil around the outside of the two gears.
+3. Find the place where the oil cannot pass from the side at high pressure to the side at low pressure.
+4. Move the slider to the highest flow rate. Read the shaft speed.
+5. Select **Reverse**. Find the port at high pressure and the direction of the shaft.
+6. Select **Stop**. Read what holds the gears, and why the motor is not a brake.
 
-The table and the tiles state the same results as text.
+## How the pressure produces torque
 
-!!! example "Full simulation"
-    The [hydraulic motors site](https://alibulentkoc.github.io/hydraulic-motors/){target="_blank" rel="noopener"} shows each motor type in a moving section or 3D view, with its symbol and a calculator: external gear, internal gear, vane, axial piston, bent-axis piston and radial piston.
-    
-    A second page shows [rotary actuators](https://alibulentkoc.github.io/hydraulic-motors/oscillators.html){target="_blank" rel="noopener"}, which turn through part of a revolution: vane, rack-and-pinion and helical types.
+An external gear motor has two meshed gears in a housing with a close fit. One gear is on the output shaft.
 
-## Worked example: the speed of a motor
+1. Oil at high pressure enters at one port and acts on the teeth that face this port.
+2. The oil cannot pass between the meshed teeth at the center. It can leave only around the outside, in the spaces between the teeth and the housing.
+3. At each gear, the pressure acts on tooth surfaces at a distance from the center of the shaft. A force at a distance from the center is a torque.
+4. The gears turn, carry the oil around the outside, and release it at low pressure at the other port.
 
-Each turn of the shaft takes one displacement of oil. So the theoretical speed is the flow divided by the displacement:
+The same principle applies to every motor: a pressure difference acts on a surface that can move only around a shaft. In a gear motor the surface is a tooth, in a vane motor it is a vane, and in a piston motor it is a piston.
+
+The two rules of Lesson 13.1 follow from this construction. Each revolution carries a fixed volume of oil from one port to the other, so the flow rate determines the speed. The pressure difference acts on a fixed area at a fixed distance, so the pressure determines the torque. The displacement equations for pumps in Lesson 5.3 apply to motors of the same construction.
+
+If the oil enters at the other port, it acts on the other side of the teeth, and the shaft turns in the opposite direction. A DCV reverses a motor in this way, and exchanged hoses have the same effect.
+
+## A pump and a motor compared
+
+A motor is the reverse of a pump, and many motors have almost the same parts as a pump of the same type. The requirements differ.
+
+<p class="table-caption">Table 13.2-1. A pump and a motor compared.</p>
+
+| Property | Pump | Motor |
+| --- | --- | --- |
+| Input | Rotation: torque and speed from an engine or an electric motor | Oil: pressure and flow rate |
+| Output | Oil: pressure and flow rate | Rotation: torque and speed |
+| Direction | Usually one direction | Usually both directions |
+| Ports | A large inlet at low pressure and a smaller outlet | Two equal ports. Each can be at high pressure |
+| Start | Without load, with the engine | Under load: the motor must produce torque from a standstill |
+| Speed | Close to the speed of the engine | From almost zero to the maximum |
+
+Because of these differences, a pump does not always operate correctly as a motor, although the two appear similar. A shaft seal that is designed for the low pressure of a pump inlet, for example, fails when that port is at high pressure.
+
+## The types of motor
+
+Motors belong to three families: gear motors, vane motors and piston motors. The families are the same as for pumps.
+
+<p class="table-caption">Table 13.2-2. Types of hydraulic motor. The speed ranges are typical values. The data sheet of the manufacturer applies.</p>
+
+| Type | Principle | Properties | Typical use |
+| --- | --- | --- | --- |
+| External gear motor | Two meshed gears side by side. The oil acts on the teeth and travels around the outside | High speed and small torque: approximately 500 to 3,000 rpm and above. Low cost, tolerant of contamination. Poor at very low speed | Fans, small conveyors, spinner discs |
+| Internal gear motor | A pinion turns inside a ring gear with internal teeth. A crescent separates the two sides | Quieter and smoother than an external gear motor | Industrial machines |
+| Gerotor motor | An inner rotor with N lobes turns inside an outer rotor with N + 1 lobes. Both turn | Compact, medium speed | Small drives. The basis of the geroller motor |
+| Geroller motor (orbital motor) | The outer ring is fixed and carries rollers. The inner rotor orbits and turns slowly | Low speed and large torque: approximately 10 to 800 rpm. No gearbox is required | Augers, conveyors, reels, planter and seeder drives, small wheel drives. The most common motor on implements |
+| Unbalanced vane motor | A rotor with vanes is off-center in a round ring | Smooth. The side load on the bearings limits the pressure | Medium-speed industrial drives |
+| Balanced vane motor | The rotor is centered in an oval ring, with two opposite zones of pressure | The side forces cancel, so a higher pressure is possible. Fixed displacement | Industrial drives, fan drives on mobile machines |
+| Axial piston motor (swashplate) | Pistons in a block that rotates act on an inclined swashplate | High pressure, high speed, the highest efficiency. Fixed or variable displacement. Requires clean oil and a case drain | Hydrostatic drives, large fans |
+| Bent-axis piston motor | The cylinder block is inclined to the shaft, and the pistons act on a flange of the shaft | Large starting torque and high efficiency. Longer than a swashplate motor | Travel drives, winches, hydrostatic transmissions |
+| Radial piston motor | Pistons act toward the center on an eccentric, or outward on a cam ring | Very low speed and very large torque | Wheel drives of sprayers and harvesters, winches |
+
+The [hydraulic motors site](https://alibulentkoc.github.io/hydraulic-motors/index.html){target="_blank" rel="noopener"} shows each of these types in a moving section view and in a view in three dimensions, with its symbol and a calculator for its displacement.
+
+1. Open the [external gear motor](https://alibulentkoc.github.io/hydraulic-motors/index.html#external-gear){target="_blank" rel="noopener"}. Compare it with the animation of this lesson. In the calculator, read the displacement for the given gear dimensions.
+2. Open the [balanced vane motor](https://alibulentkoc.github.io/hydraulic-motors/index.html#balanced-vane){target="_blank" rel="noopener"}. Find the two zones of high pressure, and state why the side forces on the shaft cancel.
+3. Open the [variable axial piston motor](https://alibulentkoc.github.io/hydraulic-motors/index.html#axial-variable){target="_blank" rel="noopener"}. Reduce the angle of the swashplate. State the change of the displacement, and from Lesson 13.1 the change of the speed and of the torque for the same flow rate and pressure.
+4. Open the [radial piston motor](https://alibulentkoc.github.io/hydraulic-motors/index.html#radial-piston){target="_blank" rel="noopener"}. Find the pistons that are at high pressure, and state how they turn the eccentric.
+
+## The geroller motor: a large torque at a low speed
+
+The auger motor of the air cart is a geroller motor. Catalogs and dealers name it an orbital motor.
+
+In a gerotor motor, an inner rotor with N lobes turns inside an outer rotor with N + 1 lobes. The spaces between the lobes are chambers. On one side they increase in volume and receive oil at high pressure, and on the other side they decrease and deliver the oil to the outlet.
+
+A geroller motor is a gerotor with one change: the outer ring is fixed, and its lobes are rollers. The inner rotor, the star, can no longer turn about a fixed center. The pressure moves its center on a small circle around the center of the motor: the star orbits. Each orbit turns the star back by one tooth. A star with 6 teeth in a ring with 7 rollers makes 6 orbits for one revolution of the output shaft. A short shaft with splines at both ends connects the star to the output shaft.
+
+During each orbit, all 7 chambers fill and empty once. For one revolution of the output shaft, the chambers fill \( 6 \times 7 = 42 \) times. The displacement for one revolution of the shaft is therefore large for the size of the motor. From Lesson 13.1, a large displacement gives a low speed and a large torque. The geroller motor has the effect of a small motor with a built-in reduction of 6 to 1, without a gearbox.
+
+Open the [geroller motor](https://alibulentkoc.github.io/hydraulic-motors/index.html#geroller){target="_blank" rel="noopener"} on the motors site. Observe the center of the star on its circle, and count the orbits for one revolution of the shaft.
+
+## The symbols
+
+<figure markdown>
+![Five symbols. A pump: a circle with a solid triangle that points out. A motor for one direction: a circle with a solid triangle that points in. A motor for both directions: a circle with two triangles that point in. A variable displacement motor: a motor symbol with a long arrow across it. A motor with a case drain: a motor symbol with a dashed line from the circle to a reservoir symbol.](assets/motor-symbols.svg)
+<figcaption>Figure 13.2-1. Symbols for a pump and for hydraulic motors, in the style of ISO 1219.</figcaption>
+</figure>
+
+In the symbol of a pump, the triangle points out of the circle: the power leaves with the oil. In the symbol of a motor, the triangle points into the circle: the power arrives with the oil. A motor for both directions has two triangles. A long arrow across the circle shows a variable displacement, as for a pump. A dashed line from the circle to a reservoir symbol is a case drain.
+
+## The case drain: the third hose
+
+A small quantity of oil always leaks past the moving parts inside a motor. It collects in the housing, which is also named the case. In many gear and geroller motors, passages inside the motor return this oil to the port at low pressure.
+
+Other motors have a separate small port for it, the **case drain**. A hose returns the leaked oil directly to the reservoir at almost no pressure. The case drain protects the shaft seal, which does not withstand a high pressure. Piston motors always have a case drain. A motor whose outlet line can be at pressure also requires one, for example a motor in series with a second motor.
+
+The third hose of the fan motor is its case drain.
+
+!!! warning "The case drain is connected first"
+    A case drain line returns to the reservoir without a restriction. If it is not connected, blocked or connected to a line at pressure, the pressure in the case rises and pushes the shaft seal out. On an implement, the coupler of the case drain is connected before the two large hoses, and it is disconnected last.
+
+## The stop of a motor
+
+A motor and its load have kinetic energy. When the DCV blocks both ports, the load continues to turn for a moment and drives the motor, which now acts as a pump. It delivers oil into a blocked line. The pressure there rises sharply. It can exceed the relief valve setting, because the relief valve of the system is on the other side of the DCV. This pressure peak can burst a hose or break the shaft of the motor. At the other port, the pressure falls, and the oil cavitates.
+
+Circuits for motors with loads of large inertia have a protection.
+
+- A **check valve between the ports**, as at the fan motor of Lesson 13.1. It returns the oil from the outlet to the inlet, and the load coasts to a stop. It protects a motor for one direction.
+- A **float center** in the DCV (Lesson 9.3). In the center position, both ports of the motor are connected to the reservoir, and the motor coasts. Many tractor DCVs (SCVs) have a position or a setting for motors with this function.
+- **Cross-port relief valves**. Two small relief valves are connected between the two ports, one for each direction. When the pressure at one port exceeds their setting, the valve passes the oil to the other port. The load stops quickly, but with a limited pressure. They protect a motor for both directions.
+
+A motor with blocked ports does not hold a load in its position for long. Oil leaks slowly through its internal clearances, and the shaft turns slowly. A motor is not a brake. A winch or a wheel drive that must hold a load has a separate mechanical brake.
+
+## Rotary actuators: less than one revolution
+
+A **rotary actuator** turns through a limited angle and produces a large torque. It is also named an oscillator. It turns the spout of a forage harvester, swings a boom, turns a bale grab and opens a gate under a hopper.
+
+<p class="table-caption">Table 13.2-3. Types of rotary actuator.</p>
+
+| Type | Principle | Angle | Properties |
+| --- | --- | --- | --- |
+| Single-vane actuator | One vane on the shaft swings between the two sides of a fixed stop | Up to approximately 280° | Simple. Leakage past the vane seals permits a slow drift under load |
+| Double-vane actuator | Two vanes and two stops, 180° apart | Approximately 100° | Twice the torque of a single vane of the same size. The side forces cancel |
+| Rack-and-pinion actuator | Two pistons move a rack, and the rack turns a pinion on the shaft | Any angle, also above 360° | A precise angle. A small free motion between the teeth |
+| Helical actuator | A piston moves along the barrel, and helical splines turn the shaft | Typically 180° to 360° | A large torque in a slim housing. Almost no leakage, so it holds its position |
+
+The torque of a vane actuator follows from the force on the vane and the distance of its center from the shaft. For a vane of length \( L \) between the hub radius \( R_r \) and the tip radius \( R_v \), the area is \( (R_v - R_r) \times L \), and its center is at the radius \( (R_v + R_r) / 2 \). With \( n \) vanes:
 
 \[
-N = \frac{Q}{V_d}
+T = n \times \Delta p \times \frac{L}{2} \times \left( R_v^2 - R_r^2 \right)
 \]
 
-This is the pump equation of Lesson 5.2, \( Q = V_d \times N \), solved for the speed.
+For a rack-and-pinion actuator, the torque is the force of the piston multiplied by the pitch radius of the pinion: \( T = \Delta p \times A \times r \).
+
+Open the [rotary actuators page](https://alibulentkoc.github.io/hydraulic-motors/oscillators.html){target="_blank" rel="noopener"} of the motors site. Select each of the four types, observe its motion in the section view, and compare the calculator of the single-vane actuator with the equation above.
+
+## Worked example: the displacement of the fan motor
 
 === "US customary"
 
-    **Given:** an internal gear motor with a displacement of 8 in³/rev turns an auger. The tractor supplies 12 gpm.
+    Given: an external gear motor has gears with an outside diameter of 1.75 in, a root diameter of 1.35 in and a width of 1.0 in. It receives 16 gpm, and the pressure difference across it is 1,700 psi.
 
-    **Find:** the theoretical speed of the auger.
+    Find: (a) the displacement, (b) the ideal speed and (c) the ideal torque.
 
-    **Step 1. Flow in cubic inches per minute.**
-
-    \[
-    Q = 12\ \frac{\text{gal}}{\text{min}} \times \frac{231\ \text{in}^3}{1\ \text{gal}} = 2{,}772\ \frac{\text{in}^3}{\text{min}}
-    \]
-
-    **Step 2. Speed.**
+    Step 1: Displacement, with the equation for an external gear unit of Lesson 5.3.
 
     \[
-    N = \frac{Q}{V_d} = \frac{2{,}772\ \text{in}^3/\text{min}}{8\ \text{in}^3/\text{rev}} = 347\ \text{rpm}
+    V_d = \frac{\pi}{4} \times \left( D_o^2 - D_r^2 \right) \times w = \frac{\pi}{4} \times \left( (1.75\ \text{in})^2 - (1.35\ \text{in})^2 \right) \times 1.0\ \text{in} = 0.974\ \frac{\text{in}^3}{\text{rev}}
     \]
 
-    **What the answer means:** the auger turns at about 350 rpm. To slow it down, reduce the flow with the tractor's flow control or choose a motor with a larger displacement.
+    Step 2: Flow rate as a volume per minute, and the speed.
+
+    \[
+    Q = 16\ \frac{\text{gal}}{\text{min}} \times \frac{231\ \text{in}^3}{1\ \text{gal}} = 3{,}696\ \frac{\text{in}^3}{\text{min}} \qquad N = \frac{3{,}696\ \text{in}^3/\text{min}}{0.974\ \text{in}^3/\text{rev}} = 3{,}790\ \frac{\text{rev}}{\text{min}}
+    \]
+
+    Step 3: Torque.
+
+    \[
+    T = \frac{\Delta p \times V_d}{2\pi} = \frac{1{,}700\ \text{lb/in}^2 \times 0.974\ \text{in}^3}{2\pi} = 264\ \text{in} \cdot \text{lb}
+    \]
+
+    The motor has a displacement of approximately 1.0 in³/rev. It turns at approximately 3,800 rpm and produces 264 in lb.
 
 === "SI (metric)"
 
-    **Given:** an internal gear motor with a displacement of 125 cm³/rev turns an auger. The tractor supplies 45 L/min.
+    Given: an external gear motor has gears with an outside diameter of 45 mm, a root diameter of 35 mm and a width of 25 mm. It receives 64 L/min, and the pressure difference across it is 14 MPa.
 
-    **Find:** the theoretical speed of the auger.
+    Find: (a) the displacement, (b) the ideal speed and (c) the ideal torque.
 
-    **Step 1. Flow in cubic centimeters per minute.**
-
-    \[
-    Q = 45\ \frac{\text{L}}{\text{min}} \times \frac{1{,}000\ \text{cm}^3}{1\ \text{L}} = 45{,}000\ \frac{\text{cm}^3}{\text{min}}
-    \]
-
-    **Step 2. Speed.**
+    Step 1: Displacement, with the equation for an external gear unit of Lesson 5.3.
 
     \[
-    N = \frac{Q}{V_d} = \frac{45{,}000\ \text{cm}^3/\text{min}}{125\ \text{cm}^3/\text{rev}} = 360\ \text{rpm}
+    V_d = \frac{\pi}{4} \times \left( D_o^2 - D_r^2 \right) \times w = \frac{\pi}{4} \times \left( (45\ \text{mm})^2 - (35\ \text{mm})^2 \right) \times 25\ \text{mm} = 15{,}700\ \text{mm}^3 = 15.7\ \frac{\text{cm}^3}{\text{rev}}
     \]
 
-    **What the answer means:** the auger turns at 360 rpm. To slow it down, reduce the flow with the tractor's flow control or choose a motor with a larger displacement.
+    Step 2: Flow rate as a volume per minute, and the speed.
 
-**Assumptions:** this is the theoretical speed. A real motor turns a little slower, because some oil leaks past its moving parts. Lesson 13.3 covers this.
+    \[
+    Q = 64\ \frac{\text{L}}{\text{min}} \times \frac{1{,}000\ \text{cm}^3}{1\ \text{L}} = 64{,}000\ \frac{\text{cm}^3}{\text{min}} \qquad N = \frac{64{,}000\ \text{cm}^3/\text{min}}{15.7\ \text{cm}^3/\text{rev}} = 4{,}080\ \frac{\text{rev}}{\text{min}}
+    \]
+
+    Step 3: Torque, with the displacement in cubic meters.
+
+    \[
+    T = \frac{\Delta p \times V_d}{2\pi} = \frac{14{,}000{,}000\ \text{N/m}^2 \times 0.0000157\ \text{m}^3}{2\pi} = 35.0\ \text{N} \cdot \text{m}
+    \]
+
+    The motor has a displacement of approximately 16 cm³/rev. It turns at approximately 4,100 rpm and produces 35 N m.
+
+The displacement equation is an approximation for gear units, and the dimensions are example values. The displacement of a real motor is read from its data sheet. The speed and the torque are ideal values (Lesson 13.3).
+
+## Back to the air cart
+
+The question was how a motor converts pressure into torque, why one type produces a large torque at a low speed, and what the function of the third hose is.
+
+In every motor, a pressure difference acts on a surface that can move only around a shaft: a tooth, a vane or a piston. The force on this surface at its distance from the center is the torque.
+
+The auger motor is a geroller motor. Its star orbits inside a fixed ring of rollers, and the chambers fill 42 times for one revolution of the shaft. The displacement for one revolution is therefore large, and the motor turns the auger directly at a low speed with a large torque.
+
+The third hose of the fan motor is the case drain. It returns the oil that leaks inside the motor to the reservoir at low pressure, and it protects the shaft seal.
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Speed and load"
-    A motor turns a conveyor at 200 rpm. The conveyor is loaded more heavily, and the flow stays the same. What happens to the speed and to the pressure?
+??? question "Check your understanding 1: The seal at the center"
+    In an external gear motor, the oil at high pressure does not pass directly between the two gears to the outlet. What prevents it, and what would the effect of wear at this place be?
 
-    **Answer:** the speed stays almost the same. The pressure rises.
-
-    **Why:** flow sets the speed, and the flow did not change. The heavier load needs more torque, and torque comes from pressure.
-
-    **A common wrong answer** is "the motor slows down in proportion to the load." It slows only a little, from extra leakage, until the pressure reaches the relief valve setting. Then it stops.
+    The meshed teeth at the center form a seal. If the teeth or the side plates are worn, oil passes from the inlet to the outlet without turning the gears. The motor is slower at the same flow rate, and the effect is larger at a high pressure.
 
 ??? question "Check your understanding 2: The symbol"
-    A circuit diagram shows a circle with two filled triangles that point toward its center. What is it?
+    A circuit shows a circle with two solid triangles that point toward its center, and a dashed line from the circle to a reservoir symbol. Name the component.
 
-    **Answer:** a hydraulic motor that turns in both directions.
+    A hydraulic motor for both directions with a case drain.
 
-    **Why:** triangles that point in mean that energy arrives with the oil, so it is a motor. Two triangles mean two directions of flow.
+??? question "Check your understanding 3: The load that is held"
+    A hydraulic winch holds a load with its DCV in a closed center position. After some minutes, the load has descended slightly. Is the motor defective?
 
-??? question "Check your understanding 3: Holding a load"
-    A hydraulic winch holds a load with its control valve closed. After some minutes the load has moved down a little. Is the motor faulty?
+    Not necessarily. Every motor leaks through its internal clearances, so a load turns it slowly with blocked ports. A winch requires a mechanical brake to hold a load.
 
-    **Answer:** not necessarily.
+??? question "Check your understanding 4: Without a gearbox"
+    Why can a geroller motor drive an auger at 300 rpm directly, while an external gear motor of the same size requires a gearbox?
 
-    **Why:** every motor leaks a little oil past its internal clearances, so a load can turn it slowly even with the ports blocked. A winch needs a mechanical brake to hold a load.
+    The chambers of the geroller motor fill many times for one revolution of its shaft, so its displacement for one revolution is several times as large. At the same flow rate and pressure, it turns more slowly and produces more torque. An external gear motor is also poor at a very low speed, because its leakage is then a large part of the flow rate.
 
-## On the farm
+## What to remember
 
-**Internal gear motors everywhere.** Look at the implements on a farm: the unloading auger of a grain cart, the conveyor of a bale wagon, the reel of a header, the fan and the seed meters of a planter. Most are turned by internal gear motors. Each motor is connected to a tractor DCV (SCV), and the tractor's flow control sets its speed.
-
-**Motor position on the tractor valve.** Many tractor valves have a position or a setting for motors. With it, the motor can coast to a stop when the lever returns to the center. Use it for fans and other loads with a lot of momentum. A valve that blocks both ports stops a fan suddenly and can damage the motor.
-
-**Fans turn one way.** A planter fan gives no useful air flow when it turns backward. If the planter does not hold its vacuum after it is connected, check that the two hoses are in the correct couplers before you look for a fault.
-
-## Common mistakes
-
-- **Expecting a heavier load to slow a motor in proportion.** Flow sets the speed. A heavier load raises the pressure.
-- **Reading the symbols the wrong way.** The triangle of a pump points out. The triangle of a motor points in.
-- **Leaving the case drain off or blocked.** The pressure in the case pushes out the shaft seal.
-- **Using a motor to hold a load.** A motor creeps. A load that must stay in place needs a brake.
-- **Stopping a heavy turning load with a valve that blocks both ports.** The pressure peak can break the motor. Use the motor position of the valve.
-
-## Key points
-
-- A hydraulic motor changes pressure and flow into rotation. It works like a pump in reverse.
-- Flow sets the speed: \( N = Q / V_d \). Pressure sets the torque.
-- The direction of the flow sets the direction of rotation. Swapped hoses reverse the motor.
-- Internal gear motors give a high torque at a low speed and are the most common motors on implements.
-- In ISO symbols, the triangle of a motor points in and the triangle of a pump points out.
-- A case drain takes leaked oil to the reservoir at low pressure and protects the shaft seal.
-- A motor is not a brake, and a turning load that is stopped suddenly makes a pressure peak.
+- In every motor, a pressure difference acts on a surface that can move only around a shaft. The result is a torque.
+- A motor is the reverse of a pump, but it turns in both directions, has two equal ports, and starts under load.
+- The three families are gear motors, vane motors and piston motors.
+- An external gear motor is for a high speed and a small torque. A geroller motor is for a low speed and a large torque, without a gearbox. Piston motors have the highest pressure and efficiency.
+- In a symbol, the triangle of a motor points into the circle. A dashed line to a reservoir symbol is a case drain.
+- A case drain returns leaked oil to the reservoir at low pressure and protects the shaft seal. It is connected first.
+- A load that is stopped suddenly produces a pressure peak. A check valve, a float center or cross-port relief valves limit it.
+- A motor is not a brake.
+- A rotary actuator turns through a limited angle. The types are vane, rack-and-pinion and helical.
 
 ## Quick quiz
 
 Select an answer. You can try again as often as you like. Nothing is recorded.
 
 <div class="kq" data-ok="2" markdown>
-**1. What sets the speed of a hydraulic motor?**
+**1. Where does the oil travel in an external gear motor?**
 
-- The pressure
-- The flow and the displacement
-- The load
+- Between the meshed teeth at the center
+- Around the outside, between the teeth and the housing
+- Through the center of the shaft
 
-Each turn takes one displacement of oil, so the speed is the flow divided by the displacement.
+The meshed teeth seal the center, so the oil travels around the outside.
 {: .why }
 </div>
 
 <div class="kq" data-ok="1" markdown>
-**2. The two hoses of a motor are swapped. What happens?**
+**2. The two hoses of a motor are exchanged. What happens?**
 
-- The motor turns the other way
+- The motor turns in the opposite direction
 - The motor turns faster
-- The motor does not turn
+- The motor produces more torque
 
-The direction of the flow sets the direction of rotation.
+The oil enters at the other port and acts on the other side of the teeth.
 {: .why }
 </div>
 
 <div class="kq" data-ok="2" markdown>
-**3. Which motor type turns an auger directly at a low speed with a high torque?**
+**3. Which motor drives an auger directly at a low speed with a large torque?**
 
-- External gear motor
-- Internal gear motor
-- Centrifugal motor
+- An external gear motor
+- A geroller motor
+- A balanced vane motor
 
-An internal gear motor gives a high torque at a low speed, so it needs no gearbox.
+The displacement of a geroller motor is large for its size, so it turns slowly with a large torque.
 {: .why }
 </div>
 
 <div class="kq" data-ok="2" markdown>
-**4. What is the case drain for?**
+**4. What is the function of a case drain?**
 
-- It supplies extra oil to the motor
-- It takes leaked oil to the reservoir at low pressure
+- It supplies additional oil to the motor
+- It returns leaked oil to the reservoir at low pressure
 - It cools the load
 
-Leaked oil collects in the case. The drain keeps the pressure there low and protects the shaft seal.
+The leaked oil collects in the case. The drain keeps the pressure there low and protects the shaft seal.
 {: .why }
 </div>
 
-<div class="kq" data-ok="2" markdown>
-**5. In an ISO symbol, a circle has one filled triangle that points toward its center. What is it?**
+<div class="kq" data-ok="3" markdown>
+**5. A DCV blocks both ports of a motor that drives a heavy fan. What happens at the outlet port of the motor?**
 
-- A pump
-- A motor that turns one way
-- A relief valve
+- The pressure falls to zero
+- The pressure remains the same
+- The pressure rises sharply
 
-A triangle that points in means that energy arrives with the oil: a motor. One triangle means one direction.
+The fan drives the motor as a pump, and the motor delivers oil into a blocked line.
+{: .why }
+</div>
+
+<div class="kq" data-ok="1" markdown>
+**6. Which rotary actuator holds its position best?**
+
+- The helical actuator
+- The single-vane actuator
+- The double-vane actuator
+
+A helical actuator has piston seals with almost no leakage. A vane actuator leaks past its vane seals.
 {: .why }
 </div>
 
 ## Practice questions
 
-??? question "Practice 1: Speed"
+??? question "Practice 1: Select a type of motor"
+    Select a type of motor for each application: (a) the unloading auger of a grain cart at approximately 300 rpm, (b) the wheel drive of a self-propelled sprayer, (c) a small cooling fan at 2,500 rpm, (d) the variable drive of a combine.
+
+    (a) A geroller motor. (b) A radial piston motor, or an axial piston motor with a gearbox. (c) An external gear motor. (d) A variable axial piston motor.
+
+??? question "Practice 2: A pump or a motor"
+    State whether each sentence describes a pump or a motor: (a) the triangle in its symbol points in, (b) an engine turns it, (c) it must produce torque from a standstill, (d) its inlet is larger than its outlet.
+
+    (a) A motor. (b) A pump. (c) A motor. (d) A pump.
+
+??? question "Practice 3: The orbits of a geroller motor"
+    A geroller motor has a star with 8 teeth in a ring with 9 rollers. (a) How many orbits does the star make for one revolution of the output shaft? (b) How many times do chambers fill for one revolution?
+
+    (a) 8 orbits. (b) \( 8 \times 9 = 72 \) times.
+
+??? question "Practice 4: The case drain"
+    A new motor with a case drain port is installed. The owner closes the case drain port with a plug, because the old motor had only two hoses. State the probable result.
+
+    The leaked oil cannot leave the case. The pressure in the case rises until it pushes the shaft seal out, and oil leaks at the shaft.
+
+??? question "Practice 5: The torque of a vane actuator"
     === "US customary"
 
-        An external gear motor of 2.5 in³/rev receives 6 gpm. What is its theoretical speed?
+        A single-vane actuator has a vane with a length of 4 in, a tip radius of 2.5 in and a hub radius of 1 in. The pressure difference is 1,500 psi. Calculate the torque.
 
-        **Answer:** \( Q = 6 \times 231 = 1{,}386 \) in³/min. \( N = 1{,}386 / 2.5 = 554 \) rpm.
+        \( T = 1 \times 1{,}500 \times (4 / 2) \times (2.5^2 - 1^2) = 15{,}750 \) in lb.
 
     === "SI (metric)"
 
-        An external gear motor of 40 cm³/rev receives 25 L/min. What is its theoretical speed?
+        A single-vane actuator has a vane with a length of 100 mm, a tip radius of 60 mm and a hub radius of 25 mm. The pressure difference is 10 MPa. Calculate the torque.
 
-        **Answer:** \( Q = 25{,}000 \) cm³/min. \( N = 25{,}000 / 40 = 625 \) rpm.
+        \( T = 1 \times 10 \times (100 / 2) \times (60^2 - 25^2) = 1{,}487{,}500 \) N mm, which is 1,490 N m.
 
-??? question "Practice 2: Choose a motor type"
-    Choose a motor type for each use: (a) the unloading auger of a grain cart at about 300 rpm, (b) the wheel drive of a self-propelled sprayer, (c) a small cooling fan at 2,500 rpm.
+??? question "Practice 6: The displacement of a gear motor"
+    === "US customary"
 
-    **Answer:** (a) an internal gear motor, (b) a radial piston motor, or an axial piston motor with a gearbox, (c) an external gear motor.
+        An external gear motor has gears with an outside diameter of 2.5 in, a root diameter of 1.9 in and a width of 1.25 in. Calculate the displacement, and the ideal speed at 15 gpm.
 
-??? question "Practice 3: Flow or pressure?"
-    For each change at a motor, state if it mainly changes the speed or the pressure: (a) more flow from the tractor, (b) a heavier load, (c) a motor with a smaller displacement at the same flow and load.
+        \( V_d = \frac{\pi}{4} \times (2.5^2 - 1.9^2) \times 1.25 = 2.59 \) in³/rev. \( N = 15 \times 231 / 2.59 = 1{,}340 \) rpm.
 
-    **Answer:** (a) the speed rises, (b) the pressure rises, (c) both: the speed rises and the pressure rises.
+    === "SI (metric)"
 
-??? question "Practice 4: Pump or motor?"
-    State if each sentence describes a pump or a motor: (a) the triangle in its symbol points in, (b) the engine turns it, (c) it must give torque from a standstill, (d) its inlet is larger than its outlet.
+        An external gear motor has gears with an outside diameter of 60 mm, a root diameter of 46 mm and a width of 30 mm. Calculate the displacement, and the ideal speed at 50 L/min.
 
-    **Answer:** (a) motor, (b) pump, (c) motor, (d) pump.
-
-??? question "Practice 5: The case drain"
-    A new motor with a case drain port is fitted. The owner puts a plug in the case drain port, because the old motor had only two hoses. What is likely to happen?
-
-    **Answer:** the leaked oil cannot leave the case. The pressure in the case rises until it pushes out the shaft seal, and oil leaks at the shaft.
-
-??? question "Practice 6: Explain"
-    Explain the answer to the practical question at the start of this lesson in two or three sentences.
-
-    **Answer:** the direction of the flow sets the direction of a motor. On the second tractor the two hoses were connected the other way around, so the oil entered at the other port and the auger turned backward. The third, smaller hose is the case drain, which takes leaked oil to the reservoir at low pressure and protects the shaft seal.
+        \( V_d = \frac{\pi}{4} \times (60^2 - 46^2) \times 30 = 34{,}960 \) mm³, which is 35.0 cm³/rev. \( N = 50{,}000 / 35.0 = 1{,}430 \) rpm.
 
 ## Challenge problem
 
-A farmer fits a hydraulic motor to turn a large fan on a grain dryer. The fan is heavy and takes a long time to stop. The motor is connected to a tractor DCV (SCV) that blocks both ports in its center position. After a few weeks the motor shaft breaks. Explain what happened each time the lever was returned to the center. Then give two ways to prevent it.
+A hydraulic motor drives a large fan on a grain dryer. The fan is heavy and requires a long time to stop. The motor is connected to a tractor DCV (SCV) that blocks both ports in its center position. After some weeks, the shaft of the motor breaks. Explain the events each time the lever was returned to the center position. Then give two methods that prevent the failure, and state for each whether it suits a motor for one direction or for both.
 
 ??? question "What a good answer includes"
-    - The fan has a lot of momentum. When the ports are blocked, the fan drives the motor, and the motor acts as a pump.
-    - The motor pushes oil against a closed port, so the pressure there rises very fast. The peak loads the shaft and the hoses.
-    - Prevention: use the motor (float) position of the valve so that the fan can coast, or fit cross-port relief valves.
-    - Also acceptable: slow the fan with the flow control before stopping.
+    - The fan has a large kinetic energy. With blocked ports, the fan drives the motor, and the motor acts as a pump.
+    - The motor delivers oil into a blocked line, so the pressure there rises sharply, above the relief valve setting, because the relief valve is on the other side of the DCV. The peak loads the shaft and the hoses at each stop, and the shaft fails by fatigue.
+    - Prevention 1: a check valve between the ports, or the float position of the DCV, so that the fan coasts. The check valve suits a motor for one direction.
+    - Prevention 2: cross-port relief valves, which limit the pressure in both directions.
+    - Also correct: reduce the flow rate before the stop, so that the fan is slower when the DCV closes.
 
 
 *[psi]: pounds per square inch
+*[MPa]: megapascals
 *[gpm]: gallons per minute
 *[rpm]: revolutions per minute
 *[DCV]: directional control valve
