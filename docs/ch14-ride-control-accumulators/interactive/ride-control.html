@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loader ride control</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>The ride control of a loader</h1>
+    <p class="muted">A loader travels over bumps with its bucket raised. Switch the ride control, and change the load and the travel speed. Simplified model.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> A loader travels over bumps with a full bucket. The DCV is in its center position, and the ride control is off. How high is the highest pressure in the lift cylinders?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="same"> Equal to the pressure at rest</label>
+    <label><input type="radio" name="pred" value="less"> Below the pressure at rest</label>
+    <label><input type="radio" name="pred" value="twice"> Approximately twice the pressure at rest</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Ride control</legend>
+    <div class="lever">
+      <button type="button" data-rc="off" aria-pressed="true">Off</button>
+      <button type="button" data-rc="on" aria-pressed="false">On</button>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Load in the bucket</legend>
+    <div class="lever">
+      <button type="button" data-load="0" aria-pressed="false">Empty</button>
+      <button type="button" data-load="1" aria-pressed="false">Half</button>
+      <button type="button" data-load="2" aria-pressed="true">Full</button>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Travel speed</legend>
+    <div class="row"><input type="range" id="Vr" aria-label="Travel speed slider" style="width:120px"><input type="number" id="Vn" aria-label="Travel speed"><span class="unit" id="Vu">mph</span></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The loader, and the circuit with symbols in the style of ISO 1219 (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 1100 430" role="img" aria-label="Left: a loader from the side that travels over bumps with its bucket raised, and above it a chart of the pressure at the cap end of the lift cylinders during the last seconds. Right: the circuit: a pump, a relief valve, the directional control valve in its center position, the lift cylinders with their load, and the ride control valve, which connects the cap end to an accumulator and the rod end to the reservoir. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Gold = the pressure of the load. Red = a pressure above the relief valve setting. Blue = low pressure. Green = nitrogen gas. The labels and the table state the same conditions in words. The two parts of the drawing move together. The motions of the loader are drawn larger than they are. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>During the last 5 seconds</caption>
+      <tbody id="out" data-tiles="1,2,3,4"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The loader is a mass on its front tires, and the bucket with its load is a second mass on the lift cylinders. Without the accumulator, the oil in the cylinders is treated as rigid. With the accumulator, the gas is a spring, and the line to the accumulator has a restriction that damps the motion. The pressure follows from the acceleration of the load. Only the front axle crosses the bumps. These are example values, not the data of a specific loader.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var HI = "#e06c66", LO = "#7fb0e0", TR = "#e3b341", GAS = "#9ccf9c", K = ' stroke="#24292f" stroke-width="2" fill="none"', S = ' stroke="#24292f" stroke-width="1.5"';
+  var SYS = {
+    us: { ps: [450, 825, 1200], p0: 600, V0: 231, A: 14.14, g: 386, relief: 2500, pmax: 3000, V: [2.5, 12, 0.5, 6, "mph"], ms: function (v) { return v * 0.447; },
+          fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; }, fz: function (m) { return (m / 0.0254).toFixed(1) + " in"; }, fV: function (v) { return fmt(Math.round(v)) + " in³"; },
+          txt: "Two lift cylinders with a bore of 3 in. Pressure at rest at the cap end: 450 psi with an empty bucket, 825 psi with one half of the load and 1,200 psi with the full load. Accumulator: 1 gal, precharge 600 psi. Relief valve setting: 2,500 psi. Bumps: 1.6 in high, every 20 ft." },
+    si: { ps: [3, 5.5, 8], p0: 4, V0: 4e6, A: 10053, g: 9810, relief: 17.5, pmax: 20, V: [4, 20, 1, 10, "km/h"], ms: function (v) { return v / 3.6; },
+          fp: function (p) { return p.toFixed(1) + " MPa"; }, fz: function (m) { return fmt(Math.round(m * 1000)) + " mm"; }, fV: function (v) { return (v / 1e6).toFixed(2) + " L"; },
+          txt: "Two lift cylinders with a bore of 80 mm. Pressure at rest at the cap end: 3 MPa with an empty bucket, 5.5 MPa with one half of the load and 8 MPa with the full load. Accumulator: 4 L, precharge 4 MPa. Relief valve setting: 17.5 MPa. Bumps: 40 mm high, every 6 m." }
+  };
+  var U = SYS.us, st = { rc: "off", load: 2, V: 6 };
+  // model in SI: chassis mass M on the front tires, load mass m on the lift cylinders
+  var M = 6000, KT = 8000 * Math.pow(2 * Math.PI * 2.5, 2), CT = 2 * 0.08 * Math.sqrt(KT * 8000), BH = 0.04, BL = 0.6, BS = 6;
+  var zc = 0, zl = 0, vc = 0, vl = 0, s = 0, al = 0, tm = 0, hist = [], phase = 0, last = null, lastKey = "", lastT = -1;
+  function active() { return st.rc === "on" && U.ps[st.load] > U.p0; }
+  function road(x) { var q = ((x % BS) + BS) % BS; return q < BL ? BH * Math.pow(Math.sin(Math.PI * q / BL), 2) : 0; }
+  function step(dt) {
+    var v = U.ms(st.V), ps = U.ps[st.load], m = 2000 * ps / U.ps[2], q = ((s % BS) + BS) % BS, y = road(s), yd = q < BL ? BH * Math.PI / BL * Math.sin(2 * Math.PI * q / BL) * v : 0, ac;
+    if (active()) {
+      var w2 = 1.4 * U.g * ps * U.A / (U.p0 * U.V0), fg = m * w2 * (zl - zc) + 2 * 0.3 * m * Math.sqrt(w2) * (vl - vc);
+      ac = (-KT * (zc - y) - CT * (vc - yd) + fg) / M; al = -fg / m;
+      vc += ac * dt; zc += vc * dt; vl += al * dt; zl += vl * dt;
+    } else {
+      var d = zl - zc; ac = (-KT * (zc - y) - CT * (vc - yd)) / (M + m); al = ac;
+      vc += ac * dt; zc += vc * dt; vl = vc; zl = zc + d * Math.exp(-dt * 3);
+    }
+    s += v * dt; tm += dt;
+  }
+  function press() { return Math.max(0, U.ps[st.load] * (1 + al / 9.81)); }
+  function stats() {
+    var hi = -1e9, lo = 1e9, zh = -1e9, zlo = 1e9, i;
+    for (i = 0; i < hist.length; i++) { if (hist[i][0] < tm - 5) continue; hi = Math.max(hi, hist[i][1]); lo = Math.min(lo, hist[i][1]); zh = Math.max(zh, hist[i][2]); zlo = Math.min(zlo, hist[i][2]); }
+    if (hi < 0) { hi = lo = press(); zh = zlo = 0; }
+    return { hi: hi, lo: lo, pp: zh - zlo };
+  }
+  function tank(x, y) { return '<path d="M' + (x - 13) + ',' + y + ' v11 h26 v-11"' + K + '/>'; }
+  function col(p) { return p > U.relief ? HI : p > U.relief * 0.03 ? TR : LO; }
+  function rot(px, py, cx, cy, a) { var c = Math.cos(a), n = Math.sin(a); return [cx + (px - cx) * c - (py - cy) * n, cy + (px - cx) * n + (py - cy) * c]; }
+  function draw() {
+    var FS = H.fit("pic", 1100, 430, 14, 16), g = "", i, p = press(), ps = U.ps[st.load], on = st.rc === "on", act = active(), c = col(p);
+    // ----- chart of the pressure -----
+    var cx0 = 60, cx1 = 520, cy0 = 30, cy1 = 112, py = function (q) { return cy1 - (cy1 - cy0) * Math.min(1, q / U.pmax); };
+    g += '<rect x="' + cx0 + '" y="' + cy0 + '" width="' + (cx1 - cx0) + '" height="' + (cy1 - cy0) + '" fill="#f6f8fa" stroke="#d0d7de"/>';
+    g += '<line x1="' + cx0 + '" y1="' + py(U.relief).toFixed(1) + '" x2="' + cx1 + '" y2="' + py(U.relief).toFixed(1) + '" stroke="#b42318" stroke-width="1.5" stroke-dasharray="6 4"/>';
+    g += '<line x1="' + cx0 + '" y1="' + py(ps).toFixed(1) + '" x2="' + cx1 + '" y2="' + py(ps).toFixed(1) + '" stroke="#57606a" stroke-width="1.2" stroke-dasharray="2 4"/>';
+    var d = "";
+    for (i = 0; i < hist.length; i++) { var x = cx1 - (tm - hist[i][0]) / 6 * (cx1 - cx0); if (x < cx0) continue; d += (d ? " L" : "M") + x.toFixed(1) + "," + py(hist[i][1]).toFixed(1); }
+    if (d) g += '<path d="' + d + '" fill="none" stroke="#163F5C" stroke-width="2"/>';
+    g += T(cx0, 20, "Pressure at the cap end of the lift cylinders, last 6 s", "start", ' font-weight="700"') + T(cx0 - 6, py(U.relief) + 4, "relief", "end", ' fill="#b42318" style="font-size:' + (FS * 0.8).toFixed(1) + 'px"') + T(cx0 - 6, py(ps) + 4, "at rest", "end", ' style="font-size:' + (FS * 0.8).toFixed(1) + 'px"') + T(cx0 - 6, cy1 + 2, "0", "end", ' style="font-size:' + (FS * 0.8).toFixed(1) + 'px"');
+    // ----- loader -----
+    var SC = 320, PX = 75, th = -zc * SC / 180, ph = -(zl - zc) * SC / 180, gy = 392;
+    d = "M0," + gy;
+    for (i = 0; i <= 540; i += 5) d += " L" + i + "," + (gy - road(s + (i - 330) / PX) * SC).toFixed(1);
+    g += '<path d="' + d + ' L540,' + gy + '" fill="none" stroke="#57606a" stroke-width="2.5"/>';
+    var deg = (th * 180 / Math.PI).toFixed(2), deg2 = (ph * 180 / Math.PI).toFixed(2);
+    g += '<circle cx="150" cy="350" r="42" fill="#3a3f45"' + S + '/><circle cx="150" cy="350" r="16" fill="#c3cad1"' + S + '/>';
+    g += '<g transform="rotate(' + deg + ',150,350)">';
+    g += '<rect x="118" y="296" width="226" height="26" fill="#d1a013"' + S + '/><rect x="140" y="196" width="86" height="100" rx="6" fill="#d1a013"' + S + '/><rect x="152" y="208" width="62" height="44" fill="#dfeaf5"' + S + '/><rect x="226" y="252" width="104" height="44" rx="4" fill="#d1a013"' + S + '/>';
+    g += '<circle cx="330" cy="362" r="30" fill="#3a3f45"' + S + '/><circle cx="330" cy="362" r="11" fill="#c3cad1"' + S + '/>';
+    g += '<rect x="262" y="262" width="13" height="30" rx="6" fill="' + GAS + '"' + S + '/>';
+    var bp = rot(352, 268, 240, 232, ph);
+    g += '<line x1="300" y1="312" x2="' + bp[0].toFixed(1) + '" y2="' + bp[1].toFixed(1) + '" stroke="#8c959f" stroke-width="5"/><line x1="300" y1="312" x2="' + (300 + 0.6 * (bp[0] - 300)).toFixed(1) + '" y2="' + (312 + 0.6 * (bp[1] - 312)).toFixed(1) + '" stroke="#24292f" stroke-width="11" stroke-linecap="round"/><line x1="300" y1="312" x2="' + (300 + 0.6 * (bp[0] - 300)).toFixed(1) + '" y2="' + (312 + 0.6 * (bp[1] - 312)).toFixed(1) + '" stroke="' + c + '" stroke-width="6" stroke-linecap="round"/>';
+    g += '<g transform="rotate(' + deg2 + ',240,232)"><line x1="240" y1="232" x2="440" y2="300" stroke="#24292f" stroke-width="12" stroke-linecap="round"/><line x1="240" y1="232" x2="440" y2="300" stroke="#d1a013" stroke-width="8" stroke-linecap="round"/>';
+    g += '<path d="M428,270 L508,270 L494,322 L440,322 Z" fill="#57606a"' + S + '/>';
+    if (st.load > 0) g += '<path d="M432,270 Q468,' + (st.load === 2 ? 236 : 254) + ' 504,270 Z" fill="#9a6700"' + S + '/>';
+    g += '</g></g>';
+    g += T(60, 150, "Ride control: " + (on ? "ON" : "OFF"), "start", ' font-weight="700"') + T(60, 150 + 1.3 * FS, "Pressure now: " + U.fp(p), "start", p > U.relief ? ' font-weight="700" fill="#b42318"' : "");
+    g += T(268, 190, "Accumulator", "start") + '<line x1="272" y1="194" x2="268" y2="260" stroke="#57606a" stroke-width="1"/>' + T(500, 374, "Bucket", "middle") + T(372, 346, "Lift cylinder", "start");
+    // ----- circuit -----
+    g += '<line x1="548" y1="20" x2="548" y2="420" stroke="#d0d7de"/>' + T(560, 24, "Circuit", "start", ' font-weight="700"');
+    // pump, relief valve, DCV in the center position (P to T, A and B blocked)
+    g += H.pipe([[646, 408], [646, 384]], LO, true, phase, 5) + H.pipe([[646, 348], [646, 286]], LO, true, phase, 5) + H.pipe([[670, 286], [670, 300], [704, 300], [704, 316]], LO, true, phase, 5);
+    g += H.pipe([[646, 320], [596, 320], [596, 334]], LO, false, phase, 5) + H.pipe([[596, 370], [596, 388]], LO, false, phase, 5);
+    // rod line (top) and cap line (bottom)
+    g += H.pipe([[646, 250], [646, 60], [1030, 60], [1030, 84]], LO, false, phase, 5) + H.pipe([[670, 250], [670, 220], [940, 220], [940, 124]], c, false, phase, 5);
+    g += H.pipe([[788, 220], [788, 186]], c, false, phase, 5) + H.pipe([[788, 150], [788, 134]], on ? c : TR, false, phase, 5) + H.pipe([[816, 150], [816, 60]], LO, false, phase, 5) + H.pipe([[816, 186], [816, 198]], LO, false, phase, 5);
+    g += tank(646, 408) + tank(596, 388) + tank(704, 316) + tank(816, 198) + '<circle cx="646" cy="320" r="4" fill="#24292f"/><circle cx="788" cy="220" r="4" fill="#24292f"/><circle cx="816" cy="60" r="4" fill="#24292f"/>';
+    g += '<circle cx="646" cy="366" r="18" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M646,348 l-7,11 h14 z" fill="#24292f"/>' + T(672, 372, "Pump");
+    g += '<rect x="578" y="334" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M588,340 V364"' + K + '/><path d="M588,364 l-4,-8 h8 z" fill="#24292f"/><path d="M578,352 l-3,-6 l-5,12 l-5,-12 l-5,12 l-3,-6" stroke="#24292f" stroke-width="1.6" fill="none"/><path d="M596,326 H628 V352 H614" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>' + T(560, 308, "Relief valve");
+    function box(x, y) { return '<rect x="' + x + '" y="' + y + '" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/>'; }
+    var xs = 640;
+    g += box(xs - 36, 250) + box(xs, 250) + box(xs + 36, 250);
+    g += '<path d="M' + (xs - 30) + ',282 V258"' + K + '/><path d="M' + (xs - 30) + ',252 l-4,8 h8 z" fill="#24292f"/><path d="M' + (xs - 6) + ',254 V278"' + K + '/><path d="M' + (xs - 6) + ',284 l-4,-8 h8 z" fill="#24292f"/>';
+    g += '<path d="M' + (xs + 6) + ',286 v-12 h24 v12 M' + (xs + 6) + ',250 v9 m-5,0 h10 M' + (xs + 30) + ',250 v9 m-5,0 h10"' + K + '/>';
+    g += '<path d="M' + (xs + 42) + ',284 L' + (xs + 63) + ',259"' + K + '/><path d="M' + (xs + 66) + ',253 l-9,3 l6,6 z" fill="#24292f"/><path d="M' + (xs + 42) + ',252 L' + (xs + 63) + ',277"' + K + '/><path d="M' + (xs + 66) + ',283 l-3,-9 l-6,6 z" fill="#24292f"/>';
+    g += T(720, 266, "DCV: center position") + T(720, 266 + 1.2 * FS, "A and B blocked");
+    // ride control valve: two positions, four ports
+    var xr = on ? 736 : 780;
+    function rbox(x) { return '<rect x="' + x + '" y="150" width="44" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/>'; }
+    g += rbox(xr) + '<path d="M' + (xr + 8) + ',186 v-9 m-5,0 h10 M' + (xr + 36) + ',186 v-9 m-5,0 h10 M' + (xr + 8) + ',150 v9 m-5,0 h10 M' + (xr + 36) + ',150 v9 m-5,0 h10"' + K + '/>';
+    g += rbox(xr + 44) + '<path d="M' + (xr + 52) + ',182 V158"' + K + '/><path d="M' + (xr + 52) + ',152 l-4,8 h8 z" fill="#24292f"/><path d="M' + (xr + 80) + ',154 V178"' + K + '/><path d="M' + (xr + 80) + ',184 l-4,-8 h8 z" fill="#24292f"/>';
+    g += '<path d="M' + xr + ',168 l-4,-7 l-5,14 l-5,-14 l-4,7"' + K + ' stroke-width="1.6"/><rect x="' + (xr + 88) + '" y="158" width="20" height="20" fill="' + (on ? "#163F5C" : "#ffffff") + '" stroke="#24292f" stroke-width="2"/><path d="M' + (xr + 90) + ',176 L' + (xr + 106) + ',160" stroke="' + (on ? "#ffffff" : "#24292f") + '" stroke-width="1.6"/>';
+    g += T(952, 162, "Ride control valve", "start") + T(952, 162 + 1.25 * FS, on ? "ON" : "OFF", "start", ' font-weight="700"');
+    // accumulator: gas above, oil below
+    var Vs = U.V0 * Math.min(1, U.p0 / ps), Vg = act ? Vs * Math.pow(ps / Math.max(p, ps * 0.2), 1 / 1.4) : (on ? Vs : U.V0), fr = Math.min(1, Vg / U.V0), pg = act ? p : (on ? Math.max(ps, U.p0) : U.p0);
+    g += '<rect x="774" y="80" width="28" height="54" rx="13" fill="' + (on && fr < 1 ? col(pg) : GAS) + '" stroke="#24292f" stroke-width="2"/><path d="M776,' + (84 + 46 * fr).toFixed(1) + ' V93 a12,12 0 0 1 24,0 V' + (84 + 46 * fr).toFixed(1) + ' Z" fill="' + GAS + '"/><line x1="774" y1="' + (84 + 46 * fr).toFixed(1) + '" x2="802" y2="' + (84 + 46 * fr).toFixed(1) + '" stroke="#24292f" stroke-width="2"/><path d="M788,98 l-5,-9 h10 z" fill="none" stroke="#24292f" stroke-width="1.5"/><rect x="774" y="80" width="28" height="54" rx="13" fill="none" stroke="#24292f" stroke-width="2"/>';
+    g += T(764, 96, "Accumulator", "end") + T(764, 96 + 1.2 * FS, "Gas: " + U.fp(pg), "end");
+    // lift cylinders, drawn horizontal: cap end at the left
+    var px = 985 + Math.max(-30, Math.min(30, (zl - zc) * 900));
+    g += '<rect x="930" y="84" width="110" height="40" fill="#ffffff" stroke="#24292f" stroke-width="2"/><rect x="932" y="86" width="' + (px - 932).toFixed(1) + '" height="36" fill="' + c + '"/><rect x="' + (px + 8).toFixed(1) + '" y="86" width="' + (1038 - px - 8).toFixed(1) + '" height="36" fill="' + LO + '"/>';
+    g += '<rect x="' + px.toFixed(1) + '" y="84" width="8" height="40" fill="#24292f"/><rect x="' + (px + 8).toFixed(1) + '" y="100" width="' + (1062 - px - 8 + (px - 985)).toFixed(1) + '" height="8" fill="#8c959f"' + S + '/><rect x="' + (1062 + (px - 985)).toFixed(1) + '" y="90" width="28" height="28" fill="#d9c7a0"' + S + '/>';
+    g += T(1092, 252, "Lift cylinders and load", "end") + T(1092, 252 + 1.25 * FS, "Cap end: " + U.fp(p), "end", ' font-weight="700"' + (p > U.relief ? ' fill="#b42318"' : ""));
+    $("sys").innerHTML = g;
+  }
+  function describe() {
+    var q = stats(), ps = U.ps[st.load], on = st.rc === "on", act = active(), Vs = U.V0 * Math.min(1, U.p0 / ps);
+    var rows = [["Pressure at rest", U.fp(ps)], ["Highest pressure", U.fp(q.hi)], ["Lowest pressure", U.fp(q.lo)], ["Vertical motion of the bucket", U.fz(q.pp)], ["Ride control", on ? (act ? "On" : "On, no effect") : "Off"], ["Oil in the accumulator at rest", on ? U.fV(U.V0 - Vs) : "0 (valve closed)"]];
+    $("out").innerHTML = rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; }).join("");
+    var msg, bad = false;
+    if (on && !act) { msg = "The pressure at rest (" + U.fp(ps) + ") is below the precharge pressure of the accumulator (" + U.fp(U.p0) + "). The gas fills the whole accumulator, and no oil enters it. The accumulator has no effect, and the loader behaves as with the ride control off."; bad = true; }
+    else if (on) msg = "The ride control valve connects the cap end of the lift cylinders to the accumulator and the rod end to the reservoir. The gas is a spring between the load and the loader. The bucket moves against this spring, and the pressure changes only moderately.";
+    else { msg = "The DCV blocks both lines of the lift cylinders, so the oil is trapped and almost rigid. Each bump accelerates the load together with the loader. The pressure rises to approximately twice the pressure at rest, and the relief valve does not limit it, because it is on the pump side of the DCV."; bad = q.hi > U.relief; }
+    var el = $("status"); el.className = "status" + (bad ? " stall" : ""); el.textContent = msg;
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000), n, i; last = ts;
+    if (!H.still) {
+      n = Math.max(1, Math.round(dt / 0.0008));
+      for (i = 0; i < n; i++) step(dt / n);
+      phase += dt * 40; hist.push([tm, press(), zl]);
+      while (hist.length && hist[0][0] < tm - 6.2) hist.shift();
+    }
+    draw();
+    var key = [st.rc, st.load, st.V, U === SYS.us].join("|"), tq = Math.floor(tm * 3);
+    if (key !== lastKey || tq !== lastT) { var ch = key !== lastKey; lastKey = key; lastT = tq; describe(); if (ch) H.report(); }
+    requestAnimationFrame(tick);
+  }
+  function pressBtn(attr, v) { document.querySelectorAll("[" + attr + "]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === String(v))); }); }
+  function setRc(v) { st.rc = v; pressBtn("data-rc", v); }
+  function setLoad(v) { st.load = +v; pressBtn("data-load", v); }
+  var setV = H.slider("V", function (x) { st.V = x; });
+  document.querySelectorAll("[data-rc]").forEach(function (b) { b.addEventListener("click", function () { setRc(b.getAttribute("data-rc")); }); });
+  document.querySelectorAll("[data-load]").forEach(function (b) { b.addEventListener("click", function () { setLoad(b.getAttribute("data-load")); }); });
+  function reset() { setV(U.V[3]); setRc("off"); setLoad(2); zc = zl = vc = vl = al = 0; hist = []; H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; setV.range(U.V); $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("twice", "Correct.", "Not quite. It is approximately twice the pressure at rest.",
+    "The oil in the lift cylinders is trapped and almost rigid. At each bump, the loader accelerates the load upward, and the cylinders supply the force for this acceleration in addition to the weight. Test it: read the highest pressure with the ride control off, and then switch the ride control on.");
+  window.__ride = { stats: stats, set: function (v) { if (v.rc) setRc(v.rc); if (v.load !== undefined) setLoad(v.load); if (v.V) setV(v.V); }, run: function (sec) { var i, n = Math.round(sec / 0.0008); for (i = 0; i < n; i++) { step(0.0008); if (i % 20 === 0) hist.push([tm, press(), zl]); } while (hist.length && hist[0][0] < tm - 6.2) hist.shift(); lastKey = ""; } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>

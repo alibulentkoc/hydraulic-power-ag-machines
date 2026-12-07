@@ -1,8 +1,9 @@
 # Chapter 14. Loader Ride Control: Accumulators
 
-An accumulator stores oil under pressure. This chapter covers the accumulator in full, with the ride control of a loader as its application.
+The ride control of a loader places the load on a gas spring. This chapter treats the accumulator: its function on a machine, its types and its calculation, and its other uses and its safety.
 
-Lessons to come in this chapter:
+This chapter has 3 lessons:
 
-- Loader ride control
-- Accumulator types, sizing and safety
+1. [14.1 Loader Ride Control: The Accumulator as a Spring](01-loader-ride-control.md)
+2. 14.2 How an Accumulator Stores Energy (in preparation)
+3. 14.3 Uses, Size and Safety of Accumulators (in preparation)

@@ -100,6 +100,7 @@ nav:
       - "In the lab: motors": ch13-auger-and-fan-motors/lab-motors.md
   - "14. Loader Ride Control: Accumulators":
       - ch14-ride-control-accumulators/index.md
+      - "14.1 Loader Ride Control: The Accumulator as a Spring": ch14-ride-control-accumulators/01-loader-ride-control.md
   - "15. The Zero-Turn Mower: Hydrostatic Drives":
       - ch15-mower-hydrostatic-drive/index.md
   - "16. The Spreader Truck: Priority Valves and Flow Dividers":
