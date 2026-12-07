@@ -6,4 +6,4 @@ This chapter has 3 lessons:
 
 1. [14.1 Loader Ride Control: The Accumulator as a Spring](01-loader-ride-control.md)
 2. [14.2 How an Accumulator Stores Energy](02-how-an-accumulator-stores-energy.md)
-3. 14.3 Uses, Size and Safety of Accumulators (in preparation)
+3. [14.3 Uses, Size and Safety of Accumulators](03-uses-size-and-safety.md)

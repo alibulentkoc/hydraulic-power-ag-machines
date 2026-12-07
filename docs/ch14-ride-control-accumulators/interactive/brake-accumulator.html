@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A brake circuit with an accumulator</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>A brake circuit with an accumulator</h1>
+    <p class="muted">The accumulator supplies the brake when the engine is stopped. Stop the engine, and apply the brake several times. Simplified model.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The engine is stopped, and the brake is applied many times. How does the pressure of the accumulator change?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="const"> It remains constant until the accumulator is empty</label>
+    <label><input type="radio" name="pred" value="even"> It falls evenly to zero</label>
+    <label><input type="radio" name="pred" value="step"> It falls in steps to the precharge pressure, and then at once to zero</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Engine</legend>
+    <div class="lever"><button type="button" data-eng="run" aria-pressed="true">Run</button><button type="button" data-eng="stop" aria-pressed="false">Stop</button></div>
+  </fieldset>
+  <fieldset>
+    <legend>Brake pedal</legend>
+    <div class="lever"><button type="button" data-brk="off" aria-pressed="true">Release</button><button type="button" data-brk="on" aria-pressed="false">Apply</button></div>
+  </fieldset>
+  <fieldset>
+    <legend>Precharge pressure</legend>
+    <div class="lever"><button type="button" data-pre="ok" aria-pressed="true">Correct</button><button type="button" data-pre="low" aria-pressed="false">Low</button></div>
+  </fieldset>
+  <fieldset>
+    <legend>Discharge valve</legend>
+    <div class="lever"><button type="button" data-dis="closed" aria-pressed="true">Closed</button><button type="button" data-dis="open" aria-pressed="false">Open</button></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">A wheel with its brake, and the circuit with symbols in the style of ISO 1219 (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 1100 430" role="img" aria-label="Left: a wheel with a brake disc and a brake caliper, a brake pedal, and a bar that shows the pressure of the accumulator with marks for the cut-out pressure, the cut-in pressure, the minimum brake pressure and the precharge pressure. Right: the circuit: a pump, a relief valve, an unloading valve, a check valve, an accumulator, a discharge valve, the brake valve with a pedal, and the brake cylinder. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Red = the pressure of the accumulator. Blue = low pressure. Green = nitrogen. The labels and the table state the same conditions in words. The two parts of the drawing move together. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>At this moment</caption>
+      <tbody id="out" data-tiles="0,1,2,4"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The brake valve passes the full pressure of the accumulator to the brake cylinder. A real brake valve reduces the pressure in proportion to the force on the pedal. Each application of the brake uses the same volume of oil, which returns to the reservoir when the pedal is released. The gas is ideal, and all changes are at constant temperature, with absolute pressures. The circuit has no leakage. These are example values, not the data of a specific machine.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var HI = "#e06c66", LO = "#7fb0e0", GAS = "#9ccf9c", K = ' stroke="#24292f" stroke-width="2" fill="none"', S = ' stroke="#24292f" stroke-width="1.5"';
+  var SYS = {
+    us: { V0: 58, atm: 14.7, p0: { ok: 1150, low: 600 }, p1: 1900, p2: 2300, pmin: 1300, relief: 2600, dV: 1.5, Qp: 3.85, pax: 2800,
+          fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; }, fV: function (v) { return v.toFixed(1) + " in³"; },
+          txt: "Accumulator: gas volume 58 in³ (1 qt). Precharge pressure: 1,150 psi (correct) or 600 psi (low). The unloading valve unloads the pump at 2,300 psi and loads it again at 1,900 psi. Minimum pressure for the full brake force: 1,300 psi. One application of the brake uses 1.5 in³. Pump: 1 gpm. Relief valve setting: 2,600 psi." },
+    si: { V0: 1000, atm: 0.1, p0: { ok: 8, low: 4 }, p1: 13, p2: 16, pmin: 9, relief: 18, dV: 25, Qp: 66.7, pax: 19.5,
+          fp: function (p) { return p.toFixed(1) + " MPa"; }, fV: function (v) { return fmt(Math.round(v)) + " mL"; },
+          txt: "Accumulator: gas volume 1 L (1,000 mL). Precharge pressure: 8 MPa (correct) or 4 MPa (low). The unloading valve unloads the pump at 16 MPa and loads it again at 13 MPa. Minimum pressure for the full brake force: 9 MPa. One application of the brake uses 25 mL. Pump: 4 L/min. Relief valve setting: 18 MPa." }
+  };
+  var U = SYS.us, st = { eng: "run", brk: "off", pre: "ok", dis: "closed" };
+  var oil = 0, charging = true, need = 0, napp = 0, neff = 0, counted = true, wsp = 1, wang = 0, pedal = 0, phase = 0, last = null, lastKey = "", lastQ = -1;
+  function p0() { return U.p0[st.pre]; }
+  function pOf(v) { return v <= 1e-6 ? 0 : (p0() + U.atm) * U.V0 / (U.V0 - v) - U.atm; }
+  function oilAt(p) { return Math.max(0, U.V0 - U.V0 * (p0() + U.atm) / (p + U.atm)); }
+  function step(dt) {
+    var p = pOf(oil), run = st.eng === "run", open = st.dis === "open";
+    if (run) { if (p >= U.p2) charging = false; else if (p <= U.p1) charging = true; } 
+    var pumping = run && charging;
+    if (pumping && !open) oil = Math.min(oilAt(U.p2), oil + U.Qp * dt);
+    if (open) oil = Math.max(0, oil - U.V0 * 0.9 * dt);
+    if (need > 0) { var d = Math.min(need, U.dV * 6 * dt, oil); oil -= d; need -= d; if (oil <= 1e-6) need = 0;
+      if (need <= 1e-9 && !counted) { counted = true; if (st.eng === "stop") { napp++; if (pOf(oil) >= U.pmin) neff++; } } }
+    p = pOf(oil);
+    var bp = st.brk === "on" ? p : 0, tgt = st.brk === "on" ? Math.max(0, 1 - bp / U.pmin) : 1;
+    wsp += (tgt - wsp) * Math.min(1, dt / 0.5); wang += wsp * 2.2 * dt; pedal += ((st.brk === "on" ? 1 : 0) - pedal) * Math.min(1, dt / 0.12); phase += dt * 40;
+  }
+  function tank(x, y) { return '<path d="M' + (x - 13) + ',' + y + ' v11 h26 v-11"' + K + '/>'; }
+  function draw() {
+    var FS = H.fit("pic", 1100, 430, 14, 16), g = "", i, p = pOf(oil), run = st.eng === "run", open = st.dis === "open", on = st.brk === "on", pumping = run && charging, unl = run && !charging, bp = on ? p : 0, pc = p > 0.02 * U.pax ? HI : LO, sm = ' style="font-size:' + (FS * 0.82).toFixed(1) + 'px"';
+    // ----- wheel, brake and pedal -----
+    g += '<circle cx="150" cy="250" r="112" fill="#3a3f45"' + S + '/><circle cx="150" cy="250" r="78" fill="#c3cad1"' + S + '/><circle cx="150" cy="250" r="56" fill="#8c959f"' + S + '/>';
+    for (i = 0; i < 5; i++) { var a = wang + i * 2 * Math.PI / 5; g += '<line x1="' + (150 + 16 * Math.cos(a)).toFixed(1) + '" y1="' + (250 + 16 * Math.sin(a)).toFixed(1) + '" x2="' + (150 + 76 * Math.cos(a)).toFixed(1) + '" y2="' + (250 + 76 * Math.sin(a)).toFixed(1) + '" stroke="#57606a" stroke-width="7" stroke-linecap="round"/>'; }
+    g += '<circle cx="150" cy="250" r="16" fill="#57606a"' + S + '/>';
+    g += '<rect x="122" y="182" width="56" height="34" rx="5" fill="' + (bp >= U.pmin ? HI : bp > 0 ? "#e3b341" : "#d8dee4") + '"' + S + '/>' + T(150, 126, "Brake caliper", "middle") + '<line x1="150" y1="130" x2="150" y2="184" stroke="#57606a" stroke-width="1"/>' + T(150, 392, "Wheel: " + (wsp < 0.03 ? "stopped" : on && bp < U.pmin ? "brake too weak" : on ? "slows" : "turns"), "middle", ' font-weight="700"' + (on && bp < U.pmin ? ' fill="#b42318"' : ""));
+    var pa = -0.45 * pedal, px = 330, py = 330;
+    g += '<line x1="' + px + '" y1="' + py + '" x2="' + (px + 70 * Math.cos(-0.9 + pa * -1)).toFixed(1) + '" y2="' + (py + 70 * Math.sin(-0.9 - pa)).toFixed(1) + '" stroke="#24292f" stroke-width="7" stroke-linecap="round"/><circle cx="' + px + '" cy="' + py + '" r="7" fill="#57606a"' + S + '/>';
+    var ex = px + 70 * Math.cos(-0.9 - pa), ey = py + 70 * Math.sin(-0.9 - pa);
+    g += '<line x1="' + (ex - 16).toFixed(1) + '" y1="' + (ey - 10).toFixed(1) + '" x2="' + (ex + 16).toFixed(1) + '" y2="' + (ey + 10).toFixed(1) + '" stroke="#24292f" stroke-width="9" stroke-linecap="round"/>' + T(330, 364, "Brake pedal: " + (on ? "applied" : "released"), "middle");
+    g += T(16, 24, "Engine: " + (run ? "runs" : "stopped"), "start", ' font-weight="700"' + (run ? "" : ' fill="#b42318"')) + (run ? "" : T(16, 24 + 1.3 * FS, "Applications above the minimum: " + neff + " of " + napp));
+    // bar of the accumulator pressure
+    var bx = 470, by0 = 300, by1 = 70, yy = function (q) { return by0 - (by0 - by1) * Math.min(1, q / U.pax); };
+    g += '<rect x="' + bx + '" y="' + by1 + '" width="26" height="' + (by0 - by1) + '" fill="#f6f8fa" stroke="#24292f" stroke-width="1.5"/><rect x="' + bx + '" y="' + yy(p).toFixed(1) + '" width="26" height="' + (by0 - yy(p)).toFixed(1) + '" fill="' + HI + '"/><rect x="' + bx + '" y="' + by1 + '" width="26" height="' + (by0 - by1) + '" fill="none" stroke="#24292f" stroke-width="1.5"/>';
+    [[U.p2, "cut-out"], [U.p1, "cut-in"], [U.pmin, "minimum"], [p0(), "precharge"]].forEach(function (m) { g += '<line x1="' + (bx - 6) + '" y1="' + yy(m[0]).toFixed(1) + '" x2="' + (bx + 32) + '" y2="' + yy(m[0]).toFixed(1) + '" stroke="#24292f" stroke-width="1.5"/>' + T(bx - 10, yy(m[0]) + 4, m[1], "end", sm); });
+    g += T(536, 58, "Accumulator: " + U.fp(p), "end", ' font-weight="700"');
+    // ----- circuit -----
+    g += '<line x1="548" y1="20" x2="548" y2="420" stroke="#d0d7de"/>' + T(560, 24, "Circuit", "start", ' font-weight="700"');
+    var pumpc = pumping ? (open ? LO : pc) : LO, chk = pumping && !open;
+    g += H.pipe([[650, 408], [650, 384]], LO, run, phase, 5) + H.pipe([[650, 348], [650, 300], [768, 300]], pumpc, run, phase, 5);
+    g += H.pipe([[650, 320], [600, 320], [600, 334]], pumpc, false, phase, 5) + H.pipe([[600, 370], [600, 388]], LO, false, phase, 5);
+    g += H.pipe([[720, 300], [720, 330]], pumpc, unl, phase, 5) + H.pipe([[720, 366], [720, 384]], LO, unl, phase, 5);
+    g += H.pipe([[792, 300], [990, 300], [990, 268]], pc, chk || need > 0, phase, 5) + H.pipe([[840, 300], [840, 252]], pc, false, phase, 5);
+    g += H.pipe([[900, 300], [900, 328]], pc, open && oil > 0, phase, 5) + H.pipe([[900, 352], [900, 372]], LO, open && oil > 0, phase, 5);
+    g += H.pipe([[990, 232], [990, 162]], on ? pc : LO, need > 0, phase, 5) + H.pipe([[1014, 268], [1014, 280]], LO, false, phase, 5);
+    g += '<path d="M840,300 V348 H738" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>';
+    g += tank(650, 408) + tank(600, 388) + tank(720, 384) + tank(900, 372) + tank(1014, 280);
+    [[650, 320], [720, 300], [840, 300], [900, 300]].forEach(function (c) { g += '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="4" fill="#24292f"/>'; });
+    // pump
+    g += '<circle cx="650" cy="366" r="18" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M650,348 l-7,11 h14 z" fill="#24292f"/>' + T(668, 418, run ? (pumping ? "Pump: charges" : "Pump: unloaded") : "Pump: stopped", "start", ' font-weight="700"');
+    // relief valve
+    g += '<rect x="582" y="334" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M592,340 V364"' + K + '/><path d="M592,364 l-4,-8 h8 z" fill="#24292f"/><path d="M582,352 l-3,-6 l-5,12 l-5,-12 l-5,12 l-3,-6" stroke="#24292f" stroke-width="1.6" fill="none"/><path d="M600,326 H630 V352 H618" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>' + T(560, 308, "Relief valve");
+    // unloading valve: opened by the pressure of the accumulator
+    var ux = unl ? 720 : 710;
+    g += '<rect x="702" y="330" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M' + ux + ',336 V360"' + K + '/><path d="M' + ux + ',360 l-4,-8 h8 z" fill="#24292f"/><path d="M702,348 l-3,-6 l-5,12 l-5,-12 l-5,12 l-3,-6" stroke="#24292f" stroke-width="1.6" fill="none"/>' + T(746, 368, "Unloading valve:", "start") + T(746, 368 + 1.2 * FS, unl ? "open" : "closed", "start", unl ? ' font-weight="700"' : "");
+    // check valve: free flow to the right
+    g += '<rect x="766" y="286" width="28" height="28" fill="#ffffff"/><path d="M792,288 L768,300 L792,312"' + K + ' stroke-width="2.5"/><circle cx="' + (chk ? 790 : 783) + '" cy="300" r="6" fill="#ffffff" stroke="#24292f" stroke-width="2"/>' + T(780, 280, "Check valve", "middle");
+    // accumulator
+    var fr = (U.V0 - oil) / U.V0;
+    g += '<rect x="826" y="196" width="28" height="56" rx="13" fill="' + pc + '" stroke="#24292f" stroke-width="2"/><path d="M828,' + (200 + 48 * fr).toFixed(1) + ' V209 a12,12 0 0 1 24,0 V' + (200 + 48 * fr).toFixed(1) + ' Z" fill="' + GAS + '"/><line x1="826" y1="' + (200 + 48 * fr).toFixed(1) + '" x2="854" y2="' + (200 + 48 * fr).toFixed(1) + '" stroke="#24292f" stroke-width="2"/><path d="M840,214 l-5,-9 h10 z" fill="none" stroke="#24292f" stroke-width="1.5"/><rect x="826" y="196" width="28" height="56" rx="13" fill="none" stroke="#24292f" stroke-width="2"/>';
+    g += T(840, 170, "Accumulator", "middle") + T(840, 170 + 1.2 * FS, U.fp(p), "middle", ' font-weight="700"');
+    // discharge valve (manual shut-off valve)
+    g += '<path d="M888,328 h24 l-24,24 h24 z" fill="' + (open ? "#ffffff" : "#24292f") + '" stroke="#24292f" stroke-width="2"/>' + T(918, 344, "Discharge valve:", "start") + T(918, 344 + 1.2 * FS, open ? "open" : "closed", "start", open ? ' font-weight="700" fill="#b42318"' : "");
+    // brake valve: two positions, three ports, pedal and spring
+    var xv = on ? 948 : 984;
+    function box(x) { return '<rect x="' + x + '" y="232" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/>'; }
+    g += box(xv) + '<path d="M' + (xv + 6) + ',236 L' + (xv + 27) + ',261"' + K + '/><path d="M' + (xv + 30) + ',266 l-3,-9 l-6,6 z" fill="#24292f"/><path d="M' + (xv + 6) + ',268 v-9 m-5,0 h10"' + K + '/>';
+    g += box(xv + 36) + '<path d="M' + (xv + 42) + ',264 V240"' + K + '/><path d="M' + (xv + 42) + ',234 l-4,8 h8 z" fill="#24292f"/><path d="M' + (xv + 66) + ',268 v-9 m-5,0 h10"' + K + '/>';
+    g += '<path d="M' + xv + ',250 l-4,-7 l-5,14 l-5,-14 l-4,7"' + K + ' stroke-width="1.6"/><path d="M' + (xv + 72) + ',242 h16 M' + (xv + 72) + ',258 h16 M' + (xv + 88) + ',236 v28"' + K + '/>';
+    g += T(1090, 222, "Brake valve", "end");
+    // brake cylinder, single-acting with a spring
+    var pxn = 1000 + 26 * Math.min(1, bp / U.pmin) * pedal;
+    g += '<rect x="966" y="122" width="96" height="40" fill="#ffffff" stroke="#24292f" stroke-width="2"/><rect x="968" y="124" width="' + (pxn - 968).toFixed(1) + '" height="36" fill="' + (on ? pc : LO) + '"/><rect x="' + pxn.toFixed(1) + '" y="122" width="8" height="40" fill="#24292f"/><rect x="' + (pxn + 8).toFixed(1) + '" y="138" width="' + (1076 - pxn - 8 + (pxn - 1000)).toFixed(1) + '" height="8" fill="#8c959f"' + S + '/>';
+    g += '<path d="M' + (pxn + 8).toFixed(1) + ',130 l6,24 l6,-24 l6,24 l6,-24" stroke="#24292f" stroke-width="1.4" fill="none"/><rect x="1088" y="112" width="8" height="60" fill="#57606a"' + S + '/>';
+    g += T(1096, 104, "Brake cylinder: " + U.fp(bp), "end", ' font-weight="700"' + (on && bp < U.pmin ? ' fill="#b42318"' : ""));
+    $("sys").innerHTML = g;
+  }
+  function describe() {
+    var p = pOf(oil), run = st.eng === "run", open = st.dis === "open", on = st.brk === "on", pumping = run && charging, bp = on ? p : 0, left = Math.max(0, Math.floor((oil - oilAt(U.pmin)) / U.dV + 1e-6));
+    var rows = [["Pressure of the accumulator", U.fp(p)], ["Oil in the accumulator", U.fV(oil)], ["Pump", run ? (pumping ? "Charges" : "Unloaded") : "Stopped"], ["Pressure at the brake cylinder", U.fp(bp)], ["Applications that remain", String(left)], ["Precharge pressure", U.fp(p0())]];
+    $("out").innerHTML = rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; }).join("");
+    var msg, bad = false;
+    if (open && run) { msg = "The discharge valve is open while the engine runs. The flow of the pump returns to the reservoir, and the accumulator is not charged. Close the discharge valve."; bad = true; }
+    else if (open) msg = oil > 0 ? "The discharge valve returns the oil of the accumulator to the reservoir." : "The accumulator contains no oil, and the pressure of the oil is zero. The gas still has its precharge pressure. The circuit can now be opened for service.";
+    else if (on && p <= 0) { msg = "The accumulator contains no oil. The pressure at the brake cylinder is zero, and the brake has no effect."; bad = true; }
+    else if (on && p < U.pmin) { msg = "The pressure is below the minimum pressure for the full brake force. The brake is too weak."; bad = true; }
+    else if (!run && oil <= 0) { msg = "The accumulator is empty. When the last oil left, the pressure fell at once from the precharge pressure to zero."; bad = true; }
+    else if (!run) msg = "The engine is stopped, and the check valve holds the oil in the accumulator. Each application of the brake uses oil, and the pressure falls in steps. " + left + " further applications remain above the minimum pressure.";
+    else if (pumping) msg = "The pressure is below the cut-out pressure. The unloading valve is closed, and the pump charges the accumulator through the check valve.";
+    else msg = "The accumulator has reached the cut-out pressure. The unloading valve is open, and the flow of the pump returns to the reservoir at low pressure. The check valve holds the pressure of the accumulator.";
+    var el = $("status"); el.className = "status" + (bad ? " stall" : ""); el.textContent = msg;
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000), i; last = ts;
+    if (H.still) dt = 0.05;
+    for (i = 0; i < 5; i++) step(dt / 5);
+    draw();
+    var key = [st.eng, st.brk, st.pre, st.dis, charging, napp, U === SYS.us].join("|"), q = Math.round(oil / U.V0 * 200);
+    if (key !== lastKey || q !== lastQ) { var ch = key !== lastKey; lastKey = key; lastQ = q; describe(); if (ch) H.report(); }
+    requestAnimationFrame(tick);
+  }
+  function pressBtn(attr, v) { document.querySelectorAll("[" + attr + "]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === String(v))); }); }
+  function setEng(v) { if (v === "stop" && st.eng !== "stop") { napp = 0; neff = 0; } st.eng = v; pressBtn("data-eng", v); }
+  function setBrk(v) { if (v === "on" && st.brk !== "on") { need = U.dV; counted = false; } st.brk = v; pressBtn("data-brk", v); }
+  function setPre(v) { var p = pOf(oil); st.pre = v; oil = Math.min(oilAt(p), oilAt(U.p2)); pressBtn("data-pre", v); }
+  function setDis(v) { st.dis = v; pressBtn("data-dis", v); }
+  [["data-eng", setEng], ["data-brk", setBrk], ["data-pre", setPre], ["data-dis", setDis]].forEach(function (c) { document.querySelectorAll("[" + c[0] + "]").forEach(function (b) { b.addEventListener("click", function () { c[1](b.getAttribute(c[0])); }); }); });
+  function reset() { st.pre = "ok"; pressBtn("data-pre", "ok"); setEng("run"); setBrk("off"); setDis("closed"); oil = oilAt(U.p2); charging = false; need = 0; napp = neff = 0; wsp = 1; H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("step", "Correct.", "Not quite. It falls in steps to the precharge pressure, and then at once to zero.",
+    "Each application removes oil, the gas expands, and its pressure falls. When the last oil leaves, the gas fills the whole vessel at its precharge pressure, and the oil has no pressure. Test it: select Stop, and then Apply and Release until the brake has no effect.");
+  window.__brake = { set: function (v) { if (v.eng) setEng(v.eng); if (v.brk) setBrk(v.brk); if (v.pre) setPre(v.pre); if (v.dis) setDis(v.dis); }, run: function (sec) { var i, n = Math.round(sec / 0.01); for (i = 0; i < n; i++) step(0.01); lastKey = ""; }, get: function () { return { p: pOf(oil), oil: oil, napp: napp, neff: neff, charging: charging }; } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>
