@@ -143,6 +143,7 @@ nav:
   - "14. Loader Ride Control: Accumulators":
       - ch14-ride-control-accumulators/index.md
       - "14.1 Loader Ride Control: The Accumulator as a Spring": ch14-ride-control-accumulators/01-loader-ride-control.md
+      - "14.2 How an Accumulator Stores Energy": ch14-ride-control-accumulators/02-how-an-accumulator-stores-energy.md
   - "15. The Zero-Turn Mower: Hydrostatic Drives":
       - ch15-mower-hydrostatic-drive/index.md
   - "16. The Spreader Truck: Priority Valves and Flow Dividers":

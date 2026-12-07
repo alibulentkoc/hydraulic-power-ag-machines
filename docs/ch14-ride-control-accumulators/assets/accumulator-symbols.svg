@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 260" width="880" role="img" aria-labelledby="t d" font-family="Inter, Arial, sans-serif" font-size="15" fill="#24292f">
+<title id="t">Symbols for accumulators</title>
+<desc id="d">Four symbols. Each is an upright vessel with rounded ends and a port line at the bottom. Gas-charged: a line across the vessel, with an open triangle for the gas above it. Gas-charged with a piston: a double line across the vessel, with an open triangle above it. Spring-loaded: a line across the vessel, with a spring above it. Weight-loaded: a line across the vessel, with a block above it.</desc>
+<g stroke="#24292f" stroke-width="2" fill="none">
+<g transform="translate(110,0)"><rect x="-22" y="30" width="44" height="96" rx="22" fill="#ffffff"/><line x1="-22" y1="82" x2="22" y2="82"/><path d="M0,68 l-8,-14 h16 z" stroke-width="1.6"/><line x1="0" y1="126" x2="0" y2="156"/></g>
+<g transform="translate(330,0)"><rect x="-22" y="30" width="44" height="96" rx="22" fill="#ffffff"/><line x1="-22" y1="79" x2="22" y2="79"/><line x1="-22" y1="86" x2="22" y2="86"/><path d="M0,66 l-8,-14 h16 z" stroke-width="1.6"/><line x1="0" y1="126" x2="0" y2="156"/></g>
+<g transform="translate(550,0)"><rect x="-22" y="30" width="44" height="96" rx="22" fill="#ffffff"/><line x1="-22" y1="86" x2="22" y2="86"/><path d="M0,86 l-9,-7 l18,-9 l-18,-9 l18,-9 l-9,-7 V38" stroke-width="1.6"/><line x1="0" y1="126" x2="0" y2="156"/></g>
+<g transform="translate(770,0)"><rect x="-22" y="30" width="44" height="96" rx="22" fill="#ffffff"/><line x1="-22" y1="86" x2="22" y2="86"/><rect x="-12" y="62" width="24" height="24" fill="#d8dee4" stroke-width="1.6"/><line x1="0" y1="126" x2="0" y2="156"/></g>
+</g>
+<g text-anchor="middle">
+<text x="110" y="190" font-weight="bold">Gas-charged</text><text x="110" y="212" font-size="13">bladder or diaphragm:</text><text x="110" y="230" font-size="13">a triangle marks the gas</text>
+<text x="330" y="190" font-weight="bold">Gas-charged, piston</text><text x="330" y="212" font-size="13">a double line</text><text x="330" y="230" font-size="13">shows the piston</text>
+<text x="550" y="190" font-weight="bold">Spring-loaded</text><text x="550" y="212" font-size="13">a spring acts</text><text x="550" y="230" font-size="13">on the piston</text>
+<text x="770" y="190" font-weight="bold">Weight-loaded</text><text x="770" y="212" font-size="13">a weight acts</text><text x="770" y="230" font-size="13">on the piston</text>
+</g>
+</svg>

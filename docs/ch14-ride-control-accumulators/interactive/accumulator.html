@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside a bladder accumulator</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>Inside a bladder accumulator</h1>
+    <p class="muted">Set the precharge pressure and the two working pressures. Charge and discharge the accumulator, and read the usable volume of oil. Simplified model.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The precharge pressure of an accumulator is reduced to one half. The two working pressures are the same. What happens to the usable volume of oil?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="more"> It increases</label>
+    <label><input type="radio" name="pred" value="same"> It remains the same</label>
+    <label><input type="radio" name="pred" value="less"> It decreases</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Precharge pressure</legend>
+    <div class="row"><input type="range" id="P0r" aria-label="Precharge pressure slider" style="width:70px"><input type="number" id="P0n" aria-label="Precharge pressure"><span class="unit" id="P0u">psi</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Minimum pressure</legend>
+    <div class="row"><input type="range" id="P1r" aria-label="Minimum pressure slider" style="width:70px"><input type="number" id="P1n" aria-label="Minimum working pressure"><span class="unit" id="P1u">psi</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Maximum pressure</legend>
+    <div class="row"><input type="range" id="P2r" aria-label="Maximum pressure slider" style="width:70px"><input type="number" id="P2n" aria-label="Maximum working pressure"><span class="unit" id="P2u">psi</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Pressure of the system</legend>
+    <div class="lever">
+      <button type="button" data-state="0" aria-pressed="true">Zero</button>
+      <button type="button" data-state="1" aria-pressed="false">Minimum</button>
+      <button type="button" data-state="2" aria-pressed="false">Maximum</button>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Discharge</legend>
+    <div class="lever">
+      <button type="button" data-mode="slow" aria-pressed="true">Slow</button>
+      <button type="button" data-mode="fast" aria-pressed="false">Fast</button>
+    </div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">A bladder accumulator in section, its symbol in the style of ISO 1219, and the pressure and volume of its gas</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 1100 430" role="img" aria-label="Left: a section through a bladder accumulator: a steel shell, a rubber bladder with nitrogen that hangs from a gas valve at the top, oil below the bladder, and a poppet valve at the oil port at the bottom. Center: the symbol of the accumulator and the present state. Right: a chart of the gas pressure against the gas volume, with the points for the precharge, the minimum pressure and the maximum pressure, and the usable volume between them. The results table gives the same information as text.">
+      <defs><clipPath id="inner"><rect x="158" y="48" width="164" height="334" rx="82"/></clipPath></defs>
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Green = nitrogen. Gold = oil at the pressure of the system. Blue = oil at low pressure. The labels and the table state the same conditions in words. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>For these settings</caption>
+      <tbody id="out" data-tiles="0,1,2,3"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The gas is ideal. The accumulator is charged slowly, at constant temperature. A slow discharge is also at constant temperature. A fast discharge is without heat transfer, with an exponent of 1.4. The calculation uses absolute pressures, and the values on the controls are gauge pressures. These are example values, not the data of a specific accumulator.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var LO = "#7fb0e0", TR = "#e3b341", GAS = "#9ccf9c", K = ' stroke="#24292f" stroke-width="2" fill="none"', S = ' stroke="#24292f" stroke-width="1.5"';
+  var SYS = {
+    us: { V0: 231, atm: 14.7, P0: [200, 2000, 50, 900, "psi"], P1: [500, 2500, 50, 1000, "psi"], P2: [1000, 3000, 50, 2000, "psi"], pax: 3200,
+          fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; }, fV: function (v) { return fmt(Math.round(v)) + " in³"; }, txt: "The gas volume of the empty accumulator is 1 gal (231 in³)." },
+    si: { V0: 4, atm: 0.1, P0: [1.5, 14, 0.5, 6.5, "MPa"], P1: [3, 17, 0.5, 7, "MPa"], P2: [7, 21, 0.5, 14, "MPa"], pax: 22,
+          fp: function (p) { return p.toFixed(1) + " MPa"; }, fV: function (v) { return v.toFixed(2) + " L"; }, txt: "The gas volume of the empty accumulator is 4 L." }
+  };
+  var U = SYS.us, st = { P0: 900, P1: 1000, P2: 2000, state: 0, mode: "slow" }, pc = 0, adi = false, last = null, lastKey = "";
+  function calc() {
+    var a = U.atm, p0 = st.P0 + a, p2 = Math.max(st.P2, st.P1) + a, p1 = Math.min(st.P1, st.P2) + a, r = { p0: p0, p1: p1, p2: p2 };
+    r.V2 = Math.min(U.V0, U.V0 * p0 / p2);
+    r.V1s = Math.min(U.V0, U.V0 * p0 / p1);
+    r.V1f = Math.min(U.V0, r.V2 * Math.pow(p2 / p1, 1 / 1.4));
+    r.V1 = st.mode === "fast" ? r.V1f : r.V1s;
+    r.use = r.V1 - r.V2; r.ratio = p0 / p1; r.comp = p2 / p0;
+    r.high = p0 >= p1; r.low = r.comp > 4; r.swap = st.P1 > st.P2;
+    return r;
+  }
+  // gas volume at the present gauge pressure pc
+  function vol(r, p) {
+    var pa = p + U.atm;
+    if (pa <= r.p0) return U.V0;
+    if (adi) return Math.min(U.V0, r.V2 * Math.pow(r.p2 / pa, 1 / 1.4));
+    return U.V0 * r.p0 / pa;
+  }
+  function target() { return st.state === 0 ? 0 : st.state === 1 ? Math.min(st.P1, st.P2) : Math.max(st.P1, st.P2); }
+  function draw(r) {
+    var FS = H.fit("pic", 1100, 430, 14, 16), g = "", V = vol(r, pc), f = V / U.V0, empty = f > 0.995, oilc = pc > 0.02 * U.pax ? TR : LO, yL = 70 + 302 * f;
+    // ----- section -----
+    g += '<rect x="228" y="16" width="24" height="26" fill="#8c959f"' + S + '/><rect x="222" y="10" width="36" height="8" rx="3" fill="#57606a"' + S + '/>';
+    g += '<rect x="220" y="384" width="40" height="34" fill="#8c959f"' + S + '/><rect x="232" y="384" width="16" height="34" fill="' + oilc + '"/>';
+    g += '<rect x="150" y="40" width="180" height="350" rx="90" fill="#57606a"' + S + '/>';
+    g += '<g clip-path="url(#inner)"><rect x="150" y="40" width="180" height="350" fill="' + oilc + '"/>';
+    g += '<rect x="158" y="40" width="164" height="' + (yL - 40).toFixed(1) + '" fill="' + GAS + '"/><ellipse cx="240" cy="' + yL.toFixed(1) + '" rx="82" ry="24" fill="' + GAS + '" stroke="#1a7f37" stroke-width="3"/><rect x="161" y="40" width="158" height="' + (yL - 40).toFixed(1) + '" fill="' + GAS + '"/>';
+    g += '<path d="M160,' + yL.toFixed(1) + ' V130 M320,' + yL.toFixed(1) + ' V130" stroke="#1a7f37" stroke-width="3" fill="none"/></g>';
+    g += '<rect x="158" y="48" width="164" height="334" rx="82" fill="none" stroke="#24292f" stroke-width="2"/>';
+    // poppet valve at the oil port
+    var py = empty ? 384 : 372;
+    g += '<rect x="237" y="' + py + '" width="6" height="26" fill="#24292f"/><ellipse cx="240" cy="' + py + '" rx="17" ry="5" fill="#24292f"/>';
+    var Lb = function (y, t, tx, ty) { return T(132, y + 5, t, "end") + '<line x1="136" y1="' + y + '" x2="' + tx + '" y2="' + ty + '" stroke="#57606a" stroke-width="1"/>'; };
+    g += Lb(28, "Gas valve", 226, 28) + Lb(90, "Steel shell", 166, 90) + Lb(150, "Bladder", 161, 150) + Lb(200, "Nitrogen", 200, 200);
+    g += Lb(362, "Poppet valve", 224, py + 2) + Lb(408, "Oil port", 220, 408);
+    if (f < 0.82) g += T(240, Math.min(360, yL + 46), "Oil", "middle", ' font-weight="700"');
+    // ----- symbol and state -----
+    g += '<line x1="470" y1="142" x2="470" y2="166" stroke="#24292f" stroke-width="2"/><rect x="452" y="72" width="36" height="70" rx="17" fill="#ffffff" stroke="#24292f" stroke-width="2"/><line x1="452" y1="107" x2="488" y2="107" stroke="#24292f" stroke-width="2"/><path d="M470,98 l-6,-11 h12 z" fill="none" stroke="#24292f" stroke-width="1.5"/>' + T(470, 190, "Symbol", "middle");
+    var nm = ["No pressure", "Minimum pressure", "Maximum pressure"][st.state];
+    g += T(372, 240, "State: " + nm, "start", ' font-weight="700"') + T(372, 240 + 1.35 * FS, "Pressure of the system: " + U.fp(pc)) + T(372, 240 + 2.7 * FS, "Pressure of the gas: " + U.fp(Math.max(pc, st.P0))) + T(372, 240 + 4.05 * FS, "Gas volume: " + U.fV(V)) + T(372, 240 + 5.4 * FS, "Oil volume: " + U.fV(U.V0 - V), "start", ' font-weight="700"') + T(372, 240 + 6.75 * FS, "Poppet valve: " + (empty ? "closed" : "open"));
+    // ----- chart: gas pressure against gas volume -----
+    var X0 = 700, X1 = 1070, Y0 = 372, Y1 = 80, vx = function (v) { return X0 + (X1 - X0) * v / U.V0; }, py2 = function (p) { return Y0 - (Y0 - Y1) * Math.min(1, p / U.pax); }, i, d = "", sm = ' style="font-size:' + (FS * 0.82).toFixed(1) + 'px"';
+    g += '<line x1="620" y1="20" x2="620" y2="420" stroke="#d0d7de"/>' + T(632, 30, "Gas pressure against gas volume", "start", ' font-weight="700"');
+    g += '<rect x="' + vx(r.V2).toFixed(1) + '" y="' + Y1 + '" width="' + Math.max(0, vx(r.V1) - vx(r.V2)).toFixed(1) + '" height="' + (Y0 - Y1) + '" fill="#e3b341" opacity="0.28"/>';
+    g += '<path d="M' + X0 + ',' + Y1 + ' V' + Y0 + ' H' + X1 + '"' + K + '/>';
+    for (i = 0; i <= 60; i++) { var v = U.V0 * (1 - i / 60 * 0.82), p = r.p0 * U.V0 / v - U.atm; if (p > U.pax) break; d += (d ? " L" : "M") + vx(v).toFixed(1) + "," + py2(p).toFixed(1); }
+    g += '<path d="' + d + '" fill="none" stroke="#163F5C" stroke-width="2.5"/>';
+    if (st.mode === "fast") { d = ""; for (i = 0; i <= 30; i++) { var pa = r.p2 - (r.p2 - r.p1) * i / 30, vv = r.V2 * Math.pow(r.p2 / pa, 1 / 1.4); if (vv > U.V0) break; d += (d ? " L" : "M") + vx(vv).toFixed(1) + "," + py2(pa - U.atm).toFixed(1); } g += '<path d="' + d + '" fill="none" stroke="#b42318" stroke-width="2.5" stroke-dasharray="7 4"/>'; }
+    var pt = function (v, p, n, dx, dy) { return '<circle cx="' + vx(v).toFixed(1) + '" cy="' + py2(p).toFixed(1) + '" r="5" fill="#ffffff" stroke="#24292f" stroke-width="2"/>' + T(vx(v) + dx, py2(p) + dy, n, dx < 0 ? "end" : "start", ' font-weight="700"'); };
+    g += pt(U.V0, st.P0, "0", 2, 20) + pt(r.V1, r.p1 - U.atm, "1", 9, -8) + pt(r.V2, r.p2 - U.atm, "2", 9, -6);
+    g += '<circle cx="' + vx(V).toFixed(1) + '" cy="' + py2(Math.max(pc, V >= U.V0 ? Math.min(pc, st.P0) : pc)).toFixed(1) + '" r="7" fill="#e06c66" stroke="#24292f" stroke-width="2"/>';
+    g += T((X0 + X1) / 2, Y0 + 1.3 * FS + 14, "Gas volume", "middle") + T(X0, Y0 + 16, "0", "middle", sm) + T(X1, Y0 + 16, U.fV(U.V0), "end", sm);
+    g += T(X0 - 8, py2(st.P0) + 4, "precharge", "end", sm) + T(X0 - 8, Y1 + 4, U.fp(U.pax), "end", sm) + '<line x1="' + X0 + '" y1="' + py2(st.P0).toFixed(1) + '" x2="' + X1 + '" y2="' + py2(st.P0).toFixed(1) + '" stroke="#57606a" stroke-width="1" stroke-dasharray="2 4"/>';
+    if (r.use > 0.04 * U.V0) g += T((vx(r.V1) + vx(r.V2)) / 2, Y1 - 8, "usable volume", "middle", sm);
+    g += T(632, 30 + 1.3 * FS, st.mode === "fast" ? "Blue: slow change. Red: fast discharge." : "0 precharge, 1 minimum, 2 maximum", "start", sm);
+    $("sys").innerHTML = g;
+  }
+  function describe(r) {
+    var rows = [["Usable volume of oil", U.fV(r.use)], ["Oil at the maximum pressure", U.fV(U.V0 - r.V2)], ["Oil at the minimum pressure", U.fV(U.V0 - r.V1)], ["Precharge / minimum pressure", Math.round(r.ratio * 100) + "%"],
+      ["Gas volume at the maximum pressure", U.fV(r.V2)], ["Maximum pressure divided by the precharge pressure", r.comp.toFixed(1)]];
+    $("out").innerHTML = rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; }).join("");
+    var msg, bad = false;
+    if (r.swap) { msg = "The minimum pressure is above the maximum pressure. The calculation exchanges the two values."; bad = true; }
+    else if (r.high) { msg = "The precharge pressure is at or above the minimum pressure. At the minimum pressure, the accumulator contains no oil, and the bladder closes the poppet valve in each cycle. This damages the bladder. Reduce the precharge pressure to approximately 90% of the minimum pressure."; bad = true; }
+    else if (r.low) { msg = "The maximum pressure is more than four times the precharge pressure. The bladder is compressed to less than one quarter of its volume, which folds and damages it. A large part of the vessel also contains oil that is not usable. Increase the precharge pressure."; bad = true; }
+    else if (st.mode === "fast") msg = "During a fast discharge, the gas expands without heat from outside and becomes cold. Its pressure falls more steeply, so the minimum pressure is reached after a smaller volume of oil. The usable volume is smaller than for a slow discharge.";
+    else if (r.ratio > 0.8) msg = "The precharge pressure is close to the minimum pressure, so the accumulator is almost empty of oil at the minimum pressure. Nearly all the oil that enters between the minimum and the maximum pressure is usable.";
+    else msg = "The precharge pressure is far below the minimum pressure. A part of the oil remains in the accumulator at the minimum pressure and is not usable. The gas volume is smaller, so the usable volume is smaller.";
+    var el = $("status"); el.className = "status" + (bad ? " stall" : ""); el.textContent = msg;
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.1, (ts - last) / 1000), r = calc(), tg = target(), rate = U.pax * 0.5 * dt; last = ts;
+    if (H.still) pc = tg; else if (Math.abs(tg - pc) <= rate) pc = tg; else pc += (tg > pc ? 1 : -1) * rate;
+    if (pc >= tg && st.state === 2) adi = false;
+    draw(r);
+    var key = [st.P0, st.P1, st.P2, st.state, st.mode, U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; describe(r); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  function pressBtn(attr, v) { document.querySelectorAll("[" + attr + "]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === String(v))); }); }
+  function setState(v) { v = +v; adi = (st.state === 2 && v === 1 && st.mode === "fast"); st.state = v; pressBtn("data-state", v); }
+  function setMode(v) { st.mode = v; adi = false; pressBtn("data-mode", v); }
+  var setP0 = H.slider("P0", function (x) { st.P0 = x; adi = false; }), setP1 = H.slider("P1", function (x) { st.P1 = x; adi = false; }), setP2 = H.slider("P2", function (x) { st.P2 = x; adi = false; });
+  document.querySelectorAll("[data-state]").forEach(function (b) { b.addEventListener("click", function () { setState(b.getAttribute("data-state")); }); });
+  document.querySelectorAll("[data-mode]").forEach(function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); }); });
+  function reset() { setP0(U.P0[3]); setP1(U.P1[3]); setP2(U.P2[3]); setMode("slow"); setState(0); pc = 0; H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; setP0.range(U.P0); setP1.range(U.P1); setP2.range(U.P2); $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("less", "Correct.", "Not quite. It decreases.",
+    "With a lower precharge pressure, the gas is compressed to a smaller volume before the minimum pressure is reached. The gas volume that remains for the range between the two working pressures is smaller, and more of the vessel contains oil that never leaves it. Test it: read the usable volume, reduce the precharge pressure, and read it again.");
+  window.__acc = { get: calc, set: function (v) { if (v.P0 !== undefined) setP0(v.P0); if (v.P1 !== undefined) setP1(v.P1); if (v.P2 !== undefined) setP2(v.P2); if (v.mode) setMode(v.mode); if (v.state !== undefined) setState(v.state); } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>
