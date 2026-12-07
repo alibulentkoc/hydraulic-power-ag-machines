@@ -10,34 +10,34 @@
 <body>
 <div class="top">
   <div>
-    <h1>Motor speed, torque and power</h1>
-    <p class="muted">A hydraulic motor turns an auger. Change the flow, the size of the motor and the load on the auger.</p>
+    <h1>The speed, torque and power of a motor</h1>
+    <p class="muted">A hydraulic motor turns an auger. Change the flow rate, the displacement of the motor and the load of the auger. Compare an ideal motor with a real motor.</p>
   </div>
   <fieldset class="units"><legend>Units</legend>
     <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
   </fieldset>
 </div>
 <details class="predict" id="predBox" open>
-  <summary><strong>Predict first.</strong> The motor is replaced by one with twice the displacement. The flow and the load stay the same. What happens?</summary>
+  <summary><strong>Predict first.</strong> The motor is replaced by a motor with twice the displacement. The flow rate and the load are the same. What happens?</summary>
   <div class="radios" role="group" aria-label="Prediction">
-    <label><input type="radio" name="pred" value="fast"> Twice the speed, same pressure</label>
-    <label><input type="radio" name="pred" value="slow"> Half the speed, half the pressure</label>
-    <label><input type="radio" name="pred" value="same"> Same speed, half the pressure</label>
+    <label><input type="radio" name="pred" value="fast"> Twice the speed, the same pressure</label>
+    <label><input type="radio" name="pred" value="slow"> One half of the speed, one half of the pressure</label>
+    <label><input type="radio" name="pred" value="same"> The same speed, one half of the pressure</label>
     <button type="button" id="checkPred">Check my prediction</button>
   </div>
   <div class="feedback" id="predFb" aria-live="polite"></div>
 </details>
 <form class="bar" onsubmit="return false">
   <fieldset class="grow">
-    <legend>Flow to the motor</legend>
-    <div class="row"><input type="range" id="Qr" aria-label="Flow slider"><input type="number" id="Qn" aria-label="Flow to the motor"><span class="unit" id="Qu">gpm</span></div>
+    <legend>Flow rate to the motor</legend>
+    <div class="row"><input type="range" id="Qr" aria-label="Flow rate slider"><input type="number" id="Qn" aria-label="Flow rate to the motor"><span class="unit" id="Qu">gpm</span></div>
   </fieldset>
   <fieldset class="grow">
-    <legend>Load torque on the auger</legend>
-    <div class="row"><input type="range" id="Tr" aria-label="Load torque slider"><input type="number" id="Tn" aria-label="Load torque on the auger"><span class="unit" id="Tu">lb-ft</span></div>
+    <legend>Torque of the load</legend>
+    <div class="row"><input type="range" id="Tr" aria-label="Load torque slider"><input type="number" id="Tn" aria-label="Torque of the load"><span class="unit" id="Tu">in lb</span></div>
   </fieldset>
   <fieldset>
-    <legend>Motor displacement</legend>
+    <legend>Displacement of the motor</legend>
     <div class="lever" id="sizes"></div>
   </fieldset>
   <fieldset>
@@ -56,7 +56,7 @@
     </svg>
     </div>
     <div class="tiles" id="tiles" aria-hidden="true"></div>
-    <p class="cap">Red = high pressure. Blue = low pressure. The drawing turns much slower than the real shaft. Not to scale.</p>
+    <p class="cap">Red = high pressure. Blue = low pressure. The drawing turns considerably slower than the real shaft. Not to scale.</p>
   </section>
   <section class="panel">
     <table>
@@ -65,7 +65,7 @@
     </table>
     <div class="status" id="status" aria-live="polite"></div>
     <details class="note"><summary><strong>Assumptions</strong></summary>
-    <p><span id="sysTxt"></span> The outlet of the motor is at zero pressure. With no losses, all the flow turns the shaft and all the pressure makes torque. With <strong>Real motor</strong> selected, the volumetric efficiency is 95% and the mechanical efficiency is 90%. These are example values, not data for a specific motor.</p>
+    <p><span id="sysTxt"></span> A fixed displacement pump supplies the motor. The outlet of the motor is at zero pressure. In the ideal motor, the whole flow rate turns the shaft, and the whole pressure produces torque. With <strong>Real motor</strong> selected, the volumetric efficiency is 95% and the mechanical efficiency is 90% at every speed and pressure. These are example values, not the data of a specific motor.</p>
     </details>
   </section>
 </div>
@@ -75,27 +75,30 @@
   "use strict";
   var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
   var HI = "#e06c66", LO = "#7fb0e0", EV = 0.95, EM = 0.90;
-  // US: gpm, in^3/rev, lb-ft, psi, hp. SI: L/min, cm^3/rev, N-m, MPa, kW.
+  // US: gpm, in^3/rev, in lb, psi, hp. SI: L/min, cm^3/rev, N m, MPa, kW.
   var SYS = {
-    us: { Q: [2, 20, 1, 10, "gpm"], T: [25, 400, 25, 150, "lb-ft"], sizes: [3, 6, 12], size0: 1, relief: 3000, du: " in³/rev", txt: "The relief valve is set at 3,000 psi.",
+    us: { Q: [2, 20, 1, 10, "gpm"], T: [300, 4800, 100, 1500, "in lb"], sizes: [3, 6, 12], size0: 1, relief: 2900, du: " in³/rev", txt: "The relief valve setting is 2,900 psi.",
+          hyd: function (p, q) { return p * (q * 231 / 60) / 6600; },
           speed: function (q, D) { return q * 231 / D; },                                  // in^3/min divided by in^3/rev
-          press: function (t, D) { return 2 * Math.PI * (t * 12) / D; },                    // lb-ft to in-lb; psi
-          power: function (t, n) { return (t * 12) * (n * 2 * Math.PI / 60) / 6600; },      // in-lb/s to hp
-          tmax: function (p, D) { return p * D / (2 * Math.PI) / 12; },
-          fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; }, ft: function (t) { return fmt(t) + " lb-ft"; }, fw: function (w) { return w.toFixed(1) + " hp"; } },
-    si: { Q: [10, 80, 5, 40, "L/min"], T: [50, 600, 25, 200, "N-m"], sizes: [50, 100, 200], size0: 1, relief: 21, du: " cm³/rev", txt: "The relief valve is set at 21 MPa (210 bar).",
+          press: function (t, D) { return 2 * Math.PI * t / D; },                           // psi
+          power: function (t, n) { return t * (n * 2 * Math.PI / 60) / 6600; },             // in lb/s to hp
+          tmax: function (p, D) { return p * D / (2 * Math.PI); },
+          fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; }, ft: function (t) { return fmt(Math.round(t / 10) * 10) + " in lb"; }, fw: function (w) { return w.toFixed(1) + " hp"; } },
+    si: { Q: [10, 80, 5, 40, "L/min"], T: [30, 600, 10, 170, "N m"], sizes: [50, 100, 200], size0: 1, relief: 20, du: " cm³/rev", txt: "The relief valve setting is 20 MPa.",
+          hyd: function (p, q) { return p * q / 60; },
           speed: function (q, D) { return q * 1000 / D; },
           press: function (t, D) { return 2 * Math.PI * t / (D * 1e-6) / 1e6; },            // MPa
           power: function (t, n) { return t * (n * 2 * Math.PI / 60) / 1000; },             // kW
           tmax: function (p, D) { return p * 1e6 * D * 1e-6 / (2 * Math.PI); },
-          fp: function (p) { return p.toFixed(1) + " MPa"; }, ft: function (t) { return fmt(t) + " N-m"; }, fw: function (w) { return w.toFixed(1) + " kW"; } }
+          fp: function (p) { return p.toFixed(1) + " MPa"; }, ft: function (t) { return fmt(Math.round(t)) + " N m"; }, fw: function (w) { return w.toFixed(1) + " kW"; } }
   };
   var U = SYS.us, st = { Q: 0, T: 0, size: 1, real: false }, ang = 0, phase = 0, last = null, lastKey = "";
   var S = ' stroke="#24292f" stroke-width="1.5"';
   function calc() {
     var D = U.sizes[st.size], ev = st.real ? EV : 1, em = st.real ? EM : 1;
     var p = U.press(st.T, D) / em, stall = p > U.relief, n = stall ? 0 : U.speed(st.Q, D) * ev;
-    return { D: D, p: stall ? U.relief : p, need: p, stall: stall, n: n, w: stall ? 0 : U.power(st.T, n), tmax: U.tmax(U.relief, D) * em, nmax: U.speed(U.Q[1], U.sizes[0]) };
+    var hyd = stall ? 0 : U.hyd(p, st.Q), w = stall ? 0 : U.power(st.T, n);
+    return { D: D, p: stall ? U.relief : p, need: p, stall: stall, n: n, w: w, hyd: hyd, eff: hyd > 0 ? w / hyd : 0, tmax: U.tmax(U.relief, D) * em, nmax: U.speed(U.Q[1], U.sizes[0]) };
   }
   function draw(c) {
     if (!(st.Q > 0)) return;
@@ -114,18 +117,18 @@
     // motor: circle with a triangle that points in (ISO motor), and a turning mark
     g += '<circle cx="150" cy="170" r="' + r + '" fill="#ffffff"' + S + '/><path d="M150,' + (170 - r + 16) + ' l-10,-16 h20 z" fill="#24292f"/>';
     g += '<line x1="150" y1="170" x2="' + (150 + (r - 8) * Math.cos(ang)).toFixed(1) + '" y2="' + (170 + (r - 8) * Math.sin(ang)).toFixed(1) + '" stroke="#8c959f" stroke-width="4" stroke-linecap="round"/><circle cx="150" cy="170" r="5" fill="#8c959f"/>';
-    g += T(204, 152, "Motor " + c.D + U.du) + T(575, 112, "Auger: " + (c.stall ? "stopped" : fmt(c.n) + " rpm"), "middle", ' font-weight="700"' + (c.stall ? ' fill="#b42318"' : ""));
-    g += T(575, 240, "Load torque " + U.ft(st.T), "middle") + T(40, 314, "To the reservoir");
-    if (c.stall) g += T(575, 240 + 1.3 * FS, "STALLED: the load needs more pressure than the relief valve setting", "middle", ' font-weight="700" fill="#b42318"');
+    g += T(204, 152, "Motor " + c.D + U.du) + T(575, 112, "Auger: " + (c.stall ? "stopped" : fmt(Math.round(c.n)) + " rpm"), "middle", ' font-weight="700"' + (c.stall ? ' fill="#b42318"' : ""));
+    g += T(575, 240, "Torque of the load: " + U.ft(st.T), "middle") + T(40, 314, "To the reservoir");
+    if (c.stall) g += T(575, 240 + 1.3 * FS, "STALLED: the load requires a pressure above the relief valve setting", "middle", ' font-weight="700" fill="#b42318"');
     $("sys").innerHTML = g;
   }
   function describe(c) {
-    var rows = [["Shaft speed = flow / displacement", c.stall ? "0 (stalled)" : fmt(c.n) + " rpm"], ["Pressure that the load needs", U.fp(c.need)], ["Largest torque at the relief valve setting", U.ft(Math.round(c.tmax))], ["Power to the auger = torque &#215; speed", U.fw(c.w)]];
+    var rows = [["Shaft speed", c.stall ? "0 (stalled)" : fmt(Math.round(c.n)) + " rpm"], ["Pressure that the load requires", U.fp(c.need)], ["Largest torque at the relief valve setting", U.ft(c.tmax)], ["Shaft power = torque &#215; angular speed", U.fw(c.w)], ["Hydraulic power = pressure &#215; flow rate", U.fw(c.hyd)], ["Overall efficiency", c.stall ? "0" : Math.round(c.eff * 100) + "%"]];
     $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
-    H.tiles("tiles", [["Speed", c.stall ? "Stalled" : fmt(c.n) + " rpm", c.stall ? "bad" : ""], ["Load torque", U.ft(st.T)], ["Pressure", U.fp(c.p), c.stall ? "bad" : c.p > 0.85 * U.relief ? "warn" : ""], ["Power to the auger", U.fw(c.w)]]);
+    H.tiles("tiles", [["Speed", c.stall ? "Stalled" : fmt(Math.round(c.n)) + " rpm", c.stall ? "bad" : ""], ["Torque of the load", U.ft(st.T)], ["Pressure", U.fp(c.p), c.stall ? "bad" : c.p > 0.85 * U.relief ? "warn" : ""], ["Shaft power", U.fw(c.w)]]);
     var el = $("status"); el.className = "status" + (c.stall ? " stall" : "");
-    el.textContent = c.stall ? "The load needs " + U.fp(c.need) + ", which is above the relief valve setting. The motor stalls and the pump flow passes through the relief valve as heat. Reduce the load or choose a motor with a larger displacement."
-      : "The flow and the displacement set the speed. The load torque and the displacement set the pressure. A larger motor turns slower at the same flow, but it needs less pressure for the same load.";
+    el.textContent = c.stall ? "The load requires " + U.fp(c.need) + ", which is above the relief valve setting. The motor stalls, and the flow rate of the pump passes through the relief valve and becomes heat. Reduce the load, or select a motor with a larger displacement."
+      : (st.real ? "The real motor is slower than the ideal motor, because 5% of the flow rate leaks inside the motor. It requires a higher pressure for the same load, because friction consumes 10% of the torque. The overall efficiency is the product of the two efficiencies." : "The flow rate and the displacement determine the speed. The torque of the load and the displacement determine the pressure. In the ideal motor, the shaft power is equal to the hydraulic power.");
   }
   function tick(ts) {
     if (last === null) last = ts;
@@ -150,8 +153,8 @@
   });
   $("reset").addEventListener("click", reset);
   H.onResize = function () { lastKey = ""; };
-  H.predict("slow", "Correct.", "Not quite. The speed and the pressure both fall to one half.",
-    "Each turn of the larger motor takes twice the oil, so the same flow gives half the speed. Each unit of pressure gives twice the torque, so the same load needs half the pressure. Try it: read the tiles, choose the next larger motor and read them again.");
+  H.predict("slow", "Correct.", "Not quite. The speed and the pressure both decrease to one half.",
+    "Each revolution of the larger motor requires twice the volume of oil, so the same flow rate gives one half of the speed. The same pressure produces twice the torque, so the same load requires one half of the pressure. Test it: read the values, select the next larger motor, and read them again.");
   window.__mperf = { get: calc, set: function (v) { if (v.Q !== undefined) setQ(v.Q); if (v.T !== undefined) setT(v.T); if (v.size !== undefined) setSize(v.size); if (v.real !== undefined) setReal(v.real); }, angle: function (a) { ang = a; } };
   requestAnimationFrame(tick);
 })();
