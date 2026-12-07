@@ -93,8 +93,9 @@ nav:
       - "In the lab: conductors": ch12-implement-hoses-and-fittings/lab-conductors.md
   - "13. The Auger and the Fan: Hydraulic Motors":
       - ch13-auger-and-fan-motors/index.md
-      - "13.1 How a Hydraulic Motor Works": ch13-auger-and-fan-motors/01-how-a-motor-works.md
-      - "13.2 Motor Speed, Torque and Power": ch13-auger-and-fan-motors/02-motor-speed-torque-and-power.md
+      - "13.1 The Air Cart: A Fan Motor and an Auger Motor": ch13-auger-and-fan-motors/01-the-air-cart.md
+      - "13.2 How a Hydraulic Motor Works": ch13-auger-and-fan-motors/02-how-a-motor-works.md
+      - "13.3 Motor Speed, Torque and Power": ch13-auger-and-fan-motors/03-motor-speed-torque-and-power.md
       - "In the lab: motors": ch13-auger-and-fan-motors/lab-motors.md
   - "14. Loader Ride Control: Accumulators":
       - ch14-ride-control-accumulators/index.md

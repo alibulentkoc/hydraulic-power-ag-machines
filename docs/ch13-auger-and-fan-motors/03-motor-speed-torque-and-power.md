@@ -1,6 +1,6 @@
-# Lesson 13.2 Motor Speed, Torque and Power
+# Lesson 13.3 Motor Speed, Torque and Power
 
-<p class="lesson-path">Chapter 13. The Auger and the Fan: Hydraulic Motors | Lesson 13.2 of 2</p>
+<p class="lesson-path">Chapter 13. The Auger and the Fan: Hydraulic Motors | Lesson 13.3 of 3</p>
 
 **A practical question.** The auger of a grain cart works well with dry grain. With wet, heavy grain it slows down and stops, and the tractor's hydraulic system makes a hissing sound. The flow from the tractor has not changed. A dealer suggests a motor with a larger displacement. What will the larger motor change?
 
@@ -18,7 +18,7 @@ After this lesson, you will be able to:
 
 This lesson uses these ideas:
 
-- Flow sets the speed of a motor. Pressure sets its torque (Lesson 13.1).
+- Flow sets the speed of a motor. Pressure sets its torque (Lesson 13.2).
 - The torque and the power of a pump, and the three efficiencies (Lesson 5.5).
 - Hydraulic power: \( P = p \times Q \) (Lesson 5.4).
 
@@ -54,7 +54,7 @@ T_\text{actual} = \eta_m \times \frac{\Delta p \times V_d}{2\pi}
 
 <figure markdown>
 ![A motor shaft with a drum. A rope on the drum lifts a weight. The torque on the shaft is the force in the rope multiplied by the radius of the drum.](assets/torque-on-a-shaft.svg)
-<figcaption>Figure 13.2-1. Torque is a force multiplied by its distance from the center of the shaft.</figcaption>
+<figcaption>Figure 13.3-1. Torque is a force multiplied by its distance from the center of the shaft.</figcaption>
 </figure>
 
 ### The load sets the pressure
@@ -87,7 +87,7 @@ For a motor, the hydraulic power is the power **in** and the shaft power is the 
 
 ## A larger motor: a trade
 
-<p class="table-caption">Table 13.2-1. What a larger displacement changes, at the same flow and the same load.</p>
+<p class="table-caption">Table 13.3-1. What a larger displacement changes, at the same flow and the same load.</p>
 
 | Quantity | With a motor of twice the displacement |
 | --- | --- |
@@ -119,7 +119,7 @@ A hydraulic motor turns an auger. Predict first, then try each step.
 The table and the tiles state the same results as text.
 
 !!! example "Full simulation"
-    The [motor applications page](https://alibulentkoc.github.io/hydraulic-motors/applications.html){target="_blank" rel="noopener"} has worked examples with calculators for the machines in Table 13.2-2: planter vacuum fan, air cart fan, seed auger, grain cart auger, header reel, clean grain elevator and tillage rotor. The [formulas page](https://alibulentkoc.github.io/hydraulic-motors/formulas.html){target="_blank" rel="noopener"} gives the motor equations in SI and US forms.
+    The [motor applications page](https://alibulentkoc.github.io/hydraulic-motors/applications.html){target="_blank" rel="noopener"} has worked examples with calculators for the machines in Table 13.3-2: planter vacuum fan, air cart fan, seed auger, grain cart auger, header reel, clean grain elevator and tillage rotor. The [formulas page](https://alibulentkoc.github.io/hydraulic-motors/formulas.html){target="_blank" rel="noopener"} gives the motor equations in SI and US forms.
     
     The [hydraulic dynamometer activity](https://alibulentkoc.github.io/hydraulic-dynamometer/){target="_blank" rel="noopener"} measures the torque and the power of a motor on a test rig.
 
@@ -363,7 +363,7 @@ An internal gear motor turns the auger of a grain cart.
 
 These are real motor drives on agricultural machines, with the quantity that decides the choice of the motor.
 
-<p class="table-caption">Table 13.2-2. Hydraulic motors on farm machines. Typical values. Use the service manual for a real machine.</p>
+<p class="table-caption">Table 13.3-2. Hydraulic motors on farm machines. Typical values. Use the service manual for a real machine.</p>
 
 | Machine | What the motor drives | What decides the choice |
 | --- | --- | --- |

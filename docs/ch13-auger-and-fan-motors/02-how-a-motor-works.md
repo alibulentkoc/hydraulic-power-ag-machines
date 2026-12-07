@@ -1,6 +1,6 @@
-# Lesson 13.1 How a Hydraulic Motor Works
+# Lesson 13.2 How a Hydraulic Motor Works
 
-<p class="lesson-path">Chapter 13. The Auger and the Fan: Hydraulic Motors | Lesson 13.1 of 2</p>
+<p class="lesson-path">Chapter 13. The Auger and the Fan: Hydraulic Motors | Lesson 13.2 of 3</p>
 
 **A practical question.** A hydraulic motor turns the unloading auger of a grain cart. After the cart is connected to another tractor, the auger turns backward. Nothing is broken. What happened? And why do some motors have a third, smaller hose?
 
@@ -42,7 +42,7 @@ The pressure pushes on the teeth, and the teeth are at a distance from the cente
 
 This is the same rule as for a cylinder, where flow sets the speed and pressure sets the force.
 
-<p class="table-caption">Table 13.1-1. A pump and a motor compared.</p>
+<p class="table-caption">Table 13.2-1. A pump and a motor compared.</p>
 
 | | Pump | Motor |
 | --- | --- | --- |
@@ -62,7 +62,7 @@ This answers the first part of the practical question. On the second tractor, th
 
 ## Motor types
 
-<p class="table-caption">Table 13.1-2. Hydraulic motor types on agricultural machines. The speed ranges are typical values.</p>
+<p class="table-caption">Table 13.2-2. Hydraulic motor types on agricultural machines. The speed ranges are typical values.</p>
 
 | Type | How it works | Speed and torque | Where you find it |
 | --- | --- | --- | --- |
@@ -78,7 +78,7 @@ The **internal gear motor** matters most for implements. It gives a high torque 
 
 <figure markdown>
 ![Four ISO symbols. A pump: a circle with a filled triangle that points out. A motor that turns one way: a circle with a filled triangle that points in. A motor that turns both ways: a circle with two triangles that point in. A variable motor: a motor symbol with a long arrow across it.](assets/motor-symbols.svg)
-<figcaption>Figure 13.1-1. ISO symbols for a pump and for hydraulic motors.</figcaption>
+<figcaption>Figure 13.2-1. ISO symbols for a pump and for hydraulic motors.</figcaption>
 </figure>
 
 In the symbol of a pump the triangle points **out** of the circle: energy leaves with the oil. In the symbol of a motor the triangle points **in**: energy arrives with the oil. A motor that turns both ways has two triangles.
@@ -182,7 +182,7 @@ This is the pump equation of Lesson 5.2, \( Q = V_d \times N \), solved for the 
 
     **What the answer means:** the auger turns at 360 rpm. To slow it down, reduce the flow with the tractor's flow control or choose a motor with a larger displacement.
 
-**Assumptions:** this is the theoretical speed. A real motor turns a little slower, because some oil leaks past its moving parts. Lesson 13.2 covers this.
+**Assumptions:** this is the theoretical speed. A real motor turns a little slower, because some oil leaks past its moving parts. Lesson 13.3 covers this.
 
 ## Check your understanding
 

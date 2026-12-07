@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The fan and the auger of an air cart</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>The fan and the auger of an air cart</h1>
+    <p class="muted">Two hydraulic motors on one machine. Set the flow rate to the fan motor, operate the auger, and select its load. Simplified model.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The operator increases the flow rate to the fan motor. What changes at the fan motor?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="speed"> Only the speed increases</label>
+    <label><input type="radio" name="pred" value="both"> The speed and the pressure increase</label>
+    <label><input type="radio" name="pred" value="press"> Only the pressure increases</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Fan</legend>
+    <div class="lever">
+      <button type="button" data-fan="run" aria-pressed="false">Run</button>
+      <button type="button" data-fan="stop" aria-pressed="true">Stop</button>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Flow rate to the fan motor</legend>
+    <div class="row"><input type="range" id="Qr" aria-label="Flow rate slider" style="width:110px"><input type="number" id="Qn" aria-label="Flow rate to the fan motor"><span class="unit" id="Qu">gpm</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Auger</legend>
+    <div class="lever">
+      <button type="button" data-aug="fwd" aria-pressed="false">Forward</button>
+      <button type="button" data-aug="stop" aria-pressed="true">Stop</button>
+      <button type="button" data-aug="rev" aria-pressed="false">Reverse</button>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Load of the auger</legend>
+    <div class="lever">
+      <button type="button" data-load="empty" aria-pressed="false">Empty</button>
+      <button type="button" data-load="grain" aria-pressed="true">Grain</button>
+      <button type="button" data-load="plug" aria-pressed="false">Plugged</button>
+    </div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The air cart, and the circuit with symbols in the style of ISO 1219 (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 1100 430" role="img" aria-label="Left: an air cart from the side: a tank on wheels, a fan at the front that blows air into a pipe under the tank, and an inclined fill auger at the rear. A hydraulic motor drives the fan, and a second hydraulic motor drives the auger. Right: the circuit: a pressure-compensated pump, and two branches. Each branch has a flow rate setting, a directional control valve and a motor. The fan motor has a check valve between its two ports. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Red = the pressure setting of the pump. Gold = the pressure that the load of a motor determines. Blue = low pressure. The labels and the table state the same conditions in words. The two parts of the drawing move together. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>At this point</caption>
+      <tbody id="out" data-tiles="0,1,3,4"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The tractor has a pressure-compensated pump. Each DCV (SCV) delivers its set flow rate to its motor, and the load of the motor determines the pressure at the motor. The torque of the fan increases with the square of its speed. The motors are ideal: leakage and friction are ignored (Lesson 13.3). The acceleration of the fan and its coasting are shown with a simple model. These are example values, not the data of a specific machine.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var HI = "#e06c66", LO = "#7fb0e0", TR = "#e3b341", K = ' stroke="#24292f" stroke-width="2" fill="none"', S = ' stroke="#24292f" stroke-width="1.5"';
+  // consistent units: US in, lb, s. SI mm, N, s (pressure in MPa = N/mm2)
+  var SYS = {
+    us: { pset: 2900, Vf: 1.0, Qr: [5, 20, 0.5, 16, "gpm"], q: function (x) { return x * 231 / 60; }, n0: 4000, p0: 2000, Va: 6, Qa: 10 * 231 / 60, Te: 300, Tg: 1500, Tp: 3500, pw: 6600,
+          fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; }, ft: function (t) { return fmt(Math.round(t / 10) * 10) + " in lb"; }, fP: function (w) { return (w / 6600).toFixed(1) + " hp"; },
+          txt: "Fan motor: 1.0 in³/rev. The fan requires 2,000 psi at 4,000 rpm. Auger motor: 6 in³/rev, with 10 gpm. Torque of the auger: 300 in lb empty, 1,500 in lb with grain, and 3,500 in lb to turn a plugged auger. Pressure setting of the pump: 2,900 psi." },
+    si: { pset: 20, Vf: 16000, Qr: [20, 75, 1, 64, "L/min"], q: function (x) { return x * 1e6 / 60; }, n0: 4000, p0: 14, Va: 100000, Qa: 40e6 / 60, Te: 35000, Tg: 170000, Tp: 400000, pw: 1e6,
+          fp: function (p) { return p.toFixed(1) + " MPa"; }, ft: function (t) { return fmt(Math.round(t / 1000)) + " N m"; }, fP: function (w) { return (w / 1e6).toFixed(1) + " kW"; },
+          txt: "Fan motor: 16 cm³/rev. The fan requires 14 MPa at 4,000 rpm. Auger motor: 100 cm³/rev, with 40 L/min. Torque of the auger: 35 N m empty, 170 N m with grain, and 400 N m to turn a plugged auger. Pressure setting of the pump: 20 MPa." }
+  };
+  var U = SYS.us, st = { fan: "stop", Q: 16, aug: "stop", load: "grain" }, nf = 0, fa = 0, ap = 0, airp = 0, phase = 0, revT = 0, cleared = false, last = null, lastKey = "";
+  function frpm(n) { return fmt(Math.round(n / 10) * 10) + " rpm"; }
+  function calc() {
+    var r = {};
+    // fan: the speed nf (rpm) follows the flow rate; the pressure follows the speed
+    r.nT = st.fan === "run" ? U.q(st.Q) / U.Vf * 60 : 0;
+    r.nf = nf; r.pf = st.fan === "run" ? U.p0 * Math.pow(nf / U.n0, 2) : 0;
+    r.Tf = r.pf * U.Vf / (2 * Math.PI); r.coast = st.fan === "stop" && nf > 30; r.Qf = st.fan === "run" ? nf / 60 * U.Vf : 0;
+    // auger
+    var Treq = st.aug === "rev" ? U.Te : st.load === "empty" ? U.Te : st.load === "grain" ? U.Tg : U.Tp, Tmax = U.pset * U.Va / (2 * Math.PI);
+    r.na = 0; r.pa = 0; r.Ta = 0; r.stall = false;
+    if (st.aug !== "stop") {
+      if (Treq > Tmax) { r.stall = true; r.pa = U.pset; r.Ta = Tmax; }
+      else { r.na = U.Qa / U.Va * 60; r.Ta = Treq; r.pa = 2 * Math.PI * Treq / U.Va; }
+    }
+    r.Tmax = Tmax; r.P = r.pf * r.Qf + r.pa * (r.na / 60 * U.Va);
+    return r;
+  }
+  function tank(x, y) { return '<path d="M' + (x - 13) + ',' + y + ' v11 h26 v-11"' + K + '/>'; }
+  function col(p) { return p >= U.pset * 0.99 ? HI : p > U.pset * 0.02 ? TR : LO; }
+  function motor(x, y, two) {
+    var g = '<circle cx="' + x + '" cy="' + y + '" r="20" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M' + (x - 8) + ',' + y + ' l-11,-7 v14 z" fill="#24292f"/>';
+    if (two) g += '<path d="M' + (x + 8) + ',' + y + ' l11,-7 v14 z" fill="#24292f"/>';
+    return g;
+  }
+  function setting(x, y) { // adjustable restriction: two arcs and an arrow
+    return '<rect x="' + (x - 12) + '" y="' + (y - 13) + '" width="24" height="26" fill="#ffffff"/><path d="M' + (x - 9) + ',' + (y - 11) + ' q7,11 0,22 M' + (x + 9) + ',' + (y - 11) + ' q-7,11 0,22 M' + x + ',' + (y - 13) + ' V' + (y + 13) + '"' + K + '/><path d="M' + (x - 15) + ',' + (y + 12) + ' L' + (x + 13) + ',' + (y - 11) + '"' + K + ' stroke-width="1.6"/><path d="M' + (x + 17) + ',' + (y - 14) + ' l-9,2 l5,6 z" fill="#24292f"/>';
+  }
+  function box(x) { return '<rect x="' + x + '" y="210" width="44" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/>'; }
+  function straight(x) { return '<path d="M' + (x + 8) + ',242 V218"' + K + '/><path d="M' + (x + 8) + ',212 l-4,8 h8 z" fill="#24292f"/><path d="M' + (x + 36) + ',214 V238"' + K + '/><path d="M' + (x + 36) + ',244 l-4,-8 h8 z" fill="#24292f"/>'; }
+  function blocked(x) { return '<path d="M' + (x + 8) + ',246 v-9 m-5,0 h10 M' + (x + 36) + ',246 v-9 m-5,0 h10 M' + (x + 8) + ',210 v9 m-5,0 h10 M' + (x + 36) + ',210 v9 m-5,0 h10"' + K + '/>'; }
+  function crossed(x) { return '<path d="M' + (x + 8) + ',244 L' + (x + 33) + ',217"' + K + '/><path d="M' + (x + 36) + ',212 l-9,3 l6,6 z" fill="#24292f"/><path d="M' + (x + 8) + ',212 L' + (x + 33) + ',239"' + K + '/><path d="M' + (x + 36) + ',244 l-3,-9 l-6,6 z" fill="#24292f"/>'; }
+  function draw(r) {
+    var FS = H.fit("pic", 1100, 430, 14, 16), g = "", i, run = st.fan === "run", fwd = st.aug === "fwd", rv = st.aug === "rev";
+    // ----- the air cart -----
+    g += '<line x1="0" y1="381" x2="540" y2="381" stroke="#57606a" stroke-width="2"/>';
+    g += '<line x1="14" y1="350" x2="64" y2="322" stroke="#24292f" stroke-width="6" stroke-linecap="round"/>';
+    g += '<circle cx="205" cy="347" r="34" fill="#3a3f45"' + S + '/><circle cx="205" cy="347" r="12" fill="#c3cad1"' + S + '/><circle cx="345" cy="347" r="34" fill="#3a3f45"' + S + '/><circle cx="345" cy="347" r="12" fill="#c3cad1"' + S + '/>';
+    g += '<path d="M150,150 H390 V258 L300,300 H250 L150,258 Z" fill="#2f6b3a"' + S + '/>' + T(270, 205, "Tank with seed", "middle", ' fill="#ffffff" font-weight="700"');
+    g += '<rect x="262" y="300" width="26" height="12" fill="#8c959f"' + S + '/>';
+    // air pipe with moving air
+    g += '<rect x="60" y="312" width="410" height="16" fill="#eef1f4"' + S + '/>';
+    g += '<line x1="128" y1="320" x2="466" y2="320" stroke="#8c959f" stroke-width="4" stroke-dasharray="10 14" stroke-dashoffset="' + (-airp).toFixed(1) + '"/>';
+    if (nf > 30) g += '<line x1="288" y1="320" x2="466" y2="320" stroke="#9a6700" stroke-width="4" stroke-dasharray="3 21" stroke-dashoffset="' + (-airp).toFixed(1) + '"/>';
+    g += '<path d="M470,320 h22 m-8,-6 l8,6 l-8,6"' + K + '/>';
+    // fan
+    g += '<circle cx="92" cy="300" r="34" fill="#d8dee4"' + S + '/>';
+    for (i = 0; i < 6; i++) { var a = fa + i * Math.PI / 3; g += '<line x1="' + (92 + 8 * Math.cos(a)).toFixed(1) + '" y1="' + (300 + 8 * Math.sin(a)).toFixed(1) + '" x2="' + (92 + 29 * Math.cos(a + 0.35)).toFixed(1) + '" y2="' + (300 + 29 * Math.sin(a + 0.35)).toFixed(1) + '" stroke="#57606a" stroke-width="5" stroke-linecap="round"/>'; }
+    g += '<circle cx="92" cy="300" r="8" fill="#163F5C"' + S + '/>' + T(16, 250, "Fan and fan motor");
+    // fill auger
+    var x0 = 512, y0 = 368, x1 = 408, y1 = 118;
+    g += '<path d="M' + (x0 - 26) + ',' + (y0 - 14) + ' h44 l-8,22 h-28 z" fill="#8c959f"' + S + '/>';
+    g += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y1 + '" stroke="#24292f" stroke-width="20" stroke-linecap="round"/><line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y1 + '" stroke="#eef1f4" stroke-width="16" stroke-linecap="round"/>';
+    g += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y1 + '" stroke="#57606a" stroke-width="12" stroke-dasharray="4 14" stroke-dashoffset="' + (-ap).toFixed(1) + '"/>';
+    if (st.load === "grain" && fwd) g += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y1 + '" stroke="#c9a227" stroke-width="6" stroke-dasharray="6 12" stroke-dashoffset="' + (-ap + 9).toFixed(1) + '"/>';
+    if (st.load === "plug") g += '<line x1="474" y1="277" x2="452" y2="224" stroke="#9a6700" stroke-width="15" stroke-linecap="round"/>' + T(440, 262, "plug", "end", ' font-weight="700" fill="#b42318"');
+    g += '<path d="M' + x1 + ',' + y1 + ' L384,150" stroke="#24292f" stroke-width="10" stroke-linecap="round"/><circle cx="' + x1 + '" cy="' + y1 + '" r="10" fill="#163F5C"' + S + '/>' + T(424, 112, "Auger motor") + T(474, 358, "Auger", "end");
+    // state text
+    g += T(16, 24, "Fan: " + (run ? "Run" : r.coast ? "Stop (coasts)" : "Stop") + ", " + frpm(nf), "start", ' font-weight="700"');
+    g += T(16, 24 + 1.3 * FS, "Auger: " + (fwd ? "Forward" : rv ? "Reverse" : "Stop") + ", " + frpm(r.na) + (r.stall ? " (stalled)" : ""), "start", ' font-weight="700"' + (r.stall ? ' fill="#b42318"' : ""));
+    g += T(16, 24 + 2.6 * FS, "Load of the auger: " + { empty: "empty", grain: "grain", plug: "plugged" }[st.load]);
+    // ----- circuit -----
+    g += '<line x1="548" y1="20" x2="548" y2="420" stroke="#d0d7de"/>' + T(560, 24, "Circuit", "start", ' font-weight="700"');
+    var cf = col(r.pf), ca = col(r.pa), fflow = run && nf > 30, aflow = r.na > 0;
+    // pump and pressure line
+    g += H.pipe([[600, 412], [600, 390]], LO, fflow || aflow, phase, 5) + H.pipe([[600, 354], [600, 330], [908, 330]], HI, fflow || aflow, phase, 5);
+    g += H.pipe([[668, 330], [668, 246]], HI, fflow, phase, 5) + H.pipe([[908, 330], [908, 246]], HI, aflow, phase, 5);
+    // fan branch
+    g += H.pipe([[668, 210], [668, 80], [700, 80]], run ? cf : LO, fflow, phase, 5) + H.pipe([[740, 80], [772, 80], [772, 180], [696, 180], [696, 210]], LO, fflow, phase, 5);
+    g += H.pipe([[772, 130], [668, 130]], LO, r.coast, phase, 5) + H.pipe([[696, 246], [696, 262]], LO, fflow, phase, 5);
+    if (r.coast) g += H.pipe([[668, 130], [668, 80], [700, 80]], LO, true, phase, 5) + H.pipe([[740, 80], [772, 80], [772, 130]], LO, true, phase, 5);
+    // auger branch
+    var aA = fwd ? ca : LO, aB = rv ? ca : LO;
+    g += H.pipe(fwd ? [[908, 210], [908, 80], [940, 80]] : [[940, 80], [908, 80], [908, 210]], aA, aflow, phase, 5);
+    g += H.pipe(fwd ? [[980, 80], [1012, 80], [1012, 180], [936, 180], [936, 210]] : [[936, 210], [936, 180], [1012, 180], [1012, 80], [980, 80]], aB, aflow, phase, 5);
+    g += H.pipe([[936, 246], [936, 262]], LO, aflow, phase, 5);
+    g += tank(600, 412) + tank(696, 262) + tank(936, 262) + '<circle cx="668" cy="330" r="4" fill="#24292f"/><circle cx="668" cy="130" r="4" fill="#24292f"/><circle cx="772" cy="130" r="4" fill="#24292f"/>';
+    // pump: variable displacement with a pressure control
+    g += '<circle cx="600" cy="372" r="18" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M600,354 l-7,11 h14 z" fill="#24292f"/><path d="M576,394 L622,352"' + K + ' stroke-width="1.6"/><path d="M627,347 l-10,2 l6,7 z" fill="#24292f"/>';
+    g += T(636, 376, "Pressure-compensated pump") + T(636, 376 + 1.25 * FS, "Setting: " + U.fp(U.pset));
+    // flow rate settings
+    g += setting(668, 292) + setting(908, 292) + T(726, 300, "Flow rate setting") + T(966, 300, "Flow rate setting");
+    // fan DCV: two positions
+    var xf = 660;
+    if (run) g += box(xf) + straight(xf) + box(xf + 44) + blocked(xf + 44); else g += box(xf - 44) + straight(xf - 44) + box(xf) + blocked(xf);
+    g += T(756, 198, "DCV 1: " + (run ? "Run" : "Stop"));
+    // auger DCV: three positions
+    var xa = 900 + (fwd ? 44 : rv ? -44 : 0);
+    g += box(xa - 44) + straight(xa - 44) + box(xa) + blocked(xa) + box(xa + 44) + crossed(xa + 44);
+    g += T(1090, 204, "DCV 2: " + (fwd ? "Forward" : rv ? "Reverse" : "Stop"), "end");
+    // check valve at the fan motor: free flow from the outlet side (right) to the inlet side (left)
+    g += '<rect x="704" y="116" width="32" height="28" fill="#ffffff"/><path d="M708,118 L732,130 L708,142"' + K + ' stroke-width="2.5"/><circle cx="' + (r.coast ? 710 : 717) + '" cy="130" r="6" fill="#ffffff" stroke="#24292f" stroke-width="2"/>' + T(720, 164, "Check valve", "middle", r.coast ? ' font-weight="700"' : "");
+    // motors
+    g += motor(720, 80, false) + motor(960, 80, true);
+    g += T(720, 24, "Fan motor", "middle", ' font-weight="700"') + T(720, 24 + 1.25 * FS, frpm(nf) + ", " + U.fp(r.pf), "middle");
+    g += T(960, 24, "Auger motor", "middle", ' font-weight="700"') + T(960, 24 + 1.25 * FS, frpm(r.na) + ", " + U.fp(r.pa), "middle", r.stall ? ' font-weight="700" fill="#b42318"' : "");
+    $("sys").innerHTML = g;
+  }
+  function describe(r) {
+    var rows = [["Speed of the fan", frpm(nf)], ["Pressure at the fan motor", U.fp(r.pf)], ["Torque of the fan motor", U.ft(r.Tf)],
+      ["Speed of the auger", r.stall ? "0 (stalled)" : frpm(r.na)], ["Pressure at the auger motor", U.fp(r.pa)], ["Torque of the auger motor", U.ft(r.Ta)], ["Hydraulic power of both motors", U.fP(r.P)]];
+    $("out").innerHTML = rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; }).join("");
+    var msg = "", bad = r.stall;
+    if (r.stall) msg = "The auger is plugged. It requires more torque than the motor produces at the pressure setting of the pump (" + U.ft(r.Tmax) + "). The pressure at the motor is at the setting, the motor is stalled, and no oil passes through it. Select Stop, and then Reverse.";
+    else if (cleared && st.aug === "rev") msg = "The auger turned in reverse and moved the grain back. The plug is cleared. Select Stop, and then Forward.";
+    else if (st.aug === "rev") msg = "The DCV exchanges the two ports of the auger motor, so the motor turns in the opposite direction. The speed is the same, because the flow rate is the same.";
+    else if (r.coast) msg = "DCV 1 blocks both lines of the fan motor. The fan continues to turn because of its inertia, and the motor now acts as a pump. Its oil returns to its own inlet through the check valve, so the fan coasts to a stop and the inlet does not cavitate.";
+    else if (st.fan === "run" && st.aug === "fwd") msg = "Both motors operate. The fan motor is small: it turns fast with a small torque. The auger motor is large: it turns slowly with a large torque. Each pressure is determined by the load of that motor.";
+    else if (st.fan === "run") msg = "The flow rate and the displacement of the fan motor determine its speed. The fan requires more torque at a higher speed, so the pressure at the motor increases with the speed.";
+    else if (st.aug === "fwd") msg = "The flow rate and the displacement of the auger motor determine its speed. The load of the auger determines the torque, and the torque determines the pressure at the motor.";
+    else msg = "Both DCVs block their lines, and both motors are stopped. The pump holds its pressure setting and delivers almost no flow.";
+    var el = $("status"); el.className = "status" + (bad ? " stall" : ""); el.textContent = msg;
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.1, (ts - last) / 1000); last = ts;
+    var r = calc();
+    if (!H.still) {
+      nf += (r.nT - nf) * Math.min(1, dt / (st.fan === "run" ? 0.6 : 2.2)); if (Math.abs(r.nT - nf) < 3) nf = r.nT;
+      fa += nf / 4000 * 14 * dt; airp += nf / 4000 * 130 * dt; phase += dt * 40;
+      ap += (st.aug === "rev" ? -1 : 1) * r.na / 400 * 60 * dt;
+      if (st.aug === "rev" && st.load === "plug") { revT += dt; if (revT > 2) { setLoad("empty"); cleared = true; } }
+    }
+    r = calc(); draw(r);
+    var key = [st.fan, st.aug, st.load, r.stall, r.coast, cleared, Math.round(nf / 20), U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; describe(r); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  function press(attr, v) { document.querySelectorAll("[" + attr + "]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === String(v))); }); }
+  function setFan(v) { st.fan = v; press("data-fan", v); }
+  function setAug(v) { st.aug = v; press("data-aug", v); revT = 0; if (v !== "rev") cleared = false; }
+  function setLoad(v) { st.load = v; press("data-load", v); revT = 0; }
+  var setQ = H.slider("Q", function (x) { st.Q = x; });
+  document.querySelectorAll("[data-fan]").forEach(function (b) { b.addEventListener("click", function () { setFan(b.getAttribute("data-fan")); }); });
+  document.querySelectorAll("[data-aug]").forEach(function (b) { b.addEventListener("click", function () { setAug(b.getAttribute("data-aug")); }); });
+  document.querySelectorAll("[data-load]").forEach(function (b) { b.addEventListener("click", function () { cleared = false; setLoad(b.getAttribute("data-load")); }); });
+  function reset() { setQ(U.Qr[3]); setFan("stop"); setAug("stop"); setLoad("grain"); nf = 0; cleared = false; H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; setQ.range(U.Qr); $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("both", "Correct.", "Not quite. The speed and the pressure increase.",
+    "The speed of a motor is the flow rate divided by its displacement, so more flow gives a higher speed. A fan requires more torque at a higher speed, and the torque of the load determines the pressure. Test it: select Run, and move the slider.");
+  window.__cart = { get: calc, nf: function (v) { if (v !== undefined) nf = v; return nf; }, set: function (v) { if (v.fan) setFan(v.fan); if (v.aug) setAug(v.aug); if (v.load) setLoad(v.load); if (v.Q) setQ(v.Q); } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>
