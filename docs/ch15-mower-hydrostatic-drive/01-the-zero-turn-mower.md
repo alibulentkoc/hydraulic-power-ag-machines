@@ -46,9 +46,9 @@ The zero-turn mower has two such drives. One engine turns two pumps at the same 
 
 Each pump is a variable axial piston pump (Lesson 5.3). Its displacement depends on the angle of its swashplate, and the lever of the operator moves the swashplate.
 
-- **Swashplate at zero.** The pistons do not move in their bores. The displacement is zero, and the pump delivers no flow, although the engine turns it. This is neutral.
-- **Swashplate tilted forward.** The pump delivers oil into one of the two lines. A larger angle gives a larger displacement and a larger flow rate.
-- **Swashplate tilted to the other side.** The pistons now deliver during the other half of each revolution. The pump takes oil from the first line and delivers it into the second. The flow in the circuit is reversed, and the motor turns in the opposite direction.
+- Swashplate at zero: the pistons do not move in their bores. The displacement is zero, and the pump delivers no flow, although the engine turns it. This is neutral.
+- Swashplate tilted forward: the pump delivers oil into one of the two lines. A larger angle gives a larger displacement and a larger flow rate.
+- Swashplate tilted to the other side: the pistons now deliver during the other half of each revolution. The pump takes oil from the first line and delivers it into the second. The flow in the circuit is reversed, and the motor turns in the opposite direction.
 
 The pump therefore has the functions of three components of an open circuit. It is the pump, it is the flow control, and it is the DCV. The flow rate of the pump is
 

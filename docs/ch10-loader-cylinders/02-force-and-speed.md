@@ -143,9 +143,9 @@ The return line, the filter and the DCV are therefore selected for the larger fl
 
 The two equations apply to every type of Lesson 10.1. Only the area changes.
 
-**Double-rod cylinder.** Both sides have the rod-end area, so the force and the speed are the same in both directions.
+Double-rod cylinder: both sides have the rod-end area, so the force and the speed are the same in both directions.
 
-**Tandem cylinder.** During the extension, the oil acts on the cap-end area of the rear piston and on the rod-end area of the front piston, because the common rod passes through the front barrel at both sides of its piston.
+Tandem cylinder: during the extension, the oil acts on the cap-end area of the rear piston and on the rod-end area of the front piston, because the common rod passes through the front barrel at both sides of its piston.
 
 \[
 A_{ext} = A_{cap} + A_{ring}
@@ -153,13 +153,13 @@ A_{ext} = A_{cap} + A_{ring}
 
 The force is almost twice the force of one cylinder, and the cylinder requires almost twice the flow rate for the same speed.
 
-**Single-acting cylinder with spring return.** The spring opposes the oil, and its force increases as it is compressed. The useful force is smallest at full stroke.
+Single-acting cylinder with spring return: the spring opposes the oil, and its force increases as it is compressed. The useful force is smallest at full stroke.
 
 \[
 F_{useful} = p \times A_{cap} - F_{spring}
 \]
 
-**Telescopic cylinder.** Each stage has its own area. The largest stage moves first. For the same load and the same flow rate, each smaller stage requires a higher pressure and moves faster.
+Telescopic cylinder: each stage has its own area. The largest stage moves first. For the same load and the same flow rate, each smaller stage requires a higher pressure and moves faster.
 
 === "US customary"
 
@@ -222,12 +222,12 @@ The [hydraulic cylinders site](https://alibulentkoc.github.io/hydraulic-cylinder
 
 The equations give ideal values: no friction, no leakage and no pressure losses. A real cylinder produces less force and moves more slowly.
 
-- **Friction.** The seals slide on the barrel and on the rod. A cylinder in good condition delivers approximately 90 to 95% of its ideal force. The value of the manufacturer is used when it is available.
-- **Start of motion.** The seals grip more when the piston is at rest. The pressure rises above the value that the load requires before the piston starts.
-- **Very low speed.** The piston can stick, move suddenly and stick again. Cold oil of high viscosity makes this worse.
-- **Pressure at the outlet side.** The oil that leaves flows through the DCV, the lines and the filter. The pressure that this requires acts on the other side of the piston and opposes the motion.
-- **Leakage.** A part of the flow rate passes the piston seal and the DCV, so the speed is lower, and more so at high pressure.
-- **The relief valve.** It begins to open below its setting (Lesson 8.2). Near the setting, a part of the flow passes through it, and the rod is slow before it stalls.
+- Friction: the seals slide on the barrel and on the rod. A cylinder in good condition delivers approximately 90 to 95% of its ideal force. The value of the manufacturer is used when it is available.
+- Start of motion: the seals grip more when the piston is at rest. The pressure rises above the value that the load requires before the piston starts.
+- Very low speed: the piston can stick, move suddenly and stick again. Cold oil of high viscosity makes this worse.
+- Pressure at the outlet side: the oil that leaves flows through the DCV, the lines and the filter. The pressure that this requires acts on the other side of the piston and opposes the motion.
+- Leakage: a part of the flow rate passes the piston seal and the DCV, so the speed is lower, and more so at high pressure.
+- The relief valve: it begins to open below its setting (Lesson 8.2). Near the setting, a part of the flow passes through it, and the rod is slow before it stalls.
 
 A cylinder is therefore not selected so that the load requires the full relief valve setting. A margin remains for friction and for pressure losses.
 

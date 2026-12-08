@@ -49,17 +49,17 @@ A **quick coupler** connects and separates a line by hand, without tools. It has
 
 Each half contains a small check valve: a ball or a poppet that a spring presses onto a seat.
 
-- **Disconnected:** each valve is closed. The tractor half keeps the oil in the tractor, and the hose half keeps the oil in the implement. Little oil is lost, and little soil enters.
-- **Connected:** the two valves push each other from their seats, and the oil passes in both directions.
-- **Not seated:** the halves are together, but not far enough. One valve or both valves stay closed. From outside, the coupler can appear connected.
+- Disconnected: each valve is closed. The tractor half keeps the oil in the tractor, and the hose half keeps the oil in the implement. Little oil is lost, and little soil enters.
+- Connected: the two valves push each other from their seats, and the oil passes in both directions.
+- Not seated: the halves are together, but not far enough. One valve or both valves stay closed. From outside, the coupler can appear connected.
 
 In a circuit diagram, a connected coupler is drawn as two angles that point at each other on the line. A disconnected coupler is drawn as two separate halves, each with a closed end.
 
 Three further properties are important.
 
-- **A release under tension.** The couplers of tractors separate when the hose is pulled hard. If the implement separates from the tractor, the couplers release, and the hoses are not torn.
-- **Pressure.** A common coupler cannot be connected when the oil behind its valve is at pressure, because the force on the valve is too large. Some couplers are designed for connection under pressure.
-- **Restriction and contamination.** A coupler is a narrow place in the line, so it causes a pressure loss that increases with the square of the flow rate (Lesson 11.2). A coupler half that hangs in the soil carries particles into the oil (Lesson 6.1). Both halves are wiped before the connection, and the dust caps are used.
+- A release under tension: the couplers of tractors separate when the hose is pulled hard. If the implement separates from the tractor, the couplers release, and the hoses are not torn.
+- Pressure: a common coupler cannot be connected when the oil behind its valve is at pressure, because the force on the valve is too large. Some couplers are designed for connection under pressure.
+- Restriction and contamination: a coupler is a narrow place in the line, so it causes a pressure loss that increases with the square of the flow rate (Lesson 11.2). A coupler half that hangs in the soil carries particles into the oil (Lesson 6.1). Both halves are wiped before the connection, and the dust caps are used.
 
 The couplers of tractors of different manufacturers fit each other when they follow the same standard. The common agricultural coupler has a nominal size of 1/2 in. Skid steer loaders use flat-face couplers, which have a flat surface that is simple to wipe.
 
@@ -73,7 +73,7 @@ The hoses are therefore marked, for example with colored bands or caps, and the 
 
 A coupler that is not seated is a closed valve in one of the two lines. The effect depends on the line and on the lever.
 
-**The return line is closed, and the pump supplies the cap end.** The piston moves only if the oil of the rod end leaves. The closed coupler traps this oil, so the piston does not move. The pressure at the cap end rises to the relief valve setting, and the relief valve opens: this is the hiss of the second day. The trapped oil of the rod end carries the force of the cap end on the smaller rod-end area.
+The return line is closed, and the pump supplies the cap end: the piston moves only if the oil of the rod end leaves. The closed coupler traps this oil, so the piston does not move. The pressure at the cap end rises to the relief valve setting, and the relief valve opens: this is the hiss of the second day. The trapped oil of the rod end carries the force of the cap end on the smaller rod-end area.
 
 \[
 p_{rod} = \frac{p_{relief} \times A_{cap} - F}{A_{ring}}
@@ -81,9 +81,9 @@ p_{rod} = \frac{p_{relief} \times A_{cap} - F}{A_{ring}}
 
 \( F \) is the load that the cylinder carries. This is the pressure intensification of Lesson 11.3. The pressure at the rod end is above the relief valve setting, and the relief valve at the pump does not limit it. The rod-end hose, its fittings and the rod seal carry this pressure.
 
-**The supply line is closed.** The oil from the pump cannot reach the cylinder. The pressure in the tractor rises to the relief valve setting, and the cylinder does not receive oil.
+The supply line is closed: the oil from the pump cannot reach the cylinder. The pressure in the tractor rises to the relief valve setting, and the cylinder does not receive oil.
 
-**The supply line to the rod end is closed, and the cap end is open to the reservoir.** The weight of the frame pushes the oil out of the cap end, and the frame descends. No oil enters the rod end. The rod end does not fill, its pressure decreases below the pressure of the air, and air can enter past the rod seal. The cylinder then contains air, and its motion is not controlled until the air is removed.
+The supply line to the rod end is closed, and the cap end is open to the reservoir: the weight of the frame pushes the oil out of the cap end, and the frame descends. No oil enters the rod end. The rod end does not fill, its pressure decreases below the pressure of the air, and air can enter past the rod seal. The cylinder then contains air, and its motion is not controlled until the air is removed.
 
 A coupler is seated when it is pushed in completely and its locking sleeve or its lever has returned. The operator then pulls on the hose by hand.
 

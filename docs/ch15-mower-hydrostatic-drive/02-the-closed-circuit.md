@@ -39,9 +39,9 @@ The animation shows one drive wheel of the mower and the complete closed circuit
 
 Lesson 15.1 showed the closed circuit as a pump, a motor and two lines. Such a loop does not operate for long, for three reasons.
 
-- **Leakage.** A small part of the oil passes through the clearances of the pump and the motor into their housings, and it leaves the loop through the case drains (Lesson 13.2). Without a replacement, the loop would lose its oil.
-- **The inlet of the pump.** The main pump takes its oil from the line that returns from the motor. If this line is not completely filled at a pressure above the pressure of the atmosphere, the pump cavitates (Lesson 2.3).
-- **Heat and contamination.** The same oil passes through the pump and the motor again and again. It does not pass through a reservoir, where it could cool, or through a filter.
+- Leakage: a small part of the oil passes through the clearances of the pump and the motor into their housings, and it leaves the loop through the case drains (Lesson 13.2). Without a replacement, the loop would lose its oil.
+- The inlet of the pump: the main pump takes its oil from the line that returns from the motor. If this line is not completely filled at a pressure above the pressure of the atmosphere, the pump cavitates (Lesson 2.3).
+- Heat and contamination: the same oil passes through the pump and the motor again and again. It does not pass through a reservoir, where it could cool, or through a filter.
 
 A second, small circuit solves the three problems: the charge circuit.
 

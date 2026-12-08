@@ -52,11 +52,11 @@ This circuit is called "power up, gravity down". It is one common circuit for li
 
 ## Raise, hold and lower
 
-**Raise.** The Raise button closes the electrical circuit of the motor. The pump delivers oil through the check valve into the cylinder. The pressure is the pressure that the load requires: the force on the cylinder divided by the cross-sectional area of its piston. The lowering valve is closed.
+Raise: the Raise button closes the electrical circuit of the motor. The pump delivers oil through the check valve into the cylinder. The pressure is the pressure that the load requires: the force on the cylinder divided by the cross-sectional area of its piston. The lowering valve is closed.
 
-**Hold.** The driver releases the button, and the motor stops. The pressure of the load now pushes the oil back toward the pump, and this closes the check valve. The lowering valve is closed as well. The oil in the cylinder has no path, and oil is almost incompressible, so the platform stays. The pump is not required to hold a load, and the battery supplies no current. This is the hold of the bottle jack in Lesson 3.3, with the same check valve.
+Hold: the driver releases the button, and the motor stops. The pressure of the load now pushes the oil back toward the pump, and this closes the check valve. The lowering valve is closed as well. The oil in the cylinder has no path, and oil is almost incompressible, so the platform stays. The pump is not required to hold a load, and the battery supplies no current. This is the hold of the bottle jack in Lesson 3.3, with the same check valve.
 
-**Lower.** The Lower button supplies current to the lowering valve, and the valve opens. The motor does not run. The weight of the platform and its load pushes the oil out of the cylinder, through the lowering valve and the orifice, to the reservoir. The lowering valve is the release valve of the bottle jack, operated by a push button.
+Lower: the Lower button supplies current to the lowering valve, and the valve opens. The motor does not run. The weight of the platform and its load pushes the oil out of the cylinder, through the lowering valve and the orifice, to the reservoir. The lowering valve is the release valve of the bottle jack, operated by a push button.
 
 In the bottle jack, a hand opened a screw. Here an electrical signal opens a valve. A valve that opens, closes or changes the path of the oil on a command is a **directional control valve (DCV)**. The lowering valve is the simplest DCV.
 

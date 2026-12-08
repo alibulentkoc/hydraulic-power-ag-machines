@@ -216,9 +216,9 @@ These are ideal values. The piston moves at a constant speed, the pump operates 
 
 ## The three circuits on agricultural machines
 
-- **Folding wings.** A wing that folds over its point of balance opposes the motion in the first half of its travel and is an overrunning load in the second half. The cylinders of folding wings therefore have orifices that meter the oil out.
-- **The three-point hitch and the header.** The control for the rate of the descent restricts the oil that leaves the lift cylinders. It is a meter-out control of an overrunning load.
-- **Hydraulic motors.** For a motor that always works against its load, for example a fan or a conveyor, meter-in or bleed-off is common. A motor that its load can drive, for example a winch that lowers a load, requires a meter-out control or a counterbalance valve (Lesson 8.3).
+- Folding wings: a wing that folds over its point of balance opposes the motion in the first half of its travel and is an overrunning load in the second half. The cylinders of folding wings therefore have orifices that meter the oil out.
+- The three-point hitch and the header: the control for the rate of the descent restricts the oil that leaves the lift cylinders. It is a meter-out control of an overrunning load.
+- Hydraulic motors: for a motor that always works against its load, for example a fan or a conveyor, meter-in or bleed-off is common. A motor that its load can drive, for example a winch that lowers a load, requires a meter-out control or a counterbalance valve (Lesson 8.3).
 
 ## Back to the lift table
 

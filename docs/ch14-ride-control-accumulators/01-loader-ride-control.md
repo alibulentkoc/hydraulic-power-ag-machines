@@ -64,8 +64,8 @@ In a circuit, the symbol of a gas-charged accumulator is an upright vessel with 
 
 The **ride control valve** is a solenoid valve with two positions.
 
-- **Off.** The valve blocks all its ports. The lift cylinders are connected only to the DCV. This is the circuit of every loader without ride control.
-- **On.** The valve connects the cap end of the lift cylinders to the accumulator, and it connects the rod end to the reservoir.
+- Off: the valve blocks all its ports. The lift cylinders are connected only to the DCV. This is the circuit of every loader without ride control.
+- On: the valve connects the cap end of the lift cylinders to the accumulator, and it connects the rod end to the reservoir.
 
 With the valve on, the load rests on the gas spring. At a bump, the front of the loader rises, and the load does not follow at once: the rods move into the cylinders, oil leaves the cap end and enters the accumulator, and the pressure rises only moderately. After the bump, the gas returns the oil. The line to the accumulator has a restriction, which converts a part of the energy of each motion into heat, so the motion decays (Lesson 11.2).
 

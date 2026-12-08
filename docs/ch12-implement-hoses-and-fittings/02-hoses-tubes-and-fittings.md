@@ -89,8 +89,8 @@ A twist is a serious fault. The wires of the reinforcement are laid at a fixed a
 
 A hose is twisted in one of two ways.
 
-- **At the fitting.** The hose turns with the nut when the last fitting is tightened. A second wrench holds the hose end.
-- **By the motion of the machine.** The two ends of the hose move in different planes, so the hose twists with each motion. The hose is routed so that it bends in one plane only, or a swivel fitting is used.
+- At the fitting: the hose turns with the nut when the last fitting is tightened. A second wrench holds the hose end.
+- By the motion of the machine: the two ends of the hose move in different planes, so the hose twists with each motion. The hose is routed so that it bends in one plane only, or a swivel fitting is used.
 
 The layline states the data that a replacement hose must match.
 

@@ -112,10 +112,10 @@ The Euler equation is correct only for a column that is long in relation to its 
 
 ## Measures against buckling
 
-- **A larger rod.** Most cylinders are available with two or three rod diameters for the same bore.
-- **A shorter column.** A mount is moved, or a mounting is selected that reduces the distance between the mounts.
-- **No side load.** Worn pins, mounts that are not in line and forces from the side reduce the load at which the rod bends.
-- **A stop tube for a long stroke.** The next section describes it.
+- A larger rod: most cylinders are available with two or three rod diameters for the same bore.
+- A shorter column: a mount is moved, or a mounting is selected that reduces the distance between the mounts.
+- No side load: worn pins, mounts that are not in line and forces from the side reduce the load at which the rod bends.
+- A stop tube for a long stroke: the next section describes it.
 
 A larger rod has one more effect: the rod-end area is smaller, so the cylinder retracts faster and pulls with less force (Lesson 10.2).
 

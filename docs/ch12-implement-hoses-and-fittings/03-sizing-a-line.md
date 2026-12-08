@@ -123,9 +123,9 @@ Return lines and inlet lines carry a low pressure, so a lighter hose is sufficie
 
 The method of this lesson treats a straight line. A real line has further losses.
 
-- **Reducers and quick couplers.** An adapter that reduces the size is a narrow place in the line. One small adapter or one small quick coupler can limit a whole circuit.
-- **Long lines.** The hoses to the rear of a wide planter or an air seeder can be 30 ft (10 m) long or more. The loss is proportional to the length, so these lines are selected one size larger.
-- **Cold oil.** Oil of high viscosity loses considerably more pressure in the same line (Lesson 2.2). A line that is correct in summer can limit an implement on a cold morning until the oil is warm.
+- Reducers and quick couplers: an adapter that reduces the size is a narrow place in the line. One small adapter or one small quick coupler can limit a whole circuit.
+- Long lines: the hoses to the rear of a wide planter or an air seeder can be 30 ft (10 m) long or more. The loss is proportional to the length, so these lines are selected one size larger.
+- Cold oil: oil of high viscosity loses considerably more pressure in the same line (Lesson 2.2). A line that is correct in summer can limit an implement on a cold morning until the oil is warm.
 
 ## Worked example: the lines of a pump
 

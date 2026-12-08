@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A hydrostatic drive on a slope</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>A hydrostatic drive on a slope</h1>
+    <p class="muted">The mower travels straight, up or down a slope. Change the slope and the lever position, and find the direction of the power. Simplified model.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The mower travels forward down a steep slope. Which line of the closed circuit has the higher pressure?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="same"> The same line as on level ground</label>
+    <label><input type="radio" name="pred" value="other"> The other line</label>
+    <label><input type="radio" name="pred" value="none"> Neither: both lines are at zero</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Slope (negative = downhill)</legend>
+    <div class="row"><input type="range" id="Sr" aria-label="Slope slider" style="width:150px"><input type="number" id="Sn" aria-label="Slope in degrees"><span class="unit" id="Su">&#176;</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Both levers, forward</legend>
+    <div class="row"><input type="range" id="Lr" aria-label="Lever slider" style="width:150px"><input type="number" id="Ln" aria-label="Lever position"><span class="unit" id="Lu">%</span></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The mower on a slope, and one of its two drive circuits with symbols in the style of ISO 1219 (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 1100 430" role="img" aria-label="Left: a zero-turn mower from the side on a slope, which travels forward up or down the slope. Right: one of the two identical closed circuits: the engine, the variable displacement pump, the two lines A and B and the wheel motor, with the direction of the power, and a bar that shows the power that the engine delivers or absorbs. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Gold = the line at the higher pressure. Dark blue = the line at the charge pressure. The labels and the table state the same conditions in words. The two parts of the drawing move together. The charge circuit and the valves are not shown (Lesson 15.2). Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>At this moment</caption>
+      <tbody id="out" data-tiles="0,1,2,5"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The mower travels straight at constant speed, and the two drives are equal. The mechanical efficiency of each pump and each motor is 92%. The leakage of each drive increases with the pressure, as in Lesson 15.2. The charge pumps take a small constant power. The speed of the engine is constant, also when the limit of its power is exceeded: the message then states the consequence. These are example values, not the data of a specific mower.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var TR = "#e3b341", CH = "#4A93D1", K = ' stroke="#24292f" stroke-width="2" fill="none"', S = ' stroke="#24292f" stroke-width="1.5"';
+  // US: in, lb, s, power in in lb/s. SI: m, N, s, power in W. Flow rates in volume per second.
+  var SYS = {
+    us: { W: 1400, r: 10, Vm: 12, Vp: 0.61, n: 3000, pc: 100, relief: 3000, Pmax: 12 * 6600, Pabs: 5 * 6600, Pc: 0.2 * 6600, leak: function (p) { return (0.05 + 0.25 * p / 3000) * 231 / 60; },
+          dp: function (T, Vm) { return 2 * Math.PI * T / Vm; }, fP: function (w) { return (w / 6600).toFixed(1) + " hp"; }, fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; }, fF: function (f) { return fmt(Math.round(f / 10) * 10) + " lb"; },
+          fv: function (v) { return (v * 3600 / 63360).toFixed(1) + " mph"; }, pu: "hp", pk: 6600,
+          txt: "Weight of the mower with the operator: 1,400 lb. Rolling resistance: 8% of the weight. Radius of the drive wheels: 10 in. Each pump: 0.61 in³/rev at the full lever position, at 3,000 rpm. Each motor: 12 in³/rev. Charge pressure: 100 psi. The engine supplies at most 12 hp to the two drives, and it absorbs at most 5 hp as a brake." },
+    si: { W: 6400, r: 0.25, Vm: 200e-6, Vp: 10e-6, n: 3000, pc: 0.7e6, relief: 21e6, Pmax: 9000, Pabs: 3700, Pc: 150, leak: function (p) { return (0.2 + 1.0 * p / 21e6) / 60000; },
+          dp: function (T, Vm) { return 2 * Math.PI * T / Vm; }, fP: function (w) { return (w / 1000).toFixed(1) + " kW"; }, fp: function (p) { return (p / 1e6).toFixed(1) + " MPa"; }, fF: function (f) { return fmt(Math.round(f / 10) * 10) + " N"; },
+          fv: function (v) { return (v * 3.6).toFixed(1) + " km/h"; }, pu: "kW", pk: 1000,
+          txt: "Weight of the mower with the operator: 6,400 N (650 kg). Rolling resistance: 8% of the weight. Radius of the drive wheels: 0.25 m. Each pump: 10 cm³/rev at the full lever position, at 3,000 rpm. Each motor: 200 cm³/rev. Charge pressure: 0.7 MPa. The engine supplies at most 9 kW to the two drives, and it absorbs at most 3.7 kW as a brake." }
+  };
+  var U = SYS.us, st = { S: 0, L: 70 }, dist = 0, wa = 0, phase = 0, last = null, lastKey = "";
+  function calc() {
+    var c = {}, th = st.S * Math.PI / 180, em = 0.92;
+    c.F = U.W * (0.08 * Math.cos(th) + Math.sin(th));               // force of the two wheels along the slope
+    c.T = c.F * U.r / 2;                                              // torque of one wheel
+    c.Qp = U.Vp * st.L / 100 * U.n / 60;                              // flow rate of one pump, per second
+    c.over = c.T < 0;
+    c.dp = c.over ? U.dp(-c.T, U.Vm) * em : U.dp(c.T, U.Vm) / em;     // pressure difference across the motor
+    c.pH = U.pc + c.dp; c.leak = c.Qp > 0 ? U.leak(c.pH) : 0;
+    c.Qm = c.Qp === 0 ? 0 : c.over ? c.Qp + c.leak : Math.max(0, c.Qp - c.leak);
+    c.N = c.Qm / U.Vm * 60; c.v = c.Qm / U.Vm * 2 * Math.PI * U.r;
+    c.Pw = c.F * c.v;                                                 // power at the two wheels (negative: from the wheels)
+    c.Pe = c.Qp === 0 ? 0 : c.over ? -(2 * c.dp * c.Qp * em) + U.Pc : 2 * c.dp * c.Qp / em + U.Pc;
+    c.eff = !c.over && c.Pe > 0 ? c.Pw / c.Pe : 0;
+    c.pA = c.over ? U.pc : c.pH; c.pB = c.over ? c.pH : U.pc;
+    c.state = c.Qp === 0 ? "neutral" : c.over ? (-c.Pe > U.Pabs ? "runaway" : "brake") : (c.Pe > U.Pmax ? "overload" : "drive");
+    return c;
+  }
+  function draw(c) {
+    var FS = H.fit("pic", 1100, 430, 14, 16), g = "", i, sm = ' style="font-size:' + (FS * 0.84).toFixed(1) + 'px"';
+    // ----- mower on the slope (travel to the right) -----
+    g += '<g transform="rotate(' + (-st.S) + ',270,300)">';
+    g += '<path d="M-400,340 H900 V760 H-400 Z" fill="#cfe5c0" stroke="#57606a" stroke-width="2"/>';
+    for (i = 0; i < 22; i++) { var gx = -200 + (((i * 44 - dist) % 968) + 968) % 968; g += '<path d="M' + gx.toFixed(1) + ',340 l-4,-9 m8,9 l2,-10" stroke="#3f8f3f" stroke-width="2" fill="none"/>'; }
+    g += '<rect x="170" y="252" width="150" height="40" rx="8" fill="#b42318"' + S + '/><rect x="186" y="224" width="52" height="30" rx="5" fill="#57606a"' + S + '/><rect x="300" y="292" width="92" height="16" rx="5" fill="#57606a"' + S + '/><path d="M250,252 l16,-44 h10 l-8,44 z" fill="#24292f"/>';
+    g += '<circle cx="214" cy="300" r="40" fill="#3a3f45"' + S + '/><circle cx="214" cy="300" r="20" fill="#c3cad1"' + S + '/>';
+    for (i = 0; i < 4; i++) { var a = wa + i * Math.PI / 2; g += '<line x1="' + (214 + 6 * Math.cos(a)).toFixed(1) + '" y1="' + (300 + 6 * Math.sin(a)).toFixed(1) + '" x2="' + (214 + 19 * Math.cos(a)).toFixed(1) + '" y2="' + (300 + 19 * Math.sin(a)).toFixed(1) + '" stroke="#57606a" stroke-width="5" stroke-linecap="round"/>'; }
+    g += '<circle cx="372" cy="324" r="16" fill="#3a3f45"' + S + '/><circle cx="372" cy="324" r="5" fill="#c3cad1"/>';
+    // arrow of the force of the ground on the drive wheels
+    if (c.Qp > 0 && Math.abs(c.F) > U.W * 0.01) { var dir = c.over ? -1 : 1, x0 = 214 - dir * 34, x1 = 214 + dir * 34; g += '<path d="M' + x0 + ',356 H' + x1 + ' m' + (-dir * 10) + ',-7 l' + (dir * 10) + ',7 l' + (-dir * 10) + ',7" stroke="#b42318" stroke-width="3" fill="none"/>'; }
+    g += '</g>';
+    g += '<rect x="0" y="0" width="548" height="78" fill="#ffffff"/>';
+    g += T(16, 24, "Slope: " + (st.S === 0 ? "level" : Math.abs(st.S) + "° " + (st.S > 0 ? "uphill" : "downhill")) + ". Speed: " + U.fv(c.v), "start", ' font-weight="700"');
+    g += T(16, 24 + 1.3 * FS, c.Qp === 0 ? "Neutral" : c.over ? "The mower drives the wheels: the load overruns" : "The wheels drive the mower", "start", c.over ? ' font-weight="700" fill="#b42318"' : "");
+    g += T(16, 24 + 2.6 * FS, "Red arrow: the force of the ground on the drive wheels", "start", sm);
+    // ----- circuit -----
+    g += '<rect x="548" y="0" width="552" height="430" fill="#ffffff"/><line x1="548" y1="20" x2="548" y2="420" stroke="#d0d7de"/>';
+    var cA = c.Qp === 0 ? CH : c.over ? CH : TR, cB = c.Qp === 0 ? CH : c.over ? TR : CH, fl = c.Qp > 0;
+    g += H.pipe([[720, 163], [720, 120], [960, 120], [960, 163]], cA, fl, phase, 5) + H.pipe([[960, 207], [960, 250], [720, 250], [720, 207]], cB, fl, phase, 5);
+    g += '<rect x="566" y="166" width="78" height="38" fill="#d8dee4"' + S + '/>' + T(605, 190, "Engine", "middle") + '<path d="M644,182 h54 M644,188 h54"' + K + ' stroke-width="1.5"/>';
+    g += '<circle cx="720" cy="185" r="22" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M720,163 l-7,11 h14 z M720,207 l-7,-11 h14 z" fill="#24292f"/><path d="M692,211 L746,161"' + K + ' stroke-width="1.6"/><path d="M751,156 l-10,2 l6,7 z" fill="#24292f"/>';
+    g += '<circle cx="960" cy="185" r="22" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M960,174 l-7,-11 h14 z M960,196 l-7,11 h14 z" fill="#24292f"/><path d="M982,182 h30 M982,188 h30"' + K + ' stroke-width="1.5"/><rect x="1012" y="159" width="22" height="52" rx="5" fill="#3a3f45"' + S + '/>';
+    g += T(840, 108, "A: " + U.fp(c.Qp === 0 ? U.pc : c.pA), "middle", ' font-weight="700"') + T(840, 250 + 1.1 * FS + 8, "B: " + U.fp(c.Qp === 0 ? U.pc : c.pB), "middle", ' font-weight="700"');
+    g += T(690, 292, "Pump", "middle", ' font-weight="700"') + T(690, 292 + 1.2 * FS, c.Qp === 0 ? "no flow" : c.over ? "acts as a motor" : "acts as a pump", "middle", c.over ? ' fill="#b42318"' : "");
+    g += T(990, 292, "Motor", "middle", ' font-weight="700"') + T(990, 292 + 1.2 * FS, c.Qp === 0 ? "stopped" : c.over ? "acts as a pump" : "acts as a motor", "middle", c.over ? ' fill="#b42318"' : "");
+    g += T(560, 40, "One of the two drives", "start", ' font-weight="700"') + T(560, 40 + 1.3 * FS, "Power: " + (c.Qp === 0 ? "none" : c.over ? "wheel -> motor -> pump -> engine" : "engine -> pump -> motor -> wheel"), "start", c.over ? ' font-weight="700" fill="#b42318"' : "");
+    // bar of the engine power: absorbed to the left of zero, delivered to the right
+    var x0 = 720, sc = 330 / (U.Pmax * 1.25), xa = x0 - U.Pabs * sc, xm = x0 + U.Pmax * sc, xe = Math.max(590, Math.min(1080, x0 + c.Pe * sc)), bad = c.state === "overload" || c.state === "runaway";
+    g += '<rect x="590" y="354" width="490" height="24" fill="#f6f8fa" stroke="#24292f" stroke-width="1.5"/><rect x="' + Math.min(x0, xe).toFixed(1) + '" y="354" width="' + Math.abs(xe - x0).toFixed(1) + '" height="24" fill="' + (bad ? "#e06c66" : c.Pe < 0 ? CH : "#7bc47f") + '"/><rect x="590" y="354" width="490" height="24" fill="none" stroke="#24292f" stroke-width="1.5"/>';
+    g += '<line x1="' + x0 + '" y1="346" x2="' + x0 + '" y2="386" stroke="#24292f" stroke-width="2"/><line x1="' + xa.toFixed(1) + '" y1="348" x2="' + xa.toFixed(1) + '" y2="384" stroke="#b42318" stroke-width="2" stroke-dasharray="4 3"/><line x1="' + xm.toFixed(1) + '" y1="348" x2="' + xm.toFixed(1) + '" y2="384" stroke="#b42318" stroke-width="2" stroke-dasharray="4 3"/>';
+    g += T(590, 344, "Power of the engine for the two drives: " + (c.Pe < 0 ? "absorbs " + U.fP(-c.Pe) : "delivers " + U.fP(c.Pe)), "start", ' font-weight="700"' + (bad ? ' fill="#b42318"' : ""));
+    g += T(x0, 400, "0", "middle", sm) + T(xa, 400, "brake limit", "middle", sm) + T(xm, 400, "power limit", "middle", sm) + T(590, 416, "absorbs", "start", sm) + T(1080, 416, "delivers", "end", sm);
+    $("sys").innerHTML = g;
+  }
+  function describe(c) {
+    var rows = [["Speed of the mower", U.fv(c.v)], ["Pressure in line A", U.fp(c.Qp === 0 ? U.pc : c.pA)], ["Pressure in line B", U.fp(c.Qp === 0 ? U.pc : c.pB)], ["Force of the two drive wheels along the slope", U.fF(Math.abs(c.F)) + (c.F < 0 ? " (braking)" : "")],
+      ["Power at the two wheels", U.fP(Math.abs(c.Pw)) + (c.Pw < 0 ? " from the wheels" : "")], ["Power of the engine", c.Pe < 0 ? U.fP(-c.Pe) + " absorbed" : U.fP(c.Pe) + " delivered"], ["Overall efficiency of the drives", c.eff > 0 ? Math.round(c.eff * 100) + "%" : "not defined"]];
+    $("out").innerHTML = rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; }).join("");
+    var m = { neutral: "The levers are in neutral. The pumps deliver no flow, and the mower does not move. On a slope, the trapped oil holds the mower, apart from a slow creep.",
+      drive: "The wheels drive the mower. Line A is at the higher pressure. The power passes from the engine through the pump and the motor to the wheel. The real speed is slightly below the ideal speed, because of leakage.",
+      overload: "The drives require more power than the engine supplies. The speed of the engine falls, and the engine can stall. The operator moves the levers toward neutral: the same force at a lower speed requires less power.",
+      brake: "The slope pushes the mower faster than the pumps permit. The wheels now turn the motors, and the motors act as pumps: line B is at the higher pressure. The pumps act as motors and drive the engine, which absorbs the power as a brake. The lever position still determines the speed.",
+      runaway: "The power from the wheels exceeds the power that the engine absorbs as a brake. The mower drives the engine above its speed, and the mower becomes faster. The operator descends at a lower lever position: a lower speed gives less power." };
+    var el = $("status"); el.className = "status" + (c.state === "overload" || c.state === "runaway" ? " stall" : ""); el.textContent = m[c.state];
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000), c = calc(); last = ts;
+    if (!H.still) { var px = c.N / 150 * 120; dist += px * dt; wa += px * dt / 40; phase += dt * 40; }
+    draw(c);
+    var key = [st.S, st.L, U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; describe(c); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  var setS = H.slider("S", function (x) { st.S = x; }), setL = H.slider("L", function (x) { st.L = x; });
+  function reset() { setS(0); setL(70); H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; setS.range([-20, 20, 1, 0, "°"]); setL.range([0, 100, 5, 70, "%"]); $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("other", "Correct.", "Not quite. It is the other line.",
+    "On a steep slope, the weight pushes the mower faster than the flow of the pump permits. The wheel turns the motor, so the motor acts as a pump and raises the pressure in its outlet line, which is the return line of level travel. Test it: move the slope to a negative value, and read the pressures in A and B.");
+  window.__slope = { get: calc, set: function (v) { if (v.S !== undefined) setS(v.S); if (v.L !== undefined) setL(v.L); } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>

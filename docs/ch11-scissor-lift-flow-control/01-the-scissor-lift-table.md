@@ -38,9 +38,9 @@ The animation shows the table at the left and the circuit of its power unit at t
 
 The power unit of the table is the power unit of the liftgate of Lesson 9.1, with one change.
 
-- **Rise.** The Raise button starts the electric motor. The pump delivers oil through the check valve to the single-acting lift cylinder. The lowering valve is closed.
-- **Hold.** Both buttons are released, and the motor stops. The check valve and the lowering valve are closed, so the oil in the cylinder is trapped. Both valves seal with a seat, so the table does not drift.
-- **Descent.** The Lower button energizes the solenoid of the lowering valve. The motor stays off. The weight of the platform and its load pushes the oil out of the cylinder, through the lowering valve and the flow control valve, to the reservoir.
+- Rise: the Raise button starts the electric motor. The pump delivers oil through the check valve to the single-acting lift cylinder. The lowering valve is closed.
+- Hold: both buttons are released, and the motor stops. The check valve and the lowering valve are closed, so the oil in the cylinder is trapped. Both valves seal with a seat, so the table does not drift.
+- Descent: the Lower button energizes the solenoid of the lowering valve. The motor stays off. The weight of the platform and its load pushes the oil out of the cylinder, through the lowering valve and the flow control valve, to the reservoir.
 
 The change is the last component. The liftgate has a fixed orifice in its lowering line. The table has a **flow control valve**: a valve that limits a flow rate, and with it the speed of an actuator. Lesson 11.2 describes its types.
 

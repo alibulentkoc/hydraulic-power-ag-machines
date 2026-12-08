@@ -67,9 +67,9 @@ A check valve in the line to the cap end holds the load. It also prevents the de
 
 A **pilot-operated check valve** is a check valve with a small piston, the pilot piston, in line with the poppet. A **pilot line** connects this piston to another line of the circuit.
 
-- **Raise:** the oil flows to the cylinder in the free-flow direction.
-- **Hold:** the pressure of the load presses the poppet onto its seat. The load does not drift.
-- **Lower:** the DCV directs oil from the pump to the rod end. The pilot line transmits this pressure to the pilot piston, which pushes the poppet from its seat. The oil of the cap end leaves through the open valve.
+- Raise: the oil flows to the cylinder in the free-flow direction.
+- Hold: the pressure of the load presses the poppet onto its seat. The load does not drift.
+- Lower: the DCV directs oil from the pump to the rod end. The pilot line transmits this pressure to the pilot piston, which pushes the poppet from its seat. The oil of the cap end leaves through the open valve.
 
 The pilot piston has a larger area than the seat. The **pilot ratio** is the area of the pilot piston divided by the area of the seat. A common ratio is 3 to 1. The pilot piston opens the valve when its force exceeds the force of the load pressure on the poppet.
 
@@ -79,9 +79,9 @@ p_{pilot} = \frac{p_{load}}{\text{pilot ratio}}
 
 Three facts apply to a real circuit.
 
-- **The center position of the DCV.** The pilot pressure must decrease to zero in the center position, or the check valve does not close. The DCV therefore connects A and B to the reservoir in its center position, as a float center does. With a closed center, trapped pressure in the pilot line can hold the check valve open.
-- **The pressure at the rod end.** During the descent, the pilot pressure also acts on the rod-end area of the piston. It pushes in the same direction as the load, so the pressure in the cap end increases, and the pilot pressure that is required is higher than the simple equation states.
-- **An overrunning load.** A pilot-operated check valve is open or closed. When the load pulls the cylinder, the pressure at the rod end decreases, the valve closes, the pressure rises, and the valve opens again. The load descends in steps. A counterbalance valve lowers such a load smoothly (Lesson 8.3).
+- The center position of the DCV: the pilot pressure must decrease to zero in the center position, or the check valve does not close. The DCV therefore connects A and B to the reservoir in its center position, as a float center does. With a closed center, trapped pressure in the pilot line can hold the check valve open.
+- The pressure at the rod end: during the descent, the pilot pressure also acts on the rod-end area of the piston. It pushes in the same direction as the load, so the pressure in the cap end increases, and the pilot pressure that is required is higher than the simple equation states.
+- An overrunning load: a pilot-operated check valve is open or closed. When the load pulls the cylinder, the pressure at the rod end decreases, the valve closes, the pressure rises, and the valve opens again. The load descends in steps. A counterbalance valve lowers such a load smoothly (Lesson 8.3).
 
 The [pressure control valves site](https://alibulentkoc.github.io/hydraulic-pressure-valves/){target="_blank" rel="noopener"} shows a check valve and a pilot-operated check valve in moving section views, with a slider for the pressure, gauges, a calculator and a quiz.
 
