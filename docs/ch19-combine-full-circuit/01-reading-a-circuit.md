@@ -1,6 +1,6 @@
-# Lesson 19.1 Reading a Circuit: States and Paths
+# Lesson 19.2 Reading a Circuit: States and Paths
 
-<p class="lesson-path">Chapter 19. The Combine: Reading a Full Circuit | Lesson 19.1 of 1</p>
+<p class="lesson-path">Chapter 19. The Combine: Reading a Full Circuit | Lesson 19.2 of 3</p>
 
 **A practical question.** The service manual of a bale lift shows its whole hydraulic system on half a page: a few circles, boxes, lines and dashes. The lift raises a load well, but it lowers very slowly. Which parts does the oil pass when the load comes down? You can answer from the diagram alone, if you can read it.
 
@@ -33,9 +33,9 @@ This lesson puts earlier lessons together:
 5. **Every reservoir symbol is the same reservoir.** The diagram repeats the symbol to keep the lines short.
 
 ![Six conventions for lines. A solid line is a working line. A line of long dashes is a pilot line. A line of short dashes is a drain line. Two lines that join have a dot at the junction. Two lines that cross with no dot are not connected. A chain line around several symbols shows that they are in one housing.](assets/line-types.svg)
-<figcaption>Figure 19.1-1. Lines in a circuit diagram. Simplified.</figcaption>
+<figcaption>Figure 19.2-1. Lines in a circuit diagram. Simplified.</figcaption>
 
-<p class="table-caption">Table 19.1-1. The symbols of this book, and the lesson that explains each one.</p>
+<p class="table-caption">Table 19.2-1. The symbols of this book, and the lesson that explains each one.</p>
 
 | Symbol | What to look for | Lesson |
 | --- | --- | --- |
@@ -66,7 +66,7 @@ Use the same steps each time.
 
 The circuit in the animation below lifts a load with one cylinder. It has a pump, a relief valve, a directional control valve with a tandem center, a counterbalance valve with a check valve, and a return filter.
 
-<p class="table-caption">Table 19.1-2. The three operating states of the lift circuit.</p>
+<p class="table-caption">Table 19.2-2. The three operating states of the lift circuit.</p>
 
 | | Raise | Hold | Lower |
 | --- | --- | --- | --- |
@@ -332,7 +332,7 @@ The cap end has the larger area, so it pushes out more oil than the pump sends t
     **Why:** the rod has half the diameter of the bore, so it takes one quarter of the area. The rod-end area is three quarters of the cap-end area. The return flow is 12 / 0.75 = 16 gpm, or 45 / 0.75 = 60 L/min.
 
 ??? question "Practice 4: Which part?"
-    A lift raises its load at normal speed, but the load drifts down slowly when the lever is in the center. Use Table 19.1-2 to name the parts that can be the cause.
+    A lift raises its load at normal speed, but the load drifts down slowly when the lever is in the center. Use Table 19.2-2 to name the parts that can be the cause.
 
     **Answer:** the counterbalance valve, the check valve beside it, or the piston seal of the cylinder.
 

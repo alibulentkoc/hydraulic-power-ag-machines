@@ -172,7 +172,8 @@ nav:
       - "Review, problems and design project": ch18-pick-and-place-arm/review.md
   - "19. The Combine: Reading a Full Circuit":
       - ch19-combine-full-circuit/index.md
-      - "19.1 Reading a Circuit: States and Paths": ch19-combine-full-circuit/01-reading-a-circuit.md
+      - "19.1 The Combine: Many Functions in One Diagram": ch19-combine-full-circuit/01-the-combine.md
+      - "19.2 Reading a Circuit: States and Paths": ch19-combine-full-circuit/01-reading-a-circuit.md
   - "20. Heat and Coolers":
       - ch20-heat-and-coolers/index.md
       - "20.1 Heat, the Reservoir and Coolers": ch20-heat-and-coolers/01-heat-reservoir-and-coolers.md

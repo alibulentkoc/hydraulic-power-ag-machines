@@ -1,12 +1,12 @@
 # Chapter 19. The Combine: Reading a Full Circuit
 
-Complex machines have many actuators that operate at the same time. This chapter shows how to read a full circuit one state and one path at a time.
+A combine has many hydraulic functions, and its circuit diagram fills several pages. This chapter treats the reading of a full circuit: the division into circuits and functions, the states and the paths of one function, and the pump that follows the load.
 
-This chapter has 1 lesson:
+This chapter has 3 lessons:
 
-1. [19.1 Reading a Circuit: States and Paths](01-reading-a-circuit.md)
+1. [19.1 The Combine: Many Functions in One Diagram](01-the-combine.md)
+2. [19.2 Reading a Circuit: States and Paths](01-reading-a-circuit.md) (an earlier lesson, which is being revised)
 
-Lessons to come in this chapter:
+Lesson to come in this chapter:
 
-- Load sensing
-- One complex machine, read step by step
+- Load sensing: a pump that follows the load

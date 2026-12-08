@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The combine: header, reel and their circuit</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>The combine: header, reel and their circuit</h1>
+    <p class="muted">Operate the header lift, the reel lift and the reel speed. Follow the oil in the diagram for each function. Simplified example circuit.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The operator holds the header lever at Raise and the reel lever at Raise at the same time. In this circuit, the two valves are in series, and the header valve is first. What happens?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="both"> Both rise together</label>
+    <label><input type="radio" name="pred" value="hdr"> Only the header rises</label>
+    <label><input type="radio" name="pred" value="reel"> Only the reel rises</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Header lever</legend>
+    <div class="lever"><button type="button" data-hdr="1" aria-pressed="false">Raise</button><button type="button" data-hdr="0" aria-pressed="true">Hold</button><button type="button" data-hdr="-1" aria-pressed="false">Lower</button></div>
+  </fieldset>
+  <fieldset>
+    <legend>Reel lever</legend>
+    <div class="lever"><button type="button" data-reel="1" aria-pressed="false">Raise</button><button type="button" data-reel="0" aria-pressed="true">Hold</button><button type="button" data-reel="-1" aria-pressed="false">Lower</button></div>
+  </fieldset>
+  <fieldset>
+    <legend>Reel speed setting</legend>
+    <div class="row"><input type="range" id="Sr" aria-label="Reel speed setting slider" style="width:90px"><input type="number" id="Sn" aria-label="Reel speed setting"><span class="unit" id="Su">%</span></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The front of a combine from the side, and an example circuit with symbols in the style of ISO 1219 (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 1100 430" role="img" aria-label="Left: a combine from the side. The header at the front is raised and lowered by the header lift cylinder under the feeder house. The reel above the header is raised and lowered by the reel lift cylinder and turned by the reel motor. Right: the circuit, with numbered components. Circuit 1: pump 1, a relief valve, the header valve, a one-way flow control valve, an accumulator, the header lift cylinder, the reel lift valve, the reel lift cylinder and a return filter. The two valves are in series. Circuit 2: pump 2, a relief valve, a flow control valve with three ports and the reel motor. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Gold = oil at a high pressure. Pale gold = oil from a pump at a low pressure. Blue = oil that returns to the reservoir. The labels and the table state the same conditions in words. The two parts of the drawing move together. The numbers are those of Table 19.1-2. Both pumps are driven by the engine. This is an example circuit for learning to read a diagram, not the circuit of a specific combine. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>At this moment</caption>
+      <tbody id="out" data-tiles="0,1,2,3"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The pumps, the cylinders and the motor are ideal. The header lowers by its weight through the orifice of the one-way flow control valve. The accumulator is shown, but the motion of the header on its gas spring is not simulated. These are example values.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var LO = "#7fb0e0", TR = "#e3b341", PALE = "#f6e7b0", K = ' stroke="#24292f" stroke-width="2" fill="none"', S = ' stroke="#24292f" stroke-width="1.5"';
+  var SYS = {
+    us: { q1: 12, q2: 8, pc: 60, pH: 1400, pHold: 1300, pR: 600, rel: 2500, m0: 300, m1: 600, fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; }, fq: function (q) { return q.toFixed(1) + " gpm"; }, hh: function (px) { return Math.round(px / 4) + " in"; },
+          txt: "Pump 1: 12 gpm. Pump 2: 8 gpm. Relief valve settings: 2,500 psi. The header requires 1,400 psi to rise, and the reel lift requires 600 psi." },
+    si: { q1: 45, q2: 30, pc: 0.4, pH: 9.5, pHold: 9, pR: 4, rel: 17, m0: 2, m1: 4, fp: function (p) { return p.toFixed(1) + " MPa"; }, fq: function (q) { return q.toFixed(1) + " L/min"; }, hh: function (px) { return (px / 4 * 2.54).toFixed(0) + " cm"; },
+          txt: "Pump 1: 45 L/min. Pump 2: 30 L/min. Relief valve settings: 17 MPa. The header requires 9.5 MPa to rise, and the reel lift requires 4 MPa." }
+  };
+  var U = SYS.us, st = { hdr: 0, reel: 0, s: 60 }, h = 0.4, r = 0.3, rot = 0, phase = 0, last = null, lastKey = "";
+  function state() {
+    var c = { hm: 0, rm: 0, relief1: false, feed2: st.hdr !== 1 };
+    if (st.hdr === 1) { if (h < 1) c.hm = 1; else c.relief1 = true; }
+    else if (st.hdr === -1 && h > 0) c.hm = -1;
+    if (st.reel !== 0 && c.feed2) { if ((st.reel === 1 && r < 1) || (st.reel === -1 && r > 0)) c.rm = st.reel; else c.relief1 = true; }
+    c.p1 = c.relief1 ? U.rel : c.hm === 1 ? U.pH : c.rm === 1 ? U.pR : c.rm === -1 ? U.pR / 2 : U.pc;
+    c.q1 = c.relief1 ? 0 : U.q1; c.qm = U.q2 * st.s / 100; c.p2 = st.s > 0 ? U.m0 + U.m1 * st.s / 100 + U.pc : U.pc; c.rpm = 50 * st.s / 100;
+    c.reelWait = st.reel !== 0 && !c.feed2;
+    return c;
+  }
+  function tank(x, y) { return '<path d="M' + (x - 11) + ',' + y + ' v10 h22 v-10"' + K + '/>'; }
+  function bal(x, y, n) { return '<circle cx="' + x + '" cy="' + y + '" r="10" fill="#163F5C"/><text x="' + x + '" y="' + (y + 4.5) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" font-family="Inter, Arial, sans-serif">' + n + '</text>'; }
+  function springs(x1, x3, yv) { return '<path d="M' + (x1 - 12) + ',' + (yv + 15) + ' l2,-5 l4,10 l4,-10 l2,5 M' + (x3 + 26) + ',' + (yv + 15) + ' l2,-5 l4,10 l4,-10 l2,5"' + K + ' stroke-width="1.5"/>'; }
+  function boxes(xa, yv) { var g = ""; [xa - 26, xa, xa + 26].forEach(function (x) { g += '<rect x="' + x + '" y="' + yv + '" width="26" height="30" fill="#ffffff" stroke="#24292f" stroke-width="2"/>'; }); return g; }
+  function v3(pos) { // header valve, three ports: P and T below, A above P
+    var yv = 262, xa = 667 + 26 * pos, x1 = xa - 26, x3 = xa + 26, g = boxes(xa, yv);
+    g += '<path d="M' + (x1 + 4) + ',' + (yv + 30) + ' V' + (yv + 7) + ' M' + (x1 + 22) + ',' + (yv + 30) + ' v-8 m-4,0 h8"' + K + '/><path d="M' + (x1 + 4) + ',' + (yv + 2) + ' l-3.5,7 h7 z" fill="#24292f"/>';
+    g += '<path d="M' + (xa + 4) + ',' + (yv + 30) + ' V' + (yv + 17) + ' H' + (xa + 22) + ' V' + (yv + 30) + ' M' + (xa + 4) + ',' + yv + ' v8 m-4,0 h8"' + K + '/>';
+    g += '<path d="M' + (x3 + 4) + ',' + (yv + 30) + ' V' + (yv + 21) + ' H' + (x3 + 22) + ' V' + (yv + 30) + ' M' + (x3 + 4) + ',' + yv + ' L' + (x3 + 20) + ',' + (yv + 19) + '"' + K + '/><path d="M' + (x3 + 22) + ',' + (yv + 21) + ' l-8,-3 l5,-5 z" fill="#24292f"/>';
+    return g + springs(x1, x3, yv);
+  }
+  function v4(pos) { // reel lift valve, tandem center
+    var yv = 262, xa = 787 + 26 * pos, x1 = xa - 26, x3 = xa + 26, g = boxes(xa, yv);
+    g += '<path d="M' + (x1 + 4) + ',' + (yv + 26) + ' V' + (yv + 7) + ' M' + (x1 + 22) + ',' + (yv + 4) + ' V' + (yv + 23) + '"' + K + '/><path d="M' + (x1 + 4) + ',' + (yv + 2) + ' l-3.5,7 h7 z M' + (x1 + 22) + ',' + (yv + 28) + ' l-3.5,-7 h7 z" fill="#24292f"/>';
+    g += '<path d="M' + (xa + 4) + ',' + (yv + 30) + ' V' + (yv + 17) + ' H' + (xa + 22) + ' V' + (yv + 30) + ' M' + (xa + 4) + ',' + yv + ' v8 m-4,0 h8 M' + (xa + 22) + ',' + yv + ' v8 m-4,0 h8"' + K + '/>';
+    g += '<path d="M' + (x3 + 4) + ',' + (yv + 28) + ' L' + (x3 + 20) + ',' + (yv + 6) + ' M' + (x3 + 4) + ',' + (yv + 2) + ' L' + (x3 + 20) + ',' + (yv + 24) + '"' + K + '/><path d="M' + (x3 + 22.5) + ',' + (yv + 2) + ' l-8,2.5 l5,5.5 z M' + (x3 + 22.5) + ',' + (yv + 28) + ' l-2.5,-8 l-5.5,5 z" fill="#24292f"/>';
+    return g + springs(x1, x3, yv);
+  }
+  function draw(c) {
+    var FS = H.fit("pic", 1100, 430, 14, 16), g = "", i;
+    // ----- combine from the side -----
+    g += '<rect x="10" y="385" width="460" height="35" fill="#d8dee4"/><line x1="10" y1="385" x2="470" y2="385" stroke="#57606a" stroke-width="2"/>';
+    for (i = 0; i < 9; i++) g += '<path d="M' + (18 + i * 11) + ',385 v-' + (46 + (i % 3) * 6) + ' m-3,6 l3,-6 l3,6" stroke="#b08900" stroke-width="2" fill="none"/>';
+    var a = (40 - 32 * h) * Math.PI / 180, ox = 212, oy = 262, hx = ox - 105 * Math.cos(a), hy = oy + 105 * Math.sin(a);
+    // header lift cylinder
+    var bx = 236, by = 304, fx = ox - 62 * Math.cos(a), fy = oy + 62 * Math.sin(a) + 12, dl = Math.sqrt((fx - bx) * (fx - bx) + (fy - by) * (fy - by)), ux = (fx - bx) / dl, uy = (fy - by) / dl;
+    g += '<line x1="' + bx + '" y1="' + by + '" x2="' + fx.toFixed(1) + '" y2="' + fy.toFixed(1) + '" stroke="#24292f" stroke-width="6"/><line x1="' + bx + '" y1="' + by + '" x2="' + fx.toFixed(1) + '" y2="' + fy.toFixed(1) + '" stroke="#d8dee4" stroke-width="3"/>';
+    g += '<line x1="' + bx + '" y1="' + by + '" x2="' + (bx + ux * 40).toFixed(1) + '" y2="' + (by + uy * 40).toFixed(1) + '" stroke="#24292f" stroke-width="13"/><line x1="' + (bx + ux * 1.5).toFixed(1) + '" y1="' + (by + uy * 1.5).toFixed(1) + '" x2="' + (bx + ux * 38.5).toFixed(1) + '" y2="' + (by + uy * 38.5).toFixed(1) + '" stroke="#e3b341" stroke-width="10"/>';
+    // feeder house and header
+    g += '<line x1="' + ox + '" y1="' + oy + '" x2="' + hx.toFixed(1) + '" y2="' + hy.toFixed(1) + '" stroke="#24292f" stroke-width="29"/><line x1="' + ox + '" y1="' + oy + '" x2="' + hx.toFixed(1) + '" y2="' + hy.toFixed(1) + '" stroke="#3f8a4c" stroke-width="25"/>';
+    g += '<path d="M' + (hx + 12).toFixed(1) + ',' + (hy - 22).toFixed(1) + ' L' + (hx - 58).toFixed(1) + ',' + (hy - 6).toFixed(1) + ' L' + (hx - 80).toFixed(1) + ',' + (hy + 24).toFixed(1) + ' L' + (hx + 12).toFixed(1) + ',' + (hy + 24).toFixed(1) + ' z" fill="#f2a93b"' + S + '/>';
+    // reel arm, reel lift cylinder, reel
+    var cx = hx - 52, cy = hy - 46 - 26 * r, ax0 = hx + 8, ay0 = hy - 22;
+    g += '<line x1="' + ax0.toFixed(1) + '" y1="' + ay0.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="#24292f" stroke-width="6"/>';
+    g += '<line x1="' + (hx - 10).toFixed(1) + '" y1="' + (hy - 12).toFixed(1) + '" x2="' + ((ax0 + cx) / 2).toFixed(1) + '" y2="' + ((ay0 + cy) / 2).toFixed(1) + '" stroke="#24292f" stroke-width="8"/><line x1="' + (hx - 10).toFixed(1) + '" y1="' + (hy - 12).toFixed(1) + '" x2="' + ((ax0 + cx) / 2).toFixed(1) + '" y2="' + ((ay0 + cy) / 2).toFixed(1) + '" stroke="#e3b341" stroke-width="5"/>';
+    g += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="27" fill="none" stroke="#b42318" stroke-width="2"/>';
+    for (i = 0; i < 6; i++) { var t = -rot + i * Math.PI / 3, ex = cx + 27 * Math.cos(t), ey = cy + 27 * Math.sin(t); g += '<line x1="' + cx.toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="#b42318" stroke-width="2"/><line x1="' + ex.toFixed(1) + '" y1="' + ey.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + (ey + 9).toFixed(1) + '" stroke="#24292f" stroke-width="2"/>'; }
+    g += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="7" fill="#e3b341"' + S + '/>';
+    // body, cab, wheels
+    g += '<path d="M205,160 H440 Q456,160 456,176 V300 H205 Z" fill="#3f8a4c"' + S + '/><path d="M300,160 L430,128 L436,140 L330,166 Z" fill="#2f6b3a"' + S + '/>';
+    g += '<path d="M186,222 V132 Q186,122 196,122 H250 V222 Z" fill="#cfe3f5"' + S + '/><rect x="186" y="222" width="64" height="40" fill="#3f8a4c"' + S + '/>';
+    g += '<circle cx="258" cy="335" r="50" fill="#3a3f45"' + S + '/><circle cx="258" cy="335" r="20" fill="#c3cad1"' + S + '/><circle cx="405" cy="355" r="30" fill="#3a3f45"' + S + '/><circle cx="405" cy="355" r="12" fill="#c3cad1"' + S + '/>';
+    g += bal(Math.round(bx + ux * 20) + 20, Math.round(by + uy * 20) + 14, 6) + bal(Math.round((ax0 + cx) / 2 + 4), Math.round((ay0 + cy) / 2 - 16), 8) + bal(Math.round(cx), Math.round(cy - 42), 13);
+    g += T(16, 24, "Header: " + U.hh(385 - (hy + 24)) + " above the ground", "start", ' font-weight="700"') + T(16, 24 + 1.35 * FS, "Reel: " + Math.round(c.rpm) + " rpm");
+    g += T(hx - 30, hy + 16, "Header", "middle") + T(330, 240, "Combine", "middle", ' fill="#ffffff" font-weight="700"');
+    // ----- circuit -----
+    g += '<line x1="480" y1="20" x2="480" y2="420" stroke="#d0d7de"/>' + T(520, 30, "Circuit 1: header lift and reel lift", "start", ' font-weight="700"') + T(890, 30, "Circuit 2: reel drive", "start", ' font-weight="700"');
+    var hi1 = c.p1 > 3 * U.pc, c1 = hi1 ? TR : PALE, f1 = c.q1 > 0, feed2 = c.feed2 && f1, hot2 = st.reel !== 0 && c.feed2 && hi1;
+    g += H.pipe([[520, 386], [520, 375]], LO, 1, phase, 5) + H.pipe([[520, 349], [520, 310], [671, 310], [671, 292]], c1, f1, phase, 5);
+    g += H.pipe([[585, 310], [585, 325]], c1, c.relief1, phase, 5) + H.pipe([[585, 365], [585, 374]], LO, c.relief1, phase, 5);
+    g += H.pipe([[689, 292], [689, 322], [791, 322], [791, 292]], hot2 ? TR : PALE, feed2, phase, 5);
+    var ret2 = feed2 && (st.reel === 0 || c.rm !== 0);
+    g += H.pipe([[809, 292], [809, 338]], LO, ret2, phase, 5) + H.pipe([[809, 362], [809, 376]], LO, ret2, phase, 5);
+    // header line: valve, one-way flow control, accumulator, cylinder
+    var up = c.hm === 1, dn = c.hm === -1;
+    g += H.pipe(dn ? [[671, 222], [671, 262]] : [[671, 262], [671, 222]], TR, up || dn, phase, 5);
+    g += H.pipe(dn ? [[671, 178], [671, 222]] : [[671, 222], [671, 178]], TR, dn, phase, 5) + H.pipe([[671, 222], [645, 222], [645, 207]], TR, up, phase, 4) + H.pipe([[645, 193], [645, 178], [671, 178]], TR, up, phase, 4);
+    g += H.pipe(dn ? [[612, 88], [612, 150], [671, 150], [671, 178]] : [[671, 178], [671, 150], [612, 150], [612, 88]], TR, up || dn, phase, 5) + H.pipe([[671, 150], [725, 150], [725, 128]], TR, 0, phase, 5);
+    g += '<rect x="661" y="191" width="20" height="18" fill="#ffffff" opacity="0"/><path d="M662,191 Q669,200 662,209 M680,191 Q673,200 680,209"' + K + '/>';
+    g += '<path d="M637,193 L645,207 L653,193"' + K + '/><circle cx="645" cy="198" r="4.5" fill="#ffffff" stroke="#24292f" stroke-width="2"/>';
+    g += '<circle cx="671" cy="222" r="3.5" fill="#24292f"/><circle cx="671" cy="178" r="3.5" fill="#24292f"/><circle cx="671" cy="150" r="3.5" fill="#24292f"/><circle cx="585" cy="310" r="3.5" fill="#24292f"/>';
+    g += '<rect x="716" y="92" width="18" height="36" rx="9" fill="#ffffff" stroke="#24292f" stroke-width="2"/><line x1="716" y1="112" x2="734" y2="112" stroke="#24292f" stroke-width="2"/><path d="M725,107 l-4,-7 h8 z" fill="none" stroke="#24292f" stroke-width="1.4"/>';
+    var px = 606 + 50 * h;
+    g += '<rect x="600" y="60" width="90" height="28" fill="#ffffff" stroke="#24292f" stroke-width="2"/><rect x="601" y="62" width="' + (px - 601).toFixed(1) + '" height="24" fill="' + TR + '" opacity="0.55"/><rect x="' + px.toFixed(1) + '" y="61" width="8" height="26" fill="#57606a"' + S + '/><rect x="' + (px + 8).toFixed(1) + '" y="70" width="60" height="8" fill="#d8dee4"' + S + '/>';
+    // reel lift lines and cylinder
+    var ru = c.rm === 1, rd = c.rm === -1;
+    g += H.pipe(rd ? [[791, 88], [791, 262]] : [[791, 262], [791, 88]], ru ? TR : (r > 0 ? PALE : LO), ru || rd, phase, 5) + H.pipe(rd ? [[809, 262], [809, 200], [857, 200], [857, 88]] : [[857, 88], [857, 200], [809, 200], [809, 262]], rd ? PALE : LO, ru || rd, phase, 5);
+    var px2 = 785 + 50 * r;
+    g += '<rect x="779" y="60" width="90" height="28" fill="#ffffff" stroke="#24292f" stroke-width="2"/><rect x="780" y="62" width="' + (px2 - 780).toFixed(1) + '" height="24" fill="' + (ru ? TR : PALE) + '" opacity="0.7"/><rect x="' + px2.toFixed(1) + '" y="61" width="8" height="26" fill="#57606a"' + S + '/><rect x="' + (px2 + 8).toFixed(1) + '" y="70" width="60" height="8" fill="#d8dee4"' + S + '/>';
+    g += v3(st.hdr) + v4(c.feed2 || st.reel === 0 ? st.reel : st.reel);
+    // filter, relief valve 1, pump 1
+    g += '<path d="M809,338 l12,12 l-12,12 l-12,-12 z" fill="#ffffff" stroke="#24292f" stroke-width="2"/><line x1="797" y1="350" x2="821" y2="350" stroke="#24292f" stroke-width="1.5" stroke-dasharray="4 3"/>' + tank(809, 376);
+    g += H.relief(585, 345, c.relief1) + tank(585, 374) + tank(520, 386);
+    g += '<circle cx="520" cy="362" r="13" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M520,349 l-6,9 h12 z" fill="#24292f"/>';
+    // circuit 2
+    var fm = c.qm > 0, fx2 = c.qm < U.q2;
+    g += H.pipe([[910, 386], [910, 375]], LO, 1, phase, 5) + H.pipe([[910, 349], [910, 268]], st.s > 0 ? TR : PALE, 1, phase, 5) + H.pipe([[910, 240], [910, 158]], st.s > 0 ? TR : LO, fm, phase, 5);
+    g += H.pipe([[910, 122], [910, 100], [1075, 100], [1075, 376]], LO, fm, phase, 5) + H.pipe([[924, 254], [950, 254], [950, 272]], LO, fx2, phase, 5) + H.pipe([[910, 318], [1005, 318], [1005, 330]], st.s > 0 ? TR : PALE, 0, phase, 5) + H.pipe([[1005, 370], [1005, 378]], LO, 0, phase, 5);
+    g += '<rect x="896" y="240" width="28" height="28" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M910,240 V268 M902,246 Q908,254 902,262 M918,246 Q912,254 918,262 M910,254 H924"' + K + ' stroke-width="1.6"/><line x1="899" y1="266" x2="921" y2="242" stroke="#24292f" stroke-width="1.5"/><path d="M924,238 l-8,2 l5,6 z" fill="#24292f"/>';
+    g += '<circle cx="910" cy="140" r="18" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M910,148 l-7,10 h14 z" fill="#24292f"/><circle cx="910" cy="318" r="3.5" fill="#24292f"/>';
+    var ra = -rot; g += '<line x1="928" y1="140" x2="946" y2="140" stroke="#24292f" stroke-width="3"/><circle cx="958" cy="140" r="12" fill="#ffffff" stroke="#b42318" stroke-width="2"/><line x1="' + (958 - 11 * Math.cos(ra)).toFixed(1) + '" y1="' + (140 - 11 * Math.sin(ra)).toFixed(1) + '" x2="' + (958 + 11 * Math.cos(ra)).toFixed(1) + '" y2="' + (140 + 11 * Math.sin(ra)).toFixed(1) + '" stroke="#b42318" stroke-width="2"/>';
+    g += H.relief(1005, 350, false) + tank(1005, 378) + tank(950, 272) + tank(1075, 376) + tank(910, 386);
+    g += '<circle cx="910" cy="362" r="13" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M910,349 l-6,9 h12 z" fill="#24292f"/>';
+    // numbers
+    [[497, 362, 1], [620, 384, 2], [737, 246, 3], [622, 200, 4], [750, 108, 5], [645, 46, 6], [836, 232, 7], [824, 46, 8], [836, 350, 9], [886, 366, 10], [1040, 384, 11], [880, 254, 12], [884, 140, 13]].forEach(function (b) { g += bal(b[0], b[1], b[2]); });
+    g += T(492, 414, "Pump 1: " + U.fp(c.p1) + ", " + U.fq(U.q1)) + T(1090, 414, "Pump 2: " + U.fp(c.p2) + ", " + U.fq(U.q2), "end");
+    g += T(700, 56, U.fp(U.pHold), "start") + T(1066, 120, U.fq(c.qm), "end") ;
+    $("sys").innerHTML = g;
+  }
+  function describe(c) {
+    var hs = c.hm === 1 ? "Rises" : c.hm === -1 ? "Lowers" : st.hdr === 1 ? "At the top" : st.hdr === -1 ? "At the bottom" : "Held", rs = c.rm === 1 ? "Rises" : c.rm === -1 ? "Lowers" : c.reelWait ? "Waits: no oil" : st.reel !== 0 ? "At the end of its stroke" : "Held";
+    var rows = [["Header", hs], ["Reel lift", rs], ["Pressure at pump 1", U.fp(c.p1)], ["Speed of the reel", Math.round(c.rpm) + " rpm"], ["Relief valve of circuit 1", c.relief1 ? "Open" : "Closed"], ["Pressure at pump 2", U.fp(c.p2)], ["Flow rate to the reel motor", U.fq(c.qm)], ["Flow rate from valve 12 to the reservoir", U.fq(U.q2 - c.qm)]];
+    $("out").innerHTML = rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; }).join("");
+    var m = [];
+    if (c.hm === 1) m.push("Header, raise: pump 1, valve 3 from P to A, the check valve of valve 4, cylinder 6. The outlet of valve 3 to the reel lift valve is closed.");
+    else if (st.hdr === 1) m.push("The header cylinder is at the end of its stroke, and the lever is still at Raise. The oil of pump 1 has no path, so relief valve 2 opens at its setting.");
+    else if (c.hm === -1) m.push("Header, lower: the weight of the header pushes the oil from cylinder 6 through the orifice of valve 4 and through valve 3 from A to T. The orifice determines the velocity of the descent. Pump 1 is not required: its oil passes valve 3 from P to T.");
+    else if (st.hdr === -1) m.push("The header is at the bottom of its travel.");
+    else m.push("Header, hold: valve 3 closes port A. The oil in cylinder 6 and in accumulator 5 is enclosed at " + U.fp(U.pHold) + ". The oil of pump 1 passes valve 3 from P to T at a low pressure.");
+    if (c.reelWait) m.push("Reel lift: valve 7 is shifted, but it receives no oil, because valve 3 is first in the series and has closed its outlet. The reel waits.");
+    else if (c.rm !== 0) m.push("Reel lift, " + (c.rm === 1 ? "raise" : "lower") + ": the oil from valve 3 enters valve 7 and flows from P to " + (c.rm === 1 ? "A" : "B") + " to cylinder 8. The oil from the other end returns from " + (c.rm === 1 ? "B" : "A") + " to T, through filter 9, to the reservoir.");
+    else if (st.reel !== 0) m.push("The reel lift cylinder is at the end of its stroke. Relief valve 2 opens.");
+    else if (c.feed2) m.push("Reel lift, hold: valve 7 passes the oil from P to T, through filter 9, to the reservoir.");
+    m.push(st.s > 0 ? "Reel drive: pump 2 delivers " + U.fq(U.q2) + ". Valve 12 sends " + U.fq(c.qm) + " to motor 13 and returns the remainder to the reservoir." : "Reel drive: valve 12 is closed to the motor and returns the whole flow rate of pump 2 to the reservoir.");
+    var el = $("status"); el.className = "status" + (c.relief1 || c.reelWait ? " stall" : ""); el.textContent = m.join(" ");
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000), c = state(); last = ts;
+    var d = H.still ? 0.05 : dt;
+    h = Math.max(0, Math.min(1, h + c.hm * (c.hm > 0 ? 0.25 : 0.2) * d)); r = Math.max(0, Math.min(1, r + c.rm * 0.3 * d)); rot += c.rpm * 0.1 * d; phase += d * 50;
+    draw(c);
+    var key = [st.hdr, st.reel, st.s, c.hm, c.rm, c.relief1, U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; describe(c); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  function press(attr, v) { document.querySelectorAll("[" + attr + "]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === String(v))); }); }
+  document.querySelectorAll("[data-hdr]").forEach(function (b) { b.addEventListener("click", function () { st.hdr = +b.getAttribute("data-hdr"); press("data-hdr", st.hdr); }); });
+  document.querySelectorAll("[data-reel]").forEach(function (b) { b.addEventListener("click", function () { st.reel = +b.getAttribute("data-reel"); press("data-reel", st.reel); }); });
+  var setS = H.slider("S", function (v) { st.s = v; });
+  function reset() { st.hdr = 0; st.reel = 0; press("data-hdr", 0); press("data-reel", 0); setS(60); h = 0.4; r = 0.3; H.clearPredict(); lastKey = ""; }
+  H.units(function (k) { U = SYS[k]; setS.range([0, 100, 10, 60, "%"]); $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("hdr", "Correct.", "Not quite. Only the header rises.",
+    "In a series connection of this kind, the second valve receives the oil that leaves the first valve at its port T. In the position Raise, the header valve sends the whole flow rate of the pump to the header cylinder, and nothing leaves at T. The reel lift valve is shifted, but it receives no oil. Test it: select Raise at both levers.");
+  window.__comb = { set: function (v) { if (v.hdr !== undefined) { st.hdr = v.hdr; press("data-hdr", v.hdr); } if (v.reel !== undefined) { st.reel = v.reel; press("data-reel", v.reel); } if (v.s !== undefined) setS(v.s); if (v.h !== undefined) h = v.h; if (v.r !== undefined) r = v.r; }, get: state };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>
