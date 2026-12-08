@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The drive of a zero-turn mower</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>The drive of a zero-turn mower</h1>
+    <p class="muted">Each drive wheel has its own pump and motor. Move the two levers, or select a maneuver. Simplified model.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The left lever is pushed fully forward, and the right lever is pulled fully back. What does the mower do?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="curve"> It travels forward in a wide curve</label>
+    <label><input type="radio" name="pred" value="spin"> It turns about its own center</label>
+    <label><input type="radio" name="pred" value="stop"> It does not move</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Left lever</legend>
+    <div class="row"><input type="range" id="Lr" aria-label="Left lever slider" style="width:76px"><input type="number" id="Ln" aria-label="Left lever"><span class="unit" id="Lu">%</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Right lever</legend>
+    <div class="row"><input type="range" id="Rr" aria-label="Right lever slider" style="width:76px"><input type="number" id="Rn" aria-label="Right lever"><span class="unit" id="Ru">%</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Maneuver</legend>
+    <div class="lever">
+      <button type="button" data-man="stop">Neutral</button>
+      <button type="button" data-man="fwd">Forward</button>
+      <button type="button" data-man="rev">Reverse</button>
+      <button type="button" data-man="wide">Wide</button>
+      <button type="button" data-man="pivot">Pivot</button>
+      <button type="button" data-man="zero">Zero</button>
+    </div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The mower from above, and the two drive circuits with symbols in the style of ISO 1219 (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 1100 430" role="img" aria-label="Left: a zero-turn mower from above on a lawn, with two drive wheels at the rear and two caster wheels at the front. It moves as the levers command and leaves a mowed strip. Right: two identical closed circuits, one for each drive wheel. In each, a variable displacement pump is connected to a fixed displacement motor by two lines. One engine shaft drives both pumps. The results table gives the same information as text.">
+      <defs><clipPath id="lawn"><rect x="10" y="50" width="520" height="368"/></clipPath></defs>
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Gold = the line at the higher pressure. Blue = the line at the lower pressure. The labels and the table state the same conditions in words. The two parts of the drawing move together. The mower in the drawing moves slower than the real mower. The charge pump and the valves of the circuit are not shown (Lesson 15.2). Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>At this moment</caption>
+      <tbody id="out" data-tiles="0,1,2,3"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The pumps and the motors are ideal: leakage and friction are ignored. The displacement of each pump is proportional to the position of its lever. The pressure follows from the rolling resistance of the mower on level, short grass at constant speed. A wheel that is stopped during a turn is treated as a wheel that carries no drive torque. These are example values, not the data of a specific mower.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var LO = "#7fb0e0", TR = "#e3b341", K = ' stroke="#24292f" stroke-width="2" fill="none"', S = ' stroke="#24292f" stroke-width="1.5"';
+  // consistent units: US in, lb, min. SI m, N, min
+  var SYS = {
+    us: { Vp: 0.61, Vm: 12, n: 3000, D: 20, track: 40, W: 1400, crr: { short: 0.08, tall: 0.2 },
+          fq: function (q) { return (q / 231).toFixed(1) + " gpm"; }, fv: function (v) { return (v * 60 / 63360).toFixed(1) + " mph"; }, fr: function (r) { return (r / 12).toFixed(1) + " ft"; },
+          fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; }, fd: function (d) { return d.toFixed(2) + " in³/rev"; }, press: function (T, Vm) { return 2 * Math.PI * T / Vm; },
+          txt: "Each pump: 0.61 in³/rev at the full lever position, at 3,000 rpm. Each wheel motor: 12 in³/rev. Diameter of the drive wheels: 20 in. Distance between the drive wheels: 40 in. Weight of the mower with the operator: 1,400 lb. Rolling resistance: 8% of the weight." },
+    si: { Vp: 10, Vm: 200, n: 3000, D: 0.5, track: 1.0, W: 6400, crr: { short: 0.08, tall: 0.2 },
+          fq: function (q) { return (q / 1000).toFixed(1) + " L/min"; }, fv: function (v) { return (v * 60 / 1000).toFixed(1) + " km/h"; }, fr: function (r) { return r.toFixed(1) + " m"; },
+          fp: function (p) { return p.toFixed(1) + " MPa"; }, fd: function (d) { return d.toFixed(1) + " cm³/rev"; }, press: function (T, Vm) { return 2 * Math.PI * T / (Vm * 1e-6) / 1e6; },
+          txt: "Each pump: 10 cm³/rev at the full lever position, at 3,000 rpm. Each wheel motor: 200 cm³/rev. Diameter of the drive wheels: 0.5 m. Distance between the drive wheels: 1.0 m. Weight of the mower with the operator: 6,400 N (650 kg). Rolling resistance: 8% of the weight." }
+  };
+  var U = SYS.us, st = { L: 0, R: 0, grass: "short" }, pos = { x: 270, y: 300, a: 0 }, trail = [], wl = 0, wr = 0, phase = 0, last = null, lastKey = "";
+  function side(f) {
+    var r = {}; r.f = f / 100; r.Vp = U.Vp * Math.abs(r.f); r.Q = r.Vp * U.n; r.N = r.Q / U.Vm * (f < 0 ? -1 : 1); r.v = Math.PI * U.D * r.N; r.ang = 15 * r.f;
+    return r;
+  }
+  function calc() {
+    var L = side(st.L), R = side(st.R), c = { L: L, R: R }, F = U.W * U.crr[st.grass], moving = (L.N !== 0 ? 1 : 0) + (R.N !== 0 ? 1 : 0);
+    c.v = (L.v + R.v) / 2; c.w = (R.v - L.v) / U.track;
+    c.rad = Math.abs(L.v - R.v) < 1e-9 ? Infinity : Math.abs(c.v / c.w);
+    var Tw = moving ? F / moving * U.D / 2 : 0;
+    L.p = L.N !== 0 ? U.press(Tw, U.Vm) : 0; R.p = R.N !== 0 ? U.press(Tw, U.Vm) : 0;
+    c.kind = !moving ? "stop" : L.N === R.N ? (L.N > 0 ? "fwd" : "rev") : L.N === -R.N ? "zero" : (L.N === 0 || R.N === 0) ? "pivot" : (L.N * R.N < 0 ? "counter" : "curve");
+    return c;
+  }
+  function circuit(cy, name, s, wa) {
+    var g = "", fwd = s.N > 0, rev = s.N < 0, FS = H.fit("pic", 1100, 430, 14, 16), top = cy - 46, bot = cy + 46, hiTop = fwd, cT = s.N === 0 ? LO : hiTop ? TR : LO, cB = s.N === 0 ? LO : hiTop ? LO : TR;
+    var pt = [[690, cy - 22], [690, top], [950, top], [950, cy - 22]], pb = [[950, cy + 22], [950, bot], [690, bot], [690, cy + 22]];
+    if (rev) { pt = pt.slice().reverse(); pb = pb.slice().reverse(); }
+    g += H.pipe(pt, cT, s.N !== 0, phase, 5) + H.pipe(pb, cB, s.N !== 0, phase, 5);
+    // pump: variable displacement, both directions of flow
+    g += '<circle cx="690" cy="' + cy + '" r="22" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M690,' + (cy - 22) + ' l-7,11 h14 z M690,' + (cy + 22) + ' l-7,-11 h14 z" fill="#24292f"/><path d="M662,' + (cy + 26) + ' L716,' + (cy - 24) + '"' + K + ' stroke-width="1.6"/><path d="M721,' + (cy - 29) + ' l-10,2 l6,7 z" fill="#24292f"/>';
+    // motor: fixed displacement, both directions
+    g += '<circle cx="950" cy="' + cy + '" r="22" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M950,' + (cy - 11) + ' l-7,-11 h14 z M950,' + (cy + 11) + ' l-7,11 h14 z" fill="#24292f"/>';
+    // wheel on the motor shaft
+    g += '<path d="M972,' + (cy - 3) + ' h30 M972,' + (cy + 3) + ' h30"' + K + ' stroke-width="1.5"/><rect x="1002" y="' + (cy - 26) + '" width="22" height="52" rx="5" fill="#3a3f45"' + S + '/>';
+    for (var i = 0; i < 4; i++) { var yy = cy - 26 + (((i * 13 + wa) % 52) + 52) % 52; g += '<line x1="1004" y1="' + yy.toFixed(1) + '" x2="1022" y2="' + yy.toFixed(1) + '" stroke="#c3cad1" stroke-width="2"/>'; }
+    g += T(560, cy - 60, name, "start", ' font-weight="700"');
+    g += T(732, cy - 4, "Pump: " + U.fd(s.Vp)) + T(732, cy - 4 + 1.25 * FS, U.fq(s.Q) + (s.N === 0 ? "" : s.N > 0 ? ", forward" : ", reverse"));
+    g += T(1090, cy - 60, "Motor and wheel: " + fmt(Math.round(Math.abs(s.N))) + " rpm", "end", ' font-weight="700"');
+    if (s.N !== 0) g += T(820, (hiTop ? top : bot) + (hiTop ? -9 : 1.1 * FS + 6), U.fp(s.p), "middle", ' font-weight="700"');
+    return g;
+  }
+  function draw(c) {
+    var FS = H.fit("pic", 1100, 430, 14, 16), g = "", i;
+    // ----- lawn and mower -----
+    g += '<rect x="10" y="50" width="520" height="368" fill="#cfe5c0" stroke="#57606a"/>';
+    if (trail.length > 1) { var d = ""; for (i = 0; i < trail.length; i++) d += (i ? " L" : "M") + trail[i][0].toFixed(1) + "," + trail[i][1].toFixed(1); g += '<path d="' + d + '" fill="none" stroke="#a9d08e" stroke-width="42" stroke-linejoin="round" stroke-linecap="round" clip-path="url(#lawn)"/>'; }
+    g += '<g clip-path="url(#lawn)"><g transform="translate(' + pos.x.toFixed(1) + ',' + pos.y.toFixed(1) + ') rotate(' + (pos.a * 180 / Math.PI).toFixed(1) + ')">';
+    g += '<rect x="-24" y="-62" width="48" height="26" rx="10" fill="#57606a"' + S + '/>';                 // deck
+    g += '<rect x="-15" y="-40" width="30" height="52" rx="5" fill="#b42318"' + S + '/><rect x="-9" y="-18" width="18" height="20" rx="3" fill="#24292f"/>';
+    g += '<rect x="-26" y="-64" width="6" height="12" rx="2" fill="#24292f"/><rect x="20" y="-64" width="6" height="12" rx="2" fill="#24292f"/>';
+    [[-23, wl], [15, wr]].forEach(function (w) { g += '<rect x="' + w[0] + '" y="-9" width="8" height="18" rx="2" fill="#24292f"/>'; for (var k = 0; k < 2; k++) { var yy = -9 + (((k * 9 - w[1]) % 18) + 18) % 18; g += '<line x1="' + w[0] + '" y1="' + yy.toFixed(1) + '" x2="' + (w[0] + 8) + '" y2="' + yy.toFixed(1) + '" stroke="#c3cad1" stroke-width="1.5"/>'; } });
+    g += '</g></g>';
+    g += T(16, 24, "Left lever: " + (st.L > 0 ? "+" : "") + st.L + "%", "start", ' font-weight="700"') + T(190, 24, "Right lever: " + (st.R > 0 ? "+" : "") + st.R + "%", "start", ' font-weight="700"') + T(16, 24 + 1.3 * FS, "Speed of the mower: " + U.fv(Math.abs(c.v)) + (c.v < 0 ? ", reverse" : ""));
+    // ----- circuits -----
+    g += '<line x1="548" y1="20" x2="548" y2="420" stroke="#d0d7de"/>';
+    g += '<path d="M604,128 V306 M610,128 V306 M607,128 H668 M607,306 H668"' + K + ' stroke-width="1.5"/><rect x="572" y="174" width="70" height="44" fill="#d8dee4"' + S + '/>' + T(607, 192, "Engine", "middle") + T(607, 210, fmt(U.n) + " rpm", "middle", ' style="font-size:' + (FS * 0.82).toFixed(1) + 'px"');
+    g += circuit(128, "Left wheel drive", c.L, wl * 2.6) + circuit(306, "Right wheel drive", c.R, wr * 2.6);
+    $("sys").innerHTML = g;
+  }
+  function describe(c) {
+    var rows = [["Speed of the mower", U.fv(Math.abs(c.v)) + (c.v < 0 ? ", reverse" : "")], ["Radius of the turn", c.kind === "stop" ? "none" : c.rad === Infinity ? "straight" : U.fr(c.rad)],
+      ["Flow rate of the left pump", U.fq(c.L.Q)], ["Flow rate of the right pump", U.fq(c.R.Q)], ["Speed of the left wheel", fmt(Math.round(c.L.N)) + " rpm"], ["Speed of the right wheel", fmt(Math.round(c.R.N)) + " rpm"],
+      ["Swashplate angle, left and right", c.L.ang.toFixed(1) + "° and " + c.R.ang.toFixed(1) + "°"]];
+    $("out").innerHTML = rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; }).join("");
+    var m = { stop: "Both levers are in neutral. Each swashplate is at zero, so each pump delivers no flow, although the engine turns it. The motors do not turn, and the mower is stopped.",
+      fwd: "Both levers are at the same forward position. Both pumps deliver the same flow rate, both wheels turn at the same speed, and the mower travels straight. The lever position determines the speed.",
+      rev: "Both levers are pulled back. Each swashplate is tilted to the other side, so each pump delivers its flow into the other line. The motors turn in the opposite direction, and the engine has not changed its direction.",
+      curve: "The two pumps deliver different flow rates, so the two wheels turn at different speeds. The mower travels in a curve toward the slower wheel.",
+      pivot: "One wheel is stopped, and the mower turns about it. The stopped wheel twists on the grass and damages the turf. Operators avoid this turn.",
+      zero: "The two wheels turn at the same speed in opposite directions. The mower turns about the center between its drive wheels, with a radius of zero. This is the turn that gives the mower its name.",
+      counter: "The two wheels turn in opposite directions at different speeds. The mower turns about a point between its drive wheels." };
+    var el = $("status"); el.className = "status" + (c.kind === "pivot" ? " stall" : ""); el.textContent = m[c.kind];
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000), c = calc(); last = ts;
+    if (!H.still) {
+      var PXS = 54 / (U.track * 1.5), SL = 0.35 / 60, vl = c.L.v * PXS * SL, vr = c.R.v * PXS * SL, v = (vl + vr) / 2, w = (vl - vr) / 38;
+      pos.a += w * dt; pos.x += v * Math.sin(pos.a) * dt; pos.y -= v * Math.cos(pos.a) * dt; wl += vl * dt; wr += vr * dt; phase += dt * 40;
+      var wrap = false;
+      if (pos.x < -20) { pos.x = 560; wrap = true; } else if (pos.x > 560) { pos.x = -20; wrap = true; }
+      if (pos.y < 20) { pos.y = 450; wrap = true; } else if (pos.y > 450) { pos.y = 20; wrap = true; }
+      if (wrap) trail = [];
+      var dx = Math.sin(pos.a) * 49, dy = -Math.cos(pos.a) * 49, tx = pos.x + dx, ty = pos.y + dy, lt = trail[trail.length - 1];
+      if (!lt || Math.abs(lt[0] - tx) + Math.abs(lt[1] - ty) > 3) { trail.push([tx, ty]); if (trail.length > 900) trail.shift(); }
+    }
+    draw(c);
+    var key = [st.L, st.R, st.grass, U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; describe(c); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  var setL = H.slider("L", function (x) { st.L = x; }), setR = H.slider("R", function (x) { st.R = x; });
+  var MAN = { stop: [0, 0], fwd: [70, 70], rev: [-40, -40], wide: [100, 60], pivot: [60, 0], zero: [50, -50] };
+  document.querySelectorAll("[data-man]").forEach(function (b) { b.addEventListener("click", function () { var m = MAN[b.getAttribute("data-man")]; setL(m[0]); setR(m[1]); }); });
+  function setGrass(v) { st.grass = v; document.querySelectorAll("[data-grass]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-grass") === v)); }); }
+  
+  function reset() { setL(0); setR(0); setGrass("short"); pos = { x: 270, y: 300, a: 0 }; trail = []; H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; setL.range([-100, 100, 5, 0, "%"]); setR.range([-100, 100, 5, 0, "%"]); $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("spin", "Correct.", "Not quite. It turns about its own center.",
+    "The two pumps deliver the same flow rate in opposite directions, so the two wheels turn at the same speed in opposite directions. The center between the wheels does not move, and the mower turns about it. Test it: select Zero.");
+  window.__zt = { get: calc, set: function (v) { if (v.L !== undefined) setL(v.L); if (v.R !== undefined) setR(v.R); if (v.grass) setGrass(v.grass); } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>

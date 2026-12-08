@@ -1,8 +1,9 @@
 # Chapter 15. The Zero-Turn Mower: Hydrostatic Drives
 
-Each drive wheel of a zero-turn mower has its own pump and hydraulic motor. This chapter covers the hydrostatic drive.
+Each drive wheel of a zero-turn mower has its own pump and its own hydraulic motor. This chapter treats the hydrostatic drive: its control on a machine, the components of its closed circuit, and its speed, torque and behavior with a load that overruns.
 
-Lessons to come in this chapter:
+This chapter has 3 lessons:
 
-- The hydrostatic drive of a zero-turn mower
-- Braking a motor and a load that overruns
+1. [15.1 The Zero-Turn Mower: A Pump and a Motor for Each Wheel](01-the-zero-turn-mower.md)
+2. 15.2 The Closed Circuit: Charge Pump and Valves (in preparation)
+3. 15.3 Speed, Torque and a Load That Overruns (in preparation)

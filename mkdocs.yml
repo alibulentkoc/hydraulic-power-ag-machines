@@ -148,6 +148,7 @@ nav:
       - "Review, problems and assignment": ch14-ride-control-accumulators/review.md
   - "15. The Zero-Turn Mower: Hydrostatic Drives":
       - ch15-mower-hydrostatic-drive/index.md
+      - "15.1 The Zero-Turn Mower: A Pump and a Motor for Each Wheel": ch15-mower-hydrostatic-drive/01-the-zero-turn-mower.md
   - "16. The Spreader Truck: Priority Valves and Flow Dividers":
       - ch16-spreader-truck/index.md
   - "17. The Sprayer Boom: Proportional Valves and Sensors":
