@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The arm with a load: hold, lower and failures</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; } #burst[aria-pressed=true], #stop[aria-pressed=true] { background: #b42318; color: #fff; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>The arm with a load: hold, lower and failures</h1>
+    <p class="muted">Operate the lift with and without the counterbalance valve. Then burst a hose, or stop the pump. Simplified model.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The boom holds a crate. The counterbalance valve is removed. The hose between the DCV and the lift cylinder bursts. What happens?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="hold"> The DCV is in its center position, so the boom remains</label>
+    <label><input type="radio" name="pred" value="fall"> The boom falls</label>
+    <label><input type="radio" name="pred" value="relief"> The relief valve opens</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Lift lever</legend>
+    <div class="lever"><button type="button" data-lev="1" aria-pressed="false">Raise</button><button type="button" data-lev="0" aria-pressed="true">Hold</button><button type="button" data-lev="-1" aria-pressed="false">Lower</button></div>
+  </fieldset>
+  <fieldset>
+    <legend>Counterbalance valve</legend>
+    <div class="lever"><button type="button" data-cb="on" aria-pressed="true">Installed</button><button type="button" data-cb="off" aria-pressed="false">Removed</button></div>
+  </fieldset>
+  <fieldset>
+    <legend>Failure</legend>
+    <div class="lever"><button type="button" id="burst" aria-pressed="false">Burst the hose</button><button type="button" id="stop" aria-pressed="false">Stop the pump</button></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The arm from the side, and its circuit with symbols in the style of ISO 1219 (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 1100 430" role="img" aria-label="Left: the arm from the side with the boom extended and a crate at its tip. Right: the circuit. A pressure-compensated pump with a relief valve and a pressure gauge supplies three directional control valves. The line to the cap end of the lift cylinder contains a counterbalance valve with a check valve in parallel, mounted at the cylinder, with a pilot line from the rod end line. The extension cylinder and the rotator motor are at rest. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Gold = oil under pressure. Blue = oil at the pressure of the reservoir. Red = a failure. The labels and the table state the same conditions in words. The two parts of the drawing move together. The counterbalance valve and its check valve are mounted directly on the lift cylinder. The extension cylinder and the rotator motor are at rest in this animation. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>At this moment</caption>
+      <tbody id="out" data-tiles="0,1,2,3"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The boom is extended, and the crate has the weight of the earlier lessons. The pressure at the cap end follows from the moments about the pivot, as in Lesson 18.1. Without the counterbalance valve, the DCV holds the load with a small leakage past its spool, which is drawn faster than it is. The fall after a burst hose is limited only by the flow through the open hose. These are example values, not the data of a specific machine.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var LO = "#7fb0e0", TR = "#e3b341", RED = "#d1432b", K = ' stroke="#24292f" stroke-width="2" fill="none"', S = ' stroke="#24292f" stroke-width="1.5"';
+  var SYS = {
+    us: { S: 2.75, Hc: 48, R0: 72, E: 47.33, b: 24, c: 28, g: 20, ch: 16, W: 200, Wb: 120, Wg: 40, Al: 3.1416, set: 1000, ratio: 3, pset: 1200, rel: 1380,
+          fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; },
+          txt: "Lift cylinder: bore 2 in. Setting of the counterbalance valve: 1,000 psi, with a pilot ratio of 3 to 1. Pressure setting of the pump: 1,200 psi. Relief valve setting: 1,380 psi." },
+    si: { S: 110, Hc: 1.2, R0: 1.8, E: 1.183, b: 0.6, c: 0.7, g: 0.5, ch: 0.4, W: 900, Wb: 540, Wg: 180, Al: 19.635e-4, set: 7.2e6, ratio: 3, pset: 8.5e6, rel: 9.8e6,
+          fp: function (p) { return (p / 1e6).toFixed(1) + " MPa"; },
+          txt: "Lift cylinder: bore 50 mm. Setting of the counterbalance valve: 7.2 MPa, with a pilot ratio of 3 to 1. Pressure setting of the pump: 8.5 MPa. Relief valve setting: 9.8 MPa." }
+  };
+  var THMIN = -0.1, THMAX = 35 * Math.PI / 180;
+  var U = SYS.us, st = { lev: 0, cb: true, burst: false, stop: false }, th = 0.3, phase = 0, last = null, lastKey = "", cur = {};
+  function Llift(a) { return Math.sqrt(U.c * U.c + U.b * U.b + 2 * U.c * U.b * Math.sin(a)); }
+  function pload(a) { var Rr = U.R0 + U.E, M = (U.W + U.Wg) * Rr * Math.cos(a) + U.Wb * Rr / 2 * Math.cos(a); return M / (U.c * U.b * Math.cos(a) / Llift(a)) / U.Al; }
+  function state() {
+    var s = { w: 0, kind: "", pl: pload(th), pilot: 0, valve: "", pump: !st.stop }, down = th <= THMIN + 1e-4, up = th >= THMAX - 1e-4, d = Math.PI / 180;
+    if (st.cb) {
+      if (st.lev === 1) { if (st.stop) s.kind = "cbRaiseStop"; else if (st.burst) s.kind = "cbRaiseBurst"; else if (up) s.kind = "top"; else { s.w = 5 * d; s.kind = "cbRaise"; } s.valve = s.w > 0 ? "Check valve open" : "Closed"; }
+      else if (st.lev === -1) { if (st.stop) { s.kind = "cbLowerStop"; s.valve = "Closed"; } else if (down) { s.kind = "bottom"; s.valve = "Closed"; } else { s.w = -5 * d; s.kind = st.burst ? "cbLowerBurst" : "cbLower"; s.pilot = Math.max(0, (U.set - s.pl) / U.ratio); s.valve = "Open by the pilot pressure"; } }
+      else { s.kind = st.burst ? "cbHoldBurst" : st.stop ? "cbHoldStop" : "cbHold"; s.valve = "Closed"; }
+    } else {
+      s.valve = "Removed";
+      if (st.burst) { if (down) s.kind = "fallen"; else { s.w = -30 * d; s.kind = "fall"; } }
+      else if (st.lev === 1) { if (st.stop) s.kind = "raiseStop"; else if (up) s.kind = "top"; else { s.w = 5 * d; s.kind = "raise"; } }
+      else if (st.lev === -1) { if (down) s.kind = "bottom"; else { s.w = -13 * d; s.kind = "overrun"; } }
+      else { if (down) s.kind = "bottom"; else { s.w = -0.35 * d; s.kind = "drift"; } }
+    }
+    if ((down && s.w <= 0 && (s.kind === "bottom" || s.kind === "fallen")) || s.kind === "fall") s.pl = 0;
+    return s;
+  }
+  function tank(x, y) { return '<path d="M' + (x - 11) + ',' + y + ' v10 h22 v-10"' + K + '/>'; }
+  function dcv(xc, pos) {
+    var yv = 262, xa = xc - 13 + 26 * pos, g = "", x1 = xa - 26, x3 = xa + 26;
+    [x1, xa, x3].forEach(function (x) { g += '<rect x="' + x + '" y="' + yv + '" width="26" height="30" fill="#ffffff" stroke="#24292f" stroke-width="2"/>'; });
+    g += '<path d="M' + (x1 + 4) + ',' + (yv + 26) + ' V' + (yv + 7) + ' M' + (x1 + 22) + ',' + (yv + 4) + ' V' + (yv + 23) + '"' + K + '/><path d="M' + (x1 + 4) + ',' + (yv + 2) + ' l-3.5,7 h7 z M' + (x1 + 22) + ',' + (yv + 28) + ' l-3.5,-7 h7 z" fill="#24292f"/>';
+    g += '<path d="M' + (xa + 4) + ',' + (yv + 30) + ' v-8 m-4,0 h8 M' + (xa + 22) + ',' + (yv + 30) + ' v-8 m-4,0 h8 M' + (xa + 4) + ',' + yv + ' v8 m-4,0 h8 M' + (xa + 22) + ',' + yv + ' v8 m-4,0 h8"' + K + '/>';
+    g += '<path d="M' + (x3 + 4) + ',' + (yv + 28) + ' L' + (x3 + 20) + ',' + (yv + 6) + ' M' + (x3 + 4) + ',' + (yv + 2) + ' L' + (x3 + 20) + ',' + (yv + 24) + '"' + K + '/><path d="M' + (x3 + 22.5) + ',' + (yv + 2) + ' l-8,2.5 l5,5.5 z M' + (x3 + 22.5) + ',' + (yv + 28) + ' l-2.5,-8 l-5.5,5 z" fill="#24292f"/>';
+    g += '<path d="M' + (x1 - 12) + ',' + (yv + 15) + ' l2,-5 l4,10 l4,-10 l2,5 M' + (x3 + 26) + ',' + (yv + 15) + ' l2,-5 l4,10 l4,-10 l2,5"' + K + ' stroke-width="1.5"/>';
+    return g;
+  }
+  function draw(s) {
+    var FS = H.fit("pic", 1100, 430, 14, 16), g = "", Sc = U.S, ox = 90, oy = 390 - U.Hc * Sc, c = Math.cos(th), sn = Math.sin(th);
+    // ----- machine -----
+    g += '<rect x="10" y="390" width="580" height="30" fill="#d8dee4"/><line x1="10" y1="390" x2="590" y2="390" stroke="#57606a" stroke-width="2"/>';
+    g += '<rect x="60" y="380" width="60" height="10" fill="#3a3f45"/><rect x="80" y="' + (oy - 8).toFixed(1) + '" width="20" height="' + (390 - oy - 2).toFixed(1) + '" fill="#57606a"' + S + '/>';
+    var Rr = (U.R0 + U.E) * Sc, tx = ox + Rr * c, ty = oy - Rr * sn, x0i = ox + (U.R0 * 0.2 + U.E) * Sc * c, y0i = oy - (U.R0 * 0.2 + U.E) * Sc * sn, xo = ox + U.R0 * Sc * c, yo = oy - U.R0 * Sc * sn;
+    var bx = ox + 4, by = oy + U.b * Sc, cx = ox + U.c * Sc * c, cy = oy - U.c * Sc * sn, dl = Math.sqrt((cx - bx) * (cx - bx) + (cy - by) * (cy - by)), ux = (cx - bx) / dl, uy = (cy - by) / dl, bl = Llift(THMIN) * Sc * 0.86;
+    g += '<line x1="' + bx + '" y1="' + by.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="#24292f" stroke-width="7"/><line x1="' + bx + '" y1="' + by.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="#d8dee4" stroke-width="4"/>';
+    g += '<line x1="' + bx + '" y1="' + by.toFixed(1) + '" x2="' + (bx + ux * bl).toFixed(1) + '" y2="' + (by + uy * bl).toFixed(1) + '" stroke="#24292f" stroke-width="17"/><line x1="' + (bx + ux * 1.5).toFixed(1) + '" y1="' + (by + uy * 1.5).toFixed(1) + '" x2="' + (bx + ux * (bl - 1.5)).toFixed(1) + '" y2="' + (by + uy * (bl - 1.5)).toFixed(1) + '" stroke="#e3b341" stroke-width="14"/>';
+    if (st.cb) g += '<rect x="' + (bx + ux * 10 + 8).toFixed(1) + '" y="' + (by + uy * 10 - 2).toFixed(1) + '" width="16" height="16" fill="#fff3c4"' + S + '/>';
+    g += '<line x1="' + x0i.toFixed(1) + '" y1="' + y0i.toFixed(1) + '" x2="' + tx.toFixed(1) + '" y2="' + ty.toFixed(1) + '" stroke="#24292f" stroke-width="12"/><line x1="' + x0i.toFixed(1) + '" y1="' + y0i.toFixed(1) + '" x2="' + tx.toFixed(1) + '" y2="' + ty.toFixed(1) + '" stroke="#8fc79a" stroke-width="9"/>';
+    g += '<line x1="' + ox + '" y1="' + oy.toFixed(1) + '" x2="' + xo.toFixed(1) + '" y2="' + yo.toFixed(1) + '" stroke="#24292f" stroke-width="19"/><line x1="' + ox + '" y1="' + oy.toFixed(1) + '" x2="' + xo.toFixed(1) + '" y2="' + yo.toFixed(1) + '" stroke="#2f6b3a" stroke-width="16"/>';
+    g += '<circle cx="' + ox + '" cy="' + oy.toFixed(1) + '" r="7" fill="#24292f"/><circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4.5" fill="#24292f"/><circle cx="' + bx + '" cy="' + by.toFixed(1) + '" r="4.5" fill="#24292f"/>';
+    var gl = U.g * Sc, cw = 0.9 * U.ch * 2.6 * Sc, chp = U.ch * Sc;
+    g += '<rect x="' + (tx - 11).toFixed(1) + '" y="' + (ty - 2).toFixed(1) + '" width="22" height="20" rx="3" fill="#e3b341"' + S + '/><line x1="' + tx.toFixed(1) + '" y1="' + (ty + 18).toFixed(1) + '" x2="' + tx.toFixed(1) + '" y2="' + (ty + gl - 6).toFixed(1) + '" stroke="#24292f" stroke-width="5"/>';
+    g += '<path d="M' + (tx - cw / 2 - 4).toFixed(1) + ',' + (ty + gl + 16).toFixed(1) + ' V' + (ty + gl - 6).toFixed(1) + ' H' + (tx + cw / 2 + 4).toFixed(1) + ' V' + (ty + gl + 16).toFixed(1) + '" stroke="#24292f" stroke-width="5" fill="none"/>';
+    g += '<rect x="' + (tx - cw / 2).toFixed(1) + '" y="' + (ty + gl).toFixed(1) + '" width="' + cw.toFixed(1) + '" height="' + chp.toFixed(1) + '" fill="#c98a3d"' + S + '/>';
+    var vtxt = s.w > 0.001 ? "rises" : s.w < -0.3 ? "falls" : s.w < -0.1 ? "descends without control" : s.w < -0.02 ? "descends under control" : s.w < 0 ? "drifts down" : "is at rest";
+    g += T(16, 24, "The boom " + vtxt, "start", ' font-weight="700"' + (s.kind === "fall" || s.kind === "overrun" ? ' fill="#b42318"' : "")) + T(16, 24 + 1.35 * FS, "Height of the crate above the ground: " + ((390 - (ty + gl + chp)) / Sc).toFixed(U === SYS.us ? 0 : 2) + (U === SYS.us ? " in" : " m"));
+    g += T(130, by + 26, "Lift cylinder" + (st.cb ? " with counterbalance valve" : ""));
+    // ----- circuit -----
+    g += '<line x1="604" y1="20" x2="604" y2="420" stroke="#d0d7de"/>';
+    var xc = 735, pos = st.lev, mv = Math.abs(s.w) > 1e-4, pumpFlow = s.pump && mv && (s.kind === "cbRaise" || s.kind === "raise" || s.kind === "cbLower" || s.kind === "cbLowerBurst" || s.kind === "overrun") || (s.pump && st.burst && st.lev === 1);
+    var pOn = s.pump ? TR : LO, hot = s.pl > 0 ? TR : LO;
+    g += H.pipe([[650, 414], [650, 402]], LO, pumpFlow, phase, 5) + H.pipe([[650, 374], [650, 335], [1011, 335]], pOn, pumpFlow, phase, 5) + H.pipe([[775, 335], [775, 355]], pOn, 0, phase, 5) + H.pipe([[775, 395], [775, 404]], LO, 0, phase, 5);
+    // lift column
+    var dn = s.w < -1e-4, up = s.w > 1e-4, lowA = st.burst ? RED : (pos === 1 && s.pump ? TR : pos === -1 ? LO : (st.cb ? LO : hot));
+    g += H.pipe([[xc - 9, 335], [xc - 9, 292]], pOn, pumpFlow, phase, 5) + H.pipe([[xc + 9, 292], [xc + 9, 306]], LO, mv && !st.burst, phase, 5) + tank(xc + 9, 306);
+    // A line: DCV to the valve (the hose that can burst), then to the cap end
+    var segLow = [[xc - 9, 262], [xc - 9, 240], [xc - 45, 240], [xc - 45, 232]];
+    g += H.pipe(dn ? segLow.slice().reverse() : segLow, st.cb ? (pos === 1 && s.pump && !st.burst ? TR : st.burst ? RED : LO) : lowA, (up || dn) && !(st.burst && up), phase, 5);
+    if (st.cb) {
+      g += H.pipe(dn ? [[xc - 45, 126], [xc - 45, 175]] : [[xc - 45, 150], [xc - 45, 126]], hot, up || dn, phase, 5) + H.pipe([[xc - 45, 150], [xc - 45, 175]], hot, 0, phase, 5) + H.pipe([[xc - 45, 215], [xc - 45, 232]], dn ? LO : (pos === 1 && s.pump && !st.burst ? TR : st.burst ? RED : LO), dn, phase, 5);
+      var lowC = dn ? LO : (pos === 1 && s.pump && !st.burst ? TR : st.burst ? RED : LO);
+      g += H.pipe([[xc - 45, 232], [xc - 92, 232], [xc - 92, 200]], lowC, up, phase, 4) + H.pipe([[xc - 92, 188], [xc - 92, 150], [xc - 45, 150]], hot, up, phase, 4);
+      g += '<rect x="' + (xc - 98) + '" y="186" width="12" height="20" fill="#ffffff"/><path d="M' + (xc - 100) + ',186 L' + (xc - 92) + ',200 L' + (xc - 84) + ',186"' + K + '/><circle cx="' + (xc - 92) + '" cy="191" r="4.5" fill="#ffffff" stroke="#24292f" stroke-width="2"/>';
+      g += H.pvalve(xc - 45, 195, { pilot: "in", open: dn });
+      g += '<path d="M' + (xc + 45) + ',228 H' + (xc - 32) + ' V215" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>';
+      g += '<circle cx="' + (xc - 45) + '" cy="150" r="3.5" fill="#24292f"/><circle cx="' + (xc - 45) + '" cy="232" r="3.5" fill="#24292f"/><circle cx="' + (xc + 45) + '" cy="228" r="3" fill="#24292f"/>';
+    } else {
+      g += H.pipe(dn ? [[xc - 45, 126], [xc - 45, 232]] : [[xc - 45, 232], [xc - 45, 126]], st.burst ? RED : hot, up || dn, phase, 5);
+    }
+    g += H.pipe(dn ? [[xc + 9, 262], [xc + 9, 240], [xc + 45, 240], [xc + 45, 126]] : [[xc + 45, 126], [xc + 45, 240], [xc + 9, 240], [xc + 9, 262]], dn && st.cb && s.pump ? TR : LO, (up || dn) && pos !== 0, phase, 5);
+    if (st.burst) g += '<path d="M' + (xc - 27) + ',240 l-9,13 M' + (xc - 27) + ',240 l2,16 M' + (xc - 27) + ',240 l12,11 M' + (xc - 27) + ',240 l-14,4" stroke="' + RED + '" stroke-width="3" fill="none"/><circle cx="' + (xc - 27) + '" cy="240" r="6" fill="' + RED + '"/>';
+    var fr = (Llift(th) - Llift(THMIN)) / (Llift(THMAX) - Llift(THMIN)), px = xc - 52 + 6 + 50 * Math.max(0, Math.min(1, fr));
+    g += '<rect x="' + (xc - 54) + '" y="96" width="108" height="30" fill="#ffffff" stroke="#24292f" stroke-width="2"/><rect x="' + (xc - 53) + '" y="98" width="' + (px - xc + 53).toFixed(1) + '" height="26" fill="' + hot + '" opacity="0.55"/>';
+    g += '<rect x="' + px.toFixed(1) + '" y="97" width="8" height="28" fill="#57606a"' + S + '/><rect x="' + (px + 8).toFixed(1) + '" y="107" width="62" height="8" fill="#d8dee4"' + S + '/>';
+    g += dcv(xc, pos);
+    g += T(xc, 44, "Lift cylinder", "middle", ' font-weight="700"') + T(xc, 44 + 1.25 * FS, "Cap end: " + U.fp(s.pl), "middle") + T(xc, 44 + 2.5 * FS, pos === 1 ? "raise" : pos === -1 ? "lower" : "hold", "middle");
+    // the two other functions, at rest
+    [[875, "Extension cylinder"], [1020, "Rotator motor"]].forEach(function (cl, i) {
+      var x = cl[0];
+      g += H.pipe([[x - 9, 335], [x - 9, 292]], pOn, 0, phase, 5) + H.pipe([[x + 9, 292], [x + 9, 306]], LO, 0, phase, 5) + tank(x + 9, 306);
+      if (i === 0) {
+        g += H.pipe([[x - 9, 262], [x - 9, 150], [x - 42, 150], [x - 42, 126]], LO, 0, phase, 5) + H.pipe([[x + 42, 126], [x + 42, 150], [x + 9, 150], [x + 9, 262]], LO, 0, phase, 5);
+        g += '<rect x="' + (x - 52) + '" y="96" width="104" height="30" fill="#ffffff" stroke="#24292f" stroke-width="2"/><rect x="' + (x - 4) + '" y="97" width="8" height="28" fill="#57606a"' + S + '/><rect x="' + (x + 4) + '" y="107" width="62" height="8" fill="#d8dee4"' + S + '/>';
+      } else {
+        g += H.pipe([[x - 9, 262], [x - 9, 150], [x - 42, 150], [x - 42, 111], [x - 18, 111]], LO, 0, phase, 5) + H.pipe([[x + 18, 111], [x + 42, 111], [x + 42, 150], [x + 9, 150], [x + 9, 262]], LO, 0, phase, 5);
+        g += '<circle cx="' + x + '" cy="111" r="18" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M' + (x - 8) + ',111 l-10,-6 v12 z M' + (x + 8) + ',111 l10,-6 v12 z" fill="#24292f"/>';
+      }
+      g += dcv(x, 0) + T(x, 44, cl[1], "middle", ' font-weight="700"') + T(x, 44 + 1.25 * FS, "at rest", "middle");
+    });
+    g += '<circle cx="866" cy="335" r="4" fill="#24292f"/><circle cx="' + (xc - 9) + '" cy="335" r="4" fill="#24292f"/><circle cx="775" cy="335" r="4" fill="#24292f"/><circle cx="650" cy="350" r="3.5" fill="#24292f"/>';
+    g += H.relief(775, 375, false) + tank(775, 404) + tank(650, 402);
+    // pressure gauge at the pump line
+    g += '<line x1="650" y1="350" x2="626" y2="350" stroke="#24292f" stroke-width="2"/><circle cx="616" cy="350" r="10" fill="#ffffff" stroke="#24292f" stroke-width="2"/><line x1="611" y1="355" x2="621" y2="345" stroke="#24292f" stroke-width="2"/><path d="M623,343 l-7,1 l5,5 z" fill="#24292f"/>';
+    g += '<circle cx="650" cy="388" r="14" fill="' + (s.pump ? "#ffffff" : "#f3c1b8") + '" stroke="#24292f" stroke-width="2"/><path d="M650,374 l-6,10 h12 z" fill="#24292f"/><path d="M630,406 L668,372"' + K + ' stroke-width="1.6"/><path d="M673,367 l-10,2 l6,7 z" fill="#24292f"/>';
+    g += T(838, 366, s.pump ? "Pump: " + U.fp(U.pset) : "The pump is stopped", "start", s.pump ? "" : ' fill="#b42318" font-weight="700"') + T(838, 366 + 1.25 * FS, "Relief valve: " + U.fp(U.rel));
+    if (st.cb) g += T(838, 366 + 2.5 * FS, "Counterbalance valve: " + U.fp(U.set));
+    $("sys").innerHTML = g;
+  }
+  var MSG = {
+    cbRaise: "The oil from the DCV passes through the check valve to the cap end. The counterbalance valve has no effect on the lift.",
+    cbHold: "The counterbalance valve and its check valve are closed. They have seats, so they enclose the oil under the piston without leakage. The boom does not drift. The line between the DCV and the valve has no pressure.",
+    cbLower: "The pump supplies the rod end. The pilot line brings this pressure to the counterbalance valve and opens it. The oil leaves the cap end against a resistance, so the boom descends only as fast as the pump supplies oil.",
+    cbHoldBurst: "The hose has burst, and the boom remains. The counterbalance valve is mounted on the cylinder, so the oil under the piston cannot reach the hose.",
+    cbRaiseBurst: "The oil of the pump leaves through the burst hose, so the boom cannot rise. It does not fall, because the check valve and the counterbalance valve are closed. Return the lever to Hold and stop the pump.",
+    cbLowerBurst: "The pilot pressure still opens the counterbalance valve, and the boom descends under control. The oil from the cap end leaves through the burst hose. On a real machine, this is the way to bring the load to the ground after such a failure.",
+    cbHoldStop: "The pump is stopped, and the boom remains. The counterbalance valve requires no pressure from the pump to hold the load.",
+    cbRaiseStop: "The pump is stopped, so the boom cannot rise. It does not fall.",
+    cbLowerStop: "The pump is stopped, so the rod end has no pressure, and the pilot line cannot open the counterbalance valve. The boom cannot be lowered with the lever. The manual of a machine describes a procedure for this case.",
+    raise: "Without the counterbalance valve, the oil from the DCV flows directly to the cap end, and the boom rises as before.",
+    drift: "The spool of the DCV closes the port of the cap end, but a spool has a clearance and leaks. The boom drifts down slowly. The whole hose is under the pressure of the load.",
+    overrun: "The load is overrunning: the weight pushes the oil out of the cap end faster than the pump supplies the rod end. The boom descends without control, and the pressure at the rod end falls below the pressure of the atmosphere.",
+    fall: "The hose has burst, and nothing holds the oil under the piston. The boom falls. A person under the load has no time to move.",
+    raiseStop: "The pump is stopped, so the boom cannot rise.",
+    top: "The lift cylinder has reached the end of its stroke.", fallen: "The boom has fallen, and the crate is at the ground. Select Reset.", bottom: "The crate is at the ground."
+  };
+  function describe(s) {
+    var rows = [["Boom", s.w > 0.001 ? "Rises" : s.kind === "fall" ? "Falls" : s.kind === "overrun" ? "Descends without control" : s.w < -0.02 ? "Descends under control" : s.w < 0 ? "Drifts down" : "At rest"], ["Pressure at the cap end", U.fp(s.pl)], ["Counterbalance valve", s.valve],
+      ["Pilot pressure that opens the valve", s.kind === "cbLower" || s.kind === "cbLowerBurst" ? U.fp(s.pilot) : "none"], ["Hose between the DCV and the cylinder", st.burst ? "Burst" : (st.cb ? (st.lev === 1 && s.pump ? "Under the pressure of the pump" : "Without pressure") : "Under the pressure of the load")], ["Pump", s.pump ? "Holds " + U.fp(U.pset) : "Stopped"]];
+    $("out").innerHTML = rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; }).join("");
+    var el = $("status"), bad = s.kind === "fall" || s.kind === "fallen" || s.kind === "overrun" || s.kind === "drift"; el.className = "status" + (bad ? " stall" : ""); el.textContent = MSG[s.kind] || "";
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+    var s = state();
+    if (!H.still) { th = Math.max(THMIN, Math.min(THMAX, th + s.w * dt)); phase += dt * 50 * (s.kind === "fall" ? 3 : s.kind === "overrun" ? 2 : 1); } else th = Math.max(THMIN, Math.min(THMAX, th + s.w * 0.05));
+    draw(s);
+    var key = [s.kind, Math.round(s.pl / (U === SYS.us ? 10 : 1e5)), Math.round(s.pilot / (U === SYS.us ? 10 : 1e5)), U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; describe(s); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  function press(attr, v) { document.querySelectorAll("[" + attr + "]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === String(v))); }); }
+  document.querySelectorAll("[data-lev]").forEach(function (b) { b.addEventListener("click", function () { st.lev = +b.getAttribute("data-lev"); press("data-lev", st.lev); }); });
+  document.querySelectorAll("[data-cb]").forEach(function (b) { b.addEventListener("click", function () { st.cb = b.getAttribute("data-cb") === "on"; press("data-cb", st.cb ? "on" : "off"); }); });
+  function tog(id, key) { $(id).addEventListener("click", function () { st[key] = !st[key]; $(id).setAttribute("aria-pressed", String(st[key])); }); }
+  tog("burst", "burst"); tog("stop", "stop");
+  function reset() { st.lev = 0; st.cb = true; st.burst = false; st.stop = false; th = 0.3; press("data-lev", 0); press("data-cb", "on"); $("burst").setAttribute("aria-pressed", "false"); $("stop").setAttribute("aria-pressed", "false"); H.clearPredict(); lastKey = ""; }
+  H.units(function (k) { U = SYS[k]; THMIN = Math.asin((U.ch + U.g - U.Hc) / (U.R0 + U.E)); $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("fall", "Correct.", "Not quite. The boom falls.",
+    "The DCV is at the other end of the hose. With a burst hose, the oil under the piston has an open path to the outside, and the position of the DCV has no effect. Only a valve at the cylinder can hold the load. Test it: select Removed, and then Burst the hose. Then select Reset and repeat with the valve installed.");
+  window.__circ = { set: function (v) { if (v.lev !== undefined) { st.lev = v.lev; press("data-lev", st.lev); } if (v.cb !== undefined) { st.cb = v.cb; press("data-cb", st.cb ? "on" : "off"); } if (v.burst !== undefined) { st.burst = v.burst; $("burst").setAttribute("aria-pressed", String(v.burst)); } if (v.stop !== undefined) { st.stop = v.stop; $("stop").setAttribute("aria-pressed", String(v.stop)); } if (v.th !== undefined) th = v.th; }, get: state };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>

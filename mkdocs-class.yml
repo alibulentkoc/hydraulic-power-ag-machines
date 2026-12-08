@@ -126,6 +126,7 @@ nav:
       - ch18-pick-and-place-arm/index.md
       - "18.1 The Pick-and-Place Arm: From the Task to the Loads": ch18-pick-and-place-arm/01-from-the-task-to-the-loads.md
       - "18.2 The Size of the Components: Pressure, Cylinders, Pump and Lines": ch18-pick-and-place-arm/02-the-size-of-the-components.md
+      - "18.3 Holding the Load, and the Checks of a Design": ch18-pick-and-place-arm/03-holding-the-load-and-design-checks.md
       - "In the lab: capstone": ch18-pick-and-place-arm/lab-capstone.md
   - "19. The Combine: Reading a Full Circuit":
       - ch19-combine-full-circuit/index.md
