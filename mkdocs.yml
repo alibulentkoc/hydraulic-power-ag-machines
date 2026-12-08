@@ -157,6 +157,7 @@ nav:
       - "16.1 The Spreader Truck: Two Motors on One Pump": ch16-spreader-truck/01-the-spreader-truck.md
       - "16.2 The Priority Valve and the Flow Divider": ch16-spreader-truck/02-priority-valve-and-flow-divider.md
       - "16.3 Actuators in Parallel and in Series": ch16-spreader-truck/03-parallel-and-series.md
+      - "Review, problems and assignment": ch16-spreader-truck/review.md
   - "17. The Sprayer Boom: Proportional Valves and Sensors":
       - ch17-sprayer-boom/index.md
       - "17.1 Proportional Valves, Sensors and Closed-Loop Control": ch17-sprayer-boom/01-proportional-valves-and-closed-loop.md
