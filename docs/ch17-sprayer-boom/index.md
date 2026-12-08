@@ -5,7 +5,7 @@ The boom of a sprayer follows the ground at a set height, and it folds for the r
 This chapter has 3 lessons:
 
 1. [17.1 The Sprayer Boom: A Height That Follows the Ground](01-the-sprayer-boom.md)
-2. [17.2 Proportional Valves, Sensors and Closed-Loop Control](01-proportional-valves-and-closed-loop.md) (an earlier lesson, which is being revised)
+2. [17.2 The Proportional Valve and the Sensors](02-proportional-valve-and-sensors.md)
 
 Lesson to come in this chapter:
 

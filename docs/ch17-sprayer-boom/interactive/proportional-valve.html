@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The proportional directional control valve</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>The proportional directional control valve</h1>
+    <p class="muted">Change the command and the pressure difference across the valve. Observe the current, the spool and the flow rate. Simplified model.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The spool of this valve overlaps its ports in the center position. The controller sends a command of 10% to solenoid a. What is the flow rate?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="ten"> 10% of the rated flow rate</label>
+    <label><input type="radio" name="pred" value="zero"> Zero</label>
+    <label><input type="radio" name="pred" value="full"> The full rated flow rate</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Command (- solenoid b, + solenoid a)</legend>
+    <div class="row"><input type="range" id="Cr" aria-label="Command slider" style="width:200px"><input type="number" id="Cn" aria-label="Command"><span class="unit" id="Cu">%</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Pressure difference across the valve</legend>
+    <div class="row"><input type="range" id="Dr" aria-label="Pressure difference slider" style="width:90px"><input type="number" id="Dn" aria-label="Pressure difference"><span class="unit" id="Du">psi</span></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">Section view of a proportional DCV, with its symbol and its flow curve (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 1100 430" role="img" aria-label="Left: a section through a proportional directional control valve. A spool with four lands slides in a bore between two centering springs. A solenoid at each end pushes the spool. The ports A and B are at the top, and the ports P and T are at the bottom. Above the section, a trace shows the voltage pulses at the solenoid in use. Right: the symbol of the valve, and a chart of the flow rate against the command with the present point. The results table gives the same information as text.">
+      <defs>
+        <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#D3D8DD"/><line x1="0" y1="0" x2="0" y2="7" stroke="#7D8893" stroke-width="1"/></pattern>
+        <linearGradient id="steelH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#66717C"/><stop offset=".3" stop-color="#C9D0D6"/><stop offset=".5" stop-color="#F1F4F6"/><stop offset=".75" stop-color="#A5AEB7"/><stop offset="1" stop-color="#66717C"/></linearGradient>
+      </defs>
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Gold = oil at the pressure of the pump. Pale gold = oil that is enclosed at a port. Blue = oil at the pressure of the reservoir. An orange solenoid carries current. The labels and the table state the same conditions in words. The section, the symbol and the chart show the same condition. The section is a teaching drawing and not the design of a specific valve. The overlap is drawn larger than it is. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>At this moment</caption>
+      <tbody id="out" data-tiles="0,2,4,5"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The mean current is proportional to the command, and the travel of the spool is proportional to the current. Above the deadband, the opening increases in a straight line. The flow rate is proportional to the opening and to the square root of the pressure difference (Lesson 11.2). Friction of the spool and flow forces are ignored. These are example values, not the data of a specific valve.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var K = ' stroke="#24292f" stroke-width="2" fill="none"', E = ' stroke="#24292f" stroke-width="1.5"', HI = "#e3b341", PALE = "#f6e7b0", LO = "#9cc4ea";
+  var DB = 15, IMAX = 1.5, XMAX = 30;
+  var SYS = {
+    us: { Qr: 6.5, dr: 150, d: [50, 400, 50, 150, "psi"], qu: " gpm", fp: function (p) { return fmt(p) + " psi"; },
+          txt: "Rated flow rate: 6.5 gpm at a pressure difference of 150 psi across the valve. Deadband: 15%. Coil for 12 V, with a largest current of 1.5 A." },
+    si: { Qr: 24, dr: 1.0, d: [0.4, 2.8, 0.2, 1, "MPa"], qu: " L/min", fp: function (p) { return p.toFixed(1) + " MPa"; },
+          txt: "Rated flow rate: 24 L/min at a pressure difference of 1.0 MPa across the valve. Deadband: 15%. Coil for 12 V, with a largest current of 1.5 A." }
+  };
+  var U = SYS.us, st = { u: 0, d: 150 }, xs = 0, phase = 0, last = null, lastKey = "";
+  function open(a) { return a <= DB ? 0 : (a - DB) / (100 - DB); }
+  function calc() {
+    var a = Math.abs(st.u), c = { a: a, dir: st.u > 0 ? 1 : st.u < 0 ? -1 : 0 };
+    c.I = a / 100 * IMAX; c.x = a / 100 * XMAX * c.dir; c.op = open(a); c.k = Math.sqrt(st.d / U.dr); c.Q = U.Qr * c.op * c.k;
+    c.kind = a === 0 ? "zero" : c.op === 0 ? "dead" : "flow";
+    return c;
+  }
+  function dash(pts, on, rev) { if (!on) return ""; var d = "M" + pts.map(function (p) { return p[0] + "," + p[1]; }).join(" L"); return '<path d="' + d + '" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-dasharray="7 7" stroke-dashoffset="' + ((rev ? 1 : -1) * phase).toFixed(1) + '"/>'; }
+  function draw(c) {
+    var FS = H.fit("pic", 1100, 430, 14, 16), g = "", i, x = xs, flow = c.op > 0 && Math.abs(xs) > 4.5;
+    var toB = flow && xs > 0, toA = flow && xs < 0, cA = toA ? HI : toB ? LO : PALE, cB = toB ? HI : toA ? LO : PALE;
+    // ----- voltage pulses -----
+    var duty = c.a / 100, px0 = 150, pw = 50, d = "M" + px0 + ",96";
+    for (i = 0; i < 8; i++) { var xa = px0 + i * pw; d += " V" + (duty > 0 ? 62 : 96) + " H" + (xa + pw * duty).toFixed(1) + " V96 H" + (xa + pw); }
+    g += '<path d="' + d + '" stroke="#b42318" stroke-width="2" fill="none"/><line x1="' + px0 + '" y1="96" x2="' + (px0 + 8 * pw) + '" y2="96" stroke="#57606a" stroke-width="1"/>';
+    g += T(px0 - 8, 68, "12 V", "end") + T(px0 - 8, 100, "0", "end") + T(px0, 48, c.dir === 0 ? "Voltage at the solenoids: off" : "Voltage at solenoid " + (c.dir > 0 ? "a" : "b") + ": on for " + Math.round(c.a) + "% of each period. Mean current: " + c.I.toFixed(2) + " A", "start", ' font-weight="700"');
+    // ----- body, bore, ports -----
+    g += '<rect x="120" y="140" width="460" height="200" rx="8" fill="url(#hatch)"' + E + '/>';
+    g += '<rect x="120" y="220" width="460" height="40" fill="' + LO + '"' + E + '/>';
+    g += '<rect x="' + (309.5 + x).toFixed(1) + '" y="221" width="81" height="38" fill="' + HI + '"/>';
+    g += '<rect x="335" y="259" width="30" height="82" fill="' + HI + '"/><path d="M335,260 V340 M365,260 V340"' + E + '/>';
+    [215, 455].forEach(function (px) { g += '<rect x="' + px + '" y="259" width="30" height="82" fill="' + LO + '"/><path d="M' + px + ',260 V340 M' + (px + 30) + ',260 V340"' + E + '/>'; });
+    g += '<rect x="275" y="139" width="30" height="82" fill="' + cA + '"/><path d="M275,140 V220 M305,140 V220"' + E + '/><rect x="395" y="139" width="30" height="82" fill="' + cB + '"/><path d="M395,140 V220 M425,140 V220"' + E + '/>';
+    // spool: rod, two control lands, two end lands
+    g += '<rect x="' + (140 + x).toFixed(1) + '" y="232" width="420" height="16" fill="url(#steelH)"' + E + '/>';
+    [[160, 25], [270.5, 39], [390.5, 39], [515, 25]].forEach(function (l) { g += '<rect x="' + (l[0] + x).toFixed(1) + '" y="220" width="' + l[1] + '" height="40" fill="url(#steelH)"' + E + '/>'; });
+    // centering springs
+    function spring(x0, x1) { var n = 7, p = "M" + x0.toFixed(1) + ",240", k; for (k = 0; k < n; k++) p += " L" + (x0 + (x1 - x0) * (k + 0.5) / n).toFixed(1) + "," + (k % 2 ? 254 : 226); return '<path d="' + p + ' L' + x1.toFixed(1) + ',240"' + K + '/>'; }
+    g += spring(122, 158 + x) + spring(542 + x, 578);
+    // solenoids: coil, armature and pin
+    [[20, 1], [580, -1]].forEach(function (s) {
+      var on = c.dir === s[1] && c.a > 0, x0 = s[0];
+      g += '<rect x="' + x0 + '" y="196" width="100" height="88" rx="6" fill="' + (on ? "rgba(242,169,59," + (0.35 + 0.65 * c.a / 100).toFixed(2) + ")" : "#f6f8fa") + '"' + E + '/>';
+      g += '<rect x="' + (x0 + 10) + '" y="204" width="80" height="16" fill="#b87333"' + E + '/><rect x="' + (x0 + 10) + '" y="260" width="80" height="16" fill="#b87333"' + E + '/>';
+      var ax = (s[1] > 0 ? 54 : 610) + x;
+      g += '<rect x="' + ax.toFixed(1) + '" y="226" width="36" height="28" fill="url(#steelH)"' + E + '/>';
+      if (s[1] > 0) g += '<rect x="' + (ax + 36).toFixed(1) + '" y="236" width="' + (140 + x - ax - 36).toFixed(1) + '" height="8" fill="#57606a"/>'; else g += '<rect x="' + (560 + x).toFixed(1) + '" y="236" width="' + (ax - 560 - x).toFixed(1) + '" height="8" fill="#57606a"/>';
+    });
+    // flow
+    g += dash([[350, 340], [350, 226], [398, 226], [400, 140]], toB) + dash([[282, 140], [280, 254], [230, 254], [230, 340]], toB);
+    g += dash([[350, 340], [350, 226], [302, 226], [300, 140]], toA) + dash([[418, 140], [420, 254], [470, 254], [470, 340]], toA);
+    // labels
+    g += T(290, 130, "A", "middle", ' font-weight="700"') + T(410, 130, "B", "middle", ' font-weight="700"') + T(350, 360, "P", "middle", ' font-weight="700"') + T(230, 360, "T", "middle", ' font-weight="700"') + T(470, 360, "T", "middle", ' font-weight="700"');
+    g += T(70, 186, "Solenoid a", "middle") + T(630, 186, "Solenoid b", "middle");
+    g += T(60, 320, "Spring") + '<path d="M100,308 L138,250"' + E + ' stroke-width="1.2"/>' + T(640, 320, "Spring", "end") + '<path d="M600,308 L562,250"' + E + ' stroke-width="1.2"/>';
+    g += T(350, 394, "Spool: travel " + Math.round(c.a) + "% of the full travel" + (c.dir > 0 ? ", to the right" : c.dir < 0 ? ", to the left" : ""), "middle") + T(350, 394 + 1.25 * FS, c.op > 0 ? "Opening: " + Math.round(c.op * 100) + "% of the full opening" : c.a > 0 ? "The lands still cover the ports A and B" : "Center position: all ports closed", "middle", ' font-weight="700"');
+    // ----- symbol -----
+    g += '<line x1="700" y1="20" x2="700" y2="420" stroke="#d0d7de"/>' + T(905, 36, "Symbol", "middle", ' font-weight="700"');
+    var xe = 883 + 44 * c.dir * c.a / 100, yv = 82;
+    g += '<path d="M891,' + yv + ' V60 M919,' + yv + ' V60 M891,' + (yv + 36) + ' V140 M919,' + (yv + 36) + ' V140"' + K + '/>';
+    function box(bx) { return '<rect x="' + bx.toFixed(1) + '" y="' + yv + '" width="44" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/>'; }
+    var x1 = xe - 44, x3 = xe + 44;
+    g += box(x1) + box(xe) + box(x3);
+    g += '<path d="M' + (x1 + 8) + ',' + (yv + 32) + ' V' + (yv + 8) + ' M' + (x1 + 36) + ',' + (yv + 4) + ' V' + (yv + 28) + '"' + K + '/><path d="M' + (x1 + 8) + ',' + (yv + 2) + ' l-4,8 h8 z M' + (x1 + 36) + ',' + (yv + 34) + ' l-4,-8 h8 z" fill="#24292f"/>';
+    g += '<path d="M' + (xe + 8) + ',' + (yv + 36) + ' v-9 m-5,0 h10 M' + (xe + 36) + ',' + (yv + 36) + ' v-9 m-5,0 h10 M' + (xe + 8) + ',' + yv + ' v9 m-5,0 h10 M' + (xe + 36) + ',' + yv + ' v9 m-5,0 h10"' + K + '/>';
+    g += '<path d="M' + (x3 + 8) + ',' + (yv + 34) + ' L' + (x3 + 33) + ',' + (yv + 7) + ' M' + (x3 + 8) + ',' + (yv + 2) + ' L' + (x3 + 33) + ',' + (yv + 29) + '"' + K + '/><path d="M' + (x3 + 36) + ',' + (yv + 2) + ' l-9,3 l6,6 z M' + (x3 + 36) + ',' + (yv + 34) + ' l-3,-9 l-6,6 z" fill="#24292f"/>';
+    g += '<path d="M' + (xe - 44) + ',' + (yv - 5) + ' h132 M' + (xe - 44) + ',' + (yv + 41) + ' h132"' + K + '/>';
+    [[xe - 68, c.dir > 0, "a"], [xe + 88, c.dir < 0, "b"]].forEach(function (e, k) {
+      var sx = e[0];
+      g += '<rect x="' + sx.toFixed(1) + '" y="' + yv + '" width="24" height="18" fill="' + (e[1] ? "#f2a93b" : "#ffffff") + '" stroke="#24292f" stroke-width="2"/><line x1="' + (sx + (k ? 6 : 18)).toFixed(1) + '" y1="' + yv + '" x2="' + (sx + (k ? 18 : 6)).toFixed(1) + '" y2="' + (yv + 18) + '" stroke="#24292f" stroke-width="1.5"/>';
+      g += '<line x1="' + (sx + 2).toFixed(1) + '" y1="' + (yv + 24) + '" x2="' + (sx + 20).toFixed(1) + '" y2="' + (yv - 8) + '" stroke="#24292f" stroke-width="1.5"/><path d="M' + (sx + 23).toFixed(1) + ',' + (yv - 13) + ' l-8,3 l5,5 z" fill="#24292f"/>';
+      g += '<path d="M' + sx.toFixed(1) + ',' + (yv + 27) + ' l3,-6 l6,12 l6,-12 l6,12 l3,-6"' + K + ' stroke-width="1.6"/>' + T(sx + 12, yv + 54, e[2], "middle");
+    });
+    g += T(891, 54, "A", "middle") + T(919, 54, "B", "middle") + T(891, 156, "P", "middle") + T(919, 156, "T", "middle");
+    // ----- chart: flow rate against command -----
+    var cx0 = 770, cx1 = 1060, cy0 = 392, ch = 150, qmax = U.Qr * Math.sqrt(U.d[1] / U.dr), X = function (a) { return cx0 + (cx1 - cx0) * a / 100; }, Y = function (q) { return cy0 - ch * q / qmax; };
+    g += '<path d="M' + cx0 + ',' + (cy0 - ch - 8) + ' V' + cy0 + ' H' + (cx1 + 8) + '" stroke="#24292f" stroke-width="1.5" fill="none"/>';
+    g += '<rect x="' + cx0 + '" y="' + (cy0 - ch) + '" width="' + (X(DB) - cx0).toFixed(1) + '" height="' + ch + '" fill="#eaeef2"/>';
+    g += '<path d="M' + X(0) + ',' + Y(0) + ' H' + X(DB).toFixed(1) + ' L' + X(100) + ',' + Y(U.Qr).toFixed(1) + '" stroke="#8b949e" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>';
+    g += '<path d="M' + X(0) + ',' + Y(0) + ' H' + X(DB).toFixed(1) + ' L' + X(100) + ',' + Y(U.Qr * c.k).toFixed(1) + '" stroke="#163F5C" stroke-width="2.5" fill="none"/>';
+    g += '<circle cx="' + X(c.a).toFixed(1) + '" cy="' + Y(c.Q).toFixed(1) + '" r="6" fill="#b42318"/>';
+    g += T(cx0, cy0 - ch - 30, "Flow rate against command", "start", ' font-weight="700"') + T(cx0, cy0 - ch - 30 + 1.2 * FS, "Dashed: at the rated pressure difference");
+    g += T(cx0 - 6, cy0 + 4, "0", "end") + T(cx0 - 6, Y(qmax) + 4, qmax.toFixed(0), "end") + T(X(50), cy0 + 1.3 * FS + 2, "Command, %", "middle") + T(X(100), cy0 + 1.3 * FS + 2, "100", "middle") + T(X(DB / 2), cy0 - ch + FS + 2, "Dead-", "middle") + T(X(DB / 2), cy0 - ch + 2.1 * FS + 2, "band", "middle");
+    $("sys").innerHTML = g;
+  }
+  function describe(c) {
+    var rows = [["Command", (st.u > 0 ? "+" : "") + st.u + "%"], ["Solenoid in use", c.dir > 0 ? "a" : c.dir < 0 ? "b" : "none"], ["Mean current", c.I.toFixed(2) + " A"], ["Opening of the valve", Math.round(c.op * 100) + "%"],
+      ["Flow rate", c.Q.toFixed(1) + U.qu], ["Path of the oil", c.op === 0 ? "closed" : c.dir > 0 ? "P to B, A to T" : "P to A, B to T"]];
+    $("out").innerHTML = rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; }).join("");
+    var m = { zero: "No solenoid carries current. The two springs hold the spool in the center position. The two control lands cover the ports A and B, and they overlap the edges of the ports on both sides.",
+      dead: "The solenoid pushes the spool against the spring, and the spool has moved. The lands still cover the ports, because of the overlap. No oil flows. This range of the command is the deadband.",
+      flow: "The force of the solenoid increases with the current, and the spring force increases with the travel. The spool rests where the two forces are equal. One edge of each control land has opened its port by " + Math.round(c.op * 100) + "% of the full opening. The flow rate is " + c.Q.toFixed(1) + U.qu + " at a pressure difference of " + U.fp(st.d) + "." };
+    var el = $("status"); el.className = "status"; el.textContent = m[c.kind];
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000), c = calc(); last = ts;
+    if (H.still) xs = c.x; else { xs += (c.x - xs) * Math.min(1, dt * 9); phase += dt * 40 * (0.3 + c.op * c.k); }
+    draw(c);
+    var key = [st.u, st.d, U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; describe(c); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  var setC = H.slider("C", function (v) { st.u = v; }), setD = H.slider("D", function (v) { st.d = v; });
+  function reset() { setC(0); setD(U.d[3]); H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; setC.range([-100, 100, 5, 0, "%"]); setD.range(U.d); $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("zero", "Correct.", "Not quite. It is zero.",
+    "In the center position, the lands of the spool are wider than the ports. The spool must first travel the length of this overlap before a port opens. A command of 10% moves the spool by less than the overlap. Test it: increase the command in steps of 5% and observe the edges of the lands.");
+  window.__pv = { get: calc, set: function (v) { if (v.u !== undefined) setC(v.u); if (v.d !== undefined) setD(v.d); } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>

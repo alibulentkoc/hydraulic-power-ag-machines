@@ -161,7 +161,7 @@ nav:
   - "17. The Sprayer Boom: Proportional Valves and Sensors":
       - ch17-sprayer-boom/index.md
       - "17.1 The Sprayer Boom: A Height That Follows the Ground": ch17-sprayer-boom/01-the-sprayer-boom.md
-      - "17.2 Proportional Valves, Sensors and Closed-Loop Control": ch17-sprayer-boom/01-proportional-valves-and-closed-loop.md
+      - "17.2 The Proportional Valve and the Sensors": ch17-sprayer-boom/02-proportional-valve-and-sensors.md
   - "18. The Pick-and-Place Arm: A Design Project":
       - ch18-pick-and-place-arm/index.md
       - "18.1 Sizing a System from the Load": ch18-pick-and-place-arm/01-sizing-a-system.md
