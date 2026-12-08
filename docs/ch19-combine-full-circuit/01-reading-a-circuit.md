@@ -48,7 +48,7 @@ This lesson puts earlier lessons together:
 | Flow control valve | Two curved lines, and an arrow if it is adjustable | 9.1 |
 | Relief valve and other pressure valves | A square with one arrow, a spring and a dashed pilot line | 10.1, 10.2 |
 | Filter | A diamond with a dashed line across the flow | 11.1 |
-| Cooler | A diamond with two arrows that point out | 11.2 |
+| Cooler | A diamond with two filled triangles inside that point out | 11.2 |
 
 ## A method to trace a circuit
 

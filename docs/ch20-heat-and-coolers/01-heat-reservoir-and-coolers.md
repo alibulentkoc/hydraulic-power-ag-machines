@@ -13,7 +13,7 @@ After this lesson, you will be able to:
 - State the normal and the highest oil temperatures, and what too much heat does.
 - Name the parts of a reservoir and explain what each one does.
 - Estimate the steady oil temperature of a system, with and without a cooler.
-- Recognize the ISO symbols of the reservoir, the cooler and the heater.
+- Recognize the symbols of the reservoir, the cooler and the heater.
 
 ## Before you start
 
@@ -99,8 +99,8 @@ The cooler is normally in the return line, where the pressure is low. Many coole
 
 In cold climates, some machines have a **heater** in the reservoir to warm the oil before the start.
 
-![Three ISO symbols. A reservoir: an open rectangle with a line that ends below the oil level. A cooler: a diamond on the flow line with two arrows that point out. A heater: a diamond with two arrows that point in.](assets/thermal-symbols.svg)
-<figcaption>Figure 20.1-1. ISO symbols of the reservoir, the cooler and the heater. Simplified.</figcaption>
+![Five symbols. A reservoir: an open rectangle with a line that ends below the oil level. A cooler: a diamond on the flow line with two filled triangles inside that point out. A cooler with air as the coolant: two coolant lines with open triangles. A cooler with water as the coolant: two coolant lines with filled triangles. A heater: a diamond with two filled triangles inside that point in.](assets/thermal-symbols.svg)
+<figcaption>Figure 20.1-1. Symbols of the reservoir, the cooler and the heater, in the style of ISO 1219. The triangles inside the diamond show the direction of the heat, not of the oil. Simplified.</figcaption>
 
 ## See it work
 
