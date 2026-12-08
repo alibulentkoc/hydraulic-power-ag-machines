@@ -5,5 +5,5 @@ Each drive wheel of a zero-turn mower has its own pump and its own hydraulic mot
 This chapter has 3 lessons:
 
 1. [15.1 The Zero-Turn Mower: A Pump and a Motor for Each Wheel](01-the-zero-turn-mower.md)
-2. 15.2 The Closed Circuit: Charge Pump and Valves (in preparation)
+2. [15.2 The Closed Circuit: Charge Pump and Valves](02-the-closed-circuit.md)
 3. 15.3 Speed, Torque and a Load That Overruns (in preparation)

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The closed circuit of a wheel drive</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>The closed circuit of a wheel drive</h1>
+    <p class="muted">One wheel drive of the mower with its charge pump and its valves. Move the lever, change the load, and operate the bypass valve. Simplified model.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The mower travels forward on level ground. What is the pressure in the line that returns the oil from the motor to the pump?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="zero"> Zero, as in a return line to the reservoir</label>
+    <label><input type="radio" name="pred" value="charge"> A low pressure above zero, which the charge pump maintains</label>
+    <label><input type="radio" name="pred" value="same"> The same pressure as in the other line</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Lever</legend>
+    <div class="row"><input type="range" id="Lr" aria-label="Lever slider" style="width:84px"><input type="number" id="Ln" aria-label="Lever"><span class="unit" id="Lu">%</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Load of the wheel</legend>
+    <div class="lever"><button type="button" data-load="level" aria-pressed="true">Level</button><button type="button" data-load="hill" aria-pressed="false">Uphill</button><button type="button" data-load="block" aria-pressed="false">Blocked</button></div>
+  </fieldset>
+  <fieldset>
+    <legend>Bypass valve</legend>
+    <div class="lever"><button type="button" data-byp="closed" aria-pressed="true">Closed</button><button type="button" data-byp="open" aria-pressed="false">Open</button></div>
+  </fieldset>
+  <fieldset>
+    <legend>Engine</legend>
+    <div class="lever"><button type="button" data-eng="run" aria-pressed="true">Run</button><button type="button" data-eng="stop" aria-pressed="false">Stop</button></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">A drive wheel, and its closed circuit with symbols in the style of ISO 1219 (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 1100 430" role="img" aria-label="Left: a drive wheel of the mower from the side, on level ground, on a slope or against an obstacle. Right: the closed circuit of this wheel: a variable displacement pump and a motor joined by two lines, A and B. A charge pump with a filter and a charge relief valve supplies both lines through two check valves. Two high-pressure relief valves connect the two lines, one for each direction. A bypass valve connects the two lines. The pump and the motor each have a case drain to the reservoir. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Gold = the pressure of the load. Red = the setting of a high-pressure relief valve. Dark blue = charge pressure. Light blue = the pressure of the reservoir. A and B are the two lines between the pump and the motor. The labels and the table state the same conditions in words. The two parts of the drawing move together. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>At this moment</caption>
+      <tbody id="out" data-tiles="0,1,2,5"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The leakage of the pump and the motor is one value that increases with the pressure, and it passes to the case drains. The pressure difference across the motor follows from the load of the wheel at constant speed. The charge pump is on the shaft of the main pump. These are example values, not the data of a specific drive.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var HI = "#e06c66", TR = "#e3b341", CH = "#4A93D1", LO = "#c9dcee", K = ' stroke="#24292f" stroke-width="2" fill="none"', S = ' stroke="#24292f" stroke-width="1.5"';
+  // flow rates in in3/min (US) or cm3/min (SI)
+  var SYS = {
+    us: { Vp: 0.61, Vm: 12, Vc: 0.13, n: 3000, pc: 100, relief: 3000, dp: { level: 290, hill: 1240 }, leak: function (p) { return (0.05 + 0.25 * p / 3000) * 231; },
+          fq: function (q) { return (q / 231).toFixed(2) + " gpm"; }, fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; }, pw: function (p, q) { return (p * q / 60 / 6600).toFixed(1) + " hp"; },
+          txt: "Main pump: 0.61 in³/rev at the full lever position, at 3,000 rpm. Wheel motor: 12 in³/rev. Charge pump: 0.13 in³/rev. Charge relief valve setting: 100 psi. High-pressure relief valve setting: 3,000 psi. Pressure difference across the motor: 290 psi on level ground and 1,240 psi on the slope." },
+    si: { Vp: 10, Vm: 200, Vc: 2.1, n: 3000, pc: 0.7, relief: 21, dp: { level: 2.0, hill: 8.5 }, leak: function (p) { return (0.2 + 1.0 * p / 21) * 1000; },
+          fq: function (q) { return (q / 1000).toFixed(1) + " L/min"; }, fp: function (p) { return p.toFixed(1) + " MPa"; }, pw: function (p, q) { return (p * q / 60 / 1000).toFixed(1) + " kW"; },
+          txt: "Main pump: 10 cm³/rev at the full lever position, at 3,000 rpm. Wheel motor: 200 cm³/rev. Charge pump: 2.1 cm³/rev. Charge relief valve setting: 0.7 MPa. High-pressure relief valve setting: 21 MPa. Pressure difference across the motor: 2.0 MPa on level ground and 8.5 MPa on the slope." }
+  };
+  var U = SYS.us, st = { L: 0, load: "level", byp: "closed", eng: "run" }, wa = 0, phase = 0, last = null, lastKey = "";
+  function calc() {
+    var c = {}, run = st.eng === "run", open = st.byp === "open", f = st.L / 100;
+    c.run = run; c.open = open; c.dir = f > 0 ? 1 : f < 0 ? -1 : 0;
+    c.Qp = run ? U.Vp * Math.abs(f) * U.n : 0; c.Qc = run ? U.Vc * U.n : 0;
+    c.pc = run ? U.pc : 0; c.pH = c.pc; c.Qm = 0; c.Qr = 0; c.Qb = 0; c.leak = 0; c.N = 0; c.state = "neutral";
+    c.mk = 0; c.Qcr = 0; c.spin = 0;
+    if (!run) { c.state = open ? "push" : "locked"; c.spin = open ? 12 : 0; return c; }
+    if (c.dir === 0) { c.leak = U.leak(c.pc); c.state = "neutral"; }
+    else if (open) { c.Qb = c.Qp; c.leak = U.leak(c.pc); c.state = "bypass"; }
+    else if (st.load === "block") { c.pH = U.relief; c.leak = U.leak(c.pH); c.Qr = Math.max(0, c.Qp - c.leak); c.state = "relief"; }
+    else { c.pH = c.pc + U.dp[st.load]; c.leak = U.leak(c.pH); c.Qm = Math.max(0, c.Qp - c.leak); c.N = c.Qm / U.Vm * c.dir; c.state = "drive"; }
+    c.mk = Math.min(c.leak, c.Qc); c.Qcr = c.Qc - c.mk;
+    return c;
+  }
+  function tank(x, y) { return '<path d="M' + (x - 13) + ',' + y + ' v11 h26 v-11"' + K + '/>'; }
+  function check(x, y, up, open) { // vertical check valve; free flow up (up=true) or down
+    var a = up ? 1 : -1;
+    return '<rect x="' + (x - 14) + '" y="' + (y - 14) + '" width="28" height="28" fill="#ffffff"/><path d="M' + (x - 12) + ',' + (y - 12 * a) + ' L' + x + ',' + (y + 12 * a) + ' L' + (x + 12) + ',' + (y - 12 * a) + '"' + K + ' stroke-width="2.5"/><circle cx="' + x + '" cy="' + (y - (open ? 10 : 3) * a) + '" r="6" fill="#ffffff" stroke="#24292f" stroke-width="2"/>';
+  }
+  function relief(x, y, down, open) { // relief valve between the two lines; flow down or up when open
+    var ax = open ? x : x - 9, g = '<rect x="' + (x - 18) + '" y="' + (y - 18) + '" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/>';
+    g += down ? '<path d="M' + ax + ',' + (y - 12) + ' V' + (y + 12) + '"' + K + '/><path d="M' + ax + ',' + (y + 12) + ' l-4,-8 h8 z" fill="#24292f"/>' : '<path d="M' + ax + ',' + (y + 12) + ' V' + (y - 12) + '"' + K + '/><path d="M' + ax + ',' + (y - 12) + ' l-4,8 h8 z" fill="#24292f"/>';
+    g += '<path d="M' + (x + 18) + ',' + y + ' l3,-6 l5,12 l5,-12 l5,12 l3,-6" stroke="#24292f" stroke-width="1.6" fill="none"/>';
+    var py = down ? y - 26 : y + 26;
+    g += '<path d="M' + x + ',' + py + ' H' + (x - 28) + ' V' + y + ' H' + (x - 18) + '" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>';
+    return g;
+  }
+  function draw(c) {
+    var FS = H.fit("pic", 1100, 430, 14, 16), g = "", i, sm = ' style="font-size:' + (FS * 0.84).toFixed(1) + 'px"';
+    var fwd = c.dir >= 0, pA = !c.run ? 0 : (c.dir === 0 ? c.pc : fwd ? c.pH : c.pc), pB = !c.run ? 0 : (c.dir === 0 ? c.pc : fwd ? c.pc : c.pH);
+    var col = function (p) { return !c.run ? LO : p >= U.relief ? HI : p > c.pc * 1.05 ? TR : CH; }, cA = col(pA), cB = col(pB), cC = c.run ? CH : LO;
+    // ----- the wheel -----
+    var tilt = st.load === "hill" ? -15 : 0;
+    g += '<g transform="rotate(' + tilt + ',150,250)"><line x1="-40" y1="312" x2="330" y2="312" stroke="#57606a" stroke-width="3"/>';
+    if (st.load === "block") g += '<rect x="212" y="232" width="40" height="80" fill="#8c959f"' + S + '/>';
+    g += '<rect x="60" y="150" width="150" height="46" rx="8" fill="#b42318"' + S + '/><circle cx="150" cy="250" r="60" fill="#3a3f45"' + S + '/><circle cx="150" cy="250" r="34" fill="#c3cad1"' + S + '/>';
+    for (i = 0; i < 5; i++) { var a = wa + i * 2 * Math.PI / 5; g += '<line x1="' + (150 + 9 * Math.cos(a)).toFixed(1) + '" y1="' + (250 + 9 * Math.sin(a)).toFixed(1) + '" x2="' + (150 + 33 * Math.cos(a)).toFixed(1) + '" y2="' + (250 + 33 * Math.sin(a)).toFixed(1) + '" stroke="#57606a" stroke-width="6" stroke-linecap="round"/>'; }
+    g += '<circle cx="150" cy="250" r="9" fill="#163F5C"' + S + '/></g>';
+    var wtxt = c.state === "push" ? "Wheel: turns freely, the mower can be pushed" : c.state === "locked" ? "Wheel: held by the trapped oil" : c.state === "relief" ? "Wheel: blocked, 0 rpm" : c.state === "bypass" ? "Wheel: no drive, 0 rpm" : "Wheel: " + fmt(Math.round(Math.abs(c.N))) + " rpm" + (c.N < 0 ? ", reverse" : "");
+    g += T(16, 24, "Lever: " + (st.L > 0 ? "+" : "") + st.L + "%" + (c.run ? "" : ", engine stopped"), "start", ' font-weight="700"') + T(16, 24 + 1.3 * FS, wtxt, "start", c.state === "relief" ? ' fill="#b42318" font-weight="700"' : "");
+    g += T(16, 24 + 2.6 * FS, st.load === "hill" ? "Slope of 15 degrees, uphill" : st.load === "block" ? "The wheel is against an obstacle" : "Level ground");
+    // ----- circuit -----
+    g += '<line x1="318" y1="20" x2="318" y2="420" stroke="#d0d7de"/>';
+    var mf = c.Qm > 0 ? c.dir : 0, pf = c.Qp > 0 ? c.dir : 0, push = c.state === "push";
+    // main loop, drawn in the forward direction: pump -> A (top) -> motor -> B (bottom) -> pump
+    g += H.pipe([[470, 193], [470, 110], [760, 110]], cA, pf, phase, 5) + H.pipe([[760, 110], [915, 110]], cA, c.Qr > 0 ? 0 : pf, phase, 5) + H.pipe([[915, 110], [990, 110], [990, 193]], cA, push ? -1 : mf, phase, 5);
+    g += H.pipe([[990, 237], [990, 320], [915, 320]], cB, push ? -1 : mf, phase, 5) + H.pipe([[915, 320], [760, 320]], cB, c.Qr > 0 ? 0 : pf, phase, 5) + H.pipe([[760, 320], [470, 320], [470, 237]], cB, pf, phase, 5);
+    // charge circuit
+    g += H.pipe([[620, 412], [620, 399]], LO, c.run, phase, 5) + H.pipe([[620, 371], [620, 350], [580, 350], [580, 330]], cC, c.run, phase, 5);
+    g += '<path d="M580,330 a10,10 0 0 1 0,-20" stroke="#24292f" stroke-width="10" fill="none"/><path d="M580,331 a10,10 0 0 1 0,-22" stroke="' + cC + '" stroke-width="5" fill="none"/>';
+    g += H.pipe([[580, 310], [580, 215], [640, 215]], cC, c.run && c.mk > 0, phase, 5);
+    var upOpen = c.run && (c.dir <= 0), dnOpen = c.run && (c.dir >= 0);
+    g += H.pipe([[640, 215], [640, 160]], cC, upOpen && c.mk > 0, phase, 5) + H.pipe([[640, 160], [640, 110]], cA, upOpen && c.mk > 0, phase, 5) + H.pipe([[640, 215], [640, 270]], cC, dnOpen && c.mk > 0, phase, 5) + H.pipe([[640, 270], [640, 320]], cB, dnOpen && c.mk > 0, phase, 5);
+    g += H.pipe([[620, 350], [720, 350], [720, 358]], cC, c.Qcr > 0, phase, 5) + H.pipe([[720, 394], [720, 404]], LO, c.Qcr > 0, phase, 5);
+    // high-pressure relief valves and bypass valve
+    var rA = c.Qr > 0 && fwd, rB = c.Qr > 0 && !fwd;
+    g += H.pipe([[760, 110], [760, 197]], cA, rA, phase, 5) + H.pipe([[760, 233], [760, 320]], cB, rA, phase, 5);
+    g += H.pipe([[840, 320], [840, 233]], cB, rB, phase, 5) + H.pipe([[840, 197], [840, 110]], cA, rB, phase, 5);
+    var bf = c.Qb > 0 ? c.dir : push ? 1 : 0;
+    g += H.pipe([[915, 110], [915, 203]], cA, bf, phase, 5) + H.pipe([[915, 227], [915, 320]], cB, bf, phase, 5);
+    // case drains
+    g += '<path d="M455,231 L440,250 V268 M1005,231 L1020,250 V268" stroke="#24292f" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/>' + tank(440, 268) + tank(1020, 268) + tank(620, 412) + tank(720, 404);
+    [[640, 110], [640, 320], [640, 215], [760, 110], [760, 320], [840, 110], [840, 320], [915, 110], [915, 320], [620, 350]].forEach(function (q) { g += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="4" fill="#24292f"/>'; });
+    // engine and main pump
+    g += '<rect x="346" y="198" width="70" height="34" fill="#d8dee4"' + S + '/>' + T(381, 220, "Engine", "middle") + '<path d="M416,212 h32 M416,218 h32"' + K + ' stroke-width="1.5"/>';
+    g += '<circle cx="470" cy="215" r="22" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M470,193 l-7,11 h14 z M470,237 l-7,-11 h14 z" fill="#24292f"/><path d="M442,241 L496,191"' + K + ' stroke-width="1.6"/><path d="M501,186 l-10,2 l6,7 z" fill="#24292f"/>';
+    g += T(444, 166, "Main pump", "end", ' font-weight="700"') + T(444, 166 + 1.2 * FS, U.fq(c.Qp), "end");
+    // motor and wheel
+    g += '<circle cx="990" cy="215" r="22" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M990,204 l-7,-11 h14 z M990,226 l-7,11 h14 z" fill="#24292f"/><path d="M1012,212 h24 M1012,218 h24"' + K + ' stroke-width="1.5"/><rect x="1036" y="189" width="20" height="52" rx="5" fill="#3a3f45"' + S + '/>';
+    g += T(1094, 96, c.state === "push" ? "Motor: turned by the wheel" : "Motor: " + fmt(Math.round(Math.abs(c.N))) + " rpm", "end", ' font-weight="700"');
+    // charge pump, filter, charge relief valve
+    g += '<circle cx="620" cy="385" r="14" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M620,371 l-5,9 h10 z" fill="#24292f"/>' + T(600, 392, "Charge pump", "end") + T(600, 392 + 1.2 * FS, U.fq(c.Qc), "end");
+    g += '<path d="M600,338 l12,12 l-12,12 l-12,-12 z" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M600,338 V362" stroke="#24292f" stroke-width="1.5" stroke-dasharray="3 3"/>' + T(572, 372, "Filter", "end", sm);
+    var cx = c.Qcr > 0 ? 720 : 711;
+    g += '<rect x="702" y="358" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M' + cx + ',364 V388"' + K + '/><path d="M' + cx + ',388 l-4,-8 h8 z" fill="#24292f"/><path d="M738,376 l3,-6 l5,12 l5,-12 l5,12 l3,-6" stroke="#24292f" stroke-width="1.6" fill="none"/>';
+    g += T(772, 372, "Charge relief valve: " + (c.Qcr > 0 ? "open" : "closed")) + T(772, 372 + 1.2 * FS, U.fq(c.Qcr) + " to the reservoir");
+    // check valves
+    g += check(640, 160, true, upOpen && c.dir !== 0 || (c.run && c.dir === 0)) + check(640, 270, false, dnOpen && c.dir !== 0 || (c.run && c.dir === 0));
+    g += T(658, 158, "Check valve") + T(658, 158 + 1.2 * FS, upOpen ? "open" : "closed", "start", upOpen ? ' font-weight="700"' : "") + T(658, 268, "Check valve") + T(658, 268 + 1.2 * FS, dnOpen ? "open" : "closed", "start", dnOpen ? ' font-weight="700"' : "");
+    g += relief(760, 215, true, rA) + relief(840, 215, false, rB) + T(800, 96, "Relief valves: " + (rA || rB ? "one is open" : "closed"), "middle", rA || rB ? ' font-weight="700" fill="#b42318"' : "");
+    g += '<path d="M903,203 h24 l-24,24 h24 z" fill="' + (c.open ? "#ffffff" : "#24292f") + '" stroke="#24292f" stroke-width="2"/>' + T(1094, 76, "Bypass valve: " + (c.open ? "open" : "closed"), "end", c.open ? ' font-weight="700"' : "");
+    g += T(486, 102, "A: " + U.fp(pA), "start", ' font-weight="700"') + T(486, 308, "B: " + U.fp(pB), "start", ' font-weight="700"');
+    g += T(440, 298, "Case drain", "middle", sm) + T(1020, 298, "Case drain", "middle", sm);
+    $("sys").innerHTML = g;
+  }
+  function describe(c) {
+    var fwd = c.dir >= 0, pA = !c.run ? 0 : (c.dir === 0 ? c.pc : fwd ? c.pH : c.pc), pB = !c.run ? 0 : (c.dir === 0 ? c.pc : fwd ? c.pc : c.pH);
+    var rows = [["Speed of the wheel", c.state === "push" ? "pushed by hand" : fmt(Math.round(c.N)) + " rpm"], ["Pressure in line A", U.fp(pA)], ["Pressure in line B", U.fp(pB)], ["Flow rate of the main pump", U.fq(c.Qp)], ["Flow rate through the motor", U.fq(c.Qm)],
+      ["Leakage to the case drains", U.fq(c.leak)], ["Charge flow over the charge relief valve", U.fq(c.Qcr || 0)], ["Flow over a high-pressure relief valve", U.fq(c.Qr)], ["Power that becomes heat in this valve", c.Qr > 0 ? U.pw(c.pH - c.pc, c.Qr) : U.pw(0, 0)]];
+    $("out").innerHTML = rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; }).join("");
+    var m = { neutral: "The swashplate is at zero, and the main pump delivers no flow. The charge pump holds both lines at the charge pressure through the two check valves and replaces the oil that leaks to the case. The remainder of its flow returns over the charge relief valve.",
+      drive: "The pump delivers into one line, and the load of the wheel determines its pressure. The other line returns the oil to the pump at the charge pressure. Leakage leaves the loop through the case drains. The check valve on the side at low pressure is open, and the charge pump replaces the oil that leaked. The speed of the wheel is lower than the ideal value by this leakage.",
+      relief: "The wheel is blocked, and the motor does not turn. The pressure has reached the setting of the high-pressure relief valve. This valve passes the flow of the pump from the line at high pressure to the line at low pressure, and the whole power becomes heat in the oil of the small loop. Return the lever to neutral.",
+      bypass: "The bypass valve connects the two lines. The flow of the pump returns to the pump through the valve and not through the motor, so the wheel has no drive. The bypass valve is closed before the mower is driven.",
+      push: "The engine is stopped, and the bypass valve is open. When the mower is pushed, the wheel turns the motor, and the oil of the motor circulates through the bypass valve. Without the bypass valve, the oil would be trapped.",
+      locked: "The engine is stopped, and the bypass valve is closed. The oil between the motor and the pump is trapped, so the wheel does not turn freely. To push the mower, open the bypass valve." };
+    var el = $("status"); el.className = "status" + (c.state === "relief" || c.state === "bypass" ? " stall" : ""); el.textContent = m[c.state];
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000), c = calc(); last = ts;
+    if (!H.still) { wa += (c.N + c.spin) / 150 * 5 * dt; phase += dt * 40; }
+    draw(c);
+    var key = [st.L, st.load, st.byp, st.eng, U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; describe(c); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  function pressBtn(attr, v) { document.querySelectorAll("[" + attr + "]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === String(v))); }); }
+  var setL = H.slider("L", function (x) { st.L = x; });
+  function setK(k, attr) { return function (v) { st[k] = v; pressBtn(attr, v); }; }
+  var setLoad = setK("load", "data-load"), setByp = setK("byp", "data-byp"), setEng = setK("eng", "data-eng");
+  [["data-load", setLoad], ["data-byp", setByp], ["data-eng", setEng]].forEach(function (q) { document.querySelectorAll("[" + q[0] + "]").forEach(function (b) { b.addEventListener("click", function () { q[1](b.getAttribute(q[0])); }); }); });
+  function reset() { setL(70); setLoad("level"); setByp("closed"); setEng("run"); H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; setL.range([-100, 100, 5, 70, "%"]); $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("charge", "Correct.", "Not quite. It is a low pressure above zero, which the charge pump maintains.",
+    "A closed circuit has no reservoir at the inlet of the main pump. The charge pump keeps the line at low pressure filled and at the charge pressure, so that the main pump does not cavitate, and it replaces the oil that leaks from the loop. Test it: read the pressure in line B during forward travel.");
+  window.__hst = { get: calc, set: function (v) { if (v.L !== undefined) setL(v.L); if (v.load) setLoad(v.load); if (v.byp) setByp(v.byp); if (v.eng) setEng(v.eng); } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>
