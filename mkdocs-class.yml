@@ -112,6 +112,7 @@ nav:
       - "Review, problems and assignment": ch15-mower-hydrostatic-drive/review.md
   - "16. The Spreader Truck: Priority Valves and Flow Dividers":
       - ch16-spreader-truck/index.md
+      - "16.1 The Spreader Truck: Two Motors on One Pump": ch16-spreader-truck/01-the-spreader-truck.md
   - "17. The Sprayer Boom: Proportional Valves and Sensors":
       - ch17-sprayer-boom/index.md
       - "17.1 Proportional Valves, Sensors and Closed-Loop Control": ch17-sprayer-boom/01-proportional-valves-and-closed-loop.md
