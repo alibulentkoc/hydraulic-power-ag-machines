@@ -166,7 +166,7 @@ nav:
       - "Review, problems and assignment": ch17-sprayer-boom/review.md
   - "18. The Pick-and-Place Arm: A Design Project":
       - ch18-pick-and-place-arm/index.md
-      - "18.1 Sizing a System from the Load": ch18-pick-and-place-arm/01-sizing-a-system.md
+      - "18.1 The Pick-and-Place Arm: From the Task to the Loads": ch18-pick-and-place-arm/01-from-the-task-to-the-loads.md
   - "19. The Combine: Reading a Full Circuit":
       - ch19-combine-full-circuit/index.md
       - "19.1 Reading a Circuit: States and Paths": ch19-combine-full-circuit/01-reading-a-circuit.md

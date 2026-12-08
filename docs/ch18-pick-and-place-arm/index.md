@@ -1,11 +1,12 @@
 # Chapter 18. The Pick-and-Place Arm: A Design Project
 
-This chapter is a project. You size a complete system from the load: two cylinders that move an arm and a hydraulic motor that rotates the gripper.
+This chapter is a design project. An arm with two cylinders and a rotator motor takes a crate from the ground and places it on a platform. The chapter develops its hydraulic system from the task: the loads, the components and the complete circuit.
 
-This chapter has 1 lesson:
+This chapter has 3 lessons:
 
-1. [18.1 Sizing a System from the Load](01-sizing-a-system.md)
+1. [18.1 The Pick-and-Place Arm: From the Task to the Loads](01-from-the-task-to-the-loads.md)
 
 Lessons to come in this chapter:
 
-- The project: a two-cylinder arm with a motor
+- The size of the components: pressure, cylinders, pump and lines
+- The complete circuit: holding the load, and the checks of a design
