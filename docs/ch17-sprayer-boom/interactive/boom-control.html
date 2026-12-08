@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The height control of a sprayer boom</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>The height control of a sprayer boom</h1>
+    <p class="muted">Select the valve, and change the gain of the controller and the travel speed. Observe the boom, the valve and the chart. Simplified model.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The proportional DCV is replaced by a solenoid DCV that is either fully open or closed. How does the boom follow the ground?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="smooth"> Smoothly, as before</label>
+    <label><input type="radio" name="pred" value="jerk"> In steps at full speed, with overshoot</label>
+    <label><input type="radio" name="pred" value="none"> It does not move</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Valve</legend>
+    <div class="lever">
+      <button type="button" data-mode="prop" aria-pressed="true">Proportional</button>
+      <button type="button" data-mode="onoff" aria-pressed="false">On/off</button>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Gain of the controller</legend>
+    <div class="row"><input type="range" id="Kr" aria-label="Gain slider" style="width:90px"><input type="number" id="Kn" aria-label="Gain"><span class="unit" id="Ku">%/in</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Travel speed</legend>
+    <div class="row"><input type="range" id="Sr" aria-label="Travel speed slider" style="width:90px"><input type="number" id="Sn" aria-label="Travel speed"><span class="unit" id="Su">mph</span></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The rear of the sprayer from the side, and the circuit of the boom lift with symbols in the style of ISO 1219 (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 1100 430" role="img" aria-label="Left: the rear of a sprayer from the side, on rolling ground with a crop. The boom is seen from its end. It hangs on a mast, and a lift cylinder moves it up and down. A height sensor on the boom measures the distance to the ground. Right: the circuit. A controller receives the signal of the sensor and sends a command to a directional control valve with three positions, which connects a pressure-compensated pump and the reservoir to the lift cylinder. A chart shows the height error over the last 10 seconds. The results table gives the same information as text.">
+      <defs><clipPath id="view"><rect x="10" y="40" width="520" height="380"/></clipPath></defs>
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Gold = oil under pressure. Blue = oil at the pressure of the reservoir. Dashed lines = electrical signals. The labels and the table state the same conditions in words. The two parts of the drawing move together. In the chart, the green band is the tolerance. Not to scale: the ground is drawn shorter than it is, so that its slopes are visible.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>At this moment</caption>
+      <tbody id="out" data-tiles="0,1,2,4"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The signal of the sensor reaches the valve with a delay of 0.25 s. The frame of the sprayer follows the ground at the rear wheel, without pitch. The speed of the cylinder is proportional to the command of the valve, without a deadband. The lift cylinder is drawn as a double-acting cylinder. These are example values, not the data of a specific sprayer.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, T = H.T;
+  var LO = "#7fb0e0", TR = "#e3b341", K = ' stroke="#24292f" stroke-width="2" fill="none"', S = ' stroke="#24292f" stroke-width="1.5"';
+  var SYS = {
+    us: { K: [10, 200, 10, 40, "%/in"], S: [2, 10, 1, 5, "mph"], tgt: 20, vmax: 8, db: 1, A: 4, w1: 260, w2: 90, sp: 17.6, px: 4, Ac: 3.14, lu: " in", vu: " in/s", dec: 1,
+          fq: function (q) { return (q * 60 / 231).toFixed(1) + " gpm"; },
+          txt: "Target height: 20 in. Tolerance: 1 in above and below. The lift cylinder has a piston area of 3.14 in² and moves the boom at up to 8 in/s. The on/off controller switches when the error is more than 1 in." },
+    si: { K: [4, 80, 4, 16, "%/cm"], S: [3, 16, 1, 8, "km/h"], tgt: 50, vmax: 20, db: 2.5, A: 10, w1: 650, w2: 225, sp: 27.8, px: 1.6, Ac: 20, lu: " cm", vu: " cm/s", dec: 1,
+          fq: function (q) { return (q * 60 / 1000).toFixed(1) + " L/min"; },
+          txt: "Target height: 50 cm. Tolerance: 2.5 cm above and below. The lift cylinder has a piston area of 20 cm² and moves the boom at up to 20 cm/s. The on/off controller switches when the error is more than 2.5 cm." }
+  };
+  var XB = 86, XW = 300, BASE = 372;
+  var U = SYS.us, st = { K: 0, S: 0, mode: "prop" }, u = 0, s = 0, meas = 0, cmd = 0, hist = [], flips = [], buf = [], tNow = 0, last = null, lastT = 0, phase = 0, wrot = 0, lastSg = 0;
+  function G(d) { return U.A * (Math.sin(d / U.w1) + 0.6 * Math.sin(d / U.w2 + 1)) / 1.6 + U.A; }
+  function fl(v) { return v.toFixed(U.dec) + U.lu; }
+  function step(dt) {
+    u += st.S * U.sp * dt; tNow += dt; phase += dt * 40; wrot += st.S * U.sp * dt * U.px * 0.3 / 56;
+    var yc = G(u + XW / (0.3 * U.px)), h = yc + s - G(u + XB / (0.3 * U.px));
+    buf.push([tNow, h]); while (buf.length > 1 && buf[1][0] <= tNow - 0.25) buf.shift(); meas = buf[0][1];
+    var e = U.tgt - meas, c = st.mode === "onoff" ? (Math.abs(e) > U.db ? (e > 0 ? 1 : -1) : 0) : Math.max(-1, Math.min(1, st.K * e / 100));
+    var sg = c > 0.05 ? 1 : c < -0.05 ? -1 : 0;
+    if (st.mode === "onoff" ? (c !== cmd && c !== 0) : (sg !== 0 && sg !== lastSg)) flips.push(tNow);
+    if (sg !== 0) lastSg = sg;
+    cmd = c; s += cmd * U.vmax * dt;
+    hist.push([tNow, U.tgt - h]); while (hist.length && hist[0][0] < tNow - 10) hist.shift(); while (flips.length && flips[0] < tNow - 6) flips.shift();
+    return { h: h, e: U.tgt - h, yc: yc };
+  }
+  function tank(x, y) { return '<path d="M' + (x - 13) + ',' + y + ' v11 h26 v-11"' + K + '/>'; }
+  function draw(r) {
+    var FS = H.fit("pic", 1100, 430, 14, 16), g = "", i, xs, P = U.px, PH = 0.3 * U.px, prop = st.mode === "prop";
+    // ----- machine -----
+    g += '<g clip-path="url(#view)">';
+    var d = "M10," + (BASE + 60) + " V";
+    for (xs = 10; xs <= 530; xs += 10) d += (xs === 10 ? "" : " L" + xs + ",") + (BASE - P * G(u + xs / PH)).toFixed(1);
+    g += '<path d="' + d + ' V' + (BASE + 60) + ' z" fill="#c9b48a" stroke="#7a5c12" stroke-width="1.5"/>';
+    for (xs = 10 + 40 - ((u * PH) % 40); xs <= 530; xs += 40) { var gy = BASE - P * G(u + xs / PH); g += '<path d="M' + xs.toFixed(1) + ',' + gy.toFixed(1) + ' v-9 m0,4 l-5,-5 m5,5 l5,-5" stroke="#2f6b3a" stroke-width="2" fill="none"/>'; }
+    var wy = BASE - P * r.yc - 56, by = BASE - P * (r.yc + s), gb = BASE - P * G(u + 112 / PH);
+    // tank and frame of the sprayer
+    g += '<rect x="216" y="' + (wy - 122).toFixed(1) + '" width="330" height="106" rx="26" fill="#e9eef2"' + S + '/><rect x="186" y="' + (wy - 16).toFixed(1) + '" width="360" height="16" fill="#57606a"' + S + '/>';
+    // mast
+    g += '<rect x="178" y="' + (wy - 190).toFixed(1) + '" width="14" height="232" fill="#57606a"' + S + '/>';
+    // lift cylinder: barrel on the mast, rod to the boom arm
+    g += '<rect x="160" y="' + (by + 6).toFixed(1) + '" width="6" height="' + Math.max(0, wy - 20 - by - 6).toFixed(1) + '" fill="#d8dee4"' + S + '/><rect x="155" y="' + (wy - 40).toFixed(1) + '" width="16" height="74" fill="#e3b341"' + S + '/>';
+    // boom arm and boom (seen from its end)
+    g += '<rect x="124" y="' + (by - 6).toFixed(1) + '" width="72" height="12" fill="#2f6b3a"' + S + '/><rect x="96" y="' + (by - 14).toFixed(1) + '" width="32" height="28" rx="3" fill="#2f6b3a"' + S + '/>';
+    g += '<rect x="108" y="' + (by + 14).toFixed(1) + '" width="8" height="8" fill="#24292f"/><path d="M112,' + (by + 22).toFixed(1) + ' L' + (112 - 26) + ',' + (gb - 2).toFixed(1) + ' H' + (112 + 26) + ' z" fill="#7fb0e0" opacity="0.35"/>';
+    g += '<rect x="76" y="' + (by - 10).toFixed(1) + '" width="20" height="12" fill="#b42318"/><line x1="86" y1="' + (by + 2).toFixed(1) + '" x2="86" y2="' + (BASE - P * G(u + 86 / PH)).toFixed(1) + '" stroke="#b42318" stroke-width="2" stroke-dasharray="5 4"/>';
+    // rear wheel
+    g += '<circle cx="' + XW + '" cy="' + wy.toFixed(1) + '" r="56" fill="#3a3f45"' + S + '/><circle cx="' + XW + '" cy="' + wy.toFixed(1) + '" r="24" fill="#c3cad1"' + S + '/>';
+    for (i = 0; i < 6; i++) { var a = wrot + i * Math.PI / 3; g += '<line x1="' + (XW + 24 * Math.cos(a)).toFixed(1) + '" y1="' + (wy + 24 * Math.sin(a)).toFixed(1) + '" x2="' + (XW + 54 * Math.cos(a)).toFixed(1) + '" y2="' + (wy + 54 * Math.sin(a)).toFixed(1) + '" stroke="#57606a" stroke-width="2"/>'; }
+    g += '</g>';
+    g += T(16, 24, "Height of the boom: " + fl(r.h), "start", ' font-weight="700"') + T(280, 24, "Target: " + fl(U.tgt)) + T(520, 24, "Travel ->", "end");
+    g += T(20, 64, "Height sensor") + '<path d="M60,69 L84,' + (by - 12).toFixed(1) + '" stroke="#24292f" stroke-width="1.2"/>';
+    g += T(120, 86, "Boom, seen from its end") + '<path d="M130,91 L114,' + (by - 16).toFixed(1) + '" stroke="#24292f" stroke-width="1.2"/>';
+    g += T(236, 118, "Lift cylinder") + '<path d="M240,123 L172,' + (wy - 30).toFixed(1) + '" stroke="#24292f" stroke-width="1.2"/>';
+    g += T(400, 64, "Tank of the sprayer", "middle");
+    // ----- circuit -----
+    g += '<line x1="548" y1="20" x2="548" y2="420" stroke="#d0d7de"/>';
+    var up = cmd > 0.02, dn = cmd < -0.02, mv = up || dn, f = mv ? 0.5 + 1.5 * Math.abs(cmd) : 0;
+    // lines
+    g += H.pipe([[640, 345], [640, 318]], LO, f, phase, 5) + H.pipe([[640, 282], [640, 250], [936, 250], [936, 186]], TR, f, phase, 5);
+    g += H.pipe(dn ? [[915, 84], [915, 112], [936, 112], [936, 150]] : [[936, 150], [936, 112], [915, 112], [915, 84]], dn ? LO : TR, f, phase, 5);
+    g += H.pipe(up ? [[1025, 84], [1025, 124], [964, 124], [964, 150]] : [[964, 150], [964, 124], [1025, 124], [1025, 84]], dn ? TR : LO, f, phase, 5);
+    g += H.pipe([[964, 186], [964, 214]], LO, f, phase, 5) + tank(964, 214) + tank(640, 345);
+    // cylinder
+    var px = 912 + 96 * Math.max(0, Math.min(1, (s - (U.tgt - 3 * U.A)) / (6 * U.A)));
+    g += '<rect x="900" y="44" width="140" height="40" fill="#ffffff" stroke="#24292f" stroke-width="2"/><rect x="900" y="46" width="' + (px - 900).toFixed(1) + '" height="36" fill="' + (dn ? LO : TR) + '" opacity="0.55"/>';
+    g += '<rect x="' + px.toFixed(1) + '" y="45" width="10" height="38" fill="#57606a"' + S + '/><rect x="' + (px + 10).toFixed(1) + '" y="60" width="' + (1085 - px - 10 - 20 + (px - 912) * 0).toFixed(1) + '" height="8" fill="#d8dee4"' + S + '/>';
+    g += T(1090, 36, "Lift cylinder: " + (up ? "raises" : dn ? "lowers" : "holds") + ", " + (Math.abs(cmd) * U.vmax).toFixed(1) + U.vu, "end");
+    // valve: the envelope moves with the command
+    var xa = 928 + 44 * (prop ? cmd : (up ? 1 : dn ? -1 : 0)), yv = 150;
+    function box(x) { return '<rect x="' + x.toFixed(1) + '" y="' + yv + '" width="44" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/>'; }
+    g += box(xa - 44) + box(xa) + box(xa + 44);
+    var x1 = xa - 44, x3 = xa + 44;
+    g += '<path d="M' + (x1 + 8) + ',' + (yv + 32) + ' V' + (yv + 8) + ' M' + (x1 + 36) + ',' + (yv + 4) + ' V' + (yv + 28) + '"' + K + '/><path d="M' + (x1 + 8) + ',' + (yv + 2) + ' l-4,8 h8 z M' + (x1 + 36) + ',' + (yv + 34) + ' l-4,-8 h8 z" fill="#24292f"/>';
+    g += '<path d="M' + (xa + 8) + ',' + (yv + 36) + ' v-9 m-5,0 h10 M' + (xa + 36) + ',' + (yv + 36) + ' v-9 m-5,0 h10 M' + (xa + 8) + ',' + yv + ' v9 m-5,0 h10 M' + (xa + 36) + ',' + yv + ' v9 m-5,0 h10"' + K + '/>';
+    g += '<path d="M' + (x3 + 8) + ',' + (yv + 34) + ' L' + (x3 + 33) + ',' + (yv + 7) + ' M' + (x3 + 8) + ',' + (yv + 2) + ' L' + (x3 + 33) + ',' + (yv + 29) + '"' + K + '/><path d="M' + (x3 + 36) + ',' + (yv + 2) + ' l-9,3 l6,6 z M' + (x3 + 36) + ',' + (yv + 34) + ' l-3,-9 l-6,6 z" fill="#24292f"/>';
+    if (prop) g += '<path d="M' + (xa - 44) + ',' + (yv - 5) + ' h132 M' + (xa - 44) + ',' + (yv + 41) + ' h132"' + K + '/>';
+    // solenoid above a spring at each end
+    [[xa - 44 - 24, up], [xa + 88, dn]].forEach(function (e, k) {
+      var x = e[0];
+      g += '<rect x="' + x.toFixed(1) + '" y="' + yv + '" width="24" height="18" fill="' + (e[1] ? "#f2a93b" : "#ffffff") + '" stroke="#24292f" stroke-width="2"/><line x1="' + (x + (k ? 6 : 18)).toFixed(1) + '" y1="' + yv + '" x2="' + (x + (k ? 18 : 6)).toFixed(1) + '" y2="' + (yv + 18) + '" stroke="#24292f" stroke-width="1.5"/>';
+      if (prop) g += '<line x1="' + (x + 2).toFixed(1) + '" y1="' + (yv + 24) + '" x2="' + (x + 20).toFixed(1) + '" y2="' + (yv - 8) + '" stroke="#24292f" stroke-width="1.5"/><path d="M' + (x + 23).toFixed(1) + ',' + (yv - 13) + ' l-8,3 l5,5 z" fill="#24292f"/>';
+      g += '<path d="M' + x.toFixed(1) + ',' + (yv + 27) + ' l3,-6 l6,12 l6,-12 l6,12 l3,-6"' + K + ' stroke-width="1.6"/>';
+    });
+    g += T(912, 212, (prop ? "Proportional DCV" : "Solenoid DCV, on/off"), "end", ' font-weight="700"') + T(912, 212 + 1.25 * FS, "Command: " + Math.round(Math.abs(cmd) * 100) + "% " + (up ? "raise" : dn ? "lower" : "(closed)"), "end");
+    // pump
+    g += '<circle cx="640" cy="300" r="18" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M640,282 l-7,11 h14 z" fill="#24292f"/><path d="M616,322 L662,280"' + K + ' stroke-width="1.6"/><path d="M667,275 l-10,2 l6,7 z" fill="#24292f"/>';
+    g += T(668, 310, "Pressure-compensated") + T(668, 310 + 1.2 * FS, "pump");
+    // controller and signals
+    var e = U.tgt - meas;
+    g += '<rect x="596" y="58" width="186" height="74" rx="6" fill="#f6f8fa"' + S + '/>' + T(689, 80, "Controller", "middle", ' font-weight="700"') + T(689, 80 + 1.25 * FS, "Measured: " + fl(meas), "middle") + T(689, 80 + 2.5 * FS, "Error: " + (e >= 0 ? "+" : "") + fl(e), "middle");
+    g += '<path d="M552,95 H588" stroke="#b42318" stroke-width="2" stroke-dasharray="6 4" fill="none"/><path d="M596,95 l-9,-5 v10 z" fill="#b42318"/>' + T(556, 150, "Signal of the", "start", ' fill="#b42318"') + T(556, 150 + 1.2 * FS, "height sensor", "start", ' fill="#b42318"');
+    var sx = Math.min(xa - 44 - 24, 884 - 24) - 8;
+    g += '<path d="M689,132 V168 H' + (xa - 44 - 32).toFixed(1) + '" stroke="#163F5C" stroke-width="2" stroke-dasharray="6 4" fill="none"/><path d="M' + (xa - 44 - 24).toFixed(1) + ',168 l-9,-5 v10 z" fill="#163F5C"/>' ;
+    // chart of the error
+    var cx0 = 905, cx1 = 1085, cy = 362, sc = 42 / (3 * U.db), pts = "";
+    g += '<rect x="' + cx0 + '" y="' + (cy - U.db * sc).toFixed(1) + '" width="' + (cx1 - cx0) + '" height="' + (2 * U.db * sc).toFixed(1) + '" fill="#dff3e4"/><path d="M' + cx0 + ',' + (cy - 46) + ' V' + (cy + 46) + ' M' + cx0 + ',' + cy + ' H' + cx1 + '" stroke="#24292f" stroke-width="1" fill="none"/>';
+    for (i = 0; i < hist.length; i++) pts += (i ? " L" : "M") + (cx1 - (tNow - hist[i][0]) * 18).toFixed(1) + "," + (cy - Math.max(-46, Math.min(46, hist[i][1] * sc))).toFixed(1);
+    if (pts) g += '<path d="' + pts + '" fill="none" stroke="#163F5C" stroke-width="2"/>';
+    g += T(cx1, cy - 54, "Height error, last 10 s", "end", ' font-weight="700"') + T(cx0 - 6, cy - U.db * sc + 4, "+" + U.db, "end") + T(cx0 - 6, cy + U.db * sc + 4, "-" + U.db, "end");
+    $("sys").innerHTML = g;
+  }
+  function describe(r) {
+    var mx = 0, i; for (i = 0; i < hist.length; i++) mx = Math.max(mx, Math.abs(hist[i][1]));
+    var e = U.tgt - meas, hunting = st.mode === "prop" && flips.length >= 7;
+    var rows = [["Measured height", fl(meas)], ["Error", (e >= 0 ? "+" : "") + fl(e)], ["Command of the valve", Math.round(Math.abs(cmd) * 100) + "% " + (cmd > 0.02 ? "raise" : cmd < -0.02 ? "lower" : "")],
+      ["Flow rate to the lift cylinder", U.fq(Math.abs(cmd) * U.vmax * U.Ac)], ["Largest error in the last 10 s", fl(mx)], ["Boom", hunting ? "Hunting" : mx <= U.db ? "Steady, inside the tolerance" : "Follows the ground with some error"]];
+    $("out").innerHTML = rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; }).join("");
+    var msg = st.mode === "onoff" ? "The solenoid DCV is fully open or closed. The boom moves at full speed until the error is inside the tolerance, and then it stops. The signal of the sensor is late, so the boom overshoots. The motion is in steps, and each start and stop is a shock for the boom and the frame."
+      : hunting ? "The gain is too high. A small error gives a large command of the valve. The signal of the sensor is late, so the boom passes the target and returns, again and again. This is named hunting. Reduce the gain."
+      : mx > 1.5 * U.db ? "The gain is low, or the ground changes fast. The valve opens only a little for a small error, so the boom is slow to follow. Increase the gain, or reduce the travel speed."
+      : "The valve opens in proportion to the error: a large error gives a fast correction, and a small error gives a slow one. The boom follows the ground smoothly.";
+    var el = $("status"); el.className = "status" + (hunting || st.mode === "onoff" ? " stall" : ""); el.textContent = msg;
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+    if (!(st.S > 0)) { requestAnimationFrame(tick); return; }
+    var r = step(H.still ? 0.03 : dt);
+    draw(r);
+    if (ts - lastT > 400) { lastT = ts; describe(r); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  var setK = H.slider("K", function (v) { st.K = v; }), setS = H.slider("S", function (v) { st.S = v; });
+  function setMode(v) { st.mode = v; document.querySelectorAll("[data-mode]").forEach(function (bn) { bn.setAttribute("aria-pressed", String(bn.getAttribute("data-mode") === v)); }); flips = []; }
+  document.querySelectorAll("[data-mode]").forEach(function (bn) { bn.addEventListener("click", function () { setMode(bn.getAttribute("data-mode")); }); });
+  function reset() { setK(U.K[3]); setS(U.S[3]); setMode("prop"); u = 0; s = U.tgt + G(XB / (0.3 * U.px)) - G(XW / (0.3 * U.px)); meas = U.tgt; cmd = 0; hist = []; flips = []; buf = []; tNow = 0; H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; setK.range(U.K); setS.range(U.S); $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastT = 0; };
+  H.predict("jerk", "Correct.", "Not quite. It moves in steps at full speed, with overshoot.",
+    "A solenoid DCV has only two states for each direction. The boom moves at full speed or not at all, so it cannot make a small, slow correction. Test it: select On/off and observe the chart of the error.");
+  window.__boom = { set: function (v) { if (v.K !== undefined) setK(v.K); if (v.S !== undefined) setS(v.S); if (v.mode) setMode(v.mode); }, get: function () { return { cmd: cmd, s: s, meas: meas }; } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>

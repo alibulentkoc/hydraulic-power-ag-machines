@@ -1,6 +1,6 @@
-# Lesson 17.1 Proportional Valves, Sensors and Closed-Loop Control
+# Lesson 17.2 Proportional Valves, Sensors and Closed-Loop Control
 
-<p class="lesson-path">Chapter 17. The Sprayer Boom: Proportional Valves and Sensors | Lesson 17.1 of 1</p>
+<p class="lesson-path">Chapter 17. The Sprayer Boom: Proportional Valves and Sensors | Lesson 17.2 of 3</p>
 
 **A practical question.** A sprayer boom must stay about 20 in (50 cm) above the crop. The field is rolling, and the sprayer travels fast. No operator can correct the height of both boom wings all day. A sensor and a controller do it. But with the first setup the boom jerks up and down in steps. With another setup it follows the ground smoothly. What is the difference?
 
@@ -27,7 +27,7 @@ This lesson uses these ideas:
 In an on/off valve, the solenoid pushes the spool all the way. In a **proportional valve**, the solenoid pushes against a spring with a force that depends on the current. A small current moves the spool a little, and a large current moves it far. So the opening of the valve, and the flow, follow the current.
 
 ![Two charts of flow against the electrical command. On/off valve: the flow is zero with no current and jumps to the full flow when the current is on. Proportional valve: the flow is zero in a small deadband at low command, and then it rises in a straight line to the full flow at 100 percent command.](assets/valve-curves.svg)
-<figcaption>Figure 17.1-1. Flow against command for an on/off valve and for a proportional valve. Simplified.</figcaption>
+<figcaption>Figure 17.2-1. Flow against command for an on/off valve and for a proportional valve. Simplified.</figcaption>
 
 Three terms describe a proportional valve:
 
@@ -51,7 +51,7 @@ Here \( u \) is the command and \( u_\text{dead} \) is the deadband, both in per
 
 A controller can only correct what it can measure.
 
-<p class="table-caption">Table 17.1-1. Common sensors on hydraulic machines.</p>
+<p class="table-caption">Table 17.2-1. Common sensors on hydraulic machines.</p>
 
 | Sensor | What it measures | Example on a machine |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ A common rule: the resolution must be about 10 times finer than the accuracy tha
 ## Open loop and closed loop
 
 ![Two block diagrams. Open loop: an operator command goes to the valve, the valve moves the cylinder, and the cylinder moves the load. Nothing reports back. Closed loop: a target and a sensor signal go to a controller. The controller compares them and sends a command to the valve. The valve moves the cylinder and the load, and the sensor measures the result and reports it back to the controller.](assets/control-loop.svg)
-<figcaption>Figure 17.1-2. Open-loop and closed-loop control. Simplified.</figcaption>
+<figcaption>Figure 17.2-2. Open-loop and closed-loop control. Simplified.</figcaption>
 
 In **open-loop control**, the command goes to the valve, and nothing reports the result. A joystick that sets the speed of a loader is open loop. The operator watches the bucket and corrects by hand. The operator is the sensor and the controller.
 
@@ -95,7 +95,7 @@ u = K \times \text{error}
 
 The factor \( K \) is the **gain**. A large error gives a large command and a fast correction. As the error gets smaller, the command gets smaller, and the cylinder slows down before it reaches the target. This is the slow approach that an on/off valve cannot give.
 
-<p class="table-caption">Table 17.1-2. What the gain does.</p>
+<p class="table-caption">Table 17.2-2. What the gain does.</p>
 
 | Gain | What you see |
 | --- | --- |
@@ -221,7 +221,7 @@ The table and the tiles state the same results as text.
 
 **The answer to the practical question.** The first setup uses an on/off valve. The boom moves at full speed or not at all, so it moves in steps and overshoots. The second setup uses a proportional valve and a gain that fits the machine. The valve opens a little for a small error, and the boom follows the ground smoothly.
 
-<p class="table-caption">Table 17.1-3. Closed-loop control on farm machines. Machines differ; these are common examples.</p>
+<p class="table-caption">Table 17.2-3. Closed-loop control on farm machines. Machines differ; these are common examples.</p>
 
 | Machine | What is controlled | Sensor | Actuator |
 | --- | --- | --- | --- |
