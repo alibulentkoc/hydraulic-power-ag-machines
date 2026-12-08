@@ -110,7 +110,7 @@
     if (s.act === "lift") s.q = Math.abs(Llift(th[k + 1]) - Llift(th[k])) / d * U.Al;
     else if (s.act === "ext") s.q = G.E / d * (s.dir > 0 ? U.Ae : U.Aea);
     else if (s.act === "rot") s.q = U.Vm * 0.25 / d;
-    s.pa = s.act === "lift" ? s.pl : s.act === "ext" ? s.pe : s.act === "rot" ? s.pm : 0;
+    s.pa = s.act === "lift" ? (s.dir > 0 ? s.pl : 0) : s.act === "ext" ? s.pe : s.act === "rot" ? s.pm : 0;
     return s;
   }
   function cycle() { var f = 26 / st.T, a = 0; PH.forEach(function (p) { a += p[1] / f; }); return a; }

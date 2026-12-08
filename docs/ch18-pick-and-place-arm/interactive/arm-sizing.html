@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The sizes of the arm: cylinders and pump</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>The sizes of the arm: cylinders and pump</h1>
+    <p class="muted">Select the two bores and the pressure setting of the pump. Find a design with a sufficient pressure, a small pump and a small loss. Simplified model.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The bore of the extension cylinder is reduced, and nothing else is changed. What happens to the flow rate that the pump must deliver?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="up"> It increases</label>
+    <label><input type="radio" name="pred" value="same"> It remains the same</label>
+    <label><input type="radio" name="pred" value="down"> It decreases</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Bore of the lift cylinder</legend>
+    <div class="lever" id="lb"></div>
+  </fieldset>
+  <fieldset>
+    <legend>Bore of the extension cylinder</legend>
+    <div class="lever" id="eb"></div>
+  </fieldset>
+  <fieldset>
+    <legend>Pressure setting of the pump</legend>
+    <div class="row"><input type="range" id="Pr" aria-label="Pressure setting of the pump, slider" style="width:90px"><input type="number" id="Pn" aria-label="Pressure setting of the pump"><span class="unit" id="Pu">psi</span></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">One cycle of the arm as two charts, and the pressure, flow rate and power of the design as bars</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 1100 430" role="img" aria-label="Left: two charts over the time of one cycle. The upper chart shows the pressure of the lift cylinder, with lines for the required pressure, the pressure setting of the pump and the relief valve setting. The lower chart shows the flow rate of each step, with the actuator that moves. Right: bars for the pressure budget, for the largest flow rate of each actuator, and for the power that the actuators use and that the pump delivers. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">The charts show the cycle of Lesson 18.1 with a crate of <span id="capW"></span> and a cycle time of 26 s. The labels and the table state the same values in words. The required pressure is the largest pressure of the load multiplied by a factor of 1.3, plus the losses in the valves and the lines.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>This design</caption>
+      <tbody id="out" data-tiles="0,2,4,5"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The forces are static, and a factor of 1.3 covers acceleration, friction and overload. The pump is selected for the largest flow rate of the cycle plus 10%. Its overall efficiency is 85%, and its speed is 1,800 rpm. The line sizes follow the guideline velocities of Lesson 12.3, and the reservoir follows the guide for a stationary system of Lesson 4.2. These are example values, not the data of specific components.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var CL = "#e3b341", CE = "#4a93d1", CR = "#8fc79a";
+  var SYS = {
+    us: { Hc: 48, R0: 72, b: 24, c: 28, g: 20, ch: 16, xp: 116, hp: 40, Wb: 120, Wg: 40, Wi: 60, mu: 0.1, W: 200, Vm: 10, Tm: 300, loss: 150,
+          lb: [[1.5, 0.75], [2, 1], [2.5, 1.25]], eb: [[1, 0.625], [1.5, 0.75], [2, 1]], bu: " in", ps: [800, 3000, 100, 2000, "psi"], pax: 3000, qax: 8, vel: [240, 120, 48],
+          area: function (d) { return Math.PI * d * d / 4; }, pm: function (T, V) { return 2 * Math.PI * T / V; },
+          fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; }, qv: function (q) { return q * 60 / 231; }, qu: " gpm", fP: function (pq) { return (pq / 6600).toFixed(1) + " hp"; },
+          fV: function (q) { return (q * 60 * 1.1 / 1800).toFixed(2) + " in³/rev"; }, fd: function (d) { return d.toFixed(2) + " in"; }, fR: function (q) { return (3 * q * 60 * 1.1 / 231).toFixed(0) + " gal"; }, capW: "200 lb",
+          txt: "Loss in the valves and the lines: 150 psi. Relief valve setting: 15% above the pressure setting of the pump." },
+    si: { Hc: 1.2, R0: 1.8, b: 0.6, c: 0.7, g: 0.5, ch: 0.4, xp: 2.9, hp: 1.0, Wb: 540, Wg: 180, Wi: 270, mu: 0.1, W: 900, Vm: 160e-6, Tm: 35, loss: 1e6,
+          lb: [[40, 20], [50, 25], [63, 32]], eb: [[25, 16], [40, 20], [50, 25]], bu: " mm", ps: [6, 20, 0.5, 14, "MPa"], pax: 20e6, qax: 32, vel: [6, 3, 1.2],
+          area: function (d) { return Math.PI * d * d / 4e6; }, pm: function (T, V) { return 2 * Math.PI * T / V; },
+          fp: function (p) { return (p / 1e6).toFixed(1) + " MPa"; }, qv: function (q) { return q * 60000; }, qu: " L/min", fP: function (pq) { return (pq / 1000).toFixed(1) + " kW"; },
+          fV: function (q) { return (q * 60e6 * 1.1 / 1800).toFixed(1) + " cm³/rev"; }, fd: function (d) { return (d * 1000).toFixed(1) + " mm"; }, fR: function (q) { return (3 * q * 60000 * 1.1).toFixed(0) + " L"; }, capW: "900 N",
+          txt: "Loss in the valves and the lines: 1.0 MPa. Relief valve setting: 15% above the pressure setting of the pump." }
+  };
+  var U = SYS.us, st = { l: 0, e: 1, p: 2000 }, G, D, lastKey = "";
+  var PH = [[1, "grip"], [4, "lift", 1], [4, "ext", 1], [2, "rot", 1], [2, "lift", -1], [1, "grip"], [2, "lift", 1], [4, "ext", -1], [2, "rot", -1], [4, "lift", -1]];
+  function Llift(th) { return Math.sqrt(U.c * U.c + U.b * U.b + 2 * U.c * U.b * Math.sin(th)); }
+  function design() {
+    var g = {}; g.thPick = Math.asin((U.ch + U.g - U.Hc) / U.R0);
+    var dy = U.hp + U.ch + U.g - U.Hc, Rp = Math.sqrt(U.xp * U.xp + dy * dy); g.E = Rp - U.R0; g.thPl = Math.atan2(dy, U.xp); g.thUp = Math.PI / 6; G = g;
+    var Al = U.area(U.lb[st.l][0]), Ala = Al - U.area(U.lb[st.l][1]), Ae = U.area(U.eb[st.e][0]), Aea = Ae - U.area(U.eb[st.e][1]);
+    var th = [g.thPick, g.thPick, g.thUp, g.thUp, g.thUp, g.thPl, g.thPl, g.thUp, g.thUp, g.thUp, g.thPick], e = [0, 0, 0, g.E, g.E, g.E, g.E, g.E, 0, 0, 0];
+    var d = { steps: [], pts: [], pmax: 0, qmax: 0, ql: 0, qe: 0, qr: 0, Pu: 0, Eu: 0, Ep: 0, ret: 0 }, t0 = 0, pset = st.p * (U === SYS.us ? 1 : 1e6);
+    PH.forEach(function (ph, k) {
+      var dur = ph[0], act = ph[1], dir = ph[2] || 0, q = 0, ret = 0, i, n = 24;
+      if (act === "lift") { var v = Math.abs(Llift(th[k + 1]) - Llift(th[k])) / dur; q = v * (dir > 0 ? Al : Ala); ret = v * (dir > 0 ? Ala : Al); }
+      else if (act === "ext") { var ve = g.E / dur; q = ve * (dir > 0 ? Ae : Aea); ret = ve * (dir > 0 ? Aea : Ae); }
+      else if (act === "rot") { q = U.Vm * 0.25 / dur; ret = q; }
+      for (i = 0; i <= n; i++) {
+        var x = i / n, thh = th[k] + (th[k + 1] - th[k]) * x, ee = e[k] + (e[k + 1] - e[k]) * x, loaded = (k >= 1 && k <= 4) || (k === 0 && x > 0.5) || (k === 5 && x < 0.5), Wl = loaded ? U.W : 0;
+        var Rr = U.R0 + ee, M = (Wl + U.Wg) * Rr * Math.cos(thh) + U.Wb * Rr / 2 * Math.cos(thh), F = M / (U.c * U.b * Math.cos(thh) / Llift(thh)), pl = F / Al;
+        var Wt = Wl + U.Wg + U.Wi, Fe = dir >= 0 ? Wt * Math.sin(thh) + U.mu * Wt * Math.cos(thh) : U.mu * Wt * Math.cos(thh) - Wt * Math.sin(thh);
+        var pa = act === "lift" ? (dir > 0 ? pl : 0) : act === "ext" ? Math.max(0, Fe) / (dir > 0 ? Ae : Aea) : act === "rot" ? U.pm(U.Tm, U.Vm) : 0;
+        d.pts.push([t0 + dur * x, pl]); d.pmax = Math.max(d.pmax, pl); d.Pu = Math.max(d.Pu, pa * q);
+        if (i < n) { d.Eu += pa * q * dur / n; d.Ep += pset * q * dur / n; }
+      }
+      d.steps.push({ t0: t0, dur: dur, act: act, q: q }); d.qmax = Math.max(d.qmax, q); d.ret = Math.max(d.ret, ret);
+      if (act === "lift") d.ql = Math.max(d.ql, q); if (act === "ext") d.qe = Math.max(d.qe, q); if (act === "rot") d.qr = Math.max(d.qr, q);
+      t0 += dur;
+    });
+    d.T = t0; d.pset = pset; d.req = 1.3 * d.pmax + U.loss; d.rel = 1.15 * pset; d.Pp = pset * d.qmax; d.drive = pset * d.qmax * 1.1 / 0.85; d.eff = d.Ep > 0 ? d.Eu / d.Ep : 0;
+    d.dia = [d.qmax * 1.1, d.ret, d.qmax * 1.1].map(function (q, i) { return Math.sqrt(4 * q / (Math.PI * U.vel[i])); });
+    D = d; return d;
+  }
+  function draw(d) {
+    var FS = H.fit("pic", 1100, 430, 14, 16), g = "", x0 = 70, x1 = 560, X = function (t) { return x0 + (x1 - x0) * t / d.T; };
+    // ----- chart 1: pressure of the lift cylinder -----
+    var yb = 200, yt = 56, Y = function (p) { return yb - (yb - yt) * Math.min(1, p / U.pax); };
+    g += T(x0, 30, "Pressure of the lift cylinder during one cycle", "start", ' font-weight="700"');
+    g += '<path d="M' + x0 + ',' + (yt - 6) + ' V' + yb + ' H' + x1 + '" stroke="#24292f" stroke-width="1.5" fill="none"/>';
+    var pth = ""; d.pts.forEach(function (p, i) { pth += (i ? " L" : "M") + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1); });
+    g += '<path d="' + pth + ' L' + x1 + ',' + yb + ' H' + x0 + ' z" fill="#f6e7b0"/><path d="' + pth + '" stroke="#8a5a00" stroke-width="2.5" fill="none"/>';
+    [[d.rel, "#8b949e", "4 4", "Relief valve setting"], [d.pset, "#163F5C", "", "Pressure setting of the pump"], [d.req, "#b42318", "7 4", "Required pressure"]].forEach(function (l) {
+      if (l[0] <= U.pax) g += '<line x1="' + x0 + '" y1="' + Y(l[0]).toFixed(1) + '" x2="' + x1 + '" y2="' + Y(l[0]).toFixed(1) + '" stroke="' + l[1] + '" stroke-width="2"' + (l[2] ? ' stroke-dasharray="' + l[2] + '"' : "") + '/>';
+    });
+    g += T(x0 - 6, yb + 4, "0", "end") + T(x0 - 6, yt + 4, U === SYS.us ? "3,000" : "20", "end") + T(x0 - 6, yt + 4 + 1.1 * FS, U === SYS.us ? "psi" : "MPa", "end");
+    // ----- chart 2: flow rate of each step -----
+    var yb2 = 384, yt2 = 262, qs = function (q) { return U.qv(q); }, Y2 = function (q) { return yb2 - (yb2 - yt2) * Math.min(1, qs(q) / U.qax); };
+    g += T(x0, 240, "Flow rate of each step", "start", ' font-weight="700"') + '<rect x="330" y="229" width="14" height="12" fill="' + CL + '" stroke="#24292f"/>' + T(349, 240, "Lift") + '<rect x="392" y="229" width="14" height="12" fill="' + CE + '" stroke="#24292f"/>' + T(411, 240, "Extension") + '<rect x="494" y="229" width="14" height="12" fill="' + CR + '" stroke="#24292f"/>' + T(513, 240, "Rotator");
+    d.steps.forEach(function (s, k) {
+      var xa = X(s.t0), xb = X(s.t0 + s.dur);
+      if (s.q > 0) g += '<rect x="' + xa.toFixed(1) + '" y="' + Y2(s.q).toFixed(1) + '" width="' + (xb - xa).toFixed(1) + '" height="' + (yb2 - Y2(s.q)).toFixed(1) + '" fill="' + (s.act === "lift" ? CL : s.act === "ext" ? CE : CR) + '" stroke="#24292f" stroke-width="1"/>';
+      g += '<line x1="' + xa.toFixed(1) + '" y1="' + yb2 + '" x2="' + xa.toFixed(1) + '" y2="' + (yb2 + 5) + '" stroke="#24292f"/><line x1="' + xa.toFixed(1) + '" y1="' + yt + '" x2="' + xa.toFixed(1) + '" y2="' + yb + '" stroke="#d0d7de" stroke-width="1"/>' + T((xa + xb) / 2, yb2 + 1.25 * FS, k + 1, "middle");
+    });
+    g += '<path d="M' + x0 + ',' + (yt2 - 6) + ' V' + yb2 + ' H' + x1 + '" stroke="#24292f" stroke-width="1.5" fill="none"/>';
+    if (qs(d.qmax * 1.1) <= U.qax) g += '<line x1="' + x0 + '" y1="' + Y2(d.qmax * 1.1).toFixed(1) + '" x2="' + x1 + '" y2="' + Y2(d.qmax * 1.1).toFixed(1) + '" stroke="#163F5C" stroke-width="2"/>';
+    g += T(x0 - 6, yb2 + 4, "0", "end") + T(x0 - 6, yt2 + 4, U.qax, "end") + T(x0 - 6, yt2 + 4 + 1.1 * FS, U === SYS.us ? "gpm" : "L/min", "end") + T(x1, yb2 + 2.45 * FS, "Step of the cycle. Blue line: the pump", "end");
+    // ----- bars -----
+    g += '<line x1="590" y1="20" x2="590" y2="420" stroke="#d0d7de"/>';
+    var bx = 612, bw = 470, sp = bw / U.pax, by = 58;
+    g += T(bx, 30, "Pressure", "start", ' font-weight="700"');
+    var a = Math.min(bw, d.pmax * sp), b2 = Math.min(bw, 1.3 * d.pmax * sp), c2 = Math.min(bw, d.req * sp);
+    g += '<rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="22" fill="#f6f8fa" stroke="#d0d7de"/><rect x="' + bx + '" y="' + by + '" width="' + a.toFixed(1) + '" height="22" fill="#e3b341" stroke="#24292f"/><rect x="' + (bx + a).toFixed(1) + '" y="' + by + '" width="' + (b2 - a).toFixed(1) + '" height="22" fill="#f6e7b0" stroke="#24292f"/><rect x="' + (bx + b2).toFixed(1) + '" y="' + by + '" width="' + (c2 - b2).toFixed(1) + '" height="22" fill="#c3cad1" stroke="#24292f"/>';
+    var xs = bx + Math.min(bw, d.pset * sp), xr = bx + Math.min(bw, d.rel * sp), ok = d.pset >= d.req;
+    g += '<line x1="' + xs.toFixed(1) + '" y1="' + (by - 8) + '" x2="' + xs.toFixed(1) + '" y2="' + (by + 30) + '" stroke="#163F5C" stroke-width="3"/>' + (d.rel <= U.pax ? '<line x1="' + xr.toFixed(1) + '" y1="' + (by - 8) + '" x2="' + xr.toFixed(1) + '" y2="' + (by + 30) + '" stroke="#8b949e" stroke-width="3" stroke-dasharray="4 3"/>' : "");
+    g += T(bx, by + 22 + 1.3 * FS, "Load: " + U.fp(d.pmax) + ". With the factor: " + U.fp(1.3 * d.pmax) + ". With the losses: " + U.fp(d.req));
+    g += T(bx, by + 22 + 2.55 * FS, "Pump: " + U.fp(d.pset) + " (blue line). Margin: " + (ok ? "+" : "") + Math.round((d.pset / d.req - 1) * 100) + "%", "start", ' font-weight="700" fill="' + (ok ? "#1a7f37" : "#b42318") + '"');
+    // flow rate bars
+    var fy = 168, sq = (bw - 110) / U.qax;
+    g += T(bx, fy - 10, "Largest flow rate of each actuator", "start", ' font-weight="700"');
+    [["Lift", d.ql, CL], ["Extension", d.qe, CE], ["Rotator", d.qr, CR]].forEach(function (r, i) {
+      var y = fy + i * 26, w = Math.min(bw - 110, qs(r[1]) * sq);
+      g += T(bx, y + 15, r[0]) + '<rect x="' + (bx + 84) + '" y="' + y + '" width="' + w.toFixed(1) + '" height="18" fill="' + r[2] + '" stroke="#24292f"/>' + T(bx + 90 + w, y + 15, qs(r[1]).toFixed(1) + U.qu);
+    });
+    g += T(bx, fy + 3 * 26 + 14, "Pump, with 10%: " + qs(d.qmax * 1.1).toFixed(1) + U.qu, "start", ' font-weight="700"');
+    // power bars
+    var py = 304, pmaxAx = Math.max(d.Pp, d.Pu) * 1.05, spw = (bw - 150) / pmaxAx;
+    g += T(bx, py - 10, "Largest power", "start", ' font-weight="700"');
+    [["Actuators use", d.Pu, "#1a7f37"], ["Pump delivers", d.Pp, "#b42318"]].forEach(function (r, i) {
+      var y = py + i * 26, w = r[1] * spw;
+      g += T(bx, y + 15, r[0]) + '<rect x="' + (bx + 112) + '" y="' + y + '" width="' + w.toFixed(1) + '" height="18" fill="' + r[2] + '" opacity="0.75" stroke="#24292f"/>' + T(bx + 118 + w, y + 15, U.fP(r[1]));
+    });
+    g += T(bx, py + 2 * 26 + 16, "Energy of one cycle that the actuators use: " + Math.round(d.eff * 100) + "%", "start", ' font-weight="700"') + T(bx, py + 2 * 26 + 16 + 1.25 * FS, "The remainder becomes heat in the valves.");
+    $("sys").innerHTML = g;
+  }
+  function describe(d) {
+    var q = function (x) { return U.qv(x).toFixed(1) + U.qu; };
+    var rows = [["Required pressure", U.fp(d.req)], ["Margin of the pump setting", Math.round((d.pset / d.req - 1) * 100) + "%"], ["Flow rate of the pump", q(d.qmax * 1.1)], ["Displacement of the pump at 1,800 rpm", U.fV(d.qmax)],
+      ["Power of the drive", U.fP(d.drive)], ["Energy that the actuators use", Math.round(d.eff * 100) + "%"], ["Pressure line, inside diameter", "at least " + U.fd(d.dia[0])], ["Return line, inside diameter", "at least " + U.fd(d.dia[1])], ["Inlet line of the pump, inside diameter", "at least " + U.fd(d.dia[2])], ["Volume of oil in the reservoir", U.fR(d.qmax)]];
+    $("out").innerHTML = rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; }).join("");
+    var m, bad = false, r = d.pset / d.req, others = Math.max(d.ql, d.qr), bal = d.qe / Math.max(others, 1e-12);
+    if (r < 1) { bad = true; m = "The pressure setting of the pump is below the required pressure. With acceleration, friction or a heavier crate, the lift cylinder cannot raise the extended boom. Increase the setting, or select a larger bore for the lift cylinder."; }
+    else {
+      m = r > 1.35 ? "The pressure setting of the pump is far above the required pressure. The design functions, but the valves throttle the difference in every step. " : "The pressure setting of the pump is above the required pressure with a suitable margin. ";
+      m += bal > 2 ? "The extension cylinder requires much more flow than the other actuators, so it determines the size of the pump. A smaller bore reduces the pump, the drive and the lines." : bal < 0.5 ? "The lift cylinder now requires the largest flow rate. Compare the two bores again." : "The largest flow rates of the two cylinders are similar, so the pump is used well.";
+    }
+    var el = $("status"); el.className = "status" + (bad ? " stall" : ""); el.textContent = m;
+  }
+  function update() { var d = design(); draw(d); describe(d); H.report(); }
+  function buttons(id, list, key) {
+    $(id).innerHTML = list.map(function (b, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (st[key] === i) + '">' + b[0] + U.bu + '</button>'; }).join("");
+    $(id).querySelectorAll("button").forEach(function (bn) { bn.addEventListener("click", function () { st[key] = +bn.getAttribute("data-i"); buttons(id, list, key); update(); }); });
+  }
+  var setP = H.slider("P", function (v) { st.p = v; if (G) update(); });
+  function reset() { st.l = 0; st.e = 1; buttons("lb", U.lb, "l"); buttons("eb", U.eb, "e"); G = null; setP(U.ps[3]); H.clearPredict(); update(); }
+  H.units(function (k) { U = SYS[k]; setP.range(U.ps); $("sysTxt").textContent = U.txt; $("capW").textContent = U.capW; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { if (G) update(); };
+  H.predict("down", "Correct.", "Not quite. It decreases.",
+    "The flow rate of a step is the piston area multiplied by the stroke, divided by the time. The stroke and the time are given by the task. A smaller bore has a smaller area, so the same motion requires less oil. The pressure of this cylinder increases, but it is far below the pressure of the lift cylinder. Test it: select the smallest bore for the extension cylinder.");
+  window.__size = { get: function () { return D; }, set: function (v) { if (v.l !== undefined) st.l = v.l; if (v.e !== undefined) st.e = v.e; buttons("lb", U.lb, "l"); buttons("eb", U.eb, "e"); if (v.p !== undefined) setP(v.p); update(); } };
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>

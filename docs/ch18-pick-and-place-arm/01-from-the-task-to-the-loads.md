@@ -108,7 +108,7 @@ The lift cylinder determines the pressure of the system. The extension cylinder 
 
 ## The power of the cycle
 
-The power that an actuator uses is the pressure at the actuator multiplied by its flow rate. The largest value in this cycle is approximately 0.8 hp (0.6 kW), while the lift cylinder raises the crate.
+The power that an actuator uses is the pressure at the actuator multiplied by its flow rate. The largest value in this cycle is approximately 0.6 hp (0.5 kW), while the lift cylinder raises the crate.
 
 The product of the largest pressure and the largest flow rate is much larger: 1,360 psi at 5.4 gpm is 4.3 hp (8.6 MPa at 22.3 L/min is 3.2 kW). This product is the **corner power**. The machine never uses it, because the largest pressure and the largest flow rate belong to different steps.
 
