@@ -6,7 +6,4 @@ This chapter has 3 lessons:
 
 1. [17.1 The Sprayer Boom: A Height That Follows the Ground](01-the-sprayer-boom.md)
 2. [17.2 The Proportional Valve and the Sensors](02-proportional-valve-and-sensors.md)
-
-Lesson to come in this chapter:
-
-- Folding the boom: two cylinders in sequence and in synchronism
+3. [17.3 Folding the Boom: Cylinders in Sequence and in Synchronism](03-folding-the-boom.md)

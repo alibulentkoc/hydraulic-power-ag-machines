@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The fold of a sprayer boom</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>The fold of a sprayer boom</h1>
+    <p class="muted">Select the components of the circuit and the loads. Then select Fold, and observe the order of the sections and the two wings. Simplified model.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The two wings are connected to the DCV by a tee, without a flow divider. Wind adds load to the right wing. How do the two outer sections fold?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="both"> Together, at one half of the speed</label>
+    <label><input type="radio" name="pred" value="left"> The left one folds completely, and then the right one</label>
+    <label><input type="radio" name="pred" value="right"> The right one folds first</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Between the wings</legend>
+    <div class="lever"><button type="button" data-div="div" aria-pressed="true">Flow divider</button><button type="button" data-div="tee" aria-pressed="false">Tee</button></div>
+  </fieldset>
+  <fieldset>
+    <legend>Sequence valves</legend>
+    <div class="lever"><button type="button" data-seq="on" aria-pressed="true">Installed</button><button type="button" data-seq="off" aria-pressed="false">Removed</button></div>
+  </fieldset>
+  <fieldset>
+    <legend>Load of the outer sections</legend>
+    <div class="row"><input type="range" id="Or" aria-label="Load of the outer sections, slider" style="width:76px"><input type="number" id="On" aria-label="Load of the outer sections"><span class="unit" id="Ou">psi</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Wind load on the right wing</legend>
+    <div class="row"><input type="range" id="Wr" aria-label="Wind load on the right wing, slider" style="width:76px"><input type="number" id="Wn" aria-label="Wind load on the right wing"><span class="unit" id="Wu">psi</span></div>
+  </fieldset>
+  <button type="button" id="fold">Fold</button>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The sprayer from above, and the fold circuit of the left wing with symbols in the style of ISO 1219 (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 1100 430" role="img" aria-label="Left: a sprayer from above. Each wing of the boom has an inner section and an outer section. The outer section folds back onto the inner section, and the inner section then swings forward beside the sprayer. Right: the circuit. A pump and a directional control valve supply a flow divider or a tee, with one outlet for each wing. The circuit of the left wing is drawn: the outer fold cylinder is connected directly, and the inner fold cylinder is connected through a sequence valve with a check valve in parallel. The circuit of the right wing is the same. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Gold = oil under pressure. Blue = oil at the pressure of the reservoir. The labels and the table state the same conditions in words. The two parts of the drawing move together. Only the circuit of the left wing is drawn. The circuit of the right wing is the same. The animation shows the fold. For the unfold, the order is the reverse, and the circuit has a second pair of sequence valves, which is not drawn. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>At this moment</caption>
+      <tbody id="out" data-tiles="0,1,2,5"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The load of a section is given as the pressure that its cylinder requires, and it is constant during the stroke. All four cylinders have the same size. The pump delivers its full flow rate until the pressure reaches its setting. The flow divider divides exactly into two halves. An open sequence valve holds the pressure at its inlet at its setting or above. These are example values, not the data of a specific sprayer.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var LO = "#7fb0e0", TR = "#e3b341", K = ' stroke="#24292f" stroke-width="2" fill="none"', S = ' stroke="#24292f" stroke-width="1.5"';
+  var SYS = {
+    us: { pi: 1000, ps: 1500, pset: 2500, Q: 8, o: [300, 1800, 100, 600, "psi"], w: [0, 600, 100, 0, "psi"], qu: " gpm", fp: function (p) { return fmt(Math.round(p)) + " psi"; },
+          txt: "Load of each inner section: 1,000 psi. Setting of the sequence valves: 1,500 psi. Pump: 8 gpm, with a pressure setting of 2,500 psi." },
+    si: { pi: 7, ps: 10, pset: 17, Q: 30, o: [2, 12, 0.5, 4, "MPa"], w: [0, 4, 0.5, 0, "MPa"], qu: " L/min", fp: function (p) { return p.toFixed(1) + " MPa"; },
+          txt: "Load of each inner section: 7 MPa. Setting of the sequence valves: 10 MPa. Pump: 30 L/min, with a pressure setting of 17 MPa." }
+  };
+  var U = SYS.us, st = { o: 600, w: 0, div: "div", seq: "on" }, run = false, phase = 0, last = null, lastT = 0, tNow = 0;
+  var W, flags;
+  function clear() { W = { L: { o: 0, i: 0 }, R: { o: 0, i: 0 } }; flags = { order: false, sync: false }; tNow = 0; run = false; }
+  // the cylinder of a wing that moves next, and the pressure that the wing requires
+  function next(w, d) {
+    var c = [];
+    if (w.o < 1) c.push(["o", st.o + d]);
+    if (w.i < 1) c.push(["i", st.seq === "on" ? Math.max(U.ps, U.pi + d) : U.pi + d]);
+    if (!c.length) return null;
+    c.sort(function (a, b) { return a[1] - b[1]; });
+    return { cyl: c[0][0], p: c[0][1] };
+  }
+  function state() {
+    var r = { nL: run ? next(W.L, 0) : null, nR: run ? next(W.R, st.w) : null, qL: 0, qR: 0, p: U.pset };
+    if (!run) return r;
+    if (!r.nL && !r.nR) { r.p = U.pset; return r; }
+    if (st.div === "div") {
+      if (r.nL) r.qL = 0.5; if (r.nR) r.qR = 0.5;
+      r.p = Math.max(r.nL ? r.nL.p : 0, r.nR ? r.nR.p : 0);
+    } else {
+      var pl = r.nL ? r.nL.p : Infinity, pr = r.nR ? r.nR.p : Infinity;
+      if (pl === pr) { r.qL = r.qR = 0.5; } else if (pl < pr) r.qL = 1; else r.qR = 1;
+      r.p = Math.min(pl, pr);
+    }
+    return r;
+  }
+  function step(dt) {
+    var r = state();
+    if (run) {
+      tNow += dt;
+      if (r.nL) W.L[r.nL.cyl] = Math.min(1, W.L[r.nL.cyl] + r.qL * dt / 2.5);
+      if (r.nR) W.R[r.nR.cyl] = Math.min(1, W.R[r.nR.cyl] + r.qR * dt / 2.5);
+      [W.L, W.R].forEach(function (w) { if (w.i > 0.03 && w.o < 0.97) flags.order = true; });
+      if (Math.abs(W.L.o + W.L.i - W.R.o - W.R.i) > 0.3) flags.sync = true;
+      if (!r.nL && !r.nR) { run = false; }
+    }
+    return r;
+  }
+  function tank(x, y) { return '<path d="M' + (x - 13) + ',' + y + ' v11 h26 v-11"' + K + '/>'; }
+  function wing(px, py, sgn, w) {
+    var th = w.i * Math.PI / 2, ph = w.o * Math.PI, Li = 106, Lo = 100;
+    var x1 = px + sgn * Li * Math.cos(th), y1 = py - Li * Math.sin(th), a2 = th + ph, x2 = x1 + sgn * Lo * Math.cos(a2), y2 = y1 - Lo * Math.sin(a2);
+    return '<line x1="' + px + '" y1="' + py + '" x2="' + x1.toFixed(1) + '" y2="' + y1.toFixed(1) + '" stroke="#24292f" stroke-width="13" stroke-linecap="round"/><line x1="' + px + '" y1="' + py + '" x2="' + x1.toFixed(1) + '" y2="' + y1.toFixed(1) + '" stroke="#2f6b3a" stroke-width="9" stroke-linecap="round"/>' +
+      '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#24292f" stroke-width="9" stroke-linecap="round"/><line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#8fc79a" stroke-width="5" stroke-linecap="round"/>' +
+      '<circle cx="' + px + '" cy="' + py + '" r="6" fill="#24292f"/><circle cx="' + x1.toFixed(1) + '" cy="' + y1.toFixed(1) + '" r="5" fill="#24292f"/>';
+  }
+  function cyl(y, f, feedCol, moving) {
+    var px = 856 + 80 * f, g = '<rect x="850" y="' + y + '" width="130" height="34" fill="#ffffff" stroke="#24292f" stroke-width="2"/><rect x="851" y="' + (y + 2) + '" width="' + (px - 851).toFixed(1) + '" height="30" fill="' + feedCol + '" opacity="0.55"/>';
+    return g + '<rect x="' + px.toFixed(1) + '" y="' + (y + 1) + '" width="10" height="32" fill="#57606a"' + S + '/><rect x="' + (px + 10).toFixed(1) + '" y="' + (y + 13) + '" width="90" height="8" fill="#d8dee4"' + S + '/>';
+  }
+  function draw(r) {
+    var FS = H.fit("pic", 1100, 430, 14, 16), g = "";
+    // ----- sprayer from above -----
+    g += '<rect x="10" y="40" width="520" height="380" fill="#eef4e8" stroke="#d0d7de"/>';
+    [[236, 150], [292, 150], [236, 330], [292, 330]].forEach(function (p) { g += '<rect x="' + (p[0] - 12) + '" y="' + (p[1] - 26) + '" width="24" height="52" rx="5" fill="#3a3f45"/>'; });
+    g += '<rect x="240" y="120" width="60" height="270" rx="12" fill="#e9eef2"' + S + '/><rect x="246" y="92" width="48" height="46" rx="8" fill="#b42318"' + S + '/><rect x="252" y="98" width="36" height="14" rx="3" fill="#cfe3f5"' + S + '/>';
+    g += '<rect x="226" y="352" width="88" height="10" fill="#57606a"' + S + '/>';
+    g += wing(226, 357, -1, W.L) + wing(314, 357, 1, W.R);
+    g += T(270, 80, "Front", "middle") + T(16, 62, "Left wing", "start", ' font-weight="700"') + T(524, 62, "Right wing", "end", ' font-weight="700"');
+    g += T(16, 62 + 1.3 * FS, "Outer section: " + Math.round(W.L.o * 100) + "% folded") + T(16, 62 + 2.5 * FS, "Inner section: " + Math.round(W.L.i * 100) + "% folded");
+    g += T(524, 62 + 1.3 * FS, "Outer section: " + Math.round(W.R.o * 100) + "% folded", "end") + T(524, 62 + 2.5 * FS, "Inner section: " + Math.round(W.R.i * 100) + "% folded", "end");
+    g += T(270, 412, "Time: " + tNow.toFixed(1) + " s", "middle");
+    // ----- circuit -----
+    g += '<line x1="548" y1="20" x2="548" y2="420" stroke="#d0d7de"/>';
+    var fl = r.qL > 0, fr = r.qR > 0, any = fl || fr, nL = r.nL, mo = fl && nL && nL.cyl === "o", mi = fl && nL && nL.cyl === "i", hot = run ? TR : LO;
+    var pL = !run ? 0 : nL ? (fl ? (st.div === "div" ? nL.p : r.p) : r.p) : r.p;
+    // pump, DCV, reservoirs
+    g += H.pipe([[610, 414], [610, 402]], LO, any, phase, 5) + H.pipe([[610, 374], [610, 372], [676, 372], [676, 354]], TR, any, phase, 5);
+    g += H.pipe([[676, 318], [676, 298]], hot, any, phase, 5) + H.pipe([[1075, 112], [1075, 306], [704, 306], [704, 318]], LO, fl, phase, 5) + H.pipe([[704, 354], [704, 366]], LO, any, phase, 5);
+    // to the right wing and to the left wing
+    g += H.pipe([[666, 262], [666, 236], [600, 236]], hot, fr, phase, 5) + '<path d="M590,236 l11,-6 v12 z" fill="#24292f"/>';
+    g += H.pipe([[686, 262], [686, 252], [740, 252], [740, 77], [850, 77]], hot, fl, phase, 5);
+    g += H.pipe([[740, 197], [775, 197]], hot, mi, phase, 5) + H.pipe([[815, 197], [850, 197]], mi || W.L.i > 0 ? hot : LO, mi, phase, 5);
+    if (st.seq === "on") g += H.pipe([[750, 197], [750, 245], [835, 245], [835, 197]], W.L.i > 0 || mi ? hot : LO, 0, phase, 4) + '<circle cx="750" cy="197" r="3.5" fill="#24292f"/><circle cx="835" cy="197" r="3.5" fill="#24292f"/>';
+    g += H.pipe([[965, 94], [965, 112], [1075, 112]], LO, mo, phase, 5) + H.pipe([[965, 214], [965, 236], [1075, 236]], LO, mi, phase, 5);
+    g += '<circle cx="740" cy="197" r="4" fill="#24292f"/><circle cx="1075" cy="236" r="4" fill="#24292f"/>';
+    // divider or tee
+    if (st.div === "div") {
+      g += '<rect x="652" y="262" width="48" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M676,298 V290 H666 V262 M676,290 H686 V262"' + K + '/>';
+      [666, 686].forEach(function (x) { g += '<path d="M' + (x - 6) + ',268 Q' + (x - 1) + ',275 ' + (x - 6) + ',282 M' + (x + 6) + ',268 Q' + (x + 1) + ',275 ' + (x + 6) + ',282"' + K + ' stroke-width="1.6"/>'; });
+      g += T(644, 276, "Flow", "end") + T(644, 276 + 1.15 * FS, "divider", "end");
+    } else {
+      g += H.pipe([[676, 298], [676, 284], [666, 284], [666, 262]], hot, fr, phase, 5) + H.pipe([[676, 284], [686, 284], [686, 262]], hot, fl, phase, 5) + '<circle cx="676" cy="284" r="4.5" fill="#24292f"/>' + T(650, 290, "Tee", "end");
+    }
+    g += T(560, 226, "To the right wing");
+    // sequence valve (or a plain line), check valve
+    if (st.seq === "on") {
+      g += H.pvalve(795, 197, { rot: -90, pilot: "in", open: mi });
+      g += '<path d="M799,145 H826 V152" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/><path d="M818,152 v7 h16 v-7"' + K + '/>';
+      g += T(752, 132, "Sequence valve: " + U.fp(U.ps));
+      g += '<path d="M803,237 L791,245 L803,253"' + K + '/><circle cx="798" cy="245" r="4.5" fill="#ffffff" stroke="#24292f" stroke-width="2"/>' + T(752, 270, "Check valve");
+    } else {
+      g += H.pipe([[775, 197], [815, 197]], hot, mi, phase, 5) + T(752, 220, "No sequence") + T(752, 220 + 1.15 * FS, "valve");
+    }
+    // cylinders
+    g += cyl(60, W.L.o, hot) + cyl(180, W.L.i, mi || W.L.i > 0 ? hot : LO);
+    g += T(850, 50, "Outer fold cylinder: " + Math.round(W.L.o * 100) + "%") + T(850, 170, "Inner fold cylinder: " + Math.round(W.L.i * 100) + "%");
+    // DCV, on/off, with solenoids and springs
+    var xa = 668 + (run ? 44 : 0), yv = 318, x1 = xa - 44, x3 = xa + 44;
+    function box(x) { return '<rect x="' + x + '" y="' + yv + '" width="44" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/>'; }
+    g += box(x1) + box(xa) + box(x3);
+    g += '<path d="M' + (x1 + 8) + ',' + (yv + 32) + ' V' + (yv + 8) + ' M' + (x1 + 36) + ',' + (yv + 4) + ' V' + (yv + 28) + '"' + K + '/><path d="M' + (x1 + 8) + ',' + (yv + 2) + ' l-4,8 h8 z M' + (x1 + 36) + ',' + (yv + 34) + ' l-4,-8 h8 z" fill="#24292f"/>';
+    g += '<path d="M' + (xa + 8) + ',' + (yv + 36) + ' v-9 m-5,0 h10 M' + (xa + 36) + ',' + (yv + 36) + ' v-9 m-5,0 h10 M' + (xa + 8) + ',' + yv + ' v9 m-5,0 h10 M' + (xa + 36) + ',' + yv + ' v9 m-5,0 h10"' + K + '/>';
+    g += '<path d="M' + (x3 + 8) + ',' + (yv + 34) + ' L' + (x3 + 33) + ',' + (yv + 7) + ' M' + (x3 + 8) + ',' + (yv + 2) + ' L' + (x3 + 33) + ',' + (yv + 29) + '"' + K + '/><path d="M' + (x3 + 36) + ',' + (yv + 2) + ' l-9,3 l6,6 z M' + (x3 + 36) + ',' + (yv + 34) + ' l-3,-9 l-6,6 z" fill="#24292f"/>';
+    [[xa - 68, run], [xa + 88, false]].forEach(function (e, k) {
+      var sx = e[0];
+      g += '<rect x="' + sx + '" y="' + yv + '" width="24" height="18" fill="' + (e[1] ? "#f2a93b" : "#ffffff") + '" stroke="#24292f" stroke-width="2"/><line x1="' + (sx + (k ? 6 : 18)) + '" y1="' + yv + '" x2="' + (sx + (k ? 18 : 6)) + '" y2="' + (yv + 18) + '" stroke="#24292f" stroke-width="1.5"/>';
+      g += '<path d="M' + sx + ',' + (yv + 27) + ' l3,-6 l6,12 l6,-12 l6,12 l3,-6"' + K + ' stroke-width="1.6"/>';
+    });
+    g += tank(704, 366) + tank(610, 402);
+    g += '<circle cx="610" cy="388" r="14" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M610,374 l-6,10 h12 z" fill="#24292f"/><path d="M590,406 L628,372"' + K + ' stroke-width="1.6"/><path d="M633,367 l-10,2 l6,7 z" fill="#24292f"/>';
+    g += T(850, 348, "DCV: " + (run ? "fold" : "center position")) + T(850, 348 + 1.3 * FS, "Pump: " + U.fp(r.p), "start", ' font-weight="700"') + T(850, 348 + 2.6 * FS, "Pressure-compensated pump");
+    g += T(560, 40, "Line to the left wing: " + U.fp(pL), "start", ' font-weight="700"');
+    $("sys").innerHTML = g;
+  }
+  function wtxt(w, q, n) { return (w.o >= 1 && w.i >= 1) ? "Folded" : !run ? (w.o + w.i > 0 ? "Stopped" : "Unfolded") : q > 0 ? (n.cyl === "o" ? "Outer section moves" : "Inner section moves") : "Waits"; }
+  function describe(r) {
+    var done = W.L.o >= 1 && W.L.i >= 1 && W.R.o >= 1 && W.R.i >= 1;
+    var rows = [["Left wing", wtxt(W.L, r.qL, r.nL)], ["Right wing", wtxt(W.R, r.qR, r.nR)], ["Pressure at the pump", U.fp(r.p)], ["Flow rate to the left wing", (r.qL * U.Q).toFixed(1) + U.qu], ["Flow rate to the right wing", (r.qR * U.Q).toFixed(1) + U.qu], ["Time", tNow.toFixed(1) + " s"]];
+    $("out").innerHTML = rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; }).join("");
+    var t, bad = flags.order || flags.sync;
+    if (!run && !done && tNow === 0) t = "The boom is unfolded. Select Fold. The outer sections must fold first, and the two wings must move together.";
+    else {
+      t = flags.order ? "Wrong order: an inner section moves while its outer section is not yet folded. The wing then swings forward at its full length. On a real sprayer, the outer section strikes the ground or the cab. " : "The order is correct: each outer section folds before its inner section moves. ";
+      t += flags.sync ? "The two wings do not move together: the oil flows to the wing that requires the lower pressure. The weight of the boom is on one side of the sprayer, and the frame is twisted." : "The two wings move together.";
+      if (done) t += " The fold is complete after " + tNow.toFixed(1) + " s. The pump is at its pressure setting, and it delivers almost no flow.";
+    }
+    var el = $("status"); el.className = "status" + (bad ? " stall" : ""); el.textContent = t;
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+    var r = step(H.still ? 0.05 : dt); if (run) phase += dt * 60;
+    draw(r);
+    if (ts - lastT > 250) { lastT = ts; describe(r); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  var setO = H.slider("O", function (v) { st.o = v; }), setW = H.slider("W", function (v) { st.w = v; });
+  function setBtn(attr, v) { document.querySelectorAll("[" + attr + "]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === v)); }); }
+  document.querySelectorAll("[data-div]").forEach(function (b) { b.addEventListener("click", function () { st.div = b.getAttribute("data-div"); setBtn("data-div", st.div); clear(); }); });
+  document.querySelectorAll("[data-seq]").forEach(function (b) { b.addEventListener("click", function () { st.seq = b.getAttribute("data-seq"); setBtn("data-seq", st.seq); clear(); }); });
+  $("fold").addEventListener("click", function () { clear(); run = true; });
+  function reset() { setO(U.o[3]); setW(U.w[3]); st.div = "div"; st.seq = "on"; setBtn("data-div", "div"); setBtn("data-seq", "on"); clear(); H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; setO.range(U.o); setW.range(U.w); $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastT = 0; };
+  H.predict("left", "Correct.", "Not quite. The left one folds completely, and then the right one.",
+    "A tee does not divide a flow rate. The oil flows to the cylinder that requires the lower pressure, and this is the left outer cylinder. The right outer cylinder moves only after the left one has reached its end. Test it: select Tee, add a wind load and select Fold.");
+  window.__fold = { set: function (v) { if (v.o !== undefined) setO(v.o); if (v.w !== undefined) setW(v.w); if (v.div) { st.div = v.div; setBtn("data-div", v.div); } if (v.seq) { st.seq = v.seq; setBtn("data-seq", v.seq); } clear(); }, fold: function () { clear(); run = true; }, get: function () { return { W: W, flags: flags, t: tNow, run: run }; } };
+  clear();
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>
