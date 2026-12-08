@@ -5,8 +5,8 @@ A spreader truck has a conveyor motor and a spinner motor on one pump. This chap
 This chapter has 3 lessons:
 
 1. [16.1 The Spreader Truck: Two Motors on One Pump](01-the-spreader-truck.md)
+2. [16.2 The Priority Valve and the Flow Divider](02-priority-valve-and-flow-divider.md)
 
-Lessons to come in this chapter:
+Lesson to come in this chapter:
 
-- The priority valve and the flow divider
 - Actuators in parallel and in series

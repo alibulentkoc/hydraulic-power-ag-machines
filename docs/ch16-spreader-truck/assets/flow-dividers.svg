@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" role="img" aria-labelledby="t d" font-family="Inter, Arial, sans-serif" font-size="15" fill="#24292f">
+<title id="t">Two flow dividers</title>
+<desc id="d">Left: a section through a flow divider with a spool. Oil enters at the bottom, passes two equal fixed orifices and reaches the two ends of a free spool. Each end of the spool partly covers one outlet at the top. Its symbol is a box with one inlet, two orifices and two outlets. Right: a gear flow divider with two gear sections on one shaft, one inlet at the bottom and two outlets at the top. Its symbol is two motors on one shaft with a common inlet.</desc>
+<defs><pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#D3D8DD"/><line x1="0" y1="0" x2="0" y2="7" stroke="#7D8893" stroke-width="1"/></pattern>
+<linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#66717C"/><stop offset=".3" stop-color="#C9D0D6"/><stop offset=".5" stop-color="#F1F4F6"/><stop offset=".75" stop-color="#A5AEB7"/><stop offset="1" stop-color="#66717C"/></linearGradient></defs>
+<rect x="40" y="70" width="260" height="180" rx="8" fill="url(#h)" stroke="#24292f" stroke-width="1.5"/>
+<rect x="60" y="180" width="220" height="20" fill="#e3b341" stroke="#24292f" stroke-width="1.5"/><rect x="160" y="199" width="20" height="52" fill="#e3b341"/><path d="M160,200 V250 M180,200 V250" stroke="#24292f" stroke-width="1.5"/>
+<rect x="60" y="110" width="220" height="30" fill="#f3d98a" stroke="#24292f" stroke-width="1.5"/>
+<rect x="72" y="139" width="6" height="42" fill="#f3d98a"/><path d="M72,140 V180 M78,140 V180" stroke="#24292f" stroke-width="1.5"/><rect x="262" y="139" width="6" height="42" fill="#f3d98a"/><path d="M262,140 V180 M268,140 V180" stroke="#24292f" stroke-width="1.5"/>
+<rect x="96" y="69" width="18" height="42" fill="#f3d98a"/><path d="M96,70 V110 M114,70 V110" stroke="#24292f" stroke-width="1.5"/><rect x="226" y="69" width="18" height="42" fill="#f3d98a"/><path d="M226,70 V110 M244,70 V110" stroke="#24292f" stroke-width="1.5"/>
+<rect x="110" y="110" width="120" height="30" fill="url(#st)" stroke="#24292f" stroke-width="1.5"/>
+<text x="105" y="58" text-anchor="middle">A</text><text x="235" y="58" text-anchor="middle">B</text><text x="170" y="58" text-anchor="middle">Spool</text><path d="M170,63 V112" stroke="#24292f" stroke-width="1.2"/>
+<text x="170" y="272" text-anchor="middle">IN</text><text x="40" y="272">Fixed orifice</text><path d="M72,258 L75,170" stroke="#24292f" stroke-width="1.2"/><text x="300" y="272" text-anchor="end">Fixed orifice</text><path d="M268,258 L265,170" stroke="#24292f" stroke-width="1.2"/>
+<rect x="345" y="120" width="60" height="80" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M375,240 V185 M360,90 V185 H390 V90" stroke="#24292f" stroke-width="2" fill="none"/>
+<path d="M352,148 Q359,160 352,172 M368,148 Q361,160 368,172" stroke="#24292f" stroke-width="2" fill="none"/>
+<path d="M382,148 Q389,160 382,172 M398,148 Q391,160 398,172" stroke="#24292f" stroke-width="2" fill="none"/>
+<text x="375" y="60" text-anchor="middle" font-weight="700">Symbol</text><text x="360" y="84" text-anchor="middle">A</text><text x="390" y="84" text-anchor="middle">B</text><text x="375" y="258" text-anchor="middle">IN</text>
+<text x="235" y="312" text-anchor="middle" font-weight="700">(a) Flow divider with a spool</text>
+<line x1="455" y1="30" x2="455" y2="320" stroke="#d0d7de"/>
+<rect x="490" y="70" width="260" height="180" rx="8" fill="url(#h)" stroke="#24292f" stroke-width="1.5"/>
+<rect x="557" y="222" width="136" height="16" fill="#e3b341" stroke="#24292f" stroke-width="1.5"/><rect x="617" y="237" width="16" height="14" fill="#e3b341"/><path d="M617,238 V250 M633,238 V250" stroke="#24292f" stroke-width="1.5"/>
+<rect x="557" y="187" width="16" height="36" fill="#e3b341"/><path d="M557,188 V222 M573,188 V222" stroke="#24292f" stroke-width="1.5"/><rect x="557" y="69" width="16" height="64" fill="#f3d98a"/><path d="M557,70 V132 M573,70 V132" stroke="#24292f" stroke-width="1.5"/>
+<rect x="512" y="132" width="106" height="56" rx="28" fill="#fbeec4" stroke="#24292f" stroke-width="1.5"/><path d="M557,188 h16" stroke="#e3b341" stroke-width="3"/><path d="M557,132 h16" stroke="#f3d98a" stroke-width="3"/>
+<circle cx="540" cy="160" r="22" fill="#c3cad1" stroke="#24292f" stroke-width="1.5"/><circle cx="540" cy="160" r="25" fill="none" stroke="#57606a" stroke-width="6" stroke-dasharray="5 4.8"/><circle cx="540" cy="160" r="5" fill="#24292f"/>
+<circle cx="590" cy="160" r="22" fill="#c3cad1" stroke="#24292f" stroke-width="1.5"/><circle cx="590" cy="160" r="25" fill="none" stroke="#57606a" stroke-width="6" stroke-dasharray="5 4.8"/><circle cx="590" cy="160" r="5" fill="#24292f"/>
+<text x="565" y="58" text-anchor="middle">A</text>
+<rect x="677" y="187" width="16" height="36" fill="#e3b341"/><path d="M677,188 V222 M693,188 V222" stroke="#24292f" stroke-width="1.5"/><rect x="677" y="69" width="16" height="64" fill="#f3d98a"/><path d="M677,70 V132 M693,70 V132" stroke="#24292f" stroke-width="1.5"/>
+<rect x="632" y="132" width="106" height="56" rx="28" fill="#fbeec4" stroke="#24292f" stroke-width="1.5"/><path d="M677,188 h16" stroke="#e3b341" stroke-width="3"/><path d="M677,132 h16" stroke="#f3d98a" stroke-width="3"/>
+<circle cx="660" cy="160" r="22" fill="#c3cad1" stroke="#24292f" stroke-width="1.5"/><circle cx="660" cy="160" r="25" fill="none" stroke="#57606a" stroke-width="6" stroke-dasharray="5 4.8"/><circle cx="660" cy="160" r="5" fill="#24292f"/>
+<circle cx="710" cy="160" r="22" fill="#c3cad1" stroke="#24292f" stroke-width="1.5"/><circle cx="710" cy="160" r="25" fill="none" stroke="#57606a" stroke-width="6" stroke-dasharray="5 4.8"/><circle cx="710" cy="160" r="5" fill="#24292f"/>
+<text x="685" y="58" text-anchor="middle">B</text>
+<path d="M590,157 H660 M590,163 H660" stroke="#24292f" stroke-width="1.5" stroke-dasharray="6 4"/><text x="625" y="118" text-anchor="middle" style="paint-order:stroke" stroke="#ffffff" stroke-width="4">One shaft</text><path d="M625,123 V156" stroke="#24292f" stroke-width="1.2"/>
+<text x="625" y="272" text-anchor="middle">IN</text>
+<circle cx="800" cy="160" r="16" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M800,168 l-6,8 h12 z" fill="#24292f"/><path d="M800,144 V90 M800,176 V205" stroke="#24292f" stroke-width="2" fill="none"/><text x="800" y="84" text-anchor="middle">A</text>
+<circle cx="850" cy="160" r="16" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M850,168 l-6,8 h12 z" fill="#24292f"/><path d="M850,144 V90 M850,176 V205" stroke="#24292f" stroke-width="2" fill="none"/><text x="850" y="84" text-anchor="middle">B</text>
+<path d="M816,157 H834 M816,163 H834 M800,205 H850 M825,205 V240" stroke="#24292f" stroke-width="2" fill="none"/><text x="825" y="60" text-anchor="middle" font-weight="700">Symbol</text><text x="825" y="258" text-anchor="middle">IN</text>
+<text x="685" y="312" text-anchor="middle" font-weight="700">(b) Gear flow divider</text></svg>

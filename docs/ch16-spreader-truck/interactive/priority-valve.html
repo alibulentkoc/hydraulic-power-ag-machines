@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The priority valve</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>The priority valve</h1>
+    <p class="muted">Change the flow rate that enters, the setting and the two outlet pressures. Observe the spool. Simplified model.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The valve receives more than its setting. The pressure at the CF port increases, because the load of the priority circuit increases. What happens to the priority flow?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="less"> It decreases</label>
+    <label><input type="radio" name="pred" value="same"> It remains the same</label>
+    <label><input type="radio" name="pred" value="more"> It increases</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Flow rate at IN</legend>
+    <div class="row"><input type="range" id="Qr" aria-label="Flow rate at the inlet, slider" style="width:76px"><input type="number" id="Qn" aria-label="Flow rate at the inlet"><span class="unit" id="Qu">gpm</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Setting</legend>
+    <div class="row"><input type="range" id="Sr" aria-label="Setting slider" style="width:76px"><input type="number" id="Sn" aria-label="Setting"><span class="unit" id="Su">gpm</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Pressure at CF</legend>
+    <div class="row"><input type="range" id="Cr" aria-label="Pressure at the CF port, slider" style="width:76px"><input type="number" id="Cn" aria-label="Pressure at the CF port"><span class="unit" id="Cu">psi</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Pressure at EF</legend>
+    <div class="row"><input type="range" id="Er" aria-label="Pressure at the EF port, slider" style="width:76px"><input type="number" id="En" aria-label="Pressure at the EF port"><span class="unit" id="Eu">psi</span></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">Section view of a priority valve, and its symbol (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 1100 430" role="img" aria-label="Left: a section through a priority valve. A spool with two lands slides in a bore, and a spring holds it at one end. Oil enters at the IN port at the bottom. One path leads through an adjustable control orifice to the CF port at the top. A second path leads past an edge of the spool to the EF port at the bottom. Right: the symbol, with an adjustable orifice between IN and CF and a pressure element between IN and EF. The results table gives the same information as text.">
+      <defs>
+        <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#D3D8DD"/><line x1="0" y1="0" x2="0" y2="7" stroke="#7D8893" stroke-width="1"/></pattern>
+        <linearGradient id="steelH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#66717C"/><stop offset=".3" stop-color="#C9D0D6"/><stop offset=".5" stop-color="#F1F4F6"/><stop offset=".75" stop-color="#A5AEB7"/><stop offset="1" stop-color="#66717C"/></linearGradient>
+      </defs>
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">A darker gold = a higher pressure. Blue = a pressure near zero. The labels and the table state the same conditions in words. The section and the symbol show the same condition. The section is a teaching drawing and not the design of a specific valve. The symbol is in the style of ISO 1219. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>At this moment</caption>
+      <tbody id="out" data-tiles="0,1,2,3"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> Above the setting, the valve holds the pressure difference across the control orifice exactly at the spring value. A real valve permits the priority flow to increase slightly with the flow rate at the inlet. The pressure losses in the open passages are ignored. The two outlet pressures are the pressures that the two circuits require. An outlet without flow shows zero.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var K = ' stroke="#24292f" stroke-width="2" fill="none"', E = ' stroke="#24292f" stroke-width="1.5"';
+  var SYS = {
+    us: { ps: 100, toQ: 231, qu: "gpm", pu: "psi", q: [0, 20, 1, 14], s: [2, 10, 0.5, 6], pc: [0, 2000, 100, 1200], pe: [0, 2000, 100, 0], pmax: 2100,
+          fq: function (q) { return (q / 231).toFixed(1) + " gpm"; }, fp: function (p) { return fmt(Math.round(p)) + " psi"; },
+          fP: function (qp) { return (qp / 60 / 6600).toFixed(1) + " hp"; },
+          txt: "Spring value: 100 psi." },
+    si: { ps: 0.7, toQ: 1000, qu: "L/min", pu: "MPa", q: [0, 80, 4, 56], s: [8, 40, 2, 24], pc: [0, 14, 0.5, 8], pe: [0, 14, 0.5, 0], pmax: 14.7,
+          fq: function (q) { return (q / 1000).toFixed(1) + " L/min"; }, fp: function (p) { return p.toFixed(1) + " MPa"; },
+          fP: function (qp) { return (qp / 60 / 1000).toFixed(1) + " kW"; },
+          txt: "Spring value: 0.7 MPa." }
+  };
+  var U = SYS.us, st = { q: 14, s: 6, pc: 1200, pe: 0 }, phase = 0, sp = 0, last = null, lastKey = "";
+  function calc() {
+    var c = { Qin: st.q * U.toQ, Qs: st.s * U.toQ, Qref: U.q[1] * U.toQ };
+    if (c.Qin <= 0) { c.Qcf = c.Qef = 0; c.pcf = c.pef = c.pin = c.pup = c.dp = 0; c.kind = "none"; c.s = 0; }
+    else if (c.Qin <= c.Qs) {
+      c.Qcf = c.Qin; c.Qef = 0; c.dp = U.ps * Math.pow(c.Qin / c.Qs, 2); c.pcf = st.pc; c.pef = 0; c.pin = c.pup = c.pcf + c.dp; c.kind = c.Qin === c.Qs ? "edge" : "below"; c.s = c.Qin === c.Qs ? 14 : 0;
+    } else {
+      c.Qcf = c.Qs; c.Qef = c.Qin - c.Qs; c.dp = U.ps; c.pcf = st.pc; c.pef = st.pe; c.pup = c.pcf + U.ps;
+      if (c.pef <= c.pup) { c.pin = c.pup; c.kind = "ef"; c.s = 19 + 26 * Math.min(1, c.Qef / c.Qref * Math.sqrt(U.ps / Math.max(c.pin - c.pef, U.ps * 0.25))); }
+      else { c.pin = c.pef; c.kind = "cf"; c.s = 45 + 28 * (1 - Math.min(1, c.Qcf / c.Qref * Math.sqrt(U.ps / (c.pin - c.pup)))); }
+    }
+    c.heat = c.Qcf * (c.pin - c.pcf) + c.Qef * (c.pin - c.pef);
+    return c;
+  }
+  function col(p) { if (p <= U.ps * 0.05) return "#9cc4ea"; var t = Math.min(1, p / U.pmax), a = [253, 241, 196], b = [186, 92, 12]; return "rgb(" + a.map(function (v, i) { return Math.round(v + (b[i] - v) * t); }).join(",") + ")"; }
+  function dash(pts, q, c) { if (q <= 0) return ""; var d = "M" + pts.map(function (p) { return p[0] + "," + p[1]; }).join(" L"); return '<path d="' + d + '" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-dasharray="7 7" stroke-dashoffset="' + (-(0.4 + 1.6 * q / c.Qref) * phase).toFixed(1) + '"/>'; }
+  function draw(c) {
+    var FS = H.fit("pic", 1100, 430, 14, 16), g = "", s = sp, i, cin = col(c.pin), cup = col(c.pup), ccf = col(c.pcf), cef = col(c.pef);
+    // ----- body -----
+    g += '<rect x="60" y="110" width="580" height="220" rx="10" fill="url(#hatch)"' + E + '/>';
+    // pilot passage from the CF side to the spring chamber
+    g += '<path d="M582,128 H140 V202" stroke="#24292f" stroke-width="9" fill="none"/><path d="M582,128 H140 V202" stroke="' + ccf + '" stroke-width="6" fill="none"/>';
+    // pilot passage from before the orifice to the end of the spool
+    g += '<path d="M500,173 L570,202" stroke="#24292f" stroke-width="9" fill="none"/><path d="M500,173 L570,202" stroke="' + cup + '" stroke-width="6" fill="none"/>';
+    // bore: spring chamber, waist, end chamber
+    g += '<rect x="120" y="200" width="460" height="40" fill="' + cin + '"' + E + '/>';
+    g += '<rect x="120" y="200" width="' + (120 - s) + '" height="40" fill="' + ccf + '"/><rect x="' + (560 - s) + '" y="200" width="' + (20 + s) + '" height="40" fill="' + cup + '"/>';
+    // ports and passages
+    g += '<rect x="345" y="239" width="30" height="92" fill="' + cin + '"/><path d="M345,240 V330 M375,240 V330"' + E + '/>';
+    g += '<rect x="275" y="239" width="30" height="92" fill="' + cef + '"/><path d="M275,240 V330 M305,240 V330"' + E + '/>';
+    g += '<path d="M405,201 V145 H610 V110 H580 V145 H580 V175 H435 V201 Z" fill="' + cup + '"/>';
+    g += '<rect x="533" y="145" width="77" height="30" fill="' + ccf + '"/><rect x="580" y="109" width="30" height="37" fill="' + ccf + '"/>';
+    g += '<path d="M405,200 V145 H580 V110 M610,110 V175 H435 V200"' + E + ' fill="none"/>';
+    // seat of the control orifice and the needle
+    var nx = 536 + (st.s - U.s[0]) / (U.s[1] - U.s[0]) * 16;
+    g += '<rect x="522" y="145" width="11" height="8" fill="url(#hatch)"' + E + '/><rect x="522" y="167" width="11" height="8" fill="url(#hatch)"' + E + '/>';
+    g += '<path d="M' + (nx - 14).toFixed(1) + ',160 L' + nx.toFixed(1) + ',154 H' + (nx + 130).toFixed(1) + ' V166 H' + nx.toFixed(1) + ' Z" fill="url(#steelH)"' + E + '/><rect x="' + (nx + 118).toFixed(1) + '" y="146" width="16" height="28" rx="3" fill="#24292f"/>';
+    g += '<rect x="611" y="150" width="29" height="20" fill="url(#hatch)"/><path d="M611,154 H640 M611,166 H640"' + E + '/>';
+    // spool: two lands and a rod, with a stop
+    g += '<rect x="' + (240 - s) + '" y="212" width="320" height="16" fill="url(#steelH)"' + E + '/>';
+    g += '<rect x="' + (240 - s) + '" y="200" width="80" height="40" fill="url(#steelH)"' + E + '/><rect x="' + (480 - s) + '" y="200" width="80" height="40" fill="url(#steelH)"' + E + '/>';
+    // spring
+    var x0 = 122, x1 = 238 - s, n = 9, d = "M" + x0 + ",220";
+    for (i = 0; i < n; i++) d += " L" + (x0 + (x1 - x0) * (i + 0.5) / n).toFixed(1) + "," + (i % 2 ? 234 : 206);
+    g += '<path d="' + d + ' L' + x1 + ',220"' + K + '/>';
+    // flow
+    g += dash([[360, 330], [360, 236]], c.Qin, c) + dash([[372, 206], [420, 206], [420, 160], [524, 160]], c.Qcf, c) + dash([[545, 150], [595, 150], [595, 112]], c.Qcf, c) + dash([[352, 234], [290, 234], [290, 330]], c.Qef, c);
+    // labels
+    g += T(345, 350, "IN: from the pump") + T(345, 350 + 1.25 * FS, U.fq(c.Qin) + ", " + U.fp(c.pin), "start", ' font-weight="700"');
+    g += T(302, 350, "EF: excess flow", "end") + T(302, 350 + 1.25 * FS, U.fq(c.Qef) + ", " + U.fp(c.pef), "end", ' font-weight="700"');
+    g += T(620, 84, "CF: priority flow") + T(620, 84 + 1.25 * FS, U.fq(c.Qcf) + ", " + U.fp(c.pcf), "start", ' font-weight="700"');
+    g += T(96, 98, "Spring") + '<path d="M120,102 L160,204"' + E + ' stroke-width="1.2"/>' + T(236, 98, "Spool") + '<path d="M256,102 L' + (280 - s) + ',202"' + E + ' stroke-width="1.2"/>';
+    g += T(396, 98, "Control orifice") + '<path d="M470,102 L524,150"' + E + ' stroke-width="1.2"/>';
+    g += T(420, 272, "Pressure difference across", "start", ' style="paint-order:stroke" stroke="#ffffff" stroke-width="4"') + T(420, 272 + 1.25 * FS, "the control orifice: " + U.fp(c.dp), "start", ' style="paint-order:stroke" stroke="#ffffff" stroke-width="4" font-weight="700"');
+    // ----- symbol -----
+    g += '<line x1="790" y1="20" x2="790" y2="420" stroke="#d0d7de"/>' + T(948, 70, "Symbol", "middle", ' font-weight="700"');
+    g += '<rect x="812" y="135" width="266" height="190" fill="none" stroke="#24292f" stroke-width="1.5" stroke-dasharray="14 4 3 4"/>';
+    g += '<path d="M835,355 V180 H1040 V108 M900,180 V230 M900,270 V355"' + K + '/><circle cx="900" cy="180" r="4" fill="#24292f"/>';
+    g += '<path d="M951,166 Q965,178 979,166 M951,194 Q965,182 979,194"' + K + '/><line x1="945" y1="204" x2="983" y2="158" stroke="#24292f" stroke-width="1.5"/><path d="M987,153 l-9,4 l7,6 z" fill="#24292f"/>';
+    var open = c.Qef > 0, ax = open ? 900 : 889;
+    g += '<rect x="880" y="230" width="40" height="40" fill="#ffffff" stroke="#24292f" stroke-width="2"/><line x1="' + ax + '" y1="235" x2="' + ax + '" y2="258" stroke="#24292f" stroke-width="2"/><path d="M' + ax + ',266 l-5,-10 h10 z" fill="#24292f"/>';
+    g += '<path d="M920,250 l3,-7 l6,14 l6,-14 l6,14 l6,-14 l3,7"' + K + '/>';
+    g += '<path d="M900,212 H864 V250 H880 M1010,180 V250 H950" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>';
+    g += T(835, 376, "IN", "middle") + T(900, 376, "EF", "middle") + T(1040, 100, "CF", "middle");
+    g += T(948, 400, open ? "The element is open to EF" : "The element is closed", "middle");
+    $("sys").innerHTML = g;
+  }
+  function describe(c) {
+    var rows = [["Priority flow at CF", U.fq(c.Qcf)], ["Excess flow at EF", U.fq(c.Qef)], ["Pressure at IN", U.fp(c.pin)], ["Pressure difference across the control orifice", U.fp(c.dp)],
+      ["Pressure at CF", U.fp(c.pcf)], ["Pressure at EF", U.fp(c.pef)], ["Power that becomes heat in the valve", U.fP(c.heat)]];
+    $("out").innerHTML = rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; }).join("");
+    var m = { none: "No oil enters the valve. The spring holds the spool at its rest position, and the spool closes the passage to the EF port.",
+      below: "The flow rate at the inlet is below the setting. It passes through the control orifice with a pressure difference of " + U.fp(c.dp) + ", which is less than the spring value of " + U.fp(U.ps) + ". The spool does not move, the EF port is closed, and the whole flow rate leaves at the CF port.",
+      edge: "The flow rate at the inlet is equal to the setting. The pressure difference across the control orifice has reached the spring value of " + U.fp(U.ps) + ". The spool is at the point where it begins to open the EF port.",
+      ef: "The pressure difference across the control orifice is at the spring value, " + U.fp(U.ps) + ", so the orifice passes its set flow rate. The spool has moved against the spring and has opened the passage to the EF port. The excess flow loses " + U.fp(c.pin - c.pef) + " at this opening.",
+      cf: "The EF port now has the higher pressure, and the pressure at the inlet follows it. The spool has moved further. Its second edge throttles the oil on the path to the control orifice and takes up " + U.fp(c.pin - c.pup) + ". The pressure difference across the orifice is still " + U.fp(U.ps) + ", and the priority flow has not changed." };
+    var el = $("status"); el.className = "status"; el.textContent = m[c.kind];
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000), c = calc(); last = ts;
+    if (H.still) sp = c.s; else { sp += (c.s - sp) * Math.min(1, dt * 7); phase += dt * 40; }
+    draw(c);
+    var key = [st.q, st.s, st.pc, st.pe, U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; describe(c); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  var setQ = H.slider("Q", function (x) { st.q = x; }), setS = H.slider("S", function (x) { st.s = x; }), setC = H.slider("C", function (x) { st.pc = x; }), setE = H.slider("E", function (x) { st.pe = x; });
+  function reset() { setQ(U.q[3]); setS(U.s[3]); setC(U.pc[3]); setE(U.pe[3]); H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; setQ.range(U.q.concat([U.qu])); setS.range(U.s.concat([U.qu])); setC.range(U.pc.concat([U.pu])); setE.range(U.pe.concat([U.pu])); $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("same", "Correct.", "Not quite. It remains the same.",
+    "The spring holds the pressure difference across the control orifice at a constant value. A constant pressure difference across a constant opening gives a constant flow rate. When the pressure at the CF port increases, the spool moves toward its rest position and the pressure at the inlet increases by the same amount. Test it: change the pressure at CF and observe the spool and the pressure at IN.");
+  window.__prio = { get: calc, set: function (v) { if (v.q !== undefined) setQ(v.q); if (v.s !== undefined) setS(v.s); if (v.pc !== undefined) setC(v.pc); if (v.pe !== undefined) setE(v.pe); } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>
