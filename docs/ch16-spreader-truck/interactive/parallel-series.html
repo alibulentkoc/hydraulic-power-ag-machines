@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two motors on one pump: four connections</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>Two motors on one pump: four connections</h1>
+    <p class="muted">Select a connection, and change the two loads. Compare the speeds, the pressure at the pump and the heat. Simplified model.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> Two equal motors are connected in series. <span id="predTxt"></span> What is the pressure at the pump?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="lo"> <span id="o1"></span>, the smaller of the two</label>
+    <label><input type="radio" name="pred" value="hi"> <span id="o2"></span>, the larger of the two</label>
+    <label><input type="radio" name="pred" value="sum"> <span id="o3"></span>, the sum of the two</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Connection</legend>
+    <div class="lever">
+      <button type="button" data-mode="par" aria-pressed="true">Parallel</button>
+      <button type="button" data-mode="ser" aria-pressed="false">Series</button>
+      <button type="button" data-mode="spool" aria-pressed="false">Spool divider</button>
+      <button type="button" data-mode="gear" aria-pressed="false">Gear divider</button>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Load of motor A</legend>
+    <div class="row"><input type="range" id="Ar" aria-label="Load of motor A, slider" style="width:76px"><input type="number" id="An" aria-label="Load of motor A"><span class="unit" id="Au">psi</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Load of motor B</legend>
+    <div class="row"><input type="range" id="Br" aria-label="Load of motor B, slider" style="width:76px"><input type="number" id="Bn" aria-label="Load of motor B"><span class="unit" id="Bu">psi</span></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The circuit with symbols in the style of ISO 1219 (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 1100 430" role="img" aria-label="A circuit with a fixed displacement pump, a relief valve and two equal motors, A and B. Each motor turns a disc that shows its speed. The connection between the pump and the motors changes with the selection: a tee for parallel, one motor after the other for series, or a flow divider with two outlets. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Gold = oil under pressure. Blue = oil at the pressure of the reservoir. The labels and the table state the same conditions in words. The load of a motor is given as the pressure difference that its torque requires. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>At this moment</caption>
+      <tbody id="out" data-tiles="0,1,2,5"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The pump, the motors and the gear flow divider are ideal: leakage and friction are ignored. Each load has a constant torque at every speed. The flow divider with a spool divides exactly into two halves, and the pressure loss at its two orifices is ignored. These are example values.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var LO = "#7fb0e0", TR = "#e3b341", K = ' stroke="#24292f" stroke-width="2" fill="none"', S = ' stroke="#24292f" stroke-width="1.5"';
+  var SYS = {
+    us: { Q: 2310, V: 6, rel: 2500, pu: "psi", r: [0, 2000, 100], dA: 1200, dB: 600,
+          fq: function (q) { return (q / 231).toFixed(1) + " gpm"; }, fp: function (p) { return fmt(Math.round(p)) + " psi"; }, fP: function (qp) { return (qp / 60 / 6600).toFixed(1) + " hp"; },
+          pred: "The load of motor A requires 1,200 psi, and the load of motor B requires 600 psi.", o: ["600 psi", "1,200 psi", "1,800 psi"],
+          txt: "Pump: 10 gpm. Each motor: 6 in³/rev. Relief valve setting: 2,500 psi." },
+    si: { Q: 40000, V: 100, rel: 17, pu: "MPa", r: [0, 14, 0.5], dA: 8, dB: 4,
+          fq: function (q) { return (q / 1000).toFixed(1) + " L/min"; }, fp: function (p) { return p.toFixed(1) + " MPa"; }, fP: function (qp) { return (qp / 60 / 1000).toFixed(1) + " kW"; },
+          pred: "The load of motor A requires 8 MPa, and the load of motor B requires 4 MPa.", o: ["4 MPa", "8 MPa", "12 MPa"],
+          txt: "Pump: 40 L/min. Each motor: 100 cm³/rev. Relief valve setting: 17 MPa." }
+  };
+  var U = SYS.us, st = { a: 1200, b: 600, mode: "par" }, phase = 0, wa = 0, wb = 0, last = null, lastKey = "";
+  function calc() {
+    var c = { Q: U.Q, pA: st.a, pB: st.b, Qr: 0, stall: false }, m = st.mode;
+    if (m === "par") { if (c.pA === c.pB) { c.QA = c.QB = c.Q / 2; } else if (c.pA < c.pB) { c.QA = c.Q; c.QB = 0; } else { c.QA = 0; c.QB = c.Q; } c.p = Math.min(c.pA, c.pB); c.inA = c.inB = c.p; }
+    else if (m === "ser") { c.p = c.pA + c.pB; if (c.p > U.rel) { c.stall = true; c.p = U.rel; c.QA = c.QB = 0; c.Qr = c.Q; } else { c.QA = c.QB = c.Q; } c.inA = c.p; c.inB = c.stall ? 0 : c.pB; }
+    else { c.QA = c.QB = c.Q / 2; c.p = m === "spool" ? Math.max(c.pA, c.pB) : (c.pA + c.pB) / 2; c.inA = c.pA; c.inB = c.pB; }
+    c.NA = c.QA / U.V; c.NB = c.QB / U.V;
+    c.Pp = c.Q * c.p; c.Pl = c.QA * c.pA + c.QB * c.pB; c.Ph = c.Pp - c.Pl;
+    return c;
+  }
+  function tank(x, y) { return '<path d="M' + (x - 13) + ',' + y + ' v11 h26 v-11"' + K + '/>'; }
+  function motor(x, y, ang) {
+    var g = '<path d="M' + (x + 22) + ',' + (y - 3) + ' h30 M' + (x + 22) + ',' + (y + 3) + ' h30"' + S + ' fill="none"/>';
+    g += '<circle cx="' + (x + 74) + '" cy="' + y + '" r="22" fill="#d8dee4"' + S + '/><line x1="' + (x + 74 - 19 * Math.cos(ang)).toFixed(1) + '" y1="' + (y - 19 * Math.sin(ang)).toFixed(1) + '" x2="' + (x + 74 + 19 * Math.cos(ang)).toFixed(1) + '" y2="' + (y + 19 * Math.sin(ang)).toFixed(1) + '" stroke="#24292f" stroke-width="3"/><circle cx="' + (x + 74) + '" cy="' + y + '" r="4" fill="#24292f"/>';
+    return g + '<circle cx="' + x + '" cy="' + y + '" r="22" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M' + x + ',' + (y - 11) + ' l-7,-11 h14 z" fill="#24292f"/>';
+  }
+  function draw(c) {
+    var FS = H.fit("pic", 1100, 430, 14, 16), g = "", m = st.mode, f = function (q) { return q > 0 ? 0.5 + 1.2 * q / c.Q : 0; }, fa = f(c.QA), fb = f(c.QB), fp = f(c.Q - c.Qr), fr = f(c.Qr);
+    g += H.pipe([[120, 395], [120, 360]], LO, 1.7, phase, 5);
+    g += H.pipe([[230, 120], [230, 190]], TR, fr, phase, 5) + H.pipe([[230, 230], [230, 262]], LO, fr, phase, 5);
+    if (m === "par") {
+      g += H.pipe([[120, 320], [120, 120], [520, 120]], TR, 1.7, phase, 5) + H.pipe([[520, 120], [520, 208]], TR, fa, phase, 5) + H.pipe([[520, 120], [820, 120], [820, 208]], TR, fb, phase, 5);
+      g += '<circle cx="520" cy="120" r="5" fill="#24292f"/>' + T(520, 108, "Tee", "middle", ' font-weight="700"');
+    } else if (m === "ser") {
+      g += H.pipe([[120, 320], [120, 120], [230, 120]], TR, 1.7, phase, 5) + H.pipe([[230, 120], [520, 120], [520, 208]], TR, fa, phase, 5);
+      g += H.pipe([[520, 252], [520, 300], [700, 300], [700, 150], [820, 150], [820, 208]], c.stall ? LO : TR, fb, phase, 5);
+      g += T(610, 290, U.fp(c.inB), "middle", ' font-weight="700"');
+    } else {
+      g += H.pipe([[120, 320], [120, 120], [670, 120], [670, 138]], TR, 1.7, phase, 5);
+      g += H.pipe([[655, 176], [655, 192], [520, 192], [520, 208]], TR, fa, phase, 5) + H.pipe([[685, 176], [685, 192], [820, 192], [820, 208]], TR, fb, phase, 5);
+      if (m === "spool") {
+        g += '<rect x="640" y="138" width="60" height="38" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M670,138 V146 H655 V176 M670,146 H685 V176"' + K + '/>';
+        [655, 685].forEach(function (x) { g += '<path d="M' + (x - 7) + ',153 Q' + (x - 1) + ',161 ' + (x - 7) + ',169 M' + (x + 7) + ',153 Q' + (x + 1) + ',161 ' + (x + 7) + ',169"' + K + '/>'; });
+      } else {
+        g += '<path d="M670,136 V142 H652 V148 M670,142 H688 V148 M652,172 V178 H655 M688,172 V178 H685 M664,157 H676 M664,163 H676"' + K + '/>';
+        [652, 688].forEach(function (x) { g += '<circle cx="' + x + '" cy="160" r="12" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M' + x + ',154 l-5,-6 h10 z" fill="#24292f"/>'; });
+      }
+      g += T(684, 108, m === "spool" ? "Flow divider with a spool" : "Gear flow divider", "start", ' font-weight="700"');
+      g += T(578, 181, U.fp(c.inA), "middle") + T(762, 181, U.fp(c.inB), "middle");
+    }
+    if (m !== "ser") g += H.pipe([[520, 252], [520, 300]], LO, fa, phase, 5) + tank(520, 300);
+    g += H.pipe([[820, 252], [820, 300]], LO, fb, phase, 5) + tank(820, 300);
+    g += '<circle cx="230" cy="120" r="4" fill="#24292f"/>' + H.relief(230, 210, c.Qr > 0) + tank(230, 262) + tank(120, 395);
+    g += '<circle cx="120" cy="340" r="20" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M120,320 l-7,11 h14 z" fill="#24292f"/>';
+    g += motor(520, 230, wa) + motor(820, 230, wb);
+    g += T(150, 336, "Pump") + T(150, 336 + 1.25 * FS, U.fq(c.Q));
+    g += T(290, 204, "Relief valve") + T(290, 204 + 1.25 * FS, U.fp(U.rel));
+    g += T(134, 106, U.fp(c.p), "start", ' font-weight="700"');
+    g += T(540, 50, "Motor A: " + fmt(Math.round(c.NA)) + " rpm", "middle", ' font-weight="700"') + T(540, 50 + 1.3 * FS, "Load: " + U.fp(c.pA), "middle");
+    g += T(860, 50, "Motor B: " + fmt(Math.round(c.NB)) + " rpm", "middle", ' font-weight="700"') + T(860, 50 + 1.3 * FS, "Load: " + U.fp(c.pB), "middle");
+    $("sys").innerHTML = g;
+  }
+  function describe(c) {
+    var rows = [["Speed of motor A", fmt(Math.round(c.NA)) + " rpm"], ["Speed of motor B", fmt(Math.round(c.NB)) + " rpm"], ["Pressure at the pump", U.fp(c.p)],
+      ["Power from the pump", U.fP(c.Pp)], ["Power to the two loads", U.fP(c.Pl)], ["Power that becomes heat", U.fP(c.Ph)]];
+    $("out").innerHTML = rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; }).join("");
+    var m = st.mode, t, bad = false, lo = c.pA < c.pB ? "A" : "B", hi = c.pA < c.pB ? "B" : "A";
+    if (m === "par") {
+      if (c.pA === c.pB) t = "The two loads are exactly equal, so the two motors share the flow rate. The smallest difference between the loads ends this balance. Change one load by one step.";
+      else { t = "In parallel, both motors have the pressure of the pump line at their inlets. The oil flows to the motor with the smaller load. Motor " + lo + " takes the whole flow rate. The pressure does not reach the value that motor " + hi + " requires, and motor " + hi + " does not turn."; bad = true; }
+    } else if (m === "ser") {
+      if (c.stall) { t = "The sum of the two load pressures is above the relief valve setting. The relief valve opens, the whole flow rate of the pump returns to the reservoir, and both motors stop. The whole power of the pump becomes heat."; bad = true; }
+      else t = "In series, the whole flow rate passes through motor A and then through motor B. Both motors turn at the same speed with every combination of loads. The pressure at the pump is the sum of the two load pressures. The outlet of motor A is at " + U.fp(c.inB) + ".";
+    } else if (m === "spool") {
+      t = "The flow divider with a spool sends one half of the flow rate to each motor. The pump produces the pressure of the larger load. " + (c.pA === c.pB ? "The two loads are equal, so the spool throttles neither flow." : "The spool throttles the flow to motor " + lo + " by " + U.fp(Math.abs(c.pA - c.pB)) + ", and this power becomes heat.");
+    } else {
+      t = "The gear flow divider sends one half of the flow rate to each motor. The pressure at the pump is the mean of the two load pressures. " + (c.pA === c.pB ? "The two loads are equal, so no power passes through the shaft of the divider." : "The section of motor " + lo + " drives the section of motor " + hi + " through the shaft. The outlet to motor " + hi + " is " + U.fp(Math.abs(c.pA - c.pB) / 2) + " above the pressure at the pump.");
+    }
+    var el = $("status"); el.className = "status" + (bad ? " stall" : ""); el.textContent = t;
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000), c = calc(); last = ts;
+    if (!H.still) { wa += c.NA * 0.014 * dt; wb += c.NB * 0.014 * dt; phase += dt * 40; }
+    draw(c);
+    var key = [st.a, st.b, st.mode, U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; describe(c); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  var setA = H.slider("A", function (x) { st.a = x; }), setB = H.slider("B", function (x) { st.b = x; });
+  function setMode(v) { st.mode = v; document.querySelectorAll("[data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-mode") === v)); }); }
+  document.querySelectorAll("[data-mode]").forEach(function (b) { b.addEventListener("click", function () { setMode(b.getAttribute("data-mode")); }); });
+  function reset() { setA(U.dA); setB(U.dB); setMode("par"); H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; setA.range(U.r.concat([0, U.pu])); setB.range(U.r.concat([0, U.pu])); $("sysTxt").textContent = U.txt; $("predTxt").textContent = U.pred; ["o1", "o2", "o3"].forEach(function (id, i) { $(id).textContent = U.o[i]; }); reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("sum", "Correct.", "Not quite. It is the sum of the two.",
+    "In series, the same oil passes through both motors. Motor B requires its pressure difference between its inlet and the reservoir. Motor A requires its own pressure difference above the pressure at its outlet, which is the inlet pressure of motor B. The pump must produce both. Test it: select Series.");
+  window.__ps = { get: calc, set: function (v) { if (v.a !== undefined) setA(v.a); if (v.b !== undefined) setB(v.b); if (v.mode) setMode(v.mode); } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>
