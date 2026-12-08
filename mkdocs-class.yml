@@ -121,6 +121,7 @@ nav:
       - "17.1 The Sprayer Boom: A Height That Follows the Ground": ch17-sprayer-boom/01-the-sprayer-boom.md
       - "17.2 The Proportional Valve and the Sensors": ch17-sprayer-boom/02-proportional-valve-and-sensors.md
       - "17.3 Folding the Boom: Cylinders in Sequence and in Synchronism": ch17-sprayer-boom/03-folding-the-boom.md
+      - "Review, problems and assignment": ch17-sprayer-boom/review.md
   - "18. The Pick-and-Place Arm: A Design Project":
       - ch18-pick-and-place-arm/index.md
       - "18.1 Sizing a System from the Load": ch18-pick-and-place-arm/01-sizing-a-system.md
