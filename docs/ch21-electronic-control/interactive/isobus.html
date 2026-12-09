@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISOBUS: which functions operate between a tractor and a sprayer</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>ISOBUS: which functions operate between a tractor and a sprayer</h1>
+    <p class="muted">Select the functionalities of the tractor terminal and of the sprayer. Then drive one pass into the headland. Simplified.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The terminal of the tractor has the functionality for section control. The sprayer does not have it. Do the boom sections switch off automatically at the headland?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="yes"> Yes, the tractor controls them</label>
+    <label><input type="radio" name="pred" value="half"> Yes, but more slowly</label>
+    <label><input type="radio" name="pred" value="no"> No</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Tractor terminal has</legend>
+    <div class="lever"><button type="button" data-f="tUT" aria-pressed="true">Universal terminal</button><button type="button" data-f="tSC" aria-pressed="true">Section control</button></div>
+  </fieldset>
+  <fieldset>
+    <legend>Sprayer has</legend>
+    <div class="lever"><button type="button" data-f="sUT" aria-pressed="true">Universal terminal</button><button type="button" data-f="sSC" aria-pressed="true">Section control</button></div>
+  </fieldset>
+  <fieldset>
+    <legend>Pass</legend>
+    <div class="lever"><button type="button" id="run" class="primary">Start</button></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">A field from above with a tractor and a sprayer, and the terminal in the tractor cab (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 1100 430" role="img" aria-label="Left: a field from above. A tractor with a sprayer drives to the right toward a headland that is already sprayed. The edge of the headland is at an angle to the boom. The boom has six sections. The area that the sections spray is marked, and so are an area with double application and an area that is missed. Right: the terminal in the tractor cab. With the universal terminal on both machines it shows the screen of the sprayer with the six sections. Below it, a table states for each functionality whether the tractor has it, whether the sprayer has it and whether it operates. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Light blue = sprayed once. Hatched = the headland, which was sprayed before. Red = sprayed twice. Yellow = missed. The labels and the table state the same results in words. The field and the terminal move together. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>At this moment</caption>
+      <tbody id="out" data-tiles="0,1,2,3"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> With section control, each section switches off when its center reaches the edge of the headland. Without it, the operator switches all sections off when the whole boom has entered the headland, so that no area is missed. A position receiver is present in both cases. The time that a section valve requires to close is not included.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var S = ' stroke="#24292f" stroke-width="1.5"';
+  var SYS = { us: { bw: 90, au: " ft²", wu: " ft", txt: "The boom has a width of 90 ft and six sections of 15 ft." }, si: { bw: 27, au: " m²", wu: " m", txt: "The boom has a width of 27 m and six sections of 4.5 m." } };
+  var U = SYS.us, f = { tUT: true, tSC: true, sUT: true, sSC: true }, x = 70, running = false, done = false, last = null, lastKey = "", NS = 6, SUB = 5, Y0 = 100, BH = 240, off = [], dbl = 0, miss = 0, X0 = 70, XE = 450;
+  function xb(y) { return 330 + (y - 80) * 0.32; }
+  function ut() { return f.tUT && f.sUT; }
+  function sc() { return f.tSC && f.sSC; }
+  function start() { x = X0; done = false; dbl = 0; miss = 0; off = []; for (var i = 0; i < NS * SUB; i++) off.push(null); }
+  function ys(k) { return Y0 + (k + 0.5) * BH / (NS * SUB); }
+  function secOn(i) { // is section i spraying at boom position x?
+    if (sc()) return x < xb(Y0 + (i + 0.5) * BH / NS);
+    return x < xb(Y0 + BH);
+  }
+  function step(dx) {
+    var sx = U.bw / BH, k;
+    for (k = 0; k < NS * SUB; k++) {
+      var i = Math.floor(k / SUB), on = secOn(i), inH = x >= xb(ys(k));
+      if (on && inH) dbl += dx * sx * (BH / (NS * SUB)) * sx;
+      if (!on && !inH) miss += dx * sx * (BH / (NS * SUB)) * sx;
+      if (!on && off[k] === null) off[k] = x;
+    }
+    x += dx;
+    if (x >= XE) { x = XE; done = true; running = false; }
+  }
+  function nOn() { var n = 0; for (var i = 0; i < NS; i++) if (secOn(i) && !done) n++; return n; }
+  function draw() {
+    var FS = H.fit("pic", 1100, 430, 13, 15), g = "", k, i, sh = BH / (NS * SUB);
+    g += '<defs><pattern id="hat" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#cfe3f5"/><line x1="0" y1="0" x2="0" y2="8" stroke="#7fb0e0" stroke-width="3"/></pattern></defs>';
+    g += '<rect x="10" y="50" width="620" height="340" fill="#eef5e6" stroke="#8b949e"/>';
+    g += '<polygon points="' + xb(50) + ',50 630,50 630,390 ' + xb(390) + ',390" fill="url(#hat)"/><line x1="' + xb(50) + '" y1="50" x2="' + xb(390) + '" y2="390" stroke="#1f6feb" stroke-width="2"/>';
+    g += T(622, 70, "Headland,", "end", ' font-weight="700"') + T(622, 70 + 1.15 * FS, "sprayed before", "end");
+    for (k = 0; k < NS * SUB; k++) {
+      var y = Y0 + k * sh, xo = off[k] === null ? x : off[k], b = xb(ys(k));
+      g += '<rect x="' + X0 + '" y="' + y.toFixed(1) + '" width="' + Math.max(0, Math.min(xo, b) - X0).toFixed(1) + '" height="' + (sh + 0.3).toFixed(1) + '" fill="#bcdcf5"/>';
+      if (xo > b) g += '<rect x="' + b.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + (xo - b).toFixed(1) + '" height="' + (sh + 0.3).toFixed(1) + '" fill="#e06c66"/>';
+      if (off[k] !== null && xo < b) g += '<rect x="' + xo.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + (Math.min(b, x) - xo).toFixed(1) + '" height="' + (sh + 0.3).toFixed(1) + '" fill="#f6d860"/>';
+    }
+    // sprayer and tractor from above
+    g += '<rect x="' + (x + 14) + '" y="' + (Y0 + BH / 2 - 22) + '" width="56" height="44" rx="8" fill="#f6f8fa"' + S + '/><line x1="' + (x + 70) + '" y1="' + (Y0 + BH / 2) + '" x2="' + (x + 92) + '" y2="' + (Y0 + BH / 2) + '" stroke="#24292f" stroke-width="4"/>';
+    g += '<rect x="' + (x + 92) + '" y="' + (Y0 + BH / 2 - 18) + '" width="58" height="36" rx="5" fill="#3f8a4c"' + S + '/><rect x="' + (x + 100) + '" y="' + (Y0 + BH / 2 - 13) + '" width="22" height="26" fill="#cfe3f5"' + S + '/>';
+    g += '<rect x="' + (x + 96) + '" y="' + (Y0 + BH / 2 - 26) + '" width="20" height="8" fill="#3a3f45"/><rect x="' + (x + 96) + '" y="' + (Y0 + BH / 2 + 18) + '" width="20" height="8" fill="#3a3f45"/>';
+    g += '<line x1="' + (x + 14) + '" y1="' + (Y0 + BH / 2) + '" x2="' + x + '" y2="' + (Y0 + BH / 2) + '" stroke="#24292f" stroke-width="3"/>';
+    for (i = 0; i < NS; i++) { var on = secOn(i) && !done; g += '<rect x="' + (x - 3) + '" y="' + (Y0 + i * BH / NS + 1) + '" width="6" height="' + (BH / NS - 2) + '" fill="' + (on ? "#1f6feb" : "#8b949e") + '" stroke="#24292f" stroke-width="1"/>'; }
+    g += T(20, 40, "Field from above. Boom: " + U.bw + U.wu + ", six sections", "start", ' font-weight="700"');
+    g += '<rect x="20" y="400" width="14" height="14" fill="#e06c66"/>' + T(40, 412, "Sprayed twice: " + fmt(Math.round(dbl)) + U.au) + '<rect x="250" y="400" width="14" height="14" fill="#f6d860" stroke="#8b949e"/>' + T(270, 412, "Missed: " + fmt(Math.round(miss)) + U.au);
+    // terminal
+    g += '<line x1="645" y1="20" x2="645" y2="420" stroke="#d0d7de"/>' + T(660, 40, "Terminal in the tractor cab", "start", ' font-weight="700"');
+    g += '<rect x="660" y="52" width="420" height="150" rx="10" fill="#24292f"/><rect x="670" y="62" width="400" height="130" rx="4" fill="' + (ut() ? "#f6f8fa" : "#57606a") + '"/>';
+    if (ut()) {
+      g += T(682, 84, "SPRAYER", "start", ' font-weight="700"') + T(1058, 84, sc() ? "Section control: automatic" : "Section control: manual", "end", sc() ? ' fill="#1a7f37" font-weight="700"' : ' fill="#b42318" font-weight="700"');
+      for (i = 0; i < NS; i++) { var o2 = secOn(i) && !done; g += '<rect x="' + (690 + i * 62) + '" y="100" width="52" height="40" rx="4" fill="' + (o2 ? "#1f6feb" : "#d8dee4") + '" stroke="#24292f" stroke-width="1.5"/>' + T(716 + i * 62, 125, o2 ? "ON" : "OFF", "middle", ' font-weight="700"' + (o2 ? ' fill="#ffffff"' : "")); }
+      g += T(682, 172, "Sections 1 to 6. " + nOn() + " of 6 spray.", "start");
+    } else g += T(870, 120, "No screen of the sprayer", "middle", ' fill="#ffffff" font-weight="700"') + T(870, 120 + 1.3 * FS, "The sprayer requires its own terminal in the cab", "middle", ' fill="#ffffff"');
+    // table of functionalities
+    var rows = [["Universal terminal (UT)", f.tUT, f.sUT, ut() ? "Operates" : "Does not operate"], ["Section control (TC-SC)", f.tSC, f.sSC, sc() ? "Operates" : "Does not operate"]];
+    g += T(660, 240, "Functionality", "start", ' font-weight="700"') + T(858, 240, "Tractor", "middle", ' font-weight="700"') + T(922, 240, "Sprayer", "middle", ' font-weight="700"') + T(1080, 240, "Result", "end", ' font-weight="700"') + '<line x1="660" y1="248" x2="1080" y2="248" stroke="#24292f" stroke-width="1.5"/>';
+    rows.forEach(function (r, k2) { var yy = 272 + k2 * 30; g += T(660, yy, r[0]) + T(858, yy, r[1] ? "Yes" : "No", "middle", r[1] ? "" : ' fill="#b42318" font-weight="700"') + T(922, yy, r[2] ? "Yes" : "No", "middle", r[2] ? "" : ' fill="#b42318" font-weight="700"') + T(1080, yy, r[3], "end", ' font-weight="700" fill="' + (r[3] === "Operates" ? "#1a7f37" : "#b42318") + '"') + '<line x1="660" y1="' + (yy + 9) + '" x2="1080" y2="' + (yy + 9) + '" stroke="#d0d7de"/>'; });
+    g += T(660, 350, "A functionality operates only when both machines have it.", "start") + T(660, 350 + 1.3 * FS, done ? "The pass has ended. Compare the two areas." : running ? "The sprayer drives into the headland." : "Select Start.", "start", ' font-weight="700"');
+    $("sys").innerHTML = g;
+  }
+  function describe() {
+    var rows = [["Sections that spray", done ? "0 of 6" : nOn() + " of 6"], ["Area sprayed twice", fmt(Math.round(dbl)) + U.au], ["Area missed", fmt(Math.round(miss)) + U.au], ["Section control", sc() ? "Automatic" : "Manual"], ["Screen of the sprayer on the tractor terminal", ut() ? "Shown" : "Not shown"]];
+    $("out").innerHTML = rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+    var m = (ut() ? "Both machines have the universal terminal. The sprayer sends its screen to the tractor terminal, and the operator controls the sprayer there. " : "The universal terminal is absent on one machine. The tractor terminal cannot show the sprayer, and the sprayer requires its own terminal. ")
+      + (sc() ? "Both machines have section control. The terminal compares the position of each section with the area that is already sprayed and sends a command for each section. Each section switches off at the edge of the headland." : "Section control is absent on one machine, so it does not operate. The operator switches the sections by hand, all at the same moment. With a headland at an angle, a large area is sprayed twice.");
+    var el = $("status"); el.className = "status" + (ut() && sc() ? "" : " stall"); el.textContent = m;
+    $("run").textContent = running ? "Pause" : done ? "Start again" : x > X0 ? "Continue" : "Start";
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+    if (running) { var n = 4, i; for (i = 0; i < n && running; i++) step(dt * 85 / n); }
+    draw();
+    var key = [f.tUT, f.tSC, f.sUT, f.sSC, running, done, nOn(), Math.round(dbl / 5), Math.round(miss / 5), U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; describe(); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  function setF(k, v) { f[k] = v; document.querySelectorAll('[data-f="' + k + '"]').forEach(function (b) { b.setAttribute("aria-pressed", String(v)); }); running = false; start(); lastKey = ""; }
+  document.querySelectorAll("[data-f]").forEach(function (b) { b.addEventListener("click", function () { var k = b.getAttribute("data-f"); setF(k, !f[k]); }); });
+  $("run").addEventListener("click", function () { if (done) { start(); running = true; } else running = !running; lastKey = ""; });
+  function reset() { ["tUT", "tSC", "sUT", "sSC"].forEach(function (k) { setF(k, true); }); H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("no", "Correct.", "Not quite. The sections do not switch automatically.",
+    "A functionality operates only when both machines have it. The terminal can calculate the commands for the sections, but a sprayer without this functionality does not accept them. Test it: switch off Section control at the sprayer and drive the pass.");
+  window.__iso = { set: function (v) { Object.keys(v).forEach(function (k) { if (k in f) setF(k, v[k]); }); }, run: function () { start(); while (!done) step(1); lastKey = ""; return { dbl: dbl, miss: miss }; }, get: function () { return { dbl: dbl, miss: miss, on: nOn(), x: x }; }, pos: function (px) { start(); while (x < px) step(1); lastKey = ""; } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>

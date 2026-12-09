@@ -1,6 +1,6 @@
 # Lesson 21.1 One Plug Between a Tractor and a Sprayer: The CAN Bus
 
-<p class="lesson-path">Chapter 21. Electronic Control on the Tractor and the Combine | Lesson 21.1 of 2</p>
+<p class="lesson-path">Chapter 21. Electronic Control on the Tractor and the Combine | Lesson 21.1 of 3</p>
 
 A new sprayer is connected to a tractor of another make. Two hydraulic hoses supply the oil. One round electrical plug does the remainder. The terminal in the tractor cab now shows the controls of the sprayer, and the operator raises the boom with a touch on the screen. No switch box was mounted in the cab, and no additional lever. One morning the screen of the sprayer does not appear, and the boom does not respond. The hoses are connected, and the pump of the tractor delivers oil.
 

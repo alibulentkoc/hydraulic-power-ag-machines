@@ -1,6 +1,6 @@
-# Lesson 21.2 CAN Bus, ISOBUS and PID Control
+# Lesson 21.3 CAN Bus, ISOBUS and PID Control
 
-<p class="lesson-path">Chapter 21. Electronic Control on the Tractor and the Combine | Lesson 21.2 of 2</p>
+<p class="lesson-path">Chapter 21. Electronic Control on the Tractor and the Combine | Lesson 21.3 of 3</p>
 
 **A practical question.** A new sprayer is connected to a tractor of another brand with one round plug. The screen in the tractor cab now shows the controls of the sprayer. The boom sections switch off by themselves at the headland, and the boom holds its height. No extra switch box and no extra hydraulic lever were fitted. How do the two machines work together through one plug?
 
@@ -29,7 +29,7 @@ In Lesson 9.5, each valve had its own wire from a switch. A machine with 40 valv
 Modern machines use small computers, called **controllers** or ECUs (electronic control units), close to the valves and the sensors. The controllers talk to each other over one shared pair of wires. This shared line is a **bus**. The type that almost all tractors and implements use is the **CAN bus** (controller area network).
 
 ![A long pair of twisted wires, CAN high and CAN low, runs from the tractor to the implement. A terminator of 120 ohms is at each end. Five controllers are connected to the pair by short branches: the engine controller, the tractor controller, the terminal in the cab, the valve controller and the implement controller. The implement connector joins the tractor part and the implement part of the bus.](assets/can-bus.svg)
-<figcaption>Figure 21.2-1. A CAN bus on a tractor and an implement. Simplified.</figcaption>
+<figcaption>Figure 21.3-1. A CAN bus on a tractor and an implement. Simplified.</figcaption>
 
 ### How a CAN bus works
 
@@ -39,7 +39,7 @@ Modern machines use small computers, called **controllers** or ECUs (electronic 
 - **Priority.** If two controllers start to send at the same moment, the message with the higher priority goes first, and the other one waits. No message is lost.
 - **Speed.** On agricultural machines the bus sends 250,000 bits each second. One message takes about half a millisecond.
 
-<p class="table-caption">Table 21.2-1. Facts about the CAN bus on agricultural machines. Typical values.</p>
+<p class="table-caption">Table 21.3-1. Facts about the CAN bus on agricultural machines. Typical values.</p>
 
 | Item | Value |
 | --- | --- |
@@ -69,7 +69,7 @@ A CAN bus is only a way to carry messages. It does not say what the messages mea
 
 **ISOBUS** is the common name for the standard ISO 11783. It defines the connector between the tractor and the implement, the messages, and the way a terminal shows the controls of any implement. The industry group AEF tests products and lists what each one can do. These abilities are called **functionalities**.
 
-<p class="table-caption">Table 21.2-2. The main ISOBUS functionalities, as named by the AEF.</p>
+<p class="table-caption">Table 21.3-2. The main ISOBUS functionalities, as named by the AEF.</p>
 
 | Short name | Full name | What it does |
 | --- | --- | --- |
@@ -99,7 +99,7 @@ u = K_P \times e + K_I \times (\text{sum of } e \text{ over time}) + K_D \times 
 
 Here \( u \) is the command to the valve and \( e \) is the error: the target minus the measured value.
 
-<p class="table-caption">Table 21.2-3. The three parts of a PID controller.</p>
+<p class="table-caption">Table 21.3-3. The three parts of a PID controller.</p>
 
 | Part | What it looks at | What it does | Too much of it |
 | --- | --- | --- | --- |
