@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" role="img" aria-labelledby="t d" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" fill="#24292f"><title id="t">The balance at the spool of a load-sensing control</title><desc id="d">A functional sketch. A small spool lies in a housing. The pump pressure acts on its left end. The load-sensing pressure and a spring act on its right end. When the pump pressure exceeds the load-sensing pressure plus the spring, the spool moves to the right and the displacement of the pump decreases. When it is lower, the spring moves the spool to the left and the displacement increases. At balance, the pump pressure equals the load-sensing pressure plus the margin.</desc><rect width="900" height="300" fill="#ffffff"/>
+<rect x="250" y="90" width="400" height="70" fill="#eef1f4" stroke="#24292f" stroke-width="2"/>
+<rect x="252" y="92" width="98" height="66" fill="#e3b341"/><rect x="470" y="92" width="178" height="66" fill="#f6e7b0"/>
+<rect x="350" y="98" width="120" height="54" fill="#c3cad1" stroke="#24292f" stroke-width="2"/><text x="410" y="130" text-anchor="middle" font-weight="700">Spool</text>
+<path d="M470,125 h9 l10,-18 l20,36 l20,-36 l20,36 l20,-36 l20,36 l20,-36 l20,36 l10,-18 h9" stroke="#24292f" stroke-width="2" fill="none"/><path d="M150,125 H250" stroke="#24292f" stroke-width="2" fill="none"/><path d="M650,125 H750" stroke="#24292f" stroke-width="2" stroke-dasharray="8 5" fill="none"/>
+<text x="150" y="80" text-anchor="middle" font-weight="700">Pump pressure</text><text x="150" y="98" text-anchor="middle" font-size="13">from the outlet of the pump</text>
+<text x="760" y="80" text-anchor="middle" font-weight="700">Load-sensing pressure</text><text x="760" y="98" text-anchor="middle" font-size="13">from the valve, by the pilot line</text>
+<text x="560" y="84" text-anchor="middle" font-size="13">Spring: the margin</text>
+<path d="M268,125 H332" stroke="#24292f" stroke-width="3"/><path d="M340,125 l-11,-6 v12 z" fill="#24292f"/>
+<text x="450" y="200" text-anchor="middle" font-weight="700">At balance: pump pressure = load-sensing pressure + margin</text>
+<text x="450" y="228" text-anchor="middle" font-size="13.5">Pump pressure too high: the spool moves to the right, and the displacement of the pump decreases.</text>
+<text x="450" y="248" text-anchor="middle" font-size="13.5">Pump pressure too low: the spring moves the spool to the left, and the displacement increases.</text>
+<text x="450" y="284" text-anchor="middle" font-size="12" fill="#57606a">Functional sketch. The passages from the spool to the piston that moves the swashplate are not shown.</text></svg>

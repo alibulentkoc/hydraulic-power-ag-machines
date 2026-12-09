@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three supplies for the header lift</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>Three supplies for the header lift</h1>
+    <p class="muted">Raise the header slowly and fast with three kinds of pump. Compare the pressure, the flow rate and the power of the pump. Simplified example circuit.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> A fixed displacement pump supplies an open-center valve. The operator raises the header slowly: the valve sends one quarter of the pump flow rate to the cylinder. What part of the pump power becomes heat?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="q"> Approximately one quarter</label>
+    <label><input type="radio" name="pred" value="h"> Approximately one half</label>
+    <label><input type="radio" name="pred" value="t"> Approximately three quarters</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Pump</legend>
+    <div class="lever"><button type="button" data-sys="a" aria-pressed="true">Fixed</button><button type="button" data-sys="b" aria-pressed="false">Pressure-compensated</button><button type="button" data-sys="c" aria-pressed="false">Load-sensing</button></div>
+  </fieldset>
+  <fieldset>
+    <legend>Header lever</legend>
+    <div class="lever"><button type="button" data-lever="1" aria-pressed="false">Raise</button><button type="button" data-lever="0" aria-pressed="true">Hold</button><button type="button" data-lever="-1" aria-pressed="false">Lower</button></div>
+  </fieldset>
+  <fieldset>
+    <legend>Valve opening</legend>
+    <div class="row"><input type="range" id="Xr" aria-label="Opening slider" style="width:70px"><input type="number" id="Xn" aria-label="Opening"><span class="unit" id="Xu">%</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Load pressure</legend>
+    <div class="row"><input type="range" id="Pr" aria-label="Pressure of the load slider" style="width:70px"><input type="number" id="Pn" aria-label="Pressure of the load"><span class="unit" id="Pu">psi</span></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The combine from the side, the circuit of the header lift, and the power of the pump (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 1100 430" role="img" aria-label="Left: a combine from the side. The header lift cylinder raises the header. Middle: the circuit of the header lift with pump 1, a relief valve, the header valve and the single-acting header lift cylinder. With the fixed pump, the valve has an open center. With the pressure-compensated pump and the load-sensing pump, the valve has a closed center and the pump has a control. With the load-sensing pump, a dashed load-sensing line leads from the valve to the control of the pump. Right: a bar that divides the power of the pump into the power to the header and the heat. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Gold = oil at a high pressure. Pale gold = oil from the pump at a low pressure. Blue = oil that returns to the reservoir. Dashed line = pilot line. Valve 3 is the header valve. The bar and the table state the same values. The two parts of the drawing move together. The symbol of the pump control is a simplified box. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>At this moment</caption>
+      <tbody id="out" data-tiles="0,1,2,3"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The valve sends a flow rate to the cylinder in proportion to its opening. The pumps are ideal: the leakage and the power of the control are not included. With the fixed pump, the oil that the cylinder does not receive returns through the center passage of the valve at the pressure of the pump. These are example values.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var LO = "#7fb0e0", TR = "#e3b341", PALE = "#f6e7b0", GR = "#3f8a4c", RD = "#d1584f", K = ' stroke="#24292f" stroke-width="2" fill="none"', S = ' stroke="#24292f" stroke-width="1.5"';
+  var SYS = {
+    us: { P: [800, 2000, 100, 1400, "psi"], Qm: 12, pc: 60, dA: 100, set: 2300, mar: 300, rel: 2500, pmax: 17.5, pu: "hp",
+          pw: function (p, q) { return p * q / 1714; }, fp: function (p) { return fmt(Math.round(p / 10) * 10) + " psi"; }, fq: function (q) { return q.toFixed(1) + " gpm"; }, fw: function (w) { return w.toFixed(1) + " hp"; }, hh: function (px) { return Math.round(px / 4) + " in"; },
+          txt: "Pump 1: 12 gpm at its full displacement. Relief valve setting: 2,500 psi. Fixed pump: the losses are 60 psi at Hold and 100 psi across the valve. Pressure-compensated pump: a setting of 2,300 psi. Load-sensing pump: a margin of 300 psi and a pressure limit of 2,300 psi." },
+    si: { P: [5, 14, 0.5, 9.5, "MPa"], Qm: 45, pc: 0.4, dA: 0.7, set: 16, mar: 2, rel: 17, pmax: 12.75, pu: "kW",
+          pw: function (p, q) { return p * q / 60; }, fp: function (p) { return p.toFixed(1) + " MPa"; }, fq: function (q) { return q.toFixed(1) + " L/min"; }, fw: function (w) { return w.toFixed(1) + " kW"; }, hh: function (px) { return (px / 4 * 2.54).toFixed(0) + " cm"; },
+          txt: "Pump 1: 45 L/min at its full displacement. Relief valve setting: 17 MPa. Fixed pump: the losses are 0.4 MPa at Hold and 0.7 MPa across the valve. Pressure-compensated pump: a setting of 16 MPa. Load-sensing pump: a margin of 2 MPa and a pressure limit of 16 MPa." }
+  };
+  var U = SYS.us, st = { sys: "a", lever: 0, x: 25, pL: 0 }, h = 0.3, phase = 0, last = null, lastKey = "";
+  function calc() {
+    var c = { up: st.lever === 1 && h < 1, stall: st.lever === 1 && h >= 1, dn: st.lever === -1 && h > 0, Q: 0, relief: false };
+    if (c.up) c.Q = U.Qm * st.x / 100;
+    if (st.sys === "a") { c.Qp = U.Qm; c.pP = c.up ? st.pL + U.dA : c.stall ? U.rel : U.pc; c.relief = c.stall; }
+    else if (st.sys === "b") { c.Qp = c.Q; c.pP = U.set; }
+    else { c.Qp = c.Q; c.pP = c.up ? st.pL + U.mar : c.stall ? U.set : U.mar; }
+    c.Wp = U.pw(c.pP, c.Qp); c.Wu = U.pw(st.pL, c.Q); c.Wh = c.Wp - c.Wu; c.eff = c.Wp > 0 ? c.Wu / c.Wp * 100 : 0;
+    return c;
+  }
+  function tank(x, y) { return '<path d="M' + (x - 11) + ',' + y + ' v10 h22 v-10"' + K + '/>'; }
+  function valve(pos, closed) {
+    var yv = 262, xa = 696 + 26 * pos, x1 = xa - 26, x3 = xa + 26, g = "";
+    [x1, xa, x3].forEach(function (x) { g += '<rect x="' + x + '" y="' + yv + '" width="26" height="30" fill="#ffffff" stroke="#24292f" stroke-width="2"/>'; });
+    g += '<path d="M' + (x1 + 4) + ',' + (yv + 30) + ' V' + (yv + 7) + ' M' + (x1 + 22) + ',' + (yv + 30) + ' v-8 m-4,0 h8"' + K + '/><path d="M' + (x1 + 4) + ',' + (yv + 2) + ' l-3.5,7 h7 z" fill="#24292f"/>';
+    if (closed) {
+      g += '<path d="M' + (xa + 4) + ',' + (yv + 30) + ' v-8 m-4,0 h8 M' + (xa + 22) + ',' + (yv + 30) + ' v-8 m-4,0 h8 M' + (xa + 4) + ',' + yv + ' v8 m-4,0 h8"' + K + '/>';
+      g += '<path d="M' + (x3 + 4) + ',' + (yv + 30) + ' v-7 m-4,0 h8 M' + (x3 + 4) + ',' + yv + ' L' + (x3 + 19) + ',' + (yv + 22) + '"' + K + '/><path d="M' + (x3 + 22) + ',' + (yv + 28) + ' l-8,-3 l6,-4 z" fill="#24292f"/>';
+    } else {
+      g += '<path d="M' + (xa + 4) + ',' + (yv + 30) + ' V' + (yv + 17) + ' H' + (xa + 22) + ' V' + (yv + 30) + ' M' + (xa + 4) + ',' + yv + ' v8 m-4,0 h8"' + K + '/>';
+      g += '<path d="M' + (x3 + 4) + ',' + (yv + 30) + ' V' + (yv + 21) + ' H' + (x3 + 22) + ' V' + (yv + 30) + ' M' + (x3 + 4) + ',' + yv + ' L' + (x3 + 20) + ',' + (yv + 19) + '"' + K + '/><path d="M' + (x3 + 22) + ',' + (yv + 21) + ' l-8,-3 l5,-5 z" fill="#24292f"/>';
+    }
+    g += '<path d="M' + (x1 - 12) + ',' + (yv + 15) + ' l2,-5 l4,10 l4,-10 l2,5 M' + (x3 + 26) + ',' + (yv + 15) + ' l2,-5 l4,10 l4,-10 l2,5"' + K + ' stroke-width="1.5"/>';
+    return g;
+  }
+  function machine() {
+    var g = "", i, r = 0.3;
+    g += '<rect x="10" y="385" width="460" height="35" fill="#d8dee4"/><line x1="10" y1="385" x2="470" y2="385" stroke="#57606a" stroke-width="2"/>';
+    for (i = 0; i < 9; i++) g += '<path d="M' + (18 + i * 11) + ',385 v-' + (46 + (i % 3) * 6) + ' m-3,6 l3,-6 l3,6" stroke="#b08900" stroke-width="2" fill="none"/>';
+    var a = (40 - 32 * h) * Math.PI / 180, ox = 212, oy = 262, hx = ox - 105 * Math.cos(a), hy = oy + 105 * Math.sin(a);
+    var bx = 236, by = 304, fx = ox - 62 * Math.cos(a), fy = oy + 62 * Math.sin(a) + 12, dl = Math.sqrt((fx - bx) * (fx - bx) + (fy - by) * (fy - by)), ux = (fx - bx) / dl, uy = (fy - by) / dl;
+    g += '<line x1="' + bx + '" y1="' + by + '" x2="' + fx.toFixed(1) + '" y2="' + fy.toFixed(1) + '" stroke="#24292f" stroke-width="6"/><line x1="' + bx + '" y1="' + by + '" x2="' + fx.toFixed(1) + '" y2="' + fy.toFixed(1) + '" stroke="#d8dee4" stroke-width="3"/>';
+    g += '<line x1="' + bx + '" y1="' + by + '" x2="' + (bx + ux * 40).toFixed(1) + '" y2="' + (by + uy * 40).toFixed(1) + '" stroke="#24292f" stroke-width="13"/><line x1="' + (bx + ux * 1.5).toFixed(1) + '" y1="' + (by + uy * 1.5).toFixed(1) + '" x2="' + (bx + ux * 38.5).toFixed(1) + '" y2="' + (by + uy * 38.5).toFixed(1) + '" stroke="#e3b341" stroke-width="10"/>';
+    g += '<line x1="' + ox + '" y1="' + oy + '" x2="' + hx.toFixed(1) + '" y2="' + hy.toFixed(1) + '" stroke="#24292f" stroke-width="29"/><line x1="' + ox + '" y1="' + oy + '" x2="' + hx.toFixed(1) + '" y2="' + hy.toFixed(1) + '" stroke="#3f8a4c" stroke-width="25"/>';
+    g += '<path d="M' + (hx + 12).toFixed(1) + ',' + (hy - 22).toFixed(1) + ' L' + (hx - 58).toFixed(1) + ',' + (hy - 6).toFixed(1) + ' L' + (hx - 80).toFixed(1) + ',' + (hy + 24).toFixed(1) + ' L' + (hx + 12).toFixed(1) + ',' + (hy + 24).toFixed(1) + ' z" fill="#f2a93b"' + S + '/>';
+    var cx = hx - 52, cy = hy - 46 - 26 * r, ax0 = hx + 8, ay0 = hy - 22;
+    g += '<line x1="' + ax0.toFixed(1) + '" y1="' + ay0.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="#24292f" stroke-width="6"/>';
+    g += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="27" fill="none" stroke="#b42318" stroke-width="2"/>';
+    for (i = 0; i < 6; i++) { var t = i * Math.PI / 3 + 0.3, ex = cx + 27 * Math.cos(t), ey = cy + 27 * Math.sin(t); g += '<line x1="' + cx.toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="#b42318" stroke-width="2"/>'; }
+    g += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="7" fill="#e3b341"' + S + '/>';
+    g += '<path d="M205,160 H440 Q456,160 456,176 V300 H205 Z" fill="#3f8a4c"' + S + '/><path d="M300,160 L430,128 L436,140 L330,166 Z" fill="#2f6b3a"' + S + '/>';
+    g += '<path d="M186,222 V132 Q186,122 196,122 H250 V222 Z" fill="#cfe3f5"' + S + '/><rect x="186" y="222" width="64" height="40" fill="#3f8a4c"' + S + '/>';
+    g += '<circle cx="258" cy="335" r="50" fill="#3a3f45"' + S + '/><circle cx="258" cy="335" r="20" fill="#c3cad1"' + S + '/><circle cx="405" cy="355" r="30" fill="#3a3f45"' + S + '/><circle cx="405" cy="355" r="12" fill="#c3cad1"' + S + '/>';
+    g += T(hx - 30, hy + 16, "Header", "middle") + T(330, 240, "Combine", "middle", ' fill="#ffffff" font-weight="700"');
+    g += T(16, 24, "Header: " + U.hh(385 - (hy + 24)) + " above the ground", "start", ' font-weight="700"');
+    return g;
+  }
+  function draw(c) {
+    if (!(st.pL > 0)) return;
+    var FS = H.fit("pic", 1100, 430, 14, 16), g = machine(), closed = st.sys !== "a", hi = c.pP > 3 * U.pc, c1 = hi ? TR : PALE;
+    g += T(16, 24 + 1.35 * FS, c.up ? "The header rises" : c.dn ? "The header lowers" : c.stall ? "The header is at the top" : st.lever === -1 ? "The header is at the bottom" : "The header is held");
+    g += '<line x1="480" y1="20" x2="480" y2="420" stroke="#d0d7de"/>' + T(496, 30, st.sys === "a" ? "Fixed displacement pump, open-center valve" : st.sys === "b" ? "Pressure-compensated pump, closed-center valve" : "Load-sensing pump, closed-center valve", "start", ' font-weight="700"');
+    // pump line and relief valve
+    g += H.pipe([[560, 386], [560, 375]], LO, c.Qp > 0, phase, 5) + H.pipe([[560, 349], [560, 310], [700, 310], [700, 292]], c1, c.Qp > 0 && !c.relief ? 1 : 0, phase, 5);
+    if (c.relief) g += H.pipe([[560, 349], [560, 310], [625, 310]], c1, 1, phase, 5);
+    g += H.pipe([[625, 310], [625, 325]], c1, c.relief, phase, 5) + H.pipe([[625, 365], [625, 374]], LO, c.relief, phase, 5);
+    // T line
+    var tf = c.dn || (!closed && !c.stall && (c.Qp - c.Q) > 0.01);
+    g += H.pipe([[718, 292], [718, 330], [800, 330], [800, 376]], LO, tf, phase, 5);
+    // A line and cylinder
+    g += H.pipe(c.dn ? [[700, 88], [700, 262]] : [[700, 262], [700, 88]], TR, c.up || c.dn, phase, 5);
+    var px = 694 + 50 * h;
+    g += '<rect x="688" y="60" width="90" height="28" fill="#ffffff" stroke="#24292f" stroke-width="2"/><rect x="689" y="62" width="' + (px - 689).toFixed(1) + '" height="24" fill="' + TR + '" opacity="0.6"/><rect x="' + px.toFixed(1) + '" y="61" width="8" height="26" fill="#57606a"' + S + '/><rect x="' + (px + 8).toFixed(1) + '" y="70" width="60" height="8" fill="#d8dee4"' + S + '/>';
+    // pilot lines and pump control
+    if (st.sys === "c") g += '<path d="M684,262 V222 H527 V352" stroke="' + (c.up || c.stall ? "#b42318" : "#24292f") + '" stroke-width="1.5" stroke-dasharray="6 4" fill="none"/>' + T(536, 214, "Load-sensing line");
+    if (st.sys === "b") g += '<path d="M560,330 H527 V352" stroke="#24292f" stroke-width="1.5" stroke-dasharray="6 4" fill="none"/><circle cx="560" cy="330" r="3.5" fill="#24292f"/>';
+    if (closed) g += '<rect x="514" y="352" width="26" height="20" fill="#fff3c4" stroke="#24292f" stroke-width="2"/><line x1="540" y1="362" x2="547" y2="362" stroke="#24292f" stroke-width="2"/>' + T(510, 366, "Control", "end");
+    g += valve(c.up || c.stall ? 1 : st.lever === -1 ? -1 : 0, closed);
+    g += '<circle cx="625" cy="310" r="3.5" fill="#24292f"/>' + H.relief(625, 345, c.relief) + tank(625, 374) + tank(560, 386) + tank(800, 376);
+    g += '<circle cx="560" cy="362" r="13" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M560,349 l-6,9 h12 z" fill="#24292f"/>';
+    if (closed) g += '<path d="M543,379 L577,345"' + K + '/><path d="M580,342 l-9,3 l6,6 z" fill="#24292f"/>';
+    g += T(536, 262, "Valve 3,") + T(536, 262 + 1.15 * FS, closed ? "closed center" : "open center") + T(536, 262 + 2.3 * FS, st.lever === 1 ? st.x + "% open" : "");
+    g += T(680, 72, "Header lift cylinder", "end") + T(680, 72 + 1.15 * FS, U.fp(st.pL), "end", ' font-weight="700"');
+    g += T(584, 410, "Pump 1: " + U.fp(c.pP) + ", " + U.fq(c.Qp), "start", ' font-weight="700"');
+    g += T(650, 372, "Relief valve: " + (c.relief ? "open" : "closed"), "start", c.relief ? ' font-weight="700" fill="#b42318"' : "");
+    // power bar
+    var x0 = 905, y0 = 385, sc = 290 / U.pmax, hu = c.Wu * sc, hh2 = c.Wh * sc;
+    g += T(895, 30, "Power of the pump", "start", ' font-weight="700"') + T(895, 30 + 1.3 * FS, U.fw(c.Wp), "start", ' font-weight="700" font-size="' + (FS + 4) + '"');
+    g += '<rect x="' + x0 + '" y="' + (y0 - 290) + '" width="46" height="290" fill="#f6f8fa" stroke="#d0d7de"/>';
+    g += '<rect x="' + x0 + '" y="' + (y0 - hu).toFixed(1) + '" width="46" height="' + hu.toFixed(1) + '" fill="' + GR + '"/><rect x="' + x0 + '" y="' + (y0 - hu - hh2).toFixed(1) + '" width="46" height="' + hh2.toFixed(1) + '" fill="' + RD + '"/>';
+    g += '<line x1="' + (x0 - 6) + '" y1="' + y0 + '" x2="' + (x0 + 52) + '" y2="' + y0 + '" stroke="#24292f" stroke-width="2"/>';
+    g += '<rect x="965" y="150" width="14" height="14" fill="' + RD + '"/>' + T(985, 162, "Heat") + T(985, 162 + 1.2 * FS, U.fw(c.Wh), "start", ' font-weight="700"');
+    g += '<rect x="965" y="250" width="14" height="14" fill="' + GR + '"/>' + T(985, 262, "To the header") + T(985, 262 + 1.2 * FS, U.fw(c.Wu), "start", ' font-weight="700"');
+    g += T(928, 408, "0", "middle") ;
+    $("sys").innerHTML = g;
+  }
+  function describe(c) {
+    var rows = [["Pressure at the pump", U.fp(c.pP)], ["Flow rate of the pump", U.fq(c.Qp)], ["Power to the header", U.fw(c.Wu)], ["Power that becomes heat", U.fw(c.Wh)], ["Power of the pump", U.fw(c.Wp)], ["Flow rate to the cylinder", U.fq(c.Q)], ["Part of the pump power that reaches the header", c.Wp > 0.005 ? Math.round(c.eff) + "%" : "No power"]];
+    $("out").innerHTML = rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; }).join("");
+    var m;
+    if (st.sys === "a") m = c.up ? "The pump delivers its whole flow rate at the pressure of the load plus the loss of the valve. The valve sends " + U.fq(c.Q) + " to the cylinder. The remainder returns to the reservoir through the valve, and its power becomes heat."
+      : c.stall ? "The cylinder is at the end of its stroke. The whole flow rate of the pump passes the relief valve at its setting. The whole power of the pump becomes heat. Return the lever to Hold."
+      : "The open center connects the pump to the reservoir. The pump delivers its whole flow rate at a low pressure." + (c.dn ? " The weight lowers the header." : "");
+    else if (st.sys === "b") m = c.up ? "The pump holds its pressure setting and delivers only the flow rate that the valve passes. The setting is above the pressure of the load. The valve reduces the pressure to that of the load, and this difference becomes heat."
+      : "No flow rate is required. The pump reduces its displacement to almost zero and holds its pressure setting. This is the standby condition at a high pressure." + (c.stall ? " The cylinder is at the end of its stroke." : c.dn ? " The weight lowers the header." : "");
+    else m = c.up ? "The load-sensing line carries the pressure of the load to the control of the pump. The pump holds its pressure at this value plus the margin, and it delivers only the flow rate that the valve passes. Only the margin becomes heat."
+      : c.stall ? "The cylinder is at the end of its stroke. The pressure in the load-sensing line rises with the pump pressure, so the pump reaches its pressure limit and reduces its displacement to almost zero."
+      : "The valve does not connect the pump to the cylinder, and it connects the load-sensing line to the reservoir. The pump reduces its displacement to almost zero and holds only the margin. This is the standby condition at a low pressure." + (c.dn ? " The weight lowers the header." : "");
+    var el = $("status"); el.className = "status" + (c.relief ? " stall" : ""); el.textContent = m;
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000), c = calc(); last = ts;
+    var d = H.still ? 0.05 : dt;
+    if (c.up) h = Math.min(1, h + st.x / 100 * 0.3 * d); if (c.dn) h = Math.max(0, h - 0.2 * d);
+    phase += d * 50;
+    draw(c);
+    var key = [st.sys, st.lever, st.x, st.pL, c.up, c.stall, c.dn, U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; describe(c); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  function press(attr, v) { document.querySelectorAll("[" + attr + "]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === String(v))); }); }
+  document.querySelectorAll("[data-sys]").forEach(function (b) { b.addEventListener("click", function () { st.sys = b.getAttribute("data-sys"); press("data-sys", st.sys); }); });
+  document.querySelectorAll("[data-lever]").forEach(function (b) { b.addEventListener("click", function () { st.lever = +b.getAttribute("data-lever"); press("data-lever", st.lever); }); });
+  var setX = H.slider("X", function (v) { st.x = v; }), setP = H.slider("P", function (v) { st.pL = v; });
+  function reset() { st.sys = "a"; st.lever = 0; press("data-sys", "a"); press("data-lever", 0); setX(25); setP(U.P[3]); h = 0.3; H.clearPredict(); lastKey = ""; }
+  H.units(function (k) { U = SYS[k]; setX.range([10, 100, 5, 25, "%"]); setP.range(U.P); $("sysTxt").textContent = U.txt; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("t", "Correct.", "Not quite. It is approximately three quarters.",
+    "A fixed displacement pump delivers its whole flow rate at the pressure of the load. The cylinder receives one quarter of this flow rate. The other three quarters return to the reservoir at the same pressure and do no work. Test it: select Raise with an opening of 25%, and read the two powers.");
+  window.__ls = { set: function (v) { if (v.sys) { st.sys = v.sys; press("data-sys", v.sys); } if (v.lever !== undefined) { st.lever = v.lever; press("data-lever", v.lever); } if (v.x !== undefined) setX(v.x); if (v.pL !== undefined) setP(v.pL); if (v.h !== undefined) h = v.h; }, get: calc };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>
