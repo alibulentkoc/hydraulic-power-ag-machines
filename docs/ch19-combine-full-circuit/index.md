@@ -5,7 +5,7 @@ A combine has many hydraulic functions, and its circuit diagram fills several pa
 This chapter has 3 lessons:
 
 1. [19.1 The Combine: Many Functions in One Diagram](01-the-combine.md)
-2. [19.2 Reading a Circuit: States and Paths](01-reading-a-circuit.md) (an earlier lesson, which is being revised)
+2. [19.2 Reading a Circuit: States and Paths](02-reading-a-circuit.md)
 
 Lesson to come in this chapter:
 

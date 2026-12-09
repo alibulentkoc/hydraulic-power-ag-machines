@@ -132,7 +132,7 @@ nav:
   - "19. The Combine: Reading a Full Circuit":
       - ch19-combine-full-circuit/index.md
       - "19.1 The Combine: Many Functions in One Diagram": ch19-combine-full-circuit/01-the-combine.md
-      - "19.2 Reading a Circuit: States and Paths": ch19-combine-full-circuit/01-reading-a-circuit.md
+      - "19.2 Reading a Circuit: States and Paths": ch19-combine-full-circuit/02-reading-a-circuit.md
       - "In the lab: circuits": ch19-combine-full-circuit/lab-circuits.md
   - "20. Heat and Coolers":
       - ch20-heat-and-coolers/index.md
