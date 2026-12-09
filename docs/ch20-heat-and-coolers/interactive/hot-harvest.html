@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The combine on a hot day: the oil temperature from morning to evening</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>The combine on a hot day: the oil temperature from morning to evening</h1>
+    <p class="muted">Run a day of harvest. Observe the oil temperature while the air becomes warmer and dust collects on the oil cooler. Simplified example.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> <span id="predQ"></span></summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="a"> <span id="pa"></span></label>
+    <label><input type="radio" name="pred" value="b"> <span id="pb"></span></label>
+    <label><input type="radio" name="pred" value="c"> <span id="pc"></span></label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Day</legend>
+    <div class="lever"><button type="button" id="run" class="primary">Start</button><button type="button" id="clean">Clean the cooler</button></div>
+  </fieldset>
+  <fieldset>
+    <legend>Dust in the field</legend>
+    <div class="lever"><button type="button" data-dust="lo" aria-pressed="true">Low</button><button type="button" data-dust="hi" aria-pressed="false">High</button></div>
+  </fieldset>
+  <fieldset>
+    <legend>Heat from the system</legend>
+    <div class="row"><input type="range" id="Pr" aria-label="Heat slider" style="width:80px"><input type="number" id="Pn" aria-label="Heat"><span class="unit" id="Pu">hp</span></div>
+  </fieldset>
+  <fieldset>
+    <legend>Highest air temperature</legend>
+    <div class="row"><input type="range" id="Ar" aria-label="Highest air temperature slider" style="width:80px"><input type="number" id="An" aria-label="Highest air temperature"><span class="unit" id="Au">°F</span></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The combine in the field, the path of the heat in its hydraulic system, and the oil temperature over the day (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 1100 430" role="img" aria-label="Left: a combine in a field, with the screen of its oil cooler on the side. Dust collects on the screen during the day. Middle: the path of the oil. The pump takes oil from the reservoir. The valves, the lines and the actuators convert a part of the power into heat. The return oil passes the oil cooler and enters the reservoir. Right: a chart of the oil temperature and the air temperature from 8:00 to 18:00, with bands for the normal range, the hot range and the range above the limit. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Solid line in the chart = oil in the reservoir. Dashed line = air. The bands show the normal range, the hot range and the range above the limit, and the labels name them. The machine, the diagram and the chart move together. One day is shown in less than one minute. The cooler symbol is in the style of ISO 1219. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>At this moment</caption>
+      <tbody id="out" data-tiles="0,1,2,3"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The air temperature is lowest at 8:00 and highest at 15:00. The whole oil volume has one temperature. The heat of the system is constant while the machine operates. The loss of cooler capacity with dust is an example, not a measured value.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, fmt = H.fmt, T = H.T;
+  var K = ' stroke="#24292f" stroke-width="2" fill="none"', S = ' stroke="#24292f" stroke-width="1.5"';
+  var SYS = {
+    us: { P: [6, 12, 0.5, 9, "hp"], A: [75, 105, 5, 95, "°F"], kr: 0.03, kc: 0.2, C: 90, conv: 2545, swing: 25, ok: 140, hot: 180, lo: 60, hi: 200, step: 20, tu: " °F", pu: " hp", ku: " hp for each °F",
+          q: "In the morning the air is at 70 °F, and the oil is steady at 110 °F. In the afternoon the air is at 95 °F. The work and the cooler are the same. What is the steady oil temperature?", a: "110 °F", b: "Approximately 122 °F", c: "135 °F", d: "25 °F",
+          txt: "The reservoir transfers 0.03 hp to the air for each °F of temperature difference. The clean cooler transfers 0.2 hp for each °F. The oil and the metal of the system store 90 Btu for each °F." },
+    si: { P: [4, 9, 0.5, 6.5, "kW"], A: [25, 40, 1, 35, "°C"], kr: 0.042, kc: 0.3, C: 180, conv: 3600, swing: 14, ok: 60, hot: 82, lo: 15, hi: 95, step: 10, tu: " °C", pu: " kW", ku: " kW for each °C",
+          q: "In the morning the air is at 21 °C, and the oil is steady at 40 °C. In the afternoon the air is at 35 °C. The work and the cooler are the same. What is the steady oil temperature?", a: "40 °C", b: "Approximately 47 °C", c: "54 °C", d: "14 °C",
+          txt: "The reservoir transfers 0.042 kW to the air for each °C of temperature difference. The clean cooler transfers 0.3 kW for each °C. The oil and the metal of the system store 180 kJ for each °C." }
+  };
+  var U = SYS.us, st = { P: 0, A: 0, dust: "lo" }, t = 8, To = 0, f = 1, running = false, stopped = false, done = false, hist = [], phase = 0, last = null, lastKey = "", cleans = [];
+  function air(tt) { return st.A - U.swing * (1 - Math.sin(Math.PI / 2 * Math.min(1, (tt - 8) / 7))) - (tt > 15 ? U.swing * 0.25 * (tt - 15) / 3 : 0); }
+  function now() {
+    var Ta = air(t), Kt = U.kr + U.kc * f, op = !stopped && !done;
+    return { Ta: Ta, K: Kt, Pc: U.kc * f * (To - Ta), Pr: U.kr * (To - Ta), Tss: Ta + st.P / Kt, f: f, To: To, t: t, P: op ? st.P : 0, stopped: stopped, done: done };
+  }
+  function start() { t = 8; f = 1; stopped = false; done = false; cleans = []; To = air(8) + st.P / (U.kr + U.kc); hist = [[t, To, air(t)]]; }
+  function step(dh) {
+    if (stopped || done) return;
+    var n = Math.max(1, Math.ceil(dh / 0.002)), h = dh / n, i;
+    for (i = 0; i < n; i++) {
+      f = Math.max(0.25, f - (st.dust === "hi" ? 0.2 : 0.05) * h);
+      var Ta = air(t); To += (st.P - (U.kr + U.kc * f) * (To - Ta)) * U.conv / U.C * h; t += h;
+      if (To >= U.hot) { To = U.hot; stopped = true; running = false; break; }
+      if (t >= 18) { t = 18; done = true; running = false; break; }
+    }
+    if (hist.length === 0 || t - hist[hist.length - 1][0] >= 0.04 || stopped || done) hist.push([t, To, air(t)]);
+  }
+  function clock(tt) { var hh = Math.floor(tt + 1e-6), mm = Math.floor((tt - hh) * 60 + 1e-6); return hh + ":" + (mm < 10 ? "0" : "") + mm; }
+  function ft(v) { return Math.round(v) + U.tu; }
+  function tank(x, y) { return '<path d="M' + (x - 11) + ',' + y + ' v10 h22 v-10"' + K + '/>'; }
+  function machine() {
+    var g = '<g transform="translate(-6,78) scale(0.78)">', i, dustA = 1 - f;
+    g += '<rect x="10" y="385" width="460" height="35" fill="#d8dee4"/><line x1="10" y1="385" x2="470" y2="385" stroke="#57606a" stroke-width="2"/>';
+    for (i = 0; i < 9; i++) g += '<path d="M' + (18 + i * 11) + ',385 v-' + (46 + (i % 3) * 6) + ' m-3,6 l3,-6 l3,6" stroke="#b08900" stroke-width="2" fill="none"/>';
+    var a = 27 * Math.PI / 180, ox = 212, oy = 262, hx = ox - 105 * Math.cos(a), hy = oy + 105 * Math.sin(a);
+    g += '<line x1="236" y1="304" x2="' + (ox - 62 * Math.cos(a)).toFixed(1) + '" y2="' + (oy + 62 * Math.sin(a) + 12).toFixed(1) + '" stroke="#24292f" stroke-width="8"/>';
+    g += '<line x1="' + ox + '" y1="' + oy + '" x2="' + hx.toFixed(1) + '" y2="' + hy.toFixed(1) + '" stroke="#24292f" stroke-width="29"/><line x1="' + ox + '" y1="' + oy + '" x2="' + hx.toFixed(1) + '" y2="' + hy.toFixed(1) + '" stroke="#3f8a4c" stroke-width="25"/>';
+    g += '<path d="M' + (hx + 12).toFixed(1) + ',' + (hy - 22).toFixed(1) + ' L' + (hx - 58).toFixed(1) + ',' + (hy - 6).toFixed(1) + ' L' + (hx - 80).toFixed(1) + ',' + (hy + 24).toFixed(1) + ' L' + (hx + 12).toFixed(1) + ',' + (hy + 24).toFixed(1) + ' z" fill="#f2a93b"' + S + '/>';
+    var cx = hx - 52, cy = hy - 54, rot = (running ? phase / 14 : 0);
+    g += '<line x1="' + (hx + 8).toFixed(1) + '" y1="' + (hy - 22).toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="#24292f" stroke-width="6"/><circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="27" fill="none" stroke="#b42318" stroke-width="2"/>';
+    for (i = 0; i < 6; i++) { var tt = -rot + i * Math.PI / 3, ex = cx + 27 * Math.cos(tt), ey = cy + 27 * Math.sin(tt); g += '<line x1="' + cx.toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="#b42318" stroke-width="2"/>'; }
+    g += '<path d="M205,160 H440 Q456,160 456,176 V300 H205 Z" fill="#3f8a4c"' + S + '/><path d="M300,160 L430,128 L436,140 L330,166 Z" fill="#2f6b3a"' + S + '/>';
+    g += '<path d="M186,222 V132 Q186,122 196,122 H250 V222 Z" fill="#cfe3f5"' + S + '/><rect x="186" y="222" width="64" height="40" fill="#3f8a4c"' + S + '/>';
+    // cooler screen on the side
+    g += '<rect x="352" y="186" width="84" height="84" fill="#c3cad1"' + S + '/>';
+    for (i = 1; i < 7; i++) g += '<line x1="' + (352 + i * 12) + '" y1="186" x2="' + (352 + i * 12) + '" y2="270" stroke="#57606a" stroke-width="1"/><line x1="352" y1="' + (186 + i * 12) + '" x2="436" y2="' + (186 + i * 12) + '" stroke="#57606a" stroke-width="1"/>';
+    g += '<rect x="352" y="186" width="84" height="84" fill="#7a5a2e" opacity="' + (dustA * 1.15).toFixed(2) + '"/>';
+    g += '<circle cx="258" cy="335" r="50" fill="#3a3f45"' + S + '/><circle cx="258" cy="335" r="20" fill="#c3cad1"' + S + '/><circle cx="405" cy="355" r="30" fill="#3a3f45"' + S + '/><circle cx="405" cy="355" r="12" fill="#c3cad1"' + S + '/>';
+    // dust cloud
+    if (running) for (i = 0; i < (st.dust === "hi" ? 14 : 5); i++) { var px = 300 + ((phase * 1.3 + i * 37) % 170), py = 330 - ((i * 53 + phase * 0.6) % 190); g += '<circle cx="' + px.toFixed(0) + '" cy="' + py.toFixed(0) + '" r="' + (3 + i % 4) + '" fill="#b08900" opacity="0.35"/>'; }
+    g += '</g>';
+    return g;
+  }
+  function draw() {
+    if (!(st.P > 0)) return;
+    var FS = H.fit("pic", 1100, 430, 14, 16), c = now(), g = machine(), i;
+    g += T(14, 24, "Time: " + clock(t), "start", ' font-weight="700" font-size="' + (FS + 3) + '"') + T(14, 24 + 1.4 * FS, stopped ? "Stopped: the oil is too hot" : done ? "End of the day" : running ? "The combine harvests" : "Ready. Select Start");
+    g += T(302, 130, "Screen of the oil cooler", "middle") + '<path d="M302,138 V220" stroke="#24292f" stroke-width="1.2"/>';
+    g += T(14, 416, "Cooler capacity: " + Math.round(f * 100) + "% of clean", "start", f < 0.6 ? ' font-weight="700" fill="#b42318"' : ' font-weight="700"');
+    // heat path
+    g += '<line x1="372" y1="20" x2="372" y2="420" stroke="#d0d7de"/>' + T(386, 30, "The path of the heat", "start", ' font-weight="700"');
+    var fl = running ? 1 : 0, hotc = To >= U.ok ? "#e06c66" : "#f0a35e", cold = "#7fb0e0";
+    g += H.pipe([[430, 352], [430, 318]], cold, fl, phase, 5) + H.pipe([[430, 292], [430, 110], [470, 110]], cold, fl, phase, 5);
+    g += H.pipe([[610, 110], [650, 110], [650, 206]], hotc, fl, phase, 5) + H.pipe([[650, 254], [650, 352]], cold, fl, phase, 5);
+    g += '<rect x="470" y="78" width="140" height="64" rx="4" fill="#fff3c4" stroke="#24292f" stroke-width="2"/>' + T(540, 100, "Valves, lines", "middle") + T(540, 100 + 1.15 * FS, "and actuators", "middle");
+    g += T(540, 162, "Heat in: " + c.P.toFixed(1) + U.pu, "middle", ' font-weight="700" fill="#b42318"');
+    g += '<circle cx="430" cy="305" r="13" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M430,292 l-6,9 h12 z" fill="#24292f"/>' + T(450, 310, "Pump");
+    // cooler symbol
+    g += '<polygon points="650,206 674,230 650,254 626,230" fill="#ffffff" stroke="#24292f" stroke-width="2"/><line x1="636" y1="230" x2="664" y2="230" stroke="#24292f" stroke-width="2"/><polygon points="628,230 638,225 638,235" fill="#24292f"/><polygon points="672,230 662,225 662,235" fill="#24292f"/>';
+    g += T(618, 222, "Oil cooler", "end") + T(618, 222 + 1.15 * FS, "to the air: " + Math.max(0, c.Pc).toFixed(1) + U.pu, "end", ' font-weight="700" fill="#1f6feb"');
+    // reservoir
+    g += '<rect x="402" y="360" width="286" height="44" fill="' + (To >= U.hot ? "#f3b8b3" : To >= U.ok ? "#f9d9a8" : "#cfe3f5") + '"/><path d="M400,340 V406 H690 V340"' + K + '/>';
+    g += T(545, 386, "Reservoir: " + ft(To), "middle", ' font-weight="700"') + T(540, 332, "Walls, to the air: " + Math.max(0, c.Pr).toFixed(1) + U.pu, "middle", ' font-weight="700" fill="#1f6feb"');
+    // chart
+    var x0 = 770, x1 = 1080, y0 = 370, y1 = 50, X = function (tt) { return x0 + (tt - 8) / 10 * (x1 - x0); }, Y = function (v) { return y0 - (Math.max(U.lo, Math.min(U.hi, v)) - U.lo) / (U.hi - U.lo) * (y0 - y1); };
+    g += '<line x1="712" y1="20" x2="712" y2="420" stroke="#d0d7de"/>' + T(726, 30, "Temperature over the day," + U.tu, "start", ' font-weight="700"');
+    g += '<rect x="' + x0 + '" y="' + Y(U.hi) + '" width="' + (x1 - x0) + '" height="' + (Y(U.hot) - Y(U.hi)) + '" fill="#f9d0cc"/><rect x="' + x0 + '" y="' + Y(U.hot) + '" width="' + (x1 - x0) + '" height="' + (Y(U.ok) - Y(U.hot)) + '" fill="#fdebc8"/><rect x="' + x0 + '" y="' + Y(U.ok) + '" width="' + (x1 - x0) + '" height="' + (y0 - Y(U.ok)) + '" fill="#e4f2e6"/>';
+    g += T(x1 - 4, Y(U.hi) + 1.1 * FS, "Above the limit", "end", ' font-size="' + (FS - 2) + '"') + T(x1 - 4, Y(U.hot) + 1.1 * FS, "Hot", "end", ' font-size="' + (FS - 2) + '"') + T(x1 - 4, y0 - 6, "Normal and below", "end", ' font-size="' + (FS - 2) + '"');
+    for (i = U.lo; i <= U.hi; i += U.step * 2) g += '<line x1="' + (x0 - 4) + '" y1="' + Y(i) + '" x2="' + x0 + '" y2="' + Y(i) + '" stroke="#24292f"/>' + T(x0 - 7, Y(i) + 4, String(i), "end", ' font-size="' + (FS - 2) + '"');
+    for (i = 8; i <= 18; i += 2) g += '<line x1="' + X(i) + '" y1="' + y0 + '" x2="' + X(i) + '" y2="' + (y0 + 4) + '" stroke="#24292f"/>' + T(X(i), y0 + 18, i + ":00", "middle", ' font-size="' + (FS - 2) + '"');
+    g += '<path d="M' + x0 + ',' + y1 + ' V' + y0 + ' H' + x1 + '"' + K + '/>' + T((x0 + x1) / 2, y0 + 38, "Time of day", "middle", ' font-size="' + (FS - 2) + '"');
+    var po = "", pa = "";
+    hist.forEach(function (p, k) { po += (k ? " L" : "M") + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1); pa += (k ? " L" : "M") + X(p[0]).toFixed(1) + "," + Y(p[2]).toFixed(1); });
+    if (hist.length > 1) g += '<path d="' + pa + '" stroke="#57606a" stroke-width="2" stroke-dasharray="6 4" fill="none"/><path d="' + po + '" stroke="#163F5C" stroke-width="3" fill="none"/>';
+    cleans.forEach(function (tc) { g += '<line x1="' + X(tc).toFixed(1) + '" y1="' + y1 + '" x2="' + X(tc).toFixed(1) + '" y2="' + y0 + '" stroke="#1f6feb" stroke-width="1.2" stroke-dasharray="3 3"/>' + T(X(tc), y1 - 4, "cleaned", "middle", ' font-size="' + (FS - 3) + '" fill="#1f6feb"'); });
+    g += '<circle cx="' + X(t).toFixed(1) + '" cy="' + Y(To).toFixed(1) + '" r="5" fill="#163F5C"/>' + T(Math.min(X(t) + 8, x1 - 60), Y(To) - 8, "Oil " + ft(To), "start", ' font-weight="700"');
+    g += T(Math.min(X(t) + 8, x1 - 60), Y(c.Ta) + 16, "Air " + ft(c.Ta), "start", ' fill="#57606a"');
+    $("sys").innerHTML = g;
+  }
+  function describe() {
+    var c = now(), zone = To >= U.hot ? "At the limit" : To >= U.ok ? "Hot" : "Normal";
+    var rows = [["Time of day", clock(t)], ["Oil temperature", ft(To) + " (" + zone + ")"], ["Air temperature", ft(c.Ta)], ["Cooler capacity", Math.round(f * 100) + "% of clean"], ["Heat from the system", c.P.toFixed(1) + U.pu], ["Heat removed by the cooler", Math.max(0, c.Pc).toFixed(1) + U.pu], ["Heat removed by the reservoir", Math.max(0, c.Pr).toFixed(1) + U.pu], ["Steady temperature for this moment", ft(c.Tss)]];
+    $("out").innerHTML = rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; }).join("");
+    var m = stopped ? "The oil has reached the limit of " + U.hot + U.tu + ". The warning appears, and the operator stops. The cooler transfers only " + Math.round(f * 100) + "% of its clean capacity. Select Clean the cooler to continue."
+      : done ? "The day has ended. Read the chart: the oil temperature followed the air temperature, and it increased when dust reduced the capacity of the cooler."
+      : !running && t === 8 ? "At 8:00 the oil is at its steady temperature for the morning air and a clean cooler. Select Start."
+      : To >= U.ok ? "The oil is in the hot range. The heat from the system is the same as in the morning. The air is warmer, and the cooler transfers less heat for each degree."
+      : "The heat that leaves through the cooler and the reservoir is nearly equal to the heat from the system, so the oil temperature changes slowly. It follows the air temperature.";
+    var el = $("status"); el.className = "status" + (stopped ? " stall" : ""); el.textContent = m;
+    $("run").textContent = running ? "Pause" : stopped ? "Clean and continue" : done ? "Start again" : t > 8 ? "Continue" : "Start";
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+    if (running) { step(dt * 0.28); phase += dt * 50; }
+    draw();
+    var key = [Math.floor(t * 12), Math.round(To), running, stopped, done, st.P, st.A, st.dust, Math.round(f * 100), U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; describe(); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  var setP = H.slider("P", function (v) { st.P = v; if (!running && t === 8) start(); }), setA = H.slider("A", function (v) { st.A = v; if (!running && t === 8) start(); });
+  function setDust(v) { st.dust = v; document.querySelectorAll("[data-dust]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-dust") === v)); }); }
+  document.querySelectorAll("[data-dust]").forEach(function (b) { b.addEventListener("click", function () { setDust(b.getAttribute("data-dust")); }); });
+  $("run").addEventListener("click", function () { if (done) { start(); running = true; } else if (stopped) { doClean(); } else running = !running; lastKey = ""; });
+  function doClean() { if (done) return; f = 1; cleans.push(t); if (stopped) { stopped = false; running = true; } lastKey = ""; }
+  $("clean").addEventListener("click", doClean);
+  function reset() { running = false; setDust("lo"); setP(U.P[3]); setA(U.A[3]); start(); H.clearPredict(); lastKey = ""; }
+  H.units(function (k) { U = SYS[k]; setP.range(U.P); setA.range(U.A); $("sysTxt").textContent = U.txt; $("predQ").textContent = U.q; $("pa").textContent = U.a; $("pb").textContent = U.b; $("pc").textContent = U.c; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("c", "Correct.", "Not quite. The oil is warmer by the same amount as the air.",
+    "The heat from the system and the cooler are the same, so the temperature difference between the oil and the air is the same. When the air is warmer by a certain amount, the steady oil temperature is higher by the same amount. Test it: change the highest air temperature and compare two days.");
+  window.__hot = { set: function (v) { if (v.P !== undefined) setP(v.P); if (v.A !== undefined) setA(v.A); if (v.dust) setDust(v.dust); if (v.start) start(); }, run: function (h) { step(h); lastKey = ""; return now(); }, clean: doClean, get: now };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>

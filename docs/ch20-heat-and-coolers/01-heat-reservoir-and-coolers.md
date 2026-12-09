@@ -1,6 +1,6 @@
-# Lesson 20.1 Heat, the Reservoir and Coolers
+# Lesson 20.2 Heat, the Reservoir and Coolers
 
-<p class="lesson-path">Chapter 20. Heat and Coolers | Lesson 20.1 of 1</p>
+<p class="lesson-path">Chapter 20. Heat and Coolers | Lesson 20.2 of 2</p>
 
 **A practical question.** A combine works in a dusty field on a hot afternoon. After two hours a warning shows that the hydraulic oil is too hot. In the morning, with the same work, the temperature was normal. What sets the temperature of the oil, and what has changed?
 
@@ -47,7 +47,7 @@ A system with a fixed pump and throttling valves can have an efficiency of 60 to
 
 ## How hot is too hot?
 
-<p class="table-caption">Table 20.1-1. Oil temperature in the reservoir. Typical values for mineral oil. Use the limits of the manufacturer.</p>
+<p class="table-caption">Table 20.2-1. Oil temperature in the reservoir. Typical values for mineral oil. Use the limits of the manufacturer.</p>
 
 | Oil temperature | What it means |
 | --- | --- |
@@ -100,7 +100,7 @@ The cooler is normally in the return line, where the pressure is low. Many coole
 In cold climates, some machines have a **heater** in the reservoir to warm the oil before the start.
 
 ![Five symbols. A reservoir: an open rectangle with a line that ends below the oil level. A cooler: a diamond on the flow line with two filled triangles inside that point out. A cooler with air as the coolant: two coolant lines with open triangles. A cooler with water as the coolant: two coolant lines with filled triangles. A heater: a diamond with two filled triangles inside that point in.](assets/thermal-symbols.svg)
-<figcaption>Figure 20.1-1. Symbols of the reservoir, the cooler and the heater, in the style of ISO 1219. The triangles inside the diamond show the direction of the heat, not of the oil. Simplified.</figcaption>
+<figcaption>Figure 20.2-1. Symbols of the reservoir, the cooler and the heater, in the style of ISO 1219. The triangles inside the diamond show the direction of the heat, not of the oil. Simplified.</figcaption>
 
 ## See it work
 
