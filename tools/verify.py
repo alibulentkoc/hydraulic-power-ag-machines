@@ -99,6 +99,13 @@ for p in glob.glob("docs/ch*/*.md"):
         elif "This page has moved" in open(t, encoding="utf-8").read(400):
             errors.append(f"animation is a redirect page, not the animation: {p} -> {m.group(1)}")
 
+# GitHub also runs a branch-based Pages build on the sources. Its template engine
+# stops at two opening braces or at a brace with a percent sign in a Markdown file.
+for p in glob.glob("docs/**/*.md", recursive=True):
+    for n, line in enumerate(open(p, encoding="utf-8").read().splitlines(), 1):
+        if "{" + "{" in line or "{" + "%" in line:
+            errors.append(f"{p}:{n}: two opening braces or a brace with a percent sign; write a space between them")
+
 if errors:
     print("FAILED")
     print("\n".join(errors))

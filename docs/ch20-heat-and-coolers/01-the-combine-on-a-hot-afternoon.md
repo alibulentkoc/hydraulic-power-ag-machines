@@ -137,7 +137,7 @@ Oil that is too hot has three effects.
     Step 1: Capacity with the clean cooler, and the temperature difference.
 
     \[
-    K = 0.03 + 0.2 = 0.23\ \frac{\text{hp}}{{}^\circ\text{F}} \qquad T_\text{oil} - T_\text{air} = \frac{9\ \text{hp}}{0.23\ \text{hp}/{}^\circ\text{F}} = 39\ {}^\circ\text{F}
+    K = 0.03 + 0.2 = 0.23\ \frac{\text{hp}}{ {}^\circ\text{F}} \qquad T_\text{oil} - T_\text{air} = \frac{9\ \text{hp}}{0.23\ \text{hp}/{}^\circ\text{F}} = 39\ {}^\circ\text{F}
     \]
 
     Step 2: Steady oil temperatures.
@@ -149,19 +149,19 @@ Oil that is too hot has three effects.
     Step 3: The cooler at 40% of its capacity, in the afternoon.
 
     \[
-    K = 0.03 + 0.4 \times 0.2 = 0.11\ \frac{\text{hp}}{{}^\circ\text{F}} \qquad T_\text{oil} = 95\ {}^\circ\text{F} + \frac{9\ \text{hp}}{0.11\ \text{hp}/{}^\circ\text{F}} = 95 + 82 = 177\ {}^\circ\text{F}
+    K = 0.03 + 0.4 \times 0.2 = 0.11\ \frac{\text{hp}}{ {}^\circ\text{F}} \qquad T_\text{oil} = 95\ {}^\circ\text{F} + \frac{9\ \text{hp}}{0.11\ \text{hp}/{}^\circ\text{F}} = 95 + 82 = 177\ {}^\circ\text{F}
     \]
 
     Step 4: Time constant. One horsepower is 2,545 Btu in each hour.
 
     \[
-    K = 0.23\ \frac{\text{hp}}{{}^\circ\text{F}} \times \frac{2{,}545\ \text{Btu/h}}{1\ \text{hp}} = 585\ \frac{\text{Btu}}{\text{h} \cdot {}^\circ\text{F}} \qquad \tau = \frac{90\ \text{Btu}/{}^\circ\text{F}}{585\ \text{Btu}/(\text{h} \cdot {}^\circ\text{F})} = 0.154\ \text{h} = 9\ \text{min}
+    K = 0.23\ \frac{\text{hp}}{ {}^\circ\text{F}} \times \frac{2{,}545\ \text{Btu/h}}{1\ \text{hp}} = 585\ \frac{\text{Btu}}{\text{h} \cdot {}^\circ\text{F}} \qquad \tau = \frac{90\ \text{Btu}/{}^\circ\text{F}}{585\ \text{Btu}/(\text{h} \cdot {}^\circ\text{F})} = 0.154\ \text{h} = 9\ \text{min}
     \]
 
     Step 5: Rate of warming at the start.
 
     \[
-    \frac{P_\text{heat}}{C} = \frac{9\ \text{hp} \times 2{,}545\ \text{Btu/h for each hp}}{90\ \text{Btu}/{}^\circ\text{F}} = 255\ \frac{{}^\circ\text{F}}{\text{h}} = 4.2\ \frac{{}^\circ\text{F}}{\text{min}}
+    \frac{P_\text{heat}}{C} = \frac{9\ \text{hp} \times 2{,}545\ \text{Btu/h for each hp}}{90\ \text{Btu}/{}^\circ\text{F}} = 255\ \frac{ {}^\circ\text{F}}{\text{h}} = 4.2\ \frac{ {}^\circ\text{F}}{\text{min}}
     \]
 
     The oil is at 109 °F in the morning and at 134 °F in the afternoon, both in the normal range. With the cooler at 40%, it reaches 177 °F, at the upper end of the hot range. The system reaches its balance in approximately half an hour.
@@ -175,7 +175,7 @@ Oil that is too hot has three effects.
     Step 1: Capacity with the clean cooler, and the temperature difference.
 
     \[
-    K = 0.042 + 0.3 = 0.342\ \frac{\text{kW}}{{}^\circ\text{C}} \qquad T_\text{oil} - T_\text{air} = \frac{6.5\ \text{kW}}{0.342\ \text{kW}/{}^\circ\text{C}} = 19\ {}^\circ\text{C}
+    K = 0.042 + 0.3 = 0.342\ \frac{\text{kW}}{ {}^\circ\text{C}} \qquad T_\text{oil} - T_\text{air} = \frac{6.5\ \text{kW}}{0.342\ \text{kW}/{}^\circ\text{C}} = 19\ {}^\circ\text{C}
     \]
 
     Step 2: Steady oil temperatures.
@@ -187,7 +187,7 @@ Oil that is too hot has three effects.
     Step 3: The cooler at 40% of its capacity, in the afternoon.
 
     \[
-    K = 0.042 + 0.4 \times 0.3 = 0.162\ \frac{\text{kW}}{{}^\circ\text{C}} \qquad T_\text{oil} = 35\ {}^\circ\text{C} + \frac{6.5\ \text{kW}}{0.162\ \text{kW}/{}^\circ\text{C}} = 35 + 40 = 75\ {}^\circ\text{C}
+    K = 0.042 + 0.4 \times 0.3 = 0.162\ \frac{\text{kW}}{ {}^\circ\text{C}} \qquad T_\text{oil} = 35\ {}^\circ\text{C} + \frac{6.5\ \text{kW}}{0.162\ \text{kW}/{}^\circ\text{C}} = 35 + 40 = 75\ {}^\circ\text{C}
     \]
 
     Step 4: Time constant. One kilowatt is one kilojoule in each second.
@@ -199,7 +199,7 @@ Oil that is too hot has three effects.
     Step 5: Rate of warming at the start.
 
     \[
-    \frac{P_\text{heat}}{C} = \frac{6.5\ \text{kJ/s}}{180\ \text{kJ}/{}^\circ\text{C}} = 0.036\ \frac{{}^\circ\text{C}}{\text{s}} = 2.2\ \frac{{}^\circ\text{C}}{\text{min}}
+    \frac{P_\text{heat}}{C} = \frac{6.5\ \text{kJ/s}}{180\ \text{kJ}/{}^\circ\text{C}} = 0.036\ \frac{ {}^\circ\text{C}}{\text{s}} = 2.2\ \frac{ {}^\circ\text{C}}{\text{min}}
     \]
 
     The oil is at 40 °C in the morning and at 54 °C in the afternoon, both in the normal range. With the cooler at 40%, it reaches 75 °C, in the upper part of the hot range. The system reaches its balance in approximately half an hour.

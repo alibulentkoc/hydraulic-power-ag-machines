@@ -150,7 +150,7 @@ In a cold climate, the oil can be too viscous for the pump at the start (Lesson 
     Step 3: Capacity, with the reserve.
 
     \[
-    K_\text{cooler} = \frac{7.95\ \text{hp}}{35\ {}^\circ\text{F}} = 0.227\ \frac{\text{hp}}{{}^\circ\text{F}} \qquad 0.227 \times 1.15 = 0.26\ \frac{\text{hp}}{{}^\circ\text{F}}
+    K_\text{cooler} = \frac{7.95\ \text{hp}}{35\ {}^\circ\text{F}} = 0.227\ \frac{\text{hp}}{ {}^\circ\text{F}} \qquad 0.227 \times 1.15 = 0.26\ \frac{\text{hp}}{ {}^\circ\text{F}}
     \]
 
     Catalogs often use Btu per hour. One horsepower is 2,545 Btu/h, so the capacity is \( 0.26 \times 2{,}545 = 660 \) Btu/h for each °F.
@@ -184,7 +184,7 @@ In a cold climate, the oil can be too viscous for the pump at the start (Lesson 
     Step 3: Capacity, with the reserve.
 
     \[
-    K_\text{cooler} = \frac{5.66\ \text{kW}}{20\ {}^\circ\text{C}} = 0.283\ \frac{\text{kW}}{{}^\circ\text{C}} \qquad 0.283 \times 1.15 = 0.33\ \frac{\text{kW}}{{}^\circ\text{C}}
+    K_\text{cooler} = \frac{5.66\ \text{kW}}{20\ {}^\circ\text{C}} = 0.283\ \frac{\text{kW}}{ {}^\circ\text{C}} \qquad 0.283 \times 1.15 = 0.33\ \frac{\text{kW}}{ {}^\circ\text{C}}
     \]
 
     Step 4: Temperature decrease of the oil. The mass flow rate is \( 45\ \text{L/min} \times 0.87\ \text{kg/L} = 39.2\ \text{kg/min} = 0.653\ \text{kg/s} \).
