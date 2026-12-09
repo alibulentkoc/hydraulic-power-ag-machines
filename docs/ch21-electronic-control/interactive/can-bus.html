@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From the terminal to the valve: messages on a CAN bus</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+<style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>Messages on a CAN bus: from the terminal to the valve</h1>
+    <p class="muted">Raise and lower the boom of a sprayer from the terminal. Follow the messages. Then select a fault. Simplified.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The bus has a terminator of 120 ohms at each end. One of the two terminators is missing. With the power off, an ohmmeter is connected between the two wires of the bus. What does it read?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="60"> Approximately 60 ohms</label>
+    <label><input type="radio" name="pred" value="120"> Approximately 120 ohms</label>
+    <label><input type="radio" name="pred" value="0"> Approximately 0 ohms</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset>
+    <legend>Boom, at the terminal</legend>
+    <div class="lever"><button type="button" data-cmd="1" aria-pressed="false">Up</button><button type="button" data-cmd="0" aria-pressed="true">Stop</button><button type="button" data-cmd="-1" aria-pressed="false">Down</button></div>
+  </fieldset>
+  <fieldset>
+    <legend>Fault of the bus</legend>
+    <div class="lever"><button type="button" data-fault="none" aria-pressed="true">None</button><button type="button" data-fault="term" aria-pressed="false">Terminator missing</button><button type="button" data-fault="open" aria-pressed="false">Wire open at the connector</button><button type="button" data-fault="short" aria-pressed="false">Wires shorted</button></div>
+  </fieldset>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">A tractor with a sprayer, the CAN bus with its controllers, and the circuit of the boom lift (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 1100 430" role="img" aria-label="Left: a tractor with a trailed sprayer from the side. Four controllers are marked: the engine controller, the terminal in the cab, the tractor controller and the sprayer controller. Below the machine, the CAN bus is drawn as a pair of wires, CAN high and CAN low, with a terminator of 120 ohms at each end and the implement connector between the tractor and the sprayer. Each controller is connected to the bus by a short branch. Messages move along the bus. Right: the circuit of the boom lift, with the sprayer controller, a solenoid directional control valve, the lift cylinder and the height sensor, and a list of the last messages on the bus. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Small rectangles on the bus = messages. A message with a cross is damaged. Thin lines at the right = electrical lines. Thick lines = oil lines. The list names each message in words. The machine, the bus and the circuit move together. The messages are shown far slower than on a real bus. The hydraulic symbols are in the style of ISO 1219. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>At this moment</caption>
+      <tbody id="out" data-tiles="0,1,2,3"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p>The bus has four controllers and a data rate of 250,000 bits in each second. A real message takes approximately half a millisecond, and a real machine has many more controllers and messages. The ohmmeter is connected at the tractor, with the power off. With a missing terminator, every second message is shown as damaged. On a real bus the number of damaged messages depends on the length of the bus and on the conditions. The oil supply of the boom valve comes from the tractor.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, T = H.T;
+  var K = ' stroke="#24292f" stroke-width="2" fill="none"', S = ' stroke="#24292f" stroke-width="1.5"', HIc = "#e3b341", LOc = "#7fb0e0";
+  var SYS = { us: { hh: function (h) { return Math.round(16 + 24 * h) + " in"; }, sp: "8.0 mph" }, si: { hh: function (h) { return Math.round(40 + 60 * h) + " cm"; }, sp: "13 km/h" } };
+  var U = SYS.us, st = { cmd: 0, fault: "none" }, h = 0.3, now = 0, last = null, lastKey = "", pk = [], log = [], cnt = { ok: 0, bad: 0 }, nxt = { bg: 0.4, cmd: 0.2, ht: 0.9 }, lastCmd = { t: -9, v: 0 }, seq = 0, flash = {};
+  var N = { E: { x: 70, name: "Engine controller" }, D: { x: 205, name: "Terminal" }, C: { x: 255, name: "Tractor controller" }, S: { x: 470, name: "Sprayer controller" } }, X0 = 30, X1 = 610, XC = 330, YB = 300, V = 420;
+  function side(k) { return N[k].x < XC ? 0 : 1; }
+  function send(from, text, kind, val) {
+    seq++;
+    var dmg = st.fault === "term" && seq % 2 === 0, dead = st.fault === "short";
+    pk.push({ from: from, t0: now, text: text, kind: kind, val: val, dmg: dmg, dead: dead, done: false });
+  }
+  function reach(p, x) { // has the message front passed x?
+    var d = Math.abs(x - N[p.from].x); if (st.fault === "open" && ((x < XC) !== (N[p.from].x < XC))) return false; return (now - p.t0) * V >= d;
+  }
+  function step(dt) {
+    now += dt;
+    if (now >= nxt.bg) { nxt.bg = now + 1.5; if (Math.round(now / 1.5) % 2) send("C", "ground speed " + U.sp, "bg"); else send("E", "engine speed 1,900 rpm", "bg"); }
+    if (now >= nxt.cmd) { nxt.cmd = now + 0.7; if (st.cmd !== 0 || lastCmd.v !== 0) send("D", st.cmd === 1 ? "boom up" : st.cmd === -1 ? "boom down" : "boom stop", "cmd", st.cmd); }
+    if (now >= nxt.ht) { nxt.ht = now + 1.6; send("S", "boom height " + U.hh(h), "ht"); }
+    pk.forEach(function (p) {
+      if (p.done) return;
+      var far = p.kind === "cmd" ? N.S.x : p.kind === "ht" ? N.D.x : N.D.x;
+      if (p.dead) { if (now - p.t0 > 0.25) { p.done = true; cnt.bad++; addLog(p, "not sent: the bus is shorted"); } return; }
+      if (st.fault === "open" && side(p.from) !== (far < XC ? 0 : 1)) { if ((now - p.t0) * V >= Math.abs(XC - N[p.from].x)) { p.done = true; cnt.bad++; addLog(p, "stops at the open wire"); } return; }
+      if (reach(p, far)) {
+        p.done = true;
+        if (p.dmg) { cnt.bad++; addLog(p, "damaged, repeated later"); }
+        else { cnt.ok++; addLog(p, "received"); flash[p.kind === "cmd" ? "S" : "D"] = now; if (p.kind === "cmd") lastCmd = { t: now, v: p.val }; }
+      }
+    });
+    pk = pk.filter(function (p) { return now - p.t0 < 2.2; });
+    var act = now - lastCmd.t < 1.6 ? lastCmd.v : 0;
+    h = Math.max(0, Math.min(1, h + act * 0.22 * dt));
+    return act;
+  }
+  function addLog(p, res) { log.unshift(N[p.from].name + ": " + p.text + " (" + res + ")"); if (log.length > 4) log.pop(); lastKey = ""; }
+  function ohm() { return st.fault === "none" ? "60 ohms" : st.fault === "short" ? "0 ohms" : "120 ohms"; }
+  function box(x, y, w, hh, label, on) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + hh + '" rx="3" fill="' + (on ? "#ffe08a" : "#ffffff") + '" stroke="#24292f" stroke-width="2"/>' + (label ? T(x + w / 2, y + hh / 2 + 5, label, "middle", ' font-weight="700"') : ""); }
+  function draw(act) {
+    var FS = H.fit("pic", 1100, 430, 13, 15), g = "", i, fl = function (k) { return now - (flash[k] || -9) < 0.35; };
+    // ground, tractor, sprayer
+    g += '<rect x="10" y="238" width="620" height="10" fill="#d8dee4"/>';
+    g += '<rect x="45" y="150" width="125" height="52" rx="6" fill="#3f8a4c"' + S + '/><rect x="60" y="120" width="8" height="32" fill="#57606a"/>';
+    g += '<path d="M165,202 V100 Q165,88 177,88 H262 Q272,88 272,100 V202 Z" fill="#3f8a4c"' + S + '/><rect x="178" y="100" width="82" height="52" fill="#cfe3f5"' + S + '/>';
+    g += '<circle cx="232" cy="198" r="42" fill="#3a3f45"' + S + '/><circle cx="232" cy="198" r="17" fill="#c3cad1"' + S + '/><circle cx="82" cy="214" r="26" fill="#3a3f45"' + S + '/><circle cx="82" cy="214" r="10" fill="#c3cad1"' + S + '/>';
+    g += '<line x1="274" y1="208" x2="372" y2="208" stroke="#24292f" stroke-width="6"/>';
+    g += '<rect x="372" y="118" width="170" height="84" rx="22" fill="#f6f8fa"' + S + '/><rect x="360" y="200" width="210" height="10" fill="#57606a"/><circle cx="455" cy="214" r="26" fill="#3a3f45"' + S + '/><circle cx="455" cy="214" r="10" fill="#c3cad1"' + S + '/>' + T(457, 150, "Sprayer", "middle");
+    // boom mast, lift cylinder, boom
+    var by = 206 - 100 * h;
+    g += '<rect x="566" y="70" width="8" height="140" fill="#57606a"/><line x1="560" y1="206" x2="560" y2="' + (by + 10).toFixed(1) + '" stroke="#d8dee4" stroke-width="4"/><rect x="555" y="170" width="10" height="36" fill="' + (act ? HIc : "#c3cad1") + '"' + S + '/>';
+    g += '<rect x="548" y="' + by.toFixed(1) + '" width="62" height="12" fill="#f2a93b"' + S + '/>';
+    for (i = 0; i < 3; i++) g += '<path d="M' + (585 + i * 10) + ',' + (by + 12).toFixed(1) + ' l-5,' + (236 - by - 12).toFixed(1) + ' h10 z" fill="#7fb0e0" opacity="0.35"/>';
+    g += T(626, 62, "Boom: " + U.hh(h), "end", ' font-weight="700"');
+    // controllers on the machine
+    g += box(56, 160, 28, 20, "E", fl("E")) + box(186, 108, 38, 26, "", fl("D")) + T(205, 126, st.fault === "open" || st.fault === "short" ? "?" : st.cmd === 1 ? "Up" : st.cmd === -1 ? "Dn" : "--", "middle", ' font-weight="700" font-size="' + (FS - 1) + '"') + box(241, 160, 28, 20, "C", fl("C")) + box(456, 176, 28, 20, "S", fl("S"));
+    g += T(205, 82, "Terminal", "middle") + T(100, 142, "Tractor", "start", ' fill="#ffffff" font-weight="700"');
+    // branches to the bus
+    [["E", 180], ["D", 134], ["C", 180], ["S", 196]].forEach(function (n) { g += '<line x1="' + N[n[0]].x + '" y1="' + n[1] + '" x2="' + N[n[0]].x + '" y2="' + (YB - 4) + '" stroke="#57606a" stroke-width="1.5" stroke-dasharray="3 3"/>'; });
+    // bus
+    var openX = st.fault === "open";
+    g += '<line x1="' + X0 + '" y1="' + (YB - 4) + '" x2="' + (openX ? XC - 8 : X1) + '" y2="' + (YB - 4) + '" stroke="#b08900" stroke-width="3"/>' + (openX ? '<line x1="' + (XC + 8) + '" y1="' + (YB - 4) + '" x2="' + X1 + '" y2="' + (YB - 4) + '" stroke="#b08900" stroke-width="3"/>' : "");
+    g += '<line x1="' + X0 + '" y1="' + (YB + 4) + '" x2="' + X1 + '" y2="' + (YB + 4) + '" stroke="#2f6b3a" stroke-width="3"/>';
+    g += '<rect x="' + (XC - 14) + '" y="' + (YB - 16) + '" width="28" height="32" rx="4" fill="none" stroke="#24292f" stroke-width="2"/>' + (openX ? '<path d="M' + (XC - 7) + ',' + (YB - 11) + ' l14,14 m0,-14 l-14,14" stroke="#b42318" stroke-width="2.5"/>' : "");
+    if (st.fault === "short") g += '<line x1="400" y1="' + (YB - 4) + '" x2="400" y2="' + (YB + 4) + '" stroke="#b42318" stroke-width="5"/>' + T(400, YB - 12, "short", "middle", ' fill="#b42318" font-weight="700"');
+    g += '<rect x="' + (X0 - 8) + '" y="' + (YB - 10) + '" width="12" height="20" fill="#ffffff" stroke="#24292f" stroke-width="2"/>';
+    if (st.fault !== "term") g += '<rect x="' + (X1 - 4) + '" y="' + (YB - 10) + '" width="12" height="20" fill="#ffffff" stroke="#24292f" stroke-width="2"/>'; else g += '<rect x="' + (X1 - 4) + '" y="' + (YB - 10) + '" width="12" height="20" fill="none" stroke="#b42318" stroke-width="2" stroke-dasharray="3 3"/>';
+    g += T(X0 - 4, YB + 30, "Terminator,", "start") + T(X0 - 4, YB + 30 + 1.15 * FS, "120 ohms", "start") + T(X1 + 8, YB + 30, st.fault === "term" ? "Terminator" : "Terminator,", "end", st.fault === "term" ? ' fill="#b42318" font-weight="700"' : "") + T(X1 + 8, YB + 30 + 1.15 * FS, st.fault === "term" ? "missing" : "120 ohms", "end", st.fault === "term" ? ' fill="#b42318" font-weight="700"' : "");
+    g += T(XC, YB + 30, "Implement", "middle") + T(XC, YB + 30 + 1.15 * FS, "connector", "middle");
+    g += T(150, YB - 14, "CAN high", "middle", ' fill="#7a5c12" font-size="' + (FS - 1) + '"') + T(150, YB + 20, "CAN low", "middle", ' fill="#2f6b3a" font-size="' + (FS - 1) + '"');
+    g += T(20, 400, "E = engine controller. C = tractor controller. S = sprayer controller.", "start", ' font-size="' + (FS - 1) + '"') + T(20, 400 + 1.2 * FS, "Ohmmeter between the two wires, power off: " + ohm(), "start", ' font-weight="700"');
+    // messages
+    pk.forEach(function (p) {
+      if (p.dead) { if (now - p.t0 < 0.5) g += '<path d="M' + (N[p.from].x - 6) + ',' + (YB - 30) + ' l12,12 m0,-12 l-12,12" stroke="#b42318" stroke-width="2.5"/>'; return; }
+      var d = (now - p.t0) * V, col = p.kind === "cmd" ? "#163F5C" : p.kind === "ht" ? "#b4690e" : "#8b949e";
+      [-1, 1].forEach(function (s) {
+        var x = N[p.from].x + s * d; if (x < X0 || x > X1) return;
+        if (openX && ((x < XC) !== (N[p.from].x < XC))) return;
+        g += '<rect x="' + (x - 7).toFixed(1) + '" y="' + (YB - 9) + '" width="14" height="18" rx="2" fill="' + col + '"/>' + (p.dmg ? '<path d="M' + (x - 5).toFixed(1) + ',' + (YB - 6) + ' l10,12 m0,-12 l-10,12" stroke="#ffffff" stroke-width="2"/>' : "");
+      });
+    });
+    // circuit of the boom lift
+    g += '<line x1="640" y1="20" x2="640" y2="420" stroke="#d0d7de"/>' + T(654, 30, "Boom lift on the sprayer", "start", ' font-weight="700"') + '<g transform="translate(0,30)">';
+    var pos = act, xa = 810 + 30 * pos, yv = 150, x1 = xa - 30, x3 = xa + 30;
+    g += box(660, 140, 76, 50, "", fl("S")) + T(698, 160, "Sprayer", "middle", ' font-weight="700"') + T(698, 160 + 1.1 * FS, "controller", "middle", ' font-weight="700"');
+    // oil lines
+    g += H.pipe([[817, 236], [817, 180]], act === 1 ? HIc : "#f6e7b0", act === 1 ? 1 : 0, now * 50, 5) + H.pipe([[833, 180], [833, 236]], LOc, act === -1 ? 1 : 0, now * 50, 5);
+    g += H.pipe(act === -1 ? [[955, 96], [955, 120], [817, 120], [817, 150]] : [[817, 150], [817, 120], [955, 120], [955, 96]], HIc, act !== 0 ? 1 : 0, now * 50, 5);
+    g += T(817, 252, "P", "middle", ' font-weight="700"') + T(833, 252, "T", "middle", ' font-weight="700"') + T(880, 252, "from the tractor", "start", ' font-size="' + (FS - 1) + '"');
+    [x1, xa, x3].forEach(function (x) { g += '<rect x="' + x + '" y="' + yv + '" width="30" height="30" fill="#ffffff" stroke="#24292f" stroke-width="2"/>'; });
+    g += '<path d="M' + (x1 + 7) + ',' + (yv + 30) + ' V' + (yv + 8) + ' M' + (x1 + 23) + ',' + (yv + 30) + ' v-8 m-4,0 h8"' + K + '/><path d="M' + (x1 + 7) + ',' + (yv + 2) + ' l-3.5,7 h7 z" fill="#24292f"/>';
+    g += '<path d="M' + (xa + 7) + ',' + (yv + 30) + ' v-8 m-4,0 h8 M' + (xa + 23) + ',' + (yv + 30) + ' v-8 m-4,0 h8 M' + (xa + 7) + ',' + yv + ' v8 m-4,0 h8"' + K + '/>';
+    g += '<path d="M' + (x3 + 7) + ',' + (yv + 30) + ' v-7 m-4,0 h8 M' + (x3 + 7) + ',' + yv + ' L' + (x3 + 21) + ',' + (yv + 22) + '"' + K + '/><path d="M' + (x3 + 24) + ',' + (yv + 28) + ' l-8,-3 l6,-4 z" fill="#24292f"/>';
+    // solenoids
+    g += '<rect x="' + (x1 - 20) + '" y="' + (yv + 5) + '" width="20" height="20" fill="' + (act === 1 ? "#ffe08a" : "#ffffff") + '" stroke="#24292f" stroke-width="2"/><line x1="' + (x1 - 20) + '" y1="' + (yv + 25) + '" x2="' + x1 + '" y2="' + (yv + 5) + '" stroke="#24292f" stroke-width="1.5"/>';
+    g += '<rect x="' + (x3 + 30) + '" y="' + (yv + 5) + '" width="20" height="20" fill="' + (act === -1 ? "#ffe08a" : "#ffffff") + '" stroke="#24292f" stroke-width="2"/><line x1="' + (x3 + 30) + '" y1="' + (yv + 25) + '" x2="' + (x3 + 50) + '" y2="' + (yv + 5) + '" stroke="#24292f" stroke-width="1.5"/>';
+    // electrical lines
+    g += '<path d="M736,158 H' + (x1 - 10) + ' V' + (yv + 5) + '" stroke="' + (act === 1 ? "#b42318" : "#57606a") + '" stroke-width="1.5" fill="none"/><path d="M736,176 H752 V206 H' + (x3 + 40) + ' V' + (yv + 25) + '" stroke="' + (act === -1 ? "#b42318" : "#57606a") + '" stroke-width="1.5" fill="none"/>';
+    // cylinder and sensor
+    var py = 90 - 34 * h;
+    g += '<rect x="940" y="46" width="30" height="50" fill="#ffffff" stroke="#24292f" stroke-width="2"/><rect x="941" y="' + (py + 4).toFixed(1) + '" width="28" height="' + (95 - py - 4).toFixed(1) + '" fill="' + HIc + '" opacity="0.6"/><rect x="940" y="' + py.toFixed(1) + '" width="30" height="5" fill="#24292f"/><rect x="952" y="' + (py - 34).toFixed(1) + '" width="6" height="34" fill="#d8dee4"' + S + '/>';
+    g += T(978, 76, "Lift cylinder", "start") + box(988, 30, 100, 24, "", false) + T(1038, 47, "Height sensor", "middle", ' font-size="' + (FS - 2) + '"');
+    g += '<path d="M988,42 H698 V140" stroke="#57606a" stroke-width="1.5" fill="none" stroke-dasharray="5 3"/>' + T(760, 36, "height signal", "start", ' font-size="' + (FS - 1) + '"');
+    g += T(810, 206 + 1.1 * FS + 26, "", "middle");
+    g += T(875, 144, act === 1 ? "coil for up: current" : act === -1 ? "coil for down: current" : "no current", "start", ' font-size="' + (FS - 1) + '"' + (act ? ' fill="#b42318" font-weight="700"' : ""));
+    g += '</g>';
+    // message list
+    g += T(654, 318, "Last messages on the bus", "start", ' font-weight="700"');
+    log.forEach(function (t, k) { g += T(654, 318 + (k + 1) * 1.3 * FS, t, "start", ' font-size="' + (FS - 1) + '"' + (/damaged|stops|not sent/.test(t) ? ' fill="#b42318"' : "")); });
+    $("sys").innerHTML = g;
+  }
+  function describe(act) {
+    var seen = st.fault === "open" || st.fault === "short" ? "No" : "Yes";
+    var rows = [["Boom", act === 1 ? "Rises" : act === -1 ? "Lowers" : "At rest, " + U.hh(h)], ["Resistance between CAN high and CAN low, power off", ohm()], ["Messages received", String(cnt.ok)], ["Messages damaged or lost", String(cnt.bad)], ["The terminal shows the screen of the sprayer", seen], ["Command at the terminal", st.cmd === 1 ? "Up" : st.cmd === -1 ? "Down" : "Stop"]];
+    $("out").innerHTML = rows.map(function (x) { return "<tr><th scope='row'>" + x[0] + "</th><td>" + x[1] + "</td></tr>"; }).join("");
+    var m = st.fault === "short" ? "CAN high and CAN low are connected to each other. No controller can send a message. The whole bus is silent, on the tractor and on the sprayer. The ohmmeter reads approximately 0 ohms."
+      : st.fault === "open" ? "CAN high is open at the implement connector. The controllers of the tractor still exchange messages. No message passes between the tractor and the sprayer, so the terminal does not show the sprayer, and the boom does not respond. The ohmmeter at the tractor reads 120 ohms, because it measures one terminator only."
+      : st.fault === "term" ? "One terminator is missing. The signals reflect at the open end of the bus and damage a part of the messages. A controller repeats a damaged message, so the boom responds late or in steps. The ohmmeter reads 120 ohms."
+      : st.cmd !== 0 ? "The terminal sends the command as a message. The sprayer controller receives it and sends current to one coil of the valve. The valve sends oil to the lift cylinder. The sprayer controller reports the height of the boom as a message."
+      : "The bus is in order. The controllers send their messages one after another on the same pair of wires. Each controller reads the messages that it requires. Select Up or Down.";
+    var el = $("status"); el.className = "status" + (st.fault !== "none" ? " stall" : ""); el.textContent = m;
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+    var act = step(dt);
+    draw(act);
+    var key = [st.cmd, st.fault, act, Math.round(h * 20), cnt.ok, cnt.bad, U === SYS.us].join("|");
+    if (key !== lastKey) { lastKey = key; describe(act); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  function press(attr, v) { document.querySelectorAll("[" + attr + "]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === String(v))); }); }
+  document.querySelectorAll("[data-cmd]").forEach(function (b) { b.addEventListener("click", function () { st.cmd = +b.getAttribute("data-cmd"); press("data-cmd", st.cmd); nxt.cmd = now; }); });
+  function setFault(v) { st.fault = v; press("data-fault", v); cnt = { ok: 0, bad: 0 }; log = []; pk = []; lastKey = ""; }
+  document.querySelectorAll("[data-fault]").forEach(function (b) { b.addEventListener("click", function () { setFault(b.getAttribute("data-fault")); }); });
+  function reset() { st.cmd = 0; press("data-cmd", 0); setFault("none"); h = 0.3; lastCmd = { t: -9, v: 0 }; H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; reset(); });
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () { lastKey = ""; };
+  H.predict("120", "Correct.", "Not quite. It reads approximately 120 ohms.",
+    "The two terminators are connected in parallel between the two wires. Two resistors of 120 ohms in parallel have 60 ohms. With one terminator missing, the ohmmeter measures one resistor of 120 ohms. Test it: select Terminator missing and read the ohmmeter.");
+  window.__can = { set: function (v) { if (v.cmd !== undefined) { st.cmd = v.cmd; press("data-cmd", v.cmd); } if (v.fault) setFault(v.fault); if (v.h !== undefined) h = v.h; }, get: function () { return { h: h, ok: cnt.ok, bad: cnt.bad, ohm: ohm(), act: now - lastCmd.t < 1.6 ? lastCmd.v : 0 }; } };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>

@@ -183,7 +183,8 @@ nav:
       - "Review, problems and assignment": ch20-heat-and-coolers/review.md
   - "21. Electronic Control on the Tractor and the Combine":
       - ch21-electronic-control/index.md
-      - "21.1 CAN Bus, ISOBUS and PID Control": ch21-electronic-control/01-can-bus-isobus-and-pid.md
+      - "21.1 One Plug Between a Tractor and a Sprayer: The CAN Bus": ch21-electronic-control/01-the-can-bus.md
+      - "21.2 CAN Bus, ISOBUS and PID Control": ch21-electronic-control/01-can-bus-isobus-and-pid.md
   - Appendices:
       - "A. Equation card": appendices/equation-card.md
       - "B. Symbols": appendices/symbols.md
