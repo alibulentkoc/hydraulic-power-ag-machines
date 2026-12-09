@@ -65,7 +65,7 @@ Solve each problem in the unit system that your instructor specifies. Each probl
 7. A vacuum gauge at the inlet of a pump indicates 6 inHg at sea level. Calculate the absolute pressure at the inlet in psi. SI: the gauge indicates 20 kPa. Calculate the absolute pressure in kPa.
 8. The pump of Problem 7 is moved, with the same inlet path, to an altitude at which atmospheric pressure is 12.0 psi (83 kPa). Calculate the absolute pressure at the inlet, and state the consequence for the pump.
 9. A reservoir holds 12 gal (45 L) of oil that contains approximately 9% dissolved air by volume at atmospheric pressure. Calculate the volume of this air, and explain under which condition it becomes visible.
-10. In the cold-start animation of Lesson 2.1, find the oil temperature at which the condition of the oil changes from "too thick" to "in the operating range". Record the time for a full lift at the lowest temperature of the slider and at 120 °F (50 °C), and calculate the ratio of the two times.
+10. In the cold-start animation of Lesson 2.1, find the oil temperature at which the condition of the oil changes from "too thick" to "in the operating range". Record the time for a full lift that the animation states at the lowest temperature of the slider and at 120 °F (50 °C), and calculate the ratio of the two times. State also whether the cylinders move at the lowest temperature with the starting load, and explain.
 
 ??? question "Answers to the odd-numbered review questions and problems"
     Review questions
