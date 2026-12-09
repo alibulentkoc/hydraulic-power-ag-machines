@@ -6,6 +6,7 @@ exclude_docs: |
   .nothing-excluded
 nav:
   - Home: index.md
+  - Preface: preface.md
   - "1. Hydraulic Power and Safety":
       - ch01-hydraulic-power-and-safety/index.md
       - "1.1 What Hydraulic Power Does on a Farm Machine": ch01-hydraulic-power-and-safety/01-what-hydraulic-power-does.md
@@ -151,6 +152,7 @@ nav:
       - "A. Equation card": appendices/equation-card.md
       - "B. Symbols": appendices/symbols.md
       - "C. Glossary": appendices/glossary.md
+      - "D. References": appendices/references.md
   - Class edition:
       - Overview: class/index.md
       - HTS-2 reference: class/hts2-reference.md

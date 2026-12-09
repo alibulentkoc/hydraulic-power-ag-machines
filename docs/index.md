@@ -8,9 +8,9 @@
 
 **An Interactive Approach**
 
-This book teaches hydraulic power through the machines that use it, on the farm and beyond. You do not need a hydraulic trainer or simulation software. Every chapter runs in a web browser.
+This book teaches hydraulic power on the machines that use it, on the farm and beyond. It requires no hydraulic trainer and no simulation software. Every chapter operates in a web browser.
 
-You see each idea on a machine first. Then you operate it, read its circuit, and calculate it.
+Each component is first shown on a machine. Then you operate it, read its circuit and calculate it.
 
 [Start with Chapter 1](ch01-hydraulic-power-and-safety/index.md){ .start-button }
 
@@ -20,17 +20,22 @@ You see each idea on a machine first. Then you operate it, read its circuit, and
 
 ## How each chapter works
 
-1. **A practical question** from a farm machine, and what you will be able to do.
-2. **How it works:** one idea at a time, in plain language.
-3. **See it work:** a diagram or an animation you can control.
-4. **Worked example:** every step and unit conversion, and what the answer means.
-5. **Check your understanding**, **On the farm**, **Key points** and **Practice questions**, with answers and reasoning.
+Each chapter has one machine and one hydraulic component, which it treats in full on that machine.
+
+1. The first lesson presents the machine and one question about it.
+2. An animation shows the machine and its circuit side by side. You operate it, in numbered steps.
+3. The lessons explain the component: a section view, its symbol, its equations and its faults.
+4. A worked example shows every step and every unit conversion.
+5. Each lesson returns to its question, and ends with questions, a quiz and a challenge problem.
+6. The chapter ends with a review page: a summary, key terms, review questions, problems and an assignment.
+
+The [preface](preface.md) describes the book and its use in more detail.
 
 ## Units
 
-The book gives examples in US customary units (psi, gpm, in, lb) and in SI units (MPa, L/min, mm, N). Choose your units with the tabs in a lesson or the Units buttons in an animation. The book remembers your choice.
+The book gives each example in US customary units (psi, gpm, in, lb) and in SI units (MPa, L/min, mm, N), each with its own round numbers. Select the units with the tabs in a lesson or with the Units buttons in an animation. The book keeps your selection.
 
-Formulas are written without unit constants. Convert to consistent units first, then substitute.
+Equations are written without unit constants. Convert to consistent units first, then substitute.
 
 ## Start here
 
