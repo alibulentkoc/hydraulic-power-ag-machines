@@ -179,7 +179,7 @@ nav:
   - "20. Heat and Coolers":
       - ch20-heat-and-coolers/index.md
       - "20.1 The Combine on a Hot Afternoon: The Heat Balance": ch20-heat-and-coolers/01-the-combine-on-a-hot-afternoon.md
-      - "20.2 Heat, the Reservoir and Coolers": ch20-heat-and-coolers/01-heat-reservoir-and-coolers.md
+      - "20.2 The Oil Cooler: Types, Size and Faults": ch20-heat-and-coolers/02-the-oil-cooler.md
   - "21. Electronic Control on the Tractor and the Combine":
       - ch21-electronic-control/index.md
       - "21.1 CAN Bus, ISOBUS and PID Control": ch21-electronic-control/01-can-bus-isobus-and-pid.md

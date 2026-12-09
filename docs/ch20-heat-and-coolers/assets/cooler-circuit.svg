@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 290" width="860" role="img" aria-labelledby="t d" font-family="Inter, Arial, Helvetica, sans-serif" font-size="14" fill="#24292f">
+<title id="t">An oil cooler in the return line, with a bypass check valve</title>
+<desc id="d">A circuit diagram. The return oil from the valves flows from the left through an air-cooled oil cooler and then through a return filter into the reservoir. A check valve with a spring is connected in parallel with the cooler. It opens when the pressure difference across the cooler exceeds the value of its spring, for example with cold oil, and the oil then passes around the cooler.</desc>
+<rect width="860" height="290" fill="#ffffff"/>
+<path d="M60,170 H316 M384,170 H590 M638,170 H720 V226" stroke="#24292f" stroke-width="2.5" fill="none"/>
+<path d="M170,170 l-14,-6 v12 z" fill="#24292f"/>
+<path d="M230,170 V80 H330 M372,80 H470 V170" stroke="#24292f" stroke-width="2.5" fill="none"/><circle cx="230" cy="170" r="4.5" fill="#24292f"/><circle cx="470" cy="170" r="4.5" fill="#24292f"/>
+<path d="M352,66 L336,80 L352,94" stroke="#24292f" stroke-width="2.5" fill="none"/><circle cx="347" cy="80" r="6" fill="#ffffff" stroke="#24292f" stroke-width="2.5"/><path d="M353,80 l3,-6 l5,12 l5,-12 l4,8" stroke="#24292f" stroke-width="2" fill="none"/>
+<polygon points="350,136 384,170 350,204 316,170" fill="#ffffff" stroke="#24292f" stroke-width="2.5"/><line x1="350" y1="149" x2="350" y2="191" stroke="#24292f" stroke-width="2.5"/><polygon points="350,138 343,152 357,152" fill="#24292f"/><polygon points="350,202 343,188 357,188" fill="#24292f"/>
+<path d="M336,190 V238 M364,190 V238" stroke="#24292f" stroke-width="2.5" fill="none"/><polygon points="336,208 330,220 342,220" fill="#ffffff" stroke="#24292f" stroke-width="2"/><polygon points="364,230 358,218 370,218" fill="#ffffff" stroke="#24292f" stroke-width="2"/>
+<polygon points="614,146 638,170 614,194 590,170" fill="#ffffff" stroke="#24292f" stroke-width="2.5"/><line x1="614" y1="150" x2="614" y2="190" stroke="#24292f" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M680,214 v40 h80 v-40" stroke="#24292f" stroke-width="2.5" fill="none"/><path d="M720,226 V244" stroke="#24292f" stroke-width="2.5" fill="none"/>
+<text x="60" y="150" font-weight="700">Return oil</text><text x="60" y="196" font-size="13">from the valves</text>
+<text x="350" y="40" text-anchor="middle" font-weight="700">Bypass check valve</text><text x="350" y="57" text-anchor="middle" font-size="13">opens when the oil is cold</text>
+<text x="400" y="222" font-weight="700">Oil cooler</text><text x="400" y="239" font-size="13">air in and out</text>
+<text x="614" y="132" text-anchor="middle" font-weight="700">Return filter</text><text x="772" y="238" font-weight="700">Reservoir</text>
+<text x="430" y="286" text-anchor="middle" font-size="12" fill="#57606a">Symbols in the style of ISO 1219. Simplified.</text></svg>
