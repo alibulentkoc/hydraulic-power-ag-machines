@@ -380,3 +380,7 @@ Each chapter introduces and discusses one application, and explains one hydrauli
 | 21 | Tractor and combine | Electronic control |
 
 The relief valve is introduced briefly where it first appears (shop press, log splitter) and treated in full in Chapter 8.
+
+## Glossary
+
+Appendix C is built from the "Key terms" tables of the chapter review pages. Edit a term in its review page, then run `python3 tools/build_glossary.py`. Do not edit `docs/appendices/glossary.md` by hand.

@@ -150,6 +150,7 @@ nav:
   - Appendices:
       - "A. Equation card": appendices/equation-card.md
       - "B. Symbols": appendices/symbols.md
+      - "C. Glossary": appendices/glossary.md
   - Class edition:
       - Overview: class/index.md
       - HTS-2 reference: class/hts2-reference.md
