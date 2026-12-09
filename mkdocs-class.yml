@@ -134,6 +134,7 @@ nav:
       - "19.1 The Combine: Many Functions in One Diagram": ch19-combine-full-circuit/01-the-combine.md
       - "19.2 Reading a Circuit: States and Paths": ch19-combine-full-circuit/02-reading-a-circuit.md
       - "19.3 Load Sensing: A Pump That Follows the Load": ch19-combine-full-circuit/03-load-sensing.md
+      - "Review, problems and assignment": ch19-combine-full-circuit/review.md
       - "In the lab: circuits": ch19-combine-full-circuit/lab-circuits.md
   - "20. Heat and Coolers":
       - ch20-heat-and-coolers/index.md
