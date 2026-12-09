@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Header height control: the P, I and D parts</title>
+<link rel="stylesheet" href="../../stylesheets/interactive.css">
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>Header height control: the P, I and D parts</h1>
+    <p class="muted">A controller holds the header of a combine at a target height with a proportional valve. Change the three gains and observe the response. Simplified.</p>
+  </div>
+  <fieldset class="units"><legend>Units</legend>
+    <div class="lever"><button type="button" data-units="us" aria-pressed="true">US customary</button><button type="button" data-units="si" aria-pressed="false">SI (metric)</button></div>
+  </fieldset>
+</div>
+<details class="predict" id="predBox" open>
+  <summary><strong>Predict first.</strong> The controller has only the proportional part, and the valve has a deadband. The operator selects a new target height. Where does the header stop?</summary>
+  <div class="radios" role="group" aria-label="Prediction">
+    <label><input type="radio" name="pred" value="on"> Exactly at the target</label>
+    <label><input type="radio" name="pred" value="short"> A short distance before the target</label>
+    <label><input type="radio" name="pred" value="never"> It never stops</label>
+    <button type="button" id="checkPred">Check my prediction</button>
+  </div>
+  <div class="feedback" id="predFb" aria-live="polite"></div>
+</details>
+<form class="bar" onsubmit="return false">
+  <fieldset class="grow">
+    <legend>P: proportional gain</legend>
+    <div class="row"><input type="range" id="Pr" aria-label="Proportional gain slider"><input type="number" id="Pn" aria-label="Proportional gain"><span class="unit" id="Pu">%/in</span></div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>I: integral gain</legend>
+    <div class="row"><input type="range" id="Ir" aria-label="Integral gain slider"><input type="number" id="In" aria-label="Integral gain"><span class="unit" id="Iu">%/in/s</span></div>
+  </fieldset>
+  <fieldset class="grow">
+    <legend>D: derivative gain</legend>
+    <div class="row"><input type="range" id="Dr" aria-label="Derivative gain slider"><input type="number" id="Dn" aria-label="Derivative gain"><span class="unit" id="Du">% s/in</span></div>
+  </fieldset>
+  <button type="button" id="move">Change the target</button>
+  <button type="button" id="reset">Reset</button>
+</form>
+<div class="stage">
+  <section>
+    <h2 class="vh">The combine with its header, the control loop with the valve and the lift cylinder, and a chart of the height against time (simplified)</h2>
+    <div class="drawing">
+    <svg id="pic" viewBox="0 0 1100 430" role="img" aria-label="Left: a combine from the side. The header moves up and down, and a dashed line shows the target height. Middle: the control loop. The height sensor sends the height to the controller. The controller calculates a proportional part, an integral part and a derivative part, and their sum is the command to a proportional directional control valve. The valve sends oil to the header lift cylinder. Right: a chart of the target height and the measured height over the last 12 seconds. The results table gives the same information as text.">
+      <g id="sys"></g>
+    </svg>
+    </div>
+    <p class="cap">Green line = target. Blue line = height of the header. The three bars in the controller show the P, I and D parts of the command, with their values. Thin lines = electrical signals. Thick lines = oil lines. The machine, the loop and the chart move together. The target changes by itself every 7 seconds. The valve symbol is in the style of ISO 1219. Not to scale.</p>
+  </section>
+  <section class="panel">
+    <table>
+      <caption>At this moment</caption>
+      <tbody id="out" data-tiles="0,1,2,3"></tbody>
+    </table>
+    <div class="status" id="status" aria-live="polite"></div>
+    <details class="note"><summary><strong>Assumptions</strong></summary>
+    <p><span id="sysTxt"></span> The valve has a deadband of 10% of the command. Above the deadband, the velocity of the header is proportional to the command. The signal of the height sensor reaches the controller with a delay of 0.1 s. The ground is level. The integral part stops increasing while the command is at its limit of 100%. These are example values.</p>
+    </details>
+  </section>
+</div>
+<script src="../../javascripts/interactive.js"></script>
+<script>
+(function () {
+  "use strict";
+  var H = window.HPAM, $ = H.$, T = H.T;
+  var K = ' stroke="#24292f" stroke-width="2" fill="none"', S = ' stroke="#24292f" stroke-width="1.5"';
+  var SYS = {
+    us: { P: [5, 200, 5, 20, "%/in"], I: [0, 100, 5, 0, "%/in/s"], D: [0, 10, 0.5, 0, "% s/in"], L: 20, vmax: 10, lu: " in", dec: 2, tol: 0.1, txt: "Range of the header height: 0 to 20 in. Largest velocity: 10 in/s." },
+    si: { P: [2, 80, 2, 8, "%/cm"], I: [0, 40, 2, 0, "%/cm/s"], D: [0, 4, 0.2, 0, "% s/cm"], L: 50, vmax: 25, lu: " cm", dec: 1, tol: 0.25, txt: "Range of the header height: 0 to 50 cm. Largest velocity: 25 cm/s." }
+  };
+  var U = SYS.us, st = { P: 0, I: 0, D: 0 }, x = 0, tgt = 0, integ = 0, u = 0, buf = [], hist = [], tNow = 0, tStep = 0, peak = 0, dir = 1, flips = [], last = null, lastT = 0, ePrev = 0, parts = { p: 0, i: 0, d: 0 }, phase = 0, lastSg = 0;
+  function fl(v) { return v.toFixed(U.dec) + U.lu; }
+  function moveTarget() { tgt = tgt > 0.5 * U.L ? 0.25 * U.L : 0.75 * U.L; dir = tgt > x ? 1 : -1; tStep = tNow; peak = 0; integ = 0; }
+  function step(dt) {
+    tNow += dt; phase += dt * 50; if (tNow - tStep > 7) moveTarget();
+    buf.push([tNow, x]); while (buf.length > 1 && buf[1][0] <= tNow - 0.1) buf.shift();
+    var m = buf[0][1], e = tgt - m, de = (e - ePrev) / dt; ePrev = e;
+    parts = { p: st.P * e, i: st.I * integ, d: st.D * de };
+    var raw = parts.p + parts.i + parts.d;
+    if (Math.abs(raw) < 100 || raw * e < 0) integ += e * dt;
+    var un = Math.max(-100, Math.min(100, raw));
+    var sg = un > 12 ? 1 : un < -12 ? -1 : 0; if (sg && lastSg && sg !== lastSg) flips.push(tNow); if (sg) lastSg = sg;
+    u = un; while (flips.length && flips[0] < tNow - 6) flips.shift();
+    var v = Math.abs(u) <= 10 ? 0 : (u > 0 ? 1 : -1) * U.vmax * (Math.abs(u) - 10) / 90;
+    x = Math.max(0, Math.min(U.L, x + v * dt));
+    peak = Math.max(peak, dir * (x - tgt));
+    hist.push([tNow, tgt, x]); while (hist.length && hist[0][0] < tNow - 12) hist.shift();
+    return { m: m, e: tgt - x, v: v };
+  }
+  function geo(hf) { var a = (40 - 32 * hf) * Math.PI / 180; return { a: a, hx: 212 - 105 * Math.cos(a), hy: 262 + 105 * Math.sin(a) }; }
+  function machine() {
+    var g = '<g transform="translate(-6,78) scale(0.78)">', i, q = geo(x / U.L), qt = geo(tgt / U.L), ox = 212, oy = 262, hx = q.hx, hy = q.hy, a = q.a;
+    g += '<rect x="10" y="385" width="460" height="35" fill="#d8dee4"/><line x1="10" y1="385" x2="470" y2="385" stroke="#57606a" stroke-width="2"/>';
+    for (i = 0; i < 9; i++) g += '<path d="M' + (18 + i * 11) + ',385 v-' + (46 + (i % 3) * 6) + ' m-3,6 l3,-6 l3,6" stroke="#b08900" stroke-width="2" fill="none"/>';
+    g += '<line x1="12" y1="' + (qt.hy + 24).toFixed(1) + '" x2="200" y2="' + (qt.hy + 24).toFixed(1) + '" stroke="#1a7f37" stroke-width="3" stroke-dasharray="8 5"/>';
+    var bx = 236, by = 304, fx = ox - 62 * Math.cos(a), fy = oy + 62 * Math.sin(a) + 12, dl = Math.sqrt((fx - bx) * (fx - bx) + (fy - by) * (fy - by)), ux = (fx - bx) / dl, uy = (fy - by) / dl;
+    g += '<line x1="' + bx + '" y1="' + by + '" x2="' + fx.toFixed(1) + '" y2="' + fy.toFixed(1) + '" stroke="#24292f" stroke-width="6"/><line x1="' + bx + '" y1="' + by + '" x2="' + fx.toFixed(1) + '" y2="' + fy.toFixed(1) + '" stroke="#d8dee4" stroke-width="3"/>';
+    g += '<line x1="' + bx + '" y1="' + by + '" x2="' + (bx + ux * 40).toFixed(1) + '" y2="' + (by + uy * 40).toFixed(1) + '" stroke="#24292f" stroke-width="13"/><line x1="' + (bx + ux * 1.5).toFixed(1) + '" y1="' + (by + uy * 1.5).toFixed(1) + '" x2="' + (bx + ux * 38.5).toFixed(1) + '" y2="' + (by + uy * 38.5).toFixed(1) + '" stroke="#e3b341" stroke-width="10"/>';
+    g += '<line x1="' + ox + '" y1="' + oy + '" x2="' + hx.toFixed(1) + '" y2="' + hy.toFixed(1) + '" stroke="#24292f" stroke-width="29"/><line x1="' + ox + '" y1="' + oy + '" x2="' + hx.toFixed(1) + '" y2="' + hy.toFixed(1) + '" stroke="#3f8a4c" stroke-width="25"/>';
+    g += '<path d="M' + (hx + 12).toFixed(1) + ',' + (hy - 22).toFixed(1) + ' L' + (hx - 58).toFixed(1) + ',' + (hy - 6).toFixed(1) + ' L' + (hx - 80).toFixed(1) + ',' + (hy + 24).toFixed(1) + ' L' + (hx + 12).toFixed(1) + ',' + (hy + 24).toFixed(1) + ' z" fill="#f2a93b"' + S + '/>';
+    var cx = hx - 52, cy = hy - 54;
+    g += '<line x1="' + (hx + 8).toFixed(1) + '" y1="' + (hy - 22).toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="#24292f" stroke-width="6"/><circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="27" fill="none" stroke="#b42318" stroke-width="2"/>';
+    for (i = 0; i < 6; i++) { var tt = -phase / 14 + i * Math.PI / 3; g += '<line x1="' + cx.toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + (cx + 27 * Math.cos(tt)).toFixed(1) + '" y2="' + (cy + 27 * Math.sin(tt)).toFixed(1) + '" stroke="#b42318" stroke-width="2"/>'; }
+    g += '<path d="M205,160 H440 Q456,160 456,176 V300 H205 Z" fill="#3f8a4c"' + S + '/><path d="M300,160 L430,128 L436,140 L330,166 Z" fill="#2f6b3a"' + S + '/>';
+    g += '<path d="M186,222 V132 Q186,122 196,122 H250 V222 Z" fill="#cfe3f5"' + S + '/><rect x="186" y="222" width="64" height="40" fill="#3f8a4c"' + S + '/>';
+    g += '<circle cx="258" cy="335" r="50" fill="#3a3f45"' + S + '/><circle cx="258" cy="335" r="20" fill="#c3cad1"' + S + '/><circle cx="405" cy="355" r="30" fill="#3a3f45"' + S + '/><circle cx="405" cy="355" r="12" fill="#c3cad1"' + S + '/>';
+    return g + '</g>';
+  }
+  function bar(y, label, val) {
+    var w = Math.max(-60, Math.min(60, val * 0.6)), g = T(404, y + 10, label, "start", ' font-weight="700"');
+    g += '<rect x="430" y="' + y + '" width="120" height="12" fill="#f6f8fa" stroke="#8b949e"/><rect x="' + (w >= 0 ? 490 : 490 + w).toFixed(1) + '" y="' + y + '" width="' + Math.abs(w).toFixed(1) + '" height="12" fill="#f0a35e"/><line x1="490" y1="' + (y - 2) + '" x2="490" y2="' + (y + 14) + '" stroke="#24292f" stroke-width="1.5"/>';
+    return g + T(596, y + 10, (val >= 0 ? "+" : "") + Math.round(val) + "%", "end");
+  }
+  function draw(r) {
+    var FS = H.fit("pic", 1100, 430, 13, 15), g = machine(), i;
+    g += T(14, 24, "Header height: " + fl(x), "start", ' font-weight="700" font-size="' + (FS + 2) + '"') + T(14, 24 + 1.4 * FS, "Target: " + fl(tgt), "start", ' fill="#1a7f37" font-weight="700"');
+    // control loop
+    g += '<line x1="372" y1="20" x2="372" y2="420" stroke="#d0d7de"/>' + T(386, 30, "The control loop", "start", ' font-weight="700"');
+    g += '<rect x="396" y="46" width="208" height="112" rx="5" fill="#ffffff" stroke="#24292f" stroke-width="2"/>' + T(404, 64, "Controller", "start", ' font-weight="700"') + T(596, 64, "error " + (r.e >= 0 ? "+" : "") + fl(r.e), "end");
+    g += bar(74, "P", parts.p) + bar(92, "I", parts.i) + bar(110, "D", parts.d);
+    g += T(404, 148, "Command to the valve:", "start") + T(596, 148, Math.round(u) + "%", "end", ' font-weight="700"');
+    // valve: proportional DCV, three ports
+    var yv = 220, xa = 474 + 26 * Math.max(-1, Math.min(1, u / 100 * 1.0)) * (Math.abs(u) > 10 ? 1 : 0), x1 = xa - 26, x3 = xa + 26, up = u > 10.5, dn = u < -10.5;
+    g += H.pipe([[478, 310], [478, 250]], up ? "#e3b341" : "#f6e7b0", up ? 1 : 0, phase, 5) + H.pipe([[496, 250], [496, 310]], "#7fb0e0", dn ? 1 : 0, phase, 5);
+    g += H.pipe(dn ? [[650, 262], [650, 196], [478, 196], [478, 220]] : [[478, 220], [478, 196], [650, 196], [650, 262]], "#e3b341", up || dn ? 1 : 0, phase, 5);
+    [x1, xa, x3].forEach(function (q) { g += '<rect x="' + q.toFixed(1) + '" y="' + yv + '" width="26" height="30" fill="#ffffff" stroke="#24292f" stroke-width="2"/>'; });
+    g += '<path d="M' + (x1 + 4) + ',' + (yv + 30) + ' V' + (yv + 7) + ' M' + (x1 + 22) + ',' + (yv + 30) + ' v-8 m-4,0 h8"' + K + '/><path d="M' + (x1 + 4) + ',' + (yv + 2) + ' l-3.5,7 h7 z" fill="#24292f"/>';
+    g += '<path d="M' + (xa + 4) + ',' + (yv + 30) + ' v-8 m-4,0 h8 M' + (xa + 22) + ',' + (yv + 30) + ' v-8 m-4,0 h8 M' + (xa + 4) + ',' + yv + ' v8 m-4,0 h8"' + K + '/>';
+    g += '<path d="M' + (x3 + 4) + ',' + (yv + 30) + ' v-7 m-4,0 h8 M' + (x3 + 4) + ',' + yv + ' L' + (x3 + 19) + ',' + (yv + 22) + '"' + K + '/><path d="M' + (x3 + 22) + ',' + (yv + 28) + ' l-8,-3 l6,-4 z" fill="#24292f"/>';
+    g += '<line x1="' + x1 + '" y1="' + (yv - 4) + '" x2="' + (x3 + 26) + '" y2="' + (yv - 4) + '" stroke="#24292f" stroke-width="1.5"/><line x1="' + x1 + '" y1="' + (yv + 34) + '" x2="' + (x3 + 26) + '" y2="' + (yv + 34) + '" stroke="#24292f" stroke-width="1.5"/>';
+    [[x1 - 20, up], [x3 + 26, dn]].forEach(function (q) { g += '<rect x="' + q[0] + '" y="' + (yv + 5) + '" width="20" height="20" fill="' + (q[1] ? "#ffe08a" : "#ffffff") + '" stroke="#24292f" stroke-width="2"/><line x1="' + q[0] + '" y1="' + (yv + 25) + '" x2="' + (q[0] + 20) + '" y2="' + (yv + 5) + '" stroke="#24292f" stroke-width="1.5"/><path d="M' + (q[0] + 2) + ',' + (yv + 30) + ' L' + (q[0] + 18) + ',' + (yv - 2) + '" stroke="#24292f" stroke-width="1.5"/><path d="M' + (q[0] + 20) + ',' + (yv - 6) + ' l-7,3 l5,4 z" fill="#24292f"/>'; });
+    g += '<path d="M436,158 V' + (yv + 5) + '" stroke="' + (up ? "#b42318" : "#57606a") + '" stroke-width="1.5" fill="none"/><path d="M536,158 V' + (yv + 5) + '" stroke="' + (dn ? "#b42318" : "#57606a") + '" stroke-width="1.5" fill="none"/>';
+    g += T(478, 326, "P", "middle", ' font-weight="700"') + T(496, 326, "T", "middle", ' font-weight="700"') + T(386, 258, "Valve", "start");
+    // cylinder and sensor
+    var py = 300 - 30 * x / U.L;
+    g += '<rect x="635" y="262" width="30" height="52" fill="#ffffff" stroke="#24292f" stroke-width="2"/><rect x="636" y="263" width="28" height="' + (py - 263).toFixed(1) + '" fill="#e3b341" opacity="0.6"/><rect x="635" y="' + py.toFixed(1) + '" width="30" height="5" fill="#24292f"/><rect x="647" y="' + (py + 5).toFixed(1) + '" width="6" height="34" fill="#d8dee4"' + S + '/>';
+    g += T(626, 350 + FS, "Lift cylinder", "middle") + '<rect x="610" y="112" width="98" height="24" rx="3" fill="#ffffff" stroke="#24292f" stroke-width="2"/>' + T(659, 129, "Height sensor", "middle", ' font-size="' + (FS - 2) + '"');
+    g += '<path d="M660,112 V36 H500 V46" stroke="#57606a" stroke-width="1.5" fill="none" stroke-dasharray="5 3"/><path d="M500,46 l-4,-8 h8 z" fill="#57606a"/>' + T(580, 32, "height", "middle", ' font-size="' + (FS - 1) + '"');
+    g += T(386, 400, "Deadband of the valve: 10%", "start", ' font-size="' + (FS - 1) + '"') + T(386, 400 + 1.2 * FS, Math.abs(u) <= 10 ? "The command is in the deadband: no oil" : up ? "Oil to the cylinder: the header rises" : "Oil from the cylinder: the header lowers", "start", ' font-weight="700"');
+    // chart
+    var x0 = 760, xe = 1085, y0 = 380, y1 = 60, Y = function (v) { return y0 - (y0 - y1) * v / U.L; }, X = function (t) { return xe - (tNow - t) * (xe - x0) / 12; }, a = "", b = "";
+    g += '<line x1="712" y1="20" x2="712" y2="420" stroke="#d0d7de"/>' + T(726, 30, "Height over the last 12 s," + U.lu, "start", ' font-weight="700"');
+    g += '<path d="M' + x0 + ',' + y1 + ' V' + y0 + ' H' + xe + '" stroke="#24292f" stroke-width="1.5" fill="none"/>';
+    for (i = 0; i <= 4; i++) g += '<line x1="' + x0 + '" y1="' + Y(U.L * i / 4) + '" x2="' + xe + '" y2="' + Y(U.L * i / 4) + '" stroke="#e6e9ed"/>' + T(x0 - 8, Y(U.L * i / 4) + 5, String(U.L * i / 4), "end");
+    for (i = 0; i < hist.length; i++) { a += (i ? " L" : "M") + X(hist[i][0]).toFixed(1) + "," + Y(hist[i][1]).toFixed(1); b += (i ? " L" : "M") + X(hist[i][0]).toFixed(1) + "," + Y(hist[i][2]).toFixed(1); }
+    if (a) g += '<path d="' + a + '" fill="none" stroke="#1a7f37" stroke-width="2.5"/><path d="' + b + '" fill="none" stroke="#1f6fbf" stroke-width="2.5"/>';
+    g += T(xe, y0 + 6 + FS, "now", "end") + T(x0, y0 + 6 + FS, "12 s ago", "start");
+    $("sys").innerHTML = g;
+  }
+  function describe(r) {
+    var hunting = flips.length >= 5, moving = Math.abs(r.v) > 0.001 * U.vmax;
+    var rows = [["Error", (r.e >= 0 ? "+" : "") + fl(r.e)], ["Overshoot of this motion", fl(Math.max(0, peak))], ["Command to the valve", Math.round(u) + "%"], ["State", hunting ? "Hunting" : moving ? "Moving" : Math.abs(r.e) <= U.tol ? "At the target" : "At rest, not at the target"], ["P part", Math.round(parts.p) + "%"], ["I part", Math.round(parts.i) + "%"], ["D part", Math.round(parts.d) + "%"]];
+    $("out").innerHTML = rows.map(function (q) { return "<tr><th scope='row'>" + q[0] + "</th><td>" + q[1] + "</td></tr>"; }).join("");
+    var msg = hunting ? "The header passes the target and returns, again and again. A gain is too high for the delay of the loop. Decrease P or I, or add a small D."
+      : st.I === 0 && st.D === 0 ? "P only. The command decreases with the error. When the command enters the deadband of the valve, the oil stops, and the header remains a short distance from the target. A higher P reduces this remaining error. A P that is too high causes hunting."
+      : st.I > 0 && st.D === 0 ? "P and I. The integral part adds the error over time. A small error that remains increases the command until the valve opens again, so the header reaches the target. An I that is too high causes overshoot."
+      : st.I === 0 ? "P and D. The derivative part follows the rate of change of the error. It opposes the motion as the header approaches the target, so a higher P is possible. It does not remove the remaining error."
+      : "P, I and D together. P supplies most of the command, I removes the remaining error, and D opposes a fast approach.";
+    var el = $("status"); el.className = "status" + (hunting ? " stall" : ""); el.textContent = msg;
+  }
+  function tick(ts) {
+    if (last === null) last = ts;
+    var dt = Math.min(0.05, (ts - last) / 1000); last = ts;
+    if (!(st.P > 0)) { requestAnimationFrame(tick); return; }
+    var r = step(H.still ? 0.03 : Math.max(0.005, dt));
+    draw(r);
+    if (ts - lastT > 400) { lastT = ts; describe(r); H.report(); }
+    requestAnimationFrame(tick);
+  }
+  var setP = H.slider("P", function (v) { st.P = v; }), setI = H.slider("I", function (v) { st.I = v; integ = 0; }), setD = H.slider("D", function (v) { st.D = v; });
+  function reset() { setP(U.P[3]); setI(U.I[3]); setD(U.D[3]); x = 0.25 * U.L; tgt = 0.25 * U.L; integ = 0; u = 0; buf = []; hist = []; flips = []; ePrev = 0; tNow = 0; tStep = -5; peak = 0; H.clearPredict(); }
+  H.units(function (k) { U = SYS[k]; setP.range(U.P); setI.range(U.I); setD.range(U.D); $("sysTxt").textContent = U.txt; reset(); });
+  $("move").addEventListener("click", moveTarget);
+  $("reset").addEventListener("click", reset);
+  H.onResize = function () {};
+  H.predict("short", "Correct.", "Not quite. It stops a short distance before the target.",
+    "The proportional command decreases with the error. Near the target it is smaller than the deadband of the valve, so no oil flows, and the header remains where it is. The remaining error is the deadband divided by the proportional gain. Test it: observe one motion with the starting values and read the error.");
+  window.__pid = { set: function (v) { if (v.P !== undefined) setP(v.P); if (v.I !== undefined) setI(v.I); if (v.D !== undefined) setD(v.D); }, sim: function (sec) { var n = Math.round(sec / 0.01), r; for (var i = 0; i < n; i++) r = step(0.01); return { e: r.e, peak: peak, u: u, flips: flips.length, x: x, tgt: tgt }; }, move: moveTarget };
+  requestAnimationFrame(tick);
+})();
+</script>
+<p id="credit" hidden style="position:fixed;right:8px;bottom:3px;margin:0;padding:1px 6px;font-size:12px;color:#57606a;background:rgba(255,255,255,.88);border-radius:4px;pointer-events:none">Hydraulic Power: An Interactive Approach | Dr. Ali Bulent Koc</p>
+<script>if (window.parent === window) document.getElementById("credit").hidden = false;</script>
+<script>(function(){function z(s){document.body.style.zoom=s;if(window.HPAM){try{window.HPAM.onResize();window.HPAM.report();}catch(e){}}window.dispatchEvent(new Event("resize"));}var S=[0.85,0.925,1,1.1,1.2,1.35,1.5];window.addEventListener("message",function(e){if(e.data&&e.data.type==="hp-text-size")z(e.data.scale);});if(window.parent!==window){window.parent.postMessage({type:"hp-text-size-ask"},"*");}else{try{var i=parseInt(localStorage.getItem("hp-text-size"),10);if(i>=0&&i<S.length&&i!==2)z(S[i]);}catch(e){}}})();</script>
+</body>
+</html>

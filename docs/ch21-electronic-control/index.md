@@ -6,4 +6,4 @@ This chapter has 3 lessons:
 
 1. [21.1 One Plug Between a Tractor and a Sprayer: The CAN Bus](01-the-can-bus.md)
 2. [21.2 ISOBUS: One Language for Tractors and Implements](02-isobus.md)
-3. [21.3 CAN Bus, ISOBUS and PID Control](01-can-bus-isobus-and-pid.md) (an earlier lesson, which is being revised)
+3. [21.3 The Header That Holds Its Height: PID Control](03-pid-control.md)
