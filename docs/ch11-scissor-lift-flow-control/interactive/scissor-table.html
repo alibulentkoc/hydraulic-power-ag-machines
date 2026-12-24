@@ -158,8 +158,8 @@
     g += '<rect x="' + (x0 - 22) + '" y="230" width="22" height="20" fill="' + (r.valve ? "#ffd8a8" : "#ffffff") + '" stroke="#24292f" stroke-width="2"/><line x1="' + (x0 - 20) + '" y1="248" x2="' + (x0 - 2) + '" y2="232" stroke="#24292f" stroke-width="2"/>';
     g += '<path d="M' + (x0 + 72) + ',240 l3,-6 l5,12 l5,-12 l5,12 l3,-6" stroke="#24292f" stroke-width="1.6" fill="none"/>';
     g += T(950, 226, "Lowering valve") + T(950, 226 + 1.2 * FS, "(solenoid): " + (r.valve ? "OPEN" : "closed"), "start", r.valve ? ' font-weight="700" fill="#b42318"' : "");
-    // flow control valve: two arcs and an adjustment arrow; the pressure-compensated valve has a frame and a small arrow on the flow line
-    g += '<rect x="826" y="286" width="28" height="28" fill="#ffffff"/><path d="M826,289 q14,11 0,22 M854,289 q-14,11 0,22"' + K + '/><line x1="820" y1="318" x2="857" y2="285" stroke="#24292f" stroke-width="2"/><path d="M861,281 l-10,2 l6,7 z" fill="#24292f"/>';
+    // flow control valve: orifice with a diagonal arrow; the pressure-compensated valve has a frame and a small arrow on the flow line
+    g += H.orifice(840, 300, { L: st.fc === "comp" ? 24 : 20 });
     if (st.fc === "comp") g += '<rect x="812" y="276" width="56" height="50" fill="none" stroke="#24292f" stroke-width="2"/><path d="M840,314 v8"' + K + '/><path d="M840,326 l-4,-7 h8 z" fill="#24292f"/>';
     g += T(880, 296, st.fc === "comp" ? "Pressure-compensated" : "Needle valve") + T(880, 296 + 1.2 * FS, st.fc === "comp" ? "flow control valve" : "(adjustable)") + T(880, 296 + 2.5 * FS, dn ? U.fq(r.q) : "", "start", ' font-weight="700"');
     // single-acting cylinder with its load

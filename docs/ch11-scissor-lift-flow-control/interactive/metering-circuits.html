@@ -66,7 +66,7 @@
     </table>
     <div class="status" id="status" aria-live="polite"></div>
     <details class="note"><summary><strong>Assumptions</strong></summary>
-    <p><span id="sysTxt"></span> The flow control valve is pressure-compensated, so it passes the flow rate of its setting. Friction and the losses in the lines are ignored. These are example values.</p>
+    <p><span id="sysTxt"></span> The circuit shows the basic symbol of a flow control valve: an orifice with a diagonal arrow. The model assumes a pressure-compensated valve, so the valve passes the flow rate of its setting. Friction and the losses in the lines are ignored. These are example values.</p>
     </details>
   </section>
 </div>
@@ -103,9 +103,7 @@
     return c;
   }
   function col(p) { return p > 0.75 * U.relief ? HI : p > 0.03 * U.relief ? MID : LO; }
-  function fcv(x, y) {   // flow control valve symbol in a box, centered on a vertical line
-    return '<rect x="' + (x - 20) + '" y="' + (y - 20) + '" width="40" height="40" fill="#fff3c4" stroke="#24292f" stroke-width="2"/><path d="M' + (x - 9) + ',' + (y - 13) + ' q9,13 0,26 M' + (x + 9) + ',' + (y - 13) + ' q-9,13 0,26" stroke="#24292f" stroke-width="2" fill="none"/><path d="M' + (x - 16) + ',' + (y + 14) + ' L' + (x + 13) + ',' + (y - 13) + '" stroke="#24292f" stroke-width="2"/><path d="M' + (x + 17) + ',' + (y - 17) + ' l-10,2 l7,7 z" fill="#24292f"/>';
-  }
+  function fcv(x, y) { return H.orifice(x, y); }   // adjustable orifice, centered on a vertical line
   function draw(c) {
     if (!(st.s > 0)) return;
     var FS = H.fit("pic", 840, 400, 15, 17), g = "", m = st.mode, mv = 1;

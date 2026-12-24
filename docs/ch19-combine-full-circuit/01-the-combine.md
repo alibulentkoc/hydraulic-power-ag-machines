@@ -64,7 +64,7 @@ The example of this lesson has two circuits and three functions. It is far small
 | 1 | Pump 1, fixed displacement | Supplies circuit 1 | 5.2 |
 | 2 | Relief valve | Limits the pressure of circuit 1 | 8.2 |
 | 3 | Header valve, three positions and three ports | Raise, hold and lower the header | 9.2 |
-| 4 | One-way flow control valve: an orifice with a check valve in parallel | Free flow to the cylinder, restricted flow from the cylinder | 11.2 |
+| 4 | One-way flow control valve: an adjustable orifice with a check valve in parallel | Free flow to the cylinder, restricted flow from the cylinder | 11.2 |
 | 5 | Accumulator | A gas spring for the header | 14.1 |
 | 6 | Header lift cylinder, single-acting | Raises the header. The weight lowers it | 10.1 |
 | 7 | Reel lift valve, three positions and four ports | Raise, hold and lower the reel | 9.3 |

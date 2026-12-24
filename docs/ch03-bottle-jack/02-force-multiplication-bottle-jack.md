@@ -45,7 +45,7 @@ Figure 3.2-1 repeats the circuit as a still drawing, with a name on each symbol.
 | Suction check valve | A ball on a seat, in the line from the reservoir | Admits oil from the reservoir to the pump chamber and blocks the return |
 | Delivery check valve | A ball on a seat, in the line to the ram | Admits oil from the pump chamber to the ram and blocks the return |
 | Ram | A large cylinder with one port | The large piston. It lifts the load |
-| Release valve | Two triangles point to point, with a manual control | A valve that the operator opens to return the oil to the reservoir, so that the load descends |
+| Release valve | Two arcs beside the line (an orifice), with a diagonal arrow (adjustable) | A valve that the operator opens to return the oil to the reservoir, so that the load descends |
 | Overload relief valve | A square with an offset arrow and a spring | A small spring-loaded valve in the base of the jack, between the passage under the ram and the reservoir. The manufacturer sets it. It opens if the load exceeds the capacity of the jack |
 
 A **check valve** permits flow in one direction only. A ball or a cone rests on a seat. Oil from the inlet side lifts the ball and passes, and oil from the other side presses the ball onto the seat and is blocked. In the symbol, the point of the V is at the inlet. Lesson 3.3 examines check valves in detail.
