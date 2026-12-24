@@ -144,22 +144,22 @@ html { font-size: calc(125% * var(--hp-fs, 1)); }
 .md-typeset .chapter-list ul li { margin-left: 0; break-inside: avoid; }
 @media (min-width: 900px) { .chapter-list ul { columns: 2; column-gap: 2rem; } }
 
-/* Question and answer rows (instructor's choice, December 24, 2026): lines only, with a plus and a
-   minus. No box, no background color and no question mark. */
+/* Answer rows (instructor's choice, December 24, 2026): a light blue row with a plus and a minus.
+   No green and no question mark. */
 .md-typeset details.question {
-  border: 0;
-  border-top: 1px solid #aeb6bd;
-  border-bottom: 1px solid #aeb6bd;
-  border-radius: 0;
+  border: 1px solid #a9c4d8;
+  border-radius: 3px;
+  background: #eaf2f8;
   box-shadow: none;
-  padding: 0;
+  padding: 0 0.8em;
   margin: 1.1em 0;
 }
-.md-typeset details.question + details.question { margin-top: calc(-1.1em - 1px); }
+.md-typeset details.question + details.question { margin-top: -0.6em; }
 .md-typeset details.question > summary {
   background: none;
-  margin: 0;
-  padding: 0.55em 2.2em 0.55em 0;
+  color: #163F5C;
+  margin: 0 -0.8em;
+  padding: 0.55em 2.6em 0.55em 0.8em;
 }
 .md-typeset details.question > summary::before { display: none; }
 .md-typeset details.question > summary::after {
@@ -183,7 +183,7 @@ html { font-size: calc(125% * var(--hp-fs, 1)); }
 /* A question that stands open on the page, with only its answer in a row below it. */
 .md-typeset .q-title { font-weight: 700; margin: 1.9em 0 0.2em; }
 .md-typeset .q-title + p { margin-top: 0; }
-.md-typeset details.question.answer { margin-top: 0.6em; border-top-color: #d5dade; border-bottom-color: #d5dade; }
+.md-typeset details.question.answer { margin-top: 0.6em; }
 .md-typeset .tabbed-block > details.question.answer { max-width: 90ch; font-size: 17px; margin-bottom: 0.4em; }
 .md-typeset .q-title + .tabbed-set { margin-top: 0; max-width: none; }
 /* A formula that is wider than the screen scrolls in its own line. The page does not scroll sideways. */
