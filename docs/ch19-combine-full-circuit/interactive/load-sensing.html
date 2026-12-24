@@ -165,7 +165,7 @@
     g += '<rect x="965" y="150" width="14" height="14" fill="' + RD + '"/>' + T(985, 162, "Heat") + T(985, 162 + 1.2 * FS, U.fw(c.Wh), "start", ' font-weight="700"');
     g += '<rect x="965" y="250" width="14" height="14" fill="' + GR + '"/>' + T(985, 262, "To the header") + T(985, 262 + 1.2 * FS, U.fw(c.Wu), "start", ' font-weight="700"');
     g += T(928, 408, "0", "middle") ;
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(c) {
     var rows = [["Pressure at the pump", U.fp(c.pP)], ["Flow rate of the pump", U.fq(c.Qp)], ["Power to the header", U.fw(c.Wu)], ["Power that becomes heat", U.fw(c.Wh)], ["Power of the pump", U.fw(c.Wp)], ["Flow rate to the cylinder", U.fq(c.Q)], ["Part of the pump power that reaches the header", c.Wp > 0.005 ? Math.round(c.eff) + "%" : "No power"]];

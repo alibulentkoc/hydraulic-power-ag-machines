@@ -131,7 +131,7 @@
     g += '<line x1="604" y1="20" x2="604" y2="420" stroke="#d0d7de"/>';
     var xc = 735, pos = st.lev, mv = Math.abs(s.w) > 1e-4, pumpFlow = s.pump && mv && (s.kind === "cbRaise" || s.kind === "raise" || s.kind === "cbLower" || s.kind === "cbLowerBurst" || s.kind === "overrun") || (s.pump && st.burst && st.lev === 1);
     var pOn = s.pump ? TR : LO, hot = s.pl > 0 ? TR : LO;
-    g += H.pipe([[650, 414], [650, 402]], LO, pumpFlow, phase, 5) + H.pipe([[650, 374], [650, 335], [1011, 335]], pOn, pumpFlow, phase, 5) + H.pipe([[775, 335], [775, 355]], pOn, 0, phase, 5) + H.pipe([[775, 395], [775, 404]], LO, 0, phase, 5);
+    g += H.pipe([[650, 416], [650, 402]], LO, pumpFlow, phase, 5) + H.pipe([[650, 374], [650, 335], [1011, 335]], pOn, pumpFlow, phase, 5) + H.pipe([[775, 335], [775, 355]], pOn, 0, phase, 5) + H.pipe([[775, 395], [775, 404]], LO, 0, phase, 5);
     // lift column
     var dn = s.w < -1e-4, up = s.w > 1e-4, lowA = st.burst ? RED : (pos === 1 && s.pump ? TR : pos === -1 ? LO : (st.cb ? LO : hot));
     g += H.pipe([[xc - 9, 335], [xc - 9, 292]], pOn, pumpFlow, phase, 5) + H.pipe([[xc + 9, 292], [xc + 9, 306]], LO, mv && !st.burst, phase, 5) + tank(xc + 9, 306);
@@ -170,13 +170,13 @@
       g += dcv(x, 0) + T(x, 44, cl[1], "middle", ' font-weight="700"') + T(x, 44 + 1.25 * FS, "at rest", "middle");
     });
     g += '<circle cx="866" cy="335" r="4" fill="#24292f"/><circle cx="' + (xc - 9) + '" cy="335" r="4" fill="#24292f"/><circle cx="775" cy="335" r="4" fill="#24292f"/><circle cx="650" cy="350" r="3.5" fill="#24292f"/>';
-    g += H.relief(775, 375, false) + tank(775, 404) + tank(650, 402);
+    g += H.relief(775, 375, false) + tank(775, 404) + tank(650, 410);
     // pressure gauge at the pump line
     g += '<line x1="650" y1="350" x2="626" y2="350" stroke="#24292f" stroke-width="2"/><circle cx="616" cy="350" r="10" fill="#ffffff" stroke="#24292f" stroke-width="2"/><line x1="611" y1="355" x2="621" y2="345" stroke="#24292f" stroke-width="2"/><path d="M623,343 l-7,1 l5,5 z" fill="#24292f"/>';
     g += '<circle cx="650" cy="388" r="14" fill="' + (s.pump ? "#ffffff" : "#f3c1b8") + '" stroke="#24292f" stroke-width="2"/><path d="M650,374 l-6,10 h12 z" fill="#24292f"/><path d="M630,406 L668,372"' + K + ' stroke-width="1.6"/><path d="M673,367 l-10,2 l6,7 z" fill="#24292f"/>';
     g += T(838, 366, s.pump ? "Pump: " + U.fp(U.pset) : "The pump is stopped", "start", s.pump ? "" : ' fill="#b42318" font-weight="700"') + T(838, 366 + 1.25 * FS, "Relief valve: " + U.fp(U.rel));
     if (st.cb) g += T(838, 366 + 2.5 * FS, "Counterbalance valve: " + U.fp(U.set));
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   var MSG = {
     cbRaise: "The oil from the DCV passes through the check valve to the cap end. The counterbalance valve has no effect on the lift.",

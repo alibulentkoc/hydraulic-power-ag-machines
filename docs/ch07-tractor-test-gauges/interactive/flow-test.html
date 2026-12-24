@@ -142,7 +142,7 @@
     // relief valve
     var ro = c.open ? 8 : 0;
     g += '<rect x="752" y="285" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M' + (762 + ro) + ',291 V315" stroke="#24292f" stroke-width="2"/><path d="M' + (762 + ro) + ',315 l-4,-8 h8 z" fill="#24292f"/>';
-    g += '<path d="M788,303 l4,-7 l6,14 l6,-14 l6,14 l4,-7" stroke="#24292f" stroke-width="1.6" fill="none"/><path d="M770,270 H736 V303 H752" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>';
+    g += '<path d="M788,303 l4,-7 l6,14 l6,-14 l6,14 l4,-7" stroke="#24292f" stroke-width="1.6" fill="none"/><path d="M770,280 H736 V303 H752" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>';
     g += T(822, 300, "Relief valve") + T(822, 300 + 1.2 * FS, c.open ? "OPEN" : "closed", "start", c.open ? ' font-weight="700" fill="#b42318"' : "");
     // tractor DCV (SCV), lever held
     g += '<rect x="650" y="170" width="60" height="44" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M680,212 V176" stroke="#24292f" stroke-width="2"/><path d="M680,172 l-5,10 h10 z" fill="#24292f"/>' + T(720, 188, "Tractor DCV (SCV),") + T(720, 188 + 1.2 * FS, "lever held");
@@ -156,7 +156,7 @@
     g += H.orifice(1000, 130, { horiz: true, L: 18 }) + T(1000, 166, "Load valve", "middle");
     g += T(666, 244, "Gauge of the tester:", "end") + T(666, 244 + 1.25 * FS, U.fp(c.p), "end", ' font-weight="700"');
     g += T(1060, 420 + FS, "Return to the reservoir", "end");
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(c) {
     var rows = [["Flow rate through the tester", U.fq(c.q)], ["Pressure at the tester", U.fp(c.p)], ["Relief valve", c.open ? "OPEN" : "Closed"], ["Flow rate as a part of the theoretical flow rate", Math.round(100 * c.q / U.Q0) + "%"], ["Hydraulic power at the tester", U.pw(c.p, c.q)], ["Recorded points", String(pts.length)]];

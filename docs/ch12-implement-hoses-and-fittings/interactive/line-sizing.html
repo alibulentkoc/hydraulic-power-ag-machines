@@ -131,7 +131,7 @@
     g += T(404 + dpx / 2 + 16, 126 + dpx / 2 + 5, "Inside diameter " + U.sizes[st.size][1]);
     g += bar(238, "Oil velocity", c.vU / (2.5 * c.lim), 0.4, U.fv(c.v), c.over, "Limit " + U.flim(c.lim));
     g += bar(292 + 0 * FS, "Pressure loss", U.pU(c.dp) / U.pMax, 0, U.fp(c.dp), false, "");
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(c) {
     var msg, bad = c.over, bestTxt = c.best < 0 ? "larger than the sizes in this list" : U.sizes[c.best][1];

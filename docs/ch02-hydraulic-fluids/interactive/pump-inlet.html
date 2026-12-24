@@ -148,7 +148,7 @@
     g += T(504, 206, "Pump", "middle") + T(530, 244, "Return line", "middle");
     g += T(442, 78, "Inlet vacuum") + T(442, 78 + 1.2 * FS, U.fv(c.vac), "start", ' font-weight="700"' + (c.cav ? ' fill="#b42318"' : ""));
     g += T(150, 224, st.low ? "Oil level: LOW" : "Oil level: normal", "start", st.low ? ' font-weight="700" fill="#b42318"' : "");
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function drawCkt(c) {
     var FS = H.fit("ckt", 320, 400, 14, 19), g = "", K = ' stroke="#24292f" stroke-width="2" fill="none" stroke-linejoin="round"', RED = ' fill="#b42318" font-weight="700"';
@@ -167,7 +167,7 @@
     if (c.cav) g += T(222, 146 + 1.2 * FS, "CAVITATION", "start", RED);
     if (st.loose) g += '<path d="M150,252 H178" stroke="#b42318" stroke-width="2.5"/><path d="M184,252 l-10,-5 v10 z" fill="#b42318"/>' + T(146, 250, "AIR ENTERS", "end", RED) + T(146, 250 + 1.15 * FS, "loose fitting", "end", ' fill="#b42318"');
     g += T(202, 46, "To the system");
-    $("cs").innerHTML = g;
+    $("cs").innerHTML = window.HPAM.tidy(g);
   }
   function describe(c) {
     var msg, bad = c.cav || c.air, sound;

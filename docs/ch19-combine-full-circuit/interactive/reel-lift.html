@@ -160,7 +160,7 @@
     g += T(318, 380, "Pump 1", "end") + T(318, 380 + 1.1 * FS, U.fp(s.pP), "end", ' font-weight="700"');
     g += T(432, 426, "Relief valve 2: " + (s.relief ? "open" : "closed"), "start", s.relief ? ' font-weight="700" fill="#b42318"' : "");
     g += '</g>';
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(s) {
     var a = st.lever === "a", b = st.lever === "b";

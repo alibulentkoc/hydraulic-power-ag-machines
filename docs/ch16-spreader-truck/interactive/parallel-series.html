@@ -134,7 +134,7 @@
     g += T(134, 106, U.fp(c.p), "start", ' font-weight="700"');
     g += T(540, 50, "Motor A: " + fmt(Math.round(c.NA)) + " rpm", "middle", ' font-weight="700"') + T(540, 50 + 1.3 * FS, "Load: " + U.fp(c.pA), "middle");
     g += T(860, 50, "Motor B: " + fmt(Math.round(c.NB)) + " rpm", "middle", ' font-weight="700"') + T(860, 50 + 1.3 * FS, "Load: " + U.fp(c.pB), "middle");
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(c) {
     var rows = [["Speed of motor A", fmt(Math.round(c.NA)) + " rpm"], ["Speed of motor B", fmt(Math.round(c.NB)) + " rpm"], ["Pressure at the pump", U.fp(c.p)],

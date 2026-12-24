@@ -154,7 +154,7 @@
     g += lead(300, 404, 355, 372, "Baffle", "end") + lead(420, 404, 498, 348, "Suction strainer") + lead(200, 404, 268, 390, "Drain plug", "end");
     g += T(396, 204, "Air space", "middle") + T(542, 136, "Drain line", "start", ' font-weight="700"') + T(542, 136 + 1.15 * FS, "ends above the oil");
     g += T(300, 30, "Heat made by the system: " + c.heat.toFixed(1) + U.pu, "start", ' font-weight="700"');
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(c) {
     var rows = [["Heat made by the system", c.heat.toFixed(1) + U.pu], ["Steady oil temperature", fmt(Math.round(c.Ts)) + U.tu], ["Heat that the reservoir removes", c.qr.toFixed(1) + U.pu], ["Heat that the cooler removes", c.qc.toFixed(1) + U.pu], ["Temperature rise above the air", fmt(Math.round(c.dT)) + U.tu]];

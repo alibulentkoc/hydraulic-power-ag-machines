@@ -27,6 +27,53 @@ window.HPAM = (function () {
     if (flow) o += '<path d="' + d + '" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-dasharray="7 7" stroke-dashoffset="' + (-flow * phase).toFixed(1) + '"/>';
     return o;
   };
+  // Clean joints between pipes. Call it on the whole drawing before it goes into the page.
+  // 1. All outlines go below all oil colors, so that a branch opens into the main line.
+  // 2. Two pipes that end at the same point get a round joint, so that a corner is closed.
+  // 3. Where two pipes cross and there is no junction dot, the later pipe passes over the earlier
+  //    one, with a gap at each side. The two lines are not connected.
+  api.tidy = function (g) {
+    var re = /<path d="(M[^"]*)" stroke="#24292f" stroke-width="([\d.]+)" fill="none" stroke-linejoin="round"\/>(<path d="\1" stroke="([^"]+)" stroke-width="([\d.]+)" fill="none" stroke-linejoin="round"\/>)(<path d="\1" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-dasharray="7 7" stroke-dashoffset="([-\d.]+)"\/>)?/g;
+    var P = [], m, i, j;
+    while ((m = re.exec(g))) P.push({ at: m.index, len: m[0].length, w: +m[5], c: m[4], body: m[3] + (m[6] || ""), off: m[6] ? +m[7] : null, out: '<path d="' + m[1] + '" stroke="#24292f" stroke-width="' + m[2] + '" fill="none" stroke-linejoin="round"/>', p: m[1].slice(1).split(/ ?L/).map(function (q) { return q.split(",").map(Number); }) });
+    if (P.length < 2) return g;
+    var dots = [], dr = /<circle cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)" fill="#24292f"/g;
+    while ((m = dr.exec(g))) if (+m[3] <= 6) dots.push([+m[1], +m[2]]);
+    function near(a, b, t) { return Math.abs(a[0] - b[0]) < t && Math.abs(a[1] - b[1]) < t; }
+    function onSeg(e, a, b) { return e[0] > Math.min(a[0], b[0]) - 1 && e[0] < Math.max(a[0], b[0]) + 1 && e[1] > Math.min(a[1], b[1]) - 1 && e[1] < Math.max(a[1], b[1]) + 1; }
+    var under = "", caps = "";
+    P.forEach(function (A) {
+      under += A.out;
+      [A.p[0], A.p[A.p.length - 1]].forEach(function (e) {
+        var shared = P.some(function (B) { return B !== A && B.p.some(function (q, k) { return k && onSeg(e, B.p[k - 1], q); }); });
+        if (!shared) return;
+        under += '<circle cx="' + e[0] + '" cy="' + e[1] + '" r="' + (A.w + 5) / 2 + '" fill="#24292f"/>';
+        caps += '<circle cx="' + e[0] + '" cy="' + e[1] + '" r="' + A.w / 2 + '" fill="' + A.c + '"/>';
+      });
+    });
+    function inside(u, a, b, t) { return u > Math.min(a, b) + t && u < Math.max(a, b) - t; }
+    for (j = 1; j < P.length; j++) for (i = 0; i < j; i++) {
+      var B = P[j], A = P[i], s = 0;
+      for (var b = 1; b < B.p.length; b++) {
+        var q0 = B.p[b - 1], q1 = B.p[b], len = Math.abs(q1[0] - q0[0]) + Math.abs(q1[1] - q0[1]);
+        for (var a = 1; a < A.p.length; a++) {
+          var r0 = A.p[a - 1], r1 = A.p[a], bv = Math.abs(q0[0] - q1[0]) < 0.5, av = Math.abs(r0[0] - r1[0]) < 0.5;
+          if (av === bv) continue;
+          var X = bv ? [q0[0], r0[1]] : [r0[0], q0[1]], k = bv ? 1 : 0;
+          if (!inside(X[k], q0[k], q1[k], 3) || !inside(X[1 - k], r0[1 - k], r1[1 - k], 3) || dots.some(function (d) { return near(d, X, 3); })) continue;
+          var h = A.w / 2 + 6, dir = q1[k] > q0[k] ? 1 : -1, d0 = Math.abs(X[k] - q0[k]) - h;
+          var u = X.slice(), v = X.slice(); u[k] -= dir * h; v[k] += dir * h;
+          var d = '<path d="M' + u + " L" + v + '" fill="none" stroke-width="';
+          B.body += d + (B.w + 13) + '" stroke="#ffffff"/>' + d + (B.w + 5) + '" stroke="#24292f"/>' + d + B.w + '" stroke="' + B.c + '"/>';
+          if (B.off !== null) B.body += d + '2.5" stroke="#ffffff" stroke-dasharray="7 7" stroke-dashoffset="' + (B.off + s + d0).toFixed(1) + '"/>';
+        }
+        s += len;
+      }
+    }
+    var out = "", pos = 0;
+    P.forEach(function (A, n) { out += g.slice(pos, A.at) + (n ? "" : under + caps) + A.body; pos = A.at + A.len; });
+    return out + g.slice(pos);
+  };
   // Orifice in the style of ISO 1219-1: the flow line between two arcs. A diagonal arrow makes it an
   // adjustable orifice (needle valve, flow control valve). o: horiz, s (scale), L (half length), fixed.
   api.orifice = function (x, y, o) {
@@ -80,7 +127,7 @@ window.HPAM = (function () {
       '<line x1="' + ax + '" y1="' + (y - 15) + '" x2="' + ax + '" y2="' + (y + 8) + '" stroke="#24292f" stroke-width="2"/><path d="M' + ax + ',' + (y + 16) + ' l-5,-10 h10 z" fill="#24292f"/>' +
       '<path d="M' + (x + 20) + ',' + y + ' l3,-7 l6,14 l6,-14 l6,14 l6,-14 l3,7"' + K + '/>' +
       '<line x1="' + (x + 23) + '" y1="' + (y + 17) + '" x2="' + (x + 45) + '" y2="' + (y - 13) + '" stroke="#24292f" stroke-width="1.5"/><path d="M' + (x + 49) + ',' + (y - 18) + ' l-9,3 l6,5 z" fill="#24292f"/>' +
-      '<path d="M' + x + ',' + (y - 30) + ' H' + (x - 32) + ' V' + y + ' H' + (x - 20) + '" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>';
+      '<path d="M' + x + ',' + (y - 24) + ' H' + (x - 32) + ' V' + y + ' H' + (x - 20) + '" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>';
   };
   // ISO 1219-1 pressure control valve on a vertical line (inlet above, outlet below), box 40 by 40 centered at (x, y).
   // o.open: the arrow is in line with the ports (normally open valve, or a valve that has opened).

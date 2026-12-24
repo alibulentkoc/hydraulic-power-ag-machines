@@ -120,7 +120,7 @@
     g += T(204, 152, "Motor " + c.D + U.du) + T(575, 112, "Auger: " + (c.stall ? "stopped" : fmt(Math.round(c.n)) + " rpm"), "middle", ' font-weight="700"' + (c.stall ? ' fill="#b42318"' : ""));
     g += T(575, 240, "Torque of the load: " + U.ft(st.T), "middle") + T(40, 314, "To the reservoir");
     if (c.stall) g += T(575, 240 + 1.3 * FS, "STALLED: the load requires a pressure above the relief valve setting", "middle", ' font-weight="700" fill="#b42318"');
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(c) {
     var rows = [["Shaft speed", c.stall ? "0 (stalled)" : fmt(Math.round(c.n)) + " rpm"], ["Pressure that the load requires", U.fp(c.need)], ["Largest torque at the relief valve setting", U.ft(c.tmax)], ["Shaft power = torque &#215; angular speed", U.fw(c.w)], ["Hydraulic power = pressure &#215; flow rate", U.fw(c.hyd)], ["Overall efficiency", c.stall ? "0" : Math.round(c.eff * 100) + "%"]];

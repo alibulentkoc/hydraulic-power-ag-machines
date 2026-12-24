@@ -127,7 +127,7 @@
     g += '<line x1="' + x0 + '" y1="346" x2="' + x0 + '" y2="386" stroke="#24292f" stroke-width="2"/><line x1="' + xa.toFixed(1) + '" y1="348" x2="' + xa.toFixed(1) + '" y2="384" stroke="#b42318" stroke-width="2" stroke-dasharray="4 3"/><line x1="' + xm.toFixed(1) + '" y1="348" x2="' + xm.toFixed(1) + '" y2="384" stroke="#b42318" stroke-width="2" stroke-dasharray="4 3"/>';
     g += T(590, 344, "Power of the engine for the two drives: " + (c.Pe < 0 ? "absorbs " + U.fP(-c.Pe) : "delivers " + U.fP(c.Pe)), "start", ' font-weight="700"' + (bad ? ' fill="#b42318"' : ""));
     g += T(x0, 400, "0", "middle", sm) + T(xa, 400, "brake limit", "middle", sm) + T(xm, 400, "power limit", "middle", sm) + T(590, 416, "absorbs", "start", sm) + T(1080, 416, "delivers", "end", sm);
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(c) {
     var rows = [["Speed of the mower", U.fv(c.v)], ["Pressure in line A", U.fp(c.Qp === 0 ? U.pc : c.pA)], ["Pressure in line B", U.fp(c.Qp === 0 ? U.pc : c.pB)], ["Force of the two drive wheels along the slope", U.fF(Math.abs(c.F)) + (c.F < 0 ? " (braking)" : "")],

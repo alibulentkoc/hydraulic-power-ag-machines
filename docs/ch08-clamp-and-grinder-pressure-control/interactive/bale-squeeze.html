@@ -164,7 +164,7 @@
     g += T(440, 22, "Clamp cylinder") + T(672, 262, "Lift cylinders (2)") + T(738, 144, "Sequence") + T(738, 144 + 1.1 * FS, "valve:") + T(738, 144 + 2.2 * FS, a && r.seqOpen ? "open" : "closed", "start", ' font-weight="700"');
     g += T(620, 184, "Check", "end") + T(620, 184 + 1.1 * FS, "valve", "end");
     g += T(580, 336, "Pump: " + (hold ? U.fp(U.relief) : U.fp(pNow)), "start", ' font-weight="700"') + T(600, 378, "Relief valve", "start") + T(600, 378 + 1.1 * FS, (a && r.relief) || hold ? "open" : "closed", "start", (a && r.relief) || hold ? ' font-weight="700" fill="#b42318"' : "");
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(k, r) {
     var a = st.lever === "a", b = st.lever === "b", slipped = tried && !held;

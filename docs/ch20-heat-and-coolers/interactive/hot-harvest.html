@@ -159,7 +159,7 @@
     cleans.forEach(function (tc) { g += '<line x1="' + X(tc).toFixed(1) + '" y1="' + y1 + '" x2="' + X(tc).toFixed(1) + '" y2="' + y0 + '" stroke="#1f6feb" stroke-width="1.2" stroke-dasharray="3 3"/>' + T(X(tc), y1 - 4, "cleaned", "middle", ' font-size="' + (FS - 3) + '" fill="#1f6feb"'); });
     g += '<circle cx="' + X(t).toFixed(1) + '" cy="' + Y(To).toFixed(1) + '" r="5" fill="#163F5C"/>' + T(Math.min(X(t) + 8, x1 - 60), Y(To) - 8, "Oil " + ft(To), "start", ' font-weight="700"');
     g += T(Math.min(X(t) + 8, x1 - 60), Y(c.Ta) + 16, "Air " + ft(c.Ta), "start", ' fill="#57606a"');
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe() {
     var c = now(), zone = To >= U.hot ? "At the limit" : To >= U.ok ? "Hot" : "Normal";

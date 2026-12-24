@@ -131,9 +131,8 @@
     g += H.pipe([[470, 193], [470, 110], [760, 110]], cA, pf, phase, 5) + H.pipe([[760, 110], [915, 110]], cA, c.Qr > 0 ? 0 : pf, phase, 5) + H.pipe([[915, 110], [990, 110], [990, 193]], cA, push ? -1 : mf, phase, 5);
     g += H.pipe([[990, 237], [990, 320], [915, 320]], cB, push ? -1 : mf, phase, 5) + H.pipe([[915, 320], [760, 320]], cB, c.Qr > 0 ? 0 : pf, phase, 5) + H.pipe([[760, 320], [470, 320], [470, 237]], cB, pf, phase, 5);
     // charge circuit
-    g += H.pipe([[620, 412], [620, 399]], LO, c.run, phase, 5) + H.pipe([[620, 371], [620, 350], [580, 350], [580, 330]], cC, c.run, phase, 5);
-    g += '<path d="M580,330 a10,10 0 0 1 0,-20" stroke="#24292f" stroke-width="10" fill="none"/><path d="M580,331 a10,10 0 0 1 0,-22" stroke="' + cC + '" stroke-width="5" fill="none"/>';
-    g += H.pipe([[580, 310], [580, 215], [640, 215]], cC, c.run && c.mk > 0, phase, 5);
+    g += H.pipe([[620, 412], [620, 399]], LO, c.run, phase, 5) + H.pipe([[620, 371], [620, 350], [580, 350], [580, 338]], cC, c.run, phase, 5);
+    g += H.pipe([[580, 338], [580, 215], [640, 215]], cC, c.run && c.mk > 0, phase, 5);
     var upOpen = c.run && (c.dir <= 0), dnOpen = c.run && (c.dir >= 0);
     g += H.pipe([[640, 215], [640, 160]], cC, upOpen && c.mk > 0, phase, 5) + H.pipe([[640, 160], [640, 110]], cA, upOpen && c.mk > 0, phase, 5) + H.pipe([[640, 215], [640, 270]], cC, dnOpen && c.mk > 0, phase, 5) + H.pipe([[640, 270], [640, 320]], cB, dnOpen && c.mk > 0, phase, 5);
     g += H.pipe([[620, 350], [720, 350], [720, 358]], cC, c.Qcr > 0, phase, 5) + H.pipe([[720, 394], [720, 404]], LO, c.Qcr > 0, phase, 5);
@@ -166,7 +165,7 @@
     g += '<path d="M903,203 h24 l-24,24 h24 z" fill="' + (c.open ? "#ffffff" : "#24292f") + '" stroke="#24292f" stroke-width="2"/>' + T(1094, 76, "Bypass valve: " + (c.open ? "open" : "closed"), "end", c.open ? ' font-weight="700"' : "");
     g += T(486, 102, "A: " + U.fp(pA), "start", ' font-weight="700"') + T(486, 308, "B: " + U.fp(pB), "start", ' font-weight="700"');
     g += T(440, 298, "Case drain", "middle", sm) + T(1020, 298, "Case drain", "middle", sm);
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(c) {
     var fwd = c.dir >= 0, pA = !c.run ? 0 : (c.dir === 0 ? c.pc : fwd ? c.pH : c.pc), pB = !c.run ? 0 : (c.dir === 0 ? c.pc : fwd ? c.pc : c.pH);

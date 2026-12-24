@@ -187,7 +187,7 @@
     g += motor(720, 80, false) + motor(960, 80, true);
     g += T(720, 24, "Fan motor", "middle", ' font-weight="700"') + T(720, 24 + 1.25 * FS, frpm(nf) + ", " + U.fp(r.pf), "middle");
     g += T(960, 24, "Auger motor", "middle", ' font-weight="700"') + T(960, 24 + 1.25 * FS, frpm(r.na) + ", " + U.fp(r.pa), "middle", r.stall ? ' font-weight="700" fill="#b42318"' : "");
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(r) {
     var rows = [["Speed of the fan", frpm(nf)], ["Pressure at the fan motor", U.fp(r.pf)], ["Torque of the fan motor", U.ft(r.Tf)],

@@ -173,7 +173,7 @@
     [[497, 362, 1], [620, 384, 2], [737, 246, 3], [622, 200, 4], [750, 108, 5], [645, 46, 6], [836, 232, 7], [824, 46, 8], [836, 350, 9], [886, 366, 10], [1040, 384, 11], [880, 254, 12], [884, 140, 13]].forEach(function (b) { g += bal(b[0], b[1], b[2]); });
     g += T(492, 414, "Pump 1: " + U.fp(c.p1) + ", " + U.fq(U.q1)) + T(1090, 414, "Pump 2: " + U.fp(c.p2) + ", " + U.fq(U.q2), "end");
     g += T(700, 56, U.fp(U.pHold), "start") + T(1066, 120, U.fq(c.qm), "end") ;
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(c) {
     var hs = c.hm === 1 ? "Rises" : c.hm === -1 ? "Lowers" : st.hdr === 1 ? "At the top" : st.hdr === -1 ? "At the bottom" : "Held", rs = c.rm === 1 ? "Rises" : c.rm === -1 ? "Lowers" : c.reelWait ? "Waits: no oil" : st.reel !== 0 ? "At the end of its stroke" : "Held";

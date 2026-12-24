@@ -152,7 +152,7 @@
     g += H.pipe([[788, 220], [788, 186]], c, false, phase, 5) + H.pipe([[788, 150], [788, 134]], on ? c : TR, false, phase, 5) + H.pipe([[816, 150], [816, 60]], LO, false, phase, 5) + H.pipe([[816, 186], [816, 198]], LO, false, phase, 5);
     g += tank(646, 408) + tank(596, 388) + tank(704, 316) + tank(816, 198) + '<circle cx="646" cy="320" r="4" fill="#24292f"/><circle cx="788" cy="220" r="4" fill="#24292f"/><circle cx="816" cy="60" r="4" fill="#24292f"/>';
     g += '<circle cx="646" cy="366" r="18" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M646,348 l-7,11 h14 z" fill="#24292f"/>' + T(672, 372, "Pump");
-    g += '<rect x="578" y="334" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M588,340 V364"' + K + '/><path d="M588,364 l-4,-8 h8 z" fill="#24292f"/><path d="M578,352 l-3,-6 l-5,12 l-5,-12 l-5,12 l-3,-6" stroke="#24292f" stroke-width="1.6" fill="none"/><path d="M596,326 H628 V352 H614" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>' + T(560, 308, "Relief valve");
+    g += '<rect x="578" y="334" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M588,340 V364"' + K + '/><path d="M588,364 l-4,-8 h8 z" fill="#24292f"/><path d="M578,352 l-3,-6 l-5,12 l-5,-12 l-5,12 l-3,-6" stroke="#24292f" stroke-width="1.6" fill="none"/><path d="M596,330 H628 V352 H614" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>' + T(560, 308, "Relief valve");
     function box(x, y) { return '<rect x="' + x + '" y="' + y + '" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/>'; }
     var xs = 640;
     g += box(xs - 36, 250) + box(xs, 250) + box(xs + 36, 250);
@@ -176,7 +176,7 @@
     g += '<rect x="930" y="84" width="110" height="40" fill="#ffffff" stroke="#24292f" stroke-width="2"/><rect x="932" y="86" width="' + (px - 932).toFixed(1) + '" height="36" fill="' + c + '"/><rect x="' + (px + 8).toFixed(1) + '" y="86" width="' + (1038 - px - 8).toFixed(1) + '" height="36" fill="' + LO + '"/>';
     g += '<rect x="' + px.toFixed(1) + '" y="84" width="8" height="40" fill="#24292f"/><rect x="' + (px + 8).toFixed(1) + '" y="100" width="' + (1062 - px - 8 + (px - 985)).toFixed(1) + '" height="8" fill="#8c959f"' + S + '/><rect x="' + (1062 + (px - 985)).toFixed(1) + '" y="90" width="28" height="28" fill="#d9c7a0"' + S + '/>';
     g += T(1092, 252, "Lift cylinders and load", "end") + T(1092, 252 + 1.25 * FS, "Cap end: " + U.fp(p), "end", ' font-weight="700"' + (p > U.relief ? ' fill="#b42318"' : ""));
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe() {
     var q = stats(), ps = U.ps[st.load], on = st.rc === "on", act = active(), Vs = U.V0 * Math.min(1, U.p0 / ps);

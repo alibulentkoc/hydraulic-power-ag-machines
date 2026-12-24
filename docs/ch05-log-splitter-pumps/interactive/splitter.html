@@ -181,6 +181,7 @@
   </section>
 </div>
 <script src="../../javascripts/iso-symbols.js"></script>
+<script src="../../javascripts/interactive.js"></script>
 <script>
 (function () {
   "use strict";
@@ -248,7 +249,7 @@
     g += pipe([[140, 472], [140, 358]], LO, 1);
     g += pipe([[140, 302], [140, 280], [250, 280]], col, 1);
     g += pipe([[250, 280], [400, 280]], col, s.relief ? 0 : 1);
-    g += pipe([[250, 280], [250, 312]], col, s.relief ? 1 : 0);
+    g += pipe([[250, 280], [250, 312]], col, s.relief ? 1 : 0) + '<circle cx="250" cy="280" r="4" fill="#24292f"/>';
     g += pipe([[250, 358], [250, 446]], LO, s.relief ? 1 : 0);
     g += pipe([[460, 320], [460, 452], [300, 452]], LO, (s.mode === "hold" || s.moving) ? 1 : 0);
     // press frame (behind the lines)
@@ -301,7 +302,7 @@
     g += T(814, 376, "Log") + '<line x1="812" y1="372" x2="' + (748 + sp).toFixed(1) + '" y2="372" stroke="#57606a"/>' + T(705, 440, "Base plate", "middle") + T(705, 62, "Beam", "middle");
     g += T(814, 150, "Cylinder") + '<line x1="812" y1="146" x2="754" y2="146" stroke="#57606a"/>';
     g += T(705, 462, "Force on the log:", "middle") + T(705, 462 + 1.15 * FS, U.ff(s.mode === "press" || s.mode === "stall" ? s.pPump * Acap : 0), "middle", ' font-weight="700"');
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
 
 
@@ -339,7 +340,7 @@
     g += T(416, 428, "Relief valve") + T(420, 445, s.relief ? "OPEN" : "closed", "start", s.relief ? ' font-weight="700" fill="#b42318"' : "");
     g += T(568, 430, "Filter") + T(786, 372, "Directional control", "end") + T(786, 388, "valve (DCV)", "end") + T(540, 80, "Cylinder", "middle");
     g += T(280, 498, "The three reservoir symbols are the same reservoir.", "start", ' fill="#57606a" font-size="12"');
-    $("isog").innerHTML = g;
+    $("isog").innerHTML = window.HPAM.tidy(g);
   }
   window.__legend = function () {
     function cell(i, name, body, dx, dy, k) {

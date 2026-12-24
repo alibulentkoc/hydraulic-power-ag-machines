@@ -151,7 +151,7 @@
     g += '<path d="M' + (sx - 26) + ',250 l26,-26 l26,26 l-26,26 z" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M' + sx + ',224 V276" stroke="#24292f" stroke-width="2" stroke-dasharray="6 4"/>';
     g += T(sx, 140, "Bypass valve", "middle") + T(sx, 140 - 1.2 * FS, "", "middle") + T(sx, 300, "Filter element", "middle");
     g += T(sx, 330, c.open ? "Bypass OPEN:" : "Bypass closed:", "middle", c.open ? ' font-weight="700" fill="#b42318"' : ' font-weight="700"') + T(sx, 330 + 1.25 * FS, c.open ? "oil passes unfiltered" : "all oil is filtered", "middle", c.open ? ' fill="#b42318"' : "");
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(c) {
     var ind = c.ratio >= 1 ? "Red: bypass open" : c.ratio >= 0.5 ? "Yellow: change the element soon" : "Green: OK";

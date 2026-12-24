@@ -124,7 +124,7 @@
     if (pocv) g += T(460, 236, "Pilot line", "end", ' font-weight="700"') + T(460, 236 + 1.2 * FS, "its pressure lifts", "end") + T(460, 236 + 2.4 * FS, "the ball from the seat", "end");
     g += T(826, 40, "Time in Hold: " + st.min.toFixed(1) + " min", "end", ' font-weight="700"') + T(826, 40 + 1.3 * FS, "Drift of the load", "end");
     g += T(826, 40 + 2.5 * FS, U.fd(st.drop), "end", ' font-weight="700"' + (st.drop >= U.lim ? ' fill="#b42318"' : ""));
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe() {
     var r = rate(), t = r > 0 ? U.lim / r : Infinity, lv = st.lever, pocv = st.hold === "pocv";

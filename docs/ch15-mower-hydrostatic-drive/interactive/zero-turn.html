@@ -136,7 +136,7 @@
     g += '<line x1="548" y1="20" x2="548" y2="420" stroke="#d0d7de"/>';
     g += '<path d="M604,128 V306 M610,128 V306 M607,128 H668 M607,306 H668"' + K + ' stroke-width="1.5"/><rect x="572" y="174" width="70" height="44" fill="#d8dee4"' + S + '/>' + T(607, 192, "Engine", "middle") + T(607, 210, fmt(U.n) + " rpm", "middle", ' style="font-size:' + (FS * 0.82).toFixed(1) + 'px"');
     g += circuit(128, "Left wheel drive", c.L, wl * 2.6) + circuit(306, "Right wheel drive", c.R, wr * 2.6);
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(c) {
     var rows = [["Speed of the mower", U.fv(Math.abs(c.v)) + (c.v < 0 ? ", reverse" : "")], ["Radius of the turn", c.kind === "stop" ? "none" : c.rad === Infinity ? "straight" : U.fr(c.rad)],

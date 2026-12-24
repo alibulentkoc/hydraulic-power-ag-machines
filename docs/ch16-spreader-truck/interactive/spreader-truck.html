@@ -156,7 +156,7 @@
     g += T(604, 144, U.fp(c.p), "start", ' font-weight="700"');
     g += T(1090, 118, "Conveyor: " + fmt(Math.round(c.Nc)) + " rpm", "end", ' font-weight="700"') + T(1090, 216, "Spinner: " + fmt(Math.round(c.Ns)) + " rpm", "end", ' font-weight="700"');
     g += T(906, 155 + 1.3 * FS + 2, U.fq(c.Qc)) + T(906, 245 + 1.3 * FS + 2, U.fq(c.Qs));
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(c) {
     var rows = [["Flow rate of the pump", U.fq(c.Qp)], ["Flow rate to the conveyor motor", U.fq(c.Qc)], ["Speed of the conveyor motor", fmt(Math.round(c.Nc)) + " rpm"],

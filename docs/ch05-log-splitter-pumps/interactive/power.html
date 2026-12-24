@@ -103,7 +103,7 @@
     // pressure hose to the valve and actuator; relief valve branch
     g += H.pipe([[198, 95], [400, 95]], col, 1, phase, w);
     g += H.pipe([[400, 95], [660, 95]], col, flow, phase, w);
-    g += H.pipe([[400, 95], [400, 152]], col, st.stall ? 1 : 0, phase, 6) + H.pipe([[400, 186], [400, 206]], LO, st.stall ? 1 : 0, phase, 6);
+    g += H.pipe([[400, 95], [400, 152]], col, st.stall ? 1 : 0, phase, 6) + H.pipe([[400, 186], [400, 206]], LO, st.stall ? 1 : 0, phase, 6) + '<circle cx="400" cy="95" r="4" fill="#24292f"/>';
     g += '<path d="M384,206 v10 h32 v-10" fill="none" stroke="#24292f" stroke-width="2"/>';
     g += H.relief(400, 169, st.stall);
     g += '<circle cx="170" cy="95" r="30" fill="#ffffff"' + S + '/><path d="M200,95 L184,86 L184,104 z" fill="#24292f"/>';
@@ -126,7 +126,7 @@
       g += T(272, y + 15, b[0], "end") + '<rect x="282" y="' + y + '" width="440" height="20" fill="#f6f8fa" stroke="#d0d7de"/>' +
         '<rect x="282" y="' + y + '" width="' + bw.toFixed(1) + '" height="20" fill="' + b[2] + '"/>' + T(732, y + 15, U.fw(b[1]), "start", ' font-weight="700"');
     });
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(c) {
     var msg, bad = false;

@@ -112,7 +112,7 @@
     g += H.pipe([[790, 210], [896, 210]], OIL, fl, th * 14, 6) + H.pipe([[964, 210], [1070, 210]], OIL, fl, th * 14, 6);
     g += '<circle cx="930" cy="210" r="34" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M910,188 Q930,210 950,188 M910,232 Q930,210 950,232"' + K + '/>';
     g += T(930, 150, "Flow meter", "middle") + T(930, 276, "The symbol is the same for", "middle") + T(930, 276 + 1.2 * FS, "every type of flow meter.", "middle");
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(c) {
     var wrong = st.kf !== "ok";

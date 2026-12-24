@@ -131,7 +131,7 @@
     // pump
     g += '<circle cx="650" cy="366" r="18" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M650,348 l-7,11 h14 z" fill="#24292f"/>' + T(668, 418, run ? (pumping ? "Pump: charges" : "Pump: unloaded") : "Pump: stopped", "start", ' font-weight="700"');
     // relief valve
-    g += '<rect x="582" y="334" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M592,340 V364"' + K + '/><path d="M592,364 l-4,-8 h8 z" fill="#24292f"/><path d="M582,352 l-3,-6 l-5,12 l-5,-12 l-5,12 l-3,-6" stroke="#24292f" stroke-width="1.6" fill="none"/><path d="M600,326 H630 V352 H618" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>' + T(560, 308, "Relief valve");
+    g += '<rect x="582" y="334" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M592,340 V364"' + K + '/><path d="M592,364 l-4,-8 h8 z" fill="#24292f"/><path d="M582,352 l-3,-6 l-5,12 l-5,-12 l-5,12 l-3,-6" stroke="#24292f" stroke-width="1.6" fill="none"/><path d="M600,330 H630 V352 H618" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>' + T(560, 308, "Relief valve");
     // unloading valve: opened by the pressure of the accumulator
     var ux = unl ? 720 : 710;
     g += '<rect x="702" y="330" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M' + ux + ',336 V360"' + K + '/><path d="M' + ux + ',360 l-4,-8 h8 z" fill="#24292f"/><path d="M702,348 l-3,-6 l-5,12 l-5,-12 l-5,12 l-3,-6" stroke="#24292f" stroke-width="1.6" fill="none"/>' + T(746, 368, "Unloading valve:", "start") + T(746, 368 + 1.2 * FS, unl ? "open" : "closed", "start", unl ? ' font-weight="700"' : "");
@@ -155,7 +155,7 @@
     g += '<rect x="966" y="122" width="96" height="40" fill="#ffffff" stroke="#24292f" stroke-width="2"/><rect x="968" y="124" width="' + (pxn - 968).toFixed(1) + '" height="36" fill="' + (on ? pc : LO) + '"/><rect x="' + pxn.toFixed(1) + '" y="122" width="8" height="40" fill="#24292f"/><rect x="' + (pxn + 8).toFixed(1) + '" y="138" width="' + (1076 - pxn - 8 + (pxn - 1000)).toFixed(1) + '" height="8" fill="#8c959f"' + S + '/>';
     g += '<path d="M' + (pxn + 8).toFixed(1) + ',130 l6,24 l6,-24 l6,24 l6,-24" stroke="#24292f" stroke-width="1.4" fill="none"/><rect x="1088" y="112" width="8" height="60" fill="#57606a"' + S + '/>';
     g += T(1096, 104, "Brake cylinder: " + U.fp(bp), "end", ' font-weight="700"' + (on && bp < U.pmin ? ' fill="#b42318"' : ""));
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe() {
     var p = pOf(oil), run = st.eng === "run", open = st.dis === "open", on = st.brk === "on", pumping = run && charging, bp = on ? p : 0, left = Math.max(0, Math.floor((oil - oilAt(U.pmin)) / U.dV + 1e-6));

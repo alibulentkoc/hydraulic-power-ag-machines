@@ -171,7 +171,7 @@
     for (i = 0; i < hist.length; i++) pts += (i ? " L" : "M") + (cx1 - (tNow - hist[i][0]) * 18).toFixed(1) + "," + (cy - Math.max(-46, Math.min(46, hist[i][1] * sc))).toFixed(1);
     if (pts) g += '<path d="' + pts + '" fill="none" stroke="#163F5C" stroke-width="2"/>';
     g += T(cx1, cy - 54, "Height error, last 10 s", "end", ' font-weight="700"') + T(cx0 - 6, cy - U.db * sc + 4, "+" + U.db, "end") + T(cx0 - 6, cy + U.db * sc + 4, "-" + U.db, "end");
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(r) {
     var mx = 0, i; for (i = 0; i < hist.length; i++) mx = Math.max(mx, Math.abs(hist[i][1]));

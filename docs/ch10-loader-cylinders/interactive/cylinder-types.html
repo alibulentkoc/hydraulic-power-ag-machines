@@ -150,7 +150,7 @@
     var FS = H.fit("pic", 1060, 400, 15, 17), g = T(40, 44, INFO[st.type].name, "start", ' font-weight="700"');
     g += st.type === "te" ? drawTele(FS) : st.type === "dr" ? drawRod2(FS) : drawBasic(FS, st.type === "sa");
     g += iso(st.type, FS);
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe() {
     var I = INFO[st.type], rows = [["Type", I.name], ["Ports", I.ports], [st.type === "dr" ? "Moves right by" : "Extends by", I.ext], [st.type === "dr" ? "Moves left by" : "Retracts by", I.ret], ["Where you find it", I.use]];

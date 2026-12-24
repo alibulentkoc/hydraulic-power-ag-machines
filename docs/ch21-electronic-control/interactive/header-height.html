@@ -134,7 +134,7 @@
     g += '<path d="M' + (x3 + 4) + ',' + (yv + 30) + ' v-7 m-4,0 h8 M' + (x3 + 4) + ',' + yv + ' L' + (x3 + 19) + ',' + (yv + 22) + '"' + K + '/><path d="M' + (x3 + 22) + ',' + (yv + 28) + ' l-8,-3 l6,-4 z" fill="#24292f"/>';
     g += '<line x1="' + x1 + '" y1="' + (yv - 4) + '" x2="' + (x3 + 26) + '" y2="' + (yv - 4) + '" stroke="#24292f" stroke-width="1.5"/><line x1="' + x1 + '" y1="' + (yv + 34) + '" x2="' + (x3 + 26) + '" y2="' + (yv + 34) + '" stroke="#24292f" stroke-width="1.5"/>';
     [[x1 - 20, up], [x3 + 26, dn]].forEach(function (q) { g += '<rect x="' + q[0] + '" y="' + (yv + 5) + '" width="20" height="20" fill="' + (q[1] ? "#ffe08a" : "#ffffff") + '" stroke="#24292f" stroke-width="2"/><line x1="' + q[0] + '" y1="' + (yv + 25) + '" x2="' + (q[0] + 20) + '" y2="' + (yv + 5) + '" stroke="#24292f" stroke-width="1.5"/><path d="M' + (q[0] + 2) + ',' + (yv + 30) + ' L' + (q[0] + 18) + ',' + (yv - 2) + '" stroke="#24292f" stroke-width="1.5"/><path d="M' + (q[0] + 20) + ',' + (yv - 6) + ' l-7,3 l5,4 z" fill="#24292f"/>'; });
-    g += '<path d="M436,158 V' + (yv + 5) + '" stroke="' + (up ? "#b42318" : "#57606a") + '" stroke-width="1.5" fill="none"/><path d="M536,158 V' + (yv + 5) + '" stroke="' + (dn ? "#b42318" : "#57606a") + '" stroke-width="1.5" fill="none"/>';
+    g = '<path d="M436,158 V' + (yv + 5) + '" stroke="' + (up ? "#b42318" : "#57606a") + '" stroke-width="1.5" fill="none"/><path d="M536,158 V' + (yv + 5) + '" stroke="' + (dn ? "#b42318" : "#57606a") + '" stroke-width="1.5" fill="none"/>' + g;   // electrical lines, behind the pipes
     g += T(478, 326, "P", "middle", ' font-weight="700"') + T(496, 326, "T", "middle", ' font-weight="700"') + T(386, 258, "Valve", "start");
     // cylinder and sensor
     var py = 300 - 30 * x / U.L;
@@ -150,7 +150,7 @@
     for (i = 0; i < hist.length; i++) { a += (i ? " L" : "M") + X(hist[i][0]).toFixed(1) + "," + Y(hist[i][1]).toFixed(1); b += (i ? " L" : "M") + X(hist[i][0]).toFixed(1) + "," + Y(hist[i][2]).toFixed(1); }
     if (a) g += '<path d="' + a + '" fill="none" stroke="#1a7f37" stroke-width="2.5"/><path d="' + b + '" fill="none" stroke="#1f6fbf" stroke-width="2.5"/>';
     g += T(xe, y0 + 6 + FS, "now", "end") + T(x0, y0 + 6 + FS, "12 s ago", "start");
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(r) {
     var hunting = flips.length >= 5, moving = Math.abs(r.v) > 0.001 * U.vmax;
