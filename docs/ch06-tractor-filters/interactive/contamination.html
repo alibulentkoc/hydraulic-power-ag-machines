@@ -498,8 +498,8 @@ ${L(1058,530,'Exclude, remove, monitor','lb')}${L(1058,566,'then trend every sam
 
 /* ---------- damage scene: particle size vs clearance ---------- */
 const X0=[48,475,902],PT=[0,5.5,11];
-const DT=[['Smaller than clearance','Abrasion','Particles scrape both surfaces','and wear the gap wider'],
- ['Equal to clearance','Silting and sticking','Particles wedge in the gap,','block flow and jam parts'],
+const DT=[['Smaller than clearance','Silting','Fine particles collect in the gap','and the part begins to stick'],
+ ['Equal to clearance','Abrasive wear','Particles scratch both surfaces','and wear the gap wider'],
  ['Greater than clearance','Crushing','A large particle blocks the gap,','then breaks into small ones']];
 q('g5').innerHTML=DT.map((d,k)=>{const x=X0[k],c=x+165;return `<g id="dp${k}">
 ${L(c,96,d[0])}
@@ -671,18 +671,21 @@ const S=[
   return ps}},
 {t:'What particles do inside parts',n:'Damage',g:'g5',dur:21,beats:[
  [0,'Moving parts are kept apart by an oil film in a gap called the clearance, typically about 0.5 to 25 µm in pumps and valves. What a particle does depends on its size compared with that gap.',[24,22,19]],
- [1.6,'Smaller than the clearance: particles pass through but scrape both surfaces. The gap slowly wears wider, so the part leaks internally and loses efficiency.',[24,22,19]],
- [5.5,'Equal to the clearance: particles wedge in the gap. They block flow paths and orifices and can jam a valve spool. This is called silting or stiction.',[24,22,19]],
+ [1.6,'Smaller than the clearance: fine particles enter with the leakage oil and collect in the gap. Friction increases, and a valve spool moves slowly or sticks. This is called silting.',[24,22,19]],
+ [5.5,'Equal to the clearance: particles are pressed between the two surfaces and scratch both. This is abrasive wear. The gap wears wider, so the part leaks internally. These particles can also jam a part.',[24,22,19]],
  [11,'Greater than the clearance: a large particle blocks the gap entrance until the moving parts crush it. The fragments go on through the gap and cause more abrasion.',[24,22,19]],
- [17,'That is why ISO 4406 counts several sizes: fine silt causes wear, particles near the clearance size cause sticking, and large particles cause sudden failures.',[24,22,19]]],
+ [17,'That is why ISO 4406 counts several sizes: fine silt causes sticking, particles near the clearance size cause the most wear, and large particles cause sudden failures.',[24,22,19]]],
  draw(t){
   for(let k=0;k<3;k++){const tl=t-PT[k],x=X0[k];op('dp'+k,ez(seg(tl,0,.6)));if(tl<0)continue;
    let amp=16,off=-tl*55,h='',sc='';
-   if(k==0){for(let i=0;i<6;i++){const px=x-40+((tl*62+i*70)%430),py=330+Math.sin(tl*2+i*1.7)*13;h+=blob(px,py,9+R(i,50)*4,i,tl*3+i)}
-    sc=scr(x,Math.min(16,Math.floor(tl*1.4)),0)}
-   if(k==1){const lodge=[x+95,x+190];for(let i=0;i<2;i++){const b=.5+i*2;const px=lerp(x-70,lodge[i],ez(seg(tl,b,b+2)));h+=blob(px,330,30,i+10,i*.7)}
-    const tt=Math.min(tl,2.6)+Math.max(0,Math.min(tl,4.6)-2.6)*.5;off=-tt*55;amp=16*(1-seg(tl,3.6,4.6));
-    if(tl>4.6)sc=`<g opacity="${seg(tl,4.6,5.2).toFixed(2)}"><path d="M${x+268} 316 l28 28 M${x+296} 316 l-28 28" stroke="var(--dirt)" stroke-width="6"/></g>`}
+   if(k==0){/* silting: fine particles collect along the gap; the moving part slows and stops */
+    const u=seg(tl,1,4.6);amp=16*(1-u);off=-(tl-.5*Math.max(0,Math.min(tl,4.6)-1)-.85*Math.max(0,tl-4.6))*55;
+    for(let i=0;i<54;i++){const b=.15+i*.08;if(tl<b)continue;const gx=x+12+R(i,50)*306,gy=(i%2?351:309)+(i%2?-1:1)*R(i,51)*17,w=ez(seg(tl,b,b+.9));
+     h+=blob(lerp(x-40,gx,w),lerp(330,gy,w),6+R(i,52)*4,i,i)}}
+   if(k==1){/* abrasive wear: particles of the gap size are pressed between both surfaces and scratch them */
+    for(let i=0;i<3;i++){const b=.2+i*.5;if(tl<b)continue;const w=ez(seg(tl,b,b+1.2)),mv=8*Math.sin(tl*2.2)+Math.max(0,tl-b-1.2)*4;
+     h+=blob(lerp(x-70,x+50+i*100,w)+mv*w,330,30,i+10,i*.7+tl*.8*w)}
+    off=-tl*(55+6*tl);sc=scr(x,Math.min(18,Math.floor(Math.max(0,tl-1.2)*3)),0)}
    if(k==2){const crush=seg(tl,2.6,3.6),bx=lerp(x-110,x-28,ez(seg(tl,.4,2.6)));
     if(crush<1)h+=blob(bx,330,48*(1-crush*.8),20,tl*.3);
     for(let i=0;i<14;i++){const b=2.8+i*.16;if(tl<b)continue;const px=bx+(tl-b)*68+(R(i,60)-.5)*20,py=330+(R(i,61)-.5)*36*Math.max(0,1-(tl-b)*.8)+Math.sin(tl*3+i)*6;
