@@ -98,9 +98,12 @@ The simple machines have the same path of power as the complex ones. A bottle ja
 
 The table also shows the two classes of actuator. Cylinders are linear actuators: they lift, fold, tilt, steer and press. Hydraulic motors are rotary actuators: they drive fans, reels, belts, spinners and wheels.
 
-??? question "Check your understanding 1: Cylinder or motor?"
-    A grain cart has an unloading auger that turns, and a spout that tilts up and down. Which actuator fits each job?
+Check your understanding 1: Cylinder or motor?
+{ .q-title }
 
+A grain cart has an unloading auger that turns, and a spout that tilts up and down. Which actuator fits each job?
+
+??? question answer "Answer"
     A hydraulic motor drives the auger, and a cylinder tilts the spout.
 
     The auger requires continuous rotation, which a motor provides. The spout moves through a limited stroke and then holds its position, which is the function of a cylinder.
@@ -122,9 +125,12 @@ It also has three disadvantages.
 
 Designers therefore select hydraulic power where a machine requires large forces, flexible routing and simple control, and they select mechanical drives where efficiency at constant speed is the main requirement.
 
-??? question "Check your understanding 2: Where does the power come from?"
-    A student says: "The hydraulic pump is what gives the loader its power." Is this correct?
+Check your understanding 2: Where does the power come from?
+{ .q-title }
 
+A student says: "The hydraulic pump is what gives the loader its power." Is this correct?
+
+??? question answer "Answer"
     No. The engine supplies the power. The pump only converts the mechanical power of the engine into a flow of oil under pressure.
 
     The distinction has a practical consequence: a hydraulic system cannot deliver more power than the engine supplies to the pump. When a loader works slowly at low engine speed, the usual cause is the pump flow rate, which on many tractors decreases in proportion to the engine speed.
@@ -212,31 +218,46 @@ Each energy conversion in a hydraulic system has a loss that appears as heat. A 
 
 ## Practice questions
 
-??? question "Practice 1: Trace the path of power"
-    The reel of a combine is driven by a hydraulic motor. Trace the path of power from the fuel tank to the reel, and state the energy conversion at each component.
+Practice 1: Trace the path of power
+{ .q-title }
 
+The reel of a combine is driven by a hydraulic motor. Trace the path of power from the fuel tank to the reel, and state the energy conversion at each component.
+
+??? question answer "Answer"
     Combustion of the fuel releases chemical energy, and the engine converts part of it into mechanical energy at the crankshaft. The crankshaft drives the pump shaft, and the pump converts the mechanical energy into hydraulic energy. The lines transmit the oil, and a valve directs it to the hydraulic motor. The motor converts the hydraulic energy into mechanical energy at its shaft, as a torque with rotation, and the shaft turns the reel.
 
-??? question "Practice 2: Select the actuator"
-    Select the actuator for each function and give the reason: (a) raise a combine header, (b) drive the centrifugal pump of a sprayer, (c) fold the marker arm of a planter, (d) drive the rear wheels of a zero-turn mower.
+Practice 2: Select the actuator
+{ .q-title }
 
+Select the actuator for each function and give the reason: (a) raise a combine header, (b) drive the centrifugal pump of a sprayer, (c) fold the marker arm of a planter, (d) drive the rear wheels of a zero-turn mower.
+
+??? question answer "Answer"
     (a) and (c): a cylinder, because the motion is linear, has a limited stroke and must hold a position. (b) and (d): a hydraulic motor, because the function requires continuous rotation.
 
-??? question "Practice 3: Where did the power go?"
-    The engine of a small loader supplies 20 hp (15 kW) to the pump shaft. The lift cylinders deliver 15 hp (11 kW) to the load. What fraction of the input power does not reach the load, and what becomes of it?
+Practice 3: Where did the power go?
+{ .q-title }
 
+The engine of a small loader supplies 20 hp (15 kW) to the pump shaft. The lift cylinders deliver 15 hp (11 kW) to the load. What fraction of the input power does not reach the load, and what becomes of it?
+
+??? question answer "Answer"
     The loss is 5 hp of 20 hp, or about 4 kW of 15 kW. This is about 25% of the input power. Friction and internal leakage in the pump, the lines, the valves and the cylinders convert it into heat, which raises the oil temperature.
 
-??? question "Practice 4: Justify the design"
-    The main drive from the engine to the rear wheels of most tractors uses gears. The loader on the same tractor uses hydraulic power. Justify each choice.
+Practice 4: Justify the design
+{ .q-title }
 
+The main drive from the engine to the rear wheels of most tractors uses gears. The loader on the same tractor uses hydraulic power. Justify each choice.
+
+??? question answer "Answer"
     The wheel drive runs for long periods at steady load, so the high efficiency of gears reduces fuel consumption. The loader requires large forces at the end of moving arms and simple control from one lever, and it works for short periods. Power density, flexible routing and simple control are more important there than efficiency.
 
     Some machines do drive their wheels hydraulically, for example skid steer loaders, zero-turn mowers and many combines. In these machines, continuous control of speed and direction justifies the additional losses.
 
-??? question "Practice 5: One statement, two errors"
-    A classmate writes: "The pump creates the pressure, and the pressure lifts the load." Identify what is imprecise in each half of the sentence.
+Practice 5: One statement, two errors
+{ .q-title }
 
+A classmate writes: "The pump creates the pressure, and the pressure lifts the load." Identify what is imprecise in each half of the sentence.
+
+??? question answer "Answer"
     The pump delivers a flow of oil. The pressure rises only as far as the load requires, so the load determines the pressure (Chapter 3 develops this point). Pressure alone lifts nothing: the pressure acts on the area of the piston and produces a force, and the flow of oil into the cylinder produces the motion.
 
 ## Challenge problem
