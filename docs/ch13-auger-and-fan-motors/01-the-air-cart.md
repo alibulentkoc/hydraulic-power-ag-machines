@@ -200,24 +200,36 @@ For each motor, the flow rate and the displacement determine the speed, and the 
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Twice the flow rate"
-    The flow rate to the auger motor is doubled, and the load of the auger is the same. State the change of the speed and of the pressure.
+Check your understanding 1: Twice the flow rate
+{ .q-title }
 
+The flow rate to the auger motor is doubled, and the load of the auger is the same. State the change of the speed and of the pressure.
+
+??? question answer "Answer"
     The speed doubles, because \( N = Q / V_d \). The pressure remains the same, because the torque of the load is the same. In a real machine, an auger at a higher speed moves more grain and requires a somewhat larger torque.
 
-??? question "Check your understanding 2: The fan is different"
-    The flow rate to the fan motor is doubled. Why does the pressure not remain the same?
+Check your understanding 2: The fan is different
+{ .q-title }
 
+The flow rate to the fan motor is doubled. Why does the pressure not remain the same?
+
+??? question answer "Answer"
     The torque that a fan requires increases approximately with the square of its speed. Twice the speed requires approximately four times the torque, and four times the pressure. If this pressure is above the pressure setting of the pump, the fan does not reach twice the speed.
 
-??? question "Check your understanding 3: A larger motor"
-    The auger motor is replaced by a motor with twice the displacement. The flow rate and the load are the same. State the change of the speed and of the pressure.
+Check your understanding 3: A larger motor
+{ .q-title }
 
+The auger motor is replaced by a motor with twice the displacement. The flow rate and the load are the same. State the change of the speed and of the pressure.
+
+??? question answer "Answer"
     The speed is one half, and the pressure is one half. A larger motor exchanges speed for torque.
 
-??? question "Check your understanding 4: The stalled motor"
-    A motor is stalled. State the pressure at its inlet, the flow rate through it and its speed.
+Check your understanding 4: The stalled motor
+{ .q-title }
 
+A motor is stalled. State the pressure at its inlet, the flow rate through it and its speed.
+
+??? question answer "Answer"
     The pressure is at the maximum of the supply: the pressure setting of the pump, or the relief valve setting. The flow rate through an ideal motor is zero, and the speed is zero.
 
 ## What to remember
@@ -304,66 +316,88 @@ The fan drives the motor as a pump after the DCV closes. The check valve returns
 
 ## Practice questions
 
-??? question "Practice 1: The speed of a motor"
-    === "US customary"
+Practice 1: The speed of a motor
+{ .q-title }
 
-        A motor has a displacement of 2.5 in³/rev and receives 12 gpm. Calculate the ideal speed.
+=== "US customary"
 
+    A motor has a displacement of 2.5 in³/rev and receives 12 gpm. Calculate the ideal speed.
+
+    ??? question answer "Answer"
         \( Q = 12 \times 231 = 2{,}772 \) in³/min. \( N = 2{,}772 / 2.5 = 1{,}110 \) rpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A motor has a displacement of 40 cm³/rev and receives 45 L/min. Calculate the ideal speed.
+    A motor has a displacement of 40 cm³/rev and receives 45 L/min. Calculate the ideal speed.
 
+    ??? question answer "Answer"
         \( Q = 45{,}000 \) cm³/min. \( N = 45{,}000 / 40 = 1{,}125 \) rpm.
 
-??? question "Practice 2: The pressure at a motor"
-    === "US customary"
+Practice 2: The pressure at a motor
+{ .q-title }
 
-        The motor of Practice 1 drives a load of 900 in lb. Calculate the pressure difference across the motor.
+=== "US customary"
 
+    The motor of Practice 1 drives a load of 900 in lb. Calculate the pressure difference across the motor.
+
+    ??? question answer "Answer"
         \( \Delta p = 2\pi \times 900 / 2.5 = 2{,}260 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The motor of Practice 1 drives a load of 100 N m. Calculate the pressure difference across the motor.
+    The motor of Practice 1 drives a load of 100 N m. Calculate the pressure difference across the motor.
 
+    ??? question answer "Answer"
         \( V_d = 0.00004 \) m³. \( \Delta p = 2\pi \times 100 / 0.00004 = 15{,}700{,}000 \) N/m², which is 15.7 MPa.
 
-??? question "Practice 3: The flow rate for a speed"
-    === "US customary"
+Practice 3: The flow rate for a speed
+{ .q-title }
 
-        The fan motor of the air cart (1.0 in³/rev) must turn at 4,500 rpm. Calculate the flow rate.
+=== "US customary"
 
+    The fan motor of the air cart (1.0 in³/rev) must turn at 4,500 rpm. Calculate the flow rate.
+
+    ??? question answer "Answer"
         \( Q = V_d \times N = 1.0 \times 4{,}500 = 4{,}500 \) in³/min, which is \( 4{,}500 / 231 = 19.5 \) gpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The fan motor of the air cart (16 cm³/rev) must turn at 4,500 rpm. Calculate the flow rate.
+    The fan motor of the air cart (16 cm³/rev) must turn at 4,500 rpm. Calculate the flow rate.
 
+    ??? question answer "Answer"
         \( Q = V_d \times N = 16 \times 4{,}500 = 72{,}000 \) cm³/min, which is 72 L/min.
 
-??? question "Practice 4: The pressure of the fan"
-    === "US customary"
+Practice 4: The pressure of the fan
+{ .q-title }
 
-        The fan requires 2,000 psi at 4,000 rpm. Estimate the pressure at 3,000 rpm.
+=== "US customary"
 
+    The fan requires 2,000 psi at 4,000 rpm. Estimate the pressure at 3,000 rpm.
+
+    ??? question answer "Answer"
         The torque is proportional to the square of the speed: \( 2{,}000 \times (3{,}000 / 4{,}000)^2 = 1{,}125 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The fan requires 14 MPa at 4,000 rpm. Estimate the pressure at 3,000 rpm.
+    The fan requires 14 MPa at 4,000 rpm. Estimate the pressure at 3,000 rpm.
 
+    ??? question answer "Answer"
         The torque is proportional to the square of the speed: \( 14 \times (3{,}000 / 4{,}000)^2 = 7.9 \) MPa.
 
-??? question "Practice 5: Use the animation"
-    In the animation, run the fan at three flow rates, and record the speed and the pressure. Show that the pressure is proportional to the square of the speed.
+Practice 5: Use the animation
+{ .q-title }
 
+In the animation, run the fan at three flow rates, and record the speed and the pressure. Show that the pressure is proportional to the square of the speed.
+
+??? question answer "Answer"
     For each pair of readings, the ratio of the pressures is equal to the square of the ratio of the speeds. In US customary units, 10 gpm gives approximately 2,310 rpm and 670 psi, and 20 gpm gives approximately 4,620 rpm and 2,670 psi: twice the speed, four times the pressure.
 
-??? question "Practice 6: Exchanged hoses"
-    After the air cart is connected to another tractor, the fan does not turn, although the lever is in the position for the flow. The auger operates in the wrong direction. State the cause of each observation.
+Practice 6: Exchanged hoses
+{ .q-title }
 
+After the air cart is connected to another tractor, the fan does not turn, although the lever is in the position for the flow. The auger operates in the wrong direction. State the cause of each observation.
+
+??? question answer "Answer"
     The hoses of each motor are exchanged. At the auger motor, this reverses the direction. At the fan motor, the oil of the pump passes through the check valve from one port to the other and not through the motor, so the fan does not turn.
 
 ## Challenge problem

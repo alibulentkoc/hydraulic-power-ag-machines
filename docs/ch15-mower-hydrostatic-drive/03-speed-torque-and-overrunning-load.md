@@ -255,24 +255,36 @@ On the descent, the mower drives the wheels. Each motor acts as a pump, the line
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Slower on the slope"
-    The levers are at the same position on level ground and on a climb, and the engine speed is the same. Why is the mower slower on the climb?
+Check your understanding 1: Slower on the slope
+{ .q-title }
 
+The levers are at the same position on level ground and on a climb, and the engine speed is the same. Why is the mower slower on the climb?
+
+??? question answer "Answer"
     The pressure in the line from the pump to the motor is higher on the climb, so more oil leaks through the clearances of the pump and the motor. The pump delivers the same flow rate, and a smaller part of it turns the motor.
 
-??? question "Check your understanding 2: The engine labors"
-    The engine labors on a steep climb with the levers fully forward. The operator moves the levers halfway toward neutral, and the engine recovers. The force at the wheels has not changed. Explain.
+Check your understanding 2: The engine labors
+{ .q-title }
 
+The engine labors on a steep climb with the levers fully forward. The operator moves the levers halfway toward neutral, and the engine recovers. The force at the wheels has not changed. Explain.
+
+??? question answer "Answer"
     The power is the force multiplied by the speed. At one half of the speed, the same force requires one half of the power. In the circuit, the pump has one half of its displacement, so the same pressure requires one half of the torque from the engine.
 
-??? question "Check your understanding 3: The lines on a descent"
-    On a steep descent in the forward direction, which line has the higher pressure, and which machine acts as the pump?
+Check your understanding 3: The lines on a descent
+{ .q-title }
 
+On a steep descent in the forward direction, which line has the higher pressure, and which machine acts as the pump?
+
+??? question answer "Answer"
     The line from the motor to the main pump, the return line of level travel. The wheel turns the motor, so the motor acts as the pump, and the main pump acts as a motor that turns the engine.
 
-??? question "Check your understanding 4: Neutral on a descent"
-    An operator descends a slope and moves the levers to neutral to stop. The mower stops. A second operator opens the bypass valves to "coast" down the same slope. State what happens to the second mower.
+Check your understanding 4: Neutral on a descent
+{ .q-title }
 
+An operator descends a slope and moves the levers to neutral to stop. The mower stops. A second operator opens the bypass valves to "coast" down the same slope. State what happens to the second mower.
+
+??? question answer "Answer"
     With open bypass valves, the oil of each motor circulates through its bypass valve, and the pump does not hold it back. The mower has no braking from its drive and becomes faster. A descent is never made with open bypass valves.
 
 ## What to remember
@@ -358,66 +370,88 @@ A lower speed gives less power at the same force.
 
 ## Practice questions
 
-??? question "Practice 1: The force on a slope"
-    === "US customary"
+Practice 1: The force on a slope
+{ .q-title }
 
-        Calculate the force of the two drive wheels for the mower of the worked example on a climb of 10 degrees.
+=== "US customary"
 
+    Calculate the force of the two drive wheels for the mower of the worked example on a climb of 10 degrees.
+
+    ??? question answer "Answer"
         \( F = 1{,}400 \times (0.08 \times \cos 10^\circ + \sin 10^\circ) = 1{,}400 \times 0.252 = 353 \) lb.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        Calculate the force of the two drive wheels for the mower of the worked example on a climb of 10 degrees.
+    Calculate the force of the two drive wheels for the mower of the worked example on a climb of 10 degrees.
 
+    ??? question answer "Answer"
         \( F = 6{,}400 \times (0.08 \times \cos 10^\circ + \sin 10^\circ) = 6{,}400 \times 0.252 = 1{,}615 \) N.
 
-??? question "Practice 2: The pressure on this slope"
-    === "US customary"
+Practice 2: The pressure on this slope
+{ .q-title }
 
-        For Practice 1, calculate the torque of one wheel and the pressure in the line at high pressure.
+=== "US customary"
 
+    For Practice 1, calculate the torque of one wheel and the pressure in the line at high pressure.
+
+    ??? question answer "Answer"
         \( T = 353 \times 10 / 2 = 1{,}765 \) in lb. \( \Delta p = 2\pi \times 1{,}765 / (0.92 \times 12) = 1{,}005 \) psi. The line is at \( 100 + 1{,}005 = 1{,}105 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        For Practice 1, calculate the torque of one wheel and the pressure in the line at high pressure.
+    For Practice 1, calculate the torque of one wheel and the pressure in the line at high pressure.
 
+    ??? question answer "Answer"
         \( T = 1{,}615 \times 0.25 / 2 = 202 \) N m. \( \Delta p = 2\pi \times 202 / (0.92 \times 0.0002) = 6{,}900{,}000 \) N/m², which is 6.9 MPa. The line is at \( 0.7 + 6.9 = 7.6 \) MPa.
 
-??? question "Practice 3: The speed that the engine permits"
-    === "US customary"
+Practice 3: The speed that the engine permits
+{ .q-title }
 
-        The engine supplies 12 hp, and the overall efficiency is 80%. Calculate the highest speed on a climb of 15 degrees, where the force is 470 lb.
+=== "US customary"
 
+    The engine supplies 12 hp, and the overall efficiency is 80%. Calculate the highest speed on a climb of 15 degrees, where the force is 470 lb.
+
+    ??? question answer "Answer"
         The power at the wheels is \( 0.80 \times 12 \times 6{,}600 = 63{,}360 \) in lb/s. \( v = 63{,}360 / 470 = 135 \) in/s, which is 7.7 mph.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The engine supplies 9 kW, and the overall efficiency is 80%. Calculate the highest speed on a climb of 15 degrees, where the force is 2,150 N.
+    The engine supplies 9 kW, and the overall efficiency is 80%. Calculate the highest speed on a climb of 15 degrees, where the force is 2,150 N.
 
+    ??? question answer "Answer"
         The power at the wheels is \( 0.80 \times 9{,}000 = 7{,}200 \) W. \( v = 7{,}200 / 2{,}150 = 3.35 \) m/s, which is 12.1 km/h.
 
-??? question "Practice 4: The beginning of the overrun"
-    The rolling resistance of a machine is 8% of its weight. Calculate the angle of the descent at which the load begins to overrun.
+Practice 4: The beginning of the overrun
+{ .q-title }
 
+The rolling resistance of a machine is 8% of its weight. Calculate the angle of the descent at which the load begins to overrun.
+
+??? question answer "Answer"
     The force is zero when \( c_r \times \cos\theta = \sin\theta \), so \( \tan\theta = 0.08 \) and \( \theta = 4.6 \) degrees.
 
-??? question "Practice 5: A descent"
-    === "US customary"
+Practice 5: A descent
+{ .q-title }
 
-        On a descent of 15 degrees, the force that pushes the mower is \( 1{,}400 \times (\sin 15^\circ - 0.08 \times \cos 15^\circ) = 254 \) lb. Calculate the torque of one wheel and the pressure difference that the motor produces as a pump, with a mechanical efficiency of 92%.
+=== "US customary"
 
+    On a descent of 15 degrees, the force that pushes the mower is \( 1{,}400 \times (\sin 15^\circ - 0.08 \times \cos 15^\circ) = 254 \) lb. Calculate the torque of one wheel and the pressure difference that the motor produces as a pump, with a mechanical efficiency of 92%.
+
+    ??? question answer "Answer"
         \( T = 254 \times 10 / 2 = 1{,}270 \) in lb. The friction of the motor now reduces the pressure: \( \Delta p = 2\pi \times 1{,}270 \times 0.92 / 12 = 612 \) psi. Line B is at 712 psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        On a descent of 15 degrees, the force that pushes the mower is \( 6{,}400 \times (\sin 15^\circ - 0.08 \times \cos 15^\circ) = 1{,}162 \) N. Calculate the torque of one wheel and the pressure difference that the motor produces as a pump, with a mechanical efficiency of 92%.
+    On a descent of 15 degrees, the force that pushes the mower is \( 6{,}400 \times (\sin 15^\circ - 0.08 \times \cos 15^\circ) = 1{,}162 \) N. Calculate the torque of one wheel and the pressure difference that the motor produces as a pump, with a mechanical efficiency of 92%.
 
+    ??? question answer "Answer"
         \( T = 1{,}162 \times 0.25 / 2 = 145 \) N m. The friction of the motor now reduces the pressure: \( \Delta p = 2\pi \times 145 \times 0.92 / 0.0002 = 4{,}190{,}000 \) N/m², which is 4.2 MPa. Line B is at 4.9 MPa.
 
-??? question "Practice 6: Use the animation"
-    On level ground, record the overall efficiency at lever positions of 10%, 40%, 70% and 100%. Explain the trend.
+Practice 6: Use the animation
+{ .q-title }
 
+On level ground, record the overall efficiency at lever positions of 10%, 40%, 70% and 100%. Explain the trend.
+
+??? question answer "Answer"
     Approximately 47%, 71%, 77% and 79%. The mechanical losses are a constant part of the power, but the leakage and the power of the charge pumps are almost constant quantities. At a low lever position, they are a large part of the small power of the drive.
 
 ## Challenge problem

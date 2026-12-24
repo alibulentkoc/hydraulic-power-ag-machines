@@ -191,23 +191,32 @@ The seat diameter, the spring force and the leakage are example values. The coun
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Which pressure opens the valve?"
-    The pressure at port B of a check valve is 1,500 psi (10 MPa). The cracking pressure is 5 psi (0.03 MPa). A student says that a pressure of 5 psi (0.03 MPa) at port A opens the valve. Is this correct?
+Check your understanding 1: Which pressure opens the valve?
+{ .q-title }
 
+The pressure at port B of a check valve is 1,500 psi (10 MPa). The cracking pressure is 5 psi (0.03 MPa). A student says that a pressure of 5 psi (0.03 MPa) at port A opens the valve. Is this correct?
+
+??? question answer "Answer"
     No. The valve opens when the pressure at port A exceeds the pressure at port B by more than the cracking pressure. Port A needs more than 1,505 psi (10.03 MPa).
 
     The cracking pressure is a pressure difference across the valve. It is not the pressure at the inlet.
 
-??? question "Check your understanding 2: The valve is installed in reverse"
-    A mechanic assembles a jack with the delivery check valve reversed, so that its free flow direction is from the ram to the pump plunger. What does the operator observe?
+Check your understanding 2: The valve is installed in reverse
+{ .q-title }
 
+A mechanic assembles a jack with the delivery check valve reversed, so that its free flow direction is from the ram to the pump plunger. What does the operator observe?
+
+??? question answer "Answer"
     The ram does not rise. During the downstroke the oil from the plunger pushes the ball onto the seat, so no oil reaches the ram, and the handle cannot be pushed down.
 
     With a load on the ram, the oil under the ram would also pass freely into the pump chamber and push the plunger up.
 
-??? question "Check your understanding 3: No oil outside"
-    A jack under a load drifts down 0.5 in (12 mm) in ten minutes. The outside of the jack is dry. Which leak paths are possible, and which path does the dry surface exclude?
+Check your understanding 3: No oil outside
+{ .q-title }
 
+A jack under a load drifts down 0.5 in (12 mm) in ten minutes. The outside of the jack is dry. Which leak paths are possible, and which path does the dry surface exclude?
+
+??? question answer "Answer"
     The delivery check valve, the release valve and the overload relief valve are possible, because all three return the oil to the inside of the jack. A dry ram makes a leak at the ram seal less likely.
 
 ## Check valves in other machines
@@ -300,53 +309,71 @@ The drift speed is the leakage flow rate divided by the cross-sectional area of 
 
 ## Practice questions
 
-??? question "Practice 1: Cracking pressure"
-    === "US customary"
+Practice 1: Cracking pressure
+{ .q-title }
 
-        The seat of a check valve has a diameter of 0.375 in. The spring pushes the ball with a force of 1.1 lb. Find the cracking pressure.
+=== "US customary"
 
+    The seat of a check valve has a diameter of 0.375 in. The spring pushes the ball with a force of 1.1 lb. Find the cracking pressure.
+
+    ??? question answer "Answer"
         \( A_s = \pi \times 0.375^2 / 4 = 0.110 \) in². \( p_c = 1.1 / 0.110 = 10 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The seat of a check valve has a diameter of 10 mm. The spring pushes the ball with a force of 5.5 N. Find the cracking pressure.
+    The seat of a check valve has a diameter of 10 mm. The spring pushes the ball with a force of 5.5 N. Find the cracking pressure.
 
+    ??? question answer "Answer"
         \( A_s = \pi \times 10^2 / 4 = 78.5 \) mm². \( p_c = 5.5 / 78.5 = 0.070 \) MPa, which is 70 kPa.
 
-??? question "Practice 2: Does the valve open?"
-    === "US customary"
+Practice 2: Does the valve open?
+{ .q-title }
 
-        A check valve has a cracking pressure of 65 psi. The pressure at the outlet is 1,200 psi and the pressure at the inlet is 1,250 psi. (a) Is the valve open? (b) What inlet pressure opens it?
+=== "US customary"
 
+    A check valve has a cracking pressure of 65 psi. The pressure at the outlet is 1,200 psi and the pressure at the inlet is 1,250 psi. (a) Is the valve open? (b) What inlet pressure opens it?
+
+    ??? question answer "Answer"
         (a) No. The difference is 50 psi, which is less than 65 psi. (b) More than \( 1{,}200 + 65 = 1{,}265 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A check valve has a cracking pressure of 0.45 MPa. The pressure at the outlet is 8 MPa and the pressure at the inlet is 8.3 MPa. (a) Is the valve open? (b) What inlet pressure opens it?
+    A check valve has a cracking pressure of 0.45 MPa. The pressure at the outlet is 8 MPa and the pressure at the inlet is 8.3 MPa. (a) Is the valve open? (b) What inlet pressure opens it?
 
+    ??? question answer "Answer"
         (a) No. The difference is 0.3 MPa, which is less than 0.45 MPa. (b) More than \( 8 + 0.45 = 8.45 \) MPa.
 
-??? question "Practice 3: Leakage from a measured drift"
-    === "US customary"
+Practice 3: Leakage from a measured drift
+{ .q-title }
 
-        A jack with a ram diameter of 2 in holds a load. The load drifts down 0.5 in in 10 minutes. Find the leakage flow rate.
+=== "US customary"
 
+    A jack with a ram diameter of 2 in holds a load. The load drifts down 0.5 in in 10 minutes. Find the leakage flow rate.
+
+    ??? question answer "Answer"
         The drift speed is 0.05 in/min. \( A_\text{ram} = \pi \times 2^2 / 4 = 3.14 \) in². \( Q_\text{leak} = v_\text{drift} \times A_\text{ram} = 0.05 \times 3.14 = 0.16 \) in³/min.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A jack with a ram diameter of 50 mm holds a load. The load drifts down 12 mm in 10 minutes. Find the leakage flow rate.
+    A jack with a ram diameter of 50 mm holds a load. The load drifts down 12 mm in 10 minutes. Find the leakage flow rate.
 
+    ??? question answer "Answer"
         The drift speed is 1.2 mm/min, which is 0.12 cm/min. \( A_\text{ram} = \pi \times 5^2 / 4 = 19.6 \) cm². \( Q_\text{leak} = v_\text{drift} \times A_\text{ram} = 0.12 \times 19.6 = 2.4 \) cm³/min.
 
-??? question "Practice 4: The direction of the symbol"
-    In the circuit of a bottle jack, toward which component does the point of the V of the delivery check valve face: the pump plunger or the ram? Explain.
+Practice 4: The direction of the symbol
+{ .q-title }
 
+In the circuit of a bottle jack, toward which component does the point of the V of the delivery check valve face: the pump plunger or the ram? Explain.
+
+??? question answer "Answer"
     Toward the pump plunger. The point of the V is at the inlet for free flow, and the oil must flow freely from the plunger to the ram. Oil that tries to return from the ram pushes the ball into the V and is blocked.
 
-??? question "Practice 5: Good valve, damaged valve"
-    A heavier load makes a check valve in good condition seal more tightly, but it makes a check valve with a particle on the seat leak faster. Explain both statements.
+Practice 5: Good valve, damaged valve
+{ .q-title }
 
+A heavier load makes a check valve in good condition seal more tightly, but it makes a check valve with a particle on the seat leak faster. Explain both statements.
+
+??? question answer "Answer"
     In a good valve the ball touches the seat on the complete circle, and a larger pressure presses the ball onto the seat with a larger force. With a particle on the seat, the ball cannot reach the seat on one side, and a gap stays open. The larger pressure cannot close the gap, and it pushes more oil through it.
 
 ## Challenge problem

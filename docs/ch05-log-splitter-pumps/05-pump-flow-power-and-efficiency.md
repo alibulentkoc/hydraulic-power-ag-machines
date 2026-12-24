@@ -228,19 +228,28 @@ The proof is a flow test at the operating temperature: the flow rate at low pres
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Fast without load, slow with load"
-    A loader raises an empty bucket quickly and a full bucket slowly, and the effect is stronger when the oil is hot. Explain, and name the efficiency that has decreased.
+Check your understanding 1: Fast without load, slow with load
+{ .q-title }
 
+A loader raises an empty bucket quickly and a full bucket slowly, and the effect is stronger when the oil is hot. Explain, and name the efficiency that has decreased.
+
+??? question answer "Answer"
     The internal leakage of the pump, or of another component, increases with the pressure and with the temperature of the oil. With an empty bucket the pressure is low and almost the full flow rate reaches the cylinders. With a full bucket the pressure is high and part of the oil returns through the clearances. The volumetric efficiency has decreased.
 
-??? question "Check your understanding 2: Torque and speed"
-    The pressure at the outlet of a fixed displacement pump is constant, and the shaft speed doubles. What happens to (a) the shaft torque and (b) the shaft power?
+Check your understanding 2: Torque and speed
+{ .q-title }
 
+The pressure at the outlet of a fixed displacement pump is constant, and the shaft speed doubles. What happens to (a) the shaft torque and (b) the shaft power?
+
+??? question answer "Answer"
     (a) The torque does not change, because \( T = p \times V_d / 2\pi \) contains no speed. (b) The power doubles, because \( P = T \times \omega \).
 
-??? question "Check your understanding 3: A test at low pressure"
-    A technician measures the flow rate of a pump with the load valve open, finds almost the theoretical value and concludes that the pump is in good condition. Is this conclusion justified?
+Check your understanding 3: A test at low pressure
+{ .q-title }
 
+A technician measures the flow rate of a pump with the load valve open, finds almost the theoretical value and concludes that the pump is in good condition. Is this conclusion justified?
+
+??? question answer "Answer"
     No. At low pressure even a badly worn pump delivers almost its full flow rate. The pump must also be measured at its operating pressure, with the oil at operating temperature.
 
 ## What to remember
@@ -313,53 +322,71 @@ The internal leakage of a worn pump is small at low pressure and large at high p
 
 ## Practice questions
 
-??? question "Practice 1: Volumetric efficiency from a test"
-    === "US customary"
+Practice 1: Volumetric efficiency from a test
+{ .q-title }
 
-        A pump has a displacement of 1.5 in³/rev and rotates at 2,000 rpm. At 2,500 psi a flow meter indicates 12.0 gpm. Calculate (a) the theoretical flow rate and (b) the volumetric efficiency.
+=== "US customary"
 
+    A pump has a displacement of 1.5 in³/rev and rotates at 2,000 rpm. At 2,500 psi a flow meter indicates 12.0 gpm. Calculate (a) the theoretical flow rate and (b) the volumetric efficiency.
+
+    ??? question answer "Answer"
         (a) \( 1.5 \times 2{,}000 / 231 = 13.0 \) gpm. (b) \( 12.0 / 13.0 = 0.92 \), which is 92%.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A pump has a displacement of 25 cm³/rev and rotates at 2,000 rpm. At 17.5 MPa a flow meter indicates 46 L/min. Calculate (a) the theoretical flow rate and (b) the volumetric efficiency.
+    A pump has a displacement of 25 cm³/rev and rotates at 2,000 rpm. At 17.5 MPa a flow meter indicates 46 L/min. Calculate (a) the theoretical flow rate and (b) the volumetric efficiency.
 
+    ??? question answer "Answer"
         (a) \( 25 \times 2{,}000 / 1{,}000 = 50 \) L/min. (b) \( 46 / 50 = 0.92 \), which is 92%.
 
-??? question "Practice 2: Shaft torque"
-    === "US customary"
+Practice 2: Shaft torque
+{ .q-title }
 
-        A pump of 2.0 in³/rev works against 3,000 psi. Its mechanical efficiency is 92%. Calculate (a) the theoretical torque and (b) the actual torque, in \( \text{lb} \cdot \text{ft} \).
+=== "US customary"
 
+    A pump of 2.0 in³/rev works against 3,000 psi. Its mechanical efficiency is 92%. Calculate (a) the theoretical torque and (b) the actual torque, in \( \text{lb} \cdot \text{ft} \).
+
+    ??? question answer "Answer"
         (a) \( 3{,}000 \times 2.0 / 2\pi = 955\ \text{in} \cdot \text{lb} \). (b) \( 955 / 0.92 = 1{,}038\ \text{in} \cdot \text{lb} \), which is \( 86.5\ \text{lb} \cdot \text{ft} \).
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A pump of 32 cm³/rev works against 20 MPa. Its mechanical efficiency is 92%. Calculate (a) the theoretical torque and (b) the actual torque.
+    A pump of 32 cm³/rev works against 20 MPa. Its mechanical efficiency is 92%. Calculate (a) the theoretical torque and (b) the actual torque.
 
+    ??? question answer "Answer"
         (a) \( 20{,}000{,}000 \times 0.000032 / 2\pi = 102\ \text{N} \cdot \text{m} \). (b) \( 102 / 0.92 = 111\ \text{N} \cdot \text{m} \).
 
-??? question "Practice 3: Shaft power"
-    === "US customary"
+Practice 3: Shaft power
+{ .q-title }
 
-        The pump of Practice 2 rotates at 1,800 rpm. Calculate the shaft power in horsepower.
+=== "US customary"
 
+    The pump of Practice 2 rotates at 1,800 rpm. Calculate the shaft power in horsepower.
+
+    ??? question answer "Answer"
         \( \omega = 1{,}800 \times 2\pi / 60 = 188.5 \) rad/s. \( P = 1{,}038 \times 188.5 = 195{,}700\ \text{in} \cdot \text{lb/s} \), which is \( 195{,}700 / 6{,}600 = 29.6 \) hp.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The pump of Practice 2 rotates at 1,800 rpm. Calculate the shaft power in kilowatts.
+    The pump of Practice 2 rotates at 1,800 rpm. Calculate the shaft power in kilowatts.
 
+    ??? question answer "Answer"
         \( \omega = 1{,}800 \times 2\pi / 60 = 188.5 \) rad/s. \( P = 111 \times 188.5 = 20{,}900 \) W, which is 20.9 kW.
 
-??? question "Practice 4: Overall efficiency"
-    A pump receives 30 hp (22 kW) at its shaft and delivers 25 hp (18.3 kW) of hydraulic power. (a) Calculate the overall efficiency. (b) State what becomes of the difference.
+Practice 4: Overall efficiency
+{ .q-title }
 
+A pump receives 30 hp (22 kW) at its shaft and delivers 25 hp (18.3 kW) of hydraulic power. (a) Calculate the overall efficiency. (b) State what becomes of the difference.
+
+??? question answer "Answer"
     (a) \( 25 / 30 = 0.83 \) (\( 18.3 / 22 = 0.83 \)), which is 83%. (b) The difference of 5 hp (3.7 kW) is converted into heat in the oil, by friction and by internal leakage.
 
-??? question "Practice 5: Two tests"
-    A technician measures a pump at the same shaft speed and oil temperature. At 200 psi (1.4 MPa) the flow rate is 15.8 gpm (60 L/min). At 2,500 psi (17.5 MPa) it is 11.5 gpm (43.5 L/min). The theoretical flow rate is 16 gpm (60.5 L/min). Evaluate the condition of the pump.
+Practice 5: Two tests
+{ .q-title }
 
+A technician measures a pump at the same shaft speed and oil temperature. At 200 psi (1.4 MPa) the flow rate is 15.8 gpm (60 L/min). At 2,500 psi (17.5 MPa) it is 11.5 gpm (43.5 L/min). The theoretical flow rate is 16 gpm (60.5 L/min). Evaluate the condition of the pump.
+
+??? question answer "Answer"
     At low pressure the pump delivers almost its theoretical flow rate. At the operating pressure the volumetric efficiency is \( 11.5 / 16 = 0.72 \), which is 72%. The large decrease with pressure shows large internal clearances. The pump is worn.
 
 ## Challenge problem

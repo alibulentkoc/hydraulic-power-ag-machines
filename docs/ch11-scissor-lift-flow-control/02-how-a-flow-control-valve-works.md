@@ -266,24 +266,36 @@ A slower lift without heat requires a smaller flow rate at the source: a smaller
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Where the flow goes"
-    A fixed-displacement pump delivers 10 gpm (40 L/min). A needle valve passes 3 gpm (12 L/min) to a hydraulic motor. State where the other oil goes and at which pressure the pump operates.
+Check your understanding 1: Where the flow goes
+{ .q-title }
 
+A fixed-displacement pump delivers 10 gpm (40 L/min). A needle valve passes 3 gpm (12 L/min) to a hydraulic motor. State where the other oil goes and at which pressure the pump operates.
+
+??? question answer "Answer"
     The other 7 gpm (28 L/min) passes through the relief valve. The pump operates at the relief valve setting, because the pressure rises until the relief valve opens.
 
-??? question "Check your understanding 2: Four times the pressure difference"
-    The pressure difference across a fixed orifice increases to four times its first value. How does the flow rate change?
+Check your understanding 2: Four times the pressure difference
+{ .q-title }
 
+The pressure difference across a fixed orifice increases to four times its first value. How does the flow rate change?
+
+??? question answer "Answer"
     It doubles. The flow rate is in proportion to the square root of the pressure difference. The answer "four times" assumes a proportion that does not exist.
 
-??? question "Check your understanding 3: The same valve, the opposite effect"
-    A needle valve in the pump line makes a loaded table rise more slowly than an empty table. The same needle valve in the lowering line makes a loaded table descend faster. Explain.
+Check your understanding 3: The same valve, the opposite effect
+{ .q-title }
 
+A needle valve in the pump line makes a loaded table rise more slowly than an empty table. The same needle valve in the lowering line makes a loaded table descend faster. Explain.
+
+??? question answer "Answer"
     In the pump line, the pressure difference is the relief valve setting minus the pressure of the load, so a larger load reduces it. In the lowering line, the pressure difference is the pressure of the load, so a larger load increases it.
 
-??? question "Check your understanding 4: Power"
-    A pressure-compensated flow control valve replaces a needle valve in a circuit with a fixed-displacement pump. Does the heat decrease?
+Check your understanding 4: Power
+{ .q-title }
 
+A pressure-compensated flow control valve replaces a needle valve in a circuit with a fixed-displacement pump. Does the heat decrease?
+
+??? question answer "Answer"
     No. The pump still operates at the relief valve setting, and the rest of its flow still passes through the relief valve. The compensator converts the pressure that is not required into heat. The valve keeps the speed constant, and it does not save power.
 
 ## What to remember
@@ -368,58 +380,79 @@ The flow rate through a sharp-edged orifice therefore changes little with the te
 
 ## Practice questions
 
-??? question "Practice 1: The division of the flow"
-    === "US customary"
+Practice 1: The division of the flow
+{ .q-title }
 
-        A fixed-displacement pump delivers 12 gpm. A flow control valve passes 5 gpm to a cylinder, and the relief valve setting is 2,000 psi. Calculate (a) the flow rate through the relief valve and (b) the heat that this flow produces.
+=== "US customary"
 
+    A fixed-displacement pump delivers 12 gpm. A flow control valve passes 5 gpm to a cylinder, and the relief valve setting is 2,000 psi. Calculate (a) the flow rate through the relief valve and (b) the heat that this flow produces.
+
+    ??? question answer "Answer"
         (a) 7 gpm. (b) \( 7 \times 231 / 60 = 26.95 \) in³/s. \( P = 2{,}000 \times 26.95 = 53{,}900 \) in lb/s, which is 8.2 hp.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A fixed-displacement pump delivers 45 L/min. A flow control valve passes 20 L/min to a cylinder, and the relief valve setting is 14 MPa. Calculate (a) the flow rate through the relief valve and (b) the heat that this flow produces.
+    A fixed-displacement pump delivers 45 L/min. A flow control valve passes 20 L/min to a cylinder, and the relief valve setting is 14 MPa. Calculate (a) the flow rate through the relief valve and (b) the heat that this flow produces.
 
+    ??? question answer "Answer"
         (a) 25 L/min. (b) 25 L/min is 416,700 mm³/s. \( P = 14 \times 416{,}700 = 5{,}833{,}000 \) N mm/s, which is 5.8 kW.
 
-??? question "Practice 2: The square root"
-    A needle valve passes 6 gpm (24 L/min) at a pressure difference of 1,600 psi (11.2 MPa). The opening is not changed. Calculate the flow rate at a pressure difference of 400 psi (2.8 MPa).
+Practice 2: The square root
+{ .q-title }
 
+A needle valve passes 6 gpm (24 L/min) at a pressure difference of 1,600 psi (11.2 MPa). The opening is not changed. Calculate the flow rate at a pressure difference of 400 psi (2.8 MPa).
+
+??? question answer "Answer"
     The pressure difference is one quarter, so the flow rate is one half: 3 gpm (12 L/min).
 
-??? question "Practice 3: The load and the speed"
-    === "US customary"
+Practice 3: The load and the speed
+{ .q-title }
 
-        The relief valve setting is 2,500 psi. A needle valve in the pump line passes 5 gpm when the load requires 900 psi. Calculate the flow rate when the load requires 2,100 psi.
+=== "US customary"
 
+    The relief valve setting is 2,500 psi. A needle valve in the pump line passes 5 gpm when the load requires 900 psi. Calculate the flow rate when the load requires 2,100 psi.
+
+    ??? question answer "Answer"
         The pressure difference decreases from 1,600 psi to 400 psi. \( Q = 5 \times \sqrt{400 / 1{,}600} = 2.5 \) gpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The relief valve setting is 17.5 MPa. A needle valve in the pump line passes 20 L/min when the load requires 5.5 MPa. Calculate the flow rate when the load requires 14.5 MPa.
+    The relief valve setting is 17.5 MPa. A needle valve in the pump line passes 20 L/min when the load requires 5.5 MPa. Calculate the flow rate when the load requires 14.5 MPa.
 
+    ??? question answer "Answer"
         The pressure difference decreases from 12 MPa to 3 MPa. \( Q = 20 \times \sqrt{3 / 12} = 10 \) L/min.
 
-??? question "Practice 4: The lift table"
-    === "US customary"
+Practice 4: The lift table
+{ .q-title }
 
-        The table of Lesson 11.1 has a needle valve in the pump line, and the relief valve setting is 2,500 psi. With a load of 1,500 lb, the cylinder pressure is 1,524 psi at the lowest position and 269 psi at full height. The needle valve passes 1.0 gpm at the lowest position. Calculate the flow rate at full height, and describe the motion of the table.
+=== "US customary"
 
+    The table of Lesson 11.1 has a needle valve in the pump line, and the relief valve setting is 2,500 psi. With a load of 1,500 lb, the cylinder pressure is 1,524 psi at the lowest position and 269 psi at full height. The needle valve passes 1.0 gpm at the lowest position. Calculate the flow rate at full height, and describe the motion of the table.
+
+    ??? question answer "Answer"
         The pressure difference increases from \( 2{,}500 - 1{,}524 = 976 \) psi to \( 2{,}500 - 269 = 2{,}231 \) psi. \( Q = 1.0 \times \sqrt{2{,}231 / 976} = 1.5 \) gpm. The rod accelerates during the lift, because the pressure of the load decreases as the arms become steeper. The pump delivers 2 gpm, so the relief valve is open during the whole lift.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The table of Lesson 11.1 has a needle valve in the pump line, and the relief valve setting is 16 MPa. With a load of 700 kg, the cylinder pressure is 9.74 MPa at the lowest position and 1.72 MPa at full height. The needle valve passes 4.0 L/min at the lowest position. Calculate the flow rate at full height, and describe the motion of the table.
+    The table of Lesson 11.1 has a needle valve in the pump line, and the relief valve setting is 16 MPa. With a load of 700 kg, the cylinder pressure is 9.74 MPa at the lowest position and 1.72 MPa at full height. The needle valve passes 4.0 L/min at the lowest position. Calculate the flow rate at full height, and describe the motion of the table.
 
+    ??? question answer "Answer"
         The pressure difference increases from \( 16 - 9.74 = 6.26 \) MPa to \( 16 - 1.72 = 14.28 \) MPa. \( Q = 4.0 \times \sqrt{14.28 / 6.26} = 6.0 \) L/min. The rod accelerates during the lift, because the pressure of the load decreases as the arms become steeper. The pump delivers 8 L/min, so the relief valve is open during the whole lift.
 
-??? question "Practice 5: Name the valve"
-    Name the valve for each description: (a) a fitting with a small hole, (b) an adjustable restriction for both directions, (c) an adjustable restriction with free flow in the other direction, (d) a valve that keeps its flow rate when the load changes.
+Practice 5: Name the valve
+{ .q-title }
 
+Name the valve for each description: (a) a fitting with a small hole, (b) an adjustable restriction for both directions, (c) an adjustable restriction with free flow in the other direction, (d) a valve that keeps its flow rate when the load changes.
+
+??? question answer "Answer"
     (a) A fixed orifice. (b) A needle valve. (c) A flow control valve with a check valve. (d) A pressure-compensated flow control valve.
 
-??? question "Practice 6: A valve that is open too far"
-    A needle valve is opened until the full flow rate of the pump passes at a small pressure difference. State (a) whether the relief valve opens and (b) whether the valve controls the speed.
+Practice 6: A valve that is open too far
+{ .q-title }
 
+A needle valve is opened until the full flow rate of the pump passes at a small pressure difference. State (a) whether the relief valve opens and (b) whether the valve controls the speed.
+
+??? question answer "Answer"
     (a) No. (b) No. The cylinder receives the full flow rate, so the pump determines the speed.
 
 ## Challenge problem

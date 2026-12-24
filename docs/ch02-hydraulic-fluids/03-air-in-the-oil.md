@@ -141,19 +141,28 @@ Both mechanics named a real condition. Only the observations decide which one th
 
 ## Check your understanding
 
-??? question "Check your understanding 1: A stronger pump"
-    An owner wants to cure cavitation with a "stronger" pump that "pulls harder". Explain why this does not help.
+Check your understanding 1: A stronger pump
+{ .q-title }
 
+An owner wants to cure cavitation with a "stronger" pump that "pulls harder". Explain why this does not help.
+
+??? question answer "Answer"
     A pump does not pull oil. Atmospheric pressure in the reservoir pushes the oil to the pump, and this pressure is approximately 14.7 psi (101 kPa) at most. No pump can increase it. A larger pump requires more oil in each second through the same inlet path, so it cavitates sooner.
 
-??? question "Check your understanding 2: No oil on the ground"
-    A suction hose has a small crack. No oil drips from it. Is the hose therefore in acceptable condition?
+Check your understanding 2: No oil on the ground
+{ .q-title }
 
+A suction hose has a small crack. No oil drips from it. Is the hose therefore in acceptable condition?
+
+??? question answer "Answer"
     No. The pressure inside the suction line is below atmospheric pressure, so air enters through the crack and no oil leaves. The result is aeration.
 
-??? question "Check your understanding 3: Which condition?"
-    A pump whines steadily. The oil in the reservoir is clear, and a vacuum gauge at the inlet indicates 9 inHg (30 kPa), where the manufacturer permits 5 inHg (17 kPa). Name the condition and the first component to inspect.
+Check your understanding 3: Which condition?
+{ .q-title }
 
+A pump whines steadily. The oil in the reservoir is clear, and a vacuum gauge at the inlet indicates 9 inHg (30 kPa), where the manufacturer permits 5 inHg (17 kPa). Name the condition and the first component to inspect.
+
+??? question answer "Answer"
     Cavitation. The high vacuum shows that the inlet path uses too much pressure. The suction strainer is the first component to inspect, and then the oil temperature and grade, the suction line and the breather cap.
 
 ## What to remember
@@ -226,45 +235,62 @@ An opening on the inlet side admits air. No oil leaves.
 
 ## Practice questions
 
-??? question "Practice 1: Absolute pressure at the inlet"
-    === "US customary"
+Practice 1: Absolute pressure at the inlet
+{ .q-title }
 
-        A vacuum gauge at a pump inlet indicates 8 inHg. Atmospheric pressure is 14.7 psi. Calculate the absolute pressure at the inlet.
+=== "US customary"
 
+    A vacuum gauge at a pump inlet indicates 8 inHg. Atmospheric pressure is 14.7 psi. Calculate the absolute pressure at the inlet.
+
+    ??? question answer "Answer"
         \( 8 \times 0.491 = 3.9 \) psi of vacuum. \( 14.7 - 3.9 = 10.8 \) psi absolute.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A vacuum gauge at a pump inlet indicates 27 kPa. Atmospheric pressure is 101 kPa. Calculate the absolute pressure at the inlet.
+    A vacuum gauge at a pump inlet indicates 27 kPa. Atmospheric pressure is 101 kPa. Calculate the absolute pressure at the inlet.
 
+    ??? question answer "Answer"
         \( 101 - 27 = 74 \) kPa absolute.
 
-??? question "Practice 2: Altitude"
-    === "US customary"
+Practice 2: Altitude
+{ .q-title }
 
-        A machine works at an altitude at which atmospheric pressure is 12.2 psi. Its inlet path uses 3 psi. Calculate the absolute pressure at the pump inlet, and compare it with the value at sea level.
+=== "US customary"
 
+    A machine works at an altitude at which atmospheric pressure is 12.2 psi. Its inlet path uses 3 psi. Calculate the absolute pressure at the pump inlet, and compare it with the value at sea level.
+
+    ??? question answer "Answer"
         \( 12.2 - 3 = 9.2 \) psi absolute. At sea level it is \( 14.7 - 3 = 11.7 \) psi absolute. The pump has 2.5 psi less to fill it, so it is closer to cavitation.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A machine works at an altitude at which atmospheric pressure is 84 kPa. Its inlet path uses 20 kPa. Calculate the absolute pressure at the pump inlet, and compare it with the value at sea level.
+    A machine works at an altitude at which atmospheric pressure is 84 kPa. Its inlet path uses 20 kPa. Calculate the absolute pressure at the pump inlet, and compare it with the value at sea level.
 
+    ??? question answer "Answer"
         \( 84 - 20 = 64 \) kPa absolute. At sea level it is \( 101 - 20 = 81 \) kPa absolute. The pump has 17 kPa less to fill it, so it is closer to cavitation.
 
-??? question "Practice 3: Sort the causes"
-    State for each fault whether it causes aeration or cavitation: (a) a cracked suction hose, (b) oil that is too thick on a cold morning, (c) a low oil level, (d) a blocked breather cap, (e) a suction line that has collapsed inside.
+Practice 3: Sort the causes
+{ .q-title }
 
+State for each fault whether it causes aeration or cavitation: (a) a cracked suction hose, (b) oil that is too thick on a cold morning, (c) a low oil level, (d) a blocked breather cap, (e) a suction line that has collapsed inside.
+
+??? question answer "Answer"
     (a) Aeration. (b) Cavitation. (c) Aeration. (d) Cavitation. (e) Cavitation.
 
-??? question "Practice 4: The breather cap"
-    Explain how a breather cap that is blocked with dirt can cause a pump to cavitate while a large cylinder extends.
+Practice 4: The breather cap
+{ .q-title }
 
+Explain how a breather cap that is blocked with dirt can cause a pump to cavitate while a large cylinder extends.
+
+??? question answer "Answer"
     When the cylinder extends, oil leaves the reservoir and the oil level falls. No air can enter through the blocked breather cap, so the pressure of the air in the reservoir falls below atmospheric pressure. Less pressure is available to push the oil into the pump, and the absolute pressure at the pump inlet falls too low.
 
-??? question "Practice 5: Dissolved air"
-    A reservoir holds 20 gal (75 L) of oil that contains approximately 9% dissolved air by volume at atmospheric pressure. State the volume of air that the oil contains, and explain why this air is not visible.
+Practice 5: Dissolved air
+{ .q-title }
 
+A reservoir holds 20 gal (75 L) of oil that contains approximately 9% dissolved air by volume at atmospheric pressure. State the volume of air that the oil contains, and explain why this air is not visible.
+
+??? question answer "Answer"
     Approximately \( 0.09 \times 20 = 1.8 \) gal (\( 0.09 \times 75 = 6.8 \) L), measured at atmospheric pressure. The air is dissolved in the oil, as gas is dissolved in a closed bottle of a carbonated drink. It forms bubbles only when the pressure falls.
 
 ## Challenge problem

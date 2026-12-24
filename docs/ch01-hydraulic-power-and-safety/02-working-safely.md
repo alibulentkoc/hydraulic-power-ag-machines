@@ -61,9 +61,12 @@ If a fitting is loosened, a hose is cut or a lever is moved, the oil escapes and
 
 The worker with the damp hose is therefore exposed to two hazards. A hand on the damp spot risks a fluid injection injury, because the raised loader keeps the hose under pressure. A loosened fitting can release the oil and drop the loader.
 
-??? question "Check your understanding 1: Engine off"
-    A sprayer boom is raised and the engine is off. Is there pressure in the hoses of the boom lift cylinder?
+Check your understanding 1: Engine off
+{ .q-title }
 
+A sprayer boom is raised and the engine is off. Is there pressure in the hoses of the boom lift cylinder?
+
+??? question answer "Answer"
     Yes. The weight of the boom acts on the oil that is trapped in the lift cylinder and its hoses. The pressure remains until the boom is lowered onto its supports or onto the ground.
 
     A common incorrect answer is "no, because the pump is not running." The pump is not the only source of pressure: a load also pressurizes the oil that supports it.
@@ -83,9 +86,12 @@ After the repair, keep all persons clear of the machine when it is started and w
 
 For actual service and maintenance, follow the manufacturer's procedures and work under the supervision of a trained person. This lesson presents general principles only.
 
-??? question "Check your understanding 2: The damp hose"
-    Go back to the worker and the damp hose. List what the worker must do, in order, before touching the hose.
+Check your understanding 2: The damp hose
+{ .q-title }
 
+Go back to the worker and the damp hose. List what the worker must do, in order, before touching the hose.
+
+??? question answer "Answer"
     Lower the loader to the ground. Stop the engine and remove the key. Move the loader lever in all directions to release the pressure. Let the oil cool. Put on safety glasses and gloves. Then inspect the hose, and loosen any fitting slowly.
 
     To find a leak with the system under pressure, use a piece of cardboard held at a distance, never a hand.
@@ -170,29 +176,44 @@ An accumulator holds oil under pressure. A raised load and oil trapped in a cyli
 
 ## Practice questions
 
-??? question "Practice 1: Identify the hazard"
-    Identify the principal hazard in each case. (a) A worker moves a bare hand along a hose to locate a leak. (b) A worker stands under a raised dump bed to grease a hinge. (c) A worker opens a fitting immediately after two hours of loader work. (d) A worker forces a coupler that does not connect.
+Practice 1: Identify the hazard
+{ .q-title }
 
+Identify the principal hazard in each case. (a) A worker moves a bare hand along a hose to locate a leak. (b) A worker stands under a raised dump bed to grease a hinge. (c) A worker opens a fitting immediately after two hours of loader work. (d) A worker forces a coupler that does not connect.
+
+??? question answer "Answer"
     (a) Fluid injection. (b) A falling load, because only trapped oil supports the bed. (c) Burns from hot oil, and a spray of oil if the pressure was not released. (d) Trapped pressure behind the coupler, which can release suddenly.
 
-??? question "Practice 2: Compare the pressures"
-    A liftgate cylinder holds its platform with an oil pressure of 1,800 psi (12.4 MPa). A car tire is at 36 psi (0.25 MPa). Calculate the ratio of the two pressures, and state what this means for a pinhole leak.
+Practice 2: Compare the pressures
+{ .q-title }
 
+A liftgate cylinder holds its platform with an oil pressure of 1,800 psi (12.4 MPa). A car tire is at 36 psi (0.25 MPa). Calculate the ratio of the two pressures, and state what this means for a pinhole leak.
+
+??? question answer "Answer"
     The ratio is 1,800 / 36 = 50 in US customary units, and 12.4 / 0.25 = about 50 in SI units. The oil is at 50 times the tire pressure, which is sufficient to drive a fine jet through a glove and the skin.
 
-??? question "Practice 3: Put the steps in order"
-    Arrange these steps in the correct order: loosen the fitting slowly; stop the engine and remove the key; lower the implement to the ground; release the pressure; put on safety glasses and gloves; let the system cool.
+Practice 3: Put the steps in order
+{ .q-title }
 
+Arrange these steps in the correct order: loosen the fitting slowly; stop the engine and remove the key; lower the implement to the ground; release the pressure; put on safety glasses and gloves; let the system cool.
+
+??? question answer "Answer"
     Lower the implement to the ground; stop the engine and remove the key; release the pressure; let the system cool; put on safety glasses and gloves; loosen the fitting slowly.
 
-??? question "Practice 4: Explain the cause"
-    The coupler of an implement hose does not push into the rear coupler of the tractor. Explain the cause and state the safe response.
+Practice 4: Explain the cause
+{ .q-title }
 
+The coupler of an implement hose does not push into the rear coupler of the tractor. Explain the cause and state the safe response.
+
+??? question answer "Answer"
     Oil is trapped under pressure in the hose or in the tractor coupler. Heat from the sun raises the pressure in a disconnected hose, because the oil expands more than the hose does. Release the pressure with the procedure in the operator's manual, for example by moving the tractor lever with the engine off. Do not strike the coupler and do not loosen a fitting under pressure.
 
-??? question "Practice 5: Evaluate a statement"
-    A worker says: "I lowered the loader to the ground and stopped the engine, so there is no pressure anywhere in the system." Evaluate the statement.
+Practice 5: Evaluate a statement
+{ .q-title }
 
+A worker says: "I lowered the loader to the ground and stopped the engine, so there is no pressure anywhere in the system." Evaluate the statement.
+
+??? question answer "Answer"
     The two actions remove the largest hazard, the raised load. Pressure can still be present: in a line between a closed valve and a cylinder, in an accumulator, and in a hose that has warmed up. The levers are therefore moved in all directions with the engine off, and fittings are loosened slowly.
 
 ## Challenge problem

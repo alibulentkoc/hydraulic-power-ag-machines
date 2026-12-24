@@ -267,21 +267,30 @@ The calculation assumes that the oil is at rest, that the piston seal has no fri
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Two gauges"
-    A cylinder holds a raised load and nothing moves. One gauge is at the cylinder port. A second gauge is at the other end of a 20 ft (6 m) hose that is connected to the same port. Which gauge indicates the higher pressure?
+Check your understanding 1: Two gauges
+{ .q-title }
 
+A cylinder holds a raised load and nothing moves. One gauge is at the cylinder port. A second gauge is at the other end of a 20 ft (6 m) hose that is connected to the same port. Which gauge indicates the higher pressure?
+
+??? question answer "Answer"
     Both indicate the same pressure. The oil is confined and at rest, so Pascal's law applies, and the length of the hose has no effect.
 
     A common incorrect answer is that the pressure decreases along the hose. A pressure loss occurs only when oil flows.
 
-??? question "Check your understanding 2: A smaller piston"
-    The same load rests on a cylinder with a smaller piston. Does the oil pressure rise, fall or stay the same?
+Check your understanding 2: A smaller piston
+{ .q-title }
 
+The same load rests on a cylinder with a smaller piston. Does the oil pressure rise, fall or stay the same?
+
+??? question answer "Answer"
     It rises. The oil pressure is the load divided by the piston area, \( p = F / A \). The force is unchanged and the area is smaller, so the pressure is higher.
 
-??? question "Check your understanding 3: The direction of the pressure"
-    Oil at 2,500 psi (17.5 MPa) fills a hose. A student states that the oil acts only along the hose, toward the cylinder. Is this correct?
+Check your understanding 3: The direction of the pressure
+{ .q-title }
 
+Oil at 2,500 psi (17.5 MPa) fills a hose. A student states that the oil acts only along the hose, toward the cylinder. Is this correct?
+
+??? question answer "Answer"
     No. The oil acts at a right angle on every surface that it touches, so it loads the wall of the hose with the same pressure.
 
     The consequence is practical: the hose wall and the fittings must withstand the full system pressure, and a damaged hose can burst through its side.
@@ -371,58 +380,79 @@ Pressure acts perpendicular to every surface that the oil touches. This is the r
 
 ## Practice questions
 
-??? question "Practice 1: Pressure from a load and a bore"
-    === "US customary"
+Practice 1: Pressure from a load and a bore
+{ .q-title }
 
-        A load of 12,000 lb rests on a cylinder with a bore of 2.5 in. Calculate the oil pressure under the piston.
+=== "US customary"
 
+    A load of 12,000 lb rests on a cylinder with a bore of 2.5 in. Calculate the oil pressure under the piston.
+
+    ??? question answer "Answer"
         \( A = \pi \times 2.5^2 / 4 = 4.91 \) in². \( p = 12{,}000 / 4.91 = 2{,}445 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A load of 40 kN rests on a cylinder with a bore of 63 mm. Calculate the oil pressure under the piston.
+    A load of 40 kN rests on a cylinder with a bore of 63 mm. Calculate the oil pressure under the piston.
 
+    ??? question answer "Answer"
         \( A = \pi \times 63^2 / 4 = 3{,}117 \) mm². \( p = 40{,}000 / 3{,}117 = 12.8 \) MPa.
 
-??? question "Practice 2: Two cylinders on one line"
-    === "US customary"
+Practice 2: Two cylinders on one line
+{ .q-title }
 
-        Two cylinders are connected to the same line, and the oil is at rest at 2,000 psi. The bores are 3 in and 2 in. Calculate the force of each piston, and state which law permits the use of the same pressure for both.
+=== "US customary"
 
+    Two cylinders are connected to the same line, and the oil is at rest at 2,000 psi. The bores are 3 in and 2 in. Calculate the force of each piston, and state which law permits the use of the same pressure for both.
+
+    ??? question answer "Answer"
         \( A = 7.07 \) in² and 3.14 in². \( F = 2{,}000 \times 7.07 = 14{,}140 \) lb and \( F = 2{,}000 \times 3.14 = 6{,}280 \) lb. Pascal's law: the oil is confined and at rest, so the pressure is the same in both cylinders.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        Two cylinders are connected to the same line, and the oil is at rest at 14 MPa. The bores are 80 mm and 50 mm. Calculate the force of each piston, and state which law permits the use of the same pressure for both.
+    Two cylinders are connected to the same line, and the oil is at rest at 14 MPa. The bores are 80 mm and 50 mm. Calculate the force of each piston, and state which law permits the use of the same pressure for both.
 
+    ??? question answer "Answer"
         \( A = 5{,}027 \) mm² and 1,963 mm². \( F = 14 \times 5{,}027 = 70{,}400 \) N, which is 70.4 kN, and \( F = 14 \times 1{,}963 = 27{,}500 \) N, which is 27.5 kN. Pascal's law: the oil is confined and at rest, so the pressure is the same in both cylinders.
 
-??? question "Practice 3: Units, gauge and absolute"
-    A gauge on an imported machine indicates 180 bar. Express this pressure (a) in MPa and (b) in psi. (c) State the absolute pressure in bar.
+Practice 3: Units, gauge and absolute
+{ .q-title }
 
+A gauge on an imported machine indicates 180 bar. Express this pressure (a) in MPa and (b) in psi. (c) State the absolute pressure in bar.
+
+??? question answer "Answer"
     (a) 18 MPa. (b) Approximately \( 180 \times 14.5 = 2{,}610 \) psi. (c) Approximately 181 bar, because atmospheric pressure is approximately 1 bar.
 
-??? question "Practice 4: Compression of trapped oil"
-    === "US customary"
+Practice 4: Compression of trapped oil
+{ .q-title }
 
-        A cylinder and its hose hold 200 in³ of trapped oil. A load increases the pressure of this oil by 2,500 psi. With a bulk modulus of 200,000 psi, calculate the decrease in the volume of the oil.
+=== "US customary"
 
+    A cylinder and its hose hold 200 in³ of trapped oil. A load increases the pressure of this oil by 2,500 psi. With a bulk modulus of 200,000 psi, calculate the decrease in the volume of the oil.
+
+    ??? question answer "Answer"
         \( \Delta V = V \times \Delta p / \beta = 200 \times 2{,}500 / 200{,}000 = 2.5 \) in³.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A cylinder and its hose hold 3,000 cm³ of trapped oil. A load increases the pressure of this oil by 17.5 MPa. With a bulk modulus of 1,400 MPa, calculate the decrease in the volume of the oil.
+    A cylinder and its hose hold 3,000 cm³ of trapped oil. A load increases the pressure of this oil by 17.5 MPa. With a bulk modulus of 1,400 MPa, calculate the decrease in the volume of the oil.
 
+    ??? question answer "Answer"
         \( \Delta V = V \times \Delta p / \beta = 3{,}000 \times 17.5 / 1{,}400 = 37.5 \) cm³.
 
-??? question "Practice 5: What the gauge indicates"
-    Two neighbors compare tractors while each one lifts a load. The gauge of the first tractor indicates a higher pressure, and its owner concludes: "My tractor has higher pressure, so it must have a bigger pump." Use \( p = F / A \) to explain why the gauge reading does not indicate the size of the pump.
+Practice 5: What the gauge indicates
+{ .q-title }
 
+Two neighbors compare tractors while each one lifts a load. The gauge of the first tractor indicates a higher pressure, and its owner concludes: "My tractor has higher pressure, so it must have a bigger pump." Use \( p = F / A \) to explain why the gauge reading does not indicate the size of the pump.
+
+??? question answer "Answer"
     The gauge indicates the pressure that the load produces in the lift cylinder, which is the load divided by the cross-sectional area of the piston. A heavier load or a smaller piston gives a higher reading with a pump of any size. The size of the pump determines the volume of oil that it delivers each minute, and therefore the speed of the cylinder, not the pressure.
 
-??? question "Practice 6: Stored pressure"
-    A raised header rests on its lift cylinders with the engine off. Explain why the oil in these cylinders is under pressure, and state what must be done before a fitting on one of them is loosened.
+Practice 6: Stored pressure
+{ .q-title }
 
+A raised header rests on its lift cylinders with the engine off. Explain why the oil in these cylinders is under pressure, and state what must be done before a fitting on one of them is loosened.
+
+??? question answer "Answer"
     The weight of the header acts on the pistons, and the trapped oil supports it, so the oil pressure is the weight on each cylinder divided by the cross-sectional area of its piston. The pump is not required for this pressure. Lower the header onto its stops, so that the oil no longer carries the weight, and release the pressure before any fitting is loosened.
 
 ## Challenge problem

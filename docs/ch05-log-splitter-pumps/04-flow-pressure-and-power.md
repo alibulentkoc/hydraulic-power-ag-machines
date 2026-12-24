@@ -223,19 +223,28 @@ A faster machine is therefore not obtained from the pump alone. The lines, the v
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Flow rate without load"
-    A pump delivers its full flow rate through the DCV to the reservoir at a pressure of approximately zero. How much hydraulic power does it transmit?
+Check your understanding 1: Flow rate without load
+{ .q-title }
 
+A pump delivers its full flow rate through the DCV to the reservoir at a pressure of approximately zero. How much hydraulic power does it transmit?
+
+??? question answer "Answer"
     Almost none. The hydraulic power is the pressure multiplied by the flow rate, and the pressure is approximately zero. A pump that only circulates oil requires little power from the engine.
 
-??? question "Check your understanding 2: A smaller hose"
-    A hose is replaced by one with one half of the inside diameter. The flow rate is the same. How does the velocity of the oil change?
+Check your understanding 2: A smaller hose
+{ .q-title }
 
+A hose is replaced by one with one half of the inside diameter. The flow rate is the same. How does the velocity of the oil change?
+
+??? question answer "Answer"
     It is four times as high. One half of the diameter gives one quarter of the cross-sectional area. A frequent incorrect answer is "twice", which forgets that the area depends on the square of the diameter.
 
-??? question "Check your understanding 3: A slow loader"
-    A loader lifts its rated load, but more slowly than one year ago. Is the fault more probably in the flow rate or in the pressure?
+Check your understanding 3: A slow loader
+{ .q-title }
 
+A loader lifts its rated load, but more slowly than one year ago. Is the fault more probably in the flow rate or in the pressure?
+
+??? question answer "Answer"
     In the flow rate. The loader still lifts the load, so the pressure is sufficient. The speed depends on the flow rate that reaches the cylinders. Possible causes are a worn pump, a blocked filter or an internal leak.
 
 ## What to remember
@@ -308,74 +317,97 @@ Losses in the pump, the lines, the valves and an open relief valve all heat the 
 
 ## Practice questions
 
-??? question "Practice 1: Convert the flow rate"
-    === "US customary"
+Practice 1: Convert the flow rate
+{ .q-title }
 
-        Convert 16 gpm to in³/s.
+=== "US customary"
 
+    Convert 16 gpm to in³/s.
+
+    ??? question answer "Answer"
         \( 16 \times 231 / 60 = 61.6 \) in³/s.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        Convert 60 L/min to m³/s and to mm³/s.
+    Convert 60 L/min to m³/s and to mm³/s.
 
+    ??? question answer "Answer"
         \( 60 / 60{,}000 = 0.001 \) m³/s, which is 1,000,000 mm³/s.
 
-??? question "Practice 2: Velocity in a hose"
-    === "US customary"
+Practice 2: Velocity in a hose
+{ .q-title }
 
-        A flow rate of 16 gpm passes through a hose with an inside diameter of 3/4 in. Calculate the velocity of the oil, and compare it with the guide of 20 ft/s for a pressure line.
+=== "US customary"
 
+    A flow rate of 16 gpm passes through a hose with an inside diameter of 3/4 in. Calculate the velocity of the oil, and compare it with the guide of 20 ft/s for a pressure line.
+
+    ??? question answer "Answer"
         \( A = \pi \times 0.75^2 / 4 = 0.442 \) in². \( v = 61.6 / 0.442 = 139 \) in/s, which is 11.6 ft/s. This is within the guide.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A flow rate of 60 L/min passes through a hose with an inside diameter of 19 mm. Calculate the velocity of the oil, and compare it with the guide of 6 m/s for a pressure line.
+    A flow rate of 60 L/min passes through a hose with an inside diameter of 19 mm. Calculate the velocity of the oil, and compare it with the guide of 6 m/s for a pressure line.
 
+    ??? question answer "Answer"
         \( A = \pi \times 19^2 / 4 = 283.5 \) mm². \( v = 1{,}000{,}000 / 283.5 = 3{,}527 \) mm/s, which is 3.5 m/s. This is within the guide.
 
-??? question "Practice 3: Continuity"
-    === "US customary"
+Practice 3: Continuity
+{ .q-title }
 
-        Oil has a velocity of 6 ft/s in a line with an inside diameter of 1 in. The line narrows to 5/8 in. Calculate the velocity in the narrow section.
+=== "US customary"
 
+    Oil has a velocity of 6 ft/s in a line with an inside diameter of 1 in. The line narrows to 5/8 in. Calculate the velocity in the narrow section.
+
+    ??? question answer "Answer"
         \( v_2 = 6 \times (1 / 0.625)^2 = 6 \times 2.56 = 15.4 \) ft/s.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        Oil has a velocity of 2 m/s in a line with an inside diameter of 25 mm. The line narrows to 16 mm. Calculate the velocity in the narrow section.
+    Oil has a velocity of 2 m/s in a line with an inside diameter of 25 mm. The line narrows to 16 mm. Calculate the velocity in the narrow section.
 
+    ??? question answer "Answer"
         \( v_2 = 2 \times (25 / 16)^2 = 2 \times 2.44 = 4.9 \) m/s.
 
-??? question "Practice 4: Power of a pump"
-    === "US customary"
+Practice 4: Power of a pump
+{ .q-title }
 
-        A pump delivers 16 gpm at 2,200 psi with an efficiency of 88%. Calculate (a) the hydraulic power and (b) the engine power.
+=== "US customary"
 
+    A pump delivers 16 gpm at 2,200 psi with an efficiency of 88%. Calculate (a) the hydraulic power and (b) the engine power.
+
+    ??? question answer "Answer"
         (a) \( 2{,}200 \times 61.6 = 135{,}500\ \text{in} \cdot \text{lb/s} \), which is \( 135{,}500 / 6{,}600 = 20.5 \) hp. (b) \( 20.5 / 0.88 = 23.3 \) hp.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A pump delivers 60 L/min at 15 MPa with an efficiency of 88%. Calculate (a) the hydraulic power and (b) the engine power.
+    A pump delivers 60 L/min at 15 MPa with an efficiency of 88%. Calculate (a) the hydraulic power and (b) the engine power.
 
+    ??? question answer "Answer"
         (a) \( 15{,}000{,}000 \times 0.001 = 15{,}000 \) W, which is 15 kW. (b) \( 15 / 0.88 = 17.0 \) kW.
 
-??? question "Practice 5: Heat at the relief valve"
-    === "US customary"
+Practice 5: Heat at the relief valve
+{ .q-title }
 
-        An operator holds the lever after the cylinder has reached the end of its stroke. The pump delivers 11 gpm, and the relief valve setting is 2,500 psi. Calculate the power that is converted into heat.
+=== "US customary"
 
+    An operator holds the lever after the cylinder has reached the end of its stroke. The pump delivers 11 gpm, and the relief valve setting is 2,500 psi. Calculate the power that is converted into heat.
+
+    ??? question answer "Answer"
         \( 2{,}500 \times 42.4 = 106{,}000\ \text{in} \cdot \text{lb/s} \), which is 16 hp. All of it heats the oil.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        An operator holds the lever after the cylinder has reached the end of its stroke. The pump delivers 40 L/min, and the relief valve setting is 17.5 MPa. Calculate the power that is converted into heat.
+    An operator holds the lever after the cylinder has reached the end of its stroke. The pump delivers 40 L/min, and the relief valve setting is 17.5 MPa. Calculate the power that is converted into heat.
 
+    ??? question answer "Answer"
         \( 17{,}500{,}000 \times 0.000667 = 11{,}700 \) W, which is 11.7 kW. All of it heats the oil.
 
-??? question "Practice 6: A tractor and an implement"
-    The specifications of a tractor state 20 gpm (75 L/min) at the remote couplers and a system pressure of 2,900 psi (20 MPa). An implement with a hydraulic fan motor requires 12 gpm (45 L/min) at 2,300 psi (16 MPa). (a) Calculate the largest hydraulic power that the tractor can supply. (b) Calculate the power that the implement requires. (c) Is the tractor suitable for this requirement?
+Practice 6: A tractor and an implement
+{ .q-title }
 
+The specifications of a tractor state 20 gpm (75 L/min) at the remote couplers and a system pressure of 2,900 psi (20 MPa). An implement with a hydraulic fan motor requires 12 gpm (45 L/min) at 2,300 psi (16 MPa). (a) Calculate the largest hydraulic power that the tractor can supply. (b) Calculate the power that the implement requires. (c) Is the tractor suitable for this requirement?
+
+??? question answer "Answer"
     (a) US customary: \( 2{,}900 \times 77.0 / 6{,}600 = 33.8 \) hp. SI: \( 20{,}000{,}000 \times 0.00125 = 25{,}000 \) W, which is 25 kW. (b) US customary: \( 2{,}300 \times 46.2 / 6{,}600 = 16.1 \) hp. SI: \( 16{,}000{,}000 \times 0.00075 = 12{,}000 \) W, which is 12 kW. (c) Yes. The flow rate and the pressure that the implement requires are both below the values of the tractor.
 
 ## Challenge problem

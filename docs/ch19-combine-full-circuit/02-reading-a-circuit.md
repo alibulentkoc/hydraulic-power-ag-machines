@@ -233,24 +233,36 @@ One pressure reading divides the second list. The expected pressure at the pump 
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Drawn at rest"
-    In a diagram, the relief valve is drawn closed, and the DCV is drawn with its center position at the lines. A student concludes that the diagram shows the machine with the engine stopped. Is this correct?
+Check your understanding 1: Drawn at rest
+{ .q-title }
 
+In a diagram, the relief valve is drawn closed, and the DCV is drawn with its center position at the lines. A student concludes that the diagram shows the machine with the engine stopped. Is this correct?
+
+??? question answer "Answer"
     No. It is a rule of the diagram: every component is drawn at rest. One drawing must serve for all states. The reader moves the boxes of the DCV to the lines to read the other states.
 
-??? question "Check your understanding 2: The state Hold"
-    The reel lever is at Hold, and the engine runs. State the path of the oil of pump 1 and the pressure at the pump.
+Check your understanding 2: The state Hold
+{ .q-title }
 
+The reel lever is at Hold, and the engine runs. State the path of the oil of pump 1 and the pressure at the pump.
+
+??? question answer "Answer"
     The oil passes valve 3 and valve 7 from P to T, then filter 9, to the reservoir. The pressure is low, because the pump supplies only the losses of the valves, the filter and the lines. The tandem center unloads the pump (Lesson 9.3).
 
-??? question "Check your understanding 3: Two flow rates"
-    A cylinder has a cap end area that is 1.5 times the area of its rod end. The pump delivers 10 gpm (40 L/min). State the largest flow rate in the return line and the state in which it occurs.
+Check your understanding 3: Two flow rates
+{ .q-title }
 
+A cylinder has a cap end area that is 1.5 times the area of its rod end. The pump delivers 10 gpm (40 L/min). State the largest flow rate in the return line and the state in which it occurs.
+
+??? question answer "Answer"
     15 gpm (60 L/min), when the cylinder retracts. The pump fills the rod end, and the cap end pushes out 1.5 times this flow rate.
 
-??? question "Check your understanding 4: A heavier reel"
-    A heavier reel is mounted. The setting of valve 14 remains the same. State the change of the pressure at the pump in Raise and in Lower.
+Check your understanding 4: A heavier reel
+{ .q-title }
 
+A heavier reel is mounted. The setting of valve 14 remains the same. State the change of the pressure at the pump in Raise and in Lower.
+
+??? question answer "Answer"
     In Raise it increases, because the pump carries the load. In Lower it decreases, because the load already supplies a larger part of the setting of valve 14, and the pilot pressure supplies the remainder. If the pressure of the load exceeds the setting, valve 14 opens without the pump, and the reel is no longer held. The setting must be above the largest pressure of the load (Lesson 18.3).
 
 ## What to remember
@@ -329,31 +341,46 @@ The cap end has the larger area, and both sides of the piston move at one veloci
 
 ## Practice questions
 
-??? question "Practice 1: The pressure path"
-    Write the pressure path of the reel lift for Raise, and explain why the oil does not pass through valve 14.
+Practice 1: The pressure path
+{ .q-title }
 
+Write the pressure path of the reel lift for Raise, and explain why the oil does not pass through valve 14.
+
+??? question answer "Answer"
     Pump 1, valve 3, valve 7 from P to A, check valve 15, the cap end of cylinder 8. Valve 14 is closed in this state, because no pressure is in the rod end line and the pilot line. The oil lifts the ball of check valve 15, which is in parallel.
 
-??? question "Practice 2: The flow rate in the return line"
-    A cylinder has a bore of 3 in (80 mm) and a rod of 1.5 in (40 mm). The pump delivers 12 gpm (45 L/min). Calculate the flow rate in the return line when the cylinder retracts.
+Practice 2: The flow rate in the return line
+{ .q-title }
 
+A cylinder has a bore of 3 in (80 mm) and a rod of 1.5 in (40 mm). The pump delivers 12 gpm (45 L/min). Calculate the flow rate in the return line when the cylinder retracts.
+
+??? question answer "Answer"
     16 gpm (60 L/min). The rod has one half of the diameter of the bore and therefore one quarter of its area. The rod end area is three quarters of the cap end area. The flow rate is 12 gpm divided by 0.75, or 45 L/min divided by 0.75.
 
-??? question "Practice 3: The pilot pressure"
-    In the example, the load of the reel is 2,200 lb (9 kN). Calculate the pressure at the pump in Lower.
+Practice 3: The pilot pressure
+{ .q-title }
 
+In the example, the load of the reel is 2,200 lb (9 kN). Calculate the pressure at the pump in Lower.
+
+??? question answer "Answer"
     US customary: the pressure of the load is 2,200 lb divided by 3.142 in², which is 700 psi. The pilot pressure is (1,000 psi - 700 psi) / 3 = 100 psi. With the losses, the pump operates at 160 psi.
 
     SI: the pressure of the load is 9,000 N divided by 1,963 mm², which is 4.58 MPa. The pilot pressure is (7 MPa - 4.58 MPa) / 3 = 0.81 MPa. With the losses, the pump operates at 1.21 MPa.
 
-??? question "Practice 4: A different center"
-    A designer replaces valve 7 with a valve that has a closed center. Pump 1 remains a fixed displacement pump. State the change in the state Hold.
+Practice 4: A different center
+{ .q-title }
 
+A designer replaces valve 7 with a valve that has a closed center. Pump 1 remains a fixed displacement pump. State the change in the state Hold.
+
+??? question answer "Answer"
     The oil of the pump has no path to the reservoir except relief valve 2. The pump operates at the relief valve setting, and its whole power becomes heat (Lesson 9.3). In the series circuit of Lesson 19.1, a closed center at the last valve also removes the unloading path of the whole circuit.
 
-??? question "Practice 5: A burst hose"
-    The hose between port A of valve 7 and valve 14 bursts with the lever at Hold. State what happens to the reel, and what happens when the operator selects Lower.
+Practice 5: A burst hose
+{ .q-title }
 
+The hose between port A of valve 7 and valve 14 bursts with the lever at Hold. State what happens to the reel, and what happens when the operator selects Lower.
+
+??? question answer "Answer"
     The reel remains in its position, because valve 14 and check valve 15 are on the cylinder and enclose the oil. At Lower, the pump fills the rod end, the pilot line opens valve 14, and the reel descends. The oil of the cap end leaves through the burst hose and is lost. The operator can lower the reel to its supports, but not raise it.
 
 ## Challenge problem

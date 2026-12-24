@@ -229,19 +229,28 @@ The name 4/3 states four ports and three positions. The symbol shows each positi
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Force and the DCV"
-    An operator wants a loader to lift a heavier load. Can another position of the lever of the DCV give more force?
+Check your understanding 1: Force and the DCV
+{ .q-title }
 
+An operator wants a loader to lift a heavier load. Can another position of the lever of the DCV give more force?
+
+??? question answer "Answer"
     No. The DCV only selects the path of the oil. The force is the pressure multiplied by the area of the piston, and the relief valve limits the pressure.
 
-??? question "Check your understanding 2: A 4/2 valve"
-    A valve is named 4/2. How many boxes does its symbol have, and what can this valve not do?
+Check your understanding 2: A 4/2 valve
+{ .q-title }
 
+A valve is named 4/2. How many boxes does its symbol have, and what can this valve not do?
+
+??? question answer "Answer"
     Two boxes. It cannot stop the actuator between the ends of its travel, because it has no center position. In each position it connects the pump to one of the work ports.
 
-??? question "Check your understanding 3: Crossed arrows"
-    One box of a symbol shows two crossed arrows. State the connections of this box.
+Check your understanding 3: Crossed arrows
+{ .q-title }
 
+One box of a symbol shows two crossed arrows. State the connections of this box.
+
+??? question answer "Answer"
     P to B, and A to T. It reverses the connections of the box with straight arrows, so the actuator moves in the opposite direction.
 
 ## What to remember
@@ -317,29 +326,44 @@ With spring centering, the motion stops when the operator releases the lever.
 
 ## Practice questions
 
-??? question "Practice 1: Ports and positions"
-    State the number of ports and the number of positions of each valve: (a) 4/3, (b) 4/2, (c) 3/2, (d) 2/2.
+Practice 1: Ports and positions
+{ .q-title }
 
+State the number of ports and the number of positions of each valve: (a) 4/3, (b) 4/2, (c) 3/2, (d) 2/2.
+
+??? question answer "Answer"
     (a) Four ports and three positions. (b) Four ports and two positions. (c) Three ports and two positions. (d) Two ports and two positions.
 
-??? question "Practice 2: Select a valve"
-    Select a valve from Table 9.2-2 for each use: (a) a double-acting cylinder that must stop at any point of its stroke, (b) a single-acting cylinder that is raised by the pump and lowered by its load, (c) a clamp that is always completely open or completely closed.
+Practice 2: Select a valve
+{ .q-title }
 
+Select a valve from Table 9.2-2 for each use: (a) a double-acting cylinder that must stop at any point of its stroke, (b) a single-acting cylinder that is raised by the pump and lowered by its load, (c) a clamp that is always completely open or completely closed.
+
+??? question answer "Answer"
     (a) A 4/3 valve. (b) A 3/2 valve, or a valve with three ports and three positions if the cylinder must also hold. (c) A 4/2 valve.
 
-??? question "Practice 3: Spring or detent"
-    Select the suitable device for each use: (a) the lift valve of a loader, (b) a valve that supplies the hydraulic motor of a planter fan for hours.
+Practice 3: Spring or detent
+{ .q-title }
 
+Select the suitable device for each use: (a) the lift valve of a loader, (b) a valve that supplies the hydraulic motor of a planter fan for hours.
+
+??? question answer "Answer"
     (a) Centering springs, so that the loader stops when the operator releases the lever. (b) A detent, so that the operator does not hold the lever.
 
-??? question "Practice 4: The lands"
-    In the center position of the valve in the animation, which grooves do the three lands cover, and why are ports A and B blocked?
+Practice 4: The lands
+{ .q-title }
 
+In the center position of the valve in the animation, which grooves do the three lands cover, and why are ports A and B blocked?
+
+??? question answer "Answer"
     The lands cover the pump groove and the two reservoir grooves. Ports A and B open into the closed spaces between the lands, which have no connection to another groove.
 
-??? question "Practice 5: A platform that creeps"
-    The folding platform of this lesson is left half open with the lever released. After one hour it has moved slightly. Explain, with reference to the construction of the valve.
+Practice 5: A platform that creeps
+{ .q-title }
 
+The folding platform of this lesson is left half open with the lever released. After one hour it has moved slightly. Explain, with reference to the construction of the valve.
+
+??? question answer "Answer"
     The spool has a small clearance in its bore and no seals. The weight of the platform pressurizes the oil in one end of the cylinder, and a small quantity leaks past the lands. A valve with a seat, or a mechanical latch, is required to hold a load for a long time.
 
 ## Challenge problem

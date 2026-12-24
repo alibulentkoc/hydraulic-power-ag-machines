@@ -409,40 +409,54 @@ The lifting capacity is smaller than the force of the cylinders because the arms
 
 ## Check your understanding
 
-??? question "Check your understanding 1: The load doubles"
-    === "US customary"
+Check your understanding 1: The load doubles
+{ .q-title }
 
-        A cylinder moves a load at 1,000 psi. The load doubles. The flow rate does not change, and the relief valve setting is 2,500 psi. State what happens to the pressure and to the speed.
+=== "US customary"
 
+    A cylinder moves a load at 1,000 psi. The load doubles. The flow rate does not change, and the relief valve setting is 2,500 psi. State what happens to the pressure and to the speed.
+
+    ??? question answer "Answer"
         The pressure doubles to 2,000 psi, because the area is the same and \( p = F / A \). This is below the relief valve setting, so the cylinder moves. The ideal speed is the same, because it depends on the flow rate and the area. In a real system the speed decreases slightly, because the leakage increases with the pressure.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A cylinder moves a load at 7 MPa. The load doubles. The flow rate does not change, and the relief valve setting is 17.5 MPa. State what happens to the pressure and to the speed.
+    A cylinder moves a load at 7 MPa. The load doubles. The flow rate does not change, and the relief valve setting is 17.5 MPa. State what happens to the pressure and to the speed.
 
+    ??? question answer "Answer"
         The pressure doubles to 14 MPa, because the area is the same and \( p = F / A \). This is below the relief valve setting, so the cylinder moves. The ideal speed is the same, because it depends on the flow rate and the area. In a real system the speed decreases slightly, because the leakage increases with the pressure.
 
-??? question "Check your understanding 2: A larger bore"
-    Cylinder A has a bore of 2 in (50 mm). Cylinder B has a bore of 4 in (100 mm). Both extend with the same flow rate. Which is faster, and by what factor?
+Check your understanding 2: A larger bore
+{ .q-title }
 
+Cylinder A has a bore of 2 in (50 mm). Cylinder B has a bore of 4 in (100 mm). Both extend with the same flow rate. Which is faster, and by what factor?
+
+??? question answer "Answer"
     Cylinder A is 4 times as fast. The area increases with the square of the bore, so twice the bore gives 4 times the area and one quarter of the speed. The answer "2 times" compares the diameters and not the areas.
 
-??? question "Check your understanding 3: Does it lift?"
-    === "US customary"
+Check your understanding 3: Does it lift?
+{ .q-title }
 
-        The cylinder of the worked example must push with 13,000 lb. State what happens.
+=== "US customary"
 
+    The cylinder of the worked example must push with 13,000 lb. State what happens.
+
+    ??? question answer "Answer"
         \( p = 13{,}000 / 4.91 = 2{,}648 \) psi. This is above the relief valve setting of 2,500 psi. The cylinder stalls, the flow of the pump passes through the relief valve, and the oil heats.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The cylinder of the worked example must push with 58 kN. State what happens.
+    The cylinder of the worked example must push with 58 kN. State what happens.
 
+    ??? question answer "Answer"
         \( p = 58{,}000 / 3{,}117 = 18.6 \) MPa. This is above the relief valve setting of 17.5 MPa. The cylinder stalls, the flow of the pump passes through the relief valve, and the oil heats.
 
-??? question "Check your understanding 4: The claim of a seller"
-    A seller states: "The two cylinders of this loader produce 24,000 lb (107 kN), so the loader lifts 24,000 lb." Give two reasons why this is wrong.
+Check your understanding 4: The claim of a seller
+{ .q-title }
 
+A seller states: "The two cylinders of this loader produce 24,000 lb (107 kN), so the loader lifts 24,000 lb." Give two reasons why this is wrong.
+
+??? question answer "Answer"
     The cylinders act on the arms near the pivot, and the load is several times as far from the pivot, so the load is a fraction of the cylinder force. The cylinders also carry the weight of the arms and the bucket. Further reasons are friction and pressure losses, and the stability of the tractor.
 
 ## What to remember
@@ -519,113 +533,148 @@ The arms are a lever with the load at the long end, and the cylinders also carry
 
 ## Practice questions
 
-??? question "Practice 1: Which area?"
-    A cylinder extends to raise the box of a dump trailer. On which area does the oil act?
+Practice 1: Which area?
+{ .q-title }
 
+A cylinder extends to raise the box of a dump trailer. On which area does the oil act?
+
+??? question answer "Answer"
     On the cap-end area. Oil enters the cap end and acts on the whole piston.
 
-??? question "Practice 2: The force of a log splitter"
-    === "US customary"
+Practice 2: The force of a log splitter
+{ .q-title }
 
-        The cylinder of a log splitter has a bore of 4 in. The relief valve setting is 2,500 psi. Calculate the largest ideal force.
+=== "US customary"
 
+    The cylinder of a log splitter has a bore of 4 in. The relief valve setting is 2,500 psi. Calculate the largest ideal force.
+
+    ??? question answer "Answer"
         \( A = 12.57 \) in². \( F = 2{,}500 \times 12.57 = 31{,}400 \) lb.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The cylinder of a log splitter has a bore of 100 mm. The relief valve setting is 17.5 MPa. Calculate the largest ideal force.
+    The cylinder of a log splitter has a bore of 100 mm. The relief valve setting is 17.5 MPa. Calculate the largest ideal force.
 
+    ??? question answer "Answer"
         \( A = 7{,}854 \) mm². \( F = 17.5 \times 7{,}854 = 137{,}400 \) N, which is 137 kN.
 
-??? question "Practice 3: The speed of a log splitter"
-    === "US customary"
+Practice 3: The speed of a log splitter
+{ .q-title }
 
-        The same cylinder receives 11 gpm and has a stroke of 24 in. Calculate the time of the extension.
+=== "US customary"
 
+    The same cylinder receives 11 gpm and has a stroke of 24 in. Calculate the time of the extension.
+
+    ??? question answer "Answer"
         \( Q = 11 \times 231 / 60 = 42.4 \) in³/s. \( v = 42.4 / 12.57 = 3.37 \) in/s. \( t = 24 / 3.37 = 7.1 \) s.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The same cylinder receives 40 L/min and has a stroke of 600 mm. Calculate the time of the extension.
+    The same cylinder receives 40 L/min and has a stroke of 600 mm. Calculate the time of the extension.
 
+    ??? question answer "Answer"
         \( Q = 666{,}700 \) mm³/s. \( v = 666{,}700 / 7{,}854 = 84.9 \) mm/s. \( t = 600 / 84.9 = 7.1 \) s.
 
-??? question "Practice 4: Twice the flow rate"
-    === "US customary"
+Practice 4: Twice the flow rate
+{ .q-title }
 
-        The flow rate to the cylinder of the worked example doubles. The load stays at 6,000 lb. State the new speed of the extension, the pressure and the largest force.
+=== "US customary"
 
+    The flow rate to the cylinder of the worked example doubles. The load stays at 6,000 lb. State the new speed of the extension, the pressure and the largest force.
+
+    ??? question answer "Answer"
         The speed doubles to 15.7 in/s. The pressure stays at 1,222 psi, and the largest force stays at 12,270 lb. The load determines the pressure, and the flow rate determines only the speed.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The flow rate to the cylinder of the worked example doubles. The load stays at 27 kN. State the new speed of the extension, the pressure and the largest force.
+    The flow rate to the cylinder of the worked example doubles. The load stays at 27 kN. State the new speed of the extension, the pressure and the largest force.
 
+    ??? question answer "Answer"
         The speed doubles to 428 mm/s. The pressure stays at 8.66 MPa, and the largest force stays at 54.6 kN. The load determines the pressure, and the flow rate determines only the speed.
 
-??? question "Practice 5: The return flow rate"
-    === "US customary"
+Practice 5: The return flow rate
+{ .q-title }
 
-        A cylinder has a bore of 3 in and a rod diameter of 1.5 in. It retracts with 12 gpm at the rod end. Calculate the flow rate that leaves the cap end.
+=== "US customary"
 
+    A cylinder has a bore of 3 in and a rod diameter of 1.5 in. It retracts with 12 gpm at the rod end. Calculate the flow rate that leaves the cap end.
+
+    ??? question answer "Answer"
         \( A_{cap} = 7.07 \) in², and \( A_{ring} = 7.07 - 1.77 = 5.30 \) in². \( Q_{out} = 12 \times 7.07 / 5.30 = 16.0 \) gpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A cylinder has a bore of 80 mm and a rod diameter of 40 mm. It retracts with 45 L/min at the rod end. Calculate the flow rate that leaves the cap end.
+    A cylinder has a bore of 80 mm and a rod diameter of 40 mm. It retracts with 45 L/min at the rod end. Calculate the flow rate that leaves the cap end.
 
+    ??? question answer "Answer"
         \( A_{cap} = 5{,}027 \) mm², and \( A_{ring} = 5{,}027 - 1{,}257 = 3{,}770 \) mm². \( Q_{out} = 45 \times 5{,}027 / 3{,}770 = 60 \) L/min.
 
-??? question "Practice 6: The load of a loader"
-    === "US customary"
+Practice 6: The load of a loader
+{ .q-title }
 
-        A loader has two lift cylinders with a bore of 3 in, and the relief valve setting is 2,500 psi. In one position, \( a \) = 12 in, \( b \) = 72 in and \( c \) = 40 in. The arms and the bucket weigh 900 lb. Calculate the largest ideal load in the bucket.
+=== "US customary"
 
+    A loader has two lift cylinders with a bore of 3 in, and the relief valve setting is 2,500 psi. In one position, \( a \) = 12 in, \( b \) = 72 in and \( c \) = 40 in. The arms and the bucket weigh 900 lb. Calculate the largest ideal load in the bucket.
+
+    ??? question answer "Answer"
         \( F = 2 \times 2{,}500 \times 7.07 = 35{,}340 \) lb. \( W = (35{,}340 \times 12 - 900 \times 40) / 72 = 5{,}390 \) lb.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A loader has two lift cylinders with a bore of 80 mm, and the relief valve setting is 16 MPa. In one position, \( a \) = 350 mm, \( b \) = 1,900 mm and \( c \) = 1,100 mm. The arms and the bucket weigh 4 kN. Calculate the largest ideal load in the bucket.
+    A loader has two lift cylinders with a bore of 80 mm, and the relief valve setting is 16 MPa. In one position, \( a \) = 350 mm, \( b \) = 1,900 mm and \( c \) = 1,100 mm. The arms and the bucket weigh 4 kN. Calculate the largest ideal load in the bucket.
 
+    ??? question answer "Answer"
         \( F = 2 \times 16 \times 5{,}027 = 160{,}900 \) N, which is 160.9 kN. \( W = (160.9 \times 350 - 4 \times 1{,}100) / 1{,}900 = 27.3 \) kN.
 
-??? question "Practice 7: A tandem cylinder"
-    === "US customary"
+Practice 7: A tandem cylinder
+{ .q-title }
 
-        A tandem cylinder has a bore of 3 in and a rod diameter of 1.5 in. The pressure is 2,000 psi. Calculate the ideal force of the extension, and compare it with one cylinder of the same bore.
+=== "US customary"
 
+    A tandem cylinder has a bore of 3 in and a rod diameter of 1.5 in. The pressure is 2,000 psi. Calculate the ideal force of the extension, and compare it with one cylinder of the same bore.
+
+    ??? question answer "Answer"
         \( A_{ext} = 7.07 + 5.30 = 12.37 \) in². \( F = 2{,}000 \times 12.37 = 24{,}740 \) lb. One cylinder produces \( 2{,}000 \times 7.07 = 14{,}140 \) lb. The tandem cylinder produces 1.75 times this force.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A tandem cylinder has a bore of 80 mm and a rod diameter of 40 mm. The pressure is 14 MPa. Calculate the ideal force of the extension, and compare it with one cylinder of the same bore.
+    A tandem cylinder has a bore of 80 mm and a rod diameter of 40 mm. The pressure is 14 MPa. Calculate the ideal force of the extension, and compare it with one cylinder of the same bore.
 
+    ??? question answer "Answer"
         \( A_{ext} = 5{,}027 + 3{,}770 = 8{,}797 \) mm². \( F = 14 \times 8{,}797 = 123{,}200 \) N, which is 123.2 kN. One cylinder produces \( 14 \times 5{,}027 = 70{,}400 \) N, which is 70.4 kN. The tandem cylinder produces 1.75 times this force.
 
-??? question "Practice 8: A cylinder with spring return"
-    === "US customary"
+Practice 8: A cylinder with spring return
+{ .q-title }
 
-        A single-acting cylinder with spring return has a bore of 2 in. The pressure is 1,500 psi, and the force of the spring at full stroke is 150 lb. Calculate the useful force at full stroke.
+=== "US customary"
 
+    A single-acting cylinder with spring return has a bore of 2 in. The pressure is 1,500 psi, and the force of the spring at full stroke is 150 lb. Calculate the useful force at full stroke.
+
+    ??? question answer "Answer"
         \( F = 1{,}500 \times 3.14 - 150 = 4{,}712 - 150 = 4{,}562 \) lb.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A single-acting cylinder with spring return has a bore of 50 mm. The pressure is 10 MPa, and the force of the spring at full stroke is 700 N. Calculate the useful force at full stroke.
+    A single-acting cylinder with spring return has a bore of 50 mm. The pressure is 10 MPa, and the force of the spring at full stroke is 700 N. Calculate the useful force at full stroke.
 
+    ??? question answer "Answer"
         \( F = 10 \times 1{,}963 - 700 = 19{,}630 - 700 = 18{,}930 \) N, which is 18.9 kN.
 
-??? question "Practice 9: The last stage"
-    === "US customary"
+Practice 9: The last stage
+{ .q-title }
 
-        The telescopic cylinder of the example has a relief valve setting of 1,500 psi. State what happens during the extension with the load of 12,000 lb.
+=== "US customary"
 
+    The telescopic cylinder of the example has a relief valve setting of 1,500 psi. State what happens during the extension with the load of 12,000 lb.
+
+    ??? question answer "Answer"
         Stages 1 and 2 extend, because they require 611 psi and 955 psi. Stage 3 requires 1,698 psi, which is above the setting. The cylinder stalls after stage 2, and the flow of the pump passes through the relief valve.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The telescopic cylinder of the example has a relief valve setting of 10 MPa. State what happens during the extension with the load of 50 kN.
+    The telescopic cylinder of the example has a relief valve setting of 10 MPa. State what happens during the extension with the load of 50 kN.
 
+    ??? question answer "Answer"
         Stages 1 and 2 extend, because they require 4.07 MPa and 6.37 MPa. Stage 3 requires 11.3 MPa, which is above the setting. The cylinder stalls after stage 2, and the flow of the pump passes through the relief valve.
 
 ## Challenge problem

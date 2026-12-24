@@ -227,24 +227,36 @@ Both components act on pressure or on flow rate, and neither measures a position
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Monday and Tuesday"
-    A fold circuit has no sequence valves. On level ground, the outer sections fold first. On a slope, the inner section of one wing moves first. Explain.
+Check your understanding 1: Monday and Tuesday
+{ .q-title }
 
+A fold circuit has no sequence valves. On level ground, the outer sections fold first. On a slope, the inner section of one wing moves first. Explain.
+
+??? question answer "Answer"
     The cylinders are in parallel, so the cylinder with the smallest load moves first. On level ground, this is the outer cylinder. On the slope, gravity adds to the load of the outer section or helps the inner section, and the order of the loads changes.
 
-??? question "Check your understanding 2: A setting"
-    The first motion of a sequence circuit requires at most 1,000 psi (7 MPa). The pump has a pressure setting of 2,500 psi (17 MPa). A technician sets the sequence valve to 800 psi (5.5 MPa). Predict the result.
+Check your understanding 2: A setting
+{ .q-title }
 
+The first motion of a sequence circuit requires at most 1,000 psi (7 MPa). The pump has a pressure setting of 2,500 psi (17 MPa). A technician sets the sequence valve to 800 psi (5.5 MPa). Predict the result.
+
+??? question answer "Answer"
     The valve opens when the pressure reaches 800 psi (5.5 MPa), which occurs while the first cylinder still moves under a high load. The second cylinder then moves before the first has completed its stroke. The setting must be above 1,000 psi (7 MPa) with a margin.
 
-??? question "Check your understanding 3: The check valve"
-    The check valve beside a sequence valve is installed in the wrong direction. State the effect on the fold and on the unfold.
+Check your understanding 3: The check valve
+{ .q-title }
 
+The check valve beside a sequence valve is installed in the wrong direction. State the effect on the fold and on the unfold.
+
+??? question answer "Answer"
     During the fold, the oil passes through the check valve around the sequence valve, so the order is no longer fixed. During the unfold, the oil from the cap end of the inner cylinder has no free path, and the inner cylinder does not retract.
 
-??? question "Check your understanding 4: Out of phase"
-    Two lift cylinders in series on a tillage frame no longer agree: one wing is lower than the other. State the probable cause and the correction by the operator.
+Check your understanding 4: Out of phase
+{ .q-title }
 
+Two lift cylinders in series on a tillage frame no longer agree: one wing is lower than the other. State the probable cause and the correction by the operator.
+
+??? question answer "Answer"
     Leakage past a piston seal has changed the enclosed volume between the two cylinders. The operator extends the cylinders completely and holds the lever for some seconds. The rephasing passages at the ends of the strokes then pass oil until both cylinders are at their ends. If the fault returns quickly, a piston seal is worn.
 
 ## What to remember
@@ -330,74 +342,97 @@ The total volume and the flow rate of the pump are the same.
 
 ## Practice questions
 
-??? question "Practice 1: A setting"
-    === "US customary"
+Practice 1: A setting
+{ .q-title }
 
-        The first motion of a sequence circuit requires at most 1,100 psi. Calculate the lowest suitable setting with a margin of 30%.
+=== "US customary"
 
+    The first motion of a sequence circuit requires at most 1,100 psi. Calculate the lowest suitable setting with a margin of 30%.
+
+    ??? question answer "Answer"
         \( 1.3 \times 1{,}100 = 1{,}430 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The first motion of a sequence circuit requires at most 7.5 MPa. Calculate the lowest suitable setting with a margin of 30%.
+    The first motion of a sequence circuit requires at most 7.5 MPa. Calculate the lowest suitable setting with a margin of 30%.
 
+    ??? question answer "Answer"
         \( 1.3 \times 7.5 = 9.8 \) MPa.
 
-??? question "Practice 2: The time of a fold"
-    === "US customary"
+Practice 2: The time of a fold
+{ .q-title }
 
-        Six fold cylinders each have a piston area of 4.91 in² and a stroke of 16 in. The pump delivers 10 gpm. Calculate the time of the fold without flow restrictions.
+=== "US customary"
 
+    Six fold cylinders each have a piston area of 4.91 in² and a stroke of 16 in. The pump delivers 10 gpm. Calculate the time of the fold without flow restrictions.
+
+    ??? question answer "Answer"
         \( V = 6 \times 4.91 \times 16 = 471 \) in³. \( Q = 10 \times 231 / 60 = 38.5 \) in³/s. \( t = 471 / 38.5 = 12.2 \) s.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        Six fold cylinders each have a piston area of 31.2 cm² and a stroke of 40 cm. The pump delivers 40 L/min. Calculate the time of the fold without flow restrictions.
+    Six fold cylinders each have a piston area of 31.2 cm² and a stroke of 40 cm. The pump delivers 40 L/min. Calculate the time of the fold without flow restrictions.
 
+    ??? question answer "Answer"
         \( V = 6 \times 31.2 \times 40 = 7{,}490 \) cm³. \( Q = 40{,}000 / 60 = 667 \) cm³/s. \( t = 7{,}490 / 667 = 11.2 \) s.
 
-??? question "Practice 3: The heat of a sequence valve"
-    === "US customary"
+Practice 3: The heat of a sequence valve
+{ .q-title }
 
-        A sequence valve is set to 1,500 psi. The inner cylinder requires 1,000 psi and receives 4 gpm. Calculate the power that becomes heat in the valve.
+=== "US customary"
 
+    A sequence valve is set to 1,500 psi. The inner cylinder requires 1,000 psi and receives 4 gpm. Calculate the power that becomes heat in the valve.
+
+    ??? question answer "Answer"
         The valve throttles 500 psi. \( Q = 4 \times 231 / 60 = 15.4 \) in³/s. \( P = 500 \times 15.4 = 7{,}700 \) in lb/s, which is \( 7{,}700 / 6{,}600 = 1.2 \) hp.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A sequence valve is set to 10 MPa. The inner cylinder requires 7 MPa and receives 15 L/min. Calculate the power that becomes heat in the valve.
+    A sequence valve is set to 10 MPa. The inner cylinder requires 7 MPa and receives 15 L/min. Calculate the power that becomes heat in the valve.
 
+    ??? question answer "Answer"
         The valve throttles 3 MPa. \( Q = 0.00025 \) m³/s. \( P = 3{,}000{,}000 \times 0.00025 = 750 \) W.
 
-??? question "Practice 4: Areas in series"
-    === "US customary"
+Practice 4: Areas in series
+{ .q-title }
 
-        Cylinder 1 has a bore of 3 in and a rod of 1.5 in. Calculate the piston area of cylinder 2 for equal travel in series, and its bore.
+=== "US customary"
 
+    Cylinder 1 has a bore of 3 in and a rod of 1.5 in. Calculate the piston area of cylinder 2 for equal travel in series, and its bore.
+
+    ??? question answer "Answer"
         \( A_1 = 7.07 \) in², and \( a_1 = 1.77 \) in². \( A_2 = 7.07 - 1.77 = 5.30 \) in². The bore is \( \sqrt{4 \times 5.30 / \pi} = 2.60 \) in.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        Cylinder 1 has a bore of 80 mm and a rod of 40 mm. Calculate the piston area of cylinder 2 for equal travel in series, and its bore.
+    Cylinder 1 has a bore of 80 mm and a rod of 40 mm. Calculate the piston area of cylinder 2 for equal travel in series, and its bore.
 
+    ??? question answer "Answer"
         \( A_1 = 50.3 \) cm², and \( a_1 = 12.6 \) cm². \( A_2 = 50.3 - 12.6 = 37.7 \) cm². The bore is \( \sqrt{4 \times 37.7 / \pi} = 6.93 \) cm, which is 69.3 mm.
 
-??? question "Practice 5: The pressure in series"
-    === "US customary"
+Practice 5: The pressure in series
+{ .q-title }
 
-        For the cylinders of Practice 4, each cylinder carries 4,000 lb. Calculate the pressure in the enclosed volume and the pressure at the cap end of cylinder 1.
+=== "US customary"
 
+    For the cylinders of Practice 4, each cylinder carries 4,000 lb. Calculate the pressure in the enclosed volume and the pressure at the cap end of cylinder 1.
+
+    ??? question answer "Answer"
         \( p_2 = 4{,}000 / 5.30 = 755 \) psi. The force on the rod-end area of cylinder 1 is 4,000 lb. \( p_1 = (4{,}000 + 4{,}000) / 7.07 = 1{,}130 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        For the cylinders of Practice 4, each cylinder carries 18,000 N. Calculate the pressure in the enclosed volume and the pressure at the cap end of cylinder 1.
+    For the cylinders of Practice 4, each cylinder carries 18,000 N. Calculate the pressure in the enclosed volume and the pressure at the cap end of cylinder 1.
 
+    ??? question answer "Answer"
         \( p_2 = 18{,}000 / 0.00377 = 4{,}770{,}000 \) N/m², which is 4.8 MPa. The force on the rod-end area of cylinder 1 is 18,000 N. \( p_1 = 36{,}000 / 0.00503 = 7{,}160{,}000 \) N/m², which is 7.2 MPa.
 
-??? question "Practice 6: An obstacle"
-    During a fold, the outer section of one wing meets a fence post in the middle of its stroke. The circuit has sequence valves and no position sensors. Predict the motion, and state the improvement.
+Practice 6: An obstacle
+{ .q-title }
 
+During a fold, the outer section of one wing meets a fence post in the middle of its stroke. The circuit has sequence valves and no position sensors. Predict the motion, and state the improvement.
+
+??? question answer "Answer"
     The outer cylinder stops, and the pressure increases to the setting of the sequence valve. The valve opens, and the inner section swings forward with the outer section still extended. A sensor or a switch that confirms the folded position of the outer section, with a controller that starts the inner motion only after this signal, prevents it.
 
 ## Challenge problem

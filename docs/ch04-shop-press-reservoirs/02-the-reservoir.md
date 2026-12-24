@@ -229,21 +229,30 @@ The values of the animation are the same. A system with several cylinders adds t
 
 ## Check your understanding
 
-??? question "Check your understanding 1: A reservoir without a baffle plate"
-    A reservoir has no baffle plate, and the return line ends beside the suction line. State two consequences.
+Check your understanding 1: A reservoir without a baffle plate
+{ .q-title }
 
+A reservoir has no baffle plate, and the return line ends beside the suction line. State two consequences.
+
+??? question answer "Answer"
     The pump receives oil that is hot and that contains air. Only a small part of the oil in the reservoir circulates.
 
     The oil flows directly from the return line to the suction line. It has no time to release its air, to transfer its heat to the walls or to let particles settle. The rest of the oil in the reservoir does not take part.
 
-??? question "Check your understanding 2: A blocked breather cap"
-    The breather cap of a reservoir is blocked with dirt. The operator extends a large cylinder, and the pump becomes noisy. Explain.
+Check your understanding 2: A blocked breather cap
+{ .q-title }
 
+The breather cap of a reservoir is blocked with dirt. The operator extends a large cylinder, and the pump becomes noisy. Explain.
+
+??? question answer "Answer"
     When the cylinder extends, the oil level falls, and no air can enter. The pressure in the air space falls below atmospheric pressure. Less pressure is available to push the oil into the pump, the chambers do not fill completely, and the pump cavitates.
 
-??? question "Check your understanding 3: Where the drain line ends"
-    A mechanic connects the drain line of a hydraulic motor to the return line, to save a hose. The shaft seal of the hydraulic motor fails within a week. Explain.
+Check your understanding 3: Where the drain line ends
+{ .q-title }
 
+A mechanic connects the drain line of a hydraulic motor to the return line, to save a hose. The shaft seal of the hydraulic motor fails within a week. Explain.
+
+??? question answer "Answer"
     The return line has a pressure that varies with its flow rate, and this pressure now acts in the housing of the hydraulic motor, behind the shaft seal. A shaft seal is designed for approximately zero pressure. A drain line goes to the reservoir separately and ends above the oil level, where the pressure is atmospheric.
 
 ## Service points
@@ -337,50 +346,70 @@ In the conventional arrangement, atmospheric pressure must lift the oil to the p
 
 ## Practice questions
 
-??? question "Practice 1: Size from the guide"
-    === "US customary"
+Practice 1: Size from the guide
+{ .q-title }
 
-        A stationary power unit has a pump that delivers 12 gpm. (a) Estimate the volume of oil. (b) Calculate the average time that the oil stays in the reservoir if the reservoir holds only 18 gal.
+=== "US customary"
 
+    A stationary power unit has a pump that delivers 12 gpm. (a) Estimate the volume of oil. (b) Calculate the average time that the oil stays in the reservoir if the reservoir holds only 18 gal.
+
+    ??? question answer "Answer"
         (a) \( 3 \times 12 = 36 \) gal. (b) \( t = 18 / 12 = 1.5 \) min.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A stationary power unit has a pump that delivers 45 L/min. (a) Estimate the volume of oil. (b) Calculate the average time that the oil stays in the reservoir if the reservoir holds only 70 L.
+    A stationary power unit has a pump that delivers 45 L/min. (a) Estimate the volume of oil. (b) Calculate the average time that the oil stays in the reservoir if the reservoir holds only 70 L.
 
+    ??? question answer "Answer"
         (a) \( 3 \times 45 = 135 \) L. (b) \( t = 70 / 45 = 1.6 \) min.
 
-??? question "Practice 2: Change of the oil level"
-    === "US customary"
+Practice 2: Change of the oil level
+{ .q-title }
 
-        Two loader cylinders each have a rod with a diameter of 1.5 in and a stroke of 20 in. The reservoir has a bottom area of 200 in². Calculate (a) the volume that leaves the reservoir when both cylinders extend fully and (b) the change of the oil level.
+=== "US customary"
 
+    Two loader cylinders each have a rod with a diameter of 1.5 in and a stroke of 20 in. The reservoir has a bottom area of 200 in². Calculate (a) the volume that leaves the reservoir when both cylinders extend fully and (b) the change of the oil level.
+
+    ??? question answer "Answer"
         (a) \( A_\text{rod} = \pi \times 1.5^2 / 4 = 1.77 \) in². For two cylinders: \( 2 \times 1.77 \times 20 = 70.7 \) in³. (b) \( 70.7 / 200 = 0.35 \) in.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        Two loader cylinders each have a rod with a diameter of 40 mm and a stroke of 500 mm. The reservoir has a bottom area of 1,200 cm². Calculate (a) the volume that leaves the reservoir when both cylinders extend fully and (b) the change of the oil level.
+    Two loader cylinders each have a rod with a diameter of 40 mm and a stroke of 500 mm. The reservoir has a bottom area of 1,200 cm². Calculate (a) the volume that leaves the reservoir when both cylinders extend fully and (b) the change of the oil level.
 
+    ??? question answer "Answer"
         (a) \( A_\text{rod} = \pi \times 4^2 / 4 = 12.6 \) cm². For two cylinders: \( 2 \times 12.6 \times 50 = 1{,}257 \) cm³. (b) \( 1{,}257 / 1{,}200 = 1.05 \) cm, which is 10.5 mm.
 
-??? question "Practice 3: Four lines"
-    For each line, state where it begins, where it ends and whether its end in the reservoir is above or below the oil level: (a) suction line, (b) pressure line, (c) return line, (d) drain line.
+Practice 3: Four lines
+{ .q-title }
 
+For each line, state where it begins, where it ends and whether its end in the reservoir is above or below the oil level: (a) suction line, (b) pressure line, (c) return line, (d) drain line.
+
+??? question answer "Answer"
     (a) From the reservoir to the pump inlet. Below the oil level. (b) From the pump outlet to the relief valve and the DCV. It does not enter the reservoir. (c) From the DCV, the relief valve and the filter to the reservoir. Below the oil level. (d) From the housing of a pump, a hydraulic motor or a valve to the reservoir. Above the oil level.
 
-??? question "Practice 4: Select an arrangement"
-    A large pump is sensitive to its inlet conditions, and floor area is limited but height is available. Which arrangement of Table 4.2-3 is suitable, and why?
+Practice 4: Select an arrangement
+{ .q-title }
 
+A large pump is sensitive to its inlet conditions, and floor area is limited but height is available. Which arrangement of Table 4.2-3 is suitable, and why?
+
+??? question answer "Answer"
     The overhead arrangement. The oil level is far above the pump inlet, so the oil enters the pump under the largest positive pressure, and the reservoir uses no additional floor area.
 
-??? question "Practice 5: When to read the level"
-    An operator reads the sight gauge with the loader raised and the bucket dumped, sees a low level and adds oil to the upper mark. What happens when the loader is lowered and the bucket is rolled back?
+Practice 5: When to read the level
+{ .q-title }
 
+An operator reads the sight gauge with the loader raised and the bucket dumped, sees a low level and adds oil to the upper mark. What happens when the loader is lowered and the bucket is rolled back?
+
+??? question answer "Answer"
     The rods return into the cylinders, and the volume that they displaced returns to the reservoir. The oil level rises above the upper mark, the air space becomes too small, and oil can leave through the breather cap. The level must be read with the cylinders in the position that the manual specifies.
 
-??? question "Practice 6: The tractor"
-    A tractor has no separate hydraulic reservoir. Where is the oil, and which consequence does this have for the choice of oil?
+Practice 6: The tractor
+{ .q-title }
 
+A tractor has no separate hydraulic reservoir. Where is the oil, and which consequence does this have for the choice of oil?
+
+??? question answer "Answer"
     The oil is in the housing of the transmission and the rear axle. The same oil must lubricate the gears, operate the wet brakes and clutches and supply the hydraulic system, so the manufacturer specifies one oil that meets all of these requirements.
 
 ## Challenge problem

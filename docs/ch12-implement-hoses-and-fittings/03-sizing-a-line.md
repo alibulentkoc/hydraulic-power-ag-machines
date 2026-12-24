@@ -239,24 +239,36 @@ The pressure rating states nothing about the inside diameter. A hose is selected
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Three sizes"
-    One pump has a small pressure hose, a larger return hose and a very large inlet hose. The flow rate in all three is the same. Why are the sizes different?
+Check your understanding 1: Three sizes
+{ .q-title }
 
+One pump has a small pressure hose, a larger return hose and a very large inlet hose. The flow rate in all three is the same. Why are the sizes different?
+
+??? question answer "Answer"
     A pressure loss has a larger effect where the pressure is low. In the pressure line, a small loss is a small fraction of a high pressure. In the return line, it acts against the actuators and loads the filter. In the inlet line, only the pressure of the atmosphere moves the oil, so almost no loss is acceptable.
 
-??? question "Check your understanding 2: The burst pressure"
-    A hose has a working pressure of 3,000 psi (21 MPa) and a burst pressure of 12,000 psi (84 MPa). A neighbor states that it is safe at 6,000 psi (42 MPa), "because that is only half of the burst pressure." What is the error?
+Check your understanding 2: The burst pressure
+{ .q-title }
 
+A hose has a working pressure of 3,000 psi (21 MPa) and a burst pressure of 12,000 psi (84 MPa). A neighbor states that it is safe at 6,000 psi (42 MPa), "because that is only half of the burst pressure." What is the error?
+
+??? question answer "Answer"
     The working pressure is the limit for use. The burst pressure is measured on a new hose in a test. The margin between them covers pressure peaks, age, heat, bending and wear. A hose that is used above its working pressure can burst without warning.
 
-??? question "Check your understanding 3: A longer hose"
-    The same hose is made twice as long. How does the pressure loss change?
+Check your understanding 3: A longer hose
+{ .q-title }
 
+The same hose is made twice as long. How does the pressure loss change?
+
+??? question answer "Answer"
     It doubles. Each unit of length loses the same pressure at the same flow rate. For this reason, the long lines to the rear of a large implement are one size larger.
 
-??? question "Check your understanding 4: Half the diameter"
-    The inside diameter of a line is halved, and the flow rate is the same. By which factor does the velocity change?
+Check your understanding 4: Half the diameter
+{ .q-title }
 
+The inside diameter of a line is halved, and the flow rate is the same. By which factor does the velocity change?
+
+??? question answer "Answer"
     By a factor of 4. The area depends on the square of the diameter, so half the diameter is one quarter of the area, and \( v = Q / A \).
 
 ## What to remember
@@ -341,63 +353,87 @@ The pressure loss is proportional to the length.
 
 ## Practice questions
 
-??? question "Practice 1: The size of a pressure line"
-    === "US customary"
+Practice 1: The size of a pressure line
+{ .q-title }
 
-        A circuit carries 8 gpm. Use the guideline of 20 ft/s. Calculate the minimum inside diameter, and select from 1/4, 3/8, 1/2 and 5/8 in.
+=== "US customary"
 
+    A circuit carries 8 gpm. Use the guideline of 20 ft/s. Calculate the minimum inside diameter, and select from 1/4, 3/8, 1/2 and 5/8 in.
+
+    ??? question answer "Answer"
         \( Q = 8 \times 231 / 60 = 30.8 \) in³/s. \( A = 30.8 / 240 = 0.128 \) in². \( d = \sqrt{4 \times 0.128 / \pi} = 0.404 \) in. The size is 1/2 in.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A circuit carries 30 L/min. Use the guideline of 6 m/s. Calculate the minimum inside diameter, and select from 6.3, 10, 12.5 and 16 mm.
+    A circuit carries 30 L/min. Use the guideline of 6 m/s. Calculate the minimum inside diameter, and select from 6.3, 10, 12.5 and 16 mm.
 
+    ??? question answer "Answer"
         \( Q = 500{,}000 \) mm³/s. \( A = 500{,}000 / 6{,}000 = 83.3 \) mm². \( d = \sqrt{4 \times 83.3 / \pi} = 10.3 \) mm. The size is 12.5 mm.
 
-??? question "Practice 2: The order of the sizes"
-    Place these three lines of one pump in the order of their size, from the smallest to the largest: return line, pump inlet line, pressure line.
+Practice 2: The order of the sizes
+{ .q-title }
 
+Place these three lines of one pump in the order of their size, from the smallest to the largest: return line, pump inlet line, pressure line.
+
+??? question answer "Answer"
     Pressure line, return line, pump inlet line.
 
-??? question "Practice 3: Select by pressure"
-    === "US customary"
+Practice 3: Select by pressure
+{ .q-title }
 
-        A relief valve setting is 2,800 psi. Three hoses of the correct size are available, with working pressures of 2,250 psi, 3,000 psi and 4,000 psi. Which are suitable?
+=== "US customary"
 
+    A relief valve setting is 2,800 psi. Three hoses of the correct size are available, with working pressures of 2,250 psi, 3,000 psi and 4,000 psi. Which are suitable?
+
+    ??? question answer "Answer"
         The hose with 3,000 psi and the hose with 4,000 psi. The working pressure of 2,250 psi is below the highest pressure in the line.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A relief valve setting is 19 MPa. Three hoses of the correct size are available, with working pressures of 16 MPa, 21 MPa and 28 MPa. Which are suitable?
+    A relief valve setting is 19 MPa. Three hoses of the correct size are available, with working pressures of 16 MPa, 21 MPa and 28 MPa. Which are suitable?
 
+    ??? question answer "Answer"
         The hose with 21 MPa and the hose with 28 MPa. The working pressure of 16 MPa is below the highest pressure in the line.
 
-??? question "Practice 4: Use the nomogram"
-    === "US customary"
+Practice 4: Use the nomogram
+{ .q-title }
 
-        Use the nomogram. A pump delivers 20 gpm. Select each type of line in turn. Find the standard size for (a) the pressure line, (b) the return line and (c) the suction line.
+=== "US customary"
 
+    Use the nomogram. A pump delivers 20 gpm. Select each type of line in turn. Find the standard size for (a) the pressure line, (b) the return line and (c) the suction line.
+
+    ??? question answer "Answer"
         (a) 3/4 in (the minimum diameter is 0.64 in). (b) 1 in (0.90 in). (c) 1-1/2 in (1.43 in).
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        Use the nomogram. A pump delivers 80 L/min. Select each type of line in turn. Find the standard size for (a) the pressure line, (b) the return line and (c) the suction line.
+    Use the nomogram. A pump delivers 80 L/min. Select each type of line in turn. Find the standard size for (a) the pressure line, (b) the return line and (c) the suction line.
 
+    ??? question answer "Answer"
         (a) 19 mm (the minimum diameter is 16.8 mm). (b) 25 mm (23.8 mm). (c) 38 mm (37.6 mm).
 
-??? question "Practice 5: Use the animation"
-    Use the first animation with the start values for the flow rate and the length. Select the pressure line. By which factor does the pressure loss change from the start size to the next smaller size?
+Practice 5: Use the animation
+{ .q-title }
 
+Use the first animation with the start values for the flow rate and the length. Select the pressure line. By which factor does the pressure loss change from the start size to the next smaller size?
+
+??? question answer "Answer"
     In US customary units, from approximately 12 psi in the hose of 1/2 in to approximately 70 psi in the hose of 3/8 in: almost 6 times. In SI units, from approximately 93 kPa in the hose of 12.5 mm to approximately 414 kPa in the hose of 10 mm: more than 4 times. The factors differ because 10 mm is larger than 3/8 in.
 
-??? question "Practice 6: A replaced section"
-    The lift cylinders of a wide implement extend slowly. The hoses from the tractor are long, and a previous owner replaced one section by a smaller hose. Explain how this can cause the fault.
+Practice 6: A replaced section
+{ .q-title }
 
+The lift cylinders of a wide implement extend slowly. The hoses from the tractor are long, and a previous owner replaced one section by a smaller hose. Explain how this can cause the fault.
+
+??? question answer "Answer"
     The velocity in the small section is high, and its pressure loss is large. Less pressure remains at the cylinders, and the oil is hotter. If the pressure at the pump reaches the relief valve setting, a part of the flow rate leaves through the relief valve, so the cylinders extend more slowly. The section is replaced by a hose of the correct inside diameter.
 
-??? question "Practice 7: Explain"
-    A student states: "A hose with a higher pressure rating is always a better replacement." Give one reason why this can be incorrect.
+Practice 7: Explain
+{ .q-title }
 
+A student states: "A hose with a higher pressure rating is always a better replacement." Give one reason why this can be incorrect.
+
+??? question answer "Answer"
     The pressure rating states nothing about the inside diameter. A stronger hose with a smaller inside diameter increases the velocity and the pressure loss. A hose with more layers of wire is also stiffer and has a larger minimum bend radius, so its correct routing can be difficult.
 
 ## Challenge problem

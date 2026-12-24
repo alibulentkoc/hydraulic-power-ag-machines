@@ -162,19 +162,28 @@ The sequence valve does not confirm that the blade is in its place. The shop add
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Without a valve"
-    Two cylinders are connected directly to the same line. Cylinder 1 requires 500 psi (3.5 MPa) to move its load, and cylinder 2 requires 1,200 psi (8 MPa). Describe the motion, and state the pressure in the line during each part of it.
+Check your understanding 1: Without a valve
+{ .q-title }
 
+Two cylinders are connected directly to the same line. Cylinder 1 requires 500 psi (3.5 MPa) to move its load, and cylinder 2 requires 1,200 psi (8 MPa). Describe the motion, and state the pressure in the line during each part of it.
+
+??? question answer "Answer"
     Cylinder 1 moves first, and the pressure in the line is 500 psi (3.5 MPa). Cylinder 2 does not move. When cylinder 1 reaches its end, the pressure increases to 1,200 psi (8 MPa), and cylinder 2 moves.
 
-??? question "Check your understanding 2: A setting above the relief valve setting"
-    A technician sets a sequence valve to 2,800 psi (19 MPa) in a system with a relief valve setting of 2,500 psi (17.5 MPa). What does the operator observe?
+Check your understanding 2: A setting above the relief valve setting
+{ .q-title }
 
+A technician sets a sequence valve to 2,800 psi (19 MPa) in a system with a relief valve setting of 2,500 psi (17.5 MPa). What does the operator observe?
+
+??? question answer "Answer"
     The first cylinder moves and stops at its end. The pressure increases to 2,500 psi (17.5 MPa), and the relief valve opens. The sequence valve stays closed, so the second cylinder does not move. The full pump flow rate passes the relief valve and heats the oil.
 
-??? question "Check your understanding 3: No part in the fixture"
-    The operator starts the cycle of the grinding fixture without a part. Does the grinding wheel lower?
+Check your understanding 3: No part in the fixture
+{ .q-title }
 
+The operator starts the cycle of the grinding fixture without a part. Does the grinding wheel lower?
+
+??? question answer "Answer"
     Yes. The clamp cylinder reaches the end of its stroke, the pressure increases to the setting, and the sequence valve opens. The valve responds to the pressure and has no information about the part.
 
 ## What to remember
@@ -248,45 +257,62 @@ The valve responds to pressure only. A blocked jaw or an empty fixture gives the
 
 ## Practice questions
 
-??? question "Practice 1: A setting from a clamp force"
-    === "US customary"
+Practice 1: A setting from a clamp force
+{ .q-title }
 
-        A clamp cylinder has a bore of 2 in. The part requires a clamp force of 2,500 lb. Calculate the smallest pressure, and the setting with a margin of 20%.
+=== "US customary"
 
+    A clamp cylinder has a bore of 2 in. The part requires a clamp force of 2,500 lb. Calculate the smallest pressure, and the setting with a margin of 20%.
+
+    ??? question answer "Answer"
         \( A = 3.14 \) in². \( p = 2{,}500 / 3.14 = 796 \) psi. With the margin: \( 796 \times 1.2 = 955 \) psi, so a setting of approximately 1,000 psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A clamp cylinder has a bore of 50 mm. The part requires a clamp force of 11 kN. Calculate the smallest pressure, and the setting with a margin of 20%.
+    A clamp cylinder has a bore of 50 mm. The part requires a clamp force of 11 kN. Calculate the smallest pressure, and the setting with a margin of 20%.
 
+    ??? question answer "Answer"
         \( A = 1{,}963 \) mm². \( p = 11{,}000 / 1{,}963 = 5.6 \) MPa. With the margin: \( 5.6 \times 1.2 = 6.7 \) MPa, so a setting of approximately 7 MPa.
 
-??? question "Practice 2: The clamp force at two moments"
-    === "US customary"
+Practice 2: The clamp force at two moments
+{ .q-title }
 
-        A clamp cylinder has a bore of 2.5 in. The sequence valve is set at 800 psi, and the relief valve setting is 2,000 psi. Calculate the clamp force (a) when the second cylinder starts and (b) when both cylinders are at their ends.
+=== "US customary"
 
+    A clamp cylinder has a bore of 2.5 in. The sequence valve is set at 800 psi, and the relief valve setting is 2,000 psi. Calculate the clamp force (a) when the second cylinder starts and (b) when both cylinders are at their ends.
+
+    ??? question answer "Answer"
         \( A = 4.91 \) in². (a) \( 800 \times 4.91 = 3{,}930 \) lb. (b) \( 2{,}000 \times 4.91 = 9{,}820 \) lb.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A clamp cylinder has a bore of 63 mm. The sequence valve is set at 5.5 MPa, and the relief valve setting is 14 MPa. Calculate the clamp force (a) when the second cylinder starts and (b) when both cylinders are at their ends.
+    A clamp cylinder has a bore of 63 mm. The sequence valve is set at 5.5 MPa, and the relief valve setting is 14 MPa. Calculate the clamp force (a) when the second cylinder starts and (b) when both cylinders are at their ends.
 
+    ??? question answer "Answer"
         \( A = 3{,}117 \) mm². (a) \( 5.5 \times 3{,}117 = 17{,}100 \) N, which is 17.1 kN. (b) \( 14 \times 3{,}117 = 43{,}600 \) N, which is 43.6 kN.
 
-??? question "Practice 3: The permitted range"
-    The first cylinder of a machine requires 400 psi (3 MPa) to move, and 1,100 psi (7.5 MPa) for its required force. The relief valve setting is 2,250 psi (15.5 MPa). State the range within which the setting of the sequence valve must be, and explain each limit.
+Practice 3: The permitted range
+{ .q-title }
 
+The first cylinder of a machine requires 400 psi (3 MPa) to move, and 1,100 psi (7.5 MPa) for its required force. The relief valve setting is 2,250 psi (15.5 MPa). State the range within which the setting of the sequence valve must be, and explain each limit.
+
+??? question answer "Answer"
     Above 1,100 psi (7.5 MPa), with a margin, so that the required force is reached before the second motion starts. This is also above the 400 psi (3 MPa) that moves the first cylinder. Clearly below 2,250 psi (15.5 MPa), so that the sequence valve opens before the relief valve.
 
-??? question "Practice 4: The check valve"
-    A sequence valve is installed without its check valve in parallel. Describe the fault that the operator observes.
+Practice 4: The check valve
+{ .q-title }
 
+A sequence valve is installed without its check valve in parallel. Describe the fault that the operator observes.
+
+??? question answer "Answer"
     The forward cycle is normal. In the return, the oil of the second cylinder cannot pass the closed sequence valve in the reverse direction, so the second cylinder does not return, or it returns only when the pressure in its line forces the valve open.
 
-??? question "Practice 5: Three motions"
-    A machine must (1) clamp a part, (2) lower a tool and (3) eject the part, in this order, from one line. How many sequence valves does it require, and how do their settings compare?
+Practice 5: Three motions
+{ .q-title }
 
+A machine must (1) clamp a part, (2) lower a tool and (3) eject the part, in this order, from one line. How many sequence valves does it require, and how do their settings compare?
+
+??? question answer "Answer"
     Two. The first is in the line to the second cylinder, and the second is in the line to the third cylinder. The setting of the second valve is higher than the setting of the first, and both are below the relief valve setting.
 
 ## Challenge problem

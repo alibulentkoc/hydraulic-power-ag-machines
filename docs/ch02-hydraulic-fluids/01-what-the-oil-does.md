@@ -185,19 +185,28 @@ The correct response to a cold start is patience. The operator lets the engine r
 
 ## Check your understanding
 
-??? question "Check your understanding 1: \"Oil is oil\""
-    A neighbor states that any clean oil can be used in the hydraulic system of a tractor, because "oil is oil". Give two functions of the fluid that this statement ignores.
+Check your understanding 1: "Oil is oil"
+{ .q-title }
 
+A neighbor states that any clean oil can be used in the hydraulic system of a tractor, because "oil is oil". Give two functions of the fluid that this statement ignores.
+
+??? question answer "Answer"
     On most tractors the same fluid lubricates the gears and gives the wet brakes and clutches the correct friction. It also contains the additives that protect the pump from wear and the metal from corrosion. A fluid with the wrong viscosity or the wrong additives can perform one function and fail in the others.
 
-??? question "Check your understanding 2: Two properties"
-    Two oils have the same viscosity at 104 °F (40 °C). Oil A has a viscosity index of 95, and oil B has a viscosity index of 150. Which oil is thicker on a cold morning, and which oil is thicker when the system is hot?
+Check your understanding 2: Two properties
+{ .q-title }
 
+Two oils have the same viscosity at 104 °F (40 °C). Oil A has a viscosity index of 95, and oil B has a viscosity index of 150. Which oil is thicker on a cold morning, and which oil is thicker when the system is hot?
+
+??? question answer "Answer"
     Oil A is thicker on the cold morning and thinner when the system is hot. A higher viscosity index means a smaller change of viscosity with temperature, so oil B stays closer to its value at 104 °F (40 °C) in both directions.
 
-??? question "Check your understanding 3: The lowest point"
-    Water enters a reservoir through a damaged breather cap. Where does it collect, and which property explains this?
+Check your understanding 3: The lowest point
+{ .q-title }
 
+Water enters a reservoir through a damaged breather cap. Where does it collect, and which property explains this?
+
+??? question answer "Answer"
     At the bottom, at the drain plug. Water has a higher density than oil, and an oil with good demulsibility separates from the water.
 
 ## What to remember
@@ -270,45 +279,62 @@ This fluid lubricates the gears, gives the brakes and clutches the correct frict
 
 ## Practice questions
 
-??? question "Practice 1: Function and failure"
-    For each observation, name the function of the oil that has failed: (a) the oil in the reservoir is too hot to touch, (b) metal particles are in the oil of a nearly new pump, (c) rust is on the inside of the reservoir cover.
+Practice 1: Function and failure
+{ .q-title }
 
+For each observation, name the function of the oil that has failed: (a) the oil in the reservoir is too hot to touch, (b) metal particles are in the oil of a nearly new pump, (c) rust is on the inside of the reservoir cover.
+
+??? question answer "Answer"
     (a) Remove heat. (b) Lubricate. (c) Protect from corrosion.
 
-??? question "Practice 2: Expansion"
-    === "US customary"
+Practice 2: Expansion
+{ .q-title }
 
-        A log splitter holds 6 gal of oil. The oil warms from 30 °F to 150 °F. Calculate the increase in volume, with an expansion of 0.04% for each °F.
+=== "US customary"
 
+    A log splitter holds 6 gal of oil. The oil warms from 30 °F to 150 °F. Calculate the increase in volume, with an expansion of 0.04% for each °F.
+
+    ??? question answer "Answer"
         \( \Delta V = 6 \times 0.0004 \times 120 = 0.29 \) gal, which is approximately 2.3 pints.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A log splitter holds 24 L of oil. The oil warms from 0 °C to 65 °C. Calculate the increase in volume, with an expansion of 0.07% for each °C.
+    A log splitter holds 24 L of oil. The oil warms from 0 °C to 65 °C. Calculate the increase in volume, with an expansion of 0.07% for each °C.
 
+    ??? question answer "Answer"
         \( \Delta V = 24 \times 0.0007 \times 65 = 1.1 \) L.
 
-??? question "Practice 3: Weight of the oil"
-    === "US customary"
+Practice 3: Weight of the oil
+{ .q-title }
 
-        A drum contains 55 gal of hydraulic oil with a density of 7.3 lb/gal. Calculate the weight of the oil. Water has a density of 8.34 lb/gal. Calculate the specific gravity of the oil.
+=== "US customary"
 
+    A drum contains 55 gal of hydraulic oil with a density of 7.3 lb/gal. Calculate the weight of the oil. Water has a density of 8.34 lb/gal. Calculate the specific gravity of the oil.
+
+    ??? question answer "Answer"
         \( 55 \times 7.3 = 402 \) lb. The specific gravity is \( 7.3 / 8.34 = 0.88 \).
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A drum contains 208 L of hydraulic oil with a density of 0.87 kg/L. Calculate the mass of the oil. Water has a density of 1.00 kg/L. State the specific gravity of the oil.
+    A drum contains 208 L of hydraulic oil with a density of 0.87 kg/L. Calculate the mass of the oil. Water has a density of 1.00 kg/L. State the specific gravity of the oil.
 
+    ??? question answer "Answer"
         \( 208 \times 0.87 = 181 \) kg. The specific gravity is 0.87.
 
-??? question "Practice 4: Select the fluid"
-    Name a suitable type of fluid for each machine: (a) a log splitter with its own reservoir, (b) a tractor with one oil for the transmission and the hydraulic system, (c) a harvester that works in a stream bed, (d) a press beside a furnace.
+Practice 4: Select the fluid
+{ .q-title }
 
+Name a suitable type of fluid for each machine: (a) a log splitter with its own reservoir, (b) a tractor with one oil for the transmission and the hydraulic system, (c) a harvester that works in a stream bed, (d) a press beside a furnace.
+
+??? question answer "Answer"
     (a) Anti-wear hydraulic oil. (b) Tractor hydraulic and transmission fluid. (c) Biodegradable fluid. (d) Fire-resistant fluid. In each case the manual of the machine has the final word.
 
-??? question "Practice 5: Old oil"
-    The oil of a machine looks clear after 3,000 hours of operation, and the owner decides not to change it. Give one reason for the change that the appearance does not show.
+Practice 5: Old oil
+{ .q-title }
 
+The oil of a machine looks clear after 3,000 hours of operation, and the owner decides not to change it. Give one reason for the change that the appearance does not show.
+
+??? question answer "Answer"
     The additives are consumed in service. Oil with exhausted anti-wear and anti-oxidation additives can look clear and still protect the pump poorly.
 
 ## Challenge problem

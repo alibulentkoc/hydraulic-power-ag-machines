@@ -229,24 +229,36 @@ The precharge pressure determines the gas volume at the working pressures. The t
 
 ## Check your understanding
 
-??? question "Check your understanding 1: The poppet valve"
-    State the function of the poppet valve at the oil port of a bladder accumulator, and the condition in which it is closed.
+Check your understanding 1: The poppet valve
+{ .q-title }
 
+State the function of the poppet valve at the oil port of a bladder accumulator, and the condition in which it is closed.
+
+??? question answer "Answer"
     It prevents the bladder from being pushed out through the oil port. It is closed when the accumulator contains no oil: the bladder then fills the whole shell and pushes the poppet onto its seat.
 
-??? question "Check your understanding 2: Absolute pressures"
-    A student calculates a gas volume with gauge pressures of 100 psi (0.7 MPa) and 300 psi (2.1 MPa), and obtains one third of the first volume. Is the result exact?
+Check your understanding 2: Absolute pressures
+{ .q-title }
 
+A student calculates a gas volume with gauge pressures of 100 psi (0.7 MPa) and 300 psi (2.1 MPa), and obtains one third of the first volume. Is the result exact?
+
+??? question answer "Answer"
     No. With absolute pressures, the ratio is 114.7 / 314.7 = 0.36 (0.8 / 2.2 = 0.36), not 0.33. At low pressures, the pressure of the atmosphere is a considerable part of the absolute pressure, and the error with gauge pressures is large.
 
-??? question "Check your understanding 3: Fast and slow"
-    Why does an accumulator deliver less oil between the same two pressures during a fast discharge?
+Check your understanding 3: Fast and slow
+{ .q-title }
 
+Why does an accumulator deliver less oil between the same two pressures during a fast discharge?
+
+??? question answer "Answer"
     The gas does work as it expands and becomes colder, because there is no time for heat to enter. A colder gas has a lower pressure at the same volume. The minimum pressure is therefore reached at a smaller gas volume, after less oil has left.
 
-??? question "Check your understanding 4: A low precharge pressure"
-    An accumulator supplies a brake circuit. Its precharge pressure has fallen to one half of the specified value. State the effect on the number of brake applications that are possible with the engine stopped.
+Check your understanding 4: A low precharge pressure
+{ .q-title }
 
+An accumulator supplies a brake circuit. Its precharge pressure has fallen to one half of the specified value. State the effect on the number of brake applications that are possible with the engine stopped.
+
+??? question answer "Answer"
     The number is smaller. With a lower precharge pressure, the gas volume between the two working pressures is smaller, so the usable volume of oil is smaller.
 
 ## What to remember
@@ -333,66 +345,88 @@ A value slightly below the minimum pressure keeps a small quantity of oil in the
 
 ## Practice questions
 
-??? question "Practice 1: The oil in an accumulator"
-    === "US customary"
+Practice 1: The oil in an accumulator
+{ .q-title }
 
-        An accumulator has a gas volume of 58 in³ (1 qt) and a precharge pressure of 500 psi. It is charged slowly to 1,500 psi. Calculate the gas volume and the volume of oil.
+=== "US customary"
 
+    An accumulator has a gas volume of 58 in³ (1 qt) and a precharge pressure of 500 psi. It is charged slowly to 1,500 psi. Calculate the gas volume and the volume of oil.
+
+    ??? question answer "Answer"
         The absolute pressures are 514.7 psi and 1,514.7 psi. \( V = 58 \times 514.7 / 1{,}514.7 = 19.7 \) in³. The volume of oil is \( 58 - 19.7 = 38.3 \) in³.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        An accumulator has a gas volume of 1 L and a precharge pressure of 3.5 MPa. It is charged slowly to 10 MPa. Calculate the gas volume and the volume of oil.
+    An accumulator has a gas volume of 1 L and a precharge pressure of 3.5 MPa. It is charged slowly to 10 MPa. Calculate the gas volume and the volume of oil.
 
+    ??? question answer "Answer"
         The absolute pressures are 3.6 MPa and 10.1 MPa. \( V = 1 \times 3.6 / 10.1 = 0.356 \) L. The volume of oil is \( 1 - 0.356 = 0.644 \) L.
 
-??? question "Practice 2: The usable volume, slow"
-    === "US customary"
+Practice 2: The usable volume, slow
+{ .q-title }
 
-        An accumulator of 231 in³ has a precharge pressure of 1,350 psi. The working pressures are 1,500 psi and 3,000 psi. Calculate the usable volume for a slow discharge.
+=== "US customary"
 
+    An accumulator of 231 in³ has a precharge pressure of 1,350 psi. The working pressures are 1,500 psi and 3,000 psi. Calculate the usable volume for a slow discharge.
+
+    ??? question answer "Answer"
         The absolute pressures are 1,364.7, 1,514.7 and 3,014.7 psi. \( V_1 = 231 \times 1{,}364.7 / 1{,}514.7 = 208.1 \) in³. \( V_2 = 231 \times 1{,}364.7 / 3{,}014.7 = 104.6 \) in³. \( \Delta V = 103.5 \) in³.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        An accumulator of 4 L has a precharge pressure of 9 MPa. The working pressures are 10 MPa and 20 MPa. Calculate the usable volume for a slow discharge.
+    An accumulator of 4 L has a precharge pressure of 9 MPa. The working pressures are 10 MPa and 20 MPa. Calculate the usable volume for a slow discharge.
 
+    ??? question answer "Answer"
         The absolute pressures are 9.1, 10.1 and 20.1 MPa. \( V_1 = 4 \times 9.1 / 10.1 = 3.60 \) L. \( V_2 = 4 \times 9.1 / 20.1 = 1.81 \) L. \( \Delta V = 1.79 \) L.
 
-??? question "Practice 3: The usable volume, fast"
-    === "US customary"
+Practice 3: The usable volume, fast
+{ .q-title }
 
-        Calculate the usable volume of the accumulator of Practice 2 for a fast discharge.
+=== "US customary"
 
+    Calculate the usable volume of the accumulator of Practice 2 for a fast discharge.
+
+    ??? question answer "Answer"
         \( V_1 = 104.6 \times (3{,}014.7 / 1{,}514.7)^{0.714} = 104.6 \times 1.635 = 171.0 \) in³. \( \Delta V = 171.0 - 104.6 = 66.4 \) in³.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        Calculate the usable volume of the accumulator of Practice 2 for a fast discharge.
+    Calculate the usable volume of the accumulator of Practice 2 for a fast discharge.
 
+    ??? question answer "Answer"
         \( V_1 = 1.81 \times (20.1 / 10.1)^{0.714} = 1.81 \times 1.635 = 2.96 \) L. \( \Delta V = 2.96 - 1.81 = 1.15 \) L.
 
-??? question "Practice 4: The precharge pressure at a higher temperature"
-    === "US customary"
+Practice 4: The precharge pressure at a higher temperature
+{ .q-title }
 
-        The precharge pressure of an accumulator is 1,000 psi at 70 °F. Estimate it at 140 °F. The absolute temperature in degrees Rankine is the temperature in °F plus 459.67.
+=== "US customary"
 
+    The precharge pressure of an accumulator is 1,000 psi at 70 °F. Estimate it at 140 °F. The absolute temperature in degrees Rankine is the temperature in °F plus 459.67.
+
+    ??? question answer "Answer"
         \( p = 1{,}014.7 \times 599.67 / 529.67 = 1{,}149 \) psi absolute, which is 1,134 psi gauge.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The precharge pressure of an accumulator is 7 MPa at 20 °C. Estimate it at 60 °C. The absolute temperature in kelvin is the temperature in °C plus 273.15.
+    The precharge pressure of an accumulator is 7 MPa at 20 °C. Estimate it at 60 °C. The absolute temperature in kelvin is the temperature in °C plus 273.15.
 
+    ??? question answer "Answer"
         \( p = 7.1 \times 333.15 / 293.15 = 8.07 \) MPa absolute, which is 7.97 MPa gauge.
 
-??? question "Practice 5: Select a type"
-    Select a type of accumulator for each application, and give one reason: (a) the ride control of a small loader, (b) a large stationary system that requires 50 gal (200 L) of oil in a few seconds, (c) a circuit in which the maximum pressure is eight times the minimum pressure.
+Practice 5: Select a type
+{ .q-title }
 
+Select a type of accumulator for each application, and give one reason: (a) the ride control of a small loader, (b) a large stationary system that requires 50 gal (200 L) of oil in a few seconds, (c) a circuit in which the maximum pressure is eight times the minimum pressure.
+
+??? question answer "Answer"
     (a) A diaphragm or a bladder accumulator: small, light, fast, without friction. (b) Piston accumulators, often with additional gas bottles: large volumes. (c) A piston accumulator: a bladder does not tolerate a ratio above approximately four.
 
-??? question "Practice 6: Use the animation"
-    With the start values, record the usable volume for precharge pressures of 50%, 70% and 90% of the minimum pressure, for a slow discharge. State the relation.
+Practice 6: Use the animation
+{ .q-title }
 
+With the start values, record the usable volume for precharge pressures of 50%, 70% and 90% of the minimum pressure, for a slow discharge. State the relation.
+
+??? question answer "Answer"
     In US customary units, 500, 700 and 900 psi give approximately 58, 81 and 103 in³. In SI units, 3.5, 5 and 6.5 MPa give approximately 1.01, 1.43 and 1.85 L. The usable volume is proportional to the absolute precharge pressure, as the equation for the usable volume states.
 
 ## Challenge problem

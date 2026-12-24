@@ -192,21 +192,30 @@ No single grade with a viscosity index of 100 covers this whole range. The owner
 
 ## Check your understanding
 
-??? question "Check your understanding 1: The grade number"
-    An oil has the grade ISO VG 68. What does the number state?
+Check your understanding 1: The grade number
+{ .q-title }
 
+An oil has the grade ISO VG 68. What does the number state?
+
+??? question answer "Answer"
     The kinematic viscosity of the oil is approximately 68 cSt at 40 °C (104 °F).
 
     The viscosity has this value only at that temperature. It is much higher when the oil is cold and much lower when the oil is hot.
 
-??? question "Check your understanding 2: Two units"
-    A data sheet states 46 cSt, and a laboratory report for the same oil at the same temperature states 40 cP. Do the two values disagree?
+Check your understanding 2: Two units
+{ .q-title }
 
+A data sheet states 46 cSt, and a laboratory report for the same oil at the same temperature states 40 cP. Do the two values disagree?
+
+??? question answer "Answer"
     No. Centistokes are kinematic viscosity, and centipoise are dynamic viscosity. With a density of 0.87 g/mL, \( \mu = \nu \times \rho = 46 \times 0.87 = 40 \) cP.
 
-??? question "Check your understanding 3: The hot afternoon"
-    A loader holds a raised load. The oil is very hot, and the load drifts more quickly than in the morning. Explain the observation with viscosity.
+Check your understanding 3: The hot afternoon
+{ .q-title }
 
+A loader holds a raised load. The oil is very hot, and the load drifts more quickly than in the morning. Explain the observation with viscosity.
+
+??? question answer "Answer"
     The hot oil has a low viscosity. More oil leaks through the clearances of the valve that holds the load and past the seals, so the oil leaves the cylinders more quickly, and the load drifts more quickly.
 
 ## What to remember
@@ -279,55 +288,75 @@ The same oil has very different viscosities at different temperatures and in dif
 
 ## Practice questions
 
-??? question "Practice 1: Read the chart"
-    === "US customary"
+Practice 1: Read the chart
+{ .q-title }
 
-        Use the chart. (a) What is the viscosity of ISO VG 46 at 104 °F? (b) What is the approximate viscosity of ISO VG 68 at 140 °F? (c) Is ISO VG 68 at 140 °F in the running range of 13 to 80 cSt?
+=== "US customary"
 
+    Use the chart. (a) What is the viscosity of ISO VG 46 at 104 °F? (b) What is the approximate viscosity of ISO VG 68 at 140 °F? (c) Is ISO VG 68 at 140 °F in the running range of 13 to 80 cSt?
+
+    ??? question answer "Answer"
         (a) 46 cSt. (b) Approximately 28 cSt. (c) Yes.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        Use the chart. (a) What is the viscosity of ISO VG 46 at 40 °C? (b) What is the approximate viscosity of ISO VG 68 at 60 °C? (c) Is ISO VG 68 at 60 °C in the running range of 13 to 80 cSt?
+    Use the chart. (a) What is the viscosity of ISO VG 46 at 40 °C? (b) What is the approximate viscosity of ISO VG 68 at 60 °C? (c) Is ISO VG 68 at 60 °C in the running range of 13 to 80 cSt?
 
+    ??? question answer "Answer"
         (a) 46 cSt. (b) Approximately 28 cSt. (c) Yes.
 
-??? question "Practice 2: A cold start"
-    === "US customary"
+Practice 2: A cold start
+{ .q-title }
 
-        A machine with oil of grade ISO VG 68 is outdoors at 32 °F. Use the chart. Can the operator load the hydraulic system immediately?
+=== "US customary"
 
+    A machine with oil of grade ISO VG 68 is outdoors at 32 °F. Use the chart. Can the operator load the hydraulic system immediately?
+
+    ??? question answer "Answer"
         No. At 32 °F, ISO VG 68 has approximately 1,090 cSt, which is above the limit of 1,000 cSt of this example. The machine must warm up at low speed and without load.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A machine with oil of grade ISO VG 68 is outdoors at 0 °C. Use the chart. Can the operator load the hydraulic system immediately?
+    A machine with oil of grade ISO VG 68 is outdoors at 0 °C. Use the chart. Can the operator load the hydraulic system immediately?
 
+    ??? question answer "Answer"
         No. At 0 °C, ISO VG 68 has approximately 1,090 cSt, which is above the limit of 1,000 cSt of this example. The machine must warm up at low speed and without load.
 
-??? question "Practice 3: Dynamic and kinematic"
-    A hydraulic oil has 46 cSt at 40 °C (104 °F), and its density is 0.875 g/mL. (a) Calculate its dynamic viscosity in cP. (b) A rotational viscometer indicates 40 \( \text{mPa} \cdot \text{s} \) for the same oil at the same temperature. Do the values agree?
+Practice 3: Dynamic and kinematic
+{ .q-title }
 
+A hydraulic oil has 46 cSt at 40 °C (104 °F), and its density is 0.875 g/mL. (a) Calculate its dynamic viscosity in cP. (b) A rotational viscometer indicates 40 \( \text{mPa} \cdot \text{s} \) for the same oil at the same temperature. Do the values agree?
+
+??? question answer "Answer"
     (a) \( \mu = 46 \times 0.875 = 40.3 \) cP. (b) Yes. One \( \text{mPa} \cdot \text{s} \) is one cP, and 40 is within the accuracy of the measurement.
 
-??? question "Practice 4: Shear stress in a film"
-    === "US customary"
+Practice 4: Shear stress in a film
+{ .q-title }
 
-        A valve spool moves at 4 in/s in its bore. The oil film between them is 0.0004 in thick. The dynamic viscosity of the oil is 40 cP, which is \( 5.8 \times 10^{-6}\ \text{lb} \cdot \text{s/in}^2 \). Calculate the shear stress in the film.
+=== "US customary"
 
+    A valve spool moves at 4 in/s in its bore. The oil film between them is 0.0004 in thick. The dynamic viscosity of the oil is 40 cP, which is \( 5.8 \times 10^{-6}\ \text{lb} \cdot \text{s/in}^2 \). Calculate the shear stress in the film.
+
+    ??? question answer "Answer"
         \( \tau = \mu \times v / h = 5.8 \times 10^{-6} \times 4 / 0.0004 = 0.058 \) psi.
 
-    === "SI (metric)"
+        The shear stress is small. It becomes important when the oil is cold: at 100 times the viscosity, the same motion requires 100 times the force.
 
-        A valve spool moves at 100 mm/s in its bore. The oil film between them is 0.010 mm thick. The dynamic viscosity of the oil is 40 cP, which is \( 0.040\ \text{Pa} \cdot \text{s} \). Calculate the shear stress in the film.
+=== "SI (metric)"
 
+    A valve spool moves at 100 mm/s in its bore. The oil film between them is 0.010 mm thick. The dynamic viscosity of the oil is 40 cP, which is \( 0.040\ \text{Pa} \cdot \text{s} \). Calculate the shear stress in the film.
+
+    ??? question answer "Answer"
         \( v / h = 100 / 0.010 = 10{,}000 \) 1/s. \( \tau = \mu \times v / h = 0.040 \times 10{,}000 = 400 \) Pa.
 
-    The shear stress is small. It becomes important when the oil is cold: at 100 times the viscosity, the same motion requires 100 times the force.
+        The shear stress is small. It becomes important when the oil is cold: at 100 times the viscosity, the same motion requires 100 times the force.
 
-??? question "Practice 5: Saybolt seconds"
-    An old data sheet states the viscosity of an oil as 215 SUS at 100 °F. Is this oil closest to ISO VG 32, 46 or 68? Use the equation for a drain time above 100 s, and note that 100 °F is close to 40 °C.
+Practice 5: Saybolt seconds
+{ .q-title }
 
+An old data sheet states the viscosity of an oil as 215 SUS at 100 °F. Is this oil closest to ISO VG 32, 46 or 68? Use the equation for a drain time above 100 s, and note that 100 °F is close to 40 °C.
+
+??? question answer "Answer"
     \( \nu = 0.220 \times 215 - 135 / 215 = 47.3 - 0.6 = 46.7 \) cSt. The oil is closest to ISO VG 46.
 
 ## Challenge problem

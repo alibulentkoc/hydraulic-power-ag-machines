@@ -207,19 +207,28 @@ A larger pump does not give more force. The force is limited by the relief valve
 
 ## Check your understanding
 
-??? question "Check your understanding 1: A larger pump"
-    An owner replaces the 11 gpm (40 L/min) pump of a log splitter with a 22 gpm (80 L/min) pump on the same engine. The cylinder and the relief valve setting are unchanged. What changes: the largest force, the cycle time, or the power that the engine must supply at the relief valve setting?
+Check your understanding 1: A larger pump
+{ .q-title }
 
+An owner replaces the 11 gpm (40 L/min) pump of a log splitter with a 22 gpm (80 L/min) pump on the same engine. The cylinder and the relief valve setting are unchanged. What changes: the largest force, the cycle time, or the power that the engine must supply at the relief valve setting?
+
+??? question answer "Answer"
     The largest force does not change. The cycle time is one half. The power at the relief valve setting doubles, so the same engine may stall in a hard log.
 
-??? question "Check your understanding 2: The wedge stops"
-    The wedge enters a knotty log and stops. The engine continues to run, and a hiss comes from the valve. Describe the path of the oil, and state what becomes of the power of the pump.
+Check your understanding 2: The wedge stops
+{ .q-title }
 
+The wedge enters a knotty log and stops. The engine continues to run, and a hiss comes from the valve. Describe the path of the oil, and state what becomes of the power of the pump.
+
+??? question answer "Answer"
     The log requires a pressure above the relief valve setting. The relief valve is open, and the complete pump flow passes through it to the reservoir. The oil does no work on the log, so all of the hydraulic power is converted into heat in the oil.
 
-??? question "Check your understanding 3: Extend and retract"
-    The pump flow rate is the same in both directions. Why does the wedge retract faster than it extends?
+Check your understanding 3: Extend and retract
+{ .q-title }
 
+The pump flow rate is the same in both directions. Why does the wedge retract faster than it extends?
+
+??? question answer "Answer"
     During the retract stroke the oil acts on the annulus area, which is the area of the piston minus the area of the rod. The same flow rate fills this smaller volume in less time.
 
 ## What to remember
@@ -291,53 +300,71 @@ The largest force is the relief valve setting multiplied by the cross-sectional 
 
 ## Practice questions
 
-??? question "Practice 1: Speed and cycle time"
-    === "US customary"
+Practice 1: Speed and cycle time
+{ .q-title }
 
-        A log splitter has a cylinder with a bore of 4.5 in, a rod of 2 in and a stroke of 24 in. The pump delivers 16 gpm. Calculate (a) the extend speed, (b) the retract speed and (c) the time of one cycle.
+=== "US customary"
 
+    A log splitter has a cylinder with a bore of 4.5 in, a rod of 2 in and a stroke of 24 in. The pump delivers 16 gpm. Calculate (a) the extend speed, (b) the retract speed and (c) the time of one cycle.
+
+    ??? question answer "Answer"
         \( Q = 16 \times 231 / 60 = 61.6 \) in³/s. The piston area is 15.90 in², and the annulus area is \( 15.90 - 3.14 = 12.76 \) in². (a) \( 61.6 / 15.90 = 3.9 \) in/s. (b) \( 61.6 / 12.76 = 4.8 \) in/s. (c) \( 24 / 3.87 + 24 / 4.83 = 6.2 + 5.0 = 11.2 \) s.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A log splitter has a cylinder with a bore of 110 mm, a rod of 50 mm and a stroke of 600 mm. The pump delivers 60 L/min. Calculate (a) the extend speed, (b) the retract speed and (c) the time of one cycle.
+    A log splitter has a cylinder with a bore of 110 mm, a rod of 50 mm and a stroke of 600 mm. The pump delivers 60 L/min. Calculate (a) the extend speed, (b) the retract speed and (c) the time of one cycle.
 
+    ??? question answer "Answer"
         \( Q = 60 / 60 = 1.0 \) L/s, which is 1,000 cm³/s. The piston area is 95.0 cm², and the annulus area is \( 95.0 - 19.6 = 75.4 \) cm². (a) \( 1{,}000 / 95.0 = 10.5 \) cm/s. (b) \( 1{,}000 / 75.4 = 13.3 \) cm/s. (c) \( 60 / 10.5 + 60 / 13.3 = 5.7 + 4.5 = 10.2 \) s.
 
-??? question "Practice 2: Power at the relief valve setting"
-    === "US customary"
+Practice 2: Power at the relief valve setting
+{ .q-title }
 
-        A single-stage pump delivers 8 gpm, and the relief valve setting is 3,000 psi. Calculate the hydraulic power at this setting.
+=== "US customary"
 
+    A single-stage pump delivers 8 gpm, and the relief valve setting is 3,000 psi. Calculate the hydraulic power at this setting.
+
+    ??? question answer "Answer"
         \( Q = 8 \times 231 / 60 = 30.8 \) in³/s. \( P = 3{,}000 \times 30.8 = 92{,}400\ \text{in} \cdot \text{lb/s} \). \( 92{,}400 / 6{,}600 = 14 \) hp.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A single-stage pump delivers 30 L/min, and the relief valve setting is 20 MPa. Calculate the hydraulic power at this setting.
+    A single-stage pump delivers 30 L/min, and the relief valve setting is 20 MPa. Calculate the hydraulic power at this setting.
 
+    ??? question answer "Answer"
         \( Q = 30 / 60{,}000 = 0.0005 \) m³/s. \( P = 20{,}000{,}000 \times 0.0005 = 10{,}000 \) W, which is 10 kW.
 
-??? question "Practice 3: A pump for a cycle time"
-    === "US customary"
+Practice 3: A pump for a cycle time
+{ .q-title }
 
-        The cylinder of a log splitter requires 480 in³ of oil for one cycle. The cycle must take 10 s, and the engine drives the pump at 3,400 rpm. Calculate (a) the flow rate in gpm and (b) the displacement of the pump.
+=== "US customary"
 
+    The cylinder of a log splitter requires 480 in³ of oil for one cycle. The cycle must take 10 s, and the engine drives the pump at 3,400 rpm. Calculate (a) the flow rate in gpm and (b) the displacement of the pump.
+
+    ??? question answer "Answer"
         (a) \( 480 / 10 = 48 \) in³/s, which is \( 48 \times 60 / 231 = 12.5 \) gpm. (b) \( 12.5 \times 231 / 3{,}400 = 0.85 \) in³/rev.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The cylinder of a log splitter requires 7.5 L of oil for one cycle. The cycle must take 10 s, and the engine drives the pump at 3,400 rpm. Calculate (a) the flow rate in L/min and (b) the displacement of the pump.
+    The cylinder of a log splitter requires 7.5 L of oil for one cycle. The cycle must take 10 s, and the engine drives the pump at 3,400 rpm. Calculate (a) the flow rate in L/min and (b) the displacement of the pump.
 
+    ??? question answer "Answer"
         (a) \( 7.5 / 10 = 0.75 \) L/s, which is 45 L/min. (b) \( 45{,}000 / 3{,}400 = 13.2 \) cm³/rev.
 
-??? question "Practice 4: More force"
-    An owner wants a log splitter to split larger logs. Name two changes that increase the largest force, and state the effect of each one on the cycle time with the same pump.
+Practice 4: More force
+{ .q-title }
 
+An owner wants a log splitter to split larger logs. Name two changes that increase the largest force, and state the effect of each one on the cycle time with the same pump.
+
+??? question answer "Answer"
     A cylinder with a larger bore increases the force at the same pressure. It requires more oil for each stroke, so the cycle takes longer. A higher relief valve setting increases the force without a change in the cycle time, but only within the pressure rating of every component, and it increases the power that the engine must supply.
 
-??? question "Practice 5: Two-stage pump"
-    The wedge of a log splitter with a two-stage pump moves quickly to the log, slows to approximately one quarter of its speed in a hard log, and returns quickly. Explain the three speeds.
+Practice 5: Two-stage pump
+{ .q-title }
 
+The wedge of a log splitter with a two-stage pump moves quickly to the log, slows to approximately one quarter of its speed in a hard log, and returns quickly. Explain the three speeds.
+
+??? question answer "Answer"
     The approach and the return take place at low pressure, so both sets of gears deliver oil and the flow rate is high. In the hard log the pressure exceeds the set value of the pump. The valve in the pump returns the oil of the large set to the inlet, and only the small set supplies the cylinder. The flow rate and the speed are approximately one quarter, and the engine can supply the high pressure.
 
 ## Challenge problem

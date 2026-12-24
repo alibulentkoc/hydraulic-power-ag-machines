@@ -191,23 +191,32 @@ The shaft speed in the equation is the speed of the pump shaft. On many machines
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Twice the shaft speed"
-    The shaft speed of a fixed displacement pump doubles. What happens to (a) the displacement and (b) the flow rate?
+Check your understanding 1: Twice the shaft speed
+{ .q-title }
 
+The shaft speed of a fixed displacement pump doubles. What happens to (a) the displacement and (b) the flow rate?
+
+??? question answer "Answer"
     (a) The displacement does not change. (b) The flow rate doubles.
 
     The displacement is the volume for one revolution, and it is a property of the pump. The flow rate is the displacement multiplied by the number of revolutions in each minute.
 
-??? question "Check your understanding 2: A blocked outlet"
-    A positive displacement pump operates, and its outlet line is closed. The circuit has no relief valve. What happens?
+Check your understanding 2: A blocked outlet
+{ .q-title }
 
+A positive displacement pump operates, and its outlet line is closed. The circuit has no relief valve. What happens?
+
+??? question answer "Answer"
     The pressure increases very rapidly until a component fails.
 
     Each volume of oil that enters the pump must leave it. Oil is nearly incompressible, so without a path the pressure increases until a hose, a seal, the housing or the drive breaks. A common incorrect answer is "the pump stops delivering oil and nothing else happens". That describes a centrifugal pump.
 
-??? question "Check your understanding 3: The inlet"
-    A student states: "The pump creates suction, and the suction pulls the oil up from the reservoir." Give a correct explanation.
+Check your understanding 3: The inlet
+{ .q-title }
 
+A student states: "The pump creates suction, and the suction pulls the oil up from the reservoir." Give a correct explanation.
+
+??? question answer "Answer"
     The chamber increases in volume and lowers the absolute pressure at the inlet. Atmospheric pressure on the oil in the reservoir is now the higher pressure, and it pushes the oil into the pump.
 
     The consequence is practical. The available pressure difference is limited to less than atmospheric pressure, so a pump cannot fill through a long, narrow or blocked inlet line, or with cold oil of high viscosity.
@@ -296,66 +305,88 @@ A mechanism changes the volume of its chambers while the pump operates.
 
 ## Practice questions
 
-??? question "Practice 1: Flow rate from displacement"
-    === "US customary"
+Practice 1: Flow rate from displacement
+{ .q-title }
 
-        A pump has a displacement of 2.3 in³/rev and rotates at 1,800 rpm. Calculate its theoretical flow rate in gpm.
+=== "US customary"
 
+    A pump has a displacement of 2.3 in³/rev and rotates at 1,800 rpm. Calculate its theoretical flow rate in gpm.
+
+    ??? question answer "Answer"
         \( Q = 2.3 \times 1{,}800 = 4{,}140 \) in³/min. \( 4{,}140 / 231 = 17.9 \) gpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A pump has a displacement of 40 cm³/rev and rotates at 1,800 rpm. Calculate its theoretical flow rate in L/min.
+    A pump has a displacement of 40 cm³/rev and rotates at 1,800 rpm. Calculate its theoretical flow rate in L/min.
 
+    ??? question answer "Answer"
         \( Q = 40 \times 1{,}800 = 72{,}000 \) cm³/min, which is 72 L/min.
 
-??? question "Practice 2: Select a displacement"
-    === "US customary"
+Practice 2: Select a displacement
+{ .q-title }
 
-        An implement requires 20 gpm. The pump shaft will rotate at 2,000 rpm. Calculate the displacement that is required.
+=== "US customary"
 
+    An implement requires 20 gpm. The pump shaft will rotate at 2,000 rpm. Calculate the displacement that is required.
+
+    ??? question answer "Answer"
         \( Q = 20 \times 231 = 4{,}620 \) in³/min. \( V_d = Q / N = 4{,}620 / 2{,}000 = 2.31 \) in³/rev. The next larger standard pump is selected.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        An implement requires 75 L/min. The pump shaft will rotate at 2,000 rpm. Calculate the displacement that is required.
+    An implement requires 75 L/min. The pump shaft will rotate at 2,000 rpm. Calculate the displacement that is required.
 
+    ??? question answer "Answer"
         \( Q = 75{,}000 \) cm³/min. \( V_d = Q / N = 75{,}000 / 2{,}000 = 37.5 \) cm³/rev. The next larger standard pump is selected.
 
-??? question "Practice 3: A tractor at two engine speeds"
-    === "US customary"
+Practice 3: A tractor at two engine speeds
+{ .q-title }
 
-        A tractor has a fixed displacement pump of 1.5 in³/rev that rotates at engine speed. Calculate the theoretical flow rate (a) at 2,200 rpm and (b) at a low idle of 900 rpm. (c) State the effect on the speed and on the largest force of a loader cylinder.
+=== "US customary"
 
+    A tractor has a fixed displacement pump of 1.5 in³/rev that rotates at engine speed. Calculate the theoretical flow rate (a) at 2,200 rpm and (b) at a low idle of 900 rpm. (c) State the effect on the speed and on the largest force of a loader cylinder.
+
+    ??? question answer "Answer"
         (a) \( 1.5 \times 2{,}200 / 231 = 14.3 \) gpm. (b) \( 1.5 \times 900 / 231 = 5.8 \) gpm. (c) At low idle each cylinder moves approximately 2.4 times slower. The largest force is the same, because the relief valve setting does not change.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A tractor has a fixed displacement pump of 25 cm³/rev that rotates at engine speed. Calculate the theoretical flow rate (a) at 2,200 rpm and (b) at a low idle of 900 rpm. (c) State the effect on the speed and on the largest force of a loader cylinder.
+    A tractor has a fixed displacement pump of 25 cm³/rev that rotates at engine speed. Calculate the theoretical flow rate (a) at 2,200 rpm and (b) at a low idle of 900 rpm. (c) State the effect on the speed and on the largest force of a loader cylinder.
 
+    ??? question answer "Answer"
         (a) \( 25 \times 2{,}200 / 1{,}000 = 55 \) L/min. (b) \( 25 \times 900 / 1{,}000 = 22.5 \) L/min. (c) At low idle each cylinder moves approximately 2.4 times slower. The largest force is the same, because the relief valve setting does not change.
 
-??? question "Practice 4: Displacement of a piston pump"
-    === "US customary"
+Practice 4: Displacement of a piston pump
+{ .q-title }
 
-        A pump has 9 pistons. Each piston has a diameter of 0.75 in and a stroke of 0.5 in. Calculate the displacement of the pump.
+=== "US customary"
 
+    A pump has 9 pistons. Each piston has a diameter of 0.75 in and a stroke of 0.5 in. Calculate the displacement of the pump.
+
+    ??? question answer "Answer"
         The cross-sectional area of one piston is \( \pi \times 0.75^2 / 4 = 0.442 \) in². One piston delivers \( 0.442 \times 0.5 = 0.221 \) in³ in each revolution. Nine pistons deliver \( 9 \times 0.221 = 1.99 \) in³/rev.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A pump has 9 pistons. Each piston has a diameter of 20 mm and a stroke of 12 mm. Calculate the displacement of the pump.
+    A pump has 9 pistons. Each piston has a diameter of 20 mm and a stroke of 12 mm. Calculate the displacement of the pump.
 
+    ??? question answer "Answer"
         The cross-sectional area of one piston is \( \pi \times 20^2 / 4 = 314 \) mm². One piston delivers \( 314 \times 12 = 3{,}770 \) mm³, which is 3.77 cm³, in each revolution. Nine pistons deliver \( 9 \times 3.77 = 33.9 \) cm³/rev.
 
-??? question "Practice 5: Which family?"
-    State the family, positive displacement or centrifugal, of each pump: (a) the pump that raises a loader, (b) the coolant pump of an engine, (c) the pump plunger of a bottle jack, (d) the pump that supplies the nozzles of a field sprayer.
+Practice 5: Which family?
+{ .q-title }
 
+State the family, positive displacement or centrifugal, of each pump: (a) the pump that raises a loader, (b) the coolant pump of an engine, (c) the pump plunger of a bottle jack, (d) the pump that supplies the nozzles of a field sprayer.
+
+??? question answer "Answer"
     (a) Positive displacement. (b) Centrifugal. (c) Positive displacement. (d) Centrifugal, on most sprayers.
 
-??? question "Practice 6: The nameplate"
-    Explain in two or three sentences why the nameplate of a pump states a displacement and not a flow rate.
+Practice 6: The nameplate
+{ .q-title }
 
+Explain in two or three sentences why the nameplate of a pump states a displacement and not a flow rate.
+
+??? question answer "Answer"
     The displacement is the volume that the pump delivers in one revolution of its shaft. It is a geometric property of the pump. The flow rate is the displacement multiplied by the shaft speed, and the shaft speed depends on the machine that drives the pump.
 
 ## Challenge problem

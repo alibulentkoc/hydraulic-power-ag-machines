@@ -181,19 +181,28 @@ On this tractor both symptoms were at different places, the loader and the rear 
 
 ## Check your understanding
 
-??? question "Check your understanding 1: A gauge on a closed line"
-    A mechanic connects a pressure gauge to a coupler, holds the lever and reads 2,500 psi (17.5 MPa), which is the specified relief valve setting. The mechanic concludes that the pump is in good condition. Is this conclusion justified?
+Check your understanding 1: A gauge on a closed line
+{ .q-title }
 
+A mechanic connects a pressure gauge to a coupler, holds the lever and reads 2,500 psi (17.5 MPa), which is the specified relief valve setting. The mechanic concludes that the pump is in good condition. Is this conclusion justified?
+
+??? question answer "Answer"
     No. With the line closed, the pump must only replace its internal leakage. A worn pump can do this, and the pressure still reaches the relief valve setting. The reading shows that the relief valve is correct. Only a flow rate under pressure shows the condition of the pump.
 
-??? question "Check your understanding 2: The load valve before the start"
-    Why must the load valve of a flow tester be open before the engine is started?
+Check your understanding 2: The load valve before the start
+{ .q-title }
 
+Why must the load valve of a flow tester be open before the engine is started?
+
+??? question answer "Answer"
     With a closed load valve, the pump starts against the full pressure, and at a place without a relief valve between the pump and the tester the pressure has no limit. With the load valve open, the pump starts at low pressure, and the technician increases the pressure in steps.
 
-??? question "Check your understanding 3: A test with cold oil"
-    A pump delivers 85% of its theoretical flow rate at the test pressure with oil at 50 °F (10 °C). The limit is 80%. Is the pump acceptable?
+Check your understanding 3: A test with cold oil
+{ .q-title }
 
+A pump delivers 85% of its theoretical flow rate at the test pressure with oil at 50 °F (10 °C). The limit is 80%. Is the pump acceptable?
+
+??? question answer "Answer"
     The test does not show it. Cold oil has a high viscosity and leaks less through the clearances. With oil at operating temperature the same pump delivers less, possibly below the limit. The test is repeated with warm oil.
 
 ## What to remember
@@ -267,53 +276,71 @@ The test showed that the pump and the relief valve supply the normal flow rate a
 
 ## Practice questions
 
-??? question "Practice 1: Evaluate a test"
-    === "US customary"
+Practice 1: Evaluate a test
+{ .q-title }
 
-        A pump has a theoretical flow rate of 20 gpm at the test speed. At the test pressure of 2,000 psi the flow meter indicates 17.4 gpm. The limit is 80%. Evaluate the pump.
+=== "US customary"
 
+    A pump has a theoretical flow rate of 20 gpm at the test speed. At the test pressure of 2,000 psi the flow meter indicates 17.4 gpm. The limit is 80%. Evaluate the pump.
+
+    ??? question answer "Answer"
         \( 17.4 / 20 = 0.87 \), which is 87%. This is above the limit of 80%. The pump is acceptable.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A pump has a theoretical flow rate of 75 L/min at the test speed. At the test pressure of 14 MPa the flow meter indicates 65 L/min. The limit is 80%. Evaluate the pump.
+    A pump has a theoretical flow rate of 75 L/min at the test speed. At the test pressure of 14 MPa the flow meter indicates 65 L/min. The limit is 80%. Evaluate the pump.
 
+    ??? question answer "Answer"
         \( 65 / 75 = 0.87 \), which is 87%. This is above the limit of 80%. The pump is acceptable.
 
-??? question "Practice 2: Name the fault"
-    A flow test gives these results: almost the theoretical flow rate from low pressure up to 1,600 psi (11 MPa), and a rapid decrease at this pressure. The specified relief valve setting is 2,500 psi (17.5 MPa). Name the fault, and state three possible causes.
+Practice 2: Name the fault
+{ .q-title }
 
+A flow test gives these results: almost the theoretical flow rate from low pressure up to 1,600 psi (11 MPa), and a rapid decrease at this pressure. The specified relief valve setting is 2,500 psi (17.5 MPa). Name the fault, and state three possible causes.
+
+??? question answer "Answer"
     The relief valve opens early. Its setting is too low, its spring is weak or broken, or a particle holds it open.
 
-??? question "Practice 3: The engine speed"
-    === "US customary"
+Practice 3: The engine speed
+{ .q-title }
 
-        A technician tests a pump of 1.5 in³/rev. The tachometer is not correct: the pump rotates at 1,800 rpm, and the technician believes that it rotates at 2,000 rpm. At the test pressure the flow meter indicates 10.5 gpm. Calculate the volumetric efficiency that the technician reports, and the correct value.
+=== "US customary"
 
+    A technician tests a pump of 1.5 in³/rev. The tachometer is not correct: the pump rotates at 1,800 rpm, and the technician believes that it rotates at 2,000 rpm. At the test pressure the flow meter indicates 10.5 gpm. Calculate the volumetric efficiency that the technician reports, and the correct value.
+
+    ??? question answer "Answer"
         Reported: the theoretical flow rate at 2,000 rpm is \( 1.5 \times 2{,}000 / 231 = 13.0 \) gpm, and \( 10.5 / 13.0 = 0.81 \). Correct: at 1,800 rpm it is \( 1.5 \times 1{,}800 / 231 = 11.7 \) gpm, and \( 10.5 / 11.7 = 0.90 \). The wrong speed makes a good pump appear worn.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A technician tests a pump of 25 cm³/rev. The tachometer is not correct: the pump rotates at 1,800 rpm, and the technician believes that it rotates at 2,000 rpm. At the test pressure the flow meter indicates 40 L/min. Calculate the volumetric efficiency that the technician reports, and the correct value.
+    A technician tests a pump of 25 cm³/rev. The tachometer is not correct: the pump rotates at 1,800 rpm, and the technician believes that it rotates at 2,000 rpm. At the test pressure the flow meter indicates 40 L/min. Calculate the volumetric efficiency that the technician reports, and the correct value.
 
+    ??? question answer "Answer"
         Reported: the theoretical flow rate at 2,000 rpm is 50 L/min, and \( 40 / 50 = 0.80 \). Correct: at 1,800 rpm it is 45 L/min, and \( 40 / 45 = 0.89 \). The wrong speed makes a good pump appear worn.
 
-??? question "Practice 4: Heat at the relief valve"
-    === "US customary"
+Practice 4: Heat at the relief valve
+{ .q-title }
 
-        A technician holds the load valve closed for one minute. The pump delivers 14 gpm through the relief valve at 2,500 psi. Calculate the power that is converted into heat.
+=== "US customary"
 
+    A technician holds the load valve closed for one minute. The pump delivers 14 gpm through the relief valve at 2,500 psi. Calculate the power that is converted into heat.
+
+    ??? question answer "Answer"
         \( Q = 14 \times 231 / 60 = 53.9 \) in³/s. \( P = 2{,}500 \times 53.9 = 134{,}750\ \text{in} \cdot \text{lb/s} \), which is \( 134{,}750 / 6{,}600 = 20.4 \) hp.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A technician holds the load valve closed for one minute. The pump delivers 52 L/min through the relief valve at 17.5 MPa. Calculate the power that is converted into heat.
+    A technician holds the load valve closed for one minute. The pump delivers 52 L/min through the relief valve at 17.5 MPa. Calculate the power that is converted into heat.
 
+    ??? question answer "Answer"
         \( Q = 52 / 60{,}000 = 0.000867 \) m³/s. \( P = 17{,}500{,}000 \times 0.000867 = 15{,}170 \) W, which is 15.2 kW.
 
-??? question "Practice 5: Two tests"
-    A test at the rear couplers shows 68% of the theoretical flow rate at the test pressure. A second test with the tester directly after the pump shows 91%. Where is the leakage?
+Practice 5: Two tests
+{ .q-title }
 
+A test at the rear couplers shows 68% of the theoretical flow rate at the test pressure. A second test with the tester directly after the pump shows 91%. Where is the leakage?
+
+??? question answer "Answer"
     The pump is in good condition. The oil is lost between the pump and the couplers: internal leakage in the tractor DCV (SCV), or in another component that is connected to the same pressure line.
 
 ## Challenge problem

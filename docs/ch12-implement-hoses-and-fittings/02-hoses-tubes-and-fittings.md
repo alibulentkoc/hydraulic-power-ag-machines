@@ -248,24 +248,36 @@ The hose is installed with slack, with a straight layline, with wide bends that 
 
 ## Check your understanding
 
-??? question "Check your understanding 1: A tube or a hose"
-    A line is 6 ft (2 m) long on a rigid loader arm, and it then connects to a cylinder that pivots as the arm moves. State where a tube is used and where a hose.
+Check your understanding 1: A tube or a hose
+{ .q-title }
 
+A line is 6 ft (2 m) long on a rigid loader arm, and it then connects to a cylinder that pivots as the arm moves. State where a tube is used and where a hose.
+
+??? question answer "Answer"
     A steel tube along the arm, and a hose for the last part to the cylinder. The tube is strong and durable where nothing moves. The hose permits the cylinder to pivot.
 
-??? question "Check your understanding 2: A leak at a fitting with a metal seat"
-    A fitting with a metal seat leaks slightly. A helper proposes to tighten it with as much torque as possible. Why is this not a solution?
+Check your understanding 2: A leak at a fitting with a metal seat
+{ .q-title }
 
+A fitting with a metal seat leaks slightly. A helper proposes to tighten it with as much torque as possible. Why is this not a solution?
+
+??? question answer "Answer"
     A metal seat seals when two smooth surfaces are in contact. If it leaks at the correct torque, the seat is scratched, contaminated or cracked. More torque can crack the flare or damage the thread, and it does not repair the seat. The pressure is released, the fitting is opened, and the seat is inspected.
 
-??? question "Check your understanding 3: The printed line"
-    The layline of an installed hose winds around the hose. State what this shows and the correction.
+Check your understanding 3: The printed line
+{ .q-title }
 
+The layline of an installed hose winds around the hose. State what this shows and the correction.
+
+??? question answer "Answer"
     The hose is twisted. One fitting is loosened, the hose turns until the layline is straight, and the fitting is tightened while a second wrench holds the hose end.
 
-??? question "Check your understanding 4: A correct rating, a short life"
-    A hose with the correct working pressure bursts after three months. Name four possible causes that are not the pressure.
+Check your understanding 4: A correct rating, a short life
+{ .q-title }
 
+A hose with the correct working pressure bursts after three months. Name four possible causes that are not the pressure.
+
+??? question answer "Answer"
     A twist, a bend that is tighter than the minimum bend radius or that begins at the fitting, a hose that is too short and pulls on its fittings, abrasion on an edge, and heat from the exhaust. Any four are correct.
 
 ## What to remember
@@ -352,55 +364,78 @@ A damaged seat does not seal with more torque.
 
 ## Practice questions
 
-??? question "Practice 1: Dash sizes"
-    (a) State the inside diameter of a -6 hose and of a -16 hose, in inches and in millimeters. (b) State the dash size of a hose with an inside diameter of 5/8 in. (c) A hose is marked DN 19. State its dash size.
+Practice 1: Dash sizes
+{ .q-title }
 
+(a) State the inside diameter of a -6 hose and of a -16 hose, in inches and in millimeters. (b) State the dash size of a hose with an inside diameter of 5/8 in. (c) A hose is marked DN 19. State its dash size.
+
+??? question answer "Answer"
     (a) -6 is 6/16 in, which is 3/8 in or 9.5 mm. -16 is 16/16 in, which is 1 in or 25.4 mm. (b) \( 0.625 \times 16 = 10 \), so -10. (c) -12, from Table 12.2-4.
 
-??? question "Practice 2: Read a layline"
-    A layline states: `MAKER NAME  SAE 100R1AT  -6  3/8 in  DN 10  WP 2,600 PSI (18 MPa)  4Q24`. (a) State the inside diameter. (b) State whether this hose is suitable for a line with a relief valve setting of 3,000 psi (21 MPa). (c) State the date of manufacture.
+Practice 2: Read a layline
+{ .q-title }
 
+A layline states: `MAKER NAME  SAE 100R1AT  -6  3/8 in  DN 10  WP 2,600 PSI (18 MPa)  4Q24`. (a) State the inside diameter. (b) State whether this hose is suitable for a line with a relief valve setting of 3,000 psi (21 MPa). (c) State the date of manufacture.
+
+??? question answer "Answer"
     (a) 3/8 in, approximately 10 mm. (b) No. Its working pressure of 2,600 psi (18 MPa) is below the highest pressure in the line. (c) The fourth quarter of 2024.
 
-??? question "Practice 3: A hose, a tube or a pipe"
-    Select a hose, a tube or a pipe for each line: (a) from a coupler of a tractor to the cylinder of an implement, (b) a fixed line along the frame of a sprayer, (c) a large return line of a stationary power unit in a shop.
+Practice 3: A hose, a tube or a pipe
+{ .q-title }
 
+Select a hose, a tube or a pipe for each line: (a) from a coupler of a tractor to the cylinder of an implement, (b) a fixed line along the frame of a sprayer, (c) a large return line of a stationary power unit in a shop.
+
+??? question answer "Answer"
     (a) A hose, because the implement moves in relation to the tractor. (b) A tube. (c) A pipe, or a large tube.
 
-??? question "Practice 4: The replacement"
-    Name four properties that a replacement hose must match.
+Practice 4: The replacement
+{ .q-title }
 
+Name four properties that a replacement hose must match.
+
+??? question answer "Answer"
     The inside diameter, the working pressure, the type of the fittings and the length. Its inner tube must also suit the type of oil and the temperature.
 
-??? question "Practice 5: Name the fault"
-    Name the fault of the routing in each case: (a) a hose is straight and tight when the cylinder is at full extension, (b) a hose has a sharp bend at the fitting, (c) the cover of a hose is worn through where it crosses a bracket.
+Practice 5: Name the fault
+{ .q-title }
 
+Name the fault of the routing in each case: (a) a hose is straight and tight when the cylinder is at full extension, (b) a hose has a sharp bend at the fitting, (c) the cover of a hose is worn through where it crosses a bracket.
+
+??? question answer "Answer"
     (a) Too short: no slack. (b) The bend is too tight, and it begins at the fitting. (c) Abrasion.
 
-??? question "Practice 6: Slack"
-    === "US customary"
+Practice 6: Slack
+{ .q-title }
 
-        The straight distance between two fittings is 45 in. Calculate the slack for an allowance of 4%.
+=== "US customary"
 
+    The straight distance between two fittings is 45 in. Calculate the slack for an allowance of 4%.
+
+    ??? question answer "Answer"
         \( 0.04 \times 45 = 1.8 \) in.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The straight distance between two fittings is 1,200 mm. Calculate the slack for an allowance of 4%.
+    The straight distance between two fittings is 1,200 mm. Calculate the slack for an allowance of 4%.
 
+    ??? question answer "Answer"
         \( 0.04 \times 1{,}200 = 48 \) mm.
 
-??? question "Practice 7: The rod-end hose"
-    === "US customary"
+Practice 7: The rod-end hose
+{ .q-title }
 
-        The relief valve setting of a tractor is 2,500 psi. The rod end of an implement cylinder can reach 3,330 psi when its return coupler is not seated (Lesson 12.1). Two hoses are available: one with a working pressure of 3,000 psi and one with 4,000 psi. Select one, and give the reason.
+=== "US customary"
 
+    The relief valve setting of a tractor is 2,500 psi. The rod end of an implement cylinder can reach 3,330 psi when its return coupler is not seated (Lesson 12.1). Two hoses are available: one with a working pressure of 3,000 psi and one with 4,000 psi. Select one, and give the reason.
+
+    ??? question answer "Answer"
         The hose with 4,000 psi. The working pressure of a hose is at least the highest pressure that can occur in its line, and at the rod end this is above the relief valve setting.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The relief valve setting of a tractor is 17.5 MPa. The rod end of an implement cylinder can reach 23.3 MPa when its return coupler is not seated (Lesson 12.1). Two hoses are available: one with a working pressure of 21 MPa and one with 28 MPa. Select one, and give the reason.
+    The relief valve setting of a tractor is 17.5 MPa. The rod end of an implement cylinder can reach 23.3 MPa when its return coupler is not seated (Lesson 12.1). Two hoses are available: one with a working pressure of 21 MPa and one with 28 MPa. Select one, and give the reason.
 
+    ??? question answer "Answer"
         The hose with 28 MPa. The working pressure of a hose is at least the highest pressure that can occur in its line, and at the rod end this is above the relief valve setting.
 
 ## Challenge problem

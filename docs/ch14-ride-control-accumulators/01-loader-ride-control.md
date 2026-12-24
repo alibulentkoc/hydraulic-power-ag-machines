@@ -171,24 +171,36 @@ The effect requires a correct precharge pressure. With a pressure at rest below 
 
 ## Check your understanding
 
-??? question "Check your understanding 1: The relief valve"
-    The relief valve setting of a loader is 2,500 psi (17.5 MPa). During travel over a bump, the pressure at the cap end of the lift cylinders reaches 2,800 psi (19 MPa). Why does the relief valve not open?
+Check your understanding 1: The relief valve
+{ .q-title }
 
+The relief valve setting of a loader is 2,500 psi (17.5 MPa). During travel over a bump, the pressure at the cap end of the lift cylinders reaches 2,800 psi (19 MPa). Why does the relief valve not open?
+
+??? question answer "Answer"
     The relief valve is connected to the pump line. In the center position, the DCV blocks the lines of the lift cylinders, so the relief valve is separated from the trapped oil and does not sense its pressure.
 
-??? question "Check your understanding 2: The rod end"
-    Why does the ride control valve connect the rod end of the lift cylinders to the reservoir?
+Check your understanding 2: The rod end
+{ .q-title }
 
+Why does the ride control valve connect the rod end of the lift cylinders to the reservoir?
+
+??? question answer "Answer"
     The rods move in and out while the load moves on the gas spring, so the volume of the rod end changes. Oil must enter and leave the rod end freely. With a blocked rod end, its trapped oil would prevent the motion, and the accumulator would have no effect.
 
-??? question "Check your understanding 3: An empty bucket"
-    The ride control of a loader is effective with a full bucket and has no effect with an empty bucket. The system has no fault. Explain.
+Check your understanding 3: An empty bucket
+{ .q-title }
 
+The ride control of a loader is effective with a full bucket and has no effect with an empty bucket. The system has no fault. Explain.
+
+??? question answer "Answer"
     With the empty bucket, the pressure at rest at the cap end is below the precharge pressure of the accumulator. The gas fills the whole vessel, no oil enters, and the oil in the cylinders is as rigid as without an accumulator.
 
-??? question "Check your understanding 4: After the engine is stopped"
-    A mechanic stops the engine of a loader with ride control and at once loosens a fitting at the accumulator line. State the hazard.
+Check your understanding 4: After the engine is stopped
+{ .q-title }
 
+A mechanic stops the engine of a loader with ride control and at once loosens a fitting at the accumulator line. State the hazard.
+
+??? question answer "Answer"
     The accumulator contains oil at pressure after the engine is stopped. The gas pushes this oil out through the loosened fitting as a jet, which can penetrate the skin. The arms are lowered, and the accumulator is discharged as the manual describes, before a fitting is loosened.
 
 ## What to remember
@@ -274,50 +286,70 @@ Oxygen or air in contact with oil at pressure can explode.
 
 ## Practice questions
 
-??? question "Practice 1: The pressure at a bump"
-    === "US customary"
+Practice 1: The pressure at a bump
+{ .q-title }
 
-        The pressure at rest in the lift cylinders is 900 psi. Calculate the pressure with trapped oil for an upward acceleration of 0.6 g and for a downward acceleration of 0.5 g.
+=== "US customary"
 
+    The pressure at rest in the lift cylinders is 900 psi. Calculate the pressure with trapped oil for an upward acceleration of 0.6 g and for a downward acceleration of 0.5 g.
+
+    ??? question answer "Answer"
         Upward: \( 900 \times (1 + 0.6) = 1{,}440 \) psi. Downward: \( 900 \times (1 - 0.5) = 450 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The pressure at rest in the lift cylinders is 6 MPa. Calculate the pressure with trapped oil for an upward acceleration of 0.6 g and for a downward acceleration of 0.5 g.
+    The pressure at rest in the lift cylinders is 6 MPa. Calculate the pressure with trapped oil for an upward acceleration of 0.6 g and for a downward acceleration of 0.5 g.
 
+    ??? question answer "Answer"
         Upward: \( 6 \times (1 + 0.6) = 9.6 \) MPa. Downward: \( 6 \times (1 - 0.5) = 3 \) MPa.
 
-??? question "Practice 2: The oil in the accumulator"
-    === "US customary"
+Practice 2: The oil in the accumulator
+{ .q-title }
 
-        An accumulator has a gas volume of 150 in³ and a precharge pressure of 500 psi. It is connected to a pressure of 800 psi. Calculate the gas volume and the volume of oil, with gauge pressures.
+=== "US customary"
 
+    An accumulator has a gas volume of 150 in³ and a precharge pressure of 500 psi. It is connected to a pressure of 800 psi. Calculate the gas volume and the volume of oil, with gauge pressures.
+
+    ??? question answer "Answer"
         \( V = 150 \times 500 / 800 = 93.8 \) in³. The volume of oil is \( 150 - 93.8 = 56.2 \) in³.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        An accumulator has a gas volume of 2.5 L and a precharge pressure of 3.5 MPa. It is connected to a pressure of 5.6 MPa. Calculate the gas volume and the volume of oil, with gauge pressures.
+    An accumulator has a gas volume of 2.5 L and a precharge pressure of 3.5 MPa. It is connected to a pressure of 5.6 MPa. Calculate the gas volume and the volume of oil, with gauge pressures.
 
+    ??? question answer "Answer"
         \( V = 2.5 \times 3.5 / 5.6 = 1.56 \) L. The volume of oil is \( 2.5 - 1.56 = 0.94 \) L.
 
-??? question "Practice 3: Effective or not"
-    An accumulator has a precharge pressure of 600 psi (4 MPa). State for each pressure at rest whether the ride control is effective: (a) 450 psi (3 MPa), (b) 825 psi (5.5 MPa), (c) 1,200 psi (8 MPa).
+Practice 3: Effective or not
+{ .q-title }
 
+An accumulator has a precharge pressure of 600 psi (4 MPa). State for each pressure at rest whether the ride control is effective: (a) 450 psi (3 MPa), (b) 825 psi (5.5 MPa), (c) 1,200 psi (8 MPa).
+
+??? question answer "Answer"
     (a) Not effective: the pressure is below the precharge pressure. (b) Effective. (c) Effective.
 
-??? question "Practice 4: Use the animation"
-    With a full bucket at the start value of the speed, record the highest pressure, the lowest pressure and the vertical motion of the bucket with the ride control off and on. State the reduction of the highest pressure in percent.
+Practice 4: Use the animation
+{ .q-title }
 
+With a full bucket at the start value of the speed, record the highest pressure, the lowest pressure and the vertical motion of the bucket with the ride control off and on. State the reduction of the highest pressure in percent.
+
+??? question answer "Answer"
     In US customary units: off approximately 2,360 psi, 0 psi and 3.4 in; on approximately 1,650 psi, 480 psi and 2.2 in. The highest pressure is lower by approximately 30%. In SI units: off approximately 15.6 MPa, 0 MPa and 85 mm; on approximately 11.1 MPa, 3.1 MPa and 56 mm, lower by approximately 29%.
 
-??? question "Practice 5: A harsh ride"
-    The ride control of an older loader has become less effective with a full bucket, although the valve operates. Name the probable cause, and explain it.
+Practice 5: A harsh ride
+{ .q-title }
 
+The ride control of an older loader has become less effective with a full bucket, although the valve operates. Name the probable cause, and explain it.
+
+??? question answer "Answer"
     The accumulator has lost a part of its precharge. With a low precharge pressure, the accumulator is almost full of oil at rest. The remaining volume of gas is small, so the spring is stiff, and the pressure rises steeply for a small motion of the rods.
 
-??? question "Practice 6: Ride control during loading"
-    Why is the ride control switched off while the loader fills its bucket from a pile?
+Practice 6: Ride control during loading
+{ .q-title }
 
+Why is the ride control switched off while the loader fills its bucket from a pile?
+
+??? question answer "Answer"
     With the ride control on, the arms rest on a gas spring, and the rod end is open to the reservoir. The bucket then yields under the force of the pile and does not follow the lever exactly. Digging and precise placement require the rigid connection of trapped oil.
 
 ## Challenge problem

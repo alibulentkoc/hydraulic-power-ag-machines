@@ -143,3 +143,48 @@ html { font-size: calc(125% * var(--hp-fs, 1)); }
 .chapter-list ul { list-style: none; margin-left: 0; padding-left: 0; }
 .md-typeset .chapter-list ul li { margin-left: 0; break-inside: avoid; }
 @media (min-width: 900px) { .chapter-list ul { columns: 2; column-gap: 2rem; } }
+
+/* Question and answer rows (instructor's choice, December 24, 2026): lines only, with a plus and a
+   minus. No box, no background color and no question mark. */
+.md-typeset details.question {
+  border: 0;
+  border-top: 1px solid #aeb6bd;
+  border-bottom: 1px solid #aeb6bd;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 1.1em 0;
+}
+.md-typeset details.question + details.question { margin-top: calc(-1.1em - 1px); }
+.md-typeset details.question > summary {
+  background: none;
+  margin: 0;
+  padding: 0.55em 2.2em 0.55em 0;
+}
+.md-typeset details.question > summary::before { display: none; }
+.md-typeset details.question > summary::after {
+  -webkit-mask-image: none;
+  mask-image: none;
+  background: none;
+  transform: none;
+  width: 1em;
+  height: auto;
+  top: 0.34em;
+  right: 0.3em;
+  content: "+";
+  color: #163F5C;
+  font-size: 1.35em;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+}
+.md-typeset details.question[open] > summary::after { content: "\2212"; }
+.md-typeset details.question[open] { padding-bottom: 0.5em; }
+/* A question that stands open on the page, with only its answer in a row below it. */
+.md-typeset .q-title { font-weight: 700; margin: 1.9em 0 0.2em; }
+.md-typeset .q-title + p { margin-top: 0; }
+.md-typeset details.question.answer { margin-top: 0.6em; border-top-color: #d5dade; border-bottom-color: #d5dade; }
+.md-typeset .tabbed-block > details.question.answer { max-width: 90ch; font-size: 17px; margin-bottom: 0.4em; }
+.md-typeset .q-title + .tabbed-set { margin-top: 0; max-width: none; }
+/* A formula that is wider than the screen scrolls in its own line. The page does not scroll sideways. */
+.md-typeset div.arithmatex { max-width: 100%; overflow-x: auto; overflow-y: hidden; }

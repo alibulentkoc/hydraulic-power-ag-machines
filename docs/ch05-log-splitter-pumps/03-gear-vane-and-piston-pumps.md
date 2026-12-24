@@ -207,23 +207,32 @@ These are theoretical flow rates, without internal leakage. In a real pump the c
 
 ## Check your understanding
 
-??? question "Check your understanding 1: The path through a gear pump"
-    A student draws the oil passing between the two gears, through the center of an external gear pump. What is incorrect?
+Check your understanding 1: The path through a gear pump
+{ .q-title }
 
+A student draws the oil passing between the two gears, through the center of an external gear pump. What is incorrect?
+
+??? question answer "Answer"
     The oil travels around the outside of each gear, between the teeth and the housing.
 
     At the center the teeth are in mesh. They fill the spaces, so no oil can pass. The mesh is the seal that prevents the oil at the outlet from returning to the inlet.
 
-??? question "Check your understanding 2: Zero angle"
-    The swashplate of a variable displacement piston pump is at an angle of zero, and the engine runs. (a) What is the flow rate? (b) Does this condition damage the pump?
+Check your understanding 2: Zero angle
+{ .q-title }
 
+The swashplate of a variable displacement piston pump is at an angle of zero, and the engine runs. (a) What is the flow rate? (b) Does this condition damage the pump?
+
+??? question answer "Answer"
     (a) Zero. (b) No. It is a normal operating condition of a variable displacement pump.
 
     The swashplate is perpendicular to the shaft, so the pistons do not move in and out, and the chambers do not change in volume.
 
-??? question "Check your understanding 3: Standby"
-    A fixed displacement pump and a pressure-compensated pump both operate while no actuator moves. Compare the outlet pressure and the flow rate of the two pumps.
+Check your understanding 3: Standby
+{ .q-title }
 
+A fixed displacement pump and a pressure-compensated pump both operate while no actuator moves. Compare the outlet pressure and the flow rate of the two pumps.
+
+??? question answer "Answer"
     The fixed displacement pump delivers its full flow rate. If the DCV gives this oil a path to the reservoir, the pressure is almost zero. The pressure-compensated pump holds its outlet pressure at the setting of its control and delivers almost no oil.
 
     In both cases the hydraulic power, which is the product of the pressure and the flow rate, is small. The fixed displacement pump converts a large power into heat only when its oil must pass through the relief valve.
@@ -306,58 +315,79 @@ The control reduces the swashplate angle to almost zero when the outlet pressure
 
 ## Practice questions
 
-??? question "Practice 1: Displacement of a gear pump"
-    === "US customary"
+Practice 1: Displacement of a gear pump
+{ .q-title }
 
-        The gears of an external gear pump have an outside diameter of 3 in, a root diameter of 2 in and a width of 1 in. Calculate (a) the displacement and (b) the theoretical flow rate at 1,800 rpm.
+=== "US customary"
 
+    The gears of an external gear pump have an outside diameter of 3 in, a root diameter of 2 in and a width of 1 in. Calculate (a) the displacement and (b) the theoretical flow rate at 1,800 rpm.
+
+    ??? question answer "Answer"
         (a) \( V_d = \frac{\pi}{4} \times (3^2 - 2^2) \times 1 = 3.93 \) in³/rev. (b) \( Q = 3.93 \times 1{,}800 / 231 = 30.6 \) gpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The gears of an external gear pump have an outside diameter of 75 mm, a root diameter of 50 mm and a width of 25 mm. Calculate (a) the displacement and (b) the theoretical flow rate at 1,800 rpm.
+    The gears of an external gear pump have an outside diameter of 75 mm, a root diameter of 50 mm and a width of 25 mm. Calculate (a) the displacement and (b) the theoretical flow rate at 1,800 rpm.
 
+    ??? question answer "Answer"
         (a) \( V_d = \frac{\pi}{4} \times (75^2 - 50^2) \times 25 = 61{,}360 \) mm³, which is 61.4 cm³/rev. (b) \( Q = 61.4 \times 1{,}800 / 1{,}000 = 110 \) L/min.
 
-??? question "Practice 2: Displacement of a vane pump"
-    === "US customary"
+Practice 2: Displacement of a vane pump
+{ .q-title }
 
-        A vane pump has a cam ring with an inside diameter of 3 in, a rotor with a diameter of 2.5 in and a width of 1.5 in. (a) What is the largest possible eccentricity? (b) Calculate the displacement at this eccentricity.
+=== "US customary"
 
+    A vane pump has a cam ring with an inside diameter of 3 in, a rotor with a diameter of 2.5 in and a width of 1.5 in. (a) What is the largest possible eccentricity? (b) Calculate the displacement at this eccentricity.
+
+    ??? question answer "Answer"
         (a) \( e = (3 - 2.5) / 2 = 0.25 \) in. (b) \( V_d = \frac{\pi}{2} \times (3 + 2.5) \times 0.25 \times 1.5 = 3.24 \) in³/rev.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A vane pump has a cam ring with an inside diameter of 75 mm, a rotor with a diameter of 63 mm and a width of 40 mm. (a) What is the largest possible eccentricity? (b) Calculate the displacement at this eccentricity.
+    A vane pump has a cam ring with an inside diameter of 75 mm, a rotor with a diameter of 63 mm and a width of 40 mm. (a) What is the largest possible eccentricity? (b) Calculate the displacement at this eccentricity.
 
+    ??? question answer "Answer"
         (a) \( e = (75 - 63) / 2 = 6 \) mm. (b) \( V_d = \frac{\pi}{2} \times (75 + 63) \times 6 \times 40 = 52{,}000 \) mm³, which is 52.0 cm³/rev.
 
-??? question "Practice 3: Flow rate at a reduced setting"
-    === "US customary"
+Practice 3: Flow rate at a reduced setting
+{ .q-title }
 
-        A variable displacement pump has a maximum displacement of 2.8 in³/rev. Its control sets it to 60% of the maximum, and the shaft rotates at 1,800 rpm. Calculate the theoretical flow rate.
+=== "US customary"
 
+    A variable displacement pump has a maximum displacement of 2.8 in³/rev. Its control sets it to 60% of the maximum, and the shaft rotates at 1,800 rpm. Calculate the theoretical flow rate.
+
+    ??? question answer "Answer"
         \( V_d = 0.60 \times 2.8 = 1.68 \) in³/rev. \( Q = 1.68 \times 1{,}800 / 231 = 13.1 \) gpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A variable displacement pump has a maximum displacement of 45 cm³/rev. Its control sets it to 60% of the maximum, and the shaft rotates at 1,800 rpm. Calculate the theoretical flow rate.
+    A variable displacement pump has a maximum displacement of 45 cm³/rev. Its control sets it to 60% of the maximum, and the shaft rotates at 1,800 rpm. Calculate the theoretical flow rate.
 
+    ??? question answer "Answer"
         \( V_d = 0.60 \times 45 = 27 \) cm³/rev. \( Q = 27 \times 1{,}800 / 1{,}000 = 48.6 \) L/min.
 
-??? question "Practice 4: Fixed or variable?"
-    State for each pump whether its displacement is fixed or can be variable: (a) external gear pump, (b) gerotor pump, (c) balanced vane pump, (d) unbalanced vane pump, (e) axial piston pump with a swashplate.
+Practice 4: Fixed or variable?
+{ .q-title }
 
+State for each pump whether its displacement is fixed or can be variable: (a) external gear pump, (b) gerotor pump, (c) balanced vane pump, (d) unbalanced vane pump, (e) axial piston pump with a swashplate.
+
+??? question answer "Answer"
     (a) Fixed. (b) Fixed. (c) Fixed. (d) Can be variable. (e) Fixed or variable, depending on whether the swashplate angle can be changed.
 
-??? question "Practice 5: Half the angle"
-    The swashplate angle of an axial piston pump is reduced from 16 degrees to 8 degrees. Is the displacement exactly one half? Calculate the ratio.
+Practice 5: Half the angle
+{ .q-title }
 
+The swashplate angle of an axial piston pump is reduced from 16 degrees to 8 degrees. Is the displacement exactly one half? Calculate the ratio.
+
+??? question answer "Answer"
     \( \tan 8^\circ / \tan 16^\circ = 0.1405 / 0.2867 = 0.49 \). The displacement is 49% of its first value, which is slightly less than one half, because the displacement is proportional to the tangent of the angle and not to the angle.
 
-??? question "Practice 6: Compare two pumps"
-    State two advantages and two disadvantages of an axial piston pump in comparison with an external gear pump.
+Practice 6: Compare two pumps
+{ .q-title }
 
+State two advantages and two disadvantages of an axial piston pump in comparison with an external gear pump.
+
+??? question answer "Answer"
     Advantages: a higher maximum pressure, a higher efficiency, and a displacement that can be variable. Disadvantages: a higher cost, and a higher sensitivity to contamination, so the oil must be cleaner.
 
 ## Challenge problem

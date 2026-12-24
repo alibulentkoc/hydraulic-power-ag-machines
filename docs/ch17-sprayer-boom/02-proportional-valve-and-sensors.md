@@ -218,31 +218,43 @@ A sensor sends a signal that changes in a straight line with the measured quanti
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Which valve"
-    Select a solenoid DCV or a proportional DCV for each function: (a) the fold of a planter frame for the road, and (b) the steering of a tractor on a guidance line.
+Check your understanding 1: Which valve
+{ .q-title }
 
+Select a solenoid DCV or a proportional DCV for each function: (a) the fold of a planter frame for the road, and (b) the steering of a tractor on a guidance line.
+
+??? question answer "Answer"
     (a) A solenoid DCV. The fold has two end positions and requires no fine control. (b) A proportional DCV. Steering requires small, smooth corrections continuously.
 
-??? question "Check your understanding 2: Inside the deadband"
-    A proportional valve has a deadband of 15%. The controller calculates a command of 8% from the error and sends it without a correction. State the result, and what a controller does to prevent it.
+Check your understanding 2: Inside the deadband
+{ .q-title }
 
+A proportional valve has a deadband of 15%. The controller calculates a command of 8% from the error and sends it without a correction. State the result, and what a controller does to prevent it.
+
+??? question answer "Answer"
     The spool moves by less than its overlap, and no oil flows. The error remains. A controller adds the deadband to each command that is not zero, so that a small command begins at the edge of the deadband.
 
-??? question "Check your understanding 3: A heavier load"
-    A proportional DCV without a pressure compensator raises a boom at a constant command. The boom becomes heavier, because the tank of the sprayer is refilled. Predict the velocity of the cylinder.
+Check your understanding 3: A heavier load
+{ .q-title }
 
+A proportional DCV without a pressure compensator raises a boom at a constant command. The boom becomes heavier, because the tank of the sprayer is refilled. Predict the velocity of the cylinder.
+
+??? question answer "Answer"
     The pressure at the cylinder increases, so the pressure difference across the valve decreases. The flow rate through the same opening decreases, and the cylinder is slower. In a closed loop, the controller then increases the command.
 
-??? question "Check your understanding 4: A signal of zero"
-    A pressure sensor has a signal range of 4 mA to 20 mA. The controller measures 0 mA. State the meaning.
+Check your understanding 4: A signal of zero
+{ .q-title }
 
+A pressure sensor has a signal range of 4 mA to 20 mA. The controller measures 0 mA. State the meaning.
+
+??? question answer "Answer"
     It is not a pressure of zero, which would be 4 mA. The wire is broken, a connector is open, or the sensor has failed. The controller must not use the value. It switches the function to a safe state and reports a fault.
 
 ## What to remember
 
 - The force of a proportional solenoid follows its current. A spring opposes it, so the travel of the spool follows the current.
 - The lands of the spool overlap the ports in the center position. The deadband is the range of the command in which the valve passes no oil.
-- \( Q = Q_\text{rated} \times (u - u_\text{dead}) / (100\% - u_\text{dead}) \times \sqrt{\Delta p / \Delta p_\text{rated}} \). A proportional DCV controls an opening, and the flow rate also depends on the pressure difference.
+- \( Q = Q_\text{rated} \times \) \( (u - u_\text{dead}) / (100\% - u_\text{dead}) \) \( \times \sqrt{\Delta p / \Delta p_\text{rated}} \). A proportional DCV controls an opening, and the flow rate also depends on the pressure difference.
 - The rated flow rate of the valve is selected near the largest flow rate of the actuator.
 - A controller produces the current by pulse width modulation. The mean current follows the duty cycle.
 - A sensor signal is converted in a straight line into the measured value. A signal below the range indicates a fault.
@@ -320,66 +332,88 @@ The mean current follows the duty cycle.
 
 ## Practice questions
 
-??? question "Practice 1: A flow rate"
-    === "US customary"
+Practice 1: A flow rate
+{ .q-title }
 
-        A proportional valve has a rated flow rate of 8 gpm and a deadband of 20%. Calculate the flow rate at a command of 60% and the rated pressure difference.
+=== "US customary"
 
+    A proportional valve has a rated flow rate of 8 gpm and a deadband of 20%. Calculate the flow rate at a command of 60% and the rated pressure difference.
+
+    ??? question answer "Answer"
         \( (60 - 20) / (100 - 20) = 0.5 \). \( Q = 8 \times 0.5 = 4 \) gpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A proportional valve has a rated flow rate of 30 L/min and a deadband of 20%. Calculate the flow rate at a command of 60% and the rated pressure difference.
+    A proportional valve has a rated flow rate of 30 L/min and a deadband of 20%. Calculate the flow rate at a command of 60% and the rated pressure difference.
 
+    ??? question answer "Answer"
         \( (60 - 20) / (100 - 20) = 0.5 \). \( Q = 30 \times 0.5 = 15 \) L/min.
 
-??? question "Practice 2: The command for a flow rate"
-    === "US customary"
+Practice 2: The command for a flow rate
+{ .q-title }
 
-        A valve has a rated flow rate of 6.5 gpm and a deadband of 15%. Calculate the command for 2 gpm at the rated pressure difference.
+=== "US customary"
 
+    A valve has a rated flow rate of 6.5 gpm and a deadband of 15%. Calculate the command for 2 gpm at the rated pressure difference.
+
+    ??? question answer "Answer"
         The opening is \( 2 / 6.5 = 0.308 \). \( u = 15 + 0.308 \times 85 = 41\% \).
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A valve has a rated flow rate of 24 L/min and a deadband of 15%. Calculate the command for 8 L/min at the rated pressure difference.
+    A valve has a rated flow rate of 24 L/min and a deadband of 15%. Calculate the command for 8 L/min at the rated pressure difference.
 
+    ??? question answer "Answer"
         The opening is \( 8 / 24 = 0.333 \). \( u = 15 + 0.333 \times 85 = 43\% \).
 
-??? question "Practice 3: A lower pressure difference"
-    === "US customary"
+Practice 3: A lower pressure difference
+{ .q-title }
 
-        A valve passes 5 gpm at a pressure difference of 150 psi. The load increases, and the pressure difference decreases to 75 psi at the same command. Calculate the flow rate.
+=== "US customary"
 
+    A valve passes 5 gpm at a pressure difference of 150 psi. The load increases, and the pressure difference decreases to 75 psi at the same command. Calculate the flow rate.
+
+    ??? question answer "Answer"
         \( Q = 5 \times \sqrt{75 / 150} = 5 \times 0.707 = 3.5 \) gpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A valve passes 20 L/min at a pressure difference of 1.0 MPa. The load increases, and the pressure difference decreases to 0.5 MPa at the same command. Calculate the flow rate.
+    A valve passes 20 L/min at a pressure difference of 1.0 MPa. The load increases, and the pressure difference decreases to 0.5 MPa at the same command. Calculate the flow rate.
 
+    ??? question answer "Answer"
         \( Q = 20 \times \sqrt{0.5 / 1.0} = 20 \times 0.707 = 14.1 \) L/min.
 
-??? question "Practice 4: A mean current"
-    A coil carries 1.5 A at the full voltage. Calculate the mean current at a duty cycle of 40%, and the duty cycle for 0.9 A.
+Practice 4: A mean current
+{ .q-title }
 
+A coil carries 1.5 A at the full voltage. Calculate the mean current at a duty cycle of 40%, and the duty cycle for 0.9 A.
+
+??? question answer "Answer"
     \( 0.40 \times 1.5 = 0.60 \) A. \( 0.9 / 1.5 = 0.60 \), so 60%.
 
-??? question "Practice 5: A current signal"
-    === "US customary"
+Practice 5: A current signal
+{ .q-title }
 
-        A pressure sensor has a signal of 4 mA to 20 mA for 0 psi to 5,000 psi. Calculate the pressure for a signal of 10 mA.
+=== "US customary"
 
+    A pressure sensor has a signal of 4 mA to 20 mA for 0 psi to 5,000 psi. Calculate the pressure for a signal of 10 mA.
+
+    ??? question answer "Answer"
         \( (10 - 4) / (20 - 4) = 0.375 \). \( p = 0.375 \times 5{,}000 = 1{,}875 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A pressure sensor has a signal of 4 mA to 20 mA for 0 MPa to 40 MPa. Calculate the pressure for a signal of 10 mA.
+    A pressure sensor has a signal of 4 mA to 20 mA for 0 MPa to 40 MPa. Calculate the pressure for a signal of 10 mA.
 
+    ??? question answer "Answer"
         \( (10 - 4) / (20 - 4) = 0.375 \). \( p = 0.375 \times 40 = 15 \) MPa.
 
-??? question "Practice 6: A resolution"
-    An angle sensor measures 90 degrees, and its signal is converted with 12 bits. Calculate the resolution.
+Practice 6: A resolution
+{ .q-title }
 
+An angle sensor measures 90 degrees, and its signal is converted with 12 bits. Calculate the resolution.
+
+??? question answer "Answer"
     \( 2^{12} = 4{,}096 \). \( 90 / 4{,}096 = 0.022 \) degrees.
 
 ## Challenge problem

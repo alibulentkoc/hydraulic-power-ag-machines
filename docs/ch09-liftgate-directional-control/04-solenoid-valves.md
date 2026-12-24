@@ -178,19 +178,28 @@ If the platform had not lowered with the override, the search would have continu
 
 ## Check your understanding
 
-??? question "Check your understanding 1: The sequence"
-    Put these parts in order, from the switch to the cylinder: spool, armature, coil, push pin.
+Check your understanding 1: The sequence
+{ .q-title }
 
+Put these parts in order, from the switch to the cylinder: spool, armature, coil, push pin.
+
+??? question answer "Answer"
     Coil, armature, push pin, spool. The current in the coil produces the field, the field pulls the armature, the armature moves the pin, and the pin moves the spool.
 
-??? question "Check your understanding 2: The override test"
-    A cylinder does not move when the switch is on. A technician pushes the manual override, and the cylinder moves. Where is the fault?
+Check your understanding 2: The override test
+{ .q-title }
 
+A cylinder does not move when the switch is on. A technician pushes the manual override, and the cylinder moves. Where is the fault?
+
+??? question answer "Answer"
     On the electrical side. The override moved the spool, and the oil moved the cylinder, so the pump, the valve and the cylinder are in good condition. The coil does not receive sufficient current, or the coil is defective.
 
-??? question "Check your understanding 3: A cut wire"
-    A 4/3 valve with two solenoids and centering springs controls the wing of an implement. The wire to the valve is cut while the wing moves. What does the valve do?
+Check your understanding 3: A cut wire
+{ .q-title }
 
+A 4/3 valve with two solenoids and centering springs controls the wing of an implement. The wire to the valve is cut while the wing moves. What does the valve do?
+
+??? question answer "Answer"
     The springs return the spool to its center position, and the wing stops. What happens next depends on the center position: with blocked work ports and a valve with a seat, the wing stays where it is.
 
 ## What to remember
@@ -265,37 +274,53 @@ Without current, the spring holds the valve in its normal position.
 
 ## Practice questions
 
-??? question "Practice 1: Current and power"
-    A 24 V coil has a resistance of 24 ohms. Calculate its current and its power.
+Practice 1: Current and power
+{ .q-title }
 
+A 24 V coil has a resistance of 24 ohms. Calculate its current and its power.
+
+??? question answer "Answer"
     \( I = 24 / 24 = 1.0 \) A. \( P = 24 \times 1.0 = 24 \) W.
 
-??? question "Practice 2: A low voltage"
-    A 12 V coil with a resistance of 6 ohms requires at least 80% of its rated voltage. A voltmeter at the coil indicates 9.0 V with the switch on. Calculate the current, and state whether the valve moves.
+Practice 2: A low voltage
+{ .q-title }
 
+A 12 V coil with a resistance of 6 ohms requires at least 80% of its rated voltage. A voltmeter at the coil indicates 9.0 V with the switch on. Calculate the current, and state whether the valve moves.
+
+??? question answer "Answer"
     \( I = 9.0 / 6 = 1.5 \) A. The valve requires \( 0.80 \times 12 = 9.6 \) V, so it does not move reliably.
 
-??? question "Practice 3: The wrong coil"
-    A mechanic installs a 24 V coil with a resistance of 28 ohms on a 12 V machine. Calculate the current, compare it with the current at 24 V, and state the result.
+Practice 3: The wrong coil
+{ .q-title }
 
+A mechanic installs a 24 V coil with a resistance of 28 ohms on a 12 V machine. Calculate the current, compare it with the current at 24 V, and state the result.
+
+??? question answer "Answer"
     At 12 V: \( 12 / 28 = 0.43 \) A. At 24 V: \( 24 / 28 = 0.86 \) A. The coil receives one half of its current, and the valve does not move.
 
-??? question "Practice 4: Overshoot"
-    === "US customary"
+Practice 4: Overshoot
+{ .q-title }
 
-        A cylinder moves at 6 in/s. It must stop within 0.5 in of its target. Calculate the largest delay that is permitted.
+=== "US customary"
 
+    A cylinder moves at 6 in/s. It must stop within 0.5 in of its target. Calculate the largest delay that is permitted.
+
+    ??? question answer "Answer"
         \( t = 0.5 / 6 = 0.083 \) s.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A cylinder moves at 150 mm/s. It must stop within 12 mm of its target. Calculate the largest delay that is permitted.
+    A cylinder moves at 150 mm/s. It must stop within 12 mm of its target. Calculate the largest delay that is permitted.
 
+    ??? question answer "Answer"
         \( t = 12 / 150 = 0.08 \) s.
 
-??? question "Practice 5: Read a symbol"
-    A symbol shows two boxes, four port lines at the right box, a spring at the right end and a solenoid at the left end. State the name of the valve in numbers, its normal position, and its position when the solenoid is energized.
+Practice 5: Read a symbol
+{ .q-title }
 
+A symbol shows two boxes, four port lines at the right box, a spring at the right end and a solenoid at the left end. State the name of the valve in numbers, its normal position, and its position when the solenoid is energized.
+
+??? question answer "Answer"
     A 4/2 valve. Its normal position is the right box, beside the spring. When the solenoid is energized, the left box is at the port lines.
 
 ## Challenge problem

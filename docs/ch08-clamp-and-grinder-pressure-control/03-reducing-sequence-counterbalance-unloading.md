@@ -264,19 +264,28 @@ All five valves compare a pressure with a spring. A technician who knows the pre
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Relief valve or pressure reducing valve"
-    Which of the two valves is normally open, and which pressure does it sense? Give the reason.
+Check your understanding 1: Relief valve or pressure reducing valve
+{ .q-title }
 
+Which of the two valves is normally open, and which pressure does it sense? Give the reason.
+
+??? question answer "Answer"
     The pressure reducing valve. It senses the pressure at its outlet. It must let oil into the branch until the branch reaches the setting, so it starts open. A relief valve is normally closed and senses its inlet.
 
-??? question "Check your understanding 2: A boom that descends in Hold"
-    After a heavier attachment is installed, a boom with a counterbalance valve descends slowly with the DCV in its center position. What is checked first?
+Check your understanding 2: A boom that descends in Hold
+{ .q-title }
 
+After a heavier attachment is installed, a boom with a counterbalance valve descends slowly with the DCV in its center position. What is checked first?
+
+??? question answer "Answer"
     The pressure that the new load produces, against the setting of the valve. The valve holds only if its setting is above the load pressure. The setting is then determined from a calculation or from the data of the manufacturer, and the heavier load can exceed the rating of the machine.
 
-??? question "Check your understanding 3: The check valve of the two-stage pump"
-    In Figure 8.3-2, the check valve is removed and replaced with a plain line. Describe what happens when the unloading valve opens.
+Check your understanding 3: The check valve of the two-stage pump
+{ .q-title }
 
+In Figure 8.3-2, the check valve is removed and replaced with a plain line. Describe what happens when the unloading valve opens.
+
+??? question answer "Answer"
     The oil of the small pump also flows back through the plain line and the open unloading valve to the reservoir. The pressure in the pressure line falls, the unloading valve closes again, and the cycle repeats. The machine cannot build a high pressure.
 
 ## What to remember
@@ -350,53 +359,71 @@ A remote pilot line from another line holds it open, so its own inlet falls to a
 
 ## Practice questions
 
-??? question "Practice 1: A pressure reducing valve"
-    === "US customary"
+Practice 1: A pressure reducing valve
+{ .q-title }
 
-        A clamp cylinder with a bore of 2 in must not exceed a force of 2,500 lb. The system works at 2,000 psi. Calculate (a) the force without a pressure reducing valve and (b) the setting of the valve.
+=== "US customary"
 
+    A clamp cylinder with a bore of 2 in must not exceed a force of 2,500 lb. The system works at 2,000 psi. Calculate (a) the force without a pressure reducing valve and (b) the setting of the valve.
+
+    ??? question answer "Answer"
         The area is 3.14 in². (a) \( 2{,}000 \times 3.14 = 6{,}280 \) lb. (b) \( 2{,}500 / 3.14 = 796 \) psi, so approximately 800 psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A clamp cylinder with a bore of 50 mm must not exceed a force of 11 kN. The system works at 14 MPa. Calculate (a) the force without a pressure reducing valve and (b) the setting of the valve.
+    A clamp cylinder with a bore of 50 mm must not exceed a force of 11 kN. The system works at 14 MPa. Calculate (a) the force without a pressure reducing valve and (b) the setting of the valve.
 
+    ??? question answer "Answer"
         The area is 1,963 mm². (a) \( 14 \times 1{,}963 = 27{,}500 \) N, which is 27.5 kN. (b) \( 11{,}000 / 1{,}963 = 5.6 \) MPa.
 
-??? question "Practice 2: A counterbalance valve"
-    === "US customary"
+Practice 2: A counterbalance valve
+{ .q-title }
 
-        A boom cylinder with a bore of 3 in carries a load of 6,000 lb on its cap end. Calculate the pressure that the load produces and the setting of the counterbalance valve.
+=== "US customary"
 
+    A boom cylinder with a bore of 3 in carries a load of 6,000 lb on its cap end. Calculate the pressure that the load produces and the setting of the counterbalance valve.
+
+    ??? question answer "Answer"
         The area is 7.07 in². \( 6{,}000 / 7.07 = 849 \) psi. Setting: \( 1.3 \times 849 = 1{,}100 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A boom cylinder with a bore of 80 mm carries a load of 27 kN on its cap end. Calculate the pressure that the load produces and the setting of the counterbalance valve.
+    A boom cylinder with a bore of 80 mm carries a load of 27 kN on its cap end. Calculate the pressure that the load produces and the setting of the counterbalance valve.
 
+    ??? question answer "Answer"
         The area is 5,027 mm². \( 27{,}000 / 5{,}027 = 5.4 \) MPa. Setting: \( 1.3 \times 5.4 = 7.0 \) MPa.
 
-??? question "Practice 3: Heat in a pressure reducing valve"
-    === "US customary"
+Practice 3: Heat in a pressure reducing valve
+{ .q-title }
 
-        A pressure reducing valve supplies a branch with 2 gpm at 600 psi from a system at 2,400 psi. Calculate the power that the valve converts into heat.
+=== "US customary"
 
+    A pressure reducing valve supplies a branch with 2 gpm at 600 psi from a system at 2,400 psi. Calculate the power that the valve converts into heat.
+
+    ??? question answer "Answer"
         The pressure difference is 1,800 psi, and \( Q = 2 \times 231 / 60 = 7.7 \) in³/s. \( P = 1{,}800 \times 7.7 = 13{,}860\ \text{in} \cdot \text{lb/s} \), which is 2.1 hp.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A pressure reducing valve supplies a branch with 8 L/min at 4 MPa from a system at 16 MPa. Calculate the power that the valve converts into heat.
+    A pressure reducing valve supplies a branch with 8 L/min at 4 MPa from a system at 16 MPa. Calculate the power that the valve converts into heat.
 
+    ??? question answer "Answer"
         The pressure difference is 12 MPa, and \( Q = 8 / 60{,}000 = 0.000133 \) m³/s. \( P = 12{,}000{,}000 \times 0.000133 = 1{,}600 \) W, which is 1.6 kW.
 
-??? question "Practice 4: Identify the valve"
-    A symbol shows a square with an arrow beside the flow line, a spring, and a dashed pilot line that does not come from the inlet or the outlet of the valve but from another line of the circuit. The outlet leads to the reservoir. Name the valve.
+Practice 4: Identify the valve
+{ .q-title }
 
+A symbol shows a square with an arrow beside the flow line, a spring, and a dashed pilot line that does not come from the inlet or the outlet of the valve but from another line of the circuit. The outlet leads to the reservoir. Name the valve.
+
+??? question answer "Answer"
     An unloading valve. It is normally closed, a remote pilot line opens it, and its outlet leads to the reservoir.
 
-??? question "Practice 5: Two settings that depend on each other"
-    A fixture has a pressure reducing valve at 800 psi (5.5 MPa) in the line to its clamp cylinder, and a sequence valve that senses the pressure at the clamp cylinder. A technician sets the sequence valve to 1,000 psi (7 MPa). What does the operator observe?
+Practice 5: Two settings that depend on each other
+{ .q-title }
 
+A fixture has a pressure reducing valve at 800 psi (5.5 MPa) in the line to its clamp cylinder, and a sequence valve that senses the pressure at the clamp cylinder. A technician sets the sequence valve to 1,000 psi (7 MPa). What does the operator observe?
+
+??? question answer "Answer"
     The pressure at the clamp cylinder cannot exceed 800 psi (5.5 MPa), so it never reaches the setting of the sequence valve. The clamp closes, and the second cylinder does not move. The pressure of the system increases to the relief valve setting.
 
 ## Challenge problem

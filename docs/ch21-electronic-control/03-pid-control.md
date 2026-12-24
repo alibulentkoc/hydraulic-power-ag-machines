@@ -176,24 +176,36 @@ Both complaints have a second group of causes, which a technician excludes befor
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Three quantities"
-    State the quantity that each of the three parts of a PID controller uses.
+Check your understanding 1: Three quantities
+{ .q-title }
 
+State the quantity that each of the three parts of a PID controller uses.
+
+??? question answer "Answer"
     The P part uses the present error. The I part uses the sum of the error over time. The D part uses the rate of change of the error.
 
-??? question "Check your understanding 2: The remaining error"
-    A valve has a deadband of 15%. The proportional gain is 30% for each inch (12% for each centimeter). Calculate the remaining error of a P controller.
+Check your understanding 2: The remaining error
+{ .q-title }
 
+A valve has a deadband of 15%. The proportional gain is 30% for each inch (12% for each centimeter). Calculate the remaining error of a P controller.
+
+??? question answer "Answer"
     US customary: 15 / 30 = 0.5 in. SI: 15 / 12 = 1.25 cm.
 
-??? question "Check your understanding 3: The I part at rest"
-    The header is at rest exactly at the target, and the command is 6%. The P part and the D part are zero. Explain where the command comes from, and whether it moves the header.
+Check your understanding 3: The I part at rest
+{ .q-title }
 
+The header is at rest exactly at the target, and the command is 6%. The P part and the D part are zero. Explain where the command comes from, and whether it moves the header.
+
+??? question answer "Answer"
     It is the I part: the stored sum of the earlier errors, multiplied by the integral gain. A command of 6% is inside the deadband of 10%, so no oil flows, and the header remains at rest.
 
-??? question "Check your understanding 4: The D part and noise"
-    A height sensor reports a signal that jumps by small amounts many times in each second. State the effect on the D part, and one remedy.
+Check your understanding 4: The D part and noise
+{ .q-title }
 
+A height sensor reports a signal that jumps by small amounts many times in each second. State the effect on the D part, and one remedy.
+
+??? question answer "Answer"
     Each small jump is a fast change of the error, so the D part produces large, short commands, and the valve moves irregularly. The remedies are a lower derivative gain, a controller that smooths the signal before it calculates the derivative, or no D part.
 
 ## What to remember
@@ -273,29 +285,44 @@ The proportional gain is set to one half of the value at which the loop hunts.
 
 ## Practice questions
 
-??? question "Practice 1: The command"
-    A controller has \( K_P = 40\% \) for each inch (16% for each centimeter). The stored sum of the error gives an I part of 12%. The D part is -5%. The error is 0.6 in (1.5 cm). Calculate the command.
+Practice 1: The command
+{ .q-title }
 
+A controller has \( K_P = 40\% \) for each inch (16% for each centimeter). The stored sum of the error gives an I part of 12%. The D part is -5%. The error is 0.6 in (1.5 cm). Calculate the command.
+
+??? question answer "Answer"
     The P part is 40 × 0.6 = 24% (16 × 1.5 = 24%). The command is 24 + 12 - 5 = 31%.
 
-??? question "Practice 2: The time of the I part"
-    A header is at rest with an error of 0.1 in (0.25 cm). The P part is 4%, and the deadband is 10%. The integral gain is 20% for each inch and second (8% for each centimeter and second). Calculate the time after which the valve opens.
+Practice 2: The time of the I part
+{ .q-title }
 
+A header is at rest with an error of 0.1 in (0.25 cm). The P part is 4%, and the deadband is 10%. The integral gain is 20% for each inch and second (8% for each centimeter and second). Calculate the time after which the valve opens.
+
+??? question answer "Answer"
     The I part must supply 6%. It increases by 20 × 0.1 = 2% in each second (8 × 0.25 = 2% in each second). The valve opens after 3 s.
 
-??? question "Practice 3: A larger deadband"
-    The spool of a proportional valve sticks, and its deadband increases from 10% to 25%. The gains are unchanged. State two effects on the header height control.
+Practice 3: A larger deadband
+{ .q-title }
 
+The spool of a proportional valve sticks, and its deadband increases from 10% to 25%. The gains are unchanged. State two effects on the header height control.
+
+??? question answer "Answer"
     With a small I part, the remaining error becomes 2.5 times larger. With a larger I part, the header remains at rest for a longer time before each correction, and then moves in a step, so it approaches the target in several steps or passes it.
 
-??? question "Practice 4: Cold oil"
-    A loop was adjusted with warm oil. On a cold morning, the header hunts. Explain.
+Practice 4: Cold oil
+{ .q-title }
 
+A loop was adjusted with warm oil. On a cold morning, the header hunts. Explain.
+
+??? question answer "Answer"
     Cold oil has a higher viscosity. The valve and the cylinder respond later, so the delay of the loop is larger. A gain that was acceptable for the short delay is too high for the long delay (Lesson 17.1). The loop becomes steady again when the oil is warm.
 
-??? question "Practice 5: Which gain"
-    State the gain that you change first for each observation: (a) the header reaches the target slowly and without overshoot; (b) the header remains 0.3 in (0.8 cm) above the target; (c) the header passes the target once and returns slowly; (d) the header oscillates fast around the target.
+Practice 5: Which gain
+{ .q-title }
 
+State the gain that you change first for each observation: (a) the header reaches the target slowly and without overshoot; (b) the header remains 0.3 in (0.8 cm) above the target; (c) the header passes the target once and returns slowly; (d) the header oscillates fast around the target.
+
+??? question answer "Answer"
     (a) Increase the proportional gain. (b) Increase the integral gain. (c) Decrease the integral gain, or add a small derivative gain. (d) Decrease the proportional gain.
 
 ## Challenge problem

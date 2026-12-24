@@ -178,19 +178,28 @@ The pressure straightens a curved, flat tube by a small amount, and a link and t
 
 ## Check your understanding
 
-??? question "Check your understanding 1: A pointer that does not return"
-    The pointer of a gauge rests at 150 psi (1 MPa) when the machine is stopped and the pressure is released. What has happened, and can the gauge be used if the technician subtracts this value?
+Check your understanding 1: A pointer that does not return
+{ .q-title }
 
+The pointer of a gauge rests at 150 psi (1 MPa) when the machine is stopped and the pressure is released. What has happened, and can the gauge be used if the technician subtracts this value?
+
+??? question answer "Answer"
     The gauge has been over its range, or it has been damaged by pulsation or a blow. The Bourdon tube or the mechanism is deformed. The error is not necessarily the same at every point of the scale, so the gauge cannot be corrected by subtraction. It is replaced.
 
-??? question "Check your understanding 2: A small pressure on a large gauge"
-    A technician measures the pressure in a return line, which is approximately 40 psi (0.3 MPa), with a gauge of 5,000 psi (35 MPa) and an accuracy of 1.6%. Evaluate this measurement.
+Check your understanding 2: A small pressure on a large gauge
+{ .q-title }
 
+A technician measures the pressure in a return line, which is approximately 40 psi (0.3 MPa), with a gauge of 5,000 psi (35 MPa) and an accuracy of 1.6%. Evaluate this measurement.
+
+??? question answer "Answer"
     The possible error is 80 psi (0.56 MPa), which is larger than the pressure itself. The reading has no value. A gauge with a range of approximately 100 psi (0.6 MPa) is required, and it must be protected from the system pressure.
 
-??? question "Check your understanding 3: Gauge or switch"
-    A warning light for the oil pressure of a transmission goes on. What does the operator know about the pressure, and what does the operator not know?
+Check your understanding 3: Gauge or switch
+{ .q-title }
 
+A warning light for the oil pressure of a transmission goes on. What does the operator know about the pressure, and what does the operator not know?
+
+??? question answer "Answer"
     The pressure is below the set value of the pressure switch. The operator does not know the pressure. A gauge must be connected to find its value.
 
 ## What to remember
@@ -265,45 +274,62 @@ A pressure transducer responds within milliseconds, and the instrument stores th
 
 ## Practice questions
 
-??? question "Practice 1: Possible error"
-    === "US customary"
+Practice 1: Possible error
+{ .q-title }
 
-        A gauge has a range of 2,000 psi and an accuracy of 1.6% of the range. Calculate (a) the possible error and (b) the error as a part of a reading of 800 psi.
+=== "US customary"
 
+    A gauge has a range of 2,000 psi and an accuracy of 1.6% of the range. Calculate (a) the possible error and (b) the error as a part of a reading of 800 psi.
+
+    ??? question answer "Answer"
         (a) \( 0.016 \times 2{,}000 = 32 \) psi. (b) \( 32 / 800 = 0.04 \), which is 4%.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A gauge has a range of 16 MPa and an accuracy of 1.6% of the range. Calculate (a) the possible error and (b) the error as a part of a reading of 6 MPa.
+    A gauge has a range of 16 MPa and an accuracy of 1.6% of the range. Calculate (a) the possible error and (b) the error as a part of a reading of 6 MPa.
 
+    ??? question answer "Answer"
         (a) \( 0.016 \times 16 = 0.26 \) MPa. (b) \( 0.26 / 6 = 0.043 \), which is 4.3%.
 
-??? question "Practice 2: Select a range"
-    === "US customary"
+Practice 2: Select a range
+{ .q-title }
 
-        A log splitter works at up to 2,750 psi, which is its relief valve setting. Gauges of 3,000 psi, 5,000 psi and 10,000 psi are available. Select one, with a reason.
+=== "US customary"
 
+    A log splitter works at up to 2,750 psi, which is its relief valve setting. Gauges of 3,000 psi, 5,000 psi and 10,000 psi are available. Select one, with a reason.
+
+    ??? question answer "Answer"
         The gauge of 5,000 psi. The relief valve setting is at 55% of its scale. On the gauge of 3,000 psi a pressure peak exceeds the range, and on the gauge of 10,000 psi the possible error is twice as large.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A log splitter works at up to 19 MPa, which is its relief valve setting. Gauges of 20 MPa, 40 MPa and 60 MPa are available. Select one, with a reason.
+    A log splitter works at up to 19 MPa, which is its relief valve setting. Gauges of 20 MPa, 40 MPa and 60 MPa are available. Select one, with a reason.
 
+    ??? question answer "Answer"
         The gauge of 40 MPa. The relief valve setting is at 48% of its scale. On the gauge of 20 MPa a pressure peak exceeds the range, and on the gauge of 60 MPa the possible error is larger.
 
-??? question "Practice 3: A pressure drop from two gauges"
-    A technician measures the pressure drop of a filter with two gauges of 600 psi (4 MPa) and an accuracy of 1.6%, one before the filter and one after it. The readings are 60 psi and 40 psi (0.40 MPa and 0.27 MPa). Evaluate the result of 20 psi (0.13 MPa).
+Practice 3: A pressure drop from two gauges
+{ .q-title }
 
+A technician measures the pressure drop of a filter with two gauges of 600 psi (4 MPa) and an accuracy of 1.6%, one before the filter and one after it. The readings are 60 psi and 40 psi (0.40 MPa and 0.27 MPa). Evaluate the result of 20 psi (0.13 MPa).
+
+??? question answer "Answer"
     The possible error of each gauge is \( 0.016 \times 600 = 9.6 \) psi (0.064 MPa). The difference of two readings can be in error by up to 19 psi (0.13 MPa), which is as large as the result. The measurement requires one gauge that measures the pressure difference directly, or a digital instrument with two transducers.
 
-??? question "Practice 4: Units on a dial"
-    A gauge has two scales, in bar and in psi. The pointer is at 160 bar. State the pressure in MPa and, approximately, in psi. One bar is 0.1 MPa and 14.5 psi.
+Practice 4: Units on a dial
+{ .q-title }
 
+A gauge has two scales, in bar and in psi. The pointer is at 160 bar. State the pressure in MPa and, approximately, in psi. One bar is 0.1 MPa and 14.5 psi.
+
+??? question answer "Answer"
     \( 160 \times 0.1 = 16 \) MPa. \( 160 \times 14.5 = 2{,}320 \) psi.
 
-??? question "Practice 5: A steady pointer, a wrong value"
-    After several months, a gauge with a snubber indicates 1,800 psi (12.5 MPa) also when the machine is stopped and the pressure is released. Explain.
+Practice 5: A steady pointer, a wrong value
+{ .q-title }
 
+After several months, a gauge with a snubber indicates 1,800 psi (12.5 MPa) also when the machine is stopped and the pressure is released. Explain.
+
+??? question answer "Answer"
     The snubber is blocked by particles. The oil in the tube cannot leave, so the gauge indicates an old pressure. The snubber is cleaned or replaced, and the cleanliness of the oil is checked (Lesson 6.1).
 
 ## Challenge problem

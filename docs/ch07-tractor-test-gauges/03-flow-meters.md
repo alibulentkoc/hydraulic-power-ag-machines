@@ -233,19 +233,28 @@ The meter was in series with the line after the couplers, so it measured the oil
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Zero flow rate"
-    With the load valve of a flow tester closed completely, the flow meter indicates zero. A student concludes that the pump has stopped delivering oil. Correct this conclusion.
+Check your understanding 1: Zero flow rate
+{ .q-title }
 
+With the load valve of a flow tester closed completely, the flow meter indicates zero. A student concludes that the pump has stopped delivering oil. Correct this conclusion.
+
+??? question answer "Answer"
     The pump still delivers its flow rate. The oil returns to the reservoir through the relief valve, which is before the flow meter. A flow meter measures only the oil that passes through it.
 
-??? question "Check your understanding 2: Select a flow meter"
-    Select a method for each measurement: (a) the flow rate of a pump at 2,500 psi (17.5 MPa) on a tractor, (b) the drain flow rate of a hydraulic motor, approximately 0.3 gpm (1 L/min), (c) a continuous indication of the flow rate in the return line of a power unit.
+Check your understanding 2: Select a flow meter
+{ .q-title }
 
+Select a method for each measurement: (a) the flow rate of a pump at 2,500 psi (17.5 MPa) on a tractor, (b) the drain flow rate of a hydraulic motor, approximately 0.3 gpm (1 L/min), (c) a continuous indication of the flow rate in the return line of a power unit.
+
+??? question answer "Answer"
     (a) A turbine flow meter in a flow tester. (b) A measuring container and a watch, or an oval gear flow meter. (c) A variable-area flow meter.
 
-??? question "Check your understanding 3: Cold oil"
-    A variable-area flow meter is calibrated for oil of 32 cSt. On a cold morning the oil has 300 cSt. Is the reading too high or too low, and why?
+Check your understanding 3: Cold oil
+{ .q-title }
 
+A variable-area flow meter is calibrated for oil of 32 cSt. On a cold morning the oil has 300 cSt. Is the reading too high or too low, and why?
+
+??? question answer "Answer"
     Too high. Oil of high viscosity exerts a larger force on the piston at the same flow rate, so the piston moves farther along the cone. The meter is read with the oil at the temperature for which it is calibrated.
 
 ## What to remember
@@ -320,58 +329,79 @@ The drain line carries the internal leakage from the housing to the reservoir.
 
 ## Practice questions
 
-??? question "Practice 1: Pulse frequency"
-    === "US customary"
+Practice 1: Pulse frequency
+{ .q-title }
 
-        A turbine flow meter has a K-factor of 900 pulses for each gallon. Calculate (a) the flow rate at 270 pulses in each second and (b) the frequency at 25 gpm.
+=== "US customary"
 
+    A turbine flow meter has a K-factor of 900 pulses for each gallon. Calculate (a) the flow rate at 270 pulses in each second and (b) the frequency at 25 gpm.
+
+    ??? question answer "Answer"
         (a) \( 270 / 900 = 0.30 \) gal/s, which is 18 gpm. (b) \( 25 / 60 = 0.417 \) gal/s, and \( 0.417 \times 900 = 375 \) pulses in each second.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A turbine flow meter has a K-factor of 240 pulses for each liter. Calculate (a) the flow rate at 288 pulses in each second and (b) the frequency at 90 L/min.
+    A turbine flow meter has a K-factor of 240 pulses for each liter. Calculate (a) the flow rate at 288 pulses in each second and (b) the frequency at 90 L/min.
 
+    ??? question answer "Answer"
         (a) \( 288 / 240 = 1.2 \) L/s, which is 72 L/min. (b) \( 90 / 60 = 1.5 \) L/s, and \( 1.5 \times 240 = 360 \) pulses in each second.
 
-??? question "Practice 2: The K-factor of a register"
-    The data plate of an oval gear flow meter states a K-factor of 136.7 pulses for each gallon. The register requires pulses for each liter. (a) Calculate the value to enter. (b) A technician enters 136.7 by mistake. The flow rate is 10 gpm (38 L/min). What does the register indicate?
+Practice 2: The K-factor of a register
+{ .q-title }
 
+The data plate of an oval gear flow meter states a K-factor of 136.7 pulses for each gallon. The register requires pulses for each liter. (a) Calculate the value to enter. (b) A technician enters 136.7 by mistake. The flow rate is 10 gpm (38 L/min). What does the register indicate?
+
+??? question answer "Answer"
     (a) \( 136.7 / 3.7854 = 36.11 \) pulses for each liter. (b) The register divides by a K-factor that is 3.7854 times too large, so it indicates \( 10 / 3.7854 = 2.6 \) gpm (\( 38 / 3.7854 = 10 \) L/min).
 
-??? question "Practice 3: Container and watch"
-    === "US customary"
+Practice 3: Container and watch
+{ .q-title }
 
-        The drain line of a hydraulic motor fills 1 quart in 36 s. Calculate the drain flow rate in gpm. One gallon is 4 quarts.
+=== "US customary"
 
+    The drain line of a hydraulic motor fills 1 quart in 36 s. Calculate the drain flow rate in gpm. One gallon is 4 quarts.
+
+    ??? question answer "Answer"
         \( 0.25\ \text{gal} / 36\ \text{s} \times 60 = 0.42 \) gpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The drain line of a hydraulic motor fills 1 L in 36 s. Calculate the drain flow rate in L/min.
+    The drain line of a hydraulic motor fills 1 L in 36 s. Calculate the drain flow rate in L/min.
 
+    ??? question answer "Answer"
         \( 1\ \text{L} / 36\ \text{s} \times 60 = 1.7 \) L/min.
 
-??? question "Practice 4: Flow rate from a cylinder"
-    === "US customary"
+Practice 4: Flow rate from a cylinder
+{ .q-title }
 
-        A cylinder with a bore of 3 in extends 12 in in 4.0 s. Estimate the flow rate into the cap end, in gpm.
+=== "US customary"
 
+    A cylinder with a bore of 3 in extends 12 in in 4.0 s. Estimate the flow rate into the cap end, in gpm.
+
+    ??? question answer "Answer"
         \( A = 7.07 \) in², and \( v = 12 / 4.0 = 3.0 \) in/s. \( Q = 7.07 \times 3.0 = 21.2 \) in³/s, which is \( 21.2 \times 60 / 231 = 5.5 \) gpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A cylinder with a bore of 80 mm extends 300 mm in 4.0 s. Estimate the flow rate into the cap end, in L/min.
+    A cylinder with a bore of 80 mm extends 300 mm in 4.0 s. Estimate the flow rate into the cap end, in L/min.
 
+    ??? question answer "Answer"
         \( A = 5{,}027 \) mm², and \( v = 75 \) mm/s. \( Q = 5{,}027 \times 75 = 377{,}000 \) mm³/s, which is 0.377 L/s or 22.6 L/min.
 
-??? question "Practice 5: The place of the meter"
-    A flow meter is installed in the return line of a system, directly before the return filter. A cylinder with a bore of 4 in and a rod diameter of 2 in (100 mm and 50 mm) retracts, and the meter indicates 20 gpm (75 L/min). What is the pump flow rate?
+Practice 5: The place of the meter
+{ .q-title }
 
+A flow meter is installed in the return line of a system, directly before the return filter. A cylinder with a bore of 4 in and a rod diameter of 2 in (100 mm and 50 mm) retracts, and the meter indicates 20 gpm (75 L/min). What is the pump flow rate?
+
+??? question answer "Answer"
     The meter measures the oil that leaves the cap end. The pump flow rate enters the rod end, where the area is smaller by the factor \( (4^2 - 2^2) / 4^2 = 0.75 \). The pump flow rate is \( 20 \times 0.75 = 15 \) gpm (\( 75 \times 0.75 = 56 \) L/min).
 
-??? question "Practice 6: Accuracy of the reading and of the range"
-    Meter A has an accuracy of 1% of the reading. Meter B has an accuracy of 3% of its range of 30 gpm (120 L/min). Compare the possible errors at a flow rate of 6 gpm (24 L/min).
+Practice 6: Accuracy of the reading and of the range
+{ .q-title }
 
+Meter A has an accuracy of 1% of the reading. Meter B has an accuracy of 3% of its range of 30 gpm (120 L/min). Compare the possible errors at a flow rate of 6 gpm (24 L/min).
+
+??? question answer "Answer"
     Meter A: \( 0.01 \times 6 = 0.06 \) gpm (0.24 L/min). Meter B: \( 0.03 \times 30 = 0.9 \) gpm (3.6 L/min), which is 15% of the reading. An accuracy that is stated as a part of the range gives a large error at the low end of the scale, as for a pressure gauge.
 
 ## Challenge problem

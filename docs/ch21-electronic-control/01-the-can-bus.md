@@ -186,24 +186,36 @@ On the morning of the fault, the terminal did not show the sprayer. This observa
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Why a bus"
-    State two reasons for which machines use controllers and a bus in place of one wire from the cab for each coil and each sensor.
+Check your understanding 1: Why a bus
+{ .q-title }
 
+State two reasons for which machines use controllers and a bus in place of one wire from the cab for each coil and each sensor.
+
+??? question answer "Answer"
     The harness along the machine has few wires in place of a hundred or more, and the connector between a tractor and an implement has few pins. Every controller can use every value on the bus, for example the ground speed, without an additional wire.
 
-??? question "Check your understanding 2: 60 ohms"
-    Explain why an ohmmeter reads 60 ohms on a bus whose terminators have 120 ohms each.
+Check your understanding 2: 60 ohms
+{ .q-title }
 
+Explain why an ohmmeter reads 60 ohms on a bus whose terminators have 120 ohms each.
+
+??? question answer "Answer"
     The two terminators are connected in parallel between the same two wires. Two equal resistors in parallel have one half of the resistance of one.
 
-??? question "Check your understanding 3: Two controllers at the same moment"
-    Two controllers begin to send at the same moment. State what happens.
+Check your understanding 3: Two controllers at the same moment
+{ .q-title }
 
+Two controllers begin to send at the same moment. State what happens.
+
+??? question answer "Answer"
     The identifiers decide. The message with the higher priority continues without damage. The other controller stops, waits until the bus is silent and sends its message again.
 
-??? question "Check your understanding 4: Electrical or hydraulic"
-    The terminal shows the sprayer, and the height value on the screen is present. The operator selects "boom up", and the boom does not move. The section valves of the sprayer operate. State the part of the path that is in order, and the next candidates.
+Check your understanding 4: Electrical or hydraulic
+{ .q-title }
 
+The terminal shows the sprayer, and the height value on the screen is present. The operator selects "boom up", and the boom does not move. The section valves of the sprayer operate. State the part of the path that is in order, and the next candidates.
+
+??? question answer "Answer"
     The bus is in order, because the terminal receives messages from the sprayer controller and other functions respond. The candidates are in this function: the coil of the boom valve and its wire, the valve, the oil supply to this valve, and the cylinder. A test with the manual override of the valve separates the coil from the hydraulic part.
 
 ## What to remember
@@ -283,31 +295,46 @@ A bus that carries the other functions is in order.
 
 ## Practice questions
 
-??? question "Practice 1: A tractor alone"
-    A tractor without an implement has 60 ohms between the two wires at its rear connector. With an implement connected, the reading is 40 ohms. State the probable cause.
+Practice 1: A tractor alone
+{ .q-title }
 
+A tractor without an implement has 60 ohms between the two wires at its rear connector. With an implement connected, the reading is 40 ohms. State the probable cause.
+
+??? question answer "Answer"
     Three terminators are connected. The tractor closes its own bus with a terminator at the rear, and the implement has one more. One of them must be removed or switched off. Some tractors do this automatically when an implement is connected.
 
-??? question "Practice 2: The voltage at rest"
-    With the key on and the bus at rest, a voltmeter reads 2.5 V between CAN high and ground and 0 V between CAN low and ground. State the probable fault.
+Practice 2: The voltage at rest
+{ .q-title }
 
+With the key on and the bus at rest, a voltmeter reads 2.5 V between CAN high and ground and 0 V between CAN low and ground. State the probable fault.
+
+??? question answer "Answer"
     CAN low is shorted to ground, or it is interrupted between the point of measurement and the controllers. Both wires of a bus in order are at approximately 2.5 V.
 
-??? question "Practice 3: The number of messages"
-    A bus carries 600 messages in each second, each of approximately 130 bits, at 250,000 bits in each second. Calculate the part of the time during which the bus is in use.
+Practice 3: The number of messages
+{ .q-title }
 
+A bus carries 600 messages in each second, each of approximately 130 bits, at 250,000 bits in each second. Calculate the part of the time during which the bus is in use.
+
+??? question answer "Answer"
     600 × 130 = 78,000 bits in each second. 78,000 / 250,000 = 0.31, so the bus is in use during approximately 31% of the time.
 
-??? question "Practice 4: The travel after a failure"
-    A cylinder moves a folding wing at 5 in/s (12 cm/s). Its controller stops the valve 250 ms after the last command. Calculate the travel after the bus fails.
+Practice 4: The travel after a failure
+{ .q-title }
 
+A cylinder moves a folding wing at 5 in/s (12 cm/s). Its controller stops the valve 250 ms after the last command. Calculate the travel after the bus fails.
+
+??? question answer "Answer"
     US customary: 5 in/s × 0.25 s = 1.25 in.
 
     SI: 12 cm/s × 0.25 s = 3 cm.
 
-??? question "Practice 5: Three complaints"
-    For each complaint, state whether the first search is electrical or hydraulic, and give the reason: (a) the terminal shows "no implement"; (b) all functions of the implement are slow, and the screen is normal; (c) one section valve does not open.
+Practice 5: Three complaints
+{ .q-title }
 
+For each complaint, state whether the first search is electrical or hydraulic, and give the reason: (a) the terminal shows "no implement"; (b) all functions of the implement are slow, and the screen is normal; (c) one section valve does not open.
+
+??? question answer "Answer"
     (a) Electrical: no messages arrive from the implement. Examine the connector, the supply of the implement controller and the bus. (b) Hydraulic: the commands arrive, and all functions share the oil supply. Examine the couplers, the hoses and the flow rate setting of the tractor DCV (SCV). (c) In that function: its coil and wire, then its valve.
 
 ## Challenge problem

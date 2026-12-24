@@ -233,24 +233,36 @@ The designer then checks the design against a list: ratings, forces, rods, veloc
 
 ## Check your understanding
 
-??? question "Check your understanding 1: A closed center"
-    A student states that a DCV with a closed center holds the boom, so a counterbalance valve is not required. Give two reasons against this statement.
+Check your understanding 1: A closed center
+{ .q-title }
 
+A student states that a DCV with a closed center holds the boom, so a counterbalance valve is not required. Give two reasons against this statement.
+
+??? question answer "Answer"
     The spool of a DCV has a clearance and leaks, so the boom drifts. The DCV is at the other end of a hose: if the hose bursts, the DCV cannot hold the load. In addition, the DCV does not control the descent of an overrunning load.
 
-??? question "Check your understanding 2: The location"
-    A mechanic moves a counterbalance valve from the cylinder to the valve block near the pump, because it is easier to reach there. State the consequence.
+Check your understanding 2: The location
+{ .q-title }
 
+A mechanic moves a counterbalance valve from the cylinder to the valve block near the pump, because it is easier to reach there. State the consequence.
+
+??? question answer "Answer"
     The hose between the valve and the cylinder now contains the enclosed oil under the load. If this hose bursts, the load falls. The valve still holds against drift and controls the descent, but it no longer protects against the failure of the hose.
 
-??? question "Check your understanding 3: A stopped pump"
-    The pump stops with the crate above the platform. The boom has a counterbalance valve. State whether the boom falls and whether the operator can lower it with the lever.
+Check your understanding 3: A stopped pump
+{ .q-title }
 
+The pump stops with the crate above the platform. The boom has a counterbalance valve. State whether the boom falls and whether the operator can lower it with the lever.
+
+??? question answer "Answer"
     The boom does not fall, because the valve encloses the oil without pressure from the pump. The operator cannot lower it with the lever, because the rod end has no pressure and the pilot line cannot open the valve. The manual of the machine describes a procedure for this case.
 
-??? question "Check your understanding 4: A pressure rating"
-    A design has a pump setting of 1,200 psi (8.5 MPa) and a relief valve setting of 1,380 psi (9.8 MPa). A hose with a working pressure of 1,250 psi (8.7 MPa) is available. State whether it is acceptable.
+Check your understanding 4: A pressure rating
+{ .q-title }
 
+A design has a pump setting of 1,200 psi (8.5 MPa) and a relief valve setting of 1,380 psi (9.8 MPa). A hose with a working pressure of 1,250 psi (8.7 MPa) is available. State whether it is acceptable.
+
+??? question answer "Answer"
     No. Every component must be rated at or above the relief valve setting, because the pressure can reach this value when the control of the pump fails. The working pressure of the hose is below it.
 
 ## What to remember
@@ -336,58 +348,79 @@ The lost energy is divided by the cycle time.
 
 ## Practice questions
 
-??? question "Practice 1: A setting and two pilot pressures"
-    === "US customary"
+Practice 1: A setting and two pilot pressures
+{ .q-title }
 
-        The load pressure at a lift cylinder is between 300 psi and 1,200 psi. The counterbalance valve has a pilot ratio of 4 to 1. Calculate the setting from the guide, and the pilot pressure for the largest and for the smallest load.
+=== "US customary"
 
+    The load pressure at a lift cylinder is between 300 psi and 1,200 psi. The counterbalance valve has a pilot ratio of 4 to 1. Calculate the setting from the guide, and the pilot pressure for the largest and for the smallest load.
+
+    ??? question answer "Answer"
         \( p_\text{setting} = 1.3 \times 1{,}200 = 1{,}560 \) psi. With the largest load: \( (1{,}560 - 1{,}200) / 4 = 90 \) psi. With the smallest load: \( (1{,}560 - 300) / 4 = 315 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The load pressure at a lift cylinder is between 2 MPa and 8 MPa. The counterbalance valve has a pilot ratio of 4 to 1. Calculate the setting from the guide, and the pilot pressure for the largest and for the smallest load.
+    The load pressure at a lift cylinder is between 2 MPa and 8 MPa. The counterbalance valve has a pilot ratio of 4 to 1. Calculate the setting from the guide, and the pilot pressure for the largest and for the smallest load.
 
+    ??? question answer "Answer"
         \( p_\text{setting} = 1.3 \times 8 = 10.4 \) MPa. With the largest load: \( (10.4 - 8) / 4 = 0.6 \) MPa. With the smallest load: \( (10.4 - 2) / 4 = 2.1 \) MPa.
 
-??? question "Practice 2: The mean heat"
-    === "US customary"
+Practice 2: The mean heat
+{ .q-title }
 
-        In a cycle of 40 s, a pump delivers 400,000 in lb, and the actuators use 120,000 in lb. Calculate the mean power of the heat.
+=== "US customary"
 
+    In a cycle of 40 s, a pump delivers 400,000 in lb, and the actuators use 120,000 in lb. Calculate the mean power of the heat.
+
+    ??? question answer "Answer"
         \( (400{,}000 - 120{,}000) / 40 = 7{,}000 \) in lb/s, which is \( 7{,}000 / 6{,}600 = 1.1 \) hp.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        In a cycle of 40 s, a pump delivers 45,000 J, and the actuators use 13,000 J. Calculate the mean power of the heat.
+    In a cycle of 40 s, a pump delivers 45,000 J, and the actuators use 13,000 J. Calculate the mean power of the heat.
 
+    ??? question answer "Answer"
         \( (45{,}000 - 13{,}000) / 40 = 800 \) W.
 
-??? question "Practice 3: The ratings"
-    === "US customary"
+Practice 3: The ratings
+{ .q-title }
 
-        A design has a pump setting of 2,000 psi and a relief valve setting 15% above it. Three hoses are available, with working pressures of 2,000 psi, 2,250 psi and 3,000 psi. State which are acceptable.
+=== "US customary"
 
+    A design has a pump setting of 2,000 psi and a relief valve setting 15% above it. Three hoses are available, with working pressures of 2,000 psi, 2,250 psi and 3,000 psi. State which are acceptable.
+
+    ??? question answer "Answer"
         The relief valve setting is \( 1.15 \times 2{,}000 = 2{,}300 \) psi. Only the hose with 3,000 psi is acceptable.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A design has a pump setting of 14 MPa and a relief valve setting 15% above it. Three hoses are available, with working pressures of 14 MPa, 16 MPa and 21 MPa. State which are acceptable.
+    A design has a pump setting of 14 MPa and a relief valve setting 15% above it. Three hoses are available, with working pressures of 14 MPa, 16 MPa and 21 MPa. State which are acceptable.
 
+    ??? question answer "Answer"
         The relief valve setting is \( 1.15 \times 14 = 16.1 \) MPa. Only the hose with 21 MPa is acceptable.
 
-??? question "Practice 4: The empty boom"
-    A counterbalance valve is set for the largest load. An operator observes that the empty boom descends in small jerks. Explain with the equation for the pilot pressure.
+Practice 4: The empty boom
+{ .q-title }
 
+A counterbalance valve is set for the largest load. An operator observes that the empty boom descends in small jerks. Explain with the equation for the pilot pressure.
+
+??? question answer "Answer"
     With a small load pressure, the pilot pressure that opens the valve is large. The valve opens, the boom moves, the pressure at the rod end falls, and the valve closes again. A valve with a lower pilot ratio, or a restriction in the line, gives a steadier descent. The setting must not be reduced below 1.3 times the largest load pressure.
 
-??? question "Practice 5: One failure"
-    Select one failure of Table 18.3-1 that has a measure which is not hydraulic. Explain why a hydraulic measure alone is not sufficient.
+Practice 5: One failure
+{ .q-title }
 
+Select one failure of Table 18.3-1 that has a measure which is not hydraulic. Explain why a hydraulic measure alone is not sufficient.
+
+??? question answer "Answer"
     One example is the crate that is heavier than specified. The pump setting limits the force of the lift cylinder, but the structure of the arm, the column and its base can be overloaded by a crate that the cylinder can still raise with the boom retracted. A label with the largest load, and the training of the operator, are required.
 
-??? question "Practice 6: The documents"
-    A technician receives a machine with a correct circuit diagram and no list of settings. State what the technician cannot do.
+Practice 6: The documents
+{ .q-title }
 
+A technician receives a machine with a correct circuit diagram and no list of settings. State what the technician cannot do.
+
+??? question answer "Answer"
     The technician cannot check or restore the settings of the pump, the relief valve and the counterbalance valve. After the replacement of a valve, the new valve cannot be set. A wrong setting of the counterbalance valve can release the load.
 
 ## Challenge problem

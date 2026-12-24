@@ -216,24 +216,36 @@ The first action of the operator is therefore to clean the screen and the fins o
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Efficiency and heat"
-    Two systems each receive 30 hp (22 kW) at the pump shaft. System A has an overall efficiency of 85%, and system B has 70%. State the heat of each, and the ratio.
+Check your understanding 1: Efficiency and heat
+{ .q-title }
 
+Two systems each receive 30 hp (22 kW) at the pump shaft. System A has an overall efficiency of 85%, and system B has 70%. State the heat of each, and the ratio.
+
+??? question answer "Answer"
     System A: 30 × 0.15 = 4.5 hp (22 × 0.15 = 3.3 kW). System B: 30 × 0.30 = 9 hp (22 × 0.30 = 6.6 kW). System B produces twice the heat, although its efficiency is lower by only 15 points.
 
-??? question "Check your understanding 2: A cooler day"
-    On a day with air at 60 °F (15 °C), the oil of a machine is steady at 105 °F (40 °C). State the steady oil temperature for the same work with air at 100 °F (37 °C).
+Check your understanding 2: A cooler day
+{ .q-title }
 
+On a day with air at 60 °F (15 °C), the oil of a machine is steady at 105 °F (40 °C). State the steady oil temperature for the same work with air at 100 °F (37 °C).
+
+??? question answer "Answer"
     145 °F (62 °C). The temperature difference between the oil and the air remains 45 °F (25 °C), because the heat and the capacity are the same.
 
-??? question "Check your understanding 3: Half of the capacity"
-    The capacity of the whole system decreases to one half. The oil was 40 °F (22 °C) warmer than the air. State the new difference.
+Check your understanding 3: Half of the capacity
+{ .q-title }
 
+The capacity of the whole system decreases to one half. The oil was 40 °F (22 °C) warmer than the air. State the new difference.
+
+??? question answer "Answer"
     80 °F (44 °C). The same heat must leave through one half of the capacity, so the temperature difference doubles.
 
-??? question "Check your understanding 4: A short time constant"
-    A student states that a machine whose oil is too hot at two o'clock has collected heat since the morning. Is this correct?
+Check your understanding 4: A short time constant
+{ .q-title }
 
+A student states that a machine whose oil is too hot at two o'clock has collected heat since the morning. Is this correct?
+
+??? question answer "Answer"
     No. The time constant of a mobile machine is a fraction of an hour, so the oil reaches its balance soon after each change. The oil at two o'clock is hot because of the conditions at two o'clock: the air temperature, the heat of the system and the capacity of the cooler at that time.
 
 ## What to remember
@@ -313,37 +325,52 @@ Hot oil has a low viscosity, and it reacts faster with air.
 
 ## Practice questions
 
-??? question "Practice 1: The heat of a relief valve"
-    An operator holds a lever against the end of a stroke for 10% of the time. During this time, 12 gpm (45 L/min) passes the relief valve at 2,500 psi (17 MPa). Calculate the mean heat from this source.
+Practice 1: The heat of a relief valve
+{ .q-title }
 
+An operator holds a lever against the end of a stroke for 10% of the time. During this time, 12 gpm (45 L/min) passes the relief valve at 2,500 psi (17 MPa). Calculate the mean heat from this source.
+
+??? question answer "Answer"
     US customary: 12 gpm is 46.2 in³/s. The power is 2,500 psi × 46.2 in³/s = 115,500 in lb/s, or 17.5 hp. The mean over the time is 1.75 hp.
 
     SI: 45 L/min is 0.00075 m³/s. The power is 17,000,000 N/m² × 0.00075 m³/s = 12,750 W. The mean over the time is approximately 1.3 kW.
 
-??? question "Practice 2: The steady temperature"
-    A system produces 6 hp (4.5 kW) of heat. Its capacity is 0.15 hp for each °F (0.2 kW for each °C). The air is at 90 °F (32 °C). Calculate the steady oil temperature.
+Practice 2: The steady temperature
+{ .q-title }
 
+A system produces 6 hp (4.5 kW) of heat. Its capacity is 0.15 hp for each °F (0.2 kW for each °C). The air is at 90 °F (32 °C). Calculate the steady oil temperature.
+
+??? question answer "Answer"
     US customary: 6 / 0.15 = 40 °F above the air, so 130 °F.
 
     SI: 4.5 / 0.2 = 22.5 °C above the air, so 54.5 °C.
 
-??? question "Practice 3: The capacity that is required"
-    The oil of the system of Practice 2 must remain at or below 140 °F (60 °C) with air at 105 °F (40 °C). Calculate the capacity that is required.
+Practice 3: The capacity that is required
+{ .q-title }
 
+The oil of the system of Practice 2 must remain at or below 140 °F (60 °C) with air at 105 °F (40 °C). Calculate the capacity that is required.
+
+??? question answer "Answer"
     US customary: the allowed difference is 35 °F. K = 6 hp / 35 °F = 0.17 hp for each °F.
 
     SI: the allowed difference is 20 °C. K = 4.5 kW / 20 °C = 0.225 kW for each °C.
 
-??? question "Practice 4: The time constant"
-    A system stores 120 Btu for each °F and has a capacity of 0.2 hp for each °F. SI: 250 kJ for each °C and 0.25 kW for each °C. Calculate the time constant, and estimate the time to reach the steady temperature.
+Practice 4: The time constant
+{ .q-title }
 
+A system stores 120 Btu for each °F and has a capacity of 0.2 hp for each °F. SI: 250 kJ for each °C and 0.25 kW for each °C. Calculate the time constant, and estimate the time to reach the steady temperature.
+
+??? question answer "Answer"
     US customary: K = 0.2 × 2,545 = 509 Btu for each hour and °F. The time constant is 120 / 509 = 0.24 h, or 14 min. The oil is near its steady temperature after three time constants, approximately 42 min.
 
     SI: the time constant is 250 kJ/°C divided by 0.25 kJ/(s °C), which is 1,000 s or 17 min. Three time constants are approximately 50 min.
 
-??? question "Practice 5: Which side of the balance"
-    The oil of a sprayer is too hot. The cooler is clean, its fan turns, and the air is not warmer than on other days. State the side of the heat balance on which the cause lies, and name three possible causes.
+Practice 5: Which side of the balance
+{ .q-title }
 
+The oil of a sprayer is too hot. The cooler is clean, its fan turns, and the air is not warmer than on other days. State the side of the heat balance on which the cause lies, and name three possible causes.
+
+??? question answer "Answer"
     The capacity and the air are unchanged, so the heat of the system has increased. Possible causes: a relief valve that is open during a part of the time, for example by a wrong setting or by a lever that is held; a worn pump or motor with a high leakage; a valve that remains partly open; a restriction in a line.
 
 ## Challenge problem

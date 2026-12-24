@@ -209,24 +209,36 @@ The small lever at each drive is the bypass valve. It connects the two lines, so
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Not at zero"
-    Why is the line that returns the oil from the motor at the charge pressure, and not at zero?
+Check your understanding 1: Not at zero
+{ .q-title }
 
+Why is the line that returns the oil from the motor at the charge pressure, and not at zero?
+
+??? question answer "Answer"
     The main pump takes its oil from this line, not from a reservoir. The charge pump keeps the line filled and above the pressure of the atmosphere through a check valve, so that the main pump does not cavitate.
 
-??? question "Check your understanding 2: Reverse"
-    The mower changes from forward to reverse. State what changes at the two charge check valves.
+Check your understanding 2: Reverse
+{ .q-title }
 
+The mower changes from forward to reverse. State what changes at the two charge check valves.
+
+??? question answer "Answer"
     The two lines exchange their functions. The line that was at high pressure is now at the charge pressure, and its check valve opens. The check valve of the other line, which is now at high pressure, closes.
 
-??? question "Check your understanding 3: To the other line"
-    Why do the high-pressure relief valves of a closed circuit pass the oil to the other line, and not to the reservoir?
+Check your understanding 3: To the other line
+{ .q-title }
 
+Why do the high-pressure relief valves of a closed circuit pass the oil to the other line, and not to the reservoir?
+
+??? question answer "Answer"
     The oil remains in the loop, and the line at low pressure, from which the pump takes its oil, remains filled. If the valve passed the whole flow of the pump to the reservoir, the small charge pump could not replace it, and the main pump would cavitate.
 
-??? question "Check your understanding 4: A blocked filter"
-    The filter of the charge circuit is blocked. State the first effect in the circuit, and the effect that the operator observes.
+Check your understanding 4: A blocked filter
+{ .q-title }
 
+The filter of the charge circuit is blocked. State the first effect in the circuit, and the effect that the operator observes.
+
+??? question answer "Answer"
     The charge flow decreases, and the charge pressure falls. The line at low pressure is no longer filled, and the main pump cavitates. The operator hears noise, and the drive is jerky and weak in both directions.
 
 ## What to remember
@@ -312,58 +324,79 @@ An open bypass valve returns the flow of the pump without a load.
 
 ## Practice questions
 
-??? question "Practice 1: The charge flow"
-    === "US customary"
+Practice 1: The charge flow
+{ .q-title }
 
-        A charge pump has a displacement of 0.2 in³/rev and turns at 2,800 rpm. Calculate its flow rate.
+=== "US customary"
 
+    A charge pump has a displacement of 0.2 in³/rev and turns at 2,800 rpm. Calculate its flow rate.
+
+    ??? question answer "Answer"
         \( Q = 0.2 \times 2{,}800 = 560 \) in³/min, which is \( 560 / 231 = 2.4 \) gpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A charge pump has a displacement of 3.3 cm³/rev and turns at 2,800 rpm. Calculate its flow rate.
+    A charge pump has a displacement of 3.3 cm³/rev and turns at 2,800 rpm. Calculate its flow rate.
 
+    ??? question answer "Answer"
         \( Q = 3.3 \times 2{,}800 = 9{,}240 \) cm³/min, which is 9.2 L/min.
 
-??? question "Practice 2: The two pressures"
-    === "US customary"
+Practice 2: The two pressures
+{ .q-title }
 
-        The charge pressure of a drive is 150 psi. The motor has 12 in³/rev, and the wheel requires a torque of 3,000 in lb. Calculate the pressures in the two lines.
+=== "US customary"
 
+    The charge pressure of a drive is 150 psi. The motor has 12 in³/rev, and the wheel requires a torque of 3,000 in lb. Calculate the pressures in the two lines.
+
+    ??? question answer "Answer"
         \( \Delta p = 2\pi \times 3{,}000 / 12 = 1{,}570 \) psi. The line at low pressure is at 150 psi, and the line at high pressure is at 1,720 psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The charge pressure of a drive is 1 MPa. The motor has 200 cm³/rev, and the wheel requires a torque of 340 N m. Calculate the pressures in the two lines.
+    The charge pressure of a drive is 1 MPa. The motor has 200 cm³/rev, and the wheel requires a torque of 340 N m. Calculate the pressures in the two lines.
 
+    ??? question answer "Answer"
         \( \Delta p = 2\pi \times 340 / 0.0002 = 10{,}680{,}000 \) N/m², which is 10.7 MPa. The line at low pressure is at 1 MPa, and the line at high pressure is at 11.7 MPa.
 
-??? question "Practice 3: The heat at the full lever position"
-    === "US customary"
+Practice 3: The heat at the full lever position
+{ .q-title }
 
-        With the values of the worked example and the lever at 100%, the main pump delivers 7.92 gpm against a blocked wheel. Calculate the power that becomes heat.
+=== "US customary"
 
+    With the values of the worked example and the lever at 100%, the main pump delivers 7.92 gpm against a blocked wheel. Calculate the power that becomes heat.
+
+    ??? question answer "Answer"
         \( Q_r = 7.92 - 0.30 = 7.62 \) gpm, which is 29.3 in³/s. \( P = 2{,}900 \times 29.3 = 85{,}000 \) in lb/s, which is 12.9 hp.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        With the values of the worked example and the lever at 100%, the main pump delivers 30 L/min against a blocked wheel. Calculate the power that becomes heat.
+    With the values of the worked example and the lever at 100%, the main pump delivers 30 L/min against a blocked wheel. Calculate the power that becomes heat.
 
+    ??? question answer "Answer"
         \( Q_r = 30 - 1.2 = 28.8 \) L/min, which is 0.00048 m³/s. \( P = 20{,}300{,}000 \times 0.00048 = 9{,}740 \) W, which is 9.7 kW.
 
-??? question "Practice 4: Use the animation"
-    In the animation, record the leakage and the wheel speed at a lever position of 70% on level ground, on the slope, and with the blocked wheel. Explain the relation between the pressure and the leakage.
+Practice 4: Use the animation
+{ .q-title }
 
+In the animation, record the leakage and the wheel speed at a lever position of 70% on level ground, on the slope, and with the blocked wheel. Explain the relation between the pressure and the leakage.
+
+??? question answer "Answer"
     In US customary units: 0.08 gpm and 105 rpm, 0.16 gpm and 104 rpm, and 0.30 gpm and 0 rpm. In SI units: 0.3 L/min and 103 rpm, 0.6 L/min and 102 rpm, and 1.2 L/min and 0 rpm. The leakage passes through clearances from the line at high pressure, so it increases with the pressure.
 
-??? question "Practice 5: Weak when hot"
-    A hydrostatic drive is normal during the first 20 minutes and then becomes slow on slopes. Name the probable cause, and explain it.
+Practice 5: Weak when hot
+{ .q-title }
 
+A hydrostatic drive is normal during the first 20 minutes and then becomes slow on slopes. Name the probable cause, and explain it.
+
+??? question answer "Answer"
     Wear of the pump or the motor. The viscosity of the oil decreases as its temperature rises, so more oil passes through the worn clearances. On a slope the pressure is high, the leakage is a large part of the flow rate of the pump, and less oil turns the motor.
 
-??? question "Practice 6: The mower is towed"
-    State two reasons why a hydrostatic mower is not towed at speed with the engine stopped, also with open bypass valves.
+Practice 6: The mower is towed
+{ .q-title }
 
+State two reasons why a hydrostatic mower is not towed at speed with the engine stopped, also with open bypass valves.
+
+??? question answer "Answer"
     The charge pump does not operate, so the oil that leaks from the loop is not replaced, and the motors turn without a supply of cool oil. The oil that circulates through the small bypass valve at a high flow rate also becomes hot.
 
 ## Challenge problem

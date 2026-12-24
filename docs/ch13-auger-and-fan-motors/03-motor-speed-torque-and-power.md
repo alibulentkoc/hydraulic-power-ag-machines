@@ -319,24 +319,36 @@ The larger motor does not add power. It converts the pressure and the flow rate 
 
 ## Check your understanding
 
-??? question "Check your understanding 1: A worn motor"
-    A motor has become slower under load during some years, although the flow rate to it is the same. Without load, its speed is almost normal. Which efficiency has decreased, and why does the load have an effect?
+Check your understanding 1: A worn motor
+{ .q-title }
 
+A motor has become slower under load during some years, although the flow rate to it is the same. Without load, its speed is almost normal. Which efficiency has decreased, and why does the load have an effect?
+
+??? question answer "Answer"
     The volumetric efficiency. Wear has increased the clearances, and the leakage through a clearance increases with the pressure. Without load, the pressure is low and the leakage is small. Under load, a larger part of the flow rate passes through the clearances.
 
-??? question "Check your understanding 2: The inverse ratio"
-    The volumetric efficiency of a pump is the actual flow rate divided by the theoretical flow rate. For a motor, it is the theoretical flow rate divided by the actual flow rate. Why?
+Check your understanding 2: The inverse ratio
+{ .q-title }
 
+The volumetric efficiency of a pump is the actual flow rate divided by the theoretical flow rate. For a motor, it is the theoretical flow rate divided by the actual flow rate. Why?
+
+??? question answer "Answer"
     An efficiency is the useful part divided by the total. A pump with leakage delivers less than its theoretical flow rate, so the actual flow rate is the useful part. A motor with leakage requires more than its theoretical flow rate, so the theoretical flow rate, which turns the shaft, is the useful part.
 
-??? question "Check your understanding 3: More power"
-    An owner replaces a motor by a larger motor "to get more power at the auger". The flow rate and the load are the same. Is the power at the auger larger?
+Check your understanding 3: More power
+{ .q-title }
 
+An owner replaces a motor by a larger motor "to get more power at the auger". The flow rate and the load are the same. Is the power at the auger larger?
+
+??? question answer "Answer"
     No. The speed is lower and the torque of the load is the same, so the power at the auger is lower. A larger motor increases the largest possible torque. More power requires a higher flow rate or a higher pressure from the supply.
 
-??? question "Check your understanding 4: The start"
-    A conveyor motor carries its load at speed with a pressure close to the relief valve setting. After a stop with a full conveyor, it does not start. Explain.
+Check your understanding 4: The start
+{ .q-title }
 
+A conveyor motor carries its load at speed with a pressure close to the relief valve setting. After a stop with a full conveyor, it does not start. Explain.
+
+??? question answer "Answer"
     Friction is largest at a standstill, so the starting torque of a motor is lower than its torque at speed, and a full conveyor requires more torque at the start. The pressure for the start is above the relief valve setting. A motor with a larger displacement, or a start with an empty conveyor, is the solution.
 
 ## What to remember
@@ -422,87 +434,114 @@ Friction is largest at a standstill.
 
 ## Practice questions
 
-??? question "Practice 1: The real speed"
-    === "US customary"
+Practice 1: The real speed
+{ .q-title }
 
-        A motor with 4.5 in³/rev receives 8 gpm. Its volumetric efficiency is 92%. Calculate the speed.
+=== "US customary"
 
+    A motor with 4.5 in³/rev receives 8 gpm. Its volumetric efficiency is 92%. Calculate the speed.
+
+    ??? question answer "Answer"
         The ideal speed is \( 8 \times 231 / 4.5 = 411 \) rpm. The real speed is \( 0.92 \times 411 = 378 \) rpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A motor with 80 cm³/rev receives 30 L/min. Its volumetric efficiency is 92%. Calculate the speed.
+    A motor with 80 cm³/rev receives 30 L/min. Its volumetric efficiency is 92%. Calculate the speed.
 
+    ??? question answer "Answer"
         The ideal speed is \( 30{,}000 / 80 = 375 \) rpm. The real speed is \( 0.92 \times 375 = 345 \) rpm.
 
-??? question "Practice 2: The real torque"
-    === "US customary"
+Practice 2: The real torque
+{ .q-title }
 
-        A motor with 9 in³/rev has a pressure difference of 2,000 psi. Its mechanical efficiency is 88%. Calculate the torque at the shaft.
+=== "US customary"
 
+    A motor with 9 in³/rev has a pressure difference of 2,000 psi. Its mechanical efficiency is 88%. Calculate the torque at the shaft.
+
+    ??? question answer "Answer"
         The ideal torque is \( 2{,}000 \times 9 / (2\pi) = 2{,}865 \) in lb. The real torque is \( 0.88 \times 2{,}865 = 2{,}520 \) in lb.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A motor with 160 cm³/rev has a pressure difference of 14 MPa. Its mechanical efficiency is 88%. Calculate the torque at the shaft.
+    A motor with 160 cm³/rev has a pressure difference of 14 MPa. Its mechanical efficiency is 88%. Calculate the torque at the shaft.
 
+    ??? question answer "Answer"
         The ideal torque is \( 14{,}000{,}000 \times 0.00016 / (2\pi) = 357 \) N m. The real torque is \( 0.88 \times 357 = 314 \) N m.
 
-??? question "Practice 3: Does the motor stall?"
-    === "US customary"
+Practice 3: Does the motor stall?
+{ .q-title }
 
-        A load requires 3,000 in lb from a motor with 12 in³/rev and a mechanical efficiency of 90%. The relief valve setting is 2,500 psi. (a) Calculate the pressure that the load requires. (b) Does the motor turn?
+=== "US customary"
 
+    A load requires 3,000 in lb from a motor with 12 in³/rev and a mechanical efficiency of 90%. The relief valve setting is 2,500 psi. (a) Calculate the pressure that the load requires. (b) Does the motor turn?
+
+    ??? question answer "Answer"
         (a) \( \Delta p = 2\pi \times 3{,}000 / (0.90 \times 12) = 1{,}750 \) psi. (b) Yes. The pressure is below the relief valve setting.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A load requires 400 N m from a motor with 200 cm³/rev and a mechanical efficiency of 90%. The relief valve setting is 17.5 MPa. (a) Calculate the pressure that the load requires. (b) Does the motor turn?
+    A load requires 400 N m from a motor with 200 cm³/rev and a mechanical efficiency of 90%. The relief valve setting is 17.5 MPa. (a) Calculate the pressure that the load requires. (b) Does the motor turn?
 
+    ??? question answer "Answer"
         (a) \( \Delta p = 2\pi \times 400 / (0.90 \times 0.0002) = 13{,}960{,}000 \) N/m², which is 14.0 MPa. (b) Yes. The pressure is below the relief valve setting.
 
-??? question "Practice 4: The shaft power"
-    === "US customary"
+Practice 4: The shaft power
+{ .q-title }
 
-        A motor produces 1,200 in lb at 300 rpm. Calculate the shaft power.
+=== "US customary"
 
+    A motor produces 1,200 in lb at 300 rpm. Calculate the shaft power.
+
+    ??? question answer "Answer"
         \( \omega = 300 \times 2\pi / 60 = 31.4 \) rad/s. \( P = 1{,}200 \times 31.4 = 37{,}700 \) in lb/s, which is \( 37{,}700 / 6{,}600 = 5.7 \) hp.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A motor produces 150 N m at 300 rpm. Calculate the shaft power.
+    A motor produces 150 N m at 300 rpm. Calculate the shaft power.
 
+    ??? question answer "Answer"
         \( \omega = 300 \times 2\pi / 60 = 31.4 \) rad/s. \( P = 150 \times 31.4 = 4{,}710 \) W, which is 4.7 kW.
 
-??? question "Practice 5: The efficiencies from a test"
-    === "US customary"
+Practice 5: The efficiencies from a test
+{ .q-title }
 
-        A motor with 4 in³/rev is tested. At 2,000 psi, it turns at 500 rpm, receives 9.5 gpm and produces 1,150 in lb. Calculate the three efficiencies.
+=== "US customary"
 
+    A motor with 4 in³/rev is tested. At 2,000 psi, it turns at 500 rpm, receives 9.5 gpm and produces 1,150 in lb. Calculate the three efficiencies.
+
+    ??? question answer "Answer"
         \( Q_\text{theoretical} = 4 \times 500 / 231 = 8.66 \) gpm, so \( \eta_v = 8.66 / 9.5 = 0.91 \). \( T_\text{theoretical} = 2{,}000 \times 4 / (2\pi) = 1{,}273 \) in lb, so \( \eta_m = 1{,}150 / 1{,}273 = 0.90 \). \( \eta_o = 0.91 \times 0.90 = 0.82 \).
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A motor with 65 cm³/rev is tested. At 14 MPa, it turns at 500 rpm, receives 35.5 L/min and produces 131 N m. Calculate the three efficiencies.
+    A motor with 65 cm³/rev is tested. At 14 MPa, it turns at 500 rpm, receives 35.5 L/min and produces 131 N m. Calculate the three efficiencies.
 
+    ??? question answer "Answer"
         \( Q_\text{theoretical} = 65 \times 500 / 1{,}000 = 32.5 \) L/min, so \( \eta_v = 32.5 / 35.5 = 0.92 \). \( T_\text{theoretical} = 14{,}000{,}000 \times 0.000065 / (2\pi) = 145 \) N m, so \( \eta_m = 131 / 145 = 0.90 \). \( \eta_o = 0.92 \times 0.90 = 0.83 \).
 
-??? question "Practice 6: The flow rate for a speed"
-    === "US customary"
+Practice 6: The flow rate for a speed
+{ .q-title }
 
-        A reel must turn at 250 rpm. Its motor has 11 in³/rev and a volumetric efficiency of 93%. Calculate the flow rate.
+=== "US customary"
 
+    A reel must turn at 250 rpm. Its motor has 11 in³/rev and a volumetric efficiency of 93%. Calculate the flow rate.
+
+    ??? question answer "Answer"
         \( Q = V_d \times N / \eta_v = 11 \times 250 / 0.93 = 2{,}957 \) in³/min, which is \( 2{,}957 / 231 = 12.8 \) gpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A reel must turn at 250 rpm. Its motor has 200 cm³/rev and a volumetric efficiency of 93%. Calculate the flow rate.
+    A reel must turn at 250 rpm. Its motor has 200 cm³/rev and a volumetric efficiency of 93%. Calculate the flow rate.
 
+    ??? question answer "Answer"
         \( Q = V_d \times N / \eta_v = 200 \times 250 / 0.93 = 53{,}760 \) cm³/min, which is 53.8 L/min.
 
-??? question "Practice 7: Use the animation"
-    In the animation, select **Real motor** with the start values. Record the shaft power, the hydraulic power and the overall efficiency. Then calculate the power that becomes heat.
+Practice 7: Use the animation
+{ .q-title }
 
+In the animation, select **Real motor** with the start values. Record the shaft power, the hydraulic power and the overall efficiency. Then calculate the power that becomes heat.
+
+??? question answer "Answer"
     In US customary units: 8.7 hp, 10.2 hp and 86%, so 1.5 hp becomes heat. In SI units: 6.8 kW, 7.9 kW and 86%, so 1.1 kW becomes heat.
 
 ## Challenge problem
