@@ -8,6 +8,8 @@
 <style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
 </head>
 <body>
+<p id="backlink" hidden style="margin:0 0 10px;font-size:15px">&larr; Back to <a href="../01-the-scissor-lift-table.html">Lesson 11.1</a> | <a href="../../index.html">Home of the book</a></p>
+<script>/* backlink */ if (window.parent === window) document.getElementById("backlink").hidden = false;</script>
 <div class="top">
   <div>
     <h1>A scissor lift table: the speed of the descent</h1>
@@ -148,7 +150,7 @@
     // relief valve
     var ro = rel ? 8 : 0;
     g += '<rect x="712" y="292" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M' + (722 + ro) + ',298 V322"' + K + '/><path d="M' + (722 + ro) + ',322 l-4,-8 h8 z" fill="#24292f"/>';
-    g += '<path d="M748,310 l3,-6 l5,12 l5,-12 l5,12 l3,-6" stroke="#24292f" stroke-width="1.6" fill="none"/><path d="M730,280 H700 V310 H712" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>';
+    g += '<path d="M748,310 l3,-6 l5,12 l5,-12 l5,12 l3,-6" stroke="#24292f" stroke-width="1.6" fill="none"/><path d="M730,288 H700 V310 H712" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>';
     g += T(712, 384, "Relief valve", "start") + (rel ? T(712, 384 + 1.2 * FS, "OPEN", "start", ' font-weight="700" fill="#b42318"') : "");
     // lowering valve: 2 ports, 2 positions, solenoid and spring, normally closed
     var x0 = 786 + (r.valve ? 36 : 0);
@@ -169,7 +171,7 @@
     g += '<rect x="872" y="' + (py - 72).toFixed(1) + '" width="56" height="22" fill="#d9c7a0"' + S + '/>' + T(900, py - 56, "Load", "middle");
     g += T(940, 120, "Lift cylinder") + T(940, 120 + 1.2 * FS, "(single-acting)") + T(940, 120 + 2.6 * FS, U.fp(r.p), "start", ' font-weight="700"');
     g += T(560, 36, "Circuit of the power unit", "start", ' font-weight="700"');
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(r) {
     var names = { up: "The table rises", top: "At full height: relief valve open", stall: "Overload: the table does not rise", hold: "Held by trapped oil", down: "The table descends by gravity", bottom: "At the lowest position" };

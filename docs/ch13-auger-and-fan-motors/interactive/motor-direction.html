@@ -8,6 +8,8 @@
 <style>.bar .lever button { padding: 6px 12px; }</style>
 </head>
 <body>
+<p id="backlink" hidden style="margin:0 0 10px;font-size:15px">&larr; Back to <a href="../02-how-a-motor-works.html">Lesson 13.2</a> | <a href="../../index.html">Home of the book</a></p>
+<script>/* backlink */ if (window.parent === window) document.getElementById("backlink").hidden = false;</script>
 <div class="top">
   <div>
     <h1>Inside an external gear motor</h1>
@@ -98,7 +100,7 @@
     g += T(470, 310, "Second gear");
     g += '<path d="M750,244 V264 M750,316 V336" stroke="#24292f" stroke-width="2"/><circle cx="750" cy="290" r="26" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M750,280 l-9,-14 h18 z M750,300 l-9,14 h18 z" fill="#24292f"/>' + T(750, 356, "Symbol", "middle");
     g += T(360, 384, d ? "The oil pushes the teeth around the outside, from the side at high pressure to the side at low pressure." : "Both ports are blocked. The trapped oil holds the gears.", "middle");
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe() {
     var d = dir(), n = d ? U.speed(st.Q) : 0;

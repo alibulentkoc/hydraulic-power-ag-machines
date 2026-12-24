@@ -8,6 +8,8 @@
 <style>.bar .lever button { padding: 6px 12px; }</style>
 </head>
 <body>
+<p id="backlink" hidden style="margin:0 0 10px;font-size:15px">&larr; Back to <a href="../02-how-a-dcv-works.html">Lesson 9.2</a> | <a href="../../index.html">Home of the book</a></p>
+<script>/* backlink */ if (window.parent === window) document.getElementById("backlink").hidden = false;</script>
 <div class="top">
   <div>
     <h1>Inside a spool valve</h1>
@@ -113,7 +115,7 @@
     var r = bx + 2 * w;
     g += '<line x1="' + (r + 14) + '" y1="' + (by + w - 3) + '" x2="' + (r + 33) + '" y2="' + (by + 6) + '" stroke="#24292f" stroke-width="2" marker-end="url(#ia)"/><line x1="' + (r + 14) + '" y1="' + (by + 3) + '" x2="' + (r + 33) + '" y2="' + (by + w - 6) + '" stroke="#24292f" stroke-width="2" marker-end="url(#ia)"/>';
     g += T(bx + 72, by + w + 8 + FS, "4 ports, 3 positions", "middle") + T(bx + 72, by + w + 8 + 2.25 * FS, "The marked box is active", "middle");
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe() {
     var m = mode(), end = atEnd(m);

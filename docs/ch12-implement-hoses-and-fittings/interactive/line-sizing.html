@@ -14,6 +14,8 @@
 </style>
 </head>
 <body>
+<p id="backlink" hidden style="margin:0 0 10px;font-size:15px">&larr; Back to <a href="../03-sizing-a-line.html">Lesson 12.3</a> | <a href="../../index.html">Home of the book</a></p>
+<script>/* backlink */ if (window.parent === window) document.getElementById("backlink").hidden = false;</script>
 <div class="top">
   <div>
     <h1>The size of a line: velocity and pressure loss</h1>
@@ -131,7 +133,7 @@
     g += T(404 + dpx / 2 + 16, 126 + dpx / 2 + 5, "Inside diameter " + U.sizes[st.size][1]);
     g += bar(238, "Oil velocity", c.vU / (2.5 * c.lim), 0.4, U.fv(c.v), c.over, "Limit " + U.flim(c.lim));
     g += bar(292 + 0 * FS, "Pressure loss", U.pU(c.dp) / U.pMax, 0, U.fp(c.dp), false, "");
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(c) {
     var msg, bad = c.over, bestTxt = c.best < 0 ? "larger than the sizes in this list" : U.sizes[c.best][1];

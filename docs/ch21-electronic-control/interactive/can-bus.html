@@ -8,6 +8,8 @@
 <style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
 </head>
 <body>
+<p id="backlink" hidden style="margin:0 0 10px;font-size:15px">&larr; Back to <a href="../01-the-can-bus.html">Lesson 21.1</a> | <a href="../../index.html">Home of the book</a></p>
+<script>/* backlink */ if (window.parent === window) document.getElementById("backlink").hidden = false;</script>
 <div class="top">
   <div>
     <h1>Messages on a CAN bus: from the terminal to the valve</h1>
@@ -158,8 +160,8 @@
     // solenoids
     g += '<rect x="' + (x1 - 20) + '" y="' + (yv + 5) + '" width="20" height="20" fill="' + (act === 1 ? "#ffe08a" : "#ffffff") + '" stroke="#24292f" stroke-width="2"/><line x1="' + (x1 - 20) + '" y1="' + (yv + 25) + '" x2="' + x1 + '" y2="' + (yv + 5) + '" stroke="#24292f" stroke-width="1.5"/>';
     g += '<rect x="' + (x3 + 30) + '" y="' + (yv + 5) + '" width="20" height="20" fill="' + (act === -1 ? "#ffe08a" : "#ffffff") + '" stroke="#24292f" stroke-width="2"/><line x1="' + (x3 + 30) + '" y1="' + (yv + 25) + '" x2="' + (x3 + 50) + '" y2="' + (yv + 5) + '" stroke="#24292f" stroke-width="1.5"/>';
-    // electrical lines
-    g += '<path d="M736,158 H' + (x1 - 10) + ' V' + (yv + 5) + '" stroke="' + (act === 1 ? "#b42318" : "#57606a") + '" stroke-width="1.5" fill="none"/><path d="M736,176 H752 V206 H' + (x3 + 40) + ' V' + (yv + 25) + '" stroke="' + (act === -1 ? "#b42318" : "#57606a") + '" stroke-width="1.5" fill="none"/>';
+    // electrical lines, behind the pipes
+    g = '<path d="M736,158 H' + (x1 - 10) + ' V' + (yv + 5) + '" stroke="' + (act === 1 ? "#b42318" : "#57606a") + '" stroke-width="1.5" fill="none"/><path d="M736,176 H752 V206 H' + (x3 + 40) + ' V' + (yv + 25) + '" stroke="' + (act === -1 ? "#b42318" : "#57606a") + '" stroke-width="1.5" fill="none"/>' + g;
     // cylinder and sensor
     var py = 90 - 34 * h;
     g += '<rect x="940" y="46" width="30" height="50" fill="#ffffff" stroke="#24292f" stroke-width="2"/><rect x="941" y="' + (py + 4).toFixed(1) + '" width="28" height="' + (95 - py - 4).toFixed(1) + '" fill="' + HIc + '" opacity="0.6"/><rect x="940" y="' + py.toFixed(1) + '" width="30" height="5" fill="#24292f"/><rect x="952" y="' + (py - 34).toFixed(1) + '" width="6" height="34" fill="#d8dee4"' + S + '/>';
@@ -171,7 +173,7 @@
     // message list
     g += T(654, 318, "Last messages on the bus", "start", ' font-weight="700"');
     log.forEach(function (t, k) { g += T(654, 318 + (k + 1) * 1.3 * FS, t, "start", ' font-size="' + (FS - 1) + '"' + (/damaged|stops|not sent/.test(t) ? ' fill="#b42318"' : "")); });
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(act) {
     var seen = st.fault === "open" || st.fault === "short" ? "No" : "Yes";

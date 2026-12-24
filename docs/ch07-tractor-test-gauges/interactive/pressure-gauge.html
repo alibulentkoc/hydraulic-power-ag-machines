@@ -8,6 +8,8 @@
 <style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
 </head>
 <body>
+<p id="backlink" hidden style="margin:0 0 10px;font-size:15px">&larr; Back to <a href="../02-pressure-gauges.html">Lesson 7.2</a> | <a href="../../index.html">Home of the book</a></p>
+<script>/* backlink */ if (window.parent === window) document.getElementById("backlink").hidden = false;</script>
 <div class="top">
   <div>
     <h1>Inside a pressure gauge with a Bourdon tube</h1>
@@ -126,7 +128,7 @@
     if (st.snub) g += '<rect x="992" y="222" width="28" height="36" fill="#ffffff"/><path d="M994,224 q12,16 0,32 M1018,224 q-12,16 0,32"' + K + '/>' + T(1026, 245, "Snubber");
     g += '<circle cx="1006" cy="120" r="28" fill="#ffffff" stroke="#24292f" stroke-width="2"/><line x1="990" y1="136" x2="1022" y2="104" stroke="#24292f" stroke-width="2"/><path d="M1022,104 l-11,3 l8,8 z" fill="#24292f"/>';
     g += T(1006, 78, "Pressure gauge", "middle") + T(1006, 356, "Line of the system", "middle");
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(c) {
     var rows = [["Pressure of the system", U.f(st.P)], ["Position on the scale", c.over ? "Over range" : Math.round(100 * st.P / st.R) + "% of the range"], ["Possible error of the dial gauge", "+/- " + U.f(c.err)], ["Error as a part of the reading", st.P > 0 ? "+/- " + (100 * c.err / st.P).toFixed(1) + "%" : "No reading"], ["Movement of the pointer by pulsation", c.amp > 0 ? "+/- " + U.f(c.amp) : "None"], ["Possible error of the digital gauge", "+/- " + U.f(0.0025 * U.dig)]];

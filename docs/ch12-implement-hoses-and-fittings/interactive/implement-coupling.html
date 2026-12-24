@@ -8,6 +8,8 @@
 <style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
 </head>
 <body>
+<p id="backlink" hidden style="margin:0 0 10px;font-size:15px">&larr; Back to <a href="../01-connecting-an-implement.html">Lesson 12.1</a> | <a href="../../index.html">Home of the book</a></p>
+<script>/* backlink */ if (window.parent === window) document.getElementById("backlink").hidden = false;</script>
 <div class="top">
   <div>
     <h1>Connecting an implement to the tractor</h1>
@@ -172,7 +174,7 @@
     // relief valve
     var ro = r.relief ? 8 : 0;
     g += '<rect x="572" y="334" width="36" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M' + (582 + ro) + ',340 V364"' + K + '/><path d="M' + (582 + ro) + ',364 l-4,-8 h8 z" fill="#24292f"/>';
-    g += '<path d="M572,352 l-3,-6 l-5,12 l-5,-12 l-5,12 l-3,-6" stroke="#24292f" stroke-width="1.6" fill="none"/><path d="M590,326 H622 V352 H608" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>';
+    g += '<path d="M572,352 l-3,-6 l-5,12 l-5,-12 l-5,12 l-3,-6" stroke="#24292f" stroke-width="1.6" fill="none"/><path d="M590,330 H622 V352 H608" stroke="#24292f" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>';
     g += T(556, 306, "Relief valve" + (r.relief ? ": OPEN" : ""), "start", r.relief ? ' font-weight="700" fill="#b42318"' : "");
     // tractor DCV: three boxes, the active box is at the port lines
     var xs = 736 + (ext ? 36 : ret ? -36 : 0);
@@ -191,7 +193,7 @@
     g += '<rect x="1010" y="60" width="44" height="100" fill="#ffffff" stroke="#24292f" stroke-width="2"/><rect x="1012" y="62" width="40" height="' + (cy - 62).toFixed(1) + '" fill="' + cCap + '"/><rect x="1012" y="' + (cy + 8).toFixed(1) + '" width="40" height="' + (150 - cy).toFixed(1) + '" fill="' + cRod + '"/>';
     g += '<rect x="1010" y="' + cy.toFixed(1) + '" width="44" height="8" fill="#24292f"/><rect x="1028" y="' + (cy + 8).toFixed(1) + '" width="8" height="118" fill="#8c959f"' + S + '/>';
     g += '<rect x="1004" y="' + (cy + 126).toFixed(1) + '" width="56" height="22" fill="#d9c7a0"' + S + '/>' + T(1032, cy + 142, "Load", "middle") + T(1032, 300, "Lift cylinder", "middle");
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(r) {
     var names = { hold: "Held by trapped oil", ground: "Frame on the ground", up: "Extends: the frame rises", down: "Retracts: the frame descends", end: "End of the stroke", end0: "Retracted completely",

@@ -8,6 +8,8 @@
 <style>.bar .lever button { padding: 6px 12px; }</style>
 </head>
 <body>
+<p id="backlink" hidden style="margin:0 0 10px;font-size:15px">&larr; Back to <a href="../01-cylinder-types.html">Lesson 10.1</a> | <a href="../../index.html">Home of the book</a></p>
+<script>/* backlink */ if (window.parent === window) document.getElementById("backlink").hidden = false;</script>
 <div class="top">
   <div>
     <h1>Cylinder types</h1>
@@ -150,7 +152,7 @@
     var FS = H.fit("pic", 1060, 400, 15, 17), g = T(40, 44, INFO[st.type].name, "start", ' font-weight="700"');
     g += st.type === "te" ? drawTele(FS) : st.type === "dr" ? drawRod2(FS) : drawBasic(FS, st.type === "sa");
     g += iso(st.type, FS);
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe() {
     var I = INFO[st.type], rows = [["Type", I.name], ["Ports", I.ports], [st.type === "dr" ? "Moves right by" : "Extends by", I.ext], [st.type === "dr" ? "Moves left by" : "Retracts by", I.ret], ["Where you find it", I.use]];

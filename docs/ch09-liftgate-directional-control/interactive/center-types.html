@@ -8,6 +8,8 @@
 <style>.bar .lever button { padding: 6px 12px; }</style>
 </head>
 <body>
+<p id="backlink" hidden style="margin:0 0 10px;font-size:15px">&larr; Back to <a href="../03-center-types.html">Lesson 9.3</a> | <a href="../../index.html">Home of the book</a></p>
+<script>/* backlink */ if (window.parent === window) document.getElementById("backlink").hidden = false;</script>
 <div class="top">
   <div>
     <h1>The center position of a directional control valve</h1>
@@ -92,7 +94,7 @@
     var cP = c.pOpen ? LO : HI, cAB = c.free ? LO : TR;
     // lines: P from the pump, relief valve branch, T to the reservoir, A and B to the cylinder
     g += H.pipe([[390, 330], [390, 270]], cP, c.pOpen ? 1 : 0, phase, 8) + H.pipe([[390, 398], [390, 370]], LO, c.q > 0.5 * U.Q ? 1 : 0, phase, 8);
-    g += H.pipe([[390, 282], [240, 282], [240, 300]], cP, c.relief ? 1 : 0, phase, 7) + H.pipe([[240, 338], [240, 398]], LO, c.relief ? 1 : 0, phase, 7);
+    g += H.pipe([[390, 282], [240, 282], [240, 300]], cP, c.relief ? 1 : 0, phase, 7) + H.pipe([[240, 338], [240, 398]], LO, c.relief ? 1 : 0, phase, 7) + '<circle cx="390" cy="282" r="4" fill="#24292f"/>';
     g += H.pipe([[450, 270], [450, 296], [720, 296], [720, 398]], LO, c.pOpen || moving ? 1 : 0, phase, 8);
     g += H.pipe(moving ? [[345, 92], [345, 122], [390, 122], [390, 150]] : [[390, 150], [390, 122], [345, 122], [345, 92]], cAB, moving ? 1 : 0, phase, 7);
     g += H.pipe([[450, 150], [450, 122], [545, 122], [545, 92]], cAB, moving ? 1 : 0, phase, 7);
@@ -120,7 +122,7 @@
     g += T(434, 346, (c.pc ? "Pressure-compensated pump" : "Fixed displacement pump")) + T(434, 346 + 1.25 * FS, "Pressure " + U.fp(c.p), "start", ' font-weight="700"');
     g += T(196, 318, "Relief valve", "end") + T(196, 318 + 1.25 * FS, c.relief ? "OPEN" : "closed", "end", c.relief ? ' font-weight="700" fill="#b42318"' : "");
     g += T(40, 60, "Cylinder") + T(40, 60 + 1.25 * FS, c.free ? (st.e > 0.02 ? "free: the load moves it" : "pushed fully in") : "held by trapped oil", "start", ' font-weight="700"' + (c.free ? ' fill="#b42318"' : ""));
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(c) {
     var rows = [["Center type", NAME[st.center]], ["Pump pressure", U.fp(c.p)], ["The pump flow rate passes", c.where], ["Cylinder", c.free ? "Free to move" : "Held"], ["Power converted into heat in the center position", U.fw(c.heat)]];

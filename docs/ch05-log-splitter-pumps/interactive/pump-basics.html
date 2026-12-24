@@ -17,6 +17,8 @@
 </style>
 </head>
 <body>
+<p id="backlink" hidden style="margin:0 0 10px;font-size:15px">&larr; Back to <a href="../02-how-a-pump-makes-flow.html">Lesson 5.2</a> | <a href="../../index.html">Home of the book</a></p>
+<script>/* backlink */ if (window.parent === window) document.getElementById("backlink").hidden = false;</script>
 <div class="top">
   <div>
     <h1>A one-piston pump</h1>
@@ -144,7 +146,7 @@
     g += T(x1 - 2, ya - 5, "average", "end");
     var tm = th % (4 * Math.PI);
     g += '<circle cx="' + (x0 + (x1 - x0) * tm / (4 * Math.PI)).toFixed(1) + '" cy="' + (yb - amp * Math.max(0, Math.sin(tm))).toFixed(1) + '" r="6" fill="#24292f"/>';
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   // ---------- circuit with ISO 1219-1 symbols, in step with the drawing ----------
   function drawCkt(c) {
@@ -174,7 +176,7 @@
     g += '<circle cx="390" cy="210" r="22" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M390,188 l-8,13 h16 z" fill="#24292f"/>';
     g += '<circle cx="325" cy="210" r="16" fill="#ffffff" stroke="#24292f" stroke-width="2"/>' + T(325, 215, "M", "middle", ' font-weight="700"') + '<path d="M341,207 H368 M341,213 H368"' + K + '/>';
     g += T(390, 28, U.fq(c.q), "middle", ' font-weight="700"') + T(420, 206, "Pump") + T(325, 248, "Electric", "middle") + T(325, 248 + 1.1 * FS, "motor", "middle") + T(390, 384, "Reservoir", "middle");
-    $("cs").innerHTML = g;
+    $("cs").innerHTML = window.HPAM.tidy(g);
   }
   function describe(c) {
     var rows = [["Piston area", U.fa(c.a)], ["Displacement = area &#215; stroke", U.fD(c.D)], ["Shaft speed", fmt(st.N) + " rpm"], ["Flow rate = displacement &#215; shaft speed", U.fq(c.q)]];

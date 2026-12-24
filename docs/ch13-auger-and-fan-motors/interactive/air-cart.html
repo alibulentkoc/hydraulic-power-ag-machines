@@ -8,6 +8,8 @@
 <style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
 </head>
 <body>
+<p id="backlink" hidden style="margin:0 0 10px;font-size:15px">&larr; Back to <a href="../01-the-air-cart.html">Lesson 13.1</a> | <a href="../../index.html">Home of the book</a></p>
+<script>/* backlink */ if (window.parent === window) document.getElementById("backlink").hidden = false;</script>
 <div class="top">
   <div>
     <h1>The fan and the auger of an air cart</h1>
@@ -187,7 +189,7 @@
     g += motor(720, 80, false) + motor(960, 80, true);
     g += T(720, 24, "Fan motor", "middle", ' font-weight="700"') + T(720, 24 + 1.25 * FS, frpm(nf) + ", " + U.fp(r.pf), "middle");
     g += T(960, 24, "Auger motor", "middle", ' font-weight="700"') + T(960, 24 + 1.25 * FS, frpm(r.na) + ", " + U.fp(r.pa), "middle", r.stall ? ' font-weight="700" fill="#b42318"' : "");
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(r) {
     var rows = [["Speed of the fan", frpm(nf)], ["Pressure at the fan motor", U.fp(r.pf)], ["Torque of the fan motor", U.ft(r.Tf)],

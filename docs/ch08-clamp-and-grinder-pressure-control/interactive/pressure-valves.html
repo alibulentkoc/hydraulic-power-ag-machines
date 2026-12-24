@@ -8,6 +8,8 @@
 <style>.bar .lever button { padding: 6px 12px; }</style>
 </head>
 <body>
+<p id="backlink" hidden style="margin:0 0 10px;font-size:15px">&larr; Back to <a href="../03-reducing-sequence-counterbalance-unloading.html">Lesson 8.3</a> | <a href="../../index.html">Home of the book</a></p>
+<script>/* backlink */ if (window.parent === window) document.getElementById("backlink").hidden = false;</script>
 <div class="top">
   <div>
     <h1>Pressure reducing, sequence and counterbalance valves</h1>
@@ -165,7 +167,7 @@
     else { p = U.relief; open = true; }
     var step = !run ? "Waiting" : early && !doneA ? "Both cylinders move together" : !doneA ? "Cylinder 1 moves" : !doneB ? "Cylinder 2 moves" : "Both at the end";
     var flowB = run && open && !doneB, pOut = open && run ? Math.min(p, doneB ? p : U.pB) : 0;
-    g += H.pipe([[40, 270], [300, 270]], col(p), run && !doneB ? 1 : 0, phase, 9) + H.pipe([[150, 270], [150, 60], [620, 60]], col(p), run && !doneA ? 1 : 0, phase, 8) + H.pipe([[540, 270], [620, 270]], col(pOut), flowB ? 1 : 0, phase, 9);
+    g += H.pipe([[40, 270], [300, 270]], col(p), run && !doneB ? 1 : 0, phase, 9) + H.pipe([[150, 270], [150, 60], [620, 60]], col(p), run && !doneA ? 1 : 0, phase, 8) + H.pipe([[540, 270], [620, 270]], col(pOut), flowB ? 1 : 0, phase, 9) + '<circle cx="150" cy="270" r="4" fill="#24292f"/>';
     g += xsec({ nc: true, zt: open ? 34 : 0, cin: col(p), cout: col(pOut), csense: col(p), side: "in", flow: flowB, key: "seq" });
     g += lead(250, 330, 343, 316, "Pilot passage", "end");
     g += hcyl(620, 40, a, col(run ? Math.min(p, doneA ? p : U.pA) : 0), "Cylinder 1: requires " + U.fp(U.pA), FS) + hcyl(620, 250, b, col(open && run ? (doneB ? p : U.pB) : 0), "Cylinder 2: requires " + U.fp(U.pB), FS);
@@ -214,7 +216,7 @@
     if (!(st.V > 0)) return;
     var FS = H.fit("pic", 1010, 420, 15, 17);
     cur = st.mode === "red" ? red(FS) : st.mode === "seq" ? seq(FS) : cb(FS);
-    $("sys").innerHTML = cur.g + iso(st.mode, FS);
+    $("sys").innerHTML = H.tidy(cur.g) + iso(st.mode, FS);
   }
   function describe() {
     $("out").innerHTML = cur.rows.map(function (r) { return "<tr><th scope='row'>" + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");

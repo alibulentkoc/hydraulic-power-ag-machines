@@ -66,3 +66,6 @@ details.note > summary { cursor: pointer; }
 .tile .lab { display: block; font-size: 13px; color: var(--mut); }
 .tile .val { display: block; font-size: 20px; font-weight: 700; line-height: 1.2; }
 .tile.ok .val { color: var(--ok); } .tile.warn .val { color: #b45309; } .tile.bad .val { color: var(--bad); }
+
+/* On a phone, the author line stands at the end of the page and covers no buttons. */
+@media (max-width: 700px) { #credit { position: static !important; text-align: center; } }

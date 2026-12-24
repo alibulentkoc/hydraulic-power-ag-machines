@@ -8,6 +8,8 @@
 <style>.bar .lever button { padding: 6px 12px; }</style>
 </head>
 <body>
+<p id="backlink" hidden style="margin:0 0 10px;font-size:15px">&larr; Back to <a href="../03-meter-in-meter-out-bleed-off.html">Lesson 11.3</a> | <a href="../../index.html">Home of the book</a></p>
+<script>/* backlink */ if (window.parent === window) document.getElementById("backlink").hidden = false;</script>
 <div class="top">
   <div>
     <h1>Meter-in, meter-out and bleed-off</h1>
@@ -115,8 +117,8 @@
     g += H.pipe([[545, 108], [545, m === "out" ? 132 : 200]], cRod, mv, phase, 8);
     g += H.pipe(m === "out" ? [[545, 172], [545, 200], [660, 200], [660, 372]] : [[545, 200], [660, 200], [660, 372]], LO, mv, phase, 8);
     var rf = c.qRelief > 0.01 * U.Q ? 1 : 0;
-    g += H.pipe([[200, 236], [100, 236], [100, 252]], cPump, rf, phase, 7) + H.pipe([[100, 290], [100, 372]], LO, rf, phase, 7);
-    if (m === "bleed") g += H.pipe([[315, 200], [420, 200], [420, 250]], cPump, 1, phase, 7) + H.pipe([[420, 290], [420, 372]], LO, 1, phase, 7);
+    g += H.pipe([[200, 236], [100, 236], [100, 252]], cPump, rf, phase, 7) + H.pipe([[100, 290], [100, 372]], LO, rf, phase, 7) + '<circle cx="200" cy="236" r="4" fill="#24292f"/>';
+    if (m === "bleed") g += H.pipe([[315, 200], [420, 200], [420, 250]], cPump, 1, phase, 7) + H.pipe([[420, 290], [420, 372]], LO, 1, phase, 7) + '<circle cx="315" cy="200" r="4" fill="#24292f"/>';
     [100, 200, 660].concat(m === "bleed" ? [420] : []).forEach(function (x) { g += '<path d="M' + (x - 16) + ',372 v12 h32 v-12" stroke="#24292f" stroke-width="2" fill="none"/>'; });
     // relief valve, pump, flow control valve
     g += H.relief(100, 271, rf);
@@ -138,7 +140,7 @@
     g += T(230, 316, "Pump " + U.fq(U.Q)) + T(230, 316 + 1.2 * FS, U.fp(c.pPump), "start", ' font-weight="700"');
     g += T(100, 196, "Relief valve", "middle") + T(100, 196 + 1.2 * FS, rf ? "OPEN" : "closed", "middle", rf ? ' font-weight="700" fill="#b42318"' : "");
     if (c.run) g += T(540, 318, "NOT CONTROLLED", "middle", ' font-weight="700" fill="#b42318"') + T(540, 318 + 1.2 * FS, "the piston moves ahead of the oil", "middle", ' fill="#b42318"');
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(c) {
     var rows = [["Circuit", NAME[st.mode]], ["Speed", c.run ? "Not controlled" : U.fv(c.v)], ["Pressure at the pump", U.fp(c.pPump)], ["Pressure at the cap end", c.run ? "None: the cap end is not full" : U.fp(c.pCap)], ["Pressure at the rod end", U.fp(c.pRod)], ["Heat", c.run ? "Not calculated" : U.fw(Math.max(0, c.heat))]];

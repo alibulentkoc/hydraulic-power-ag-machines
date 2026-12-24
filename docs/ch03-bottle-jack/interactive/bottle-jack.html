@@ -32,6 +32,8 @@
 </style>
 </head>
 <body>
+<p id="backlink" hidden style="margin:0 0 10px;font-size:15px">&larr; Back to <a href="../01-pressure-and-pascals-law.html">Lesson 3.1</a> | <a href="../02-force-multiplication-bottle-jack.html">Lesson 3.2</a> | <a href="../../index.html">Home of the book</a></p>
+<script>/* backlink */ if (window.parent === window) document.getElementById("backlink").hidden = false;</script>
 <div class="top">
   <div>
     <h1>A bottle jack: a small force lifts a large load</h1>
@@ -227,7 +229,7 @@
     g += '<line x1="364" y1="392" x2="400" y2="418" stroke="#57606a"/>' + T(396, 422 + FS, "Delivery check valve", "start");
     g += '<line x1="300" y1="376" x2="276" y2="418" stroke="#57606a"/>' + T(282, 422 + FS, "Overload", "middle") + T(282, 422 + 2.15 * FS, "relief valve", "middle", fO ? ' font-weight="700" fill="#b42318"' : "");
     g += T(170, 422 + FS, "Release valve", "end") + T(170, 422 + 2.2 * FS, relOpen ? "OPEN" : "closed", "end", relOpen ? ' font-weight="700" fill="#b42318"' : "");
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
 
   // ---------- circuit with ISO 1219-1 symbols: the drawing of Figure 3.2-1 of the lesson, in step with the section view ----------
@@ -283,7 +285,7 @@
     g += T(600, 290, "Overload") + T(600, 290 + 1.2 * FS, "relief valve:") + T(600, 290 + 2.4 * FS, fO ? "OPEN" : "closed", "start", fO ? ' font-weight="700" fill="#b42318"' : "");
     g += T(130, 358, "Reservoir", "middle");
     g += '</g>' + T(8, 22, "Pressure under the ram: " + U.fp(loaded ? (m === "over" ? U.pOver : c.p) : 0), "start", ' font-weight="700"');
-    $("cs").innerHTML = g;
+    $("cs").innerHTML = window.HPAM.tidy(g);
   }
 
   function describe(c, m) {

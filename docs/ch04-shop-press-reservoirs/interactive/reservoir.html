@@ -24,6 +24,8 @@
 </style>
 </head>
 <body>
+<p id="backlink" hidden style="margin:0 0 10px;font-size:15px">&larr; Back to <a href="../02-the-reservoir.html">Lesson 4.2</a> | <a href="../../index.html">Home of the book</a></p>
+<script>/* backlink */ if (window.parent === window) document.getElementById("backlink").hidden = false;</script>
 <div class="top">
   <div>
     <h1>The reservoir of a press: oil level, air and time</h1>
@@ -159,7 +161,7 @@
     g += T(xb, yB + 22 + FS, "Baffle plate", "middle") + '<line x1="' + xb + '" y1="' + (yB + 18) + '" x2="' + xb + '" y2="' + (yB - 4) + '" stroke="#57606a"/>';
     g += T(x0 + 0.2 * w + 8, yB + 22 + FS, "Drain plug", "middle") + T(xs, yB + 22 + FS, "Strainer", "middle") + '<line x1="' + xs + '" y1="' + (yB + 18) + '" x2="' + xs + '" y2="' + (yB - 20) + '" stroke="#57606a"/>';
     g += T(xb + 12, lev - 8, "Oil level", "start", ' font-weight="700"') + T(xs - 26, yT + 18, "Air space", "end", ' fill="#57606a"');
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function wire(pts, color, flow) {
     var dd = "M" + pts.map(function (p) { return p[0] + "," + p[1]; }).join(" L"), o = '<path d="' + dd + '" stroke="' + color + '" stroke-width="5" fill="none" stroke-linejoin="round"/>';
@@ -181,7 +183,7 @@
     g += T(505, 272, "A", "end") + T(556, 272, "B") + T(505, 358, "P", "end") + T(556, 358, "T");
     g += T(134, 458, "Electric", "middle") + T(134, 458 + 1.1 * FS, "motor", "middle") + T(232, 438, "Pump") + T(416, 428, "Relief valve") + T(568, 430, "Filter") + T(786, 372, "DCV", "end") + T(540, 80, "Cylinder", "middle");
     g += T(200, 506, "Suction line", "middle") + T(372, 506, "From the relief valve", "middle") + T(560, 506, "Return line", "middle");
-    $("isog").innerHTML = g;
+    $("isog").innerHTML = window.HPAM.tidy(g);
   }
   function describe(c) {
     var msg;

@@ -8,6 +8,8 @@
 <style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
 </head>
 <body>
+<p id="backlink" hidden style="margin:0 0 10px;font-size:15px">&larr; Back to <a href="../01-from-the-task-to-the-loads.html">Lesson 18.1</a> | <a href="../../index.html">Home of the book</a></p>
+<script>/* backlink */ if (window.parent === window) document.getElementById("backlink").hidden = false;</script>
 <div class="top">
   <div>
     <h1>The pick-and-place arm: one cycle</h1>
@@ -161,7 +163,7 @@
     // ----- circuit -----
     g += '<line x1="604" y1="20" x2="604" y2="420" stroke="#d0d7de"/>';
     var cols = [[720, "lift", "Lift cylinder", s.pl], [870, "ext", "Extension cylinder", s.pe], [1020, "rot", "Rotator motor", s.pm]], any = s.q > 0 && s.act !== "grip";
-    g += H.pipe([[650, 414], [650, 402]], LO, any, phase, 5) + H.pipe([[650, 374], [650, 335], [1011, 335]], TR, any, phase, 5) + H.pipe([[760, 335], [760, 355]], TR, 0, phase, 5) + H.pipe([[760, 395], [760, 404]], LO, 0, phase, 5);
+    g += H.pipe([[650, 416], [650, 402]], LO, any, phase, 5) + H.pipe([[650, 374], [650, 335], [1011, 335]], TR, any, phase, 5) + H.pipe([[760, 335], [760, 355]], TR, 0, phase, 5) + H.pipe([[760, 395], [760, 404]], LO, 0, phase, 5);
     cols.forEach(function (cl, i) {
       var xc = cl[0], on = s.act === cl[1], pos = on ? s.dir : 0, hold = cl[1] === "lift" || (cl[1] === "ext" && s.pe > 0), cA = on ? (pos > 0 ? TR : LO) : hold ? TR : LO, cB = on && pos < 0 && cl[1] !== "lift" ? TR : LO;
       if (cl[1] === "lift") cA = TR;
@@ -183,10 +185,10 @@
       g += T(xc, 44 + 2.5 * FS, on ? (cl[1] === "lift" ? (pos > 0 ? "raise" : "lower") : cl[1] === "ext" ? (pos > 0 ? "extend" : "retract") : "turn") + ", " + U.fq(s.q) : "", "middle");
     });
     g += '<circle cx="720" cy="335" r="0" fill="#24292f"/><circle cx="861" cy="335" r="4" fill="#24292f"/><circle cx="711" cy="335" r="4" fill="#24292f"/><circle cx="760" cy="335" r="4" fill="#24292f"/>';
-    g += H.relief(760, 375, false) + tank(760, 404) + tank(650, 402);
+    g += H.relief(760, 375, false) + tank(760, 404) + tank(650, 410);
     g += '<circle cx="650" cy="388" r="14" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M650,374 l-6,10 h12 z" fill="#24292f"/><path d="M630,406 L668,372"' + K + ' stroke-width="1.6"/><path d="M673,367 l-10,2 l6,7 z" fill="#24292f"/>';
     g += T(826, 366, "Pump: " + U.fq(any ? s.q : 0) + " at " + U.fp(U.pset)) + T(826, 366 + 1.25 * FS, "Relief valve: " + U.fp(U.rel)) + T(826, 366 + 2.5 * FS, "Power from the pump: " + U.fP(any ? U.pset * s.q : 0));
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(s) {
     var rows = [["Largest pressure of the lift cylinder", U.fp(peak.p)], ["Largest flow rate", U.fq(peak.q)], ["Cycle time", peak.T.toFixed(0) + " s"], ["Largest power from the pump", U.fP(peak.P)],

@@ -129,7 +129,9 @@ Return to the animation and complete the investigation.
 5. Set the smallest ram diameter and the largest load. Read the message, and identify the component in Figure 3.2-1 that protects the jack in this case.
 
 !!! example "Full simulation"
-    The [hydraulic bottle jack simulator](https://alibulentkoc.github.io/hydraulic-bottle-jack/){target="_blank" rel="noopener"} is an interactive cross section of a complete jack. Pump the handle, open the release valve, and follow a full cycle: draw the oil in, pressurize it, lift, hold and return.
+    The [hydraulic bottle jack simulator](https://alibulentkoc.github.io/hydraulic-bottle-jack/simulator/hydraulic-bottle-jack.html){target="_blank" rel="noopener"} is an interactive cross section of a complete jack. Pump the handle, open the release valve, and follow a full cycle: draw the oil in, pressurize it, lift, hold and return.
+
+    The [3D model of the jack](https://alibulentkoc.github.io/hydraulic-bottle-jack/simulator/bottle-jack-3d.html){target="_blank" rel="noopener"} shows the 43 parts of a jack. Take it apart in 17 steps, and put it together again.
 
 ## Worked example: a bottle jack
 

@@ -138,3 +138,8 @@ html { font-size: calc(125% * var(--hp-fs, 1)); }
 .hp-fs button:focus-visible { outline: 2px solid #F2A93B; outline-offset: 2px; }
 .hp-fs button:disabled { opacity: 0.4; cursor: default; }
 @media screen and (max-width: 30em) { .hp-fs button:nth-child(2) { display: none; } .hp-fs { margin: 0 4px; } }
+
+/* List of chapters on the home page: two columns on a wide screen */
+.chapter-list ul { list-style: none; margin-left: 0; padding-left: 0; }
+.md-typeset .chapter-list ul li { margin-left: 0; break-inside: avoid; }
+@media (min-width: 900px) { .chapter-list ul { columns: 2; column-gap: 2rem; } }

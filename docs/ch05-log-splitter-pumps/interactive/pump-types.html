@@ -18,6 +18,8 @@
 <style>.bar .lever button { padding: 6px 12px; }</style>
 </head>
 <body>
+<p id="backlink" hidden style="margin:0 0 10px;font-size:15px">&larr; Back to <a href="../03-gear-vane-and-piston-pumps.html">Lesson 5.3</a> | <a href="../../index.html">Home of the book</a></p>
+<script>/* backlink */ if (window.parent === window) document.getElementById("backlink").hidden = false;</script>
 <div class="top">
   <div>
     <h1>Gear, vane and piston pumps</h1>
@@ -187,7 +189,7 @@
     g += '<rect x="96" y="194" width="32" height="32" fill="#ffffff" stroke="#24292f" stroke-width="2"/>' + T(112, 215, "M", "middle", ' font-weight="700"') + '<path d="M128,207 H168 M128,213 H168"' + K + '/>';
     g += T(190, 34, U.fq(c.q), "middle", ' font-weight="700"') + T(112, 248, "Engine", "middle") + T(190, 376, "Reservoir", "middle");
     g += T(150, 130, vr ? "Variable" : "Fixed", "end", ' font-weight="700"') + T(150, 130 + 1.15 * FS, "displacement", "end") + T(150, 130 + 2.3 * FS, "pump", "end");
-    $("cs").innerHTML = g;
+    $("cs").innerHTML = window.HPAM.tidy(g);
   }
   function describe(c) {
     var I = INFO[st.type], setting = st.type === "gear" ? "Cannot be changed" : st.type === "vane" ? fmt(st.k) + "% offset" : (AMAX * kk()).toFixed(0) + "&#176; swashplate angle";

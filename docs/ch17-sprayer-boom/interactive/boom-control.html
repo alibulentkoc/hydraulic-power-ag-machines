@@ -8,6 +8,8 @@
 <style>.lever button[aria-pressed=true] { background: var(--acc); color: #fff; } .bar .lever { display: flex; gap: 6px; flex-wrap: wrap; }</style>
 </head>
 <body>
+<p id="backlink" hidden style="margin:0 0 10px;font-size:15px">&larr; Back to <a href="../01-the-sprayer-boom.html">Lesson 17.1</a> | <a href="../../index.html">Home of the book</a></p>
+<script>/* backlink */ if (window.parent === window) document.getElementById("backlink").hidden = false;</script>
 <div class="top">
   <div>
     <h1>The height control of a sprayer boom</h1>
@@ -171,7 +173,7 @@
     for (i = 0; i < hist.length; i++) pts += (i ? " L" : "M") + (cx1 - (tNow - hist[i][0]) * 18).toFixed(1) + "," + (cy - Math.max(-46, Math.min(46, hist[i][1] * sc))).toFixed(1);
     if (pts) g += '<path d="' + pts + '" fill="none" stroke="#163F5C" stroke-width="2"/>';
     g += T(cx1, cy - 54, "Height error, last 10 s", "end", ' font-weight="700"') + T(cx0 - 6, cy - U.db * sc + 4, "+" + U.db, "end") + T(cx0 - 6, cy + U.db * sc + 4, "-" + U.db, "end");
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(r) {
     var mx = 0, i; for (i = 0; i < hist.length; i++) mx = Math.max(mx, Math.abs(hist[i][1]));

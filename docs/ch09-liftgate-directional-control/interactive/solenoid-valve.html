@@ -8,6 +8,8 @@
 <style>.bar .lever button { padding: 6px 12px; }</style>
 </head>
 <body>
+<p id="backlink" hidden style="margin:0 0 10px;font-size:15px">&larr; Back to <a href="../04-solenoid-valves.html">Lesson 9.4</a> | <a href="../../index.html">Home of the book</a></p>
+<script>/* backlink */ if (window.parent === window) document.getElementById("backlink").hidden = false;</script>
 <div class="top">
   <div>
     <h1>Inside a solenoid valve</h1>
@@ -157,7 +159,7 @@
     g += '<line x1="470" y1="300" x2="470" y2="216" stroke="#24292f"/>' + T(474, 316 + 1.2 * FS, "Spool land", "start") ;
     // ISO symbol
     g += isoSym(120, 44, x < -0.5 ? -1 : x > 0.5 ? 1 : 0, c) + T(137, 100, "ISO symbol", "middle");
-    $("sys").innerHTML = g;
+    $("sys").innerHTML = window.HPAM.tidy(g);
   }
   function describe(c) {
     var path = c.target === -1 ? "P to A, B to T" : c.target === 1 ? "P to B, A to T" : "All ports blocked";
