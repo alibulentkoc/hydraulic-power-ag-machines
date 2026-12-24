@@ -27,6 +27,17 @@ window.HPAM = (function () {
     if (flow) o += '<path d="' + d + '" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-dasharray="7 7" stroke-dashoffset="' + (-flow * phase).toFixed(1) + '"/>';
     return o;
   };
+  // Orifice in the style of ISO 1219-1: the flow line between two arcs. A diagonal arrow makes it an
+  // adjustable orifice (needle valve, flow control valve). o: horiz, s (scale), L (half length), fixed.
+  api.orifice = function (x, y, o) {
+    o = o || {};
+    var s = o.s || 1, L = o.L || 20, e = 10 * s, a = 14 * s, r = 19 * s, h = o.horiz, K = ' stroke="#24292f" stroke-width="2" fill="none"/>';
+    var g = '<rect x="' + (x - (h ? L : a)) + '" y="' + (y - (h ? a : L)) + '" width="' + 2 * (h ? L : a) + '" height="' + 2 * (h ? a : L) + '" fill="#ffffff"/>';
+    function P(u, v) { return h ? (x + u) + "," + (y + v) : (x + v) + "," + (y + u); }   // u along the line, v across it
+    g += '<path d="M' + P(-L, 0) + " L" + P(L, 0) + " M" + P(-e, -a) + " Q" + P(0, 0) + " " + P(e, -a) + " M" + P(-e, a) + " Q" + P(0, 0) + " " + P(e, a) + '"' + K;
+    if (!o.fixed) g += '<path d="M' + (x - r) + "," + (y + r) + " L" + (x + r - 4) + "," + (y - r + 4) + '"' + K + '<path d="M' + (x + r) + "," + (y - r) + ' l-10,3 l7,7 z" fill="#24292f"/>';
+    return g;
+  };
   // Slider with a number box: ids key+"r" and key+"n". Returns a setter. cb(value) runs after each change.
   api.slider = function (key, cb) {
     var r = $(key + "r"), n = $(key + "n"), cur = 0;

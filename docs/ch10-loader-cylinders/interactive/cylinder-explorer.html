@@ -55,6 +55,8 @@
   body { max-width: 1340px; margin-left: auto; margin-right: auto; }
   .drawing { overflow-x: auto; }
   .drawing svg { min-width: 520px; }
+  .grid > * { min-width: 0; }
+  @media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } fieldset { min-width: 0; } .ctl input[type=range] { min-width: 60px; } }
 </style>
 </head>
 <body>

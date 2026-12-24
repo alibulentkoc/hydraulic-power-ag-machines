@@ -118,9 +118,7 @@
     if (two) g += '<path d="M' + (x + 8) + ',' + y + ' l11,-7 v14 z" fill="#24292f"/>';
     return g;
   }
-  function setting(x, y) { // adjustable restriction: two arcs and an arrow
-    return '<rect x="' + (x - 12) + '" y="' + (y - 13) + '" width="24" height="26" fill="#ffffff"/><path d="M' + (x - 9) + ',' + (y - 11) + ' q7,11 0,22 M' + (x + 9) + ',' + (y - 11) + ' q-7,11 0,22 M' + x + ',' + (y - 13) + ' V' + (y + 13) + '"' + K + '/><path d="M' + (x - 15) + ',' + (y + 12) + ' L' + (x + 13) + ',' + (y - 11) + '"' + K + ' stroke-width="1.6"/><path d="M' + (x + 17) + ',' + (y - 14) + ' l-9,2 l5,6 z" fill="#24292f"/>';
-  }
+  function setting(x, y) { return H.orifice(x, y, { L: 15, s: 0.9 }); }   // adjustable orifice
   function box(x) { return '<rect x="' + x + '" y="210" width="44" height="36" fill="#ffffff" stroke="#24292f" stroke-width="2"/>'; }
   function straight(x) { return '<path d="M' + (x + 8) + ',242 V218"' + K + '/><path d="M' + (x + 8) + ',212 l-4,8 h8 z" fill="#24292f"/><path d="M' + (x + 36) + ',214 V238"' + K + '/><path d="M' + (x + 36) + ',244 l-4,-8 h8 z" fill="#24292f"/>'; }
   function blocked(x) { return '<path d="M' + (x + 8) + ',246 v-9 m-5,0 h10 M' + (x + 36) + ',246 v-9 m-5,0 h10 M' + (x + 8) + ',210 v9 m-5,0 h10 M' + (x + 36) + ',210 v9 m-5,0 h10"' + K + '/>'; }

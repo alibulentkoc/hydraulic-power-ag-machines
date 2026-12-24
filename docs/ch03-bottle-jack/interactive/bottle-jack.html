@@ -268,8 +268,8 @@
     // ram: large single-acting cylinder with the load
     g += '<rect x="350" y="70" width="80" height="80"' + K + '/><path d="M350,' + yR.toFixed(1) + ' H430" stroke="#24292f" stroke-width="5"/><path d="M390,' + yR.toFixed(1) + ' V' + (yR - 60).toFixed(1) + '" stroke="#24292f" stroke-width="8"/>';
     g += '<rect x="352" y="' + (yR - 90).toFixed(1) + '" width="76" height="30" fill="#e7d7a8" stroke="#24292f" stroke-width="2"/>' + T(390, (yR - 70).toFixed(1), "Load", "middle", ' style="font-size:' + Math.min(FS, 14) + 'px"');
-    // release valve: manual shut-off valve. Filled = closed.
-    g += '<path d="M458,232 h24 l-24,36 h24 z" fill="' + (relOpen ? "#ffffff" : "#57606a") + '" stroke="#24292f" stroke-width="2" stroke-linejoin="round"/><path d="M470,250 H500 M500,240 V260"' + K + '/>';
+    // release valve: a needle valve, drawn as an orifice with a diagonal arrow
+    g += H.orifice(470, 250);
     // overload relief valve: the arrow moves in line with the ports when the valve opens
     var ax = fO ? 560 : 550;
     g += '<rect x="540" y="230" width="40" height="40" fill="#ffffff" stroke="#24292f" stroke-width="2"/><path d="M' + ax + ',236 V258"' + K + '/><path d="M' + ax + ',264 l-5,-10 h10 z" fill="#24292f"/>';

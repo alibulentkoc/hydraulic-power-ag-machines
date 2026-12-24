@@ -29,9 +29,8 @@
 <path d="M350,112 H430" stroke-width="5"/>
 <path d="M390,112 V52" stroke-width="8"/>
 <rect x="352" y="22" width="76" height="30" fill="#e7d7a8"/>
-<!-- release valve: manual shut-off valve -->
-<path d="M458,232 h24 l-24,36 h24 z" fill="#ffffff"/>
-<path d="M470,250 H500 M500,240 V260"/>
+<!-- release valve: a needle valve, drawn as an orifice with a diagonal arrow -->
+<path d="M470,230 V270 M456,240 Q470,250 456,260 M484,240 Q470,250 484,260" stroke="#24292f" stroke-width="2" fill="none"/><path d="M451,269 L485,235" stroke="#24292f" stroke-width="2" fill="none"/><path d="M489,231 l-10,3 l7,7 z" fill="#24292f" stroke="none"/>
 <!-- overload relief valve -->
 <rect x="540" y="230" width="40" height="40" fill="#ffffff"/>
 <path d="M550,236 V258"/>

@@ -157,7 +157,7 @@
     g += T(950, 226, "Lowering valve") + T(950, 226 + 1.2 * FS, "(solenoid): " + (r.valve ? "OPEN" : "closed"), "start", r.valve ? ' font-weight="700" fill="#b42318"' : "");
     if (st.seat) g += T(950, 226 + 2.4 * FS, "particle on the seat", "start", ' fill="#b42318"');
     // orifice
-    g += '<rect x="828" y="286" width="24" height="26" fill="#ffffff"/><path d="M828,288 q12,11 0,22 M852,288 q-12,11 0,22"' + K + '/>' + T(862, 304, "Orifice");
+    g += H.orifice(840, 299, { fixed: true, L: 15 }) + T(862, 304, "Orifice");
     // single-acting cylinder with its load
     var py = 152 - 62 * pos;
     g += '<rect x="872" y="72" width="56" height="90" fill="#ffffff" stroke="#24292f" stroke-width="2"/><rect x="874" y="' + py.toFixed(1) + '" width="52" height="' + (160 - py).toFixed(1) + '" fill="' + cylc + '"/>';
