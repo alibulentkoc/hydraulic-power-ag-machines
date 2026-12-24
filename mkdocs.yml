@@ -27,7 +27,8 @@ theme:
     - toc.integrate
 
 extra_css:
-  - stylesheets/extra.css
+  # Change the number after "v=" whenever extra.css changes, so that browsers load the new file.
+  - stylesheets/extra.css?v=20261224b
 
 markdown_extensions:
   - admonition
