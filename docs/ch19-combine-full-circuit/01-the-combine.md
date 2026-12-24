@@ -222,24 +222,36 @@ For the complaint "the header lowers too slowly", the path is cylinder 6, valve 
 
 ## Check your understanding
 
-??? question "Check your understanding 1: How many circuits"
-    A diagram shows three pumps on one drive shaft, one reservoir symbol at each pump and at each return line, and fourteen valves. State the number of circuits, and explain.
+Check your understanding 1: How many circuits
+{ .q-title }
 
+A diagram shows three pumps on one drive shaft, one reservoir symbol at each pump and at each return line, and fourteen valves. State the number of circuits, and explain.
+
+??? question answer "Answer"
     Three, if the oil of each pump reaches its own group of valves and actuators. A circuit is one pump with everything that its oil can reach. All the reservoir symbols are the same reservoir.
 
-??? question "Check your understanding 2: The pump during the descent"
-    During the descent of the header, pump 1 runs at a low pressure. A student concludes that a fault of pump 1 cannot change the velocity of the descent. Is this correct?
+Check your understanding 2: The pump during the descent
+{ .q-title }
 
+During the descent of the header, pump 1 runs at a low pressure. A student concludes that a fault of pump 1 cannot change the velocity of the descent. Is this correct?
+
+??? question answer "Answer"
     Yes, for this circuit. The weight of the header pushes the oil out of the cylinder, and the orifice of valve 4 determines the velocity. The pump oil only passes through valve 3 from P to T. A pump that delivers less changes the rise and not the descent.
 
-??? question "Check your understanding 3: A blocked filter"
-    The return filter 9 is blocked, and its bypass valve does not open. Name the functions that are affected.
+Check your understanding 3: A blocked filter
+{ .q-title }
 
+The return filter 9 is blocked, and its bypass valve does not open. Name the functions that are affected.
+
+??? question answer "Answer"
     All functions of circuit 1, because all its return oil passes filter 9: the rise and the descent of the reel, the descent of the header, and the pump oil in the Hold positions. The back pressure at the filter slows the descent of the header and adds to the pressure of pump 1 in every position. Circuit 2 is not affected.
 
-??? question "Check your understanding 4: The order of the valves"
-    A designer exchanges the positions of valve 3 and valve 7 in the series. State the change for the operator.
+Check your understanding 4: The order of the valves
+{ .q-title }
 
+A designer exchanges the positions of valve 3 and valve 7 in the series. State the change for the operator.
+
+??? question answer "Answer"
     The reel lift now has priority. While the reel lever is at Raise or Lower, valve 7 sends the pump oil to the reel lift cylinder, and the return oil of that cylinder is the only supply of valve 3. The header rises slowly or not at all during this time.
 
 ## What to remember
@@ -324,58 +336,79 @@ These are the components of circuit 2.
 
 ## Practice questions
 
-??? question "Practice 1: A path in numbers"
-    Write the path of the oil in component numbers for "reel lift, raise", from the pump to the cylinder and from the cylinder to the reservoir.
+Practice 1: A path in numbers
+{ .q-title }
 
+Write the path of the oil in component numbers for "reel lift, raise", from the pump to the cylinder and from the cylinder to the reservoir.
+
+??? question answer "Answer"
     Supply: 1, 3 (P to T), 7 (P to A), 8. Return: 8, 7 (B to T), 9, reservoir.
 
-??? question "Practice 2: The time of the reel lift"
-    === "US customary"
+Practice 2: The time of the reel lift
+{ .q-title }
 
-        The reel lift cylinder has a bore of 1.5 in and a stroke of 10 in. Pump 1 delivers 12 gpm. Calculate the time of the stroke without a restriction, and state the conclusion.
+=== "US customary"
 
+    The reel lift cylinder has a bore of 1.5 in and a stroke of 10 in. Pump 1 delivers 12 gpm. Calculate the time of the stroke without a restriction, and state the conclusion.
+
+    ??? question answer "Answer"
         \( V = 1.77 \times 10 = 17.7 \) in³. \( t = 17.7 / 46.2 = 0.4 \) s. This is too fast for a reel. A real circuit has an orifice in the line of this cylinder.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The reel lift cylinder has a bore of 40 mm and a stroke of 25 cm. Pump 1 delivers 45 L/min. Calculate the time of the stroke without a restriction, and state the conclusion.
+    The reel lift cylinder has a bore of 40 mm and a stroke of 25 cm. Pump 1 delivers 45 L/min. Calculate the time of the stroke without a restriction, and state the conclusion.
 
+    ??? question answer "Answer"
         \( V = 12.57 \times 25 = 314 \) cm³. \( t = 314 / 750 = 0.4 \) s. This is too fast for a reel. A real circuit has an orifice in the line of this cylinder.
 
-??? question "Practice 3: The heat of a held lever"
-    === "US customary"
+Practice 3: The heat of a held lever
+{ .q-title }
 
-        An operator holds a lever at the end of a stroke for 10 s. The pump delivers 12 gpm, and the relief valve setting is 2,500 psi. Calculate the energy that becomes heat.
+=== "US customary"
 
+    An operator holds a lever at the end of a stroke for 10 s. The pump delivers 12 gpm, and the relief valve setting is 2,500 psi. Calculate the energy that becomes heat.
+
+    ??? question answer "Answer"
         The power is 115,500 in lb/s. The energy is \( 115{,}500 \times 10 = 1{,}155{,}000 \) in lb, which is 96,250 ft lb.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        An operator holds a lever at the end of a stroke for 10 s. The pump delivers 45 L/min, and the relief valve setting is 17 MPa. Calculate the energy that becomes heat.
+    An operator holds a lever at the end of a stroke for 10 s. The pump delivers 45 L/min, and the relief valve setting is 17 MPa. Calculate the energy that becomes heat.
 
+    ??? question answer "Answer"
         The power is 12,750 W. The energy is \( 12{,}750 \times 10 = 127{,}500 \) J.
 
-??? question "Practice 4: The reel speed"
-    === "US customary"
+Practice 4: The reel speed
+{ .q-title }
 
-        Valve 12 sends 6 gpm to the reel motor, which has 12 in³/rev. Calculate the speed of the motor and the excess flow, with a pump of 8 gpm.
+=== "US customary"
 
+    Valve 12 sends 6 gpm to the reel motor, which has 12 in³/rev. Calculate the speed of the motor and the excess flow, with a pump of 8 gpm.
+
+    ??? question answer "Answer"
         \( 6 \times 231 = 1{,}386 \) in³/min. \( N = 1{,}386 / 12 = 115.5 \) rpm. The excess flow is 2 gpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        Valve 12 sends 24 L/min to the reel motor, which has 200 cm³/rev. Calculate the speed of the motor and the excess flow, with a pump of 30 L/min.
+    Valve 12 sends 24 L/min to the reel motor, which has 200 cm³/rev. Calculate the speed of the motor and the excess flow, with a pump of 30 L/min.
 
+    ??? question answer "Answer"
         \( N = 24{,}000 / 200 = 120 \) rpm. The excess flow is 6 L/min.
 
-??? question "Practice 5: A complaint"
-    The complaint is: "The reel lifts normally, and the header does not rise. The header lowers normally." Write the path of "header, raise", and name the candidates that the other observations do not exclude.
+Practice 5: A complaint
+{ .q-title }
 
+The complaint is: "The reel lifts normally, and the header does not rise. The header lowers normally." Write the path of "header, raise", and name the candidates that the other observations do not exclude.
+
+??? question answer "Answer"
     The path is 1, 3 (P to A), the check valve of 4, 6. Pump 1 and relief valve 2 supply the reel lift normally, so they are excluded. The candidates are valve 3 in its position Raise, for example a spool that does not travel fully, the check valve of valve 4, and a header that is blocked mechanically.
 
-??? question "Practice 6: Series or parallel"
-    A machine has a block of four valves. State one observation on the machine, without a diagram, that distinguishes valves in series from valves in parallel on a pump with a pressure setting.
+Practice 6: Series or parallel
+{ .q-title }
 
+A machine has a block of four valves. State one observation on the machine, without a diagram, that distinguishes valves in series from valves in parallel on a pump with a pressure setting.
+
+??? question answer "Answer"
     With valves in series, the pressure at the pump is low when no lever is moved, and a function that is later in the series stops while an earlier one is at work. With valves in parallel on a pump with a pressure setting, the pressure at the pump is at the setting at all times, and two functions can move together.
 
 ## Challenge problem

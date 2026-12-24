@@ -204,24 +204,36 @@ These two values, with the list of the steps, are the specification for all the 
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Twelve times"
-    The crate weighs 200 lb (900 N), and the lift cylinder holds 2,400 lb (10,800 N). Explain the difference without a calculation.
+Check your understanding 1: Twelve times
+{ .q-title }
 
+The crate weighs 200 lb (900 N), and the lift cylinder holds 2,400 lb (10,800 N). Explain the difference without a calculation.
+
+??? question answer "Answer"
     The boom is a lever. The crate acts at a long distance from the pivot, and the cylinder acts at a short distance. For equal moments, the force at the short distance must be larger in the ratio of the two distances. The weights of the boom and of the gripper add to it.
 
-??? question "Check your understanding 2: The longest reach"
-    A student sizes the lift cylinder for the position with the longest reach, because the moment of the weights is largest there. State the error for this arm.
+Check your understanding 2: The longest reach
+{ .q-title }
 
+A student sizes the lift cylinder for the position with the longest reach, because the moment of the weights is largest there. State the error for this arm.
+
+??? question answer "Answer"
     The force of the cylinder is the moment divided by the distance of the cylinder axis from the pivot. This distance is shorter with the boom raised. The largest force occurs at the raised, extended position, and it is approximately 10% above the force at the longest reach.
 
-??? question "Check your understanding 3: A faster cycle"
-    The customer requests one half of the cycle time, with the same crate. State the change of the largest pressure and of the largest flow rate, with static forces.
+Check your understanding 3: A faster cycle
+{ .q-title }
 
+The customer requests one half of the cycle time, with the same crate. State the change of the largest pressure and of the largest flow rate, with static forces.
+
+??? question answer "Answer"
     The largest pressure does not change, because the static forces are the same. Each flow rate doubles, because each travel occurs in one half of the time. In a real machine, the forces to accelerate the load also increase.
 
-??? question "Check your understanding 4: Two motions together"
-    The designer lets the lift cylinder and the extension cylinder move at the same time. State one advantage and one consequence for the pump.
+Check your understanding 4: Two motions together
+{ .q-title }
 
+The designer lets the lift cylinder and the extension cylinder move at the same time. State one advantage and one consequence for the pump.
+
+??? question answer "Answer"
     The cycle is shorter. The pump must deliver the sum of the two flow rates, and it must deliver it while the lift cylinder is at a high pressure, so the largest power of the cycle increases.
 
 ## What to remember
@@ -306,74 +318,97 @@ A machine uses it only if the largest pressure and the largest flow rate occur a
 
 ## Practice questions
 
-??? question "Practice 1: A moment and a force"
-    === "US customary"
+Practice 1: A moment and a force
+{ .q-title }
 
-        A boom carries 300 lb at a horizontal distance of 90 in from its pivot. The boom weighs 100 lb and acts at 45 in. The axis of the lift cylinder is 15 in from the pivot. Calculate the force of the cylinder.
+=== "US customary"
 
+    A boom carries 300 lb at a horizontal distance of 90 in from its pivot. The boom weighs 100 lb and acts at 45 in. The axis of the lift cylinder is 15 in from the pivot. Calculate the force of the cylinder.
+
+    ??? question answer "Answer"
         \( \sum W \times x = 300 \times 90 + 100 \times 45 = 31{,}500 \) in lb. \( F = 31{,}500 / 15 = 2{,}100 \) lb.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A boom carries 1,400 N at a horizontal distance of 2.2 m from its pivot. The boom weighs 450 N and acts at 1.1 m. The axis of the lift cylinder is 0.4 m from the pivot. Calculate the force of the cylinder.
+    A boom carries 1,400 N at a horizontal distance of 2.2 m from its pivot. The boom weighs 450 N and acts at 1.1 m. The axis of the lift cylinder is 0.4 m from the pivot. Calculate the force of the cylinder.
 
+    ??? question answer "Answer"
         \( \sum W \times x = 1{,}400 \times 2.2 + 450 \times 1.1 = 3{,}575 \) N m. \( F = 3{,}575 / 0.4 = 8{,}940 \) N.
 
-??? question "Practice 2: The pressure"
-    === "US customary"
+Practice 2: The pressure
+{ .q-title }
 
-        The cylinder of Practice 1 has a bore of 2 in. Calculate the pressure.
+=== "US customary"
 
+    The cylinder of Practice 1 has a bore of 2 in. Calculate the pressure.
+
+    ??? question answer "Answer"
         \( A = 3.14 \) in². \( p = 2{,}100 / 3.14 = 669 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The cylinder of Practice 1 has a bore of 50 mm. Calculate the pressure.
+    The cylinder of Practice 1 has a bore of 50 mm. Calculate the pressure.
 
+    ??? question answer "Answer"
         \( A = 0.001963 \) m². \( p = 8{,}940 / 0.001963 = 4{,}550{,}000 \) N/m², which is 4.6 MPa.
 
-??? question "Practice 3: The flow rate of a step"
-    === "US customary"
+Practice 3: The flow rate of a step
+{ .q-title }
 
-        A cylinder with a bore of 2 in must extend 24 in in 3 s. Calculate the flow rate.
+=== "US customary"
 
+    A cylinder with a bore of 2 in must extend 24 in in 3 s. Calculate the flow rate.
+
+    ??? question answer "Answer"
         \( Q = 3.14 \times 24 / 3 = 25.1 \) in³/s, which is \( 25.1 \times 60 / 231 = 6.5 \) gpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A cylinder with a bore of 50 mm must extend 0.6 m in 3 s. Calculate the flow rate.
+    A cylinder with a bore of 50 mm must extend 0.6 m in 3 s. Calculate the flow rate.
 
+    ??? question answer "Answer"
         \( Q = 0.001963 \times 0.6 / 3 = 0.000393 \) m³/s, which is 23.6 L/min.
 
-??? question "Practice 4: The rotator"
-    === "US customary"
+Practice 4: The rotator
+{ .q-title }
 
-        A rotator motor with 10 in³/rev must turn a quarter of a revolution in 2 s against a torque of 300 in lb. Calculate the flow rate and the pressure difference.
+=== "US customary"
 
+    A rotator motor with 10 in³/rev must turn a quarter of a revolution in 2 s against a torque of 300 in lb. Calculate the flow rate and the pressure difference.
+
+    ??? question answer "Answer"
         The motor requires \( 10 \times 0.25 = 2.5 \) in³ in 2 s, which is 1.25 in³/s or 0.32 gpm. \( \Delta p = 2\pi \times 300 / 10 = 188 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A rotator motor with 160 cm³/rev must turn a quarter of a revolution in 2 s against a torque of 35 N m. Calculate the flow rate and the pressure difference.
+    A rotator motor with 160 cm³/rev must turn a quarter of a revolution in 2 s against a torque of 35 N m. Calculate the flow rate and the pressure difference.
 
+    ??? question answer "Answer"
         The motor requires \( 160 \times 0.25 = 40 \) cm³ in 2 s, which is 20 cm³/s or 1.2 L/min. \( \Delta p = 2\pi \times 35 / 0.00016 = 1{,}370{,}000 \) N/m², which is 1.4 MPa.
 
-??? question "Practice 5: The corner power"
-    === "US customary"
+Practice 5: The corner power
+{ .q-title }
 
-        A cycle has a largest pressure of 1,800 psi and a largest flow rate of 8 gpm, in different steps. The largest power of a step is 1.5 hp. Calculate the corner power, and compare.
+=== "US customary"
 
+    A cycle has a largest pressure of 1,800 psi and a largest flow rate of 8 gpm, in different steps. The largest power of a step is 1.5 hp. Calculate the corner power, and compare.
+
+    ??? question answer "Answer"
         \( 8 \) gpm is 30.8 in³/s. \( P = 1{,}800 \times 30.8 = 55{,}440 \) in lb/s, which is 8.4 hp. The corner power is more than five times the largest power that the machine uses.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A cycle has a largest pressure of 12 MPa and a largest flow rate of 30 L/min, in different steps. The largest power of a step is 1.1 kW. Calculate the corner power, and compare.
+    A cycle has a largest pressure of 12 MPa and a largest flow rate of 30 L/min, in different steps. The largest power of a step is 1.1 kW. Calculate the corner power, and compare.
 
+    ??? question answer "Answer"
         \( 30 \) L/min is 0.0005 m³/s. \( P = 12{,}000{,}000 \times 0.0005 = 6{,}000 \) W, which is 6.0 kW. The corner power is more than five times the largest power that the machine uses.
 
-??? question "Practice 6: A lighter crate"
-    The crate of the worked example is replaced by a crate of one half of the weight. Does the largest force of the lift cylinder decrease to one half? Explain.
+Practice 6: A lighter crate
+{ .q-title }
 
+The crate of the worked example is replaced by a crate of one half of the weight. Does the largest force of the lift cylinder decrease to one half? Explain.
+
+??? question answer "Answer"
     No. The moment of the crate is one half, but the moments of the gripper, the rotator and the boom do not change. In US customary units, the moment decreases from 30,990 in lb to 20,660 in lb, and the force from 2,400 lb to 1,600 lb. In SI units, the moment decreases from 3,483 N m to 2,322 N m, and the force from 10,780 N to 7,190 N.
 
 ## Challenge problem

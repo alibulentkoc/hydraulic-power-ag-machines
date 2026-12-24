@@ -213,19 +213,28 @@ The repair of this machine now includes an oil change, new filter elements and p
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Oil that looks clean"
-    A sample of oil in a glass jar is clear and bright. Can you conclude that it is clean enough for a piston pump?
+Check your understanding 1: Oil that looks clean
+{ .q-title }
 
+A sample of oil in a glass jar is clear and bright. Can you conclude that it is clean enough for a piston pump?
+
+??? question answer "Answer"
     No. The eye sees particles of approximately 40 µm and larger. The particles that wear a pump are of the size of its clearances, which is a few micrometers. Only a particle count shows them.
 
-??? question "Check your understanding 2: Stick or drift"
-    State which effect of particles causes (a) a spool that returns late and (b) a loader that drifts.
+Check your understanding 2: Stick or drift
+{ .q-title }
 
+State which effect of particles causes (a) a spool that returns late and (b) a loader that drifts.
+
+??? question answer "Answer"
     (a) Silting: fine particles collect in the clearance and increase the friction. (b) Abrasive wear: particles of the size of the clearance scratch the surfaces, the clearance increases, and oil leaks from the cylinders through it.
 
-??? question "Check your understanding 3: Code numbers"
-    Oil A is at 17/15/12, and oil B is at 20/18/15. Approximately how many times as many particles does oil B contain?
+Check your understanding 3: Code numbers
+{ .q-title }
 
+Oil A is at 17/15/12, and oil B is at 20/18/15. Approximately how many times as many particles does oil B contain?
+
+??? question answer "Answer"
     Approximately 8 times. Each number of oil B is three code numbers higher, and each code number is a factor of approximately 2.
 
 ## What to remember
@@ -299,37 +308,53 @@ Free water makes the oil milky or cloudy. Standard filter elements do not remove
 
 ## Practice questions
 
-??? question "Practice 1: Read a particle count"
-    A particle counter reports 4,100 particles of 4 µm and larger, 1,000 particles of 6 µm and larger and 130 particles of 14 µm and larger in 1 mL. State the ISO 4406 code.
+Practice 1: Read a particle count
+{ .q-title }
 
+A particle counter reports 4,100 particles of 4 µm and larger, 1,000 particles of 6 µm and larger and 130 particles of 14 µm and larger in 1 mL. State the ISO 4406 code.
+
+??? question answer "Answer"
     19/17/14. The count of 4,100 is in the range of code 19, the count of 1,000 is in the range of code 17, and the count of 130 is in the range of code 14.
 
-??? question "Practice 2: Compare with a target"
-    The oil of a machine with a piston pump is at 21/19/15. The target is 18/16/13. (a) By how many code numbers does the first number exceed the target? (b) Approximately how many times as many particles of 4 µm and larger does the oil contain?
+Practice 2: Compare with a target
+{ .q-title }
 
+The oil of a machine with a piston pump is at 21/19/15. The target is 18/16/13. (a) By how many code numbers does the first number exceed the target? (b) Approximately how many times as many particles of 4 µm and larger does the oil contain?
+
+??? question answer "Answer"
     (a) Three code numbers. (b) Approximately \( 2 \times 2 \times 2 = 8 \) times.
 
-??? question "Practice 3: The number of particles"
-    === "US customary"
+Practice 3: The number of particles
+{ .q-title }
 
-        A system holds 25 gal of oil at the upper limit of code 18 for particles of 4 µm and larger. Calculate the number of these particles in the system. One gallon is 3,785 mL.
+=== "US customary"
 
+    A system holds 25 gal of oil at the upper limit of code 18 for particles of 4 µm and larger. Calculate the number of these particles in the system. One gallon is 3,785 mL.
+
+    ??? question answer "Answer"
         \( 25 \times 3{,}785 = 94{,}625 \) mL. \( 94{,}625 \times 2{,}500 = 2.4 \times 10^8 \), which is approximately 240 million particles.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A system holds 100 L of oil at the upper limit of code 18 for particles of 4 µm and larger. Calculate the number of these particles in the system.
+    A system holds 100 L of oil at the upper limit of code 18 for particles of 4 µm and larger. Calculate the number of these particles in the system.
 
+    ??? question answer "Answer"
         \( 100{,}000\ \text{mL} \times 2{,}500 = 2.5 \times 10^8 \), which is 250 million particles.
 
-??? question "Practice 4: The path of a particle"
-    A particle enters the system through the breather cap of the reservoir. The circuit has a suction strainer and a return filter. Name the components that the particle passes before it reaches the return filter for the first time, if it is too small for the strainer.
+Practice 4: The path of a particle
+{ .q-title }
 
+A particle enters the system through the breather cap of the reservoir. The circuit has a suction strainer and a return filter. Name the components that the particle passes before it reaches the return filter for the first time, if it is too small for the strainer.
+
+??? question answer "Answer"
     The suction line and the strainer, the pump, the pressure line, the DCV, and then the cylinder or the return line, according to the position of the DCV. The particle passes through the pump and the DCV before the return filter can hold it.
 
-??? question "Practice 5: After a pump failure"
-    A mechanic replaces a failed gear pump and starts the machine. The new pump fails after 50 hours. Explain the probable cause.
+Practice 5: After a pump failure
+{ .q-title }
 
+A mechanic replaces a failed gear pump and starts the machine. The new pump fails after 50 hours. Explain the probable cause.
+
+??? question answer "Answer"
     The failed pump sent its metal particles into the whole circuit. They remained in the lines, the valves, the cylinders and the reservoir, and they returned to the new pump. The system must be flushed and all filter elements changed before a new pump runs.
 
 ## Challenge problem

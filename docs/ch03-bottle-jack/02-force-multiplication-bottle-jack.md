@@ -247,23 +247,32 @@ The calculation assumes no friction and no leakage, and it neglects the weight o
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Where is the pressure highest?"
-    During a downstroke, is the pressure higher under the small plunger or under the large ram?
+Check your understanding 1: Where is the pressure highest?
+{ .q-title }
 
+During a downstroke, is the pressure higher under the small plunger or under the large ram?
+
+??? question answer "Answer"
     It is the same at both. The delivery check valve is open, so the oil is connected, and Pascal's law applies.
 
     A common incorrect answer is "under the ram, because the force is larger there." The force is larger because the area is larger. The pressure is the same.
 
-??? question "Check your understanding 2: What holds the load?"
-    The operator stops pumping and releases the handle, and the load stays raised. What supports it?
+Check your understanding 2: What holds the load?
+{ .q-title }
 
+The operator stops pumping and releases the handle, and the load stays raised. What supports it?
+
+??? question answer "Answer"
     Trapped oil. The delivery check valve and the release valve are closed, so the oil under the ram cannot leave.
 
     If a check valve or the release valve leaks, the load drifts down slowly. This is one reason that a jack must never be the only support under a load.
 
-??? question "Check your understanding 3: A larger ram"
-    A jack with a larger ram requires a smaller hand force for the same load. State one disadvantage.
+Check your understanding 3: A larger ram
+{ .q-title }
 
+A jack with a larger ram requires a smaller hand force for the same load. State one disadvantage.
+
+??? question answer "Answer"
     Each stroke raises the load through a shorter distance, so the lift requires more strokes and more time. The jack is also larger and heavier.
 
 ## The same principle in other machines
@@ -349,71 +358,96 @@ The pump chamber fills from the reservoir through the suction check valve. The p
 
 ## Practice questions
 
-??? question "Practice 1: Force from two pistons"
-    === "US customary"
+Practice 1: Force from two pistons
+{ .q-title }
 
-        A small piston has a diameter of 0.5 in, and a large piston has a diameter of 2 in. Oil connects them. A force of 60 lb acts on the small piston. Calculate (a) the oil pressure and (b) the force on the large piston.
+=== "US customary"
 
+    A small piston has a diameter of 0.5 in, and a large piston has a diameter of 2 in. Oil connects them. A force of 60 lb acts on the small piston. Calculate (a) the oil pressure and (b) the force on the large piston.
+
+    ??? question answer "Answer"
         (a) \( A_1 = \pi \times 0.5^2 / 4 = 0.196 \) in², and \( p = 60 / 0.196 = 306 \) psi. (b) \( A_2 = 3.14 \) in², and \( F_2 = 306 \times 3.14 = 960 \) lb. The ratio of the areas is 16.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A small piston has a diameter of 15 mm, and a large piston has a diameter of 60 mm. Oil connects them. A force of 300 N acts on the small piston. Calculate (a) the oil pressure and (b) the force on the large piston.
+    A small piston has a diameter of 15 mm, and a large piston has a diameter of 60 mm. Oil connects them. A force of 300 N acts on the small piston. Calculate (a) the oil pressure and (b) the force on the large piston.
 
+    ??? question answer "Answer"
         (a) \( A_1 = \pi \times 15^2 / 4 = 177 \) mm², and \( p = 300 / 177 = 1.70 \) MPa. (b) \( A_2 = 2{,}827 \) mm², and \( F_2 = 1.70 \times 2{,}827 = 4{,}800 \) N. The ratio of the areas is 16.
 
-??? question "Practice 2: Travel and work"
-    === "US customary"
+Practice 2: Travel and work
+{ .q-title }
 
-        In Practice 1, the small piston moves down 4 in. Calculate (a) the rise of the large piston, (b) the work at the input and (c) the work at the output.
+=== "US customary"
 
+    In Practice 1, the small piston moves down 4 in. Calculate (a) the rise of the large piston, (b) the work at the input and (c) the work at the output.
+
+    ??? question answer "Answer"
         (a) \( s_2 = 4 / 16 = 0.25 \) in. (b) \( 60 \times 4 = 240\ \text{in} \cdot \text{lb} \). (c) \( 960 \times 0.25 = 240\ \text{in} \cdot \text{lb} \). The two values are equal, because losses are neglected.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        In Practice 1, the small piston moves down 100 mm. Calculate (a) the rise of the large piston, (b) the work at the input and (c) the work at the output.
+    In Practice 1, the small piston moves down 100 mm. Calculate (a) the rise of the large piston, (b) the work at the input and (c) the work at the output.
 
+    ??? question answer "Answer"
         (a) \( s_2 = 100 / 16 = 6.25 \) mm. (b) \( 300\ \text{N} \times 0.1\ \text{m} = 30 \) J. (c) \( 4{,}800\ \text{N} \times 0.00625\ \text{m} = 30 \) J. The two values are equal, because losses are neglected.
 
-??? question "Practice 3: A larger jack"
-    === "US customary"
+Practice 3: A larger jack
+{ .q-title }
 
-        A jack has a 0.75 in plunger, a 3 in ram and a 12 to 1 handle. The load is 6,000 lb. Find (a) the area ratio, (b) the pressure, (c) the force on the plunger and (d) the hand force.
+=== "US customary"
 
+    A jack has a 0.75 in plunger, a 3 in ram and a 12 to 1 handle. The load is 6,000 lb. Find (a) the area ratio, (b) the pressure, (c) the force on the plunger and (d) the hand force.
+
+    ??? question answer "Answer"
         (a) the diameter ratio is 4, so the area ratio is \( 4^2 = 16 \). (b) \( A_2 = 7.07 \) in², so \( p = 6{,}000 / 7.07 = 849 \) psi. (c) \( 6{,}000 / 16 = 375 \) lb. (d) \( 375 / 12 = 31.3 \) lb.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A jack has a 15 mm plunger, a 60 mm ram and a 12 to 1 handle. The load is 30 kN. Find (a) the area ratio, (b) the pressure, (c) the force on the plunger and (d) the hand force.
+    A jack has a 15 mm plunger, a 60 mm ram and a 12 to 1 handle. The load is 30 kN. Find (a) the area ratio, (b) the pressure, (c) the force on the plunger and (d) the hand force.
 
+    ??? question answer "Answer"
         (a) the diameter ratio is 4, so the area ratio is \( 4^2 = 16 \). (b) \( A_2 = 2{,}827 \) mm², so \( p = 30{,}000 / 2{,}827 = 10.6 \) MPa. (c) \( 30{,}000 / 16 = 1{,}875 \) N. (d) \( 1{,}875 / 12 = 156 \) N.
 
-??? question "Practice 4: A longer handle"
-    === "US customary"
+Practice 4: A longer handle
+{ .q-title }
 
-        The jack in the worked example gets a handle that is 22.5 in long. The plunger is still 1.5 in from the pivot, and the load is still 4,000 lb. Find (a) the lever ratio, (b) the hand force and (c) the hand travel for each stroke. (d) Does the number of strokes change?
+=== "US customary"
 
+    The jack in the worked example gets a handle that is 22.5 in long. The plunger is still 1.5 in from the pivot, and the load is still 4,000 lb. Find (a) the lever ratio, (b) the hand force and (c) the hand travel for each stroke. (d) Does the number of strokes change?
+
+    ??? question answer "Answer"
         (a) \( 22.5 / 1.5 = 15 \). (b) \( 444 / 15 = 29.6 \) lb. (c) \( 1 \times 15 = 15 \) in. (d) No. The plunger stroke and the piston areas are the same, so the ram rises 0.111 in for each stroke and the lift still takes 36 strokes.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The jack in the worked example gets a handle that is 600 mm long. The plunger is still 40 mm from the pivot, and the load is still 20 kN. Find (a) the lever ratio, (b) the hand force and (c) the hand travel for each stroke. (d) Does the number of strokes change?
+    The jack in the worked example gets a handle that is 600 mm long. The plunger is still 40 mm from the pivot, and the load is still 20 kN. Find (a) the lever ratio, (b) the hand force and (c) the hand travel for each stroke. (d) Does the number of strokes change?
 
+    ??? question answer "Answer"
         (a) \( 600 / 40 = 15 \). (b) \( 1{,}800 / 15 = 120 \) N. (c) \( 25 \times 15 = 375 \) mm. (d) No. The plunger stroke and the piston areas are the same, so the ram rises 2.25 mm for each stroke and the lift still takes 45 strokes.
 
-??? question "Practice 5: Trace the oil"
-    List the path of the oil during one upstroke and one downstroke of the handle.
+Practice 5: Trace the oil
+{ .q-title }
 
+List the path of the oil during one upstroke and one downstroke of the handle.
+
+??? question answer "Answer"
     Upstroke: reservoir, suction check valve, pump chamber. Downstroke: pump chamber, delivery check valve, chamber under the ram.
 
-??? question "Practice 6: Find the fault"
-    A jack lifts a load on each downstroke, but the load descends again during each upstroke. The release valve is fully closed. Which part is the most likely cause?
+Practice 6: Find the fault
+{ .q-title }
 
+A jack lifts a load on each downstroke, but the load descends again during each upstroke. The release valve is fully closed. Which part is the most likely cause?
+
+??? question answer "Answer"
     The delivery check valve. It does not seal, so oil returns from under the ram to the pump chamber when the plunger rises. Dirt on the seat is a common cause.
 
-??? question "Practice 7: Explain"
-    A classmate says that a jack "makes energy," because 44 lb in gives 4,000 lb out. Explain the mistake.
+Practice 7: Explain
+{ .q-title }
 
+A classmate says that a jack "makes energy," because 44 lb in gives 4,000 lb out. Explain the mistake.
+
+??? question answer "Answer"
     Force is not energy. Energy, or work, is force multiplied by distance. The hand moves 90 times as far as the load, so the work in equals the work out. With friction, the work out is a little less.
 
 ## Challenge problem

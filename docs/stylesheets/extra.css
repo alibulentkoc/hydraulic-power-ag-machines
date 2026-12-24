@@ -184,3 +184,7 @@ html { font-size: calc(125% * var(--hp-fs, 1)); }
 .md-typeset .q-title { font-weight: 700; margin: 1.9em 0 0.2em; }
 .md-typeset .q-title + p { margin-top: 0; }
 .md-typeset details.question.answer { margin-top: 0.6em; border-top-color: #d5dade; border-bottom-color: #d5dade; }
+.md-typeset .tabbed-block > details.question.answer { max-width: 90ch; font-size: 17px; margin-bottom: 0.4em; }
+.md-typeset .q-title + .tabbed-set { margin-top: 0; max-width: none; }
+/* A formula that is wider than the screen scrolls in its own line. The page does not scroll sideways. */
+.md-typeset div.arithmatex { max-width: 100%; overflow-x: auto; overflow-y: hidden; }

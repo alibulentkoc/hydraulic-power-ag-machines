@@ -211,24 +211,36 @@ A pressure gauge at the pump and a second gauge at the load-sensing line show th
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Two standby conditions"
-    A pressure-compensated pump and a load-sensing pump are both in standby. State the pressure and the flow rate of each.
+Check your understanding 1: Two standby conditions
+{ .q-title }
 
+A pressure-compensated pump and a load-sensing pump are both in standby. State the pressure and the flow rate of each.
+
+??? question answer "Answer"
     Both deliver almost no flow rate. The pressure-compensated pump holds its pressure setting, which is high. The load-sensing pump holds only its margin, which is low, because its load-sensing line is connected to the reservoir.
 
-??? question "Check your understanding 2: Where is the heat"
-    A valve is one quarter open. For each of the three supplies, state the location at which most of the heat is produced.
+Check your understanding 2: Where is the heat
+{ .q-title }
 
+A valve is one quarter open. For each of the three supplies, state the location at which most of the heat is produced.
+
+??? question answer "Answer"
     Fixed pump with an open center: in the center passage of the valve, where three quarters of the flow rate return to the reservoir. Pressure-compensated pump: at the opening of the valve, which reduces the pressure setting to the pressure of the load. Load-sensing pump: at the opening of the valve also, and the pressure difference there is only the margin.
 
-??? question "Check your understanding 3: A lighter header"
-    A lighter header is mounted, and the pressure of the load decreases. State the change of the pump pressure for each supply during a slow rise.
+Check your understanding 3: A lighter header
+{ .q-title }
 
+A lighter header is mounted, and the pressure of the load decreases. State the change of the pump pressure for each supply during a slow rise.
+
+??? question answer "Answer"
     Fixed pump: it decreases, because the pump operates at the pressure of the load. Pressure-compensated pump: no change. The pump holds its setting, and the heat at the valve increases. Load-sensing pump: it decreases by the same amount as the load, and the heat remains the same.
 
-??? question "Check your understanding 4: Two functions"
-    The header lift requires 1,400 psi (9.5 MPa), and the reel lift requires 600 psi (4 MPa). Both operate together on a load-sensing pump with a margin of 300 psi (2 MPa). State the pressure of the pump, and the pressure that the compensator of the reel lift section removes.
+Check your understanding 4: Two functions
+{ .q-title }
 
+The header lift requires 1,400 psi (9.5 MPa), and the reel lift requires 600 psi (4 MPa). Both operate together on a load-sensing pump with a margin of 300 psi (2 MPa). State the pressure of the pump, and the pressure that the compensator of the reel lift section removes.
+
+??? question answer "Answer"
     The shuttle valves send the higher pressure to the pump. The pump operates at 1,700 psi (11.5 MPa). The reel lift requires 600 psi (4 MPa) plus the margin across its spool, which is 900 psi (6 MPa). Its compensator removes the remaining 800 psi (5.5 MPa).
 
 ## What to remember
@@ -308,33 +320,48 @@ The shuttle valves send the highest load pressure to the control of the pump.
 
 ## Practice questions
 
-??? question "Practice 1: Heat of a slow motion"
-    A fixed displacement pump delivers 10 gpm (40 L/min). A valve sends 2 gpm (8 L/min) to a cylinder at 1,200 psi (8 MPa). Ignore the loss across the valve. Calculate the heat.
+Practice 1: Heat of a slow motion
+{ .q-title }
 
+A fixed displacement pump delivers 10 gpm (40 L/min). A valve sends 2 gpm (8 L/min) to a cylinder at 1,200 psi (8 MPa). Ignore the loss across the valve. Calculate the heat.
+
+??? question answer "Answer"
     US customary: 8 gpm returns at 1,200 psi. 8 gpm is 30.8 in³/s. The power is 1,200 psi multiplied by 30.8 in³/s, which is 36,960 in lb/s or 5.6 hp.
 
     SI: 32 L/min returns at 8 MPa. 32 L/min is 0.000533 m³/s. The power is 8,000,000 N/m² multiplied by 0.000533 m³/s, which is approximately 4,270 W.
 
-??? question "Practice 2: The same motion with load sensing"
-    The same motion is supplied by a load-sensing pump with a margin of 250 psi (1.7 MPa). Calculate the heat.
+Practice 2: The same motion with load sensing
+{ .q-title }
 
+The same motion is supplied by a load-sensing pump with a margin of 250 psi (1.7 MPa). Calculate the heat.
+
+??? question answer "Answer"
     US customary: 2 gpm is 7.7 in³/s. The heat is 250 psi multiplied by 7.7 in³/s, which is 1,925 in lb/s or 0.29 hp.
 
     SI: 8 L/min is 0.000133 m³/s. The heat is 1,700,000 N/m² multiplied by 0.000133 m³/s, which is approximately 227 W.
 
-??? question "Practice 3: A wrong valve"
-    A mechanic replaces a valve section of a load-sensing circuit with an open-center valve of the same size. State the result.
+Practice 3: A wrong valve
+{ .q-title }
 
+A mechanic replaces a valve section of a load-sensing circuit with an open-center valve of the same size. State the result.
+
+??? question answer "Answer"
     The open center connects the pump line to the reservoir. The pump cannot build its margin, so its control increases the displacement to the maximum. The pump delivers its whole flow rate through the open center. The other functions receive little pressure and are slow or do not move. The center of a valve must agree with the pump (Lesson 9.3).
 
-??? question "Practice 4: A leak in the load-sensing line"
-    The load-sensing line has a leak to the reservoir. The operator selects Raise at the header lever. State the observation and the reason.
+Practice 4: A leak in the load-sensing line
+{ .q-title }
 
+The load-sensing line has a leak to the reservoir. The operator selects Raise at the header lever. State the observation and the reason.
+
+??? question answer "Answer"
     The header rises slowly or not at all, and the pump pressure remains low. The control of the pump receives a pressure that is lower than the pressure of the load. It holds the pump pressure at this low value plus the margin, which is not sufficient for the load.
 
-??? question "Practice 5: Which supply"
-    Select a supply for each machine, and give a reason: (a) a log splitter whose cylinder uses the whole flow rate of the pump, (b) a combine with ten functions that receive small corrections all day.
+Practice 5: Which supply
+{ .q-title }
 
+Select a supply for each machine, and give a reason: (a) a log splitter whose cylinder uses the whole flow rate of the pump, (b) a combine with ten functions that receive small corrections all day.
+
+??? question answer "Answer"
     (a) A fixed displacement pump with an open-center or tandem-center valve. The cylinder uses the whole flow rate, so little power is lost, and the pump has a low cost. (b) A load-sensing pump with closed-center valves and compensators. The functions use small and changing flow rates at different pressures, and the pump follows them.
 
 ## Challenge problem

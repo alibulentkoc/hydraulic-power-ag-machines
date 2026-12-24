@@ -200,19 +200,28 @@ The platform drifts when one of the two valves no longer seals. A particle on th
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Hold without power"
-    A student states that the battery must supply current while the platform holds a load. Correct this statement.
+Check your understanding 1: Hold without power
+{ .q-title }
 
+A student states that the battery must supply current while the platform holds a load. Correct this statement.
+
+??? question answer "Answer"
     The motor is stopped and the solenoid is without current, so the battery supplies nothing. The check valve and the lowering valve are closed and trap the oil in the cylinder. A trapped liquid holds a load without power.
 
-??? question "Check your understanding 2: A broken wire"
-    The wire to the solenoid of the lowering valve breaks while the platform is raised. What happens when the driver holds the Lower button?
+Check your understanding 2: A broken wire
+{ .q-title }
 
+The wire to the solenoid of the lowering valve breaks while the platform is raised. What happens when the driver holds the Lower button?
+
+??? question answer "Answer"
     Nothing. Without current, the spring holds the valve in its normal position, which is closed. The platform stays up. A normally closed valve was selected so that an electrical fault cannot lower the platform.
 
-??? question "Check your understanding 3: Read the symbol"
-    In the symbol of the lowering valve, which box shows the valve without current, and how do you know?
+Check your understanding 3: Read the symbol
+{ .q-title }
 
+In the symbol of the lowering valve, which box shows the valve without current, and how do you know?
+
+??? question answer "Answer"
     The box beside the spring. The spring holds the valve in this position when no command acts, and the lines of the circuit are drawn at this box. It shows two blocked ports, so the valve is normally closed.
 
 ## What to remember
@@ -287,53 +296,71 @@ A load that must be held for a long time requires valves with a seat.
 
 ## Practice questions
 
-??? question "Practice 1: Pressure"
-    === "US customary"
+Practice 1: Pressure
+{ .q-title }
 
-        A liftgate of the kind in this lesson carries 2,000 lb on a platform of 350 lb. The lift arm doubles the force, and the cylinder has a bore of 2.5 in. Calculate the pressure.
+=== "US customary"
 
+    A liftgate of the kind in this lesson carries 2,000 lb on a platform of 350 lb. The lift arm doubles the force, and the cylinder has a bore of 2.5 in. Calculate the pressure.
+
+    ??? question answer "Answer"
         \( F = 2 \times 2{,}350 = 4{,}700 \) lb. \( A = 4.91 \) in². \( p = 4{,}700 / 4.91 = 957 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A liftgate of the kind in this lesson carries 900 kg on a platform of 160 kg. The lift arm doubles the force, and the cylinder has a bore of 63 mm. Calculate the pressure.
+    A liftgate of the kind in this lesson carries 900 kg on a platform of 160 kg. The lift arm doubles the force, and the cylinder has a bore of 63 mm. Calculate the pressure.
 
+    ??? question answer "Answer"
         \( F = 2 \times 1{,}060 \times 9.81 = 20{,}800 \) N. \( A = 3{,}117 \) mm². \( p = 20{,}800 / 3{,}117 = 6.7 \) MPa.
 
-??? question "Practice 2: Time for the lift"
-    === "US customary"
+Practice 2: Time for the lift
+{ .q-title }
 
-        The cylinder of Practice 1 has a stroke of 20 in, and the pump delivers 2 gpm. Calculate the time for the lift.
+=== "US customary"
 
+    The cylinder of Practice 1 has a stroke of 20 in, and the pump delivers 2 gpm. Calculate the time for the lift.
+
+    ??? question answer "Answer"
         \( V = 4.91 \times 20 = 98.2 \) in³. \( Q = 2 \times 231 / 60 = 7.7 \) in³/s. \( t = 98.2 / 7.7 = 12.8 \) s.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The cylinder of Practice 1 has a stroke of 500 mm, and the pump delivers 7.5 L/min. Calculate the time for the lift.
+    The cylinder of Practice 1 has a stroke of 500 mm, and the pump delivers 7.5 L/min. Calculate the time for the lift.
 
+    ??? question answer "Answer"
         \( V = 3{,}117 \times 500 = 1{,}558{,}500 \) mm³, which is 1.56 L. \( Q = 7.5 / 60 = 0.125 \) L/s. \( t = 1.56 / 0.125 = 12.5 \) s.
 
-??? question "Practice 3: Battery current"
-    === "US customary"
+Practice 3: Battery current
+{ .q-title }
 
-        For Practices 1 and 2, calculate the battery current at 12 V with an efficiency of 55%.
+=== "US customary"
 
+    For Practices 1 and 2, calculate the battery current at 12 V with an efficiency of 55%.
+
+    ??? question answer "Answer"
         \( P = 957 \times 7.7 = 7{,}370\ \text{in} \cdot \text{lb/s} \), which is \( 7{,}370 / 6{,}600 \times 746 = 833 \) W. \( 833 / 0.55 = 1{,}515 \) W, and \( 1{,}515 / 12 = 126 \) A.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        For Practices 1 and 2, calculate the battery current at 12 V with an efficiency of 55%.
+    For Practices 1 and 2, calculate the battery current at 12 V with an efficiency of 55%.
 
+    ??? question answer "Answer"
         \( Q = 0.000125 \) m³/s. \( P = 6{,}700{,}000 \times 0.000125 = 838 \) W. \( 838 / 0.55 = 1{,}523 \) W, and \( 1{,}523 / 12 = 127 \) A.
 
-??? question "Practice 4: Draw and name"
-    A valve has two ports and two positions. A spring holds it open, and a solenoid closes it. (a) State its name in numbers and its normal position. (b) Describe its symbol. (c) State what the platform of a liftgate would do with this valve as its lowering valve when the battery is disconnected.
+Practice 4: Draw and name
+{ .q-title }
 
+A valve has two ports and two positions. A spring holds it open, and a solenoid closes it. (a) State its name in numbers and its normal position. (b) Describe its symbol. (c) State what the platform of a liftgate would do with this valve as its lowering valve when the battery is disconnected.
+
+??? question answer "Answer"
     (a) A 2/2 valve, normally open. (b) Two boxes: the box beside the spring shows an arrow that connects the two ports, the box beside the solenoid shows two blocked ports, and the lines are drawn at the box beside the spring. (c) The valve opens, and a raised platform lowers. This is the reason for a normally closed valve at this place.
 
-??? question "Practice 5: Which valve leaks?"
-    A liftgate drifts down with both buttons released. A technician observes that the oil level in the reservoir rises while the platform drifts, and that the motor shaft does not turn. The technician then removes the return hose of the lowering branch from the reservoir and holds it over a container. Explain how this test distinguishes the two valves.
+Practice 5: Which valve leaks?
+{ .q-title }
 
+A liftgate drifts down with both buttons released. A technician observes that the oil level in the reservoir rises while the platform drifts, and that the motor shaft does not turn. The technician then removes the return hose of the lowering branch from the reservoir and holds it over a container. Explain how this test distinguishes the two valves.
+
+??? question answer "Answer"
     If oil comes from the hose of the lowering branch, the lowering valve leaks. If no oil comes from it, the oil returns through the check valve and the pump, so the check valve leaks. The test is made at low height, with the platform supported, and according to the instructions of the manufacturer.
 
 ## Challenge problem

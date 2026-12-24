@@ -236,24 +236,36 @@ The manuals of loaders therefore state that the operator does not push or level 
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Push or pull"
-    The same cylinder pulls a load of 10,000 lb (45 kN) and later pushes the same load. In which case can the rod buckle?
+Check your understanding 1: Push or pull
+{ .q-title }
 
+The same cylinder pulls a load of 10,000 lb (45 kN) and later pushes the same load. In which case can the rod buckle?
+
+??? question answer "Answer"
     Only when it pushes. Tension keeps the rod straight. Compression loads the rod as a column, and a column can bow to the side.
 
-??? question "Check your understanding 2: A steel of higher strength"
-    A rod has buckled. The owner orders a new rod of the same diameter in a steel of higher strength. Does this prevent the failure?
+Check your understanding 2: A steel of higher strength
+{ .q-title }
 
+A rod has buckled. The owner orders a new rod of the same diameter in a steel of higher strength. Does this prevent the failure?
+
+??? question answer "Answer"
     No. The buckling load of a long rod depends on the modulus of elasticity, which is almost the same for all steels, and on the diameter and the length. The yield strength is not in the Euler equation. A larger rod diameter increases the buckling load.
 
-??? question "Check your understanding 3: Half the length"
-    A cylinder is replaced by one with the same rod diameter and half the extended length. How does the buckling load change?
+Check your understanding 3: Half the length
+{ .q-title }
 
+A cylinder is replaced by one with the same rod diameter and half the extended length. How does the buckling load change?
+
+??? question answer "Answer"
     It is 4 times as large. The length is squared in the denominator of the equation.
 
-??? question "Check your understanding 4: The gauge at the pump"
-    In the opening case, the gauge at the pump did not exceed the relief valve setting. Explain why the rod buckled.
+Check your understanding 4: The gauge at the pump
+{ .q-title }
 
+In the opening case, the gauge at the pump did not exceed the relief valve setting. Explain why the rod buckled.
+
+??? question answer "Answer"
     The lever was in Hold, so the oil in the bucket cylinders was trapped, and the pump was not connected to them. The force came from the moving tractor. The pressure in the cap ends rose above the relief valve setting, and the gauge at the pump did not measure it.
 
 ## What to remember
@@ -328,61 +340,80 @@ The allowable load is the buckling load divided by the safety factor.
 
 ## Practice questions
 
-??? question "Practice 1: The buckling load"
-    === "US customary"
+Practice 1: The buckling load
+{ .q-title }
 
-        A cylinder has a rod diameter of 1.25 in and a pin at each end. The distance between the pins at full extension is 40 in. Calculate (a) the buckling load and (b) the allowable load with a safety factor of 3.
+=== "US customary"
 
+    A cylinder has a rod diameter of 1.25 in and a pin at each end. The distance between the pins at full extension is 40 in. Calculate (a) the buckling load and (b) the allowable load with a safety factor of 3.
+
+    ??? question answer "Answer"
         \( I = 0.1198 \) in⁴. (a) \( F_{b} = \pi^2 \times 30{,}000{,}000 \times 0.1198 / 40^2 = 22{,}180 \) lb. (b) \( 22{,}180 / 3 = 7{,}390 \) lb.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A cylinder has a rod diameter of 30 mm and a pin at each end. The distance between the pins at full extension is 1,000 mm. Calculate (a) the buckling load and (b) the allowable load with a safety factor of 3.
+    A cylinder has a rod diameter of 30 mm and a pin at each end. The distance between the pins at full extension is 1,000 mm. Calculate (a) the buckling load and (b) the allowable load with a safety factor of 3.
 
+    ??? question answer "Answer"
         \( I = 39{,}760 \) mm⁴. (a) \( F_{b} = \pi^2 \times 200{,}000 \times 39{,}760 / 1{,}000^2 = 78{,}500 \) N, which is 78.5 kN. (b) \( 78.5 / 3 = 26.2 \) kN.
 
-??? question "Practice 2: A free end"
-    === "US customary"
+Practice 2: A free end
+{ .q-title }
 
-        A cylinder has a rod diameter of 1.5 in and a length of 60 in at full extension. It is fixed at its base, and its rod end is free to move sideways. Calculate the buckling load, and compare it with the value for a pin at both ends.
+=== "US customary"
 
+    A cylinder has a rod diameter of 1.5 in and a length of 60 in at full extension. It is fixed at its base, and its rod end is free to move sideways. Calculate the buckling load, and compare it with the value for a pin at both ends.
+
+    ??? question answer "Answer"
         \( K \) = 2.0, so the effective length is 120 in. \( F_{b} = \pi^2 \times 30{,}000{,}000 \times 0.2485 / 120^2 = 5{,}110 \) lb. With a pin at both ends it is 20,440 lb, which is 4 times as large.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A cylinder has a rod diameter of 40 mm and a length of 1,500 mm at full extension. It is fixed at its base, and its rod end is free to move sideways. Calculate the buckling load, and compare it with the value for a pin at both ends.
+    A cylinder has a rod diameter of 40 mm and a length of 1,500 mm at full extension. It is fixed at its base, and its rod end is free to move sideways. Calculate the buckling load, and compare it with the value for a pin at both ends.
 
+    ??? question answer "Answer"
         \( K \) = 2.0, so the effective length is 3,000 mm. \( F_{b} = \pi^2 \times 200{,}000 \times 125{,}700 / 3{,}000^2 = 27{,}600 \) N, which is 27.6 kN. With a pin at both ends it is 110.2 kN, which is 4 times as large.
 
-??? question "Practice 3: A wing-fold cylinder"
-    === "US customary"
+Practice 3: A wing-fold cylinder
+{ .q-title }
 
-        The cylinder that unfolds the wing of a toolbar has a bore of 3 in, a rod diameter of 1.5 in and a pin at each end. The distance between the pins at full extension is 60 in, and the relief valve setting is 2,500 psi. State whether the rod is safe with a safety factor of 3.
+=== "US customary"
 
+    The cylinder that unfolds the wing of a toolbar has a bore of 3 in, a rod diameter of 1.5 in and a pin at each end. The distance between the pins at full extension is 60 in, and the relief valve setting is 2,500 psi. State whether the rod is safe with a safety factor of 3.
+
+    ??? question answer "Answer"
         Largest force: \( 2{,}500 \times 7.07 = 17{,}670 \) lb. Buckling load: 20,440 lb, so the allowable load is 6,810 lb. The rod is not safe. A wing that is blocked can buckle it.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The cylinder that unfolds the wing of a toolbar has a bore of 80 mm, a rod diameter of 40 mm and a pin at each end. The distance between the pins at full extension is 1,500 mm, and the relief valve setting is 16 MPa. State whether the rod is safe with a safety factor of 3.
+    The cylinder that unfolds the wing of a toolbar has a bore of 80 mm, a rod diameter of 40 mm and a pin at each end. The distance between the pins at full extension is 1,500 mm, and the relief valve setting is 16 MPa. State whether the rod is safe with a safety factor of 3.
 
+    ??? question answer "Answer"
         Largest force: \( 16 \times 5{,}027 = 80{,}400 \) N, which is 80.4 kN. Buckling load: 110.2 kN, so the allowable load is 36.7 kN. The rod is not safe. A wing that is blocked can buckle it.
 
-??? question "Practice 4: Check a cylinder"
-    === "US customary"
+Practice 4: Check a cylinder
+{ .q-title }
 
-        A cylinder has a bore of 3.5 in, a rod diameter of 2 in and a pin at each end. The distance between the pins at full extension is 48 in, and the relief valve setting is 3,000 psi. State whether the rod is safe with a safety factor of 3.
+=== "US customary"
 
+    A cylinder has a bore of 3.5 in, a rod diameter of 2 in and a pin at each end. The distance between the pins at full extension is 48 in, and the relief valve setting is 3,000 psi. State whether the rod is safe with a safety factor of 3.
+
+    ??? question answer "Answer"
         Largest force: \( 3{,}000 \times 9.62 = 28{,}860 \) lb. \( I = 0.7854 \) in⁴, \( F_{b} = 100{,}900 \) lb, and the allowable load is 33,640 lb. This is above the largest force, so the rod is safe.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A cylinder has a bore of 90 mm, a rod diameter of 50 mm and a pin at each end. The distance between the pins at full extension is 1,200 mm, and the relief valve setting is 20 MPa. State whether the rod is safe with a safety factor of 3.
+    A cylinder has a bore of 90 mm, a rod diameter of 50 mm and a pin at each end. The distance between the pins at full extension is 1,200 mm, and the relief valve setting is 20 MPa. State whether the rod is safe with a safety factor of 3.
 
+    ??? question answer "Answer"
         Largest force: \( 20 \times 6{,}362 = 127{,}200 \) N, which is 127.2 kN. \( I = 306{,}800 \) mm⁴, \( F_{b} = 420.5 \) kN, and the allowable load is 140.2 kN. This is above the largest force, so the rod is safe.
 
-??? question "Practice 5: Four measures"
-    State four measures that reduce the risk of buckling for a long cylinder.
+Practice 5: Four measures
+{ .q-title }
 
+State four measures that reduce the risk of buckling for a long cylinder.
+
+??? question answer "Answer"
     A larger rod, a shorter distance between the mounts, a mounting that holds the ends more firmly, a stop tube, and the removal of side loads (worn pins, and mounts that are not in line). Any four are correct.
 
 ## Challenge problem

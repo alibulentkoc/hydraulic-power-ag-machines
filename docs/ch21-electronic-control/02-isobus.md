@@ -171,24 +171,36 @@ For the hydraulic system, the lesson has one more result. A valve of the tractor
 
 ## Check your understanding
 
-??? question "Check your understanding 1: ISOBUS and CAN"
-    A student states that two machines with a CAN bus can always operate together. Correct the statement.
+Check your understanding 1: ISOBUS and CAN
+{ .q-title }
 
+A student states that two machines with a CAN bus can always operate together. Correct the statement.
+
+??? question answer "Answer"
     A CAN bus only carries messages. The two machines must also use the same messages with the same meaning, which ISOBUS defines. And for each function, both machines must have the functionality that belongs to it.
 
-??? question "Check your understanding 2: Three combinations"
-    A tractor terminal has UT and TC-BAS. Implement A has UT, TC-BAS and TC-SC. Implement B has TC-SC only. State what operates with each implement.
+Check your understanding 2: Three combinations
+{ .q-title }
 
+A tractor terminal has UT and TC-BAS. Implement A has UT, TC-BAS and TC-SC. Implement B has TC-SC only. State what operates with each implement.
+
+??? question answer "Answer"
     With implement A: the screen of the implement on the tractor terminal (UT) and the record of the totals (TC-BAS). Section control does not operate, because the terminal does not have it. With implement B: nothing of these three. The implement has no UT, so the terminal cannot show it, and TC-SC is absent at the terminal.
 
-??? question "Check your understanding 3: More sections"
-    A boom of the same width has twelve sections in place of six. State the change of the area that is sprayed twice at a headland at an angle, with section control.
+Check your understanding 3: More sections
+{ .q-title }
 
+A boom of the same width has twelve sections in place of six. State the change of the area that is sprayed twice at a headland at an angle, with section control.
+
+??? question answer "Answer"
     It decreases to one half. The area is the product of the width and the distance, divided by eight times the number of sections.
 
-??? question "Check your understanding 4: The valve moves by itself"
-    During baling, a tractor DCV (SCV) shifts although the operator does not touch its lever. State a cause that is not a fault.
+Check your understanding 4: The valve moves by itself
+{ .q-title }
 
+During baling, a tractor DCV (SCV) shifts although the operator does not touch its lever. State a cause that is not a fault.
+
+??? question answer "Answer"
     The baler commands the valve through tractor implement management, for example to open the tailgate. The operator has started this automatic function, and an action on the lever ends it.
 
 ## What to remember
@@ -267,33 +279,48 @@ It is not an emergency stop.
 
 ## Practice questions
 
-??? question "Practice 1: The area at one entry"
-    A boom of 120 ft (36 m) enters a headland at an angle. One end crosses the edge 40 ft (12 m) before the other. Calculate the area sprayed twice with manual switching, and with section control and eight sections.
+Practice 1: The area at one entry
+{ .q-title }
 
+A boom of 120 ft (36 m) enters a headland at an angle. One end crosses the edge 40 ft (12 m) before the other. Calculate the area sprayed twice with manual switching, and with section control and eight sections.
+
+??? question answer "Answer"
     US customary: manual, 120 × 40 / 2 = 2,400 ft². With eight sections, 120 × 40 / 64 = 75 ft².
 
     SI: manual, 36 × 12 / 2 = 216 m². With eight sections, 36 × 12 / 64 = 6.8 m².
 
-??? question "Practice 2: The cost of the double application"
-    In the worked example, the product costs 30 dollars for each acre (75 dollars for each hectare). Calculate the cost of the product that manual switching applies twice in this field.
+Practice 2: The cost of the double application
+{ .q-title }
 
+In the worked example, the product costs 30 dollars for each acre (75 dollars for each hectare). Calculate the cost of the product that manual switching applies twice in this field.
+
+??? question answer "Answer"
     US customary: 1.8 acres × 30 = 54 dollars for each application in this field.
 
     SI: 0.70 ha × 75 = 52 dollars for each application in this field.
 
-??? question "Practice 3: A purchase"
-    A farm has a tractor whose terminal has UT, TC-BAS and TC-SC. It considers a fertilizer spreader with UT and TC-BAS, and a second one with UT, TC-BAS, TC-GEO and TC-SC. State for each spreader what operates.
+Practice 3: A purchase
+{ .q-title }
 
+A farm has a tractor whose terminal has UT, TC-BAS and TC-SC. It considers a fertilizer spreader with UT and TC-BAS, and a second one with UT, TC-BAS, TC-GEO and TC-SC. State for each spreader what operates.
+
+??? question answer "Answer"
     First spreader: the screen on the tractor terminal and the record of the totals. Second spreader: the same and section control. TC-GEO does not operate, because the terminal does not have it, so an application map cannot be followed.
 
-??? question "Practice 4: The data of the tractor"
-    A sprayer holds its application rate constant when the ground speed changes. Name the functionality that supplies the ground speed, and state what the sprayer does without it.
+Practice 4: The data of the tractor
+{ .q-title }
 
+A sprayer holds its application rate constant when the ground speed changes. Name the functionality that supplies the ground speed, and state what the sprayer does without it.
+
+??? question answer "Answer"
     TECU: the tractor reports its ground speed on the bus. Without it, the sprayer requires its own speed sensor, for example at a wheel or from a position receiver.
 
-??? question "Practice 5: A complaint"
-    An operator reports that a tractor DCV (SCV) does not respond to a request of the baler, although the lever in the cab operates the valve normally. Name three causes to examine.
+Practice 5: A complaint
+{ .q-title }
 
+An operator reports that a tractor DCV (SCV) does not respond to a request of the baler, although the lever in the cab operates the valve normally. Name three causes to examine.
+
+??? question answer "Answer"
     The automatic function was not started or was ended by an action of the operator. One of the two machines does not have TIM for this function, or the two products are not approved for each other. The valve in the cab is set to a mode or a flow rate that does not permit the command, for example a time limit or a lock.
 
 ## Challenge problem

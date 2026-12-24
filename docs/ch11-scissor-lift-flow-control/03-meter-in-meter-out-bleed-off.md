@@ -230,24 +230,36 @@ The descent of the table is an overrunning load, so its valve is in the lowering
 
 ## Check your understanding
 
-??? question "Check your understanding 1: A boom that is lowered"
-    The weight of a boom lowers it. Which circuit controls the speed: meter-in or meter-out?
+Check your understanding 1: A boom that is lowered
+{ .q-title }
 
+The weight of a boom lowers it. Which circuit controls the speed: meter-in or meter-out?
+
+??? question answer "Answer"
     Meter-out. The weight is an overrunning load. Only a valve that limits the oil that leaves the cylinder restrains the piston.
 
-??? question "Check your understanding 2: The least heat"
-    A fixed-displacement pump drives the motor of a conveyor, and the load always opposes the motion. The speed is not required to be exact. Which circuit produces the least heat?
+Check your understanding 2: The least heat
+{ .q-title }
 
+A fixed-displacement pump drives the motor of a conveyor, and the load always opposes the motion. The speed is not required to be exact. Which circuit produces the least heat?
+
+??? question answer "Answer"
     Bleed-off. The pump operates only at the pressure of the load. With meter-in and meter-out, it operates at the relief valve setting.
 
-??? question "Check your understanding 3: A pressure above the relief valve setting"
-    A gauge at the rod end of a cylinder with a meter-out valve reads more than the relief valve setting. A student concludes that the relief valve is defective. Is this correct?
+Check your understanding 3: A pressure above the relief valve setting
+{ .q-title }
 
+A gauge at the rod end of a cylinder with a meter-out valve reads more than the relief valve setting. A student concludes that the relief valve is defective. Is this correct?
+
+??? question answer "Answer"
     No. The pressure of the pump acts on the large cap-end area, and the oil of the rod end carries this force on a smaller area. Its pressure is higher than the pressure of the pump. This is pressure intensification, and it is not a fault.
 
-??? question "Check your understanding 4: The lift table"
-    The flow control valve of the lift table is in the lowering line. Name the circuit, and state why a valve in the pump line cannot control the descent.
+Check your understanding 4: The lift table
+{ .q-title }
 
+The flow control valve of the lift table is in the lowering line. Name the circuit, and state why a valve in the pump line cannot control the descent.
+
+??? question answer "Answer"
     Meter-out. During the descent, the pump is stopped, and no oil passes the pump line. The load is overrunning, so only a valve that limits the oil that leaves the cylinder controls it.
 
 ## What to remember
@@ -320,58 +332,79 @@ The check valve gives free flow in the other direction.
 
 ## Practice questions
 
-??? question "Practice 1: Name the circuit"
-    Name the circuit for each description: (a) the valve is in the line from the cylinder to the reservoir, (b) the valve is in a branch from the pump line to the reservoir, (c) the valve is in the line from the pump to the cylinder.
+Practice 1: Name the circuit
+{ .q-title }
 
+Name the circuit for each description: (a) the valve is in the line from the cylinder to the reservoir, (b) the valve is in a branch from the pump line to the reservoir, (c) the valve is in the line from the pump to the cylinder.
+
+??? question answer "Answer"
     (a) Meter-out. (b) Bleed-off. (c) Meter-in.
 
-??? question "Practice 2: The kind of load"
-    State the kind of load in each case: (a) a loader raises a bale, (b) a loader lowers a bale, (c) a press compresses a bale, (d) a header is lowered to the ground.
+Practice 2: The kind of load
+{ .q-title }
 
+State the kind of load in each case: (a) a loader raises a bale, (b) a loader lowers a bale, (c) a press compresses a bale, (d) a header is lowered to the ground.
+
+??? question answer "Answer"
     (a) It opposes the motion. (b) Overrunning. (c) It opposes the motion. (d) Overrunning.
 
-??? question "Practice 3: Select a circuit"
-    Select a circuit for each case: (a) a heavy gate that a cylinder lowers, (b) the motor of a fan with a fixed-displacement pump, where the heat must be small, (c) a cylinder that feeds a saw against a constant resistance at an exact speed.
+Practice 3: Select a circuit
+{ .q-title }
 
+Select a circuit for each case: (a) a heavy gate that a cylinder lowers, (b) the motor of a fan with a fixed-displacement pump, where the heat must be small, (c) a cylinder that feeds a saw against a constant resistance at an exact speed.
+
+??? question answer "Answer"
     (a) Meter-out. (b) Bleed-off. (c) Meter-in or meter-out, with a pressure-compensated flow control valve.
 
-??? question "Practice 4: The pressure at the rod end"
-    === "US customary"
+Practice 4: The pressure at the rod end
+{ .q-title }
 
-        A cylinder with a bore of 3 in and a rod diameter of 1.5 in extends with a meter-out valve. The pump operates at 2,000 psi. An overrunning load of 4,000 lb acts on the rod. Calculate the pressure at the rod end.
+=== "US customary"
 
+    A cylinder with a bore of 3 in and a rod diameter of 1.5 in extends with a meter-out valve. The pump operates at 2,000 psi. An overrunning load of 4,000 lb acts on the rod. Calculate the pressure at the rod end.
+
+    ??? question answer "Answer"
         \( A_{cap} = 7.07 \) in², and \( A_{ring} = 7.07 - 1.77 = 5.30 \) in². \( p_{rod} = (2{,}000 \times 7.07 + 4{,}000) / 5.30 = 3{,}420 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A cylinder with a bore of 80 mm and a rod diameter of 40 mm extends with a meter-out valve. The pump operates at 14 MPa. An overrunning load of 18 kN acts on the rod. Calculate the pressure at the rod end.
+    A cylinder with a bore of 80 mm and a rod diameter of 40 mm extends with a meter-out valve. The pump operates at 14 MPa. An overrunning load of 18 kN acts on the rod. Calculate the pressure at the rod end.
 
+    ??? question answer "Answer"
         \( A_{cap} = 5{,}027 \) mm², and \( A_{ring} = 5{,}027 - 1{,}257 = 3{,}770 \) mm². \( p_{rod} = (14 \times 5{,}027 + 18{,}000) / 3{,}770 = 23.4 \) MPa.
 
-??? question "Practice 5: No load"
-    === "US customary"
+Practice 5: No load
+{ .q-title }
 
-        The cylinder of Practice 4 extends without a load. Calculate the pressure at the rod end.
+=== "US customary"
 
+    The cylinder of Practice 4 extends without a load. Calculate the pressure at the rod end.
+
+    ??? question answer "Answer"
         \( p_{rod} = 2{,}000 \times 7.07 / 5.30 = 2{,}670 \) psi. It is above the pressure of the pump without any load.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The cylinder of Practice 4 extends without a load. Calculate the pressure at the rod end.
+    The cylinder of Practice 4 extends without a load. Calculate the pressure at the rod end.
 
+    ??? question answer "Answer"
         \( p_{rod} = 14 \times 5{,}027 / 3{,}770 = 18.7 \) MPa. It is above the pressure of the pump without any load.
 
-??? question "Practice 6: The heat of two circuits"
-    === "US customary"
+Practice 6: The heat of two circuits
+{ .q-title }
 
-        A fixed-displacement pump delivers 8 gpm, and the relief valve setting is 2,000 psi. A cylinder requires 3 gpm at 600 psi, and its load opposes the motion. Calculate the heat (a) with a meter-in valve and (b) with a bleed-off valve.
+=== "US customary"
 
+    A fixed-displacement pump delivers 8 gpm, and the relief valve setting is 2,000 psi. A cylinder requires 3 gpm at 600 psi, and its load opposes the motion. Calculate the heat (a) with a meter-in valve and (b) with a bleed-off valve.
+
+    ??? question answer "Answer"
         8 gpm is 30.8 in³/s, 3 gpm is 11.55 in³/s, and 5 gpm is 19.25 in³/s. (a) \( 2{,}000 \times 30.8 - 600 \times 11.55 = 54{,}670 \) in lb/s, which is 8.3 hp. (b) \( 600 \times 19.25 = 11{,}550 \) in lb/s, which is 1.75 hp.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A fixed-displacement pump delivers 30 L/min, and the relief valve setting is 14 MPa. A cylinder requires 12 L/min at 4 MPa, and its load opposes the motion. Calculate the heat (a) with a meter-in valve and (b) with a bleed-off valve.
+    A fixed-displacement pump delivers 30 L/min, and the relief valve setting is 14 MPa. A cylinder requires 12 L/min at 4 MPa, and its load opposes the motion. Calculate the heat (a) with a meter-in valve and (b) with a bleed-off valve.
 
+    ??? question answer "Answer"
         30 L/min is 500,000 mm³/s, 12 L/min is 200,000 mm³/s, and 18 L/min is 300,000 mm³/s. (a) \( 14 \times 500{,}000 - 4 \times 200{,}000 = 6{,}200{,}000 \) N mm/s, which is 6.2 kW. (b) \( 4 \times 300{,}000 = 1{,}200{,}000 \) N mm/s, which is 1.2 kW.
 
 ## Challenge problem

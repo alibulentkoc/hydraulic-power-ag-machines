@@ -225,24 +225,36 @@ The third hose of the fan motor is the case drain. It returns the oil that leaks
 
 ## Check your understanding
 
-??? question "Check your understanding 1: The seal at the center"
-    In an external gear motor, the oil at high pressure does not pass directly between the two gears to the outlet. What prevents it, and what would the effect of wear at this place be?
+Check your understanding 1: The seal at the center
+{ .q-title }
 
+In an external gear motor, the oil at high pressure does not pass directly between the two gears to the outlet. What prevents it, and what would the effect of wear at this place be?
+
+??? question answer "Answer"
     The meshed teeth at the center form a seal. If the teeth or the side plates are worn, oil passes from the inlet to the outlet without turning the gears. The motor is slower at the same flow rate, and the effect is larger at a high pressure.
 
-??? question "Check your understanding 2: The symbol"
-    A circuit shows a circle with two solid triangles that point toward its center, and a dashed line from the circle to a reservoir symbol. Name the component.
+Check your understanding 2: The symbol
+{ .q-title }
 
+A circuit shows a circle with two solid triangles that point toward its center, and a dashed line from the circle to a reservoir symbol. Name the component.
+
+??? question answer "Answer"
     A hydraulic motor for both directions with a case drain.
 
-??? question "Check your understanding 3: The load that is held"
-    A hydraulic winch holds a load with its DCV in a closed center position. After some minutes, the load has descended slightly. Is the motor defective?
+Check your understanding 3: The load that is held
+{ .q-title }
 
+A hydraulic winch holds a load with its DCV in a closed center position. After some minutes, the load has descended slightly. Is the motor defective?
+
+??? question answer "Answer"
     Not necessarily. Every motor leaks through its internal clearances, so a load turns it slowly with blocked ports. A winch requires a mechanical brake to hold a load.
 
-??? question "Check your understanding 4: Without a gearbox"
-    Why can a geroller motor drive an auger at 300 rpm directly, while an external gear motor of the same size requires a gearbox?
+Check your understanding 4: Without a gearbox
+{ .q-title }
 
+Why can a geroller motor drive an auger at 300 rpm directly, while an external gear motor of the same size requires a gearbox?
+
+??? question answer "Answer"
     The chambers of the geroller motor fill many times for one revolution of its shaft, so its displacement for one revolution is several times as large. At the same flow rate and pressure, it turns more slowly and produces more torque. An external gear motor is also poor at a very low speed, because its leakage is then a large part of the flow rate.
 
 ## What to remember
@@ -329,50 +341,70 @@ A helical actuator has piston seals with almost no leakage. A vane actuator leak
 
 ## Practice questions
 
-??? question "Practice 1: Select a type of motor"
-    Select a type of motor for each application: (a) the unloading auger of a grain cart at approximately 300 rpm, (b) the wheel drive of a self-propelled sprayer, (c) a small cooling fan at 2,500 rpm, (d) the variable drive of a combine.
+Practice 1: Select a type of motor
+{ .q-title }
 
+Select a type of motor for each application: (a) the unloading auger of a grain cart at approximately 300 rpm, (b) the wheel drive of a self-propelled sprayer, (c) a small cooling fan at 2,500 rpm, (d) the variable drive of a combine.
+
+??? question answer "Answer"
     (a) A geroller motor. (b) A radial piston motor, or an axial piston motor with a gearbox. (c) An external gear motor. (d) A variable axial piston motor.
 
-??? question "Practice 2: A pump or a motor"
-    State whether each sentence describes a pump or a motor: (a) the triangle in its symbol points in, (b) an engine turns it, (c) it must produce torque from a standstill, (d) its inlet is larger than its outlet.
+Practice 2: A pump or a motor
+{ .q-title }
 
+State whether each sentence describes a pump or a motor: (a) the triangle in its symbol points in, (b) an engine turns it, (c) it must produce torque from a standstill, (d) its inlet is larger than its outlet.
+
+??? question answer "Answer"
     (a) A motor. (b) A pump. (c) A motor. (d) A pump.
 
-??? question "Practice 3: The orbits of a geroller motor"
-    A geroller motor has a star with 8 teeth in a ring with 9 rollers. (a) How many orbits does the star make for one revolution of the output shaft? (b) How many times do chambers fill for one revolution?
+Practice 3: The orbits of a geroller motor
+{ .q-title }
 
+A geroller motor has a star with 8 teeth in a ring with 9 rollers. (a) How many orbits does the star make for one revolution of the output shaft? (b) How many times do chambers fill for one revolution?
+
+??? question answer "Answer"
     (a) 8 orbits. (b) \( 8 \times 9 = 72 \) times.
 
-??? question "Practice 4: The case drain"
-    A new motor with a case drain port is installed. The owner closes the case drain port with a plug, because the old motor had only two hoses. State the probable result.
+Practice 4: The case drain
+{ .q-title }
 
+A new motor with a case drain port is installed. The owner closes the case drain port with a plug, because the old motor had only two hoses. State the probable result.
+
+??? question answer "Answer"
     The leaked oil cannot leave the case. The pressure in the case rises until it pushes the shaft seal out, and oil leaks at the shaft.
 
-??? question "Practice 5: The torque of a vane actuator"
-    === "US customary"
+Practice 5: The torque of a vane actuator
+{ .q-title }
 
-        A single-vane actuator has a vane with a length of 4 in, a tip radius of 2.5 in and a hub radius of 1 in. The pressure difference is 1,500 psi. Calculate the torque.
+=== "US customary"
 
+    A single-vane actuator has a vane with a length of 4 in, a tip radius of 2.5 in and a hub radius of 1 in. The pressure difference is 1,500 psi. Calculate the torque.
+
+    ??? question answer "Answer"
         \( T = 1 \times 1{,}500 \times (4 / 2) \times (2.5^2 - 1^2) = 15{,}750 \) in lb.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A single-vane actuator has a vane with a length of 100 mm, a tip radius of 60 mm and a hub radius of 25 mm. The pressure difference is 10 MPa. Calculate the torque.
+    A single-vane actuator has a vane with a length of 100 mm, a tip radius of 60 mm and a hub radius of 25 mm. The pressure difference is 10 MPa. Calculate the torque.
 
+    ??? question answer "Answer"
         \( T = 1 \times 10 \times (100 / 2) \times (60^2 - 25^2) = 1{,}487{,}500 \) N mm, which is 1,490 N m.
 
-??? question "Practice 6: The displacement of a gear motor"
-    === "US customary"
+Practice 6: The displacement of a gear motor
+{ .q-title }
 
-        An external gear motor has gears with an outside diameter of 2.5 in, a root diameter of 1.9 in and a width of 1.25 in. Calculate the displacement, and the ideal speed at 15 gpm.
+=== "US customary"
 
+    An external gear motor has gears with an outside diameter of 2.5 in, a root diameter of 1.9 in and a width of 1.25 in. Calculate the displacement, and the ideal speed at 15 gpm.
+
+    ??? question answer "Answer"
         \( V_d = \frac{\pi}{4} \times (2.5^2 - 1.9^2) \times 1.25 = 2.59 \) in³/rev. \( N = 15 \times 231 / 2.59 = 1{,}340 \) rpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        An external gear motor has gears with an outside diameter of 60 mm, a root diameter of 46 mm and a width of 30 mm. Calculate the displacement, and the ideal speed at 50 L/min.
+    An external gear motor has gears with an outside diameter of 60 mm, a root diameter of 46 mm and a width of 30 mm. Calculate the displacement, and the ideal speed at 50 L/min.
 
+    ??? question answer "Answer"
         \( V_d = \frac{\pi}{4} \times (60^2 - 46^2) \times 30 = 34{,}960 \) mm³, which is 35.0 cm³/rev. \( N = 50{,}000 / 35.0 = 1{,}430 \) rpm.
 
 ## Challenge problem

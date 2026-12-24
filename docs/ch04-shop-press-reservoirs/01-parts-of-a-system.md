@@ -196,23 +196,32 @@ The calculation neglects friction in the cylinder and pressure losses in the lin
 
 ## Check your understanding
 
-??? question "Check your understanding 1: The lever is in Hold"
-    The lever is in Hold after the ram has pressed the bushing halfway. The electric motor runs. A student states that the pump works hard to keep the ram on the part. Is this correct for the press of this lesson?
+Check your understanding 1: The lever is in Hold
+{ .q-title }
 
+The lever is in Hold after the ram has pressed the bushing halfway. The electric motor runs. A student states that the pump works hard to keep the ram on the part. Is this correct for the press of this lesson?
+
+??? question answer "Answer"
     No. The pump flow returns through the DCV to the reservoir at a pressure of approximately zero, so the pump transmits almost no power.
 
     The DCV blocks ports A and B. The oil that is trapped in the cap end of the cylinder keeps the ram in its position. The pump does not supply this oil.
 
-??? question "Check your understanding 2: Two conditions"
-    State two conditions under which the relief valve of the press opens.
+Check your understanding 2: Two conditions
+{ .q-title }
 
+State two conditions under which the relief valve of the press opens.
+
+??? question answer "Answer"
     The part requires a pressure above the relief valve setting, so the ram stalls. Or the ram cannot move farther, because the part is seated or the piston is at the end of its stroke, while the lever stays in Press or Retract.
 
     In both cases the pump flow has no other path. A common incorrect answer is "whenever the pressure is high". The relief valve stays closed at every pressure below its setting.
 
-??? question "Check your understanding 3: The same gauge, two readings"
-    The gauge indicates approximately zero during the approach and 1,222 psi (8.66 MPa) during pressing. The pump and its speed did not change. What changed?
+Check your understanding 3: The same gauge, two readings
+{ .q-title }
 
+The gauge indicates approximately zero during the approach and 1,222 psi (8.66 MPa) during pressing. The pump and its speed did not change. What changed?
+
+??? question answer "Answer"
     The resistance to the flow. During the approach nothing resists the ram. During pressing the bushing resists with a force, and the pressure is this force divided by the cross-sectional area of the piston.
 
 ## The same system on other machines
@@ -300,60 +309,83 @@ A valve has one box for each position, and the lines are drawn at the box of the
 
 ## Practice questions
 
-??? question "Practice 1: Trace the oil"
-    The lever is in Press and the ram presses the bushing. List, in order, the components that the oil passes from the reservoir to the cylinder. Then list the path of the oil that leaves the cylinder.
+Practice 1: Trace the oil
+{ .q-title }
 
+The lever is in Press and the ram presses the bushing. List, in order, the components that the oil passes from the reservoir to the cylinder. Then list the path of the oil that leaves the cylinder.
+
+??? question answer "Answer"
     Reservoir, pump, pressure line, DCV (P to A), cap end of the cylinder. The oil in the rod end leaves through port B, passes through the DCV (B to T), the return line and the filter, and returns to the reservoir.
 
-??? question "Practice 2: Three gauge readings"
-    === "US customary"
+Practice 2: Three gauge readings
+{ .q-title }
 
-        The relief valve setting of a press is 2,500 psi. A part requires 1,800 psi. State the gauge reading (a) during the approach, (b) during pressing and (c) after the part is seated, with the lever still in Press.
+=== "US customary"
 
+    The relief valve setting of a press is 2,500 psi. A part requires 1,800 psi. State the gauge reading (a) during the approach, (b) during pressing and (c) after the part is seated, with the lever still in Press.
+
+    ??? question answer "Answer"
         (a) Approximately zero. (b) 1,800 psi. (c) 2,500 psi.
 
-    === "SI (metric)"
+        While the ram moves, the pressure is only the value that the resistance requires. When the ram cannot move, the pressure increases to the relief valve setting.
 
-        The relief valve setting of a press is 17.5 MPa. A part requires 12 MPa. State the gauge reading (a) during the approach, (b) during pressing and (c) after the part is seated, with the lever still in Press.
+=== "SI (metric)"
 
+    The relief valve setting of a press is 17.5 MPa. A part requires 12 MPa. State the gauge reading (a) during the approach, (b) during pressing and (c) after the part is seated, with the lever still in Press.
+
+    ??? question answer "Answer"
         (a) Approximately zero. (b) 12 MPa. (c) 17.5 MPa.
 
-    While the ram moves, the pressure is only the value that the resistance requires. When the ram cannot move, the pressure increases to the relief valve setting.
+        While the ram moves, the pressure is only the value that the resistance requires. When the ram cannot move, the pressure increases to the relief valve setting.
 
-??? question "Practice 3: Will the press do the job?"
-    === "US customary"
+Practice 3: Will the press do the job?
+{ .q-title }
 
-        A press has a cylinder with a bore of 3 in and a relief valve setting of 2,000 psi. A bearing requires 16,000 lb. (a) Calculate the pressure that the bearing requires. (b) Does the press move the bearing? (c) Calculate the largest force of the press.
+=== "US customary"
 
+    A press has a cylinder with a bore of 3 in and a relief valve setting of 2,000 psi. A bearing requires 16,000 lb. (a) Calculate the pressure that the bearing requires. (b) Does the press move the bearing? (c) Calculate the largest force of the press.
+
+    ??? question answer "Answer"
         (a) \( A = \pi \times 3^2 / 4 = 7.07 \) in², and \( p = 16{,}000 / 7.07 = 2{,}263 \) psi. (b) No. This exceeds 2,000 psi, so the relief valve opens and the ram stalls. (c) \( 2{,}000 \times 7.07 = 14{,}140 \) lb.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A press has a cylinder with a bore of 80 mm and a relief valve setting of 14 MPa. A bearing requires 75 kN. (a) Calculate the pressure that the bearing requires. (b) Does the press move the bearing? (c) Calculate the largest force of the press.
+    A press has a cylinder with a bore of 80 mm and a relief valve setting of 14 MPa. A bearing requires 75 kN. (a) Calculate the pressure that the bearing requires. (b) Does the press move the bearing? (c) Calculate the largest force of the press.
 
+    ??? question answer "Answer"
         (a) \( A = \pi \times 80^2 / 4 = 5{,}027 \) mm², and \( p = 75{,}000 / 5{,}027 = 14.9 \) MPa. (b) No. This exceeds 14 MPa, so the relief valve opens and the ram stalls. (c) \( 14 \times 5{,}027 = 70{,}400 \) N, which is 70.4 kN.
 
-??? question "Practice 4: Select a bore"
-    === "US customary"
+Practice 4: Select a bore
+{ .q-title }
 
-        A press must produce 20,000 lb at a relief valve setting of 2,500 psi. Calculate the smallest cross-sectional area of the piston and the smallest bore.
+=== "US customary"
 
+    A press must produce 20,000 lb at a relief valve setting of 2,500 psi. Calculate the smallest cross-sectional area of the piston and the smallest bore.
+
+    ??? question answer "Answer"
         \( A = F / p = 20{,}000 / 2{,}500 = 8.0 \) in². \( d = \sqrt{4 \times 8.0 / \pi} = 3.19 \) in. The next standard bore, 3.5 in, is selected.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A press must produce 90 kN at a relief valve setting of 17.5 MPa. Calculate the smallest cross-sectional area of the piston and the smallest bore.
+    A press must produce 90 kN at a relief valve setting of 17.5 MPa. Calculate the smallest cross-sectional area of the piston and the smallest bore.
 
+    ??? question answer "Answer"
         \( A = F / p = 90{,}000 / 17.5 = 5{,}143 \) mm². \( d = \sqrt{4 \times 5{,}143 / \pi} = 80.9 \) mm. The next standard bore, 100 mm, is selected.
 
-??? question "Practice 5: Read the symbol"
-    In the circuit diagram of the press, the center box of the DCV has a line that connects P and T, and a short T at A and at B. State what this box means for the pump and for the cylinder.
+Practice 5: Read the symbol
+{ .q-title }
 
+In the circuit diagram of the press, the center box of the DCV has a line that connects P and T, and a short T at A and at B. State what this box means for the pump and for the cylinder.
+
+??? question answer "Answer"
     With the DCV in its center position, the pump flow at P passes to the reservoir at T, at low pressure. Ports A and B are blocked, so the oil in the cylinder cannot leave, and the ram stays in its position.
 
-??? question "Practice 6: A proposal to refuse"
-    The owner of an old press wants more force and intends to tighten the adjusting screw of the relief valve. Give two reasons against this.
+Practice 6: A proposal to refuse
+{ .q-title }
 
+The owner of an old press wants more force and intends to tighten the adjusting screw of the relief valve. Give two reasons against this.
+
+??? question answer "Answer"
     The hoses, the pump and the cylinder are rated for the original pressure, and a higher pressure can burst a hose or break a component. The frame of the press is designed for the original force. Without a pressure gauge, nobody knows the pressure that the new setting gives.
 
 ## Challenge problem

@@ -275,24 +275,36 @@ The cylinder of the trailer is single-acting and telescopic. Oil enters through 
 
 ## Check your understanding
 
-??? question "Check your understanding 1: One hose"
-    A cylinder on an implement has one hose. A small plug with a hole is in its second port. Name the type of cylinder and the function of the plug.
+Check your understanding 1: One hose
+{ .q-title }
 
+A cylinder on an implement has one hose. A small plug with a hole is in its second port. Name the type of cylinder and the function of the plug.
+
+??? question answer "Answer"
     A single-acting cylinder. The plug is a vent. Only one side of the piston has oil, and air must enter and leave the other side as the piston moves. The vent passes the air and keeps soil out.
 
-??? question "Check your understanding 2: No oil outside"
-    A loader cylinder shows no oil outside, but the loader is slow with a heavy load. Which seal is a possible cause?
+Check your understanding 2: No oil outside
+{ .q-title }
 
+A loader cylinder shows no oil outside, but the loader is slow with a heavy load. Which seal is a possible cause?
+
+??? question answer "Answer"
     The piston seal. An internal leak lets oil pass from the side at high pressure to the other side, and no oil leaves the cylinder. A worn pump or a DCV that leaks gives similar signs, so a test is made before parts are replaced. A rod seal that leaks puts oil on the outside.
 
-??? question "Check your understanding 3: Steering"
-    Why does a steering system often have a double-rod cylinder?
+Check your understanding 3: Steering
+{ .q-title }
 
+Why does a steering system often have a double-rod cylinder?
+
+??? question answer "Answer"
     Both sides of its piston have the same area. The wheels turn to the left and to the right with the same speed and the same force for the same movement of the steering wheel.
 
-??? question "Check your understanding 4: Static or dynamic"
-    State whether each seal is static or dynamic, and give the reason: (a) the rod seal, (b) the O-ring between the barrel and the cap, (c) the O-ring between the piston and the rod.
+Check your understanding 4: Static or dynamic
+{ .q-title }
 
+State whether each seal is static or dynamic, and give the reason: (a) the rod seal, (b) the O-ring between the barrel and the cap, (c) the O-ring between the piston and the rod.
+
+??? question answer "Answer"
     (a) Dynamic: the rod slides through it. (b) Static: the barrel and the cap do not move in relation to each other. (c) Static: the seal travels with the piston, but the piston and the rod move together, so the two surfaces do not slide.
 
 ## What to remember
@@ -371,76 +383,104 @@ An external leak at the rod passes the rod seal.
 
 ## Practice questions
 
-??? question "Practice 1: Name the type"
-    Name the type of cylinder for each description: (a) two ports and one rod, (b) one port, and the load retracts it, (c) several stages, (d) the same area at both sides of the piston.
+Practice 1: Name the type
+{ .q-title }
 
+Name the type of cylinder for each description: (a) two ports and one rod, (b) one port, and the load retracts it, (c) several stages, (d) the same area at both sides of the piston.
+
+??? question answer "Answer"
     (a) Double-acting. (b) Single-acting. (c) Telescopic. (d) Double-rod.
 
-??? question "Practice 2: The volume of a cylinder"
-    === "US customary"
+Practice 2: The volume of a cylinder
+{ .q-title }
 
-        A cylinder has a bore of 4 in and a stroke of 16 in. Calculate the volume of oil that enters the cap end during a complete extension, in gallons.
+=== "US customary"
 
+    A cylinder has a bore of 4 in and a stroke of 16 in. Calculate the volume of oil that enters the cap end during a complete extension, in gallons.
+
+    ??? question answer "Answer"
         \( A = 12.57 \) in². \( V = 12.57 \times 16 = 201 \) in³, which is \( 201 / 231 = 0.87 \) gal.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A cylinder has a bore of 100 mm and a stroke of 400 mm. Calculate the volume of oil that enters the cap end during a complete extension, in liters.
+    A cylinder has a bore of 100 mm and a stroke of 400 mm. Calculate the volume of oil that enters the cap end during a complete extension, in liters.
 
+    ??? question answer "Answer"
         \( A = 7{,}854 \) mm². \( V = 7{,}854 \times 400 = 3{,}142{,}000 \) mm³, which is 3.1 L.
 
-??? question "Practice 3: Two loader cylinders"
-    === "US customary"
+Practice 3: Two loader cylinders
+{ .q-title }
 
-        A loader has two lift cylinders with a bore of 2.5 in, a rod diameter of 1.5 in and a stroke of 20 in. Calculate (a) the volume that enters the cap ends during a complete lift and (b) the decrease of the oil in the reservoir.
+=== "US customary"
 
+    A loader has two lift cylinders with a bore of 2.5 in, a rod diameter of 1.5 in and a stroke of 20 in. Calculate (a) the volume that enters the cap ends during a complete lift and (b) the decrease of the oil in the reservoir.
+
+    ??? question answer "Answer"
         (a) \( 2 \times 4.91 \times 20 = 196 \) in³, which is 0.85 gal. (b) The area of one rod is 1.77 in², so \( 2 \times 1.77 \times 20 = 70.7 \) in³, which is 0.31 gal.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A loader has two lift cylinders with a bore of 63 mm, a rod diameter of 40 mm and a stroke of 500 mm. Calculate (a) the volume that enters the cap ends during a complete lift and (b) the decrease of the oil in the reservoir.
+    A loader has two lift cylinders with a bore of 63 mm, a rod diameter of 40 mm and a stroke of 500 mm. Calculate (a) the volume that enters the cap ends during a complete lift and (b) the decrease of the oil in the reservoir.
 
+    ??? question answer "Answer"
         (a) \( 2 \times 3{,}117 \times 500 = 3{,}117{,}000 \) mm³, which is 3.1 L. (b) The area of one rod is 1,257 mm², so \( 2 \times 1{,}257 \times 500 = 1{,}257{,}000 \) mm³, which is 1.3 L.
 
-??? question "Practice 4: A dump trailer"
-    === "US customary"
+Practice 4: A dump trailer
+{ .q-title }
 
-        The single-acting telescopic cylinder of a dump trailer requires 3.5 gal for a complete extension. The reservoir of the tractor holds 12 gal, and the lowest permitted level is 9 gal. State whether the trailer can be raised completely, and what the operator does.
+=== "US customary"
 
+    The single-acting telescopic cylinder of a dump trailer requires 3.5 gal for a complete extension. The reservoir of the tractor holds 12 gal, and the lowest permitted level is 9 gal. State whether the trailer can be raised completely, and what the operator does.
+
+    ??? question answer "Answer"
         The oil in the reservoir decreases to \( 12 - 3.5 = 8.5 \) gal, which is below the lowest permitted level. The operator adds oil to the level that the manual states for use with a large single-acting cylinder, or does not raise the box completely.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The single-acting telescopic cylinder of a dump trailer requires 13 L for a complete extension. The reservoir of the tractor holds 45 L, and the lowest permitted level is 34 L. State whether the trailer can be raised completely, and what the operator does.
+    The single-acting telescopic cylinder of a dump trailer requires 13 L for a complete extension. The reservoir of the tractor holds 45 L, and the lowest permitted level is 34 L. State whether the trailer can be raised completely, and what the operator does.
 
+    ??? question answer "Answer"
         The oil in the reservoir decreases to \( 45 - 13 = 32 \) L, which is below the lowest permitted level. The operator adds oil to the level that the manual states for use with a large single-acting cylinder, or does not raise the box completely.
 
-??? question "Practice 5: A side load"
-    The pins of a loader cylinder are worn, and the cylinder no longer pivots freely. Name two parts of the cylinder that this damages, and explain.
+Practice 5: A side load
+{ .q-title }
 
+The pins of a loader cylinder are worn, and the cylinder no longer pivots freely. Name two parts of the cylinder that this damages, and explain.
+
+??? question answer "Answer"
     The rod and the rod seal, and also the head. The force is no longer on the center line of the rod, so a side load bends the rod and presses it against one side of the head. The seal and the guide wear at this side, and an external leak follows.
 
-??? question "Practice 6: The moment on a lug mount"
-    === "US customary"
+Practice 6: The moment on a lug mount
+{ .q-title }
 
-        A cylinder on a lug mount pushes with 10,000 lb. The center line is 2 in above the mounting surface. Calculate the moment on the mount, and state how a flange mount changes it.
+=== "US customary"
 
+    A cylinder on a lug mount pushes with 10,000 lb. The center line is 2 in above the mounting surface. Calculate the moment on the mount, and state how a flange mount changes it.
+
+    ??? question answer "Answer"
         \( M = 10{,}000\ \text{lb} \times 2\ \text{in} = 20{,}000\ \text{in} \cdot \text{lb} \). A flange mount surrounds the center line, so the offset is zero, and no moment results.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A cylinder on a lug mount pushes with 45 kN. The center line is 50 mm above the mounting surface. Calculate the moment on the mount, and state how a flange mount changes it.
+    A cylinder on a lug mount pushes with 45 kN. The center line is 50 mm above the mounting surface. Calculate the moment on the mount, and state how a flange mount changes it.
 
+    ??? question answer "Answer"
         \( M = 45\ \text{kN} \times 0.050\ \text{m} = 2.25\ \text{kN} \cdot \text{m} \). A flange mount surrounds the center line, so the offset is zero, and no moment results.
 
-??? question "Practice 7: Select a mount"
-    Select a mount for each use, and give the reason: (a) a cylinder that raises the arm of a loader, (b) a press cylinder that pushes a guided plate straight down with a large force, (c) a long cylinder that tips a platform.
+Practice 7: Select a mount
+{ .q-title }
 
+Select a mount for each use, and give the reason: (a) a cylinder that raises the arm of a loader, (b) a press cylinder that pushes a guided plate straight down with a large force, (c) a long cylinder that tips a platform.
+
+??? question answer "Answer"
     (a) A clevis mount at each end, because the arm moves on an arc. (b) A flange mount at the cap end, because the load is guided, the force is large, and the flange keeps the force on the center line. (c) A trunnion mount or a clevis mount, because the platform moves on an arc. A trunnion near the middle balances the weight of a long cylinder.
 
-??? question "Practice 8: Three positions"
-    A gate on a conveyor must stop at three positions: closed, half open and fully open. No position sensor is available. Name a type of cylinder for this, and explain how it gives the half-open position.
+Practice 8: Three positions
+{ .q-title }
 
+A gate on a conveyor must stop at three positions: closed, half open and fully open. No position sensor is available. Name a type of cylinder for this, and explain how it gives the half-open position.
+
+??? question answer "Answer"
     A duplex cylinder. The rear cylinder has the shorter stroke. When it extends, its rod pushes the front piston by this stroke, which is the half-open position. When the front cylinder extends, the gate opens completely.
 
 ## Challenge problem

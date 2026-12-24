@@ -209,24 +209,36 @@ On the first day, the hoses were exchanged, so the pump supplied the rod end whe
 
 ## Check your understanding
 
-??? question "Check your understanding 1: A coupler that appears connected"
-    A coupler is together but not seated. Why does the implement not move, although no oil leaks?
+Check your understanding 1: A coupler that appears connected
+{ .q-title }
 
+A coupler is together but not seated. Why does the implement not move, although no oil leaks?
+
+??? question answer "Answer"
     The valve in one coupler half, or in both, is still on its seat. The line is closed at this place, so the circuit is open, and no oil flows. Nothing leaks, because the valves seal.
 
-??? question "Check your understanding 2: The gauge on the tractor"
-    The return coupler of a cylinder is closed, and the lever is in Extend. The display of the tractor shows the relief valve setting. Is this the highest pressure in the circuit?
+Check your understanding 2: The gauge on the tractor
+{ .q-title }
 
+The return coupler of a cylinder is closed, and the lever is in Extend. The display of the tractor shows the relief valve setting. Is this the highest pressure in the circuit?
+
+??? question answer "Answer"
     No. The oil of the rod end is trapped behind the closed coupler, and it carries the force of the cap end on the smaller rod-end area. Its pressure is above the relief valve setting, and no gauge of the tractor measures it.
 
-??? question "Check your understanding 3: Morning and afternoon"
-    An implement was disconnected on a cold morning with pressure in its hoses. In the afternoon, the couplers cannot be connected. In the morning, with the same pressure, the connection was possible with effort. Explain the difference.
+Check your understanding 3: Morning and afternoon
+{ .q-title }
 
+An implement was disconnected on a cold morning with pressure in its hoses. In the afternoon, the couplers cannot be connected. In the morning, with the same pressure, the connection was possible with effort. Explain the difference.
+
+??? question answer "Answer"
     The oil in the closed hoses warmed during the day and expanded. In a closed volume, a small expansion produces a large rise of the pressure, so the force on the valves of the couplers is larger in the afternoon.
 
-??? question "Check your understanding 4: One hose"
-    An implement has a single-acting lift cylinder with one hose. State what returns the oil when the implement is lowered, and through which coupler.
+Check your understanding 4: One hose
+{ .q-title }
 
+An implement has a single-acting lift cylinder with one hose. State what returns the oil when the implement is lowered, and through which coupler.
+
+??? question answer "Answer"
     The weight of the implement pushes the oil out of the cylinder. The oil returns through the same hose and the same coupler, and the DCV connects this coupler to the reservoir.
 
 ## What to remember
@@ -300,45 +312,62 @@ No cylinder carries a load, and no pressure remains in the hoses.
 
 ## Practice questions
 
-??? question "Practice 1: The path of the oil"
-    The lever is in Retract, and the hoses are connected correctly. Name the components that the oil passes from the pump to the reservoir.
+Practice 1: The path of the oil
+{ .q-title }
 
+The lever is in Retract, and the hoses are connected correctly. Name the components that the oil passes from the pump to the reservoir.
+
+??? question answer "Answer"
     The pump, the DCV (P to B), coupler B, the rod-end hose, the rod end of the cylinder; then the cap end, the cap-end hose, coupler A, the DCV (A to T), and the reservoir.
 
-??? question "Practice 2: A closed return coupler"
-    === "US customary"
+Practice 2: A closed return coupler
+{ .q-title }
 
-        A cylinder has a bore of 4 in and a rod diameter of 2 in. The relief valve setting is 2,750 psi, and the return coupler of the rod end is closed. The cylinder carries no load. Calculate the pressure at the rod end.
+=== "US customary"
 
+    A cylinder has a bore of 4 in and a rod diameter of 2 in. The relief valve setting is 2,750 psi, and the return coupler of the rod end is closed. The cylinder carries no load. Calculate the pressure at the rod end.
+
+    ??? question answer "Answer"
         \( A_{cap} = 12.57 \) in², and \( A_{ring} = 12.57 - 3.14 = 9.42 \) in². \( p_{rod} = 2{,}750 \times 12.57 / 9.42 = 3{,}670 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A cylinder has a bore of 100 mm and a rod diameter of 50 mm. The relief valve setting is 19 MPa, and the return coupler of the rod end is closed. The cylinder carries no load. Calculate the pressure at the rod end.
+    A cylinder has a bore of 100 mm and a rod diameter of 50 mm. The relief valve setting is 19 MPa, and the return coupler of the rod end is closed. The cylinder carries no load. Calculate the pressure at the rod end.
 
+    ??? question answer "Answer"
         \( A_{cap} = 7{,}854 \) mm², and \( A_{ring} = 7{,}854 - 1{,}963 = 5{,}890 \) mm². \( p_{rod} = 19 \times 7{,}854 / 5{,}890 = 25.3 \) MPa.
 
-??? question "Practice 3: A thicker rod"
-    Two cylinders have the same bore. Cylinder A has a thin rod, and cylinder B has a thick rod. The return coupler of the rod end is closed on both. Which rod end has the higher pressure, and why?
+Practice 3: A thicker rod
+{ .q-title }
 
+Two cylinders have the same bore. Cylinder A has a thin rod, and cylinder B has a thick rod. The return coupler of the rod end is closed on both. Which rod end has the higher pressure, and why?
+
+??? question answer "Answer"
     Cylinder B. Its rod-end area is smaller, so the same force of the cap end produces a higher pressure. The ratio of the cap-end area to the rod-end area determines the pressure.
 
-??? question "Practice 4: A hose that warms"
-    === "US customary"
+Practice 4: A hose that warms
+{ .q-title }
 
-        The oil in a closed hose warms from 50 °F to 95 °F. Estimate the rise of the pressure for a rigid volume, and state why the real value is smaller.
+=== "US customary"
 
+    The oil in a closed hose warms from 50 °F to 95 °F. Estimate the rise of the pressure for a rigid volume, and state why the real value is smaller.
+
+    ??? question answer "Answer"
         \( \Delta p = 80 \times 45 = 3{,}600 \) psi. A hose expands under pressure, and air in the oil is compressed, so the real rise is smaller.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The oil in a closed hose warms from 10 °C to 35 °C. Estimate the rise of the pressure for a rigid volume, and state why the real value is smaller.
+    The oil in a closed hose warms from 10 °C to 35 °C. Estimate the rise of the pressure for a rigid volume, and state why the real value is smaller.
 
+    ??? question answer "Answer"
         \( \Delta p = 0.98 \times 25 = 24.5 \) MPa. A hose expands under pressure, and air in the oil is compressed, so the real rise is smaller.
 
-??? question "Practice 5: The procedure"
-    An operator disconnects the hoses with the implement raised on its cylinders and the engine at idle. Name two faults of this procedure and the consequence of each.
+Practice 5: The procedure
+{ .q-title }
 
+An operator disconnects the hoses with the implement raised on its cylinders and the engine at idle. Name two faults of this procedure and the consequence of each.
+
+??? question answer "Answer"
     The cylinders carry a load, so the hoses are at the pressure of the load. Oil is lost at pressure when the couplers separate, and the couplers cannot be connected again. The engine runs, so a lever that is moved by mistake supplies oil to an open coupler or moves the implement while a person is at the couplers.
 
 ## Challenge problem

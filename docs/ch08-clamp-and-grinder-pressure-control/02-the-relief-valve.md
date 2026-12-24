@@ -191,19 +191,28 @@ A pilot-operated relief valve with the same setting stays closed up to approxima
 
 ## Check your understanding
 
-??? question "Check your understanding 1: The arrow beside the flow line"
-    In the symbol of a relief valve, the arrow is drawn beside the flow line and not in it. What does this show?
+Check your understanding 1: The arrow beside the flow line
+{ .q-title }
 
+In the symbol of a relief valve, the arrow is drawn beside the flow line and not in it. What does this show?
+
+??? question answer "Answer"
     The valve is normally closed. The symbol shows the valve without pressure: the spring holds the arrow away from the ports until the pressure in the pilot line moves it into the flow line.
 
-??? question "Check your understanding 2: A slow machine below the setting"
-    A machine is slow under a heavy load, and its gauge indicates a pressure slightly below the relief valve setting. Name two possible causes in the relief valve.
+Check your understanding 2: A slow machine below the setting
+{ .q-title }
 
+A machine is slow under a heavy load, and its gauge indicates a pressure slightly below the relief valve setting. Name two possible causes in the relief valve.
+
+??? question answer "Answer"
     The pressure is above the cracking pressure, so the valve is partly open. A weak spring, a worn seat or a particle on the seat makes the valve open at a still lower pressure.
 
-??? question "Check your understanding 3: A cylinder in the center position"
-    A loader with its DCV in the center position strikes a pile, and a lift cylinder hose bursts. The main relief valve is in good condition. Explain, and name the valve that prevents this.
+Check your understanding 3: A cylinder in the center position
+{ .q-title }
 
+A loader with its DCV in the center position strikes a pile, and a lift cylinder hose bursts. The main relief valve is in good condition. Explain, and name the valve that prevents this.
+
+??? question answer "Answer"
     The closed DCV traps the oil between the valve and the cylinder. The external force increases the pressure of this trapped oil, and the main relief valve is on the other side of the DCV, so it cannot limit it. A port relief valve at the work port of the DCV limits this pressure.
 
 ## What to remember
@@ -278,61 +287,80 @@ The pressure behind the main poppet is almost zero, so a low pressure at the inl
 
 ## Practice questions
 
-??? question "Practice 1: Cracking pressure"
-    === "US customary"
+Practice 1: Cracking pressure
+{ .q-title }
 
-        A direct-acting relief valve has a setting of 2,000 psi and a cracking pressure of 80% of the setting. Calculate the cracking pressure and the pressure override.
+=== "US customary"
 
+    A direct-acting relief valve has a setting of 2,000 psi and a cracking pressure of 80% of the setting. Calculate the cracking pressure and the pressure override.
+
+    ??? question answer "Answer"
         Cracking pressure: \( 0.80 \times 2{,}000 = 1{,}600 \) psi. Pressure override: \( 2{,}000 - 1{,}600 = 400 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A direct-acting relief valve has a setting of 14 MPa and a cracking pressure of 80% of the setting. Calculate the cracking pressure and the pressure override.
+    A direct-acting relief valve has a setting of 14 MPa and a cracking pressure of 80% of the setting. Calculate the cracking pressure and the pressure override.
 
+    ??? question answer "Answer"
         Cracking pressure: \( 0.80 \times 14 = 11.2 \) MPa. Pressure override: \( 14 - 11.2 = 2.8 \) MPa.
 
-??? question "Practice 2: Flow rate to the actuator"
-    === "US customary"
+Practice 2: Flow rate to the actuator
+{ .q-title }
 
-        The valve of Practice 1 is in a system with a pump flow rate of 12 gpm. The load requires 1,900 psi. Calculate the flow rate through the valve and the flow rate to the actuator. Assume a straight line.
+=== "US customary"
 
+    The valve of Practice 1 is in a system with a pump flow rate of 12 gpm. The load requires 1,900 psi. Calculate the flow rate through the valve and the flow rate to the actuator. Assume a straight line.
+
+    ??? question answer "Answer"
         \( (1{,}900 - 1{,}600) / 400 = 0.75 \). Through the valve: \( 0.75 \times 12 = 9 \) gpm. To the actuator: 3 gpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The valve of Practice 1 is in a system with a pump flow rate of 45 L/min. The load requires 13.3 MPa. Calculate the flow rate through the valve and the flow rate to the actuator. Assume a straight line.
+    The valve of Practice 1 is in a system with a pump flow rate of 45 L/min. The load requires 13.3 MPa. Calculate the flow rate through the valve and the flow rate to the actuator. Assume a straight line.
 
+    ??? question answer "Answer"
         \( (13.3 - 11.2) / 2.8 = 0.75 \). Through the valve: \( 0.75 \times 45 = 33.8 \) L/min. To the actuator: 11.2 L/min.
 
-??? question "Practice 3: Heat at the setting"
-    === "US customary"
+Practice 3: Heat at the setting
+{ .q-title }
 
-        An operator holds a cylinder against its end for 30 s. The pump delivers 12 gpm, and the relief valve setting is 2,000 psi. Calculate the power that is converted into heat.
+=== "US customary"
 
+    An operator holds a cylinder against its end for 30 s. The pump delivers 12 gpm, and the relief valve setting is 2,000 psi. Calculate the power that is converted into heat.
+
+    ??? question answer "Answer"
         \( Q = 12 \times 231 / 60 = 46.2 \) in³/s. \( P = 2{,}000 \times 46.2 = 92{,}400\ \text{in} \cdot \text{lb/s} \), which is \( 92{,}400 / 6{,}600 = 14 \) hp.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        An operator holds a cylinder against its end for 30 s. The pump delivers 45 L/min, and the relief valve setting is 14 MPa. Calculate the power that is converted into heat.
+    An operator holds a cylinder against its end for 30 s. The pump delivers 45 L/min, and the relief valve setting is 14 MPa. Calculate the power that is converted into heat.
 
+    ??? question answer "Answer"
         \( Q = 45 / 60{,}000 = 0.00075 \) m³/s. \( P = 14{,}000{,}000 \times 0.00075 = 10{,}500 \) W, which is 10.5 kW.
 
-??? question "Practice 4: The seat of a small valve"
-    === "US customary"
+Practice 4: The seat of a small valve
+{ .q-title }
 
-        The seat of a direct-acting relief valve has a diameter of 0.25 in. Calculate the spring force for a cracking pressure of 2,000 psi.
+=== "US customary"
 
+    The seat of a direct-acting relief valve has a diameter of 0.25 in. Calculate the spring force for a cracking pressure of 2,000 psi.
+
+    ??? question answer "Answer"
         \( A = \pi \times 0.25^2 / 4 = 0.0491 \) in². \( F = 2{,}000 \times 0.0491 = 98 \) lb.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The seat of a direct-acting relief valve has a diameter of 6 mm. Calculate the spring force for a cracking pressure of 14 MPa.
+    The seat of a direct-acting relief valve has a diameter of 6 mm. Calculate the spring force for a cracking pressure of 14 MPa.
 
+    ??? question answer "Answer"
         \( A = \pi \times 6^2 / 4 = 28.3 \) mm². \( F = 14 \times 28.3 = 396 \) N.
 
-??? question "Practice 5: Unloading"
-    A power unit with a pump flow rate of 10 gpm (40 L/min) waits between cycles. Compare the power that is converted into heat (a) through a relief valve at 2,500 psi (17.5 MPa) and (b) through a vented pilot-operated relief valve at 100 psi (0.7 MPa).
+Practice 5: Unloading
+{ .q-title }
 
+A power unit with a pump flow rate of 10 gpm (40 L/min) waits between cycles. Compare the power that is converted into heat (a) through a relief valve at 2,500 psi (17.5 MPa) and (b) through a vented pilot-operated relief valve at 100 psi (0.7 MPa).
+
+??? question answer "Answer"
     US customary: \( Q = 38.5 \) in³/s. (a) \( 2{,}500 \times 38.5 / 6{,}600 = 14.6 \) hp. (b) \( 100 \times 38.5 / 6{,}600 = 0.6 \) hp. SI: \( Q = 0.000667 \) m³/s. (a) \( 17{,}500{,}000 \times 0.000667 = 11{,}700 \) W, which is 11.7 kW. (b) \( 700{,}000 \times 0.000667 = 470 \) W, which is 0.47 kW. The vented valve reduces the heat to a small part.
 
 ## Challenge problem

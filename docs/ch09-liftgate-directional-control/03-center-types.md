@@ -164,19 +164,28 @@ A fixed displacement pump that runs continuously requires a tandem or open cente
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Tandem or open"
-    A loader must hold its load when the lever is released, and its gear pump must not heat the oil. Which center position is suitable, tandem or open?
+Check your understanding 1: Tandem or open
+{ .q-title }
 
+A loader must hold its load when the lever is released, and its gear pump must not heat the oil. Which center position is suitable, tandem or open?
+
+??? question answer "Answer"
     Tandem. Both center positions return the pump flow rate to the reservoir at low pressure. Only the tandem center blocks A and B, so only it holds the load.
 
-??? question "Check your understanding 2: A valve for the wrong system"
-    A valve with a tandem center is added to a tractor with a pressure-compensated pump. Describe the fault.
+Check your understanding 2: A valve for the wrong system
+{ .q-title }
 
+A valve with a tandem center is added to a tractor with a pressure-compensated pump. Describe the fault.
+
+??? question answer "Answer"
     The pump flow rate returns through the tandem center to the reservoir. The pressure does not increase to the setting of the pump, so the pump delivers its full flow rate continuously, other valves receive too little pressure, and the oil heats. A pressure-compensated pump requires a blocked port P.
 
-??? question "Check your understanding 3: Float and a raised bucket"
-    A loader is raised 6 ft (2 m). The operator moves the lever into float. What happens?
+Check your understanding 3: Float and a raised bucket
+{ .q-title }
 
+A loader is raised 6 ft (2 m). The operator moves the lever into float. What happens?
+
+??? question answer "Answer"
     The loader descends under its own weight. Float connects both ports of the cylinders to the reservoir, so nothing holds the load. Float is not the center position, which blocks the work ports.
 
 ## What to remember
@@ -251,37 +260,53 @@ Float connects both work ports to the reservoir, so nothing holds the load.
 
 ## Practice questions
 
-??? question "Practice 1: Name the center position"
-    Name the center position for each description: (a) all four ports blocked, (b) P connected to T, and A and B blocked, (c) A and B connected to T, and P blocked, (d) all four ports connected.
+Practice 1: Name the center position
+{ .q-title }
 
+Name the center position for each description: (a) all four ports blocked, (b) P connected to T, and A and B blocked, (c) A and B connected to T, and P blocked, (d) all four ports connected.
+
+??? question answer "Answer"
     (a) Closed. (b) Tandem. (c) Float. (d) Open.
 
-??? question "Practice 2: Held or free"
-    For each center position, state whether the actuator is held or free: closed, tandem, open, float.
+Practice 2: Held or free
+{ .q-title }
 
+For each center position, state whether the actuator is held or free: closed, tandem, open, float.
+
+??? question answer "Answer"
     Closed: held. Tandem: held. Open: free. Float: free.
 
-??? question "Practice 3: Heat in the center position"
-    === "US customary"
+Practice 3: Heat in the center position
+{ .q-title }
 
-        A fixed displacement pump delivers 8 gpm. The valve has a closed center, and the relief valve setting is 2,000 psi. Calculate the power that is converted into heat in the center position.
+=== "US customary"
 
+    A fixed displacement pump delivers 8 gpm. The valve has a closed center, and the relief valve setting is 2,000 psi. Calculate the power that is converted into heat in the center position.
+
+    ??? question answer "Answer"
         \( Q = 8 \times 231 / 60 = 30.8 \) in³/s. \( P = 2{,}000 \times 30.8 = 61{,}600\ \text{in} \cdot \text{lb/s} \), which is 9.3 hp.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A fixed displacement pump delivers 30 L/min. The valve has a closed center, and the relief valve setting is 14 MPa. Calculate the power that is converted into heat in the center position.
+    A fixed displacement pump delivers 30 L/min. The valve has a closed center, and the relief valve setting is 14 MPa. Calculate the power that is converted into heat in the center position.
 
+    ??? question answer "Answer"
         \( Q = 30 / 60{,}000 = 0.0005 \) m³/s. \( P = 14{,}000{,}000 \times 0.0005 = 7{,}000 \) W, which is 7 kW.
 
-??? question "Practice 4: Match the pump"
-    State the center position for (a) a loader valve on a tractor with a gear pump, (b) a valve on a large tractor with a pressure-compensated pump, (c) the valve of a power unit whose electric motor runs only while a button is held.
+Practice 4: Match the pump
+{ .q-title }
 
+State the center position for (a) a loader valve on a tractor with a gear pump, (b) a valve on a large tractor with a pressure-compensated pump, (c) the valve of a power unit whose electric motor runs only while a button is held.
+
+??? question answer "Answer"
     (a) A tandem center, or an open center where the load is not to be held. (b) A closed center. (c) A closed center is suitable, because the pump is stopped in the center position.
 
-??? question "Practice 5: Float"
-    State one use of float and one hazard.
+Practice 5: Float
+{ .q-title }
 
+State one use of float and one hazard.
+
+??? question answer "Answer"
     Use: a mower deck or a loader bucket follows the ground. Hazard: a raised load descends as soon as the lever enters float.
 
 ## Challenge problem

@@ -196,24 +196,36 @@ The steering results from the difference between the two wheel speeds. Equal spe
 
 ## Check your understanding
 
-??? question "Check your understanding 1: The engine in reverse"
-    A student states that the engine of a zero-turn mower must turn backward when the mower travels in reverse. Correct the statement.
+Check your understanding 1: The engine in reverse
+{ .q-title }
 
+A student states that the engine of a zero-turn mower must turn backward when the mower travels in reverse. Correct the statement.
+
+??? question answer "Answer"
     The engine and the pump shafts always turn in the same direction. For reverse, the swashplate of each pump is tilted to the other side, so the pump delivers its flow into the other line of the closed circuit, and the motor turns in the opposite direction.
 
-??? question "Check your understanding 2: One half of the engine speed"
-    The operator reduces the engine speed to one half, and the levers remain at the same position. State the change of the ground speed.
+Check your understanding 2: One half of the engine speed
+{ .q-title }
 
+The operator reduces the engine speed to one half, and the levers remain at the same position. State the change of the ground speed.
+
+??? question answer "Answer"
     It is one half. The flow rate of each pump is its displacement multiplied by its speed. The displacement is the same, and the pump speed is one half.
 
-??? question "Check your understanding 3: A closed circuit"
-    State the difference between an open circuit and a closed circuit.
+Check your understanding 3: A closed circuit
+{ .q-title }
 
+State the difference between an open circuit and a closed circuit.
+
+??? question answer "Answer"
     In an open circuit, the pump takes oil from the reservoir, and the oil returns from the actuator to the reservoir. In a closed circuit, the oil returns from the motor directly to the inlet of the pump.
 
-??? question "Check your understanding 4: The mower creeps"
-    A zero-turn mower is stopped on a slope with both levers in neutral and the parking brake released. It moves slowly down the slope. Is a pump defective?
+Check your understanding 4: The mower creeps
+{ .q-title }
 
+A zero-turn mower is stopped on a slope with both levers in neutral and the parking brake released. It moves slowly down the slope. Is a pump defective?
+
+??? question answer "Answer"
     Not necessarily. In neutral, the oil between the pump and the motor is blocked only by the clearances of the pump and the motor. The weight on the slope turns the motors slowly against this leakage. Considerable creep indicates wear. The parking brake holds the mower.
 
 ## What to remember
@@ -298,66 +310,88 @@ No excess flow passes through a relief valve.
 
 ## Practice questions
 
-??? question "Practice 1: The maximum speed"
-    === "US customary"
+Practice 1: The maximum speed
+{ .q-title }
 
-        With the values of the worked example, calculate the ground speed with both levers at 100%.
+=== "US customary"
 
+    With the values of the worked example, calculate the ground speed with both levers at 100%.
+
+    ??? question answer "Answer"
         \( Q = 0.61 \times 3{,}000 = 1{,}830 \) in³/min. \( N_m = 1{,}830 / 12 = 152.5 \) rpm. \( v = \pi \times 20 \times 152.5 = 9{,}580 \) in/min, which is 9.1 mph.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        With the values of the worked example, calculate the ground speed with both levers at 100%.
+    With the values of the worked example, calculate the ground speed with both levers at 100%.
 
+    ??? question answer "Answer"
         \( Q = 10 \times 3{,}000 = 30{,}000 \) cm³/min. \( N_m = 30{,}000 / 200 = 150 \) rpm. \( v = \pi \times 0.5 \times 150 = 235.6 \) m/min, which is 14.1 km/h.
 
-??? question "Practice 2: The lever position for a speed"
-    === "US customary"
+Practice 2: The lever position for a speed
+{ .q-title }
 
-        Estimate the lever position for a ground speed of 4 mph.
+=== "US customary"
 
+    Estimate the lever position for a ground speed of 4 mph.
+
+    ??? question answer "Answer"
         The speed is proportional to the lever position: \( 4 / 9.1 = 0.44 \), so 44%.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        Estimate the lever position for a ground speed of 6 km/h.
+    Estimate the lever position for a ground speed of 6 km/h.
 
+    ??? question answer "Answer"
         The speed is proportional to the lever position: \( 6 / 14.1 = 0.43 \), so 43%.
 
-??? question "Practice 3: The radius of a turn"
-    === "US customary"
+Practice 3: The radius of a turn
+{ .q-title }
 
-        The outer wheel turns at 120 rpm and the inner wheel at 60 rpm. The wheels are 40 in apart. Calculate the radius of the turn.
+=== "US customary"
 
+    The outer wheel turns at 120 rpm and the inner wheel at 60 rpm. The wheels are 40 in apart. Calculate the radius of the turn.
+
+    ??? question answer "Answer"
         The ground speeds are proportional to the wheel speeds. \( R = 20 \times (120 + 60) / (120 - 60) = 60 \) in, which is 5 ft.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The outer wheel turns at 120 rpm and the inner wheel at 60 rpm. The wheels are 1.0 m apart. Calculate the radius of the turn.
+    The outer wheel turns at 120 rpm and the inner wheel at 60 rpm. The wheels are 1.0 m apart. Calculate the radius of the turn.
 
+    ??? question answer "Answer"
         The ground speeds are proportional to the wheel speeds. \( R = 0.5 \times (120 + 60) / (120 - 60) = 1.5 \) m.
 
-??? question "Practice 4: The pressure during travel"
-    === "US customary"
+Practice 4: The pressure during travel
+{ .q-title }
 
-        The mower weighs 1,400 lb with its operator, and the rolling resistance is 8% of the weight. Each of the two drive wheels supplies one half of this force at a radius of 10 in. Calculate the torque of a wheel and the pressure difference across a motor of 12 in³/rev.
+=== "US customary"
 
+    The mower weighs 1,400 lb with its operator, and the rolling resistance is 8% of the weight. Each of the two drive wheels supplies one half of this force at a radius of 10 in. Calculate the torque of a wheel and the pressure difference across a motor of 12 in³/rev.
+
+    ??? question answer "Answer"
         The force is \( 0.08 \times 1{,}400 = 112 \) lb, so 56 lb for each wheel. \( T = 56 \times 10 = 560 \) in lb. \( \Delta p = 2\pi \times 560 / 12 = 293 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The mower weighs 6,400 N with its operator, and the rolling resistance is 8% of the weight. Each of the two drive wheels supplies one half of this force at a radius of 0.25 m. Calculate the torque of a wheel and the pressure difference across a motor of 200 cm³/rev.
+    The mower weighs 6,400 N with its operator, and the rolling resistance is 8% of the weight. Each of the two drive wheels supplies one half of this force at a radius of 0.25 m. Calculate the torque of a wheel and the pressure difference across a motor of 200 cm³/rev.
 
+    ??? question answer "Answer"
         The force is \( 0.08 \times 6{,}400 = 512 \) N, so 256 N for each wheel. \( T = 256 \times 0.25 = 64 \) N m. \( \Delta p = 2\pi \times 64 / 0.0002 = 2{,}010{,}000 \) N/m², which is 2.0 MPa.
 
-??? question "Practice 5: Two turns"
-    State the difference between a pivot turn and a zero turn, and why operators avoid the pivot turn.
+Practice 5: Two turns
+{ .q-title }
 
+State the difference between a pivot turn and a zero turn, and why operators avoid the pivot turn.
+
+??? question answer "Answer"
     In a pivot turn, one wheel is stopped, and the mower turns about it. In a zero turn, the two wheels turn in opposite directions, and the mower turns about its center. The stopped wheel of the pivot turn twists on the grass under the weight of the mower and tears the turf.
 
-??? question "Practice 6: Three components in one"
-    Name the three components of an open circuit whose functions the variable pump of a hydrostatic drive has.
+Practice 6: Three components in one
+{ .q-title }
 
+Name the three components of an open circuit whose functions the variable pump of a hydrostatic drive has.
+
+??? question answer "Answer"
     The pump, the flow control valve and the DCV. The swashplate angle determines the flow rate, and the side of its tilt determines the direction.
 
 ## Challenge problem

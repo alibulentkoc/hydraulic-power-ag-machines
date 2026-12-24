@@ -230,24 +230,36 @@ A loader, a header or an implement on the three-point hitch is therefore lowered
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Oil that disappears"
-    A raised load drifts slowly with the lever in Hold. No oil appears outside. Name the places at which the oil can pass.
+Check your understanding 1: Oil that disappears
+{ .q-title }
 
+A raised load drifts slowly with the lever in Hold. No oil appears outside. Name the places at which the oil can pass.
+
+??? question answer "Answer"
     Past the spool of the DCV to the reservoir, past a load-holding valve that does not seal, and past the piston seal inside the cylinder. All are internal leaks.
 
-??? question "Check your understanding 2: A check valve alone"
-    Why is a check valve without a pilot piston not sufficient to hold the lift cylinder of a loader?
+Check your understanding 2: A check valve alone
+{ .q-title }
 
+Why is a check valve without a pilot piston not sufficient to hold the lift cylinder of a loader?
+
+??? question answer "Answer"
     It holds the load, but the oil cannot return, so the load cannot be lowered. A pilot-operated check valve is opened by the pressure in the other line when the operator selects Lower.
 
-??? question "Check your understanding 3: The valve at the wrong end"
-    A pilot-operated check valve is installed at the DCV, with 10 ft (3 m) of hose between it and the cylinder. The hose fails. Does the valve hold the load?
+Check your understanding 3: The valve at the wrong end
+{ .q-title }
 
+A pilot-operated check valve is installed at the DCV, with 10 ft (3 m) of hose between it and the cylinder. The hose fails. Does the valve hold the load?
+
+??? question answer "Answer"
     No. The oil leaves through the hose, between the valve and the cylinder. Only a valve at the port of the cylinder protects against a failure of the hose.
 
-??? question "Check your understanding 4: The center position"
-    A pilot-operated check valve is installed with a DCV that has a closed center. After a descent, the lever returns to Hold, and the load continues to descend for a moment. Explain.
+Check your understanding 4: The center position
+{ .q-title }
 
+A pilot-operated check valve is installed with a DCV that has a closed center. After a descent, the lever returns to Hold, and the load continues to descend for a moment. Explain.
+
+??? question answer "Answer"
     The closed center traps the pressure in the line to the rod end, and the pilot line is connected to this line. The pilot piston keeps the check valve open until this pressure has decreased by leakage. A center position that connects A and B to the reservoir releases the pilot pressure at once.
 
 ## What to remember
@@ -334,66 +346,88 @@ The pressure becomes the same at both sides, and the load divided by the area of
 
 ## Practice questions
 
-??? question "Practice 1: The speed of the drift"
-    === "US customary"
+Practice 1: The speed of the drift
+{ .q-title }
 
-        A cylinder with a bore of 4 in holds a load. The leakage past the spool is 2 in³/min. Calculate the speed of the drift.
+=== "US customary"
 
+    A cylinder with a bore of 4 in holds a load. The leakage past the spool is 2 in³/min. Calculate the speed of the drift.
+
+    ??? question answer "Answer"
         \( A = 12.57 \) in². \( v = 2 / 12.57 = 0.16 \) in/min.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A cylinder with a bore of 100 mm holds a load. The leakage past the spool is 30 cm³/min. Calculate the speed of the drift.
+    A cylinder with a bore of 100 mm holds a load. The leakage past the spool is 30 cm³/min. Calculate the speed of the drift.
 
+    ??? question answer "Answer"
         \( A = 78.5 \) cm². \( v = 30 / 78.5 = 0.38 \) cm/min, which is 3.8 mm/min.
 
-??? question "Practice 2: The pilot pressure"
-    === "US customary"
+Practice 2: The pilot pressure
+{ .q-title }
 
-        The pressure of a load on a pilot-operated check valve is 1,800 psi, and the pilot ratio is 4 to 1. Calculate the pilot pressure that opens the valve.
+=== "US customary"
 
+    The pressure of a load on a pilot-operated check valve is 1,800 psi, and the pilot ratio is 4 to 1. Calculate the pilot pressure that opens the valve.
+
+    ??? question answer "Answer"
         \( 1{,}800 / 4 = 450 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The pressure of a load on a pilot-operated check valve is 12 MPa, and the pilot ratio is 4 to 1. Calculate the pilot pressure that opens the valve.
+    The pressure of a load on a pilot-operated check valve is 12 MPa, and the pilot ratio is 4 to 1. Calculate the pilot pressure that opens the valve.
 
+    ??? question answer "Answer"
         \( 12 / 4 = 3 \) MPa.
 
-??? question "Practice 3: A faster drift"
-    Name three conditions that increase the drift with a spool valve.
+Practice 3: A faster drift
+{ .q-title }
 
+Name three conditions that increase the drift with a spool valve.
+
+??? question answer "Answer"
     A larger load, which increases the pressure. Hot oil, which has a lower viscosity. Wear of the spool or of its bore, which increases the clearance.
 
-??? question "Practice 4: The free-flow direction"
-    In which direction does the check valve of a lift cylinder pass oil freely: to the cylinder or from the cylinder?
+Practice 4: The free-flow direction
+{ .q-title }
 
+In which direction does the check valve of a lift cylinder pass oil freely: to the cylinder or from the cylinder?
+
+??? question answer "Answer"
     To the cylinder, so that the load can be raised. The valve closes against flow from the cylinder.
 
-??? question "Practice 5: The permitted leakage"
-    === "US customary"
+Practice 5: The permitted leakage
+{ .q-title }
 
-        A cylinder with a bore of 3 in must not drift more than 0.5 in in 10 min. Calculate the largest permitted leakage.
+=== "US customary"
 
+    A cylinder with a bore of 3 in must not drift more than 0.5 in in 10 min. Calculate the largest permitted leakage.
+
+    ??? question answer "Answer"
         The speed limit is 0.05 in/min. \( Q = v \times A = 0.05 \times 7.07 = 0.35 \) in³/min.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A cylinder with a bore of 80 mm must not drift more than 10 mm in 10 min. Calculate the largest permitted leakage.
+    A cylinder with a bore of 80 mm must not drift more than 10 mm in 10 min. Calculate the largest permitted leakage.
 
+    ??? question answer "Answer"
         The speed limit is 1 mm/min, which is 0.1 cm/min. \( Q = v \times A = 0.1 \times 50.27 = 5.0 \) cm³/min.
 
-??? question "Practice 6: A piston seal that leaks"
-    === "US customary"
+Practice 6: A piston seal that leaks
+{ .q-title }
 
-        A double-acting cylinder with a bore of 4 in and a rod diameter of 2 in carries 8,000 lb. Both ports are blocked without leakage. Calculate the pressure in the cap end (a) with a good piston seal and (b) with a piston seal that leaks.
+=== "US customary"
 
+    A double-acting cylinder with a bore of 4 in and a rod diameter of 2 in carries 8,000 lb. Both ports are blocked without leakage. Calculate the pressure in the cap end (a) with a good piston seal and (b) with a piston seal that leaks.
+
+    ??? question answer "Answer"
         (a) \( 8{,}000 / 12.57 = 637 \) psi. (b) The area of the rod is 3.14 in², so \( 8{,}000 / 3.14 = 2{,}546 \) psi at both sides of the piston.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A double-acting cylinder with a bore of 100 mm and a rod diameter of 50 mm carries 36 kN. Both ports are blocked without leakage. Calculate the pressure in the cap end (a) with a good piston seal and (b) with a piston seal that leaks.
+    A double-acting cylinder with a bore of 100 mm and a rod diameter of 50 mm carries 36 kN. Both ports are blocked without leakage. Calculate the pressure in the cap end (a) with a good piston seal and (b) with a piston seal that leaks.
 
+    ??? question answer "Answer"
         (a) \( 36{,}000 / 7{,}854 = 4.58 \) MPa. (b) The area of the rod is 1,963 mm², so \( 36{,}000 / 1{,}963 = 18.3 \) MPa at both sides of the piston.
 
 ## Challenge problem

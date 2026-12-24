@@ -193,19 +193,28 @@ During the lift, the pump determines the speed. It delivers its flow rate at any
 
 ## Check your understanding
 
-??? question "Check your understanding 1: The time of the lift"
-    The load on the table is doubled, and it is still below the capacity. State what happens to the pressure, to the current of the motor and to the time of the lift.
+Check your understanding 1: The time of the lift
+{ .q-title }
 
+The load on the table is doubled, and it is still below the capacity. State what happens to the pressure, to the current of the motor and to the time of the lift.
+
+??? question answer "Answer"
     The pressure increases almost in proportion to the weight of the platform and the load. The motor draws more current, because the hydraulic power is larger. The time of the lift is almost the same, because the pump delivers almost the same flow rate.
 
-??? question "Check your understanding 2: Where the table stalls"
-    An overloaded table does not rise from its lowest position. An operator lifts the platform slightly with a jack, and the table then rises to full height. Explain.
+Check your understanding 2: Where the table stalls
+{ .q-title }
 
+An overloaded table does not rise from its lowest position. An operator lifts the platform slightly with a jack, and the table then rises to full height. Explain.
+
+??? question answer "Answer"
     The force of the cylinder is the weight divided by the tangent of the angle of the arms. At the lowest position, the angle is smallest, and the pressure is highest. At a slightly larger angle, the pressure is below the relief valve setting. The table is still overloaded: its structure and its stability are designed for the capacity on the nameplate.
 
-??? question "Check your understanding 3: The valve for the descent"
-    A table carries loads between zero and its capacity, and the descent must take the same time for all of them. Name the valve, and state why a needle valve is not suitable.
+Check your understanding 3: The valve for the descent
+{ .q-title }
 
+A table carries loads between zero and its capacity, and the descent must take the same time for all of them. Name the valve, and state why a needle valve is not suitable.
+
+??? question answer "Answer"
     A pressure-compensated flow control valve. The flow rate through a needle valve increases with the pressure before it, so each load descends in a different time.
 
 ## What to remember
@@ -280,69 +289,89 @@ It keeps its flow rate while the pressure before it changes.
 
 ## Practice questions
 
-??? question "Practice 1: The force of the cylinder"
-    === "US customary"
+Practice 1: The force of the cylinder
+{ .q-title }
 
-        The platform and the load of a table weigh 2,600 lb together. Calculate the force of a horizontal lift cylinder at 15° and at 40°.
+=== "US customary"
 
+    The platform and the load of a table weigh 2,600 lb together. Calculate the force of a horizontal lift cylinder at 15° and at 40°.
+
+    ??? question answer "Answer"
         At 15°: \( 2{,}600 / \tan 15° = 2{,}600 / 0.268 = 9{,}700 \) lb. At 40°: \( 2{,}600 / 0.839 = 3{,}100 \) lb.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The platform and the load of a table have a mass of 1,200 kg together. Calculate the force of a horizontal lift cylinder at 15° and at 40°.
+    The platform and the load of a table have a mass of 1,200 kg together. Calculate the force of a horizontal lift cylinder at 15° and at 40°.
 
+    ??? question answer "Answer"
         The weight is 11,770 N. At 15°: \( 11{,}770 / 0.268 = 43{,}900 \) N, which is 43.9 kN. At 40°: \( 11{,}770 / 0.839 = 14{,}000 \) N, which is 14.0 kN.
 
-??? question "Practice 2: The capacity at the lowest position"
-    === "US customary"
+Practice 2: The capacity at the lowest position
+{ .q-title }
 
-        The table of the worked example has a relief valve setting of 2,500 psi. Calculate the largest load that the table raises from its lowest position.
+=== "US customary"
 
+    The table of the worked example has a relief valve setting of 2,500 psi. Calculate the largest load that the table raises from its lowest position.
+
+    ??? question answer "Answer"
         The largest force is \( 2{,}500 \times 7.07 = 17{,}670 \) lb. The largest weight is \( 17{,}670 \times \tan 10° = 3{,}116 \) lb. The platform weighs 400 lb, so the largest load is approximately 2,700 lb.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The table of the worked example has a relief valve setting of 16 MPa. Calculate the largest load that the table raises from its lowest position.
+    The table of the worked example has a relief valve setting of 16 MPa. Calculate the largest load that the table raises from its lowest position.
 
+    ??? question answer "Answer"
         The largest force is \( 16 \times 5{,}027 = 80{,}400 \) N. The largest weight is \( 80{,}400 \times \tan 10° = 14{,}180 \) N, which is a mass of 1,445 kg. The platform has 180 kg, so the largest load is approximately 1,265 kg.
 
-??? question "Practice 3: A faster lift"
-    === "US customary"
+Practice 3: A faster lift
+{ .q-title }
 
-        The owner of the table of the worked example wants a lift in 8 s. Calculate the flow rate of the pump that this requires, and state what else changes.
+=== "US customary"
 
+    The owner of the table of the worked example wants a lift in 8 s. Calculate the flow rate of the pump that this requires, and state what else changes.
+
+    ??? question answer "Answer"
         \( Q = 7.07 \times 13.3 / 8 = 11.8 \) in³/s, which is 3.1 gpm. The hydraulic power increases in the same proportion, so the motor and the battery or the supply must deliver more power.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The owner of the table of the worked example wants a lift in 8 s. Calculate the flow rate of the pump that this requires, and state what else changes.
+    The owner of the table of the worked example wants a lift in 8 s. Calculate the flow rate of the pump that this requires, and state what else changes.
 
+    ??? question answer "Answer"
         \( Q = 5{,}027 \times 333 / 8 = 209{,}200 \) mm³/s, which is 12.6 L/min. The hydraulic power increases in the same proportion, so the motor and its supply must deliver more power.
 
-??? question "Practice 4: The time of the descent"
-    === "US customary"
+Practice 4: The time of the descent
+{ .q-title }
 
-        A needle valve is set so that the table of the worked example descends in 16 s with a load of 1,500 lb. Estimate the time with a load of 600 lb.
+=== "US customary"
 
+    A needle valve is set so that the table of the worked example descends in 16 s with a load of 1,500 lb. Estimate the time with a load of 600 lb.
+
+    ??? question answer "Answer"
         \( t = 16 \times \sqrt{1{,}900 / 1{,}000} = 16 \times 1.38 = 22 \) s.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A needle valve is set so that the table of the worked example descends in 16 s with a load of 700 kg. Estimate the time with a load of 270 kg.
+    A needle valve is set so that the table of the worked example descends in 16 s with a load of 700 kg. Estimate the time with a load of 270 kg.
 
+    ??? question answer "Answer"
         \( t = 16 \times \sqrt{880 / 450} = 16 \times 1.40 = 22 \) s.
 
-??? question "Practice 5: The heat of the descent"
-    === "US customary"
+Practice 5: The heat of the descent
+{ .q-title }
 
-        A load of 1,500 lb on a platform of 400 lb descends 25 in. Calculate the energy that the flow control valve converts into heat, in ft lb, without friction.
+=== "US customary"
 
+    A load of 1,500 lb on a platform of 400 lb descends 25 in. Calculate the energy that the flow control valve converts into heat, in ft lb, without friction.
+
+    ??? question answer "Answer"
         \( E = 1{,}900\ \text{lb} \times 25\ \text{in} = 47{,}500\ \text{in} \cdot \text{lb} \), which is \( 3{,}960\ \text{ft} \cdot \text{lb} \).
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A load of 700 kg on a platform of 180 kg descends 640 mm. Calculate the energy that the flow control valve converts into heat, without friction.
+    A load of 700 kg on a platform of 180 kg descends 640 mm. Calculate the energy that the flow control valve converts into heat, without friction.
 
+    ??? question answer "Answer"
         \( E = 8{,}633\ \text{N} \times 0.64\ \text{m} = 5{,}525 \) J, which is 5.5 kJ.
 
 ## Challenge problem

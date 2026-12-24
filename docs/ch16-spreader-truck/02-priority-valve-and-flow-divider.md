@@ -232,24 +232,36 @@ The spreader valve of the truck consists of two such valves in sequence. The con
 
 ## Check your understanding
 
-??? question "Check your understanding 1: No spring"
-    The spring of a priority valve breaks. Predict the priority flow.
+Check your understanding 1: No spring
+{ .q-title }
 
+The spring of a priority valve breaks. Predict the priority flow.
+
+??? question answer "Answer"
     Without the spring force, a very small pressure difference across the control orifice moves the spool. The spool opens the passage to the EF port almost completely. The priority flow decreases to a small value, and nearly the whole flow rate leaves at EF.
 
-??? question "Check your understanding 2: A stiffer spring"
-    A technician installs a spring with twice the force. The opening of the control orifice is not changed. State the change of the priority flow.
+Check your understanding 2: A stiffer spring
+{ .q-title }
 
+A technician installs a spring with twice the force. The opening of the control orifice is not changed. State the change of the priority flow.
+
+??? question answer "Answer"
     The pressure difference across the orifice doubles. The flow rate through an orifice is proportional to the square root of the pressure difference (Lesson 11.2), so the priority flow increases by the factor \( \sqrt{2} \), which is approximately 1.4.
 
-??? question "Check your understanding 3: A priority valve or a flow divider"
-    A fan motor must turn at a constant speed while the engine speed changes. Is a flow divider suitable?
+Check your understanding 3: A priority valve or a flow divider
+{ .q-title }
 
+A fan motor must turn at a constant speed while the engine speed changes. Is a flow divider suitable?
+
+??? question answer "Answer"
     No. A flow divider holds a ratio. Each outlet flow changes in proportion to the flow rate of the pump, so the fan speed would follow the engine speed. A priority valve holds the flow rate at its CF port constant.
 
-??? question "Check your understanding 4: A blocked outlet"
-    One outlet of a gear flow divider with two equal sections is connected to a cylinder that has reached the end of its stroke. The other outlet is connected to a cylinder that still moves. State what the divider does.
+Check your understanding 4: A blocked outlet
+{ .q-title }
 
+One outlet of a gear flow divider with two equal sections is connected to a cylinder that has reached the end of its stroke. The other outlet is connected to a cylinder that still moves. State what the divider does.
+
+??? question answer "Answer"
     The two sections are on one shaft, so they can only turn together. The blocked section cannot pass oil, and both sections stop. The second cylinder stops also. The pressure at the blocked outlet increases until a relief valve at this outlet opens. That section then passes oil again, and the second cylinder can complete its stroke.
 
 ## What to remember
@@ -335,74 +347,97 @@ The inlet pressure is the mean of the two outlet pressures.
 
 ## Practice questions
 
-??? question "Practice 1: The spring value"
-    === "US customary"
+Practice 1: The spring value
+{ .q-title }
 
-        The spring of a priority valve has a force of 24 lb. The area of the spool end is 0.2 in². Calculate the pressure difference across the control orifice.
+=== "US customary"
 
+    The spring of a priority valve has a force of 24 lb. The area of the spool end is 0.2 in². Calculate the pressure difference across the control orifice.
+
+    ??? question answer "Answer"
         \( F_s / A = 24 / 0.2 = 120 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The spring of a priority valve has a force of 100 N. The area of the spool end is 125 mm². Calculate the pressure difference across the control orifice.
+    The spring of a priority valve has a force of 100 N. The area of the spool end is 125 mm². Calculate the pressure difference across the control orifice.
 
+    ??? question answer "Answer"
         \( A = 0.000125 \) m². \( F_s / A = 100 / 0.000125 = 800{,}000 \) N/m², which is 0.8 MPa.
 
-??? question "Practice 2: The two flow rates"
-    === "US customary"
+Practice 2: The two flow rates
+{ .q-title }
 
-        A priority valve has a setting of 4 gpm. State the priority flow and the excess flow for 10 gpm and for 3 gpm at IN.
+=== "US customary"
 
+    A priority valve has a setting of 4 gpm. State the priority flow and the excess flow for 10 gpm and for 3 gpm at IN.
+
+    ??? question answer "Answer"
         At 10 gpm: 4 gpm at CF and 6 gpm at EF. At 3 gpm: 3 gpm at CF and none at EF.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A priority valve has a setting of 16 L/min. State the priority flow and the excess flow for 40 L/min and for 12 L/min at IN.
+    A priority valve has a setting of 16 L/min. State the priority flow and the excess flow for 40 L/min and for 12 L/min at IN.
 
+    ??? question answer "Answer"
         At 40 L/min: 16 L/min at CF and 24 L/min at EF. At 12 L/min: 12 L/min at CF and none at EF.
 
-??? question "Practice 3: The pressure at the inlet"
-    === "US customary"
+Practice 3: The pressure at the inlet
+{ .q-title }
 
-        The spring value is 100 psi, and the valve receives more than its setting. Determine the pressure at IN for (a) 900 psi at CF and 300 psi at EF, and (b) 900 psi at CF and 1,500 psi at EF.
+=== "US customary"
 
+    The spring value is 100 psi, and the valve receives more than its setting. Determine the pressure at IN for (a) 900 psi at CF and 300 psi at EF, and (b) 900 psi at CF and 1,500 psi at EF.
+
+    ??? question answer "Answer"
         (a) 1,000 psi, because \( 900 + 100 \) is above 300. (b) 1,500 psi, because 1,500 is above 1,000.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The spring value is 0.7 MPa, and the valve receives more than its setting. Determine the pressure at IN for (a) 6 MPa at CF and 2 MPa at EF, and (b) 6 MPa at CF and 10 MPa at EF.
+    The spring value is 0.7 MPa, and the valve receives more than its setting. Determine the pressure at IN for (a) 6 MPa at CF and 2 MPa at EF, and (b) 6 MPa at CF and 10 MPa at EF.
 
+    ??? question answer "Answer"
         (a) 6.7 MPa, because \( 6 + 0.7 \) is above 2. (b) 10 MPa, because 10 is above 6.7.
 
-??? question "Practice 4: The heat"
-    === "US customary"
+Practice 4: The heat
+{ .q-title }
 
-        A priority valve with a spring value of 100 psi receives 12 gpm. Its setting is 5 gpm, the pressure at CF is 1,500 psi, and the EF port is connected to the reservoir. Calculate the power that becomes heat.
+=== "US customary"
 
+    A priority valve with a spring value of 100 psi receives 12 gpm. Its setting is 5 gpm, the pressure at CF is 1,500 psi, and the EF port is connected to the reservoir. Calculate the power that becomes heat.
+
+    ??? question answer "Answer"
         \( p_{IN} = 1{,}600 \) psi. \( Q_{CF} = 19.25 \) in³/s and \( Q_{EF} = 26.95 \) in³/s. \( P = 19.25 \times 100 + 26.95 \times 1{,}600 = 45{,}050 \) in lb/s, which is 6.8 hp.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A priority valve with a spring value of 0.7 MPa receives 48 L/min. Its setting is 20 L/min, the pressure at CF is 10 MPa, and the EF port is connected to the reservoir. Calculate the power that becomes heat.
+    A priority valve with a spring value of 0.7 MPa receives 48 L/min. Its setting is 20 L/min, the pressure at CF is 10 MPa, and the EF port is connected to the reservoir. Calculate the power that becomes heat.
 
+    ??? question answer "Answer"
         \( p_{IN} = 10.7 \) MPa. \( Q_{CF} = 0.000333 \) m³/s and \( Q_{EF} = 0.000467 \) m³/s. \( P = 0.000333 \times 700{,}000 + 0.000467 \times 10{,}700{,}000 = 5{,}230 \) W, which is 5.2 kW.
 
-??? question "Practice 5: Pressure intensification"
-    === "US customary"
+Practice 5: Pressure intensification
+{ .q-title }
 
-        A gear flow divider with two equal sections has 1,500 psi at its inlet. Outlet A has 400 psi. Calculate the pressure at outlet B, without losses.
+=== "US customary"
 
+    A gear flow divider with two equal sections has 1,500 psi at its inlet. Outlet A has 400 psi. Calculate the pressure at outlet B, without losses.
+
+    ??? question answer "Answer"
         \( p_B = 2 \times p_{IN} - p_A = 3{,}000 - 400 = 2{,}600 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A gear flow divider with two equal sections has 10 MPa at its inlet. Outlet A has 3 MPa. Calculate the pressure at outlet B, without losses.
+    A gear flow divider with two equal sections has 10 MPa at its inlet. Outlet A has 3 MPa. Calculate the pressure at outlet B, without losses.
 
+    ??? question answer "Answer"
         \( p_B = 2 \times p_{IN} - p_A = 20 - 3 = 17 \) MPa.
 
-??? question "Practice 6: Two flow dividers"
-    Two motors with very unequal loads must turn at the same speed for many hours. Select a flow divider with a spool or a gear flow divider, and give the reason.
+Practice 6: Two flow dividers
+{ .q-title }
 
+Two motors with very unequal loads must turn at the same speed for many hours. Select a flow divider with a spool or a gear flow divider, and give the reason.
+
+??? question answer "Answer"
     The gear flow divider. A flow divider with a spool throttles the flow of the motor with the smaller load down from the pressure of the larger load, and this power becomes heat during the whole time. The gear flow divider transfers the power through its shaft to the other section. It requires a relief valve at each outlet.
 
 ## Challenge problem

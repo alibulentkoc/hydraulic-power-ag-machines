@@ -229,24 +229,36 @@ The valve determines the quality of the motion. A solenoid DCV that is only open
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Open or closed"
-    An operator raises a loader with a lever and stops when the bucket is at the height of a truck. Is this open-loop control or closed-loop control of the hydraulic circuit?
+Check your understanding 1: Open or closed
+{ .q-title }
 
+An operator raises a loader with a lever and stops when the bucket is at the height of a truck. Is this open-loop control or closed-loop control of the hydraulic circuit?
+
+??? question answer "Answer"
     For the hydraulic circuit, it is open-loop control: nothing in the circuit measures the height or corrects the valve. The operator closes the loop with the eyes and the hand. The operator is the sensor and the controller.
 
-??? question "Check your understanding 2: The sign of the error"
-    The target is 20 in (50 cm), and the sensor measures 22 in (55 cm). State the sign of the error and the direction of the correction.
+Check your understanding 2: The sign of the error
+{ .q-title }
 
+The target is 20 in (50 cm), and the sensor measures 22 in (55 cm). State the sign of the error and the direction of the correction.
+
+??? question answer "Answer"
     The error is the target minus the measured value: -2 in (-5 cm). It is negative, so the boom is too high, and the cylinder must lower it.
 
-??? question "Check your understanding 3: The setting in the cab"
-    The boom of a sprayer moves up and down continuously on level ground. The display has a setting named "sensitivity". State the correction, and the reason.
+Check your understanding 3: The setting in the cab
+{ .q-title }
 
+The boom of a sprayer moves up and down continuously on level ground. The display has a setting named "sensitivity". State the correction, and the reason.
+
+??? question answer "Answer"
     Reduce the sensitivity. It is the gain of the controller. With a gain that is too high, each small error gives a large correction that passes the target, because the signal is delayed.
 
-??? question "Check your understanding 4: Cold oil"
-    A height control is steady in the afternoon and hunts on a cold morning with the same settings. Give a probable reason.
+Check your understanding 4: Cold oil
+{ .q-title }
 
+A height control is steady in the afternoon and hunts on a cold morning with the same settings. Give a probable reason.
+
+??? question answer "Answer"
     Cold oil has a high viscosity (Lesson 2.2). The valve and the cylinder respond later, so the delay of the loop is longer. A gain that is correct with warm oil can then be too high.
 
 ## What to remember
@@ -332,74 +344,97 @@ A lower gain makes smaller corrections for an error that is already out of date.
 
 ## Practice questions
 
-??? question "Practice 1: The width of a fan"
-    === "US customary"
+Practice 1: The width of a fan
+{ .q-title }
 
-        A nozzle has an angle of 80 degrees. Calculate the width of its fan at a height of 30 in.
+=== "US customary"
 
+    A nozzle has an angle of 80 degrees. Calculate the width of its fan at a height of 30 in.
+
+    ??? question answer "Answer"
         \( w = 2 \times 30 \times \tan 40^\circ = 50 \) in.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A nozzle has an angle of 80 degrees. Calculate the width of its fan at a height of 75 cm.
+    A nozzle has an angle of 80 degrees. Calculate the width of its fan at a height of 75 cm.
 
+    ??? question answer "Answer"
         \( w = 2 \times 75 \times \tan 40^\circ = 126 \) cm.
 
-??? question "Practice 2: A command"
-    === "US customary"
+Practice 2: A command
+{ .q-title }
 
-        The gain is 60% for each inch. The target is 20 in, and the sensor measures 20.8 in. Calculate the error and the command.
+=== "US customary"
 
+    The gain is 60% for each inch. The target is 20 in, and the sensor measures 20.8 in. Calculate the error and the command.
+
+    ??? question answer "Answer"
         \( e = 20 - 20.8 = -0.8 \) in. \( u = 60 \times 0.8 = 48\% \) in the direction "lower".
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The gain is 24% for each centimeter. The target is 50 cm, and the sensor measures 52 cm. Calculate the error and the command.
+    The gain is 24% for each centimeter. The target is 50 cm, and the sensor measures 52 cm. Calculate the error and the command.
 
+    ??? question answer "Answer"
         \( e = 50 - 52 = -2 \) cm. \( u = 24 \times 2 = 48\% \) in the direction "lower".
 
-??? question "Practice 3: The flow rate of a correction"
-    === "US customary"
+Practice 3: The flow rate of a correction
+{ .q-title }
 
-        For the command of Practice 2, calculate the velocity of the cylinder and the flow rate. The largest velocity is 8 in/s, and the piston area is 3.14 in².
+=== "US customary"
 
+    For the command of Practice 2, calculate the velocity of the cylinder and the flow rate. The largest velocity is 8 in/s, and the piston area is 3.14 in².
+
+    ??? question answer "Answer"
         \( v = 0.48 \times 8 = 3.84 \) in/s. \( Q = 3.84 \times 3.14 = 12.1 \) in³/s, which is \( 12.1 \times 60 / 231 = 3.1 \) gpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        For the command of Practice 2, calculate the velocity of the cylinder and the flow rate. The largest velocity is 20 cm/s, and the piston area is 20 cm².
+    For the command of Practice 2, calculate the velocity of the cylinder and the flow rate. The largest velocity is 20 cm/s, and the piston area is 20 cm².
 
+    ??? question answer "Answer"
         \( v = 0.48 \times 20 = 9.6 \) cm/s. \( Q = 9.6 \times 20 = 192 \) cm³/s, which is 11.5 L/min.
 
-??? question "Practice 4: The error for the full command"
-    === "US customary"
+Practice 4: The error for the full command
+{ .q-title }
 
-        The gain is 40% for each inch. Calculate the error at which the command reaches 100%. Repeat for a gain of 200% for each inch.
+=== "US customary"
 
+    The gain is 40% for each inch. Calculate the error at which the command reaches 100%. Repeat for a gain of 200% for each inch.
+
+    ??? question answer "Answer"
         \( 100 / 40 = 2.5 \) in. With 200% for each inch: 0.5 in.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The gain is 16% for each centimeter. Calculate the error at which the command reaches 100%. Repeat for a gain of 80% for each centimeter.
+    The gain is 16% for each centimeter. Calculate the error at which the command reaches 100%. Repeat for a gain of 80% for each centimeter.
 
+    ??? question answer "Answer"
         \( 100 / 16 = 6.25 \) cm. With 80% for each centimeter: 1.25 cm.
 
-??? question "Practice 5: The rated flow rate of the valve"
-    === "US customary"
+Practice 5: The rated flow rate of the valve
+{ .q-title }
 
-        The lift cylinder has a piston area of 3.14 in² and must move at 8 in/s. Calculate the flow rate that the valve must pass at its full opening.
+=== "US customary"
 
+    The lift cylinder has a piston area of 3.14 in² and must move at 8 in/s. Calculate the flow rate that the valve must pass at its full opening.
+
+    ??? question answer "Answer"
         \( Q = 8 \times 3.14 = 25.1 \) in³/s, which is \( 25.1 \times 60 / 231 = 6.5 \) gpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The lift cylinder has a piston area of 20 cm² and must move at 20 cm/s. Calculate the flow rate that the valve must pass at its full opening.
+    The lift cylinder has a piston area of 20 cm² and must move at 20 cm/s. Calculate the flow rate that the valve must pass at its full opening.
 
+    ??? question answer "Answer"
         \( Q = 20 \times 20 = 400 \) cm³/s, which is 24 L/min.
 
-??? question "Practice 6: A narrow tolerance"
-    A technician reduces the tolerance of an on/off height control to one quarter, in order to reduce the error. Predict the result.
+Practice 6: A narrow tolerance
+{ .q-title }
 
+A technician reduces the tolerance of an on/off height control to one quarter, in order to reduce the error. Predict the result.
+
+??? question answer "Answer"
     The valve switches much more often, because the boom leaves the narrow tolerance after every correction. The boom passes the target each time, because the valve closes late and the cylinder moves at full velocity. The boom moves continuously in small steps, and the solenoids, the lines and the boom receive many more shocks. The error does not decrease as intended.
 
 ## Challenge problem

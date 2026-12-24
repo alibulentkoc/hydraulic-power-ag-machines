@@ -155,7 +155,7 @@ In a cold climate, the oil can be too viscous for the pump at the start (Lesson 
 
     Catalogs often use Btu per hour. One horsepower is 2,545 Btu/h, so the capacity is \( 0.26 \times 2{,}545 = 660 \) Btu/h for each °F.
 
-    Step 4: Temperature decrease of the oil. The mass flow rate is \( 12\ \text{gal/min} \times 7.26\ \text{lb/gal} = 87.1\ \text{lb/min} \). The heat is \( 7.95\ \text{hp} \times 42.4\ \text{Btu/min for each hp} = 337\ \text{Btu/min} \).
+    Step 4: Temperature decrease of the oil. The mass flow rate is \( 12\ \text{gal/min} \times 7.26\ \text{lb/gal} = 87.1\ \text{lb/min} \). One horsepower is 42.4 Btu/min, so the heat is \( 7.95 \times 42.4 = 337\ \text{Btu/min} \).
 
     \[
     T_\text{in} - T_\text{out} = \frac{337\ \text{Btu/min}}{87.1\ \dfrac{\text{lb}}{\text{min}} \times 0.45\ \dfrac{\text{Btu}}{\text{lb} \cdot {}^\circ\text{F}}} = 8.6\ {}^\circ\text{F}
@@ -207,24 +207,36 @@ The technician follows the two sides of the balance. First the cooler: the fins,
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Two symbols"
-    Two diamond symbols are on a return line. One has a dashed line across the flow. The other has two filled triangles that point out. Name the two components.
+Check your understanding 1: Two symbols
+{ .q-title }
 
+Two diamond symbols are on a return line. One has a dashed line across the flow. The other has two filled triangles that point out. Name the two components.
+
+??? question answer "Answer"
     The first is a filter. The second is a cooler: the triangles show that heat leaves the oil.
 
-??? question "Check your understanding 2: The limit of air"
-    A customer requires an oil temperature of 95 °F (35 °C) on days with air at 100 °F (38 °C). Can a larger air-cooled cooler provide this?
+Check your understanding 2: The limit of air
+{ .q-title }
 
+A customer requires an oil temperature of 95 °F (35 °C) on days with air at 100 °F (38 °C). Can a larger air-cooled cooler provide this?
+
+??? question answer "Answer"
     No. An air-cooled cooler removes heat only when the oil is warmer than the air. No size of cooler brings the oil below the air temperature. A water-cooled cooler with cold water, or a refrigerated system, is required.
 
-??? question "Check your understanding 3: The bypass valve"
-    After a cold start, the oil is at 20 °F (-7 °C). State the path of the return oil, and the reason.
+Check your understanding 3: The bypass valve
+{ .q-title }
 
+After a cold start, the oil is at 20 °F (-7 °C). State the path of the return oil, and the reason.
+
+??? question answer "Answer"
     Through the bypass check valve, around the cooler. Cold oil has a high viscosity, and the pressure loss in the tubes of the cooler exceeds the value of the spring of the bypass valve. The valve protects the cooler from this pressure.
 
-??? question "Check your understanding 4: A hot valve"
-    A technician measures 150 °F (66 °C) on the line before a valve and 168 °F (76 °C) on the line after it. Estimate the pressure that the oil loses in the valve.
+Check your understanding 4: A hot valve
+{ .q-title }
 
+A technician measures 150 °F (66 °C) on the line before a valve and 168 °F (76 °C) on the line after it. Estimate the pressure that the oil loses in the valve.
+
+??? question answer "Answer"
     The increase is 18 °F (10 °C). At 7.5 °F for each 1,000 psi (6 °C for each 10 MPa), the loss is approximately 2,400 psi (17 MPa). A loss of this size is typical for a relief valve that is open.
 
 ## What to remember
@@ -304,37 +316,52 @@ The increase is approximately 7.5 °F for each 1,000 psi (6 °C for each 10 MPa)
 
 ## Practice questions
 
-??? question "Practice 1: The capacity of a cooler"
-    A cooler must remove 5 hp (4 kW). The oil enters at 140 °F (60 °C), and the air enters at 100 °F (38 °C). Calculate the capacity that is required, without a reserve.
+Practice 1: The capacity of a cooler
+{ .q-title }
 
+A cooler must remove 5 hp (4 kW). The oil enters at 140 °F (60 °C), and the air enters at 100 °F (38 °C). Calculate the capacity that is required, without a reserve.
+
+??? question answer "Answer"
     US customary: 5 hp / 40 °F = 0.125 hp for each °F, or 318 Btu/h for each °F.
 
     SI: 4 kW / 22 °C = 0.18 kW for each °C.
 
-??? question "Practice 2: The same cooler on a hotter day"
-    The cooler of Practice 1 operates on a day with air at 115 °F (46 °C), and the oil enters at 140 °F (60 °C). Calculate the heat that it removes.
+Practice 2: The same cooler on a hotter day
+{ .q-title }
 
+The cooler of Practice 1 operates on a day with air at 115 °F (46 °C), and the oil enters at 140 °F (60 °C). Calculate the heat that it removes.
+
+??? question answer "Answer"
     US customary: 0.125 × 25 = 3.1 hp.
 
     SI: 0.18 × 14 = 2.5 kW.
 
     The heat of the system is unchanged, so the oil temperature increases until the balance is restored.
 
-??? question "Practice 3: The temperature decrease of the oil"
-    A cooler removes 6 hp (4.5 kW) from a flow rate of 15 gpm (57 L/min). Calculate the temperature decrease of the oil.
+Practice 3: The temperature decrease of the oil
+{ .q-title }
 
+A cooler removes 6 hp (4.5 kW) from a flow rate of 15 gpm (57 L/min). Calculate the temperature decrease of the oil.
+
+??? question answer "Answer"
     US customary: the mass flow rate is 15 × 7.26 = 109 lb/min. The heat is 6 × 42.4 = 254 Btu/min. The decrease is 254 / (109 × 0.45) = 5.2 °F.
 
     SI: the mass flow rate is 57 × 0.87 / 60 = 0.827 kg/s. The decrease is 4.5 / (0.827 × 1.9) = 2.9 °C.
 
-??? question "Practice 4: A cooler or a source"
-    The oil of a machine is 20 °F (11 °C) hotter than last year under the same conditions. The technician measures a temperature decrease of 12 °F (7 °C) across the cooler. Last year it was 8 °F (4.5 °C) at the same flow rate. State the side of the heat balance on which the cause lies.
+Practice 4: A cooler or a source
+{ .q-title }
 
+The oil of a machine is 20 °F (11 °C) hotter than last year under the same conditions. The technician measures a temperature decrease of 12 °F (7 °C) across the cooler. Last year it was 8 °F (4.5 °C) at the same flow rate. State the side of the heat balance on which the cause lies.
+
+??? question answer "Answer"
     The cooler removes more heat than last year, because the oil gives up more heat in each pass. The cooler therefore operates correctly, and the system produces more heat. The technician searches for a source of heat.
 
-??? question "Practice 5: The case drain"
-    A mechanic connects the case drain of a hydraulic motor to the return line before the cooler. State the risk.
+Practice 5: The case drain
+{ .q-title }
 
+A mechanic connects the case drain of a hydraulic motor to the return line before the cooler. State the risk.
+
+??? question answer "Answer"
     The pressure loss of the cooler and of the filter after it acts in the housing of the motor. With cold oil it can be high. The shaft seal of the motor is built for a low pressure and can fail (Lesson 13.2). The case drain leads to the reservoir by its own line.
 
 ## Challenge problem

@@ -203,19 +203,28 @@ Three lessons led to this repair: the manual override separated the electrical s
 
 ## Check your understanding
 
-??? question "Check your understanding 1: A fuse"
-    A fuse opens again and again. A worker proposes a fuse with twice the rating. Why is this proposal wrong?
+Check your understanding 1: A fuse
+{ .q-title }
 
+A fuse opens again and again. A worker proposes a fuse with twice the rating. Why is this proposal wrong?
+
+??? question answer "Answer"
     The fuse protects the wire. A fuse that opens shows a current that is too large, often from a wire that touches the frame. A fuse of a higher rating lets the wire overheat. The cause must be found.
 
-??? question "Check your understanding 2: The place of a fault"
-    With the switch on, a voltmeter indicates 12.5 V before a connector and 7 V after it. Where is the fault?
+Check your understanding 2: The place of a fault
+{ .q-title }
 
+With the switch on, a voltmeter indicates 12.5 V before a connector and 7 V after it. Where is the fault?
+
+??? question answer "Answer"
     In the connector. A connector in good condition loses almost nothing. A loss of 5.5 V shows a high resistance, usually from corrosion.
 
-??? question "Check your understanding 3: The ground side"
-    With the switch on, the positive side of a coil is at 12.3 V and its ground side is at 5 V. Does the valve move?
+Check your understanding 3: The ground side
+{ .q-title }
 
+With the switch on, the positive side of a coil is at 12.3 V and its ground side is at 5 V. Does the valve move?
+
+??? question answer "Answer"
     Probably not. The voltage across the coil is the difference of the two readings, 7.3 V. The 5 V at the ground side shows a poor ground connection.
 
 ## What to remember
@@ -289,45 +298,62 @@ The ground side of a coil must be near 0 V. A voltage there is lost in the retur
 
 ## Practice questions
 
-??? question "Practice 1: The voltage that a wire loses"
-    === "US customary"
+Practice 1: The voltage that a wire loses
+{ .q-title }
 
-        A coil draws 2.0 A through 40 ft of 16 AWG wire to the coil and 40 ft back. Calculate the resistance of the wire and the voltage that it loses.
+=== "US customary"
 
+    A coil draws 2.0 A through 40 ft of 16 AWG wire to the coil and 40 ft back. Calculate the resistance of the wire and the voltage that it loses.
+
+    ??? question answer "Answer"
         \( R = 80 \times 4.0 / 1{,}000 = 0.32 \) ohms. \( V = 2.0 \times 0.32 = 0.64 \) V.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A coil draws 2.0 A through 12 m of 1.5 mm² wire to the coil and 12 m back. Calculate the resistance of the wire and the voltage that it loses.
+    A coil draws 2.0 A through 12 m of 1.5 mm² wire to the coil and 12 m back. Calculate the resistance of the wire and the voltage that it loses.
 
+    ??? question answer "Answer"
         \( R = 24 \times 12 / 1{,}000 = 0.29 \) ohms. \( V = 2.0 \times 0.29 = 0.58 \) V.
 
-??? question "Practice 2: A corroded connector"
-    A 12 V coil of 6 ohms is supplied from a battery of 12.6 V through a connector with a resistance of 4 ohms. The resistance of the wire is neglected. Calculate the current and the voltage at the coil, and state whether a valve that requires 9.6 V moves.
+Practice 2: A corroded connector
+{ .q-title }
 
+A 12 V coil of 6 ohms is supplied from a battery of 12.6 V through a connector with a resistance of 4 ohms. The resistance of the wire is neglected. Calculate the current and the voltage at the coil, and state whether a valve that requires 9.6 V moves.
+
+??? question answer "Answer"
     \( I = 12.6 / (6 + 4) = 1.26 \) A. \( V_\text{coil} = 1.26 \times 6 = 7.6 \) V. The valve does not move.
 
-??? question "Practice 3: Read five test points"
-    With the switch on, a technician reads: battery 12.6 V, after the fuse 12.6 V, after the switch 0 V, at the coil 0 V, ground side of the coil 0 V. Name the fault.
+Practice 3: Read five test points
+{ .q-title }
 
+With the switch on, a technician reads: battery 12.6 V, after the fuse 12.6 V, after the switch 0 V, at the coil 0 V, ground side of the coil 0 V. Name the fault.
+
+??? question answer "Answer"
     The switch does not close: its contact is defective, or it is not operated. The voltage is present up to the switch and absent after it.
 
-??? question "Practice 4: A battery cable"
-    === "US customary"
+Practice 4: A battery cable
+{ .q-title }
 
-        A liftgate motor draws 150 A. The cable has a resistance of 0.16 ohms for each 1,000 ft, and the complete path is 60 ft. One terminal is corroded and adds 0.01 ohms. Calculate the voltage that is lost in the cable and in the terminal.
+=== "US customary"
 
+    A liftgate motor draws 150 A. The cable has a resistance of 0.16 ohms for each 1,000 ft, and the complete path is 60 ft. One terminal is corroded and adds 0.01 ohms. Calculate the voltage that is lost in the cable and in the terminal.
+
+    ??? question answer "Answer"
         Cable: \( 60 \times 0.16 / 1{,}000 = 0.0096 \) ohms, and \( 150 \times 0.0096 = 1.4 \) V. Terminal: \( 150 \times 0.01 = 1.5 \) V. One corroded terminal loses as much as the whole cable.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A liftgate motor draws 150 A. The cable has a resistance of 0.5 ohms for each 1,000 m, and the complete path is 18 m. One terminal is corroded and adds 0.01 ohms. Calculate the voltage that is lost in the cable and in the terminal.
+    A liftgate motor draws 150 A. The cable has a resistance of 0.5 ohms for each 1,000 m, and the complete path is 18 m. One terminal is corroded and adds 0.01 ohms. Calculate the voltage that is lost in the cable and in the terminal.
 
+    ??? question answer "Answer"
         Cable: \( 18 \times 0.5 / 1{,}000 = 0.009 \) ohms, and \( 150 \times 0.009 = 1.4 \) V. Terminal: \( 150 \times 0.01 = 1.5 \) V. One corroded terminal loses as much as the whole cable.
 
-??? question "Practice 5: Hydraulic and electrical"
-    Name the electrical quantity or component that corresponds to each of these: (a) pressure, (b) flow rate, (c) a restriction, (d) a relief valve, (e) the return line.
+Practice 5: Hydraulic and electrical
+{ .q-title }
 
+Name the electrical quantity or component that corresponds to each of these: (a) pressure, (b) flow rate, (c) a restriction, (d) a relief valve, (e) the return line.
+
+??? question answer "Answer"
     (a) Voltage. (b) Current. (c) A resistance. (d) A fuse. (e) The ground wire or the frame.
 
 ## Challenge problem

@@ -246,19 +246,28 @@ Why is the warning light on with a new element on a cold morning? The oil has mo
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Which location?"
-    A student wants to protect the pump well and proposes a 10 µm filter in the suction line. Explain why designers do not do this.
+Check your understanding 1: Which location?
+{ .q-title }
 
+A student wants to protect the pump well and proposes a 10 µm filter in the suction line. Explain why designers do not do this.
+
+??? question answer "Answer"
     A fine element has a pressure drop of several psi (tens of kPa), and more with cold oil or with particles in it. Only atmospheric pressure pushes the oil into the pump, so the pump would not fill and would cavitate. The suction line receives a coarse strainer, and the fine filter is in the return line or the pressure line.
 
-??? question "Check your understanding 2: Two filters with the same rating"
-    Two filters are both sold as "10 micron". One has \( \beta_{10} = 2 \), and the other has \( \beta_{10} = 200 \). Compare the number of particles of 10 µm and larger that pass each one.
+Check your understanding 2: Two filters with the same rating
+{ .q-title }
 
+Two filters are both sold as "10 micron". One has \( \beta_{10} = 2 \), and the other has \( \beta_{10} = 200 \). Compare the number of particles of 10 µm and larger that pass each one.
+
+??? question answer "Answer"
     The first passes one half of them, and the second passes 1 of 200. Of 1,000 particles, 500 pass the first filter and 5 pass the second. The rating in micrometers alone does not describe a filter.
 
-??? question "Check your understanding 3: The indicator in the morning"
-    The clogging indicator of a return filter is in the red range at the first start on a cold morning, and in the green range one half hour later. Is the element full?
+Check your understanding 3: The indicator in the morning
+{ .q-title }
 
+The clogging indicator of a return filter is in the red range at the first start on a cold morning, and in the green range one half hour later. Is the element full?
+
+??? question answer "Answer"
     No. The cold oil has a high viscosity and gives a large pressure drop with a clean element. The indicator is read with the oil at operating temperature.
 
 ## What to remember
@@ -333,45 +342,62 @@ The pressure drop of an element is approximately in proportion to the viscosity 
 
 ## Practice questions
 
-??? question "Practice 1: Particles after a filter"
-    The oil before a filter contains 5,000 particles of 6 µm and larger in 1 mL. The filter has \( \beta_6 = 75 \). Calculate (a) the number of these particles after the filter and (b) the efficiency.
+Practice 1: Particles after a filter
+{ .q-title }
 
+The oil before a filter contains 5,000 particles of 6 µm and larger in 1 mL. The filter has \( \beta_6 = 75 \). Calculate (a) the number of these particles after the filter and (b) the efficiency.
+
+??? question answer "Answer"
     (a) \( 5{,}000 / 75 = 67 \) particles in 1 mL. (b) \( (75 - 1) / 75 = 0.987 \), which is 98.7%.
 
-??? question "Practice 2: A beta ratio from a test"
-    In a test, the oil contains 12,000 particles of 10 µm and larger in 1 mL before a filter and 60 after it. Calculate the beta ratio and the efficiency.
+Practice 2: A beta ratio from a test
+{ .q-title }
 
+In a test, the oil contains 12,000 particles of 10 µm and larger in 1 mL before a filter and 60 after it. Calculate the beta ratio and the efficiency.
+
+??? question answer "Answer"
     \( \beta_{10} = 12{,}000 / 60 = 200 \). The efficiency is \( 199 / 200 = 0.995 \), which is 99.5%.
 
-??? question "Practice 3: Cold oil"
-    === "US customary"
+Practice 3: Cold oil
+{ .q-title }
 
-        A clean return element has a pressure drop of 4 psi at 15 gpm with oil of 30 cSt. Its bypass valve opens at 25 psi. Calculate the viscosity at which the bypass valve opens at 15 gpm.
+=== "US customary"
 
+    A clean return element has a pressure drop of 4 psi at 15 gpm with oil of 30 cSt. Its bypass valve opens at 25 psi. Calculate the viscosity at which the bypass valve opens at 15 gpm.
+
+    ??? question answer "Answer"
         The pressure drop is in proportion to the viscosity: \( 30 \times 25 / 4 = 188 \) cSt. Above approximately 190 cSt the bypass valve opens.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A clean return element has a pressure drop of 30 kPa at 60 L/min with oil of 30 cSt. Its bypass valve opens at 175 kPa. Calculate the viscosity at which the bypass valve opens at 60 L/min.
+    A clean return element has a pressure drop of 30 kPa at 60 L/min with oil of 30 cSt. Its bypass valve opens at 175 kPa. Calculate the viscosity at which the bypass valve opens at 60 L/min.
 
+    ??? question answer "Answer"
         The pressure drop is in proportion to the viscosity: \( 30 \times 175 / 30 = 175 \) cSt. Above approximately 175 cSt the bypass valve opens.
 
-??? question "Practice 4: The flow rate in the return line"
-    === "US customary"
+Practice 4: The flow rate in the return line
+{ .q-title }
 
-        A pump delivers 12 gpm. A cylinder has a bore of 3 in and a rod diameter of 1.5 in. Calculate the flow rate through the return filter when the cylinder retracts.
+=== "US customary"
 
+    A pump delivers 12 gpm. A cylinder has a bore of 3 in and a rod diameter of 1.5 in. Calculate the flow rate through the return filter when the cylinder retracts.
+
+    ??? question answer "Answer"
         The area of the piston is 7.07 in², and the area around the rod is \( 7.07 - 1.77 = 5.30 \) in². \( Q = 12 \times 7.07 / 5.30 = 16.0 \) gpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A pump delivers 45 L/min. A cylinder has a bore of 80 mm and a rod diameter of 40 mm. Calculate the flow rate through the return filter when the cylinder retracts.
+    A pump delivers 45 L/min. A cylinder has a bore of 80 mm and a rod diameter of 40 mm. Calculate the flow rate through the return filter when the cylinder retracts.
 
+    ??? question answer "Answer"
         The area of the piston is 5,027 mm², and the area around the rod is \( 5{,}027 - 1{,}257 = 3{,}770 \) mm². \( Q = 45 \times 5{,}027 / 3{,}770 = 60 \) L/min.
 
-??? question "Practice 5: Name the location"
-    State the filter location that fits each description: (a) its housing must withstand the full system pressure, (b) it has its own pump, (c) it filters air, (d) it is a coarse wire screen inside the reservoir.
+Practice 5: Name the location
+{ .q-title }
 
+State the filter location that fits each description: (a) its housing must withstand the full system pressure, (b) it has its own pump, (c) it filters air, (d) it is a coarse wire screen inside the reservoir.
+
+??? question answer "Answer"
     (a) The pressure filter. (b) The off-line filter. (c) The breather cap. (d) The suction strainer.
 
 ## Challenge problem

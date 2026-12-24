@@ -208,24 +208,36 @@ For the two spinner motors, the loads are small and nearly equal, and the sum of
 
 ## Check your understanding
 
-??? question "Check your understanding 1: Two rules"
-    State what is common and what adds, for actuators in parallel and for actuators in series.
+Check your understanding 1: Two rules
+{ .q-title }
 
+State what is common and what adds, for actuators in parallel and for actuators in series.
+
+??? question answer "Answer"
     In parallel, the pressure is common, and the flow rates add. In series, the flow rate is common, and the pressure differences add.
 
-??? question "Check your understanding 2: Neither load is too large"
-    Two motors in series have loads that require 1,500 psi (10 MPa) each. The relief valve setting is 2,500 psi (17 MPa). A student states that both motors turn, because each load is below the setting. Correct the statement.
+Check your understanding 2: Neither load is too large
+{ .q-title }
 
+Two motors in series have loads that require 1,500 psi (10 MPa) each. The relief valve setting is 2,500 psi (17 MPa). A student states that both motors turn, because each load is below the setting. Correct the statement.
+
+??? question answer "Answer"
     In series, the pump must produce the sum, 3,000 psi (20 MPa). This is above the relief valve setting. The relief valve opens, and both motors stop.
 
-??? question "Check your understanding 3: The slower motor"
-    Two equal motors in series are measured with a tachometer. The second motor is 2% slower than the first. Give the probable reason.
+Check your understanding 3: The slower motor
+{ .q-title }
 
+Two equal motors in series are measured with a tachometer. The second motor is 2% slower than the first. Give the probable reason.
+
+??? question answer "Answer"
     The first motor has a case drain. The oil that leaks into its housing returns to the reservoir through the drain line and does not reach the second motor.
 
-??? question "Check your understanding 4: Half the pump"
-    With the same pump and the same motors, the speed with a flow divider is one half of the speed in series. Does the connection in series therefore deliver more power without a cost?
+Check your understanding 4: Half the pump
+{ .q-title }
 
+With the same pump and the same motors, the speed with a flow divider is one half of the speed in series. Does the connection in series therefore deliver more power without a cost?
+
+??? question answer "Answer"
     No. In series, each motor receives the whole flow rate, but the pump must produce the sum of the two pressures. The power from the pump is twice as large. The engine must supply this power, and the pump, the lines and the first motor must be rated for the higher pressure.
 
 ## What to remember
@@ -309,74 +321,97 @@ The spool throttles the flow to the motor with the smaller load.
 
 ## Practice questions
 
-??? question "Practice 1: Two motors in series"
-    === "US customary"
+Practice 1: Two motors in series
+{ .q-title }
 
-        A pump delivers 12 gpm to two equal motors of 8 in³/rev in series. The loads require 900 psi and 700 psi. Calculate the speed of the motors and the pressure at the pump.
+=== "US customary"
 
+    A pump delivers 12 gpm to two equal motors of 8 in³/rev in series. The loads require 900 psi and 700 psi. Calculate the speed of the motors and the pressure at the pump.
+
+    ??? question answer "Answer"
         \( Q = 12 \times 231 = 2{,}772 \) in³/min. \( N = 2{,}772 / 8 = 346.5 \) rpm for both motors. \( p = 900 + 700 = 1{,}600 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A pump delivers 48 L/min to two equal motors of 125 cm³/rev in series. The loads require 6 MPa and 5 MPa. Calculate the speed of the motors and the pressure at the pump.
+    A pump delivers 48 L/min to two equal motors of 125 cm³/rev in series. The loads require 6 MPa and 5 MPa. Calculate the speed of the motors and the pressure at the pump.
 
+    ??? question answer "Answer"
         \( N = 48{,}000 / 125 = 384 \) rpm for both motors. \( p = 6 + 5 = 11 \) MPa.
 
-??? question "Practice 2: Unequal motors in series"
-    === "US customary"
+Practice 2: Unequal motors in series
+{ .q-title }
 
-        A pump delivers 10 gpm to two motors in series. Motor A has 6 in³/rev, and motor B has 3 in³/rev. Calculate the two speeds.
+=== "US customary"
 
+    A pump delivers 10 gpm to two motors in series. Motor A has 6 in³/rev, and motor B has 3 in³/rev. Calculate the two speeds.
+
+    ??? question answer "Answer"
         \( Q = 2{,}310 \) in³/min. \( N_A = 2{,}310 / 6 = 385 \) rpm. \( N_B = 2{,}310 / 3 = 770 \) rpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A pump delivers 40 L/min to two motors in series. Motor A has 100 cm³/rev, and motor B has 50 cm³/rev. Calculate the two speeds.
+    A pump delivers 40 L/min to two motors in series. Motor A has 100 cm³/rev, and motor B has 50 cm³/rev. Calculate the two speeds.
 
+    ??? question answer "Answer"
         \( N_A = 40{,}000 / 100 = 400 \) rpm. \( N_B = 40{,}000 / 50 = 800 \) rpm.
 
-??? question "Practice 3: The limit in series"
-    === "US customary"
+Practice 3: The limit in series
+{ .q-title }
 
-        The relief valve setting is 2,500 psi. The load of motor A requires 1,400 psi. Calculate the largest pressure difference that the load of motor B can require in series.
+=== "US customary"
 
+    The relief valve setting is 2,500 psi. The load of motor A requires 1,400 psi. Calculate the largest pressure difference that the load of motor B can require in series.
+
+    ??? question answer "Answer"
         \( 2{,}500 - 1{,}400 = 1{,}100 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The relief valve setting is 17 MPa. The load of motor A requires 9 MPa. Calculate the largest pressure difference that the load of motor B can require in series.
+    The relief valve setting is 17 MPa. The load of motor A requires 9 MPa. Calculate the largest pressure difference that the load of motor B can require in series.
 
+    ??? question answer "Answer"
         \( 17 - 9 = 8 \) MPa.
 
-??? question "Practice 4: The heat of a spool"
-    === "US customary"
+Practice 4: The heat of a spool
+{ .q-title }
 
-        A flow divider with a spool divides 12 gpm into two equal parts. The loads require 1,500 psi and 500 psi. Calculate the pressure at the pump and the heat.
+=== "US customary"
 
+    A flow divider with a spool divides 12 gpm into two equal parts. The loads require 1,500 psi and 500 psi. Calculate the pressure at the pump and the heat.
+
+    ??? question answer "Answer"
         The pressure at the pump is 1,500 psi. One half is 6 gpm, which is 23.1 in³/s. \( P = 23.1 \times 1{,}000 = 23{,}100 \) in lb/s, which is 3.5 hp.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A flow divider with a spool divides 48 L/min into two equal parts. The loads require 10 MPa and 4 MPa. Calculate the pressure at the pump and the heat.
+    A flow divider with a spool divides 48 L/min into two equal parts. The loads require 10 MPa and 4 MPa. Calculate the pressure at the pump and the heat.
 
+    ??? question answer "Answer"
         The pressure at the pump is 10 MPa. One half is 24 L/min, which is 0.0004 m³/s. \( P = 0.0004 \times 6{,}000{,}000 = 2{,}400 \) W, which is 2.4 kW.
 
-??? question "Practice 5: The same loads on gear sections"
-    === "US customary"
+Practice 5: The same loads on gear sections
+{ .q-title }
 
-        A gear flow divider with two equal sections replaces the divider of Practice 4. Calculate the pressure at the pump, and the power that the pump no longer delivers.
+=== "US customary"
 
+    A gear flow divider with two equal sections replaces the divider of Practice 4. Calculate the pressure at the pump, and the power that the pump no longer delivers.
+
+    ??? question answer "Answer"
         \( p = (1{,}500 + 500) / 2 = 1{,}000 \) psi. The pressure at the pump is 500 psi lower at 46.2 in³/s, so the pump delivers \( 46.2 \times 500 = 23{,}100 \) in lb/s less, which is 3.5 hp. This is the heat of Practice 4.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A gear flow divider with two equal sections replaces the divider of Practice 4. Calculate the pressure at the pump, and the power that the pump no longer delivers.
+    A gear flow divider with two equal sections replaces the divider of Practice 4. Calculate the pressure at the pump, and the power that the pump no longer delivers.
 
+    ??? question answer "Answer"
         \( p = (10 + 4) / 2 = 7 \) MPa. The pressure at the pump is 3 MPa lower at 0.0008 m³/s, so the pump delivers \( 0.0008 \times 3{,}000{,}000 = 2{,}400 \) W less, which is 2.4 kW. This is the heat of Practice 4.
 
-??? question "Practice 6: A stopped motor"
-    A load stops motor B completely. State what happens to motor A in parallel on a tee, in series, and with a gear flow divider.
+Practice 6: A stopped motor
+{ .q-title }
 
+A load stops motor B completely. State what happens to motor A in parallel on a tee, in series, and with a gear flow divider.
+
+??? question answer "Answer"
     On a tee, motor A takes the whole flow rate and turns at twice the speed of an equal division. In series, the flow stops, so motor A stops, and the relief valve opens. With a gear flow divider, the stopped section stops the shaft, so motor A stops, until a relief valve at the outlet of section B opens.
 
 ## Challenge problem

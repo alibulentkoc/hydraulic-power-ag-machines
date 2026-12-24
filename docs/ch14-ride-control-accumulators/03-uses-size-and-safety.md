@@ -190,24 +190,36 @@ Before the mechanic opens the hose, the oil of the accumulator is discharged wit
 
 ## Check your understanding
 
-??? question "Check your understanding 1: The check valve"
-    The check valve between the pump and the accumulator of a brake circuit leaks. State the effect after the engine is stopped.
+Check your understanding 1: The check valve
+{ .q-title }
 
+The check valve between the pump and the accumulator of a brake circuit leaks. State the effect after the engine is stopped.
+
+??? question answer "Answer"
     The oil of the accumulator flows back through the check valve, and through the unloading valve or the pump, to the reservoir. The accumulator loses its oil without a brake application, and after some time no application is available.
 
-??? question "Check your understanding 2: Cut-in and cut-out"
-    Why does an unloading valve have two pressures, and not one?
+Check your understanding 2: Cut-in and cut-out
+{ .q-title }
 
+Why does an unloading valve have two pressures, and not one?
+
+??? question answer "Answer"
     With a single pressure, the valve would open and close continuously as soon as a small quantity of oil leaves the accumulator. The difference between the cut-out pressure and the cut-in pressure gives the pump a long unloaded period, and the accumulator supplies the circuit during this time.
 
-??? question "Check your understanding 3: At once to zero"
-    An operator reports that the brake pedal operated normally many times with the engine stopped, and then had no effect "without any warning". Explain, and name the component that gives the warning.
+Check your understanding 3: At once to zero
+{ .q-title }
 
+An operator reports that the brake pedal operated normally many times with the engine stopped, and then had no effect "without any warning". Explain, and name the component that gives the warning.
+
+??? question answer "Answer"
     The pressure of the oil is above the precharge pressure while the accumulator contains oil, and it falls to zero when the last oil leaves. The pressure switch with its warning lamp gives the warning before the minimum pressure is reached.
 
-??? question "Check your understanding 4: The pressure gauge shows zero"
-    After the discharge, the pressure gauge of the circuit shows zero. A mechanic concludes that the accumulator is empty and can be opened. Is this correct?
+Check your understanding 4: The pressure gauge shows zero
+{ .q-title }
 
+After the discharge, the pressure gauge of the circuit shows zero. A mechanic concludes that the accumulator is empty and can be opened. Is this correct?
+
+??? question answer "Answer"
     No. The gauge shows the pressure of the oil. The gas side still contains nitrogen at the precharge pressure. The accumulator is opened only after the gas has been released with the charging equipment.
 
 ## What to remember
@@ -293,66 +305,88 @@ The gas remains until it is released through the gas valve with the charging equ
 
 ## Practice questions
 
-??? question "Practice 1: A low precharge pressure"
-    === "US customary"
+Practice 1: A low precharge pressure
+{ .q-title }
 
-        Repeat the worked example with a precharge pressure of 600 psi.
+=== "US customary"
 
+    Repeat the worked example with a precharge pressure of 600 psi.
+
+    ??? question answer "Answer"
         The absolute precharge pressure is 614.7 psi. \( V_2 = 58 \times 614.7 / 2{,}314.7 = 15.4 \) in³. \( V_1 = 58 \times 614.7 / 1{,}314.7 = 27.1 \) in³. \( \Delta V = 11.7 \) in³, and \( 11.7 / 1.5 = 7.8 \): 7 applications.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        Repeat the worked example with a precharge pressure of 4 MPa.
+    Repeat the worked example with a precharge pressure of 4 MPa.
 
+    ??? question answer "Answer"
         The absolute precharge pressure is 4.1 MPa. \( V_2 = 1{,}000 \times 4.1 / 16.1 = 255 \) mL. \( V_1 = 1{,}000 \times 4.1 / 9.1 = 451 \) mL. \( \Delta V = 196 \) mL, and \( 196 / 25 = 7.8 \): 7 applications.
 
-??? question "Practice 2: The size for ten applications"
-    === "US customary"
+Practice 2: The size for ten applications
+{ .q-title }
 
-        A brake circuit must supply 10 applications of 1.5 in³ between 2,300 psi and 1,300 psi, with a precharge pressure of 1,150 psi. Calculate the minimum gas volume for a slow discharge, and select from 30, 58 and 115 in³.
+=== "US customary"
 
+    A brake circuit must supply 10 applications of 1.5 in³ between 2,300 psi and 1,300 psi, with a precharge pressure of 1,150 psi. Calculate the minimum gas volume for a slow discharge, and select from 30, 58 and 115 in³.
+
+    ??? question answer "Answer"
         \( \Delta V = 15 \) in³. \( p_0 \times (1/p_1 - 1/p_2) = 1{,}164.7 \times (1/1{,}314.7 - 1/2{,}314.7) = 0.383 \). \( V_0 = 15 / 0.383 = 39.2 \) in³. The size is 58 in³.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A brake circuit must supply 10 applications of 25 mL between 16 MPa and 9 MPa, with a precharge pressure of 8 MPa. Calculate the minimum gas volume for a slow discharge, and select from 0.5, 1 and 2 L.
+    A brake circuit must supply 10 applications of 25 mL between 16 MPa and 9 MPa, with a precharge pressure of 8 MPa. Calculate the minimum gas volume for a slow discharge, and select from 0.5, 1 and 2 L.
 
+    ??? question answer "Answer"
         \( \Delta V = 250 \) mL. \( p_0 \times (1/p_1 - 1/p_2) = 8.1 \times (1/9.1 - 1/16.1) = 0.387 \). \( V_0 = 250 / 0.387 = 646 \) mL. The size is 1 L.
 
-??? question "Practice 3: A smaller pump"
-    === "US customary"
+Practice 3: A smaller pump
+{ .q-title }
 
-        A press requires 3 gal of oil during 2 seconds, once in each 30 seconds. Calculate the flow rate during the 2 seconds, and the flow rate of a pump that charges an accumulator during the whole cycle.
+=== "US customary"
 
+    A press requires 3 gal of oil during 2 seconds, once in each 30 seconds. Calculate the flow rate during the 2 seconds, and the flow rate of a pump that charges an accumulator during the whole cycle.
+
+    ??? question answer "Answer"
         During the 2 seconds: \( 3 / 2 = 1.5 \) gal/s, which is 90 gpm. For the whole cycle: \( 3 / 30 = 0.1 \) gal/s, which is 6 gpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A press requires 12 L of oil during 2 seconds, once in each 30 seconds. Calculate the flow rate during the 2 seconds, and the flow rate of a pump that charges an accumulator during the whole cycle.
+    A press requires 12 L of oil during 2 seconds, once in each 30 seconds. Calculate the flow rate during the 2 seconds, and the flow rate of a pump that charges an accumulator during the whole cycle.
 
+    ??? question answer "Answer"
         During the 2 seconds: \( 12 / 2 = 6 \) L/s, which is 360 L/min. For the whole cycle: \( 12 / 30 = 0.4 \) L/s, which is 24 L/min.
 
-??? question "Practice 4: The time of one charge"
-    === "US customary"
+Practice 4: The time of one charge
+{ .q-title }
 
-        With the values of the worked example, the cut-in pressure is 1,900 psi, and the pump delivers 1 gpm. Calculate the volume of oil between the cut-in pressure and the cut-out pressure, and the time of the charge.
+=== "US customary"
 
+    With the values of the worked example, the cut-in pressure is 1,900 psi, and the pump delivers 1 gpm. Calculate the volume of oil between the cut-in pressure and the cut-out pressure, and the time of the charge.
+
+    ??? question answer "Answer"
         \( \Delta V = 58 \times 1{,}164.7 \times (1/1{,}914.7 - 1/2{,}314.7) = 6.1 \) in³. The pump delivers \( 231 / 60 = 3.85 \) in³/s, so the time is \( 6.1 / 3.85 = 1.6 \) s.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        With the values of the worked example, the cut-in pressure is 13 MPa, and the pump delivers 4 L/min. Calculate the volume of oil between the cut-in pressure and the cut-out pressure, and the time of the charge.
+    With the values of the worked example, the cut-in pressure is 13 MPa, and the pump delivers 4 L/min. Calculate the volume of oil between the cut-in pressure and the cut-out pressure, and the time of the charge.
 
+    ??? question answer "Answer"
         \( \Delta V = 1{,}000 \times 8.1 \times (1/13.1 - 1/16.1) = 115 \) mL. The pump delivers 66.7 mL/s, so the time is \( 115 / 66.7 = 1.7 \) s.
 
-??? question "Practice 5: Name the use"
-    Name the use of the accumulator in each case: (a) a combine header that follows the ground with a constant part of its weight on the lift cylinders, (b) a clamp that holds a part for 10 minutes with the pump unloaded, (c) the steering of a large tractor after the engine has stopped, (d) a small accumulator next to the outlet of a pump.
+Practice 5: Name the use
+{ .q-title }
 
+Name the use of the accumulator in each case: (a) a combine header that follows the ground with a constant part of its weight on the lift cylinders, (b) a clamp that holds a part for 10 minutes with the pump unloaded, (c) the steering of a large tractor after the engine has stopped, (d) a small accumulator next to the outlet of a pump.
+
+??? question answer "Answer"
     (a) A gas spring. (b) Holding a pressure: the accumulator replaces the oil that leaks. (c) An emergency supply. (d) The absorption of the pulsation of the pump.
 
-??? question "Practice 6: The order of the steps"
-    Place these steps in the correct order: loosen the fitting slowly; stop the engine; confirm zero pressure with a gauge; lower the load; discharge the oil of the accumulator.
+Practice 6: The order of the steps
+{ .q-title }
 
+Place these steps in the correct order: loosen the fitting slowly; stop the engine; confirm zero pressure with a gauge; lower the load; discharge the oil of the accumulator.
+
+??? question answer "Answer"
     Lower the load, stop the engine, discharge the oil of the accumulator, confirm zero pressure with a gauge, and loosen the fitting slowly.
 
 ## Challenge problem

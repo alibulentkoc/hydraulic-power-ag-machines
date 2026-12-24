@@ -251,24 +251,36 @@ The order follows the path of the power backward: from the load to the actuators
 
 ## Check your understanding
 
-??? question "Check your understanding 1: A larger bore"
-    A designer replaces a cylinder by one with twice the piston area, for the same force, stroke and time. State the change of the pressure and of the flow rate.
+Check your understanding 1: A larger bore
+{ .q-title }
 
+A designer replaces a cylinder by one with twice the piston area, for the same force, stroke and time. State the change of the pressure and of the flow rate.
+
+??? question answer "Answer"
     The pressure of the load is one half, because \( p = F / A \). The flow rate doubles, because \( Q = A \times \text{stroke} / t \). The power of the motion, which is their product, is the same.
 
-??? question "Check your understanding 2: The factor"
-    A student sets the pump to the largest static pressure of the load, without a factor. Predict the behavior of the arm.
+Check your understanding 2: The factor
+{ .q-title }
 
+A student sets the pump to the largest static pressure of the load, without a factor. Predict the behavior of the arm.
+
+??? question answer "Answer"
     The arm holds the load at rest. At each start of a motion, the force to accelerate the load and the friction add to the static force, and the pressure is not sufficient. The motion begins slowly or not at all, and a crate that is slightly heavier than specified cannot be raised with the extended boom.
 
-??? question "Check your understanding 3: The return line"
-    The pump delivers 2 gpm (8 L/min) to the rod end of a cylinder whose piston area is twice its rod-end area. State the flow rate in the return line.
+Check your understanding 3: The return line
+{ .q-title }
 
+The pump delivers 2 gpm (8 L/min) to the rod end of a cylinder whose piston area is twice its rod-end area. State the flow rate in the return line.
+
+??? question answer "Answer"
     The oil that leaves the cap end is the pump flow rate multiplied by the ratio of the areas: 4 gpm (16 L/min). The return line and the return filter are sized for this flow rate.
 
-??? question "Check your understanding 4: Still 15%"
-    In the revised design, the actuators use 15% of the energy from the pump. A student concludes that the calculation has an error. Explain the result.
+Check your understanding 4: Still 15%
+{ .q-title }
 
+In the revised design, the actuators use 15% of the energy from the pump. A student concludes that the calculation has an error. Explain the result.
+
+??? question answer "Answer"
     The pump holds its pressure setting during the whole cycle. Only the lift cylinder with the extended boom requires nearly this pressure. The extension cylinder and the rotator require a small pressure, and each DCV throttles the difference, which becomes heat. The result is a property of a circuit with one constant pressure, not an error.
 
 ## What to remember
@@ -354,74 +366,97 @@ The ratio of the two areas multiplies the flow rate.
 
 ## Practice questions
 
-??? question "Practice 1: A pressure budget"
-    === "US customary"
+Practice 1: A pressure budget
+{ .q-title }
 
-        The largest static pressure of a load is 1,400 psi. The factor is 1.3, and the losses are 200 psi. Calculate the required pressure, and a relief valve setting 15% above a pump setting of 2,100 psi.
+=== "US customary"
 
+    The largest static pressure of a load is 1,400 psi. The factor is 1.3, and the losses are 200 psi. Calculate the required pressure, and a relief valve setting 15% above a pump setting of 2,100 psi.
+
+    ??? question answer "Answer"
         \( p_\text{required} = 1.3 \times 1{,}400 + 200 = 2{,}020 \) psi. The relief valve setting is \( 1.15 \times 2{,}100 = 2{,}415 \) psi.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The largest static pressure of a load is 10 MPa. The factor is 1.3, and the losses are 1.5 MPa. Calculate the required pressure, and a relief valve setting 15% above a pump setting of 15 MPa.
+    The largest static pressure of a load is 10 MPa. The factor is 1.3, and the losses are 1.5 MPa. Calculate the required pressure, and a relief valve setting 15% above a pump setting of 15 MPa.
 
+    ??? question answer "Answer"
         \( p_\text{required} = 1.3 \times 10 + 1.5 = 14.5 \) MPa. The relief valve setting is \( 1.15 \times 15 = 17.3 \) MPa.
 
-??? question "Practice 2: A bore"
-    === "US customary"
+Practice 2: A bore
+{ .q-title }
 
-        A cylinder must supply 6,000 lb. The pump setting is 2,000 psi, the factor is 1.3, and the losses are 150 psi. Calculate the smallest bore, and select from 2 in, 2.5 in and 3 in.
+=== "US customary"
 
+    A cylinder must supply 6,000 lb. The pump setting is 2,000 psi, the factor is 1.3, and the losses are 150 psi. Calculate the smallest bore, and select from 2 in, 2.5 in and 3 in.
+
+    ??? question answer "Answer"
         The pressure for the static load is \( (2{,}000 - 150) / 1.3 = 1{,}423 \) psi. \( A = 6{,}000 / 1{,}423 = 4.22 \) in², and \( d = 2.32 \) in. The bore of 2.5 in is selected.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A cylinder must supply 27,000 N. The pump setting is 14 MPa, the factor is 1.3, and the losses are 1.0 MPa. Calculate the smallest bore, and select from 50 mm, 63 mm and 80 mm.
+    A cylinder must supply 27,000 N. The pump setting is 14 MPa, the factor is 1.3, and the losses are 1.0 MPa. Calculate the smallest bore, and select from 50 mm, 63 mm and 80 mm.
 
+    ??? question answer "Answer"
         The pressure for the static load is \( (14 - 1.0) / 1.3 = 10 \) MPa. \( A = 27{,}000 / 10{,}000{,}000 = 0.0027 \) m², and \( d = 58.6 \) mm. The bore of 63 mm is selected.
 
-??? question "Practice 3: A flow budget"
-    === "US customary"
+Practice 3: A flow budget
+{ .q-title }
 
-        A cycle has three steps: a cylinder of 3.14 in² that travels 20 in in 4 s, a cylinder of 1.77 in² that travels 36 in in 3 s, and a motor that requires 2 in³/s. Calculate the three flow rates and the flow rate of the pump with 10%.
+=== "US customary"
 
+    A cycle has three steps: a cylinder of 3.14 in² that travels 20 in in 4 s, a cylinder of 1.77 in² that travels 36 in in 3 s, and a motor that requires 2 in³/s. Calculate the three flow rates and the flow rate of the pump with 10%.
+
+    ??? question answer "Answer"
         \( 3.14 \times 20 / 4 = 15.7 \) in³/s. \( 1.77 \times 36 / 3 = 21.2 \) in³/s. The motor requires 2 in³/s. The pump delivers \( 1.1 \times 21.2 = 23.3 \) in³/s, which is 6.1 gpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A cycle has three steps: a cylinder of 20 cm² that travels 50 cm in 4 s, a cylinder of 12.6 cm² that travels 90 cm in 3 s, and a motor that requires 30 cm³/s. Calculate the three flow rates and the flow rate of the pump with 10%.
+    A cycle has three steps: a cylinder of 20 cm² that travels 50 cm in 4 s, a cylinder of 12.6 cm² that travels 90 cm in 3 s, and a motor that requires 30 cm³/s. Calculate the three flow rates and the flow rate of the pump with 10%.
 
+    ??? question answer "Answer"
         \( 20 \times 50 / 4 = 250 \) cm³/s. \( 12.6 \times 90 / 3 = 378 \) cm³/s. The motor requires 30 cm³/s. The pump delivers \( 1.1 \times 378 = 416 \) cm³/s, which is 25 L/min.
 
-??? question "Practice 4: The pump and the drive"
-    === "US customary"
+Practice 4: The pump and the drive
+{ .q-title }
 
-        A pump must deliver 6 gpm at 1,800 rpm and 2,000 psi, with an overall efficiency of 85%. Calculate the displacement and the power of the drive.
+=== "US customary"
 
+    A pump must deliver 6 gpm at 1,800 rpm and 2,000 psi, with an overall efficiency of 85%. Calculate the displacement and the power of the drive.
+
+    ??? question answer "Answer"
         \( Q = 6 \times 231 = 1{,}386 \) in³/min, which is 23.1 in³/s. \( V_d = 1{,}386 / 1{,}800 = 0.77 \) in³/rev. \( P = 2{,}000 \times 23.1 / 0.85 = 54{,}350 \) in lb/s, which is 8.2 hp.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A pump must deliver 24 L/min at 1,800 rpm and 14 MPa, with an overall efficiency of 85%. Calculate the displacement and the power of the drive.
+    A pump must deliver 24 L/min at 1,800 rpm and 14 MPa, with an overall efficiency of 85%. Calculate the displacement and the power of the drive.
 
+    ??? question answer "Answer"
         \( V_d = 24{,}000 / 1{,}800 = 13.3 \) cm³/rev. \( Q = 0.0004 \) m³/s. \( P = 14{,}000{,}000 \times 0.0004 / 0.85 = 6{,}590 \) W, which is 6.6 kW.
 
-??? question "Practice 5: The return line"
-    === "US customary"
+Practice 5: The return line
+{ .q-title }
 
-        A cylinder has a bore of 2 in and a rod of 1 in. The pump delivers 3 gpm to its rod end. Calculate the flow rate in the return line, and its smallest inside diameter for 10 ft/s.
+=== "US customary"
 
+    A cylinder has a bore of 2 in and a rod of 1 in. The pump delivers 3 gpm to its rod end. Calculate the flow rate in the return line, and its smallest inside diameter for 10 ft/s.
+
+    ??? question answer "Answer"
         The areas are 3.14 in² and 2.36 in². The return flow rate is \( 3 \times 3.14 / 2.36 = 4 \) gpm, which is 15.4 in³/s. \( A = 15.4 / 120 = 0.128 \) in², and \( d = 0.40 \) in.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A cylinder has a bore of 50 mm and a rod of 25 mm. The pump delivers 12 L/min to its rod end. Calculate the flow rate in the return line, and its smallest inside diameter for 3 m/s.
+    A cylinder has a bore of 50 mm and a rod of 25 mm. The pump delivers 12 L/min to its rod end. Calculate the flow rate in the return line, and its smallest inside diameter for 3 m/s.
 
+    ??? question answer "Answer"
         The areas are 19.63 cm² and 14.73 cm². The return flow rate is \( 12 \times 19.63 / 14.73 = 16 \) L/min, which is 0.000267 m³/s. \( A = 0.000267 / 3 = 0.0000889 \) m², and \( d = 10.6 \) mm.
 
-??? question "Practice 6: Two designs"
-    Design A has a pump of 6 gpm (24 L/min) at 2,000 psi (14 MPa). Design B does the same task with 2.7 gpm (10 L/min) at 1,200 psi (8.5 MPa). Name four components that are smaller or less expensive in design B, and one that is larger.
+Practice 6: Two designs
+{ .q-title }
 
+Design A has a pump of 6 gpm (24 L/min) at 2,000 psi (14 MPa). Design B does the same task with 2.7 gpm (10 L/min) at 1,200 psi (8.5 MPa). Name four components that are smaller or less expensive in design B, and one that is larger.
+
+??? question answer "Answer"
     The pump, the drive, the lines and the reservoir are smaller, and the components can have a lower pressure rating. The lift cylinder is larger, because it supplies the same force at a lower pressure.
 
 ## Challenge problem

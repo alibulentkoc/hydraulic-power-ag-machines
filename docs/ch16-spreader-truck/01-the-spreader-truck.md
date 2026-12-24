@@ -207,24 +207,36 @@ The spreader valve measures a set flow rate to each motor. Each flow rate is ind
 
 ## Check your understanding
 
-??? question "Check your understanding 1: One half for each"
-    A student states that a tee divides the flow rate of the pump into two equal parts. Correct the statement.
+Check your understanding 1: One half for each
+{ .q-title }
 
+A student states that a tee divides the flow rate of the pump into two equal parts. Correct the statement.
+
+??? question answer "Answer"
     A tee does not determine the division. The two outlets have the same pressure, and the oil flows to the actuator that requires the lower pressure. Two equal parts occur only if the two actuators require exactly the same pressure at equal flow rates.
 
-??? question "Check your understanding 2: A hill"
-    The truck climbs a hill, and the engine speed falls from 1,800 rpm to 1,400 rpm. The spreader valve is set as in the worked example. State the change of the two motor speeds and of the excess flow.
+Check your understanding 2: A hill
+{ .q-title }
 
+The truck climbs a hill, and the engine speed falls from 1,800 rpm to 1,400 rpm. The spreader valve is set as in the worked example. State the change of the two motor speeds and of the excess flow.
+
+??? question answer "Answer"
     The two motor speeds do not change, because the pump still delivers more than the sum of the two settings. The excess flow to the reservoir is smaller, because the pump delivers less.
 
-??? question "Check your understanding 3: Which motor is first"
-    Explain why the conveyor section, and not the spinner section, is the first section of the valve.
+Check your understanding 3: Which motor is first
+{ .q-title }
 
+Explain why the conveyor section, and not the spinner section, is the first section of the valve.
+
+??? question answer "Answer"
     The first section is served first when the pump delivers too little. The conveyor determines the discharge and therefore the application rate, which is the purpose of the machine.
 
-??? question "Check your understanding 4: A faster truck"
-    The driver increases the ground speed by 25% and changes nothing at the valve. State the change of the application rate.
+Check your understanding 4: A faster truck
+{ .q-title }
 
+The driver increases the ground speed by 25% and changes nothing at the valve. State the change of the application rate.
+
+??? question answer "Answer"
     The discharge and the spread width are the same, and the truck covers 25% more area in each minute. The application rate is \( 1 / 1.25 = 0.8 \) of its value, which is 20% lower.
 
 ## What to remember
@@ -309,74 +321,97 @@ The excess flow loses the whole pressure of the pump on its path to the reservoi
 
 ## Practice questions
 
-??? question "Practice 1: Two motor speeds"
-    === "US customary"
+Practice 1: Two motor speeds
+{ .q-title }
 
-        The conveyor setting is 4 gpm, and the spinner setting is 6 gpm. Calculate the speeds of the conveyor motor (12 in³/rev) and of the spinner motor (1.5 in³/rev).
+=== "US customary"
 
+    The conveyor setting is 4 gpm, and the spinner setting is 6 gpm. Calculate the speeds of the conveyor motor (12 in³/rev) and of the spinner motor (1.5 in³/rev).
+
+    ??? question answer "Answer"
         Conveyor: \( 4 \times 231 = 924 \) in³/min, and \( 924 / 12 = 77 \) rpm. Spinner: \( 6 \times 231 = 1{,}386 \) in³/min, and \( 1{,}386 / 1.5 = 924 \) rpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The conveyor setting is 16 L/min, and the spinner setting is 24 L/min. Calculate the speeds of the conveyor motor (200 cm³/rev) and of the spinner motor (25 cm³/rev).
+    The conveyor setting is 16 L/min, and the spinner setting is 24 L/min. Calculate the speeds of the conveyor motor (200 cm³/rev) and of the spinner motor (25 cm³/rev).
 
+    ??? question answer "Answer"
         Conveyor: \( 16{,}000 / 200 = 80 \) rpm. Spinner: \( 24{,}000 / 25 = 960 \) rpm.
 
-??? question "Practice 2: The lowest engine speed"
-    === "US customary"
+Practice 2: The lowest engine speed
+{ .q-title }
 
-        The pump has 2.31 in³/rev and turns at the engine speed. The settings are 6 gpm and 5 gpm. Calculate the lowest engine speed at which both motors receive their settings.
+=== "US customary"
 
+    The pump has 2.31 in³/rev and turns at the engine speed. The settings are 6 gpm and 5 gpm. Calculate the lowest engine speed at which both motors receive their settings.
+
+    ??? question answer "Answer"
         The sum is 11 gpm, which is \( 11 \times 231 = 2{,}541 \) in³/min. \( N = 2{,}541 / 2.31 = 1{,}100 \) rpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        The pump has 40 cm³/rev and turns at the engine speed. The settings are 24 L/min and 20 L/min. Calculate the lowest engine speed at which both motors receive their settings.
+    The pump has 40 cm³/rev and turns at the engine speed. The settings are 24 L/min and 20 L/min. Calculate the lowest engine speed at which both motors receive their settings.
 
+    ??? question answer "Answer"
         The sum is 44 L/min, which is 44,000 cm³/min. \( N = 44{,}000 / 40 = 1{,}100 \) rpm.
 
-??? question "Practice 3: Below the limit"
-    === "US customary"
+Practice 3: Below the limit
+{ .q-title }
 
-        With the values of Practice 2, the engine turns at 900 rpm. Calculate the flow rate to each motor and the speed of the spinner motor (1.5 in³/rev).
+=== "US customary"
 
+    With the values of Practice 2, the engine turns at 900 rpm. Calculate the flow rate to each motor and the speed of the spinner motor (1.5 in³/rev).
+
+    ??? question answer "Answer"
         The pump delivers \( 2.31 \times 900 = 2{,}079 \) in³/min, which is 9 gpm. The conveyor motor receives 6 gpm. The spinner motor receives 3 gpm, which is 693 in³/min, and turns at \( 693 / 1.5 = 462 \) rpm in place of 770 rpm.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        With the values of Practice 2, the engine turns at 900 rpm. Calculate the flow rate to each motor and the speed of the spinner motor (25 cm³/rev).
+    With the values of Practice 2, the engine turns at 900 rpm. Calculate the flow rate to each motor and the speed of the spinner motor (25 cm³/rev).
 
+    ??? question answer "Answer"
         The pump delivers \( 40 \times 900 = 36{,}000 \) cm³/min, which is 36 L/min. The conveyor motor receives 24 L/min. The spinner motor receives 12 L/min and turns at \( 12{,}000 / 25 = 480 \) rpm in place of 800 rpm.
 
-??? question "Practice 4: An application rate"
-    === "US customary"
+Practice 4: An application rate
+{ .q-title }
 
-        A spreader discharges 132 lb/min with a spread width of 50 ft at 6 mph. Calculate the application rate.
+=== "US customary"
 
+    A spreader discharges 132 lb/min with a spread width of 50 ft at 6 mph. Calculate the application rate.
+
+    ??? question answer "Answer"
         \( v = 6 \times 5{,}280 / 60 = 528 \) ft/min. \( R = 132 / (50 \times 528) = 0.005 \) lb/ft², which is \( 0.005 \times 43{,}560 = 218 \) lb/acre.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        A spreader discharges 72 kg/min with a spread width of 15 m at 9 km/h. Calculate the application rate.
+    A spreader discharges 72 kg/min with a spread width of 15 m at 9 km/h. Calculate the application rate.
 
+    ??? question answer "Answer"
         \( v = 9{,}000 / 60 = 150 \) m/min. \( R = 72 / (15 \times 150) = 0.032 \) kg/m², which is 320 kg/ha.
 
-??? question "Practice 5: The heat of the excess flow"
-    === "US customary"
+Practice 5: The heat of the excess flow
+{ .q-title }
 
-        At 2,000 rpm, the pump delivers 20 gpm at 1,300 psi. The two motors receive 11 gpm together. Calculate the power that the excess flow converts into heat.
+=== "US customary"
 
+    At 2,000 rpm, the pump delivers 20 gpm at 1,300 psi. The two motors receive 11 gpm together. Calculate the power that the excess flow converts into heat.
+
+    ??? question answer "Answer"
         The excess flow is 9 gpm, which is \( 9 \times 231 / 60 = 34.65 \) in³/s. \( P = 1{,}300 \times 34.65 = 45{,}050 \) in lb/s, which is \( 45{,}050 / 6{,}600 = 6.8 \) hp.
 
-    === "SI (metric)"
+=== "SI (metric)"
 
-        At 2,000 rpm, the pump delivers 80 L/min at 8.7 MPa. The two motors receive 44 L/min together. Calculate the power that the excess flow converts into heat.
+    At 2,000 rpm, the pump delivers 80 L/min at 8.7 MPa. The two motors receive 44 L/min together. Calculate the power that the excess flow converts into heat.
 
+    ??? question answer "Answer"
         The excess flow is 36 L/min, which is 0.0006 m³/s. \( P = 8{,}700{,}000 \times 0.0006 = 5{,}220 \) W, which is 5.2 kW.
 
-??? question "Practice 6: A tee at a high engine speed"
-    With the tee in the animation at 2,000 rpm, both motors turn. A student concludes that the tee is acceptable at a high engine speed. Give two reasons against this conclusion.
+Practice 6: A tee at a high engine speed
+{ .q-title }
 
+With the tee in the animation at 2,000 rpm, both motors turn. A student concludes that the tee is acceptable at a high engine speed. Give two reasons against this conclusion.
+
+??? question answer "Answer"
     The spinner turns far above its usual speed, which breaks the granules and gives a wrong spread width. Neither speed can be set, and both change with the engine speed and with the load of the conveyor. The conveyor stops again as soon as the engine speed falls.
 
 ## Challenge problem
